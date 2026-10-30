@@ -11,4 +11,8 @@ final class ProjectRepository {
  public static function membershipRole(\PDO $db,int $tenant,int $user):?string {
   $q=$db->prepare('SELECT role FROM tenant_memberships WHERE tenant_id=:t AND user_id=:u AND revoked_at IS NULL LIMIT 1');$q->execute(['t'=>$tenant,'u'=>$user]);$role=$q->fetchColumn();return is_string($role)?$role:null;
  }
+ public static function listArchivedForManager(\PDO $db,int $tenant,int $user,int $limit=50):array {
+  if($tenant<1||$user<1)throw new \InvalidArgumentException('INVALID_SCOPE');$role=self::membershipRole($db,$tenant,$user);if(!in_array($role,['owner','admin'],true))throw new \RuntimeException('FORBIDDEN');
+  $q=$db->prepare('SELECT id,hostname,created_at,archived_at,archived_by_user_id FROM projects WHERE tenant_id=? AND archived_at IS NOT NULL ORDER BY archived_at DESC,id DESC LIMIT '.max(1,min(50,$limit)));$q->execute([$tenant]);return $q->fetchAll(\PDO::FETCH_ASSOC);
+ }
 }
