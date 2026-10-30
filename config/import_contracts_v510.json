@@ -1,0 +1,93 @@
+{
+  "version": "provider-and-import-normalizers-v510-static",
+  "all_external_calls": "DISABLED; file parsing only",
+  "provenance": {
+    "origin": "USER_IMPORTED",
+    "independently_verified": false,
+    "fixture_source": "DEMO; never label fixture metrics as customer observations"
+  },
+  "limits": {
+    "file_bytes": 1048576,
+    "max_rows": 1000,
+    "max_title_chars": 1000,
+    "max_snippet_chars": 3000,
+    "max_features_per_result": 50
+  },
+  "serp_snapshot": {
+    "wrapper": {
+      "provider": "serp_snapshot",
+      "source": {
+        "name": "user supplied label"
+      },
+      "observed_at": "YYYY-MM-DDTHH:MM:SSZ",
+      "request_context": {
+        "keyword": "query",
+        "location": "market or location"
+      },
+      "response": {
+        "results": [
+          {
+            "position": 1,
+            "url": "https://example.invalid/",
+            "title": "optional",
+            "snippet": "optional",
+            "features": [
+              "optional supplied SERP feature"
+            ]
+          }
+        ]
+      }
+    },
+    "required": [
+      "provider",
+      "source.name",
+      "observed_at",
+      "request_context.keyword",
+      "request_context.location",
+      "response.results[].position",
+      "response.results[].url"
+    ],
+    "optional": [
+      "response.results[].title",
+      "response.results[].snippet",
+      "response.results[].features"
+    ],
+    "bounds": {
+      "results": 1000,
+      "position": [
+        1,
+        1000
+      ],
+      "title_chars": 1000,
+      "snippet_chars": 3000,
+      "features_per_result": 50,
+      "feature_chars": 100
+    },
+    "normalization": "rank_tracking input {observed_at,keyword,location,source_label,rows}; source label is asserted by uploader and not authenticated",
+    "duplicate_key": "position + URL",
+    "scope": "One supplied search-result snapshot; not a search API, independent rank verification, historical trend, or complete SERP capture",
+    "acceptance_status": "NOT_RUN"
+  },
+  "csv_rank_tracking": {
+    "headers": [
+      "observed_at",
+      "keyword",
+      "location",
+      "source_label",
+      "url",
+      "position",
+      "title",
+      "snippet",
+      "features"
+    ],
+    "required": [
+      "observed_at",
+      "keyword",
+      "location",
+      "url",
+      "position"
+    ],
+    "features_encoding": "JSON string array",
+    "acceptance_status": "NOT_RUN"
+  }
+}

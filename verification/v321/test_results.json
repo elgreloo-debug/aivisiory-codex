@@ -1,0 +1,37 @@
+[
+  {
+    "test": "test_factor_recommendations_v318.php",
+    "pass": true,
+    "output": "PASS factor recommendations v318\n"
+  },
+  {
+    "test": "test_factor_recommendations_v319.php",
+    "pass": true,
+    "output": "PASS factor recommendations v319\n"
+  },
+  {
+    "test": "test_factor_report_assembler_v316.php",
+    "pass": true,
+    "output": "PASS factor report assembler v316\n"
+  },
+  {
+    "test": "test_canonical_factor_catalog_v313.php",
+    "pass": true,
+    "output": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks\n"
+  },
+  {
+    "test": "test_http_factor_evidence_v315.php",
+    "pass": true,
+    "output": "HTTP_FACTOR_EVIDENCE_V315 PASS\n"
+  },
+  {
+    "test": "test_finance_v37.php",
+    "pass": true,
+    "output": "argin reached\nPASS rounded fees included in minimum margin-safe quote\nPASS rounded fee quote preserves target margin\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin\n"
+  },
+  {
+    "test": "test_wallet_v38.php",
+    "pass": true,
+    "output": "wallet_v38: 17/17 PASS\n"
+  }
+]

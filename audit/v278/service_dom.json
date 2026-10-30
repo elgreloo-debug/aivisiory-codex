@@ -1,0 +1,33 @@
+{
+  "scope": "jsdom+real HTTP/MySQL; history pagination fixture copies, not independent content analyses",
+  "cases": [
+    {
+      "test": "service history SSR limited to20 rows",
+      "status": "PASS"
+    },
+    {
+      "test": "service numeric paging replaces the slice",
+      "status": "PASS"
+    },
+    {
+      "test": "service Show more appends without duplicates",
+      "status": "PASS"
+    },
+    {
+      "test": "main workspace handler ignores new list kind",
+      "status": "PASS"
+    },
+    {
+      "test": "service history search returns fresh empty slice",
+      "status": "PASS"
+    },
+    {
+      "test": "service UI saves missing-data state through real HTTP",
+      "status": "PASS"
+    },
+    {
+      "test": "service UI links authorized PDF",
+      "status": "PASS"
+    }
+  ]
+}

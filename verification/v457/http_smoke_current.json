@@ -1,0 +1,82 @@
+{
+  "version": "v174",
+  "kind": "PHP built-in HTTP loopback smoke",
+  "database": "NOT_TESTED",
+  "external_api": "NOT_TESTED",
+  "results": [
+    {
+      "path": "/aivisiory/en/",
+      "result": "PASS",
+      "status": 200,
+      "expected": 200,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "path": "/aivisiory/en/features",
+      "result": "PASS",
+      "status": 200,
+      "expected": 200,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "path": "/aivisiory/ru/",
+      "result": "PASS",
+      "status": 200,
+      "expected": 200,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "path": "/aivisiory/ru/features",
+      "result": "PASS",
+      "status": 200,
+      "expected": 200,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "path": "/aivisiory/ua/",
+      "result": "PASS",
+      "status": 200,
+      "expected": 200,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "path": "/aivisiory/ua/features",
+      "result": "PASS",
+      "status": 200,
+      "expected": 200,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "path": "/aivisiory/en/features/competitor-analysis",
+      "result": "PASS",
+      "status": 200,
+      "expected": 200,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "path": "/aivisiory/en/register",
+      "result": "PASS",
+      "status": 200,
+      "expected": 200,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "path": "/aivisiory/does-not-exist",
+      "result": "PASS",
+      "status": 404,
+      "expected": 404,
+      "body_marker_present": true,
+      "content_type": "text/html; charset=UTF-8"
+    }
+  ],
+  "passed": 9,
+  "failed": 0
+}

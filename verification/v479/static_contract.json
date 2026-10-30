@@ -1,0 +1,10 @@
+{
+  "php_sources_present": true,
+  "new_negative_tests_present": true,
+  "canonical_design_preservation_policy": "V8.13 baseline must not be modified; visual equivalence not tested",
+  "locales_present": true,
+  "service_registry_present": true,
+  "factor_catalog_present": true,
+  "live_api_credentials": "NOT_INSPECTED; no external API calls executed",
+  "static_pass": true
+}

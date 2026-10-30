@@ -1,0 +1,4314 @@
+{
+    "version": "v379",
+    "generated_from": "project source and registries",
+    "limitations": [
+        "Static $add mapping is NOT proof that the factor was measured on a real page.",
+        "Only HTML_ONLY and HTTP_CAPTURE evidence implementations inspected; other service-specific mappings may exist.",
+        "All services remain unverified end-to-end; external providers, MySQL and browser not tested."
+    ],
+    "summary": {
+        "canonical_factors": 349,
+        "static_factor_mappings": 34,
+        "without_mapping_in_two_analyzers": 315,
+        "services": 35,
+        "offline_service_states": {
+            "BOUND_FIXTURE_ONLY": 4,
+            "LOCAL_EVIDENCE_PROCESSOR": 3,
+            "LOCAL_PROCESSOR": 22,
+            "NEEDS_CONNECTION_OR_IMPLEMENTATION": 6
+        }
+    },
+    "factors": [
+        {
+            "id": "A01",
+            "category": "A Technical SEO",
+            "name": "HTTP status codes",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTTP_CAPTURE",
+                    "implementation": "src/Seo/HttpFactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A02",
+            "category": "A Technical SEO",
+            "name": "Indexability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A03",
+            "category": "A Technical SEO",
+            "name": "Meta robots",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A04",
+            "category": "A Technical SEO",
+            "name": "X-Robots-Tag",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTTP_CAPTURE",
+                    "implementation": "src/Seo/HttpFactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A05",
+            "category": "A Technical SEO",
+            "name": "robots.txt",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A06",
+            "category": "A Technical SEO",
+            "name": "XML sitemap",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A07",
+            "category": "A Technical SEO",
+            "name": "Canonical URL",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A08",
+            "category": "A Technical SEO",
+            "name": "Redirect chains",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTTP_CAPTURE",
+                    "implementation": "src/Seo/HttpFactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A09",
+            "category": "A Technical SEO",
+            "name": "Redirect loops",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTTP_CAPTURE",
+                    "implementation": "src/Seo/HttpFactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A10",
+            "category": "A Technical SEO",
+            "name": "HTTP/HTTPS",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A11",
+            "category": "A Technical SEO",
+            "name": "Mixed content",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A12",
+            "category": "A Technical SEO",
+            "name": "URL structure",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A13",
+            "category": "A Technical SEO",
+            "name": "URL parameters",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A14",
+            "category": "A Technical SEO",
+            "name": "Duplicate URLs",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A15",
+            "category": "A Technical SEO",
+            "name": "JavaScript rendering",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A16",
+            "category": "A Technical SEO",
+            "name": "Mobile rendering",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A17",
+            "category": "A Technical SEO",
+            "name": "Googlebot accessibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A18",
+            "category": "A Technical SEO",
+            "name": "Crawl depth",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A19",
+            "category": "A Technical SEO",
+            "name": "Orphan pages",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A20",
+            "category": "A Technical SEO",
+            "name": "Soft 404",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A21",
+            "category": "A Technical SEO",
+            "name": "Broken links",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A22",
+            "category": "A Technical SEO",
+            "name": "Hreflang",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A23",
+            "category": "A Technical SEO",
+            "name": "Pagination",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A24",
+            "category": "A Technical SEO",
+            "name": "Structured data validation",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A25",
+            "category": "A Technical SEO",
+            "name": "Server response stability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A26",
+            "category": "A Technical SEO",
+            "name": "4xx/5xx errors",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTTP_CAPTURE",
+                    "implementation": "src/Seo/HttpFactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "A27",
+            "category": "A Technical SEO",
+            "name": "Internal crawlability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A28",
+            "category": "A Technical SEO",
+            "name": "Content accessibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A29",
+            "category": "A Technical SEO",
+            "name": "Security-related SEO problems",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A30",
+            "category": "A Technical SEO",
+            "name": "Duplicate and near-duplicate pages",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A31",
+            "category": "A Technical SEO",
+            "name": "Incorrect canonicalization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A32",
+            "category": "A Technical SEO",
+            "name": "Sitemap consistency",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A33",
+            "category": "A Technical SEO",
+            "name": "Index coverage",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A34",
+            "category": "A Technical SEO",
+            "name": "Rendering differences between raw HTML and rendered DOM",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "A35",
+            "category": "A Technical SEO",
+            "name": "Robots directives conflicts",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B01",
+            "category": "B On-Page SEO",
+            "name": "Title Tag",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B02",
+            "category": "B On-Page SEO",
+            "name": "Meta Description",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B03",
+            "category": "B On-Page SEO",
+            "name": "H1",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B04",
+            "category": "B On-Page SEO",
+            "name": "H2–H6",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B05",
+            "category": "B On-Page SEO",
+            "name": "Primary Keyword",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B06",
+            "category": "B On-Page SEO",
+            "name": "Secondary Keywords",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B07",
+            "category": "B On-Page SEO",
+            "name": "Search Intent",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B08",
+            "category": "B On-Page SEO",
+            "name": "Semantic Coverage",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B09",
+            "category": "B On-Page SEO",
+            "name": "Content Originality",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B10",
+            "category": "B On-Page SEO",
+            "name": "Content Depth",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B11",
+            "category": "B On-Page SEO",
+            "name": "Content Freshness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B12",
+            "category": "B On-Page SEO",
+            "name": "Keyword Placement",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B13",
+            "category": "B On-Page SEO",
+            "name": "Keyword Stuffing",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B14",
+            "category": "B On-Page SEO",
+            "name": "Image Alt",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B15",
+            "category": "B On-Page SEO",
+            "name": "Image Filename",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B16",
+            "category": "B On-Page SEO",
+            "name": "Internal Anchor Text",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B17",
+            "category": "B On-Page SEO",
+            "name": "External References",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B18",
+            "category": "B On-Page SEO",
+            "name": "Content Formatting",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B19",
+            "category": "B On-Page SEO",
+            "name": "FAQ Content",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B20",
+            "category": "B On-Page SEO",
+            "name": "Duplicate Content",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B21",
+            "category": "B On-Page SEO",
+            "name": "Topical Relevance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B22",
+            "category": "B On-Page SEO",
+            "name": "Content Readability",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "B23",
+            "category": "B On-Page SEO",
+            "name": "Content Accuracy",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B24",
+            "category": "B On-Page SEO",
+            "name": "Search Intent Alignment",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B25",
+            "category": "B On-Page SEO",
+            "name": "Missing Important Sections",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B26",
+            "category": "B On-Page SEO",
+            "name": "Keyword Cannibalization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B27",
+            "category": "B On-Page SEO",
+            "name": "Content Gap",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B28",
+            "category": "B On-Page SEO",
+            "name": "Topical Clusters",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B29",
+            "category": "B On-Page SEO",
+            "name": "Entity Coverage",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B30",
+            "category": "B On-Page SEO",
+            "name": "Information Gain",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B31",
+            "category": "B On-Page SEO",
+            "name": "Helpful Content",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "B32",
+            "category": "B On-Page SEO",
+            "name": "Content-to-Query Relevance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C01",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Largest Contentful Paint (LCP)",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C02",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Interaction to Next Paint (INP)",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C03",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Cumulative Layout Shift (CLS)",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C04",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Time to First Byte (TTFB)",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTTP_CAPTURE",
+                    "implementation": "src/Seo/HttpFactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "C05",
+            "category": "C Core Web Vitals и производительность",
+            "name": "First Contentful Paint (FCP)",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C06",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Lighthouse Performance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C07",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Render-blocking resources",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C08",
+            "category": "C Core Web Vitals и производительность",
+            "name": "CSS optimization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C09",
+            "category": "C Core Web Vitals и производительность",
+            "name": "JavaScript optimization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C10",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Image compression",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C11",
+            "category": "C Core Web Vitals и производительность",
+            "name": "WebP/AVIF",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C12",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Lazy Loading",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C13",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Browser caching",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C14",
+            "category": "C Core Web Vitals и производительность",
+            "name": "CDN",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C15",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Font optimization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C16",
+            "category": "C Core Web Vitals и производительность",
+            "name": "HTML/CSS/JS payload",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C17",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Mobile performance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C18",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Desktop performance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C19",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Third-party scripts",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C20",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Network requests",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C21",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Main-thread blocking",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "C22",
+            "category": "C Core Web Vitals и производительность",
+            "name": "Server response time",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTTP_CAPTURE",
+                    "implementation": "src/Seo/HttpFactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "D01",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Experience",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D02",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Expertise",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D03",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Authoritativeness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D04",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Trustworthiness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D05",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Author information",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "D06",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Company information",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "D07",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Contact information",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D08",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Privacy Policy",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D09",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Terms of Service",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D10",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Source credibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D11",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Factual accuracy",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D12",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Evidence and references",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D13",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Real case studies",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D14",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Testimonials",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D15",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Reviews",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D16",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Content ownership",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D17",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Editorial transparency",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D18",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Update dates",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D19",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Reputation signals",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D20",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Commercial trust",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "D21",
+            "category": "D E-E-A-T, качество и доверие",
+            "name": "Potentially misleading claims",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E01",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Internal linking",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E02",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Topic clusters",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E03",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Breadcrumbs",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E04",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Navigation hierarchy",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E05",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Hub pages",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E06",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Orphan pages",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E07",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Crawl depth",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E08",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Broken internal links",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E09",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Anchor relevance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E10",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Internal link distribution",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E11",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Important landing pages",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E12",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Cannibalization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E13",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Category hierarchy",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E14",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Contextual links",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E15",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Link opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E16",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Excessive internal links",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "E17",
+            "category": "E Internal Linking и архитектура сайта",
+            "name": "Pagination links",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F01",
+            "category": "F Off-Page SEO",
+            "name": "Backlink profile",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F02",
+            "category": "F Off-Page SEO",
+            "name": "Referring domains",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F03",
+            "category": "F Off-Page SEO",
+            "name": "Link relevance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F04",
+            "category": "F Off-Page SEO",
+            "name": "Link quality",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F05",
+            "category": "F Off-Page SEO",
+            "name": "Anchor diversity",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F06",
+            "category": "F Off-Page SEO",
+            "name": "Lost backlinks",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F07",
+            "category": "F Off-Page SEO",
+            "name": "New backlinks",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F08",
+            "category": "F Off-Page SEO",
+            "name": "Link velocity",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F09",
+            "category": "F Off-Page SEO",
+            "name": "Toxic or suspicious patterns",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F10",
+            "category": "F Off-Page SEO",
+            "name": "Brand mentions",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F11",
+            "category": "F Off-Page SEO",
+            "name": "Digital PR",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F12",
+            "category": "F Off-Page SEO",
+            "name": "Competitor backlinks",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F13",
+            "category": "F Off-Page SEO",
+            "name": "Link opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F14",
+            "category": "F Off-Page SEO",
+            "name": "Authority signals",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "F15",
+            "category": "F Off-Page SEO",
+            "name": "Unnatural link patterns",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G01",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI crawler accessibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G02",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Search eligibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G03",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Google AI Overviews visibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G04",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Google AI Mode visibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G05",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "ChatGPT visibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G06",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Perplexity visibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G07",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Microsoft Copilot visibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G08",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Answer Relevance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G09",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Entity Clarity",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "G10",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Factual Accuracy",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G11",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Source Credibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G12",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Unique Information",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G13",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Answer Completeness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G14",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Content Structure",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "G15",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Brand Consistency",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "G16",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Citation Potential",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "G17",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Topical Authority",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G18",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Information Freshness",
+            "implementation_state": "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED",
+            "measurement_sources": [
+                {
+                    "source": "HTML_ONLY",
+                    "implementation": "src/Seo/FactorEvidence.php"
+                }
+            ],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Verify representative positive/negative evidence, scoring and UI"
+        },
+        {
+            "id": "G19",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Referral Traffic",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G20",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Mentions",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G21",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Citations",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G22",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Prompt Coverage",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G23",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Competitor AI Share",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G24",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Brand Visibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G25",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Recommendation Presence",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G26",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Source Attribution",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G27",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Content Accessibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G28",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "AI Answer Coverage",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G29",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Brand Entity Consistency",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "G30",
+            "category": "G AI Visibility / GEO / AEO",
+            "name": "Structured Information Quality",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H01",
+            "category": "H Conversion Rate Optimization",
+            "name": "Value Proposition",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H02",
+            "category": "H Conversion Rate Optimization",
+            "name": "CTA Visibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H03",
+            "category": "H Conversion Rate Optimization",
+            "name": "CTA Clarity",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H04",
+            "category": "H Conversion Rate Optimization",
+            "name": "Above-the-Fold Content",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H05",
+            "category": "H Conversion Rate Optimization",
+            "name": "Form Friction",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H06",
+            "category": "H Conversion Rate Optimization",
+            "name": "Trust Signals",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H07",
+            "category": "H Conversion Rate Optimization",
+            "name": "Pricing Clarity",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H08",
+            "category": "H Conversion Rate Optimization",
+            "name": "Mobile Conversion",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H09",
+            "category": "H Conversion Rate Optimization",
+            "name": "Checkout UX",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H10",
+            "category": "H Conversion Rate Optimization",
+            "name": "Contact Accessibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H11",
+            "category": "H Conversion Rate Optimization",
+            "name": "Navigation Clarity",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H12",
+            "category": "H Conversion Rate Optimization",
+            "name": "Error Handling",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H13",
+            "category": "H Conversion Rate Optimization",
+            "name": "Product Information",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H14",
+            "category": "H Conversion Rate Optimization",
+            "name": "Social Proof",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H15",
+            "category": "H Conversion Rate Optimization",
+            "name": "Objection Handling",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H16",
+            "category": "H Conversion Rate Optimization",
+            "name": "Accessibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H17",
+            "category": "H Conversion Rate Optimization",
+            "name": "A/B Testing Opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H18",
+            "category": "H Conversion Rate Optimization",
+            "name": "Lead Generation",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H19",
+            "category": "H Conversion Rate Optimization",
+            "name": "Conversion Funnel",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H20",
+            "category": "H Conversion Rate Optimization",
+            "name": "Landing Page Effectiveness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H21",
+            "category": "H Conversion Rate Optimization",
+            "name": "User Journey",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H22",
+            "category": "H Conversion Rate Optimization",
+            "name": "Form Abandonment",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H23",
+            "category": "H Conversion Rate Optimization",
+            "name": "Purchase Friction",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H24",
+            "category": "H Conversion Rate Optimization",
+            "name": "Conversion Tracking",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H25",
+            "category": "H Conversion Rate Optimization",
+            "name": "Conversion Rate",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H26",
+            "category": "H Conversion Rate Optimization",
+            "name": "Lead Conversion Rate",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H27",
+            "category": "H Conversion Rate Optimization",
+            "name": "Revenue per Session",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H28",
+            "category": "H Conversion Rate Optimization",
+            "name": "Average Order Value",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H29",
+            "category": "H Conversion Rate Optimization",
+            "name": "Funnel Drop-off",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H30",
+            "category": "H Conversion Rate Optimization",
+            "name": "Qualified Lead Rate",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H31",
+            "category": "H Conversion Rate Optimization",
+            "name": "Revenue",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "H32",
+            "category": "H Conversion Rate Optimization",
+            "name": "Profit, если данные доступны",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I01",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Mobile responsiveness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I02",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Readability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I03",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Visual hierarchy",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I04",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Navigation usability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I05",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Accessibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I06",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Form usability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I07",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Search and filters",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I08",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Pop-ups",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I09",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Layout stability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I10",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Error messages",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I11",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "User engagement",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I12",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Scroll depth",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I13",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "CTA interactions",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I14",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Repeat visits",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I15",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Navigation paths",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I16",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Mobile usability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I17",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "User friction",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "I18",
+            "category": "I UX/UI и пользовательское поведение",
+            "name": "Interface clarity",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J01",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Informational intent",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J02",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Commercial intent",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J03",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Transactional intent",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J04",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Navigational intent",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J05",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Local intent",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J06",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "SERP competitors",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J07",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Content gaps",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J08",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Keyword gaps",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J09",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Topic gaps",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J10",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Competitor ranking",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J11",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Competitor content quality",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J12",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Competitor page structure",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J13",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Competitor backlinks",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J14",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "SERP features",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J15",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Search demand",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J16",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Seasonal demand",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J17",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Commercial relevance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J18",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Keyword difficulty, если есть подходящий источник",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "J19",
+            "category": "J Search Intent и конкурентный анализ",
+            "name": "Ranking opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K01",
+            "category": "K SERP Optimization и CTR",
+            "name": "Search impressions",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K02",
+            "category": "K SERP Optimization и CTR",
+            "name": "Organic clicks",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K03",
+            "category": "K SERP Optimization и CTR",
+            "name": "CTR",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K04",
+            "category": "K SERP Optimization и CTR",
+            "name": "Average position",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K05",
+            "category": "K SERP Optimization и CTR",
+            "name": "Query-level performance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K06",
+            "category": "K SERP Optimization и CTR",
+            "name": "Page-level performance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K07",
+            "category": "K SERP Optimization и CTR",
+            "name": "Device-level performance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K08",
+            "category": "K SERP Optimization и CTR",
+            "name": "Country-level performance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K09",
+            "category": "K SERP Optimization и CTR",
+            "name": "Title effectiveness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K10",
+            "category": "K SERP Optimization и CTR",
+            "name": "Description effectiveness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K11",
+            "category": "K SERP Optimization и CTR",
+            "name": "Rich results",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K12",
+            "category": "K SERP Optimization и CTR",
+            "name": "SERP features",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K13",
+            "category": "K SERP Optimization и CTR",
+            "name": "Search appearance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K14",
+            "category": "K SERP Optimization и CTR",
+            "name": "AI Overviews presence, если можно подтвердить",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K15",
+            "category": "K SERP Optimization и CTR",
+            "name": "CTR decline",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K16",
+            "category": "K SERP Optimization и CTR",
+            "name": "Ranking decline",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K17",
+            "category": "K SERP Optimization и CTR",
+            "name": "Search demand changes",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "K18",
+            "category": "K SERP Optimization и CTR",
+            "name": "Snippet optimization opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L01",
+            "category": "L Structured Data",
+            "name": "Organization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L02",
+            "category": "L Structured Data",
+            "name": "LocalBusiness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L03",
+            "category": "L Structured Data",
+            "name": "Product",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L04",
+            "category": "L Structured Data",
+            "name": "Offer",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L05",
+            "category": "L Structured Data",
+            "name": "AggregateRating",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L06",
+            "category": "L Structured Data",
+            "name": "BreadcrumbList",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L07",
+            "category": "L Structured Data",
+            "name": "Article",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L08",
+            "category": "L Structured Data",
+            "name": "BlogPosting",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L09",
+            "category": "L Structured Data",
+            "name": "VideoObject",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L10",
+            "category": "L Structured Data",
+            "name": "Recipe",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L11",
+            "category": "L Structured Data",
+            "name": "Event",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L12",
+            "category": "L Structured Data",
+            "name": "JobPosting",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L13",
+            "category": "L Structured Data",
+            "name": "SoftwareApplication",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L14",
+            "category": "L Structured Data",
+            "name": "FAQPage, где применимо",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "L15",
+            "category": "L Structured Data",
+            "name": "Другие подходящие типы Schema.org",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M01",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Product SEO",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M02",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Product descriptions",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M03",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Product specifications",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M04",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Availability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M05",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Pricing",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M06",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Product images",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M07",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Reviews",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M08",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Category SEO",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M09",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Faceted navigation",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M10",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Product variants",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M11",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Merchant Center data",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M12",
+            "category": "M E-commerce и B2B SEO",
+            "name": "B2B registration",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M13",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Request a Quote",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M14",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Lead forms",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M15",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Delivery information",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M16",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Returns and guarantees",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M17",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Commercial trust",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M18",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Stock information",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M19",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Product compatibility",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M20",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Catalog navigation",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M21",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Transactional intent",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "M22",
+            "category": "M E-commerce и B2B SEO",
+            "name": "Purchase funnel",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N01",
+            "category": "N Local и International SEO",
+            "name": "Google Business Profile",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N02",
+            "category": "N Local и International SEO",
+            "name": "Local relevance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N03",
+            "category": "N Local и International SEO",
+            "name": "Business information consistency",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N04",
+            "category": "N Local и International SEO",
+            "name": "Address",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N05",
+            "category": "N Local и International SEO",
+            "name": "Opening hours",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N06",
+            "category": "N Local и International SEO",
+            "name": "Business categories",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N07",
+            "category": "N Local и International SEO",
+            "name": "Local reviews",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N08",
+            "category": "N Local и International SEO",
+            "name": "Local landing pages",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N09",
+            "category": "N Local и International SEO",
+            "name": "Regional search intent",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N10",
+            "category": "N Local и International SEO",
+            "name": "Hreflang",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N11",
+            "category": "N Local и International SEO",
+            "name": "Language localization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N12",
+            "category": "N Local и International SEO",
+            "name": "Currency localization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N13",
+            "category": "N Local и International SEO",
+            "name": "Regional content",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N14",
+            "category": "N Local и International SEO",
+            "name": "Translation quality",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "N15",
+            "category": "N Local и International SEO",
+            "name": "International canonicalization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O01",
+            "category": "O Analytics и Attribution",
+            "name": "Google Search Console",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O02",
+            "category": "O Analytics и Attribution",
+            "name": "Google Analytics 4",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O03",
+            "category": "O Analytics и Attribution",
+            "name": "PageSpeed Insights",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O04",
+            "category": "O Analytics и Attribution",
+            "name": "DataForSEO",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O05",
+            "category": "O Analytics и Attribution",
+            "name": "Backlink data",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O06",
+            "category": "O Analytics и Attribution",
+            "name": "AI Monitoring",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O07",
+            "category": "O Analytics и Attribution",
+            "name": "CRM attribution",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O08",
+            "category": "O Analytics и Attribution",
+            "name": "Revenue attribution",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O09",
+            "category": "O Analytics и Attribution",
+            "name": "Conversion tracking",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O10",
+            "category": "O Analytics и Attribution",
+            "name": "Traffic source classification",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O11",
+            "category": "O Analytics и Attribution",
+            "name": "Landing page performance",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O12",
+            "category": "O Analytics и Attribution",
+            "name": "Event tracking",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O13",
+            "category": "O Analytics и Attribution",
+            "name": "Revenue reporting",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O14",
+            "category": "O Analytics и Attribution",
+            "name": "Historical comparisons",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O15",
+            "category": "O Analytics и Attribution",
+            "name": "Data freshness",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O16",
+            "category": "O Analytics и Attribution",
+            "name": "Data reliability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O17",
+            "category": "O Analytics и Attribution",
+            "name": "API data availability",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "O18",
+            "category": "O Analytics и Attribution",
+            "name": "Missing data handling",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P01",
+            "category": "P Growth Opportunities",
+            "name": "High Impressions / Low CTR",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P02",
+            "category": "P Growth Opportunities",
+            "name": "Keywords ranking 4–20",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P03",
+            "category": "P Growth Opportunities",
+            "name": "High Traffic / Low Conversion",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P04",
+            "category": "P Growth Opportunities",
+            "name": "Low Keyword Coverage",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P05",
+            "category": "P Growth Opportunities",
+            "name": "Declining Content",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P06",
+            "category": "P Growth Opportunities",
+            "name": "Competitor Content Gaps",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P07",
+            "category": "P Growth Opportunities",
+            "name": "Keyword Cannibalization",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P08",
+            "category": "P Growth Opportunities",
+            "name": "Weak Internal Linking",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P09",
+            "category": "P Growth Opportunities",
+            "name": "Low Commercial Intent Traffic",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P10",
+            "category": "P Growth Opportunities",
+            "name": "AI Citation Opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P11",
+            "category": "P Growth Opportunities",
+            "name": "Indexation Blockers",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P12",
+            "category": "P Growth Opportunities",
+            "name": "High Revenue / CRO Opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P13",
+            "category": "P Growth Opportunities",
+            "name": "Missing Topic Clusters",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P14",
+            "category": "P Growth Opportunities",
+            "name": "Underperforming Landing Pages",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P15",
+            "category": "P Growth Opportunities",
+            "name": "High-Value Keyword Opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P16",
+            "category": "P Growth Opportunities",
+            "name": "Content Refresh Opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P17",
+            "category": "P Growth Opportunities",
+            "name": "SERP Feature Opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P18",
+            "category": "P Growth Opportunities",
+            "name": "Mobile UX Improvements",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P19",
+            "category": "P Growth Opportunities",
+            "name": "Conversion Funnel Improvements",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        },
+        {
+            "id": "P20",
+            "category": "P Growth Opportunities",
+            "name": "Competitor Weakness Opportunities",
+            "implementation_state": "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS",
+            "measurement_sources": [],
+            "runtime_tested": false,
+            "ui_tested": false,
+            "certified": false,
+            "next_action": "Design evidence source and implement factor-specific measurement"
+        }
+    ],
+    "services": [
+        {
+            "id": "page_seo",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "technical_seo",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "metadata",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "content",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "keyword_recommendations",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "gsc_queries",
+            "offline_state": "NEEDS_CONNECTION_OR_IMPLEMENTATION",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Implement local processor where possible; otherwise await verified connection"
+        },
+        {
+            "id": "rank_tracking",
+            "offline_state": "BOUND_FIXTURE_ONLY",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Replace bounded fixture dependence with verified provider integration after API gate"
+        },
+        {
+            "id": "competitor_analysis",
+            "offline_state": "BOUND_FIXTURE_ONLY",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Replace bounded fixture dependence with verified provider integration after API gate"
+        },
+        {
+            "id": "content_gaps",
+            "offline_state": "LOCAL_EVIDENCE_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "search_intent",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "ai_page_analysis",
+            "offline_state": "NEEDS_CONNECTION_OR_IMPLEMENTATION",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Implement local processor where possible; otherwise await verified connection"
+        },
+        {
+            "id": "geo_readiness",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "ai_mentions",
+            "offline_state": "NEEDS_CONNECTION_OR_IMPLEMENTATION",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Implement local processor where possible; otherwise await verified connection"
+        },
+        {
+            "id": "pagespeed",
+            "offline_state": "BOUND_FIXTURE_ONLY",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Replace bounded fixture dependence with verified provider integration after API gate"
+        },
+        {
+            "id": "mobile",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "schema",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "images",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "internal_links",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "broken_links",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "indexability",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "robots_sitemap",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "backlinks",
+            "offline_state": "BOUND_FIXTURE_ONLY",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Replace bounded fixture dependence with verified provider integration after API gate"
+        },
+        {
+            "id": "gsc",
+            "offline_state": "NEEDS_CONNECTION_OR_IMPLEMENTATION",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Implement local processor where possible; otherwise await verified connection"
+        },
+        {
+            "id": "ga4",
+            "offline_state": "NEEDS_CONNECTION_OR_IMPLEMENTATION",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Implement local processor where possible; otherwise await verified connection"
+        },
+        {
+            "id": "ctr_opportunities",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "ranking_opportunities",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "conversion_opportunities",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "decline_detection",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "growth_opportunities",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "action_plan",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "fix_verification",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "post_fix_impact",
+            "offline_state": "LOCAL_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "history",
+            "offline_state": "NEEDS_CONNECTION_OR_IMPLEMENTATION",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Implement local processor where possible; otherwise await verified connection"
+        },
+        {
+            "id": "monitoring",
+            "offline_state": "LOCAL_EVIDENCE_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        },
+        {
+            "id": "reports",
+            "offline_state": "LOCAL_EVIDENCE_PROCESSOR",
+            "live_verified": false,
+            "end_to_end_tested": false,
+            "launch_ready": false,
+            "next_action": "Test input → calculation → report → UI with realistic fixtures"
+        }
+    ]
+}

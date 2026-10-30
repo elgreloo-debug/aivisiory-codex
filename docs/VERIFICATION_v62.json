@@ -1,0 +1,7 @@
+{
+  "php_lint_passed": 72,
+  "test_scripts_passed": 21,
+  "test_scripts_failed": [],
+  "live_google_tested": false,
+  "live_mysql_tested": false
+}

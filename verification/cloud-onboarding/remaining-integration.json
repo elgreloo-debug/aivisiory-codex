@@ -1,0 +1,18 @@
+[
+  {
+    "name": "project_comparison_store_v481.py",
+    "exit_code": 77
+  },
+  {
+    "name": "project_comparison_http_v483.py",
+    "exit_code": 0
+  },
+  {
+    "name": "platform_admin_http_v486.py",
+    "exit_code": 1
+  },
+  {
+    "name": "customer_settings_report_http_v486.py",
+    "exit_code": 0
+  }
+]

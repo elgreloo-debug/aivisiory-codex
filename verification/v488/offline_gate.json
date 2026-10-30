@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "blocking_reason": null,
+  "php_binary": "/usr/bin/php",
+  "suites": [
+    {
+      "command": "php tests/test_business_boundary_v448.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS v448 business boundary assertions=32\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_graph_input_contract_v447.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS v447 graph input contract: 15 assertions\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_offline_adversarial_v446.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS v446 adversarial factor, graph, and ACL contracts: 51 assertions\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_offline_security_recommendations_v445.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS v445 recommendations and ACL source contracts: 38 assertions\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_offline_factor_chain_v441.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS v441 offline evidence scenarios: 7; assertions=78\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_autonomous_finance_regression_v437.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS autonomous finance regression v437: 17 assertions\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_autonomous_security_finance_v438.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS autonomous security finance v438: 22 assertions\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_wallet_adversarial_v418.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS adversarial wallet audit v418\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_factor_matrix_integrity_v410.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 tests/test_factor_gap_triage_v440.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "",
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n"
+    },
+    {
+      "command": "php tests/test_service_pipeline_v422.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "{\n    \"services\": 35,\n    \"pipeline_validated\": 35,\n    \"positive_pass\": 35,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 0,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_wallet_topup_v453.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS wallet unit checks=37\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/route_registry_truth_v452.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS route registry truth v452: 21 localized page renders plus registration/blog/admin/FAQ route wiring\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/public_documentroot_routes_v120.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "v120 public DocumentRoot route parity OK: 85 routes\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/clean_app_routes_v119.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "v119 clean app route contract OK: 85 routes\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/route_alignment_v43.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS: 48 localized service URLs; unknown routes rejected; admin/customer boundaries retained\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/platform_price_drafts_v123.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PriceDrafts offline tests passed\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/wallet_integrity_v144.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS: 5 wallet integrity fixtures\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/wallet_integrity_hardening_v145.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS: 7 wallet integrity hardening fixtures\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_wallet_event_shapes_v420.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS wallet ledger malformed event shape cases: 7\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/test_wallet_audit_cast_guard_v443.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS wallet cast guard v443: 15 assertions\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/api_tables_contract_v488.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS API tables v488 security/route contracts\n",
+      "stderr": ""
+    },
+    {
+      "command": "php tests/sql_pager_v488.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS SqlPager v488 assertions=12\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 tests/api_tables_http_v488.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "stdout": "PASS api tables unauthenticated HTTP checks=3\n",
+      "stderr": ""
+    },
+    {
+      "command": "service_pipeline_v422",
+      "exit_code": 0,
+      "status": "PASS",
+      "stderr": ""
+    }
+  ],
+  "php_lint_files": 299,
+  "php_lint_errors": [],
+  "scope": "Current-run evidence only; BLOCKED is not a test pass."
+}

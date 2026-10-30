@@ -1,0 +1,165 @@
+{
+  "audit": "AIVisiory full audit v469",
+  "date": "2026-10-28",
+  "production_decision": "NOT_READY_FOR_CLIENTS",
+  "prompts": {
+    "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "docs/FINAL_MASTER_PROMPT_2026-10-28_SOURCE.txt": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84"
+  },
+  "runtime": {
+    "php": "8.3.6",
+    "extensions": {
+      "dom": true,
+      "mbstring": true,
+      "pdo_sqlite": true
+    },
+    "mysql_client_server_binary": "8.0.46; daemon start blocked by sandbox socket permission",
+    "apache": "2.4.58; config syntax passed; worker startup blocked by setgid sandbox restriction",
+    "browser": "Chromium/Playwright unavailable",
+    "phpmyadmin": "not available in current test environment"
+  },
+  "tests": {
+    "php": {
+      "PASS": 386,
+      "PARTIAL": 1,
+      "SKIP": 0,
+      "ENV_BLOCKED": 0,
+      "FAIL": 0
+    },
+    "offline_gate": "PASS",
+    "offline_suites": 22,
+    "php_lint_files": 275,
+    "php_lint_errors": [],
+    "public_http": {
+      "passed": 9,
+      "failed": 0
+    },
+    "api_auth": {
+      "passed": 5,
+      "failed": 0
+    },
+    "api_boundary": {
+      "passed": 8,
+      "failed": 0
+    },
+    "security_http": {
+      "passed": 3,
+      "failed": 0,
+      "scope": "REAL_HTTP_UNAUTHENTICATED_ONLY"
+    },
+    "service_fixture_pipeline": {
+      "services": 35,
+      "pipeline_validated": 35,
+      "positive_pass": 35,
+      "positive_uncovered": 0,
+      "positive_failed": 0,
+      "positive_blocked_env": 0,
+      "negative_pass": 35,
+      "negative_failed": 0,
+      "oversize_pass": 35,
+      "oversize_failed": 0
+    },
+    "release_static_gates": {
+      "passed": 20,
+      "failed": 0,
+      "total": 20,
+      "php_extensions": {
+        "dom": true,
+        "mbstring": true,
+        "pdo_mysql": true
+      },
+      "database_integration": "NOT_TESTED",
+      "browser_integration": "NOT_TESTED",
+      "external_api_integration": "NOT_TESTED",
+      "pdf_export_integration": "NOT_TESTED"
+    }
+  },
+  "migrations": {
+    "static_status": "PASS",
+    "files": 35,
+    "sql_statements": 63,
+    "tables": 59,
+    "foreign_keys": 56,
+    "gaps": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "database_execution": "NOT_TESTED"
+  },
+  "services": {
+    "total": 35,
+    "fixture_positive_pass": 35,
+    "negative_pass": 35,
+    "oversize_pass": 35,
+    "mysql_save_read": "NOT_TESTED_CURRENT_RUN",
+    "browser_render": "BLOCKED",
+    "recheck": "BLOCKED",
+    "historical_mariadb_evidence": "historical only; not current Oracle MySQL evidence"
+  },
+  "factors": {
+    "total": 349,
+    "unique": 349,
+    "certified": 0,
+    "blocked": 349,
+    "catalog_integrity": "PASS"
+  },
+  "routes": {
+    "inventory_rows": 63,
+    "current_route_specific_http_or_browser_acceptance": "limited; see route matrix and scope"
+  },
+  "cleanup": {
+    "removed": [
+      "scripts/__pycache__/factor_gap_triage_v440.cpython-312.pyc"
+    ],
+    "remaining_generated_cache_dirs": 0,
+    "archives_backups_database_files_found": 0,
+    "historical_evidence_preserved": true
+  },
+  "launch_readiness": {
+    "decision": "NOT_READY",
+    "blocked_count": 7,
+    "blocked_checks": [
+      {
+        "id": "services_verified_ready",
+        "detail": "35 services not marked ready; registry status alone is not sufficient for production approval"
+      },
+      {
+        "id": "mysql_e2e_evidence",
+        "detail": "No verified MySQL end-to-end run recorded for this build"
+      },
+      {
+        "id": "provider_live_evidence",
+        "detail": "No verified sandbox/live Groq, Claude, DataForSEO, Google and PayPal end-to-end evidence"
+      },
+      {
+        "id": "browser_e2e_evidence",
+        "detail": "No verified mobile/desktop browser journey evidence"
+      },
+      {
+        "id": "security_review_evidence",
+        "detail": "Production penetration/security and secrets/config review not signed off"
+      },
+      {
+        "id": "finance_reconciliation_evidence",
+        "detail": "Wallet and PayPal idempotency/reconciliation not verified end-to-end"
+      },
+      {
+        "id": "legal_operations_evidence",
+        "detail": "Legal, support, backups, incident recovery and monitoring sign-off pending"
+      }
+    ]
+  },
+  "financial": {
+    "wallet_logic_tested_offline": "PARTIAL; logic and ledger invariant tests only",
+    "full_mysql_lifecycle": "NOT_TESTED",
+    "measured_unit_cost": "NOT_TESTED",
+    "target_margin_70_percent": "NOT_VERIFIED",
+    "minimum_topup_usd": 10,
+    "live_payments": "DEFERRED"
+  },
+  "external_integrations": "DEFERRED pending separate authorization"
+}

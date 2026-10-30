@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-27",
+  "base": "v436 test fix",
+  "environment": {
+    "php": "PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)",
+    "extensions": [
+      "[PHP Modules]",
+      "calendar",
+      "Core",
+      "ctype",
+      "date",
+      "exif",
+      "FFI",
+      "fileinfo",
+      "filter",
+      "ftp",
+      "gettext",
+      "hash",
+      "iconv",
+      "json",
+      "libxml",
+      "openssl",
+      "pcntl",
+      "pcre",
+      "PDO",
+      "Phar",
+      "posix",
+      "random",
+      "readline",
+      "Reflection",
+      "session",
+      "shmop",
+      "sockets",
+      "sodium",
+      "SPL",
+      "standard",
+      "sysvmsg",
+      "sysvsem",
+      "sysvshm",
+      "tokenizer",
+      "Zend OPcache",
+      "zlib",
+      "",
+      "[Zend Modules]",
+      "Zend OPcache",
+      ""
+    ]
+  },
+  "selected_tests": [
+    {
+      "test": "all_35_service_paths_v230.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "tail": "    \"schema\",\n        \"images\",\n        \"internal_links\",\n        \"broken_links\",\n        \"indexability\",\n        \"robots_sitemap\",\n        \"gsc\",\n        \"ga4\",\n        \"ctr_opportunities\",\n        \"ranking_opportunities\",\n        \"conversion_opportunities\",\n        \"decline_detection\",\n        \"growth_opportunities\",\n        \"action_plan\",\n        \"fix_verification\",\n        \"post_fix_impact\",\n        \"history\",\n        \"monitoring\",\n        \"reports\"\n    ],\n    \"functional_e2e_verified\": 0\n}\n"
+    },
+    {
+      "test": "service_contract_validator_v149.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "tail": "{\n    \"status\": \"PASS\",\n    \"contracts\": 35,\n    \"checks\": 175,\n    \"live_api_calls\": 0,\n    \"customer_charges\": 0\n}\n"
+    },
+    {
+      "test": "service_inventory_v151.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "tail": "PASS 35/35 registry and evidence references; zero unsupported readiness claims\n"
+    },
+    {
+      "test": "test_service_pipeline_v422.php",
+      "exit_code": 0,
+      "status": "PASS",
+      "tail": "{\n    \"services\": 35,\n    \"pipeline_validated\": 18,\n    \"positive_pass\": 18,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 17,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n"
+    },
+    {
+      "test": "service_semantics_v278.php",
+      "exit_code": 255,
+      "status": "BLOCKED_ENV",
+      "tail": "php:31\nStack trace:\n#0 /mnt/data/aivisiory_work_v436/AIVisiory/src/Services/LocalPageBundle.php(11): AIVisiory\\Services\\LocalPageAnalyzer::run()\n#1 /mnt/data/aivisiory_work_v436/AIVisiory/src/ServiceWorkbench/Executor.php(13): AIVisiory\\Services\\LocalPageBundle::run()\n#2 /mnt/data/aivisiory_work_v436/AIVisiory/tests/service_semantics_v278.php(9): AIVisiory\\ServiceWorkbench\\Executor::run()\n#3 {main}\n  thrown in /mnt/data/aivisiory_work_v436/AIVisiory/src/Services/LocalPageAnalyzer.php on line 31\n"
+    }
+  ],
+  "notes": [
+    "35 contracts and negative/oversize tests pass, but not all 35 end-to-end functional executions",
+    "DOM/mbstring absent; apt package installation timed out; no external API used",
+    "No production code changes made; do not claim defects fixed"
+  ]
+}

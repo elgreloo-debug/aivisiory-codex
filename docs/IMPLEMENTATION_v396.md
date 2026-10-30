@@ -1,0 +1,6 @@
+# v396 — protected keyword orchestration and site link graph
+
+- `ProjectScopedKeywordReport` resolves every target URL through `ProjectTextSnapshotRepository::load`, which checks active tenant/project membership and URL ownership in SQL. Caller supplies only keyword targets; B26 and B27 evidence is attached through `CrossPageFactorIntegration` with no ranking claims. Competitor snapshots remain user-supplied and unverified; the protected entrypoint is a backend service, not an exposed HTTP route.
+- `SiteInternalLinkGraph` builds a bounded, deterministic directed graph of supplied absolute URLs, counts unique incoming/outgoing links, and identifies zero-incoming and zero-outgoing nodes *within the supplied subset*. Added optional `OfflineServiceGateway::evaluateSiteInternalLinks` operation.
+- MySQL/PDO driver and browser/DOM integration unavailable in this environment. SQL ownership and end-to-end HTTP routes are not integration tested; no production readiness claim.
+- Future work: wire authorized HTTP controller to `ProjectScopedKeywordReport`; save trusted link snapshots, load them via ACL-scoped SQL, attach graph evidence to E01 with appropriate limitations; continue 35-service execution audit.

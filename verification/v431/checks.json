@@ -1,0 +1,31 @@
+{
+  "version": "v431",
+  "checks": {
+    "guard": {
+      "status": "PASS",
+      "exit_code": 0,
+      "tail": "PASS factor evidence guard v431 (8 cases)\n"
+    },
+    "regression": {
+      "status": "PASS",
+      "exit_code": 0,
+      "tail": "{\n    \"passed\": 20,\n    \"failed\": 0,\n    \"total\": 20,\n    \"php_extensions\": {\n        \"dom\": false,\n        \"mbstring\": false,\n        \"pdo_mysql\": false\n    },\n    \"database_integration\": \"NOT_TESTED\",\n    \"browser_integration\": \"NOT_TESTED\",\n    \"external_api_integration\": \"NOT_TESTED\",\n    \"pdf_export_integration\": \"NOT_TESTED\"\n}\n"
+    },
+    "pipeline": {
+      "status": "PASS",
+      "exit_code": 0,
+      "tail": "{\n    \"services\": 35,\n    \"pipeline_validated\": 18,\n    \"positive_pass\": 18,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 17,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n"
+    },
+    "factor_matrix": {
+      "status": "PASS",
+      "exit_code": 0,
+      "tail": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410\n"
+    },
+    "php_lint": {
+      "status": "PASS",
+      "count": 674,
+      "errors": []
+    }
+  },
+  "production_ready": false
+}

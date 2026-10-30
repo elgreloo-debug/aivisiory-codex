@@ -1,0 +1,11 @@
+# Установка/восстановление v513
+
+Рекомендуемый воспроизводимый локальный стенд: infra/compose.cloud.yml и bash scripts/cloud_dev_v513.sh. Полная последовательность install/up/test/browser-install/browser дана в README. TLS и apt signatures/checksums не отключаются; при session proxy Docker build получает доверенный CA как BuildKit secret. Для обычной машины задайте CLOUD_CA_BUNDLE при необходимости. Browser tooling (Chromium/Selenium/Python) не является новым product framework.
+
+В XAMPP: PHP 8.x с DOM, mbstring, PDO MySQL, curl, zip и libxml; Apache DocumentRoot public с infra/apache-test.conf-equivalent Alias /aivisiory/, mod_rewrite/headers и AllowOverride. БД должна быть фактически MySQL 8.x, не MariaDB; проверить SELECT VERSION(), @@version_comment и PDO driver. phpMyAdmin — только интерфейс. Production root-domain/base-path и TLS требуют отдельной приёмки.
+
+DSN/user/password брать из своего безопасного окружения по config/account.example.env, не копировать raw test values. Только отдельная aivisiory_integration_test; миграции --plan, --apply, повтор --apply, --status. SQL 033–038 не создавать. Инициализация cloud создаёт случайные local test credentials в .local/cloud-test.env; каталог исключён из Git/ZIP/build context. Не переиспользовать их в production.
+
+Процессы не сохраняются в snapshot: каждый раз выполнять up. down сохраняет named volume. Не удалять volume по умолчанию. Если нужна чистая база для проверки, tests/integration/schema_audit_v513.php и pdo_restore_v453.php отказываются при существующей target schema и создают/удаляют только отдельную aivisiory_integration_restore_test. Для ручного reset основной disposable БД сначала убедиться в exact DSN, остановить только свой стек, сохранить нужное и удалить только его test volume; никаких production DSN. При частичном MySQL DDL inspect/repair или restore проверенной резервной копии; не повторять destructive DDL вслепую и не помечать неуспешную migration выполненной.
+
+Worker/cron остаются операторской настройкой: scripts/run_offline_queue.php, run_offline_job.php, service_monitor_worker_v276.php должны запускаться только с корректными scope/budget/DB permissions. Автоматический коммерческий dispatch не включать. Реальный backup/monitoring/recovery/rollback runbook ещё требует production-like приёмки.

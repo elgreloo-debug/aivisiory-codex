@@ -1,0 +1,18 @@
+{
+  "version": 93,
+  "php_lint_files": 132,
+  "php_lint_errors": 0,
+  "new_tests_passed": 2,
+  "javascript_syntax_checked": 5,
+  "live_mysql_tested": false,
+  "live_google_tested": false,
+  "known_gaps": [
+    "Real OAuth/GSC/MySQL testing",
+    "EN/UA translations of new UI",
+    "Full 35-service integration",
+    "Financial and admin launch gates"
+  ],
+  "full_php_test_suite_passed": 50,
+  "full_php_test_suite_failed": 0,
+  "legacy_static_test_expectations_updated_to_v91_refresh_CAS": true
+}

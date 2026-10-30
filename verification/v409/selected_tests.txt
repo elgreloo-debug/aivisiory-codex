@@ -1,0 +1,4 @@
+PASS factor-support algorithms v409
+PASS content gap evaluator v334
+PASS: trusted snapshot write guards and offline keyword-overlap evaluator; MySQL not tested
+PASS v399 graph depth, components, lexical gap, declared intent

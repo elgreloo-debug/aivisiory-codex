@@ -1,0 +1,98 @@
+[
+  {
+    "name": "db_version.log",
+    "exit_code": 0
+  },
+  {
+    "name": "migrations.log",
+    "exit_code": 0
+  },
+  {
+    "name": "migrations_repeat.log",
+    "exit_code": 0
+  },
+  {
+    "name": "mysql_smoke.log",
+    "exit_code": 0
+  },
+  {
+    "name": "mysql_wallet_tenant.log",
+    "exit_code": 0
+  },
+  {
+    "name": "regression_db.log",
+    "exit_code": 0
+  },
+  {
+    "name": "wallet_mysql_v142.log",
+    "exit_code": 0
+  },
+  {
+    "name": "wallet_reconciliation_mysql_v143.log",
+    "exit_code": 0
+  },
+  {
+    "name": "login_concurrency_v268.log",
+    "exit_code": 0
+  },
+  {
+    "name": "wallet_concurrency_v268.log",
+    "exit_code": 0
+  },
+  {
+    "name": "local_workflow_v270.log",
+    "exit_code": 0
+  },
+  {
+    "name": "service_workflow_v276.log",
+    "exit_code": 0
+  },
+  {
+    "name": "account_http_v269.log",
+    "exit_code": 0
+  },
+  {
+    "name": "http_auth_v268.log",
+    "exit_code": 0
+  },
+  {
+    "name": "regression_v268.log",
+    "exit_code": 0
+  },
+  {
+    "name": "queue_db_create.log",
+    "exit_code": 0
+  },
+  {
+    "name": "seo_queue_mysql_v81.log",
+    "exit_code": 0
+  },
+  {
+    "name": "upgrade_db_create.log",
+    "exit_code": 0
+  },
+  {
+    "name": "account_upgrade_v269.log",
+    "exit_code": 0
+  },
+  {
+    "name": "local_upgrade_v270.log",
+    "exit_code": 0
+  },
+  {
+    "name": "network_upgrade_v274.log",
+    "exit_code": 0
+  },
+  {
+    "name": "page_set_upgrade_v275.log",
+    "exit_code": 0
+  },
+  {
+    "name": "service_upgrade_v276.log",
+    "exit_code": 0
+  },
+  {
+    "name": "http_capture_v274.log",
+    "exit_code": 0
+  }
+]

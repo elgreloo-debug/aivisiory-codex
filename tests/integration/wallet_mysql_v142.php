@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+/** Destructive only to its own freshly created test user. Requires a disposable MySQL schema with sql/005_wallet_ledger.sql applied. */
+require_once __DIR__.'/../../src/Finance/WalletReservationRepository.php';
+use AIVisiory\Finance\WalletReservationRepository as Wallet;
+function check142(bool $ok,string $message):void {if(!$ok)throw new RuntimeException($message);}
+$dsn=getenv('AIV_TEST_MYSQL_DSN');$user=getenv('AIV_TEST_MYSQL_USER');$pass=getenv('AIV_TEST_MYSQL_PASSWORD');
+if(!$dsn){fwrite(STDERR,"SKIP: set AIV_TEST_MYSQL_DSN for disposable MySQL integration database\n");exit(77);}
+if(!str_starts_with($dsn,'mysql:'))throw new RuntimeException('MySQL DSN required');
+$db=new PDO($dsn,$user?:'', $pass?:'', [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
+check142($db->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql','MySQL required');
+$uid=random_int(100000000,2000000000);$key='v142:'.bin2hex(random_bytes(16));$snap=['currency'=>'USD','service_id'=>'seo_audit','client_price_cents'=>1000,'price_status'=>'ESTIMATE_VERIFIED_INPUTS'];
+$wid=null;
+try {
+ $db->prepare('INSERT INTO wallet_accounts(user_id,currency,available_cents,reserved_cents) VALUES(?,?,?,0)')->execute([$uid,'USD',5000]);
+ $wid=(int)$db->lastInsertId();
+ $a=Wallet::reserve($db,$uid,'seo_audit',$key,1000,$snap);$b=Wallet::reserve($db,$uid,'seo_audit',$key,1000,$snap);
+ check142(!$a['replayed']&&$b['replayed']&&$a['operation_id']===$b['operation_id'],'reserve replay must be stable');
+ try {Wallet::reserve($db,$uid,'seo_audit',$key,999,array_replace($snap,['client_price_cents'=>999]));throw new RuntimeException('conflicting idempotency accepted');}catch(DomainException $e){check142($e->getMessage()==='IDEMPOTENCY_CONFLICT','wrong replay error');}
+ $op=$a['operation_id'];Wallet::start($db,$uid,$op);
+ try {Wallet::start($db,$uid,$op);throw new RuntimeException('duplicate dispatch accepted');}catch(DomainException $e){check142($e->getMessage()==='OPERATION_NOT_DISPATCHABLE','wrong duplicate dispatch error');}
+ try {Wallet::settle($db,$uid,$op,1001);throw new RuntimeException('overcharge accepted');}catch(DomainException $e){check142($e->getMessage()==='CHARGE_EXCEEDS_RESERVATION','wrong overcharge error');}
+ $c=Wallet::settle($db,$uid,$op,600);$d=Wallet::settle($db,$uid,$op,600);check142(!$c['replayed']&&$d['replayed'],'settle replay');
+ try {Wallet::settle($db,$uid,$op,700);throw new RuntimeException('different repeat charge accepted');}catch(DomainException $e){check142($e->getMessage()==='SETTLEMENT_REPLAY_CONFLICT','wrong settlement replay error');}
+ $row=$db->query('SELECT available_cents,reserved_cents FROM wallet_accounts WHERE id='.$wid)->fetch(PDO::FETCH_ASSOC);
+ check142((int)$row['available_cents']===4400&&(int)$row['reserved_cents']===0,'wallet invariant');
+ $ledger=$db->query('SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id='.$wid)->fetchColumn();check142((int)$ledger===2,'exactly one reserve and settle ledger event');
+ $key2='v142:'.bin2hex(random_bytes(16));$r=Wallet::reserve($db,$uid,'seo_audit',$key2,1000,$snap);Wallet::cancel($db,$uid,$r['operation_id']);$again=Wallet::cancel($db,$uid,$r['operation_id']);check142($again['replayed'],'cancel replay');
+ $row=$db->query('SELECT available_cents,reserved_cents FROM wallet_accounts WHERE id='.$wid)->fetch(PDO::FETCH_ASSOC);check142((int)$row['available_cents']===4400&&(int)$row['reserved_cents']===0,'cancel balance invariant');
+ echo "PASS: MySQL wallet reserve, replay, conflicts, dispatch claim, settle, overcharge, ledger, cancel\n";
+}finally{
+ if($wid!==null){
+ $db->prepare('DELETE FROM wallet_reconciliation_audit WHERE wallet_id=?')->execute([$wid]);
+ $db->prepare('DELETE FROM wallet_ledger WHERE wallet_id=?')->execute([$wid]);$db->prepare('DELETE FROM billable_operations WHERE wallet_id=?')->execute([$wid]);$db->prepare('DELETE FROM wallet_accounts WHERE id=?')->execute([$wid]);
+ }
+}

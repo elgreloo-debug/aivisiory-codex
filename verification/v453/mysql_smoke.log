@@ -1,0 +1,12 @@
+{
+    "version": "v177",
+    "status": "PASS",
+    "checks": [
+        "MYSQL_VENDOR_VERIFIED",
+        "MIGRATION_TABLES_PRESENT",
+        "REGISTRATION_PROJECT_URL_RECOMMENDATION_WRITE_READ",
+        "TENANT_SCOPED_READ",
+        "ROLLBACK_COMPLETE"
+    ],
+    "server_version": "10.11.14-MariaDB-0ubuntu0.24.04.1"
+}

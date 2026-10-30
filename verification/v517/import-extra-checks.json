@@ -1,0 +1,20 @@
+{
+  "command": [
+    "php",
+    "tests/csv_formats_v517.php"
+  ],
+  "exit_code": 0,
+  "cases": [
+    "BOM/semicolon/tab/quotes",
+    "1000 rows exact1000 clicks/2000 impressions",
+    "1001 rows rejected",
+    "duplicate row rejected",
+    "invalid calendar date rejected",
+    "JPY7=7 minor units",
+    "USD1.25=125",
+    "KWD1.234=1234",
+    "complete Europe/Kyiv context comparable",
+    "invalid timezone rejected"
+  ],
+  "source": "Synthetic schema fixtures; real anonymized exports still required"
+}

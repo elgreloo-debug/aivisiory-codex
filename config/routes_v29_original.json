@@ -1,0 +1,74 @@
+[
+  {
+    "id": "home",
+    "path": "/{lang}/",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "PublicHome",
+    "seo": true
+  },
+  {
+    "id": "features",
+    "path": "/{lang}/features",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureIndex",
+    "seo": true
+  },
+  {
+    "id": "competitor",
+    "path": "/{lang}/features/competitor-analysis",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "blog",
+    "path": "/{lang}/blog",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "BlogIndex",
+    "seo": true
+  },
+  {
+    "id": "pricing",
+    "path": "/{lang}/pricing",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "Pricing",
+    "seo": true
+  },
+  {
+    "id": "login",
+    "path": "/login.php",
+    "zone": "auth",
+    "permission": "anonymous",
+    "controller": "Login",
+    "seo": false
+  },
+  {
+    "id": "dashboard",
+    "path": "/dashboard",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "Dashboard",
+    "seo": false
+  },
+  {
+    "id": "impact",
+    "path": "/api/impact.php",
+    "zone": "customer",
+    "permission": "customer_project_page",
+    "controller": "ImpactEndpoint",
+    "seo": false
+  },
+  {
+    "id": "admin",
+    "path": "/admin",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "AdminDashboard",
+    "seo": false
+  }
+]

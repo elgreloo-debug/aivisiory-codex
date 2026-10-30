@@ -1,0 +1,623 @@
+[
+  {
+    "id": "page_seo",
+    "title_ru": "SEO-анализ страницы",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "page_report",
+    "sources": [
+      "local",
+      "providers"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Page analysis",
+    "title_uk": "Аналіз сторінки"
+  },
+  {
+    "id": "technical_seo",
+    "title_ru": "Технический SEO",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "technical_findings",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Technical SEO",
+    "title_uk": "Технічне SEO"
+  },
+  {
+    "id": "metadata",
+    "title_ru": "Мета-теги и сниппеты",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "metadata_findings",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Metadata",
+    "title_uk": "Мета-теги"
+  },
+  {
+    "id": "content",
+    "title_ru": "Анализ контента",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "content_findings",
+    "sources": [
+      "local",
+      "ai"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Content analysis",
+    "title_uk": "Аналіз контенту"
+  },
+  {
+    "id": "keyword_recommendations",
+    "title_ru": "Рекомендации по ключевым словам",
+    "inputs": [
+      "url",
+      "topic"
+    ],
+    "output_contract": "keyword_suggestions",
+    "sources": [
+      "gsc",
+      "dataforseo",
+      "ai"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "features": [
+      {
+        "id": "keyword_research",
+        "title_ru": "Исследование ключевых слов",
+        "title_en": "Keyword research",
+        "title_uk": "Дослідження ключових слів"
+      }
+    ],
+    "title_en": "Keyword recommendations",
+    "title_uk": "Рекомендації ключових слів"
+  },
+  {
+    "id": "gsc_queries",
+    "title_ru": "Текущие запросы Google",
+    "inputs": [
+      "url",
+      "oauth"
+    ],
+    "output_contract": "gsc_query_metrics",
+    "sources": [
+      "gsc"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Google search queries",
+    "title_uk": "Пошукові запити Google"
+  },
+  {
+    "id": "rank_tracking",
+    "title_ru": "Проверка позиций",
+    "inputs": [
+      "keyword",
+      "location"
+    ],
+    "output_contract": "rank_observations",
+    "sources": [
+      "dataforseo"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Rank tracking",
+    "title_uk": "Перевірка позицій"
+  },
+  {
+    "id": "competitor_analysis",
+    "title_ru": "Анализ конкурентов",
+    "inputs": [
+      "url",
+      "competitor_urls"
+    ],
+    "output_contract": "competitor_comparison",
+    "sources": [
+      "local",
+      "providers"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Competitor analysis",
+    "title_uk": "Аналіз конкурентів"
+  },
+  {
+    "id": "content_gaps",
+    "title_ru": "Контентные пробелы",
+    "inputs": [
+      "url",
+      "competitors"
+    ],
+    "output_contract": "gap_findings",
+    "sources": [
+      "local",
+      "ai"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Content gaps",
+    "title_uk": "Контентні прогалини"
+  },
+  {
+    "id": "search_intent",
+    "title_ru": "Поисковое намерение",
+    "inputs": [
+      "url",
+      "query"
+    ],
+    "output_contract": "intent_assessment",
+    "sources": [
+      "ai"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Search intent",
+    "title_uk": "Пошуковий намір"
+  },
+  {
+    "id": "ai_page_analysis",
+    "title_ru": "AI-анализ страницы",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "ai_recommendations",
+    "sources": [
+      "ai"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "features": [
+      {
+        "id": "seo_copilot",
+        "title_ru": "SEO Copilot",
+        "title_en": "SEO Copilot",
+        "title_uk": "SEO Copilot"
+      }
+    ],
+    "title_en": "AI page analysis",
+    "title_uk": "AI-аналіз сторінки"
+  },
+  {
+    "id": "geo_readiness",
+    "title_ru": "AI Visibility / GEO",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "readiness_report",
+    "sources": [
+      "local",
+      "ai"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "AI visibility readiness",
+    "title_uk": "Готовність до AI-пошуку"
+  },
+  {
+    "id": "ai_mentions",
+    "title_ru": "Мониторинг AI-упоминаний",
+    "inputs": [
+      "entity",
+      "prompts"
+    ],
+    "output_contract": "mention_evidence",
+    "sources": [
+      "provider"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "AI mentions",
+    "title_uk": "AI-згадки"
+  },
+  {
+    "id": "pagespeed",
+    "title_ru": "PageSpeed / CWV",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "performance_metrics",
+    "sources": [
+      "pagespeed"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "PageSpeed and CWV",
+    "title_uk": "PageSpeed та CWV"
+  },
+  {
+    "id": "mobile",
+    "title_ru": "Мобильная оптимизация",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "mobile_findings",
+    "sources": [
+      "pagespeed",
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Mobile observations",
+    "title_uk": "Мобільні спостереження"
+  },
+  {
+    "id": "schema",
+    "title_ru": "Schema.org",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "structured_data_findings",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Structured data",
+    "title_uk": "Структуровані дані"
+  },
+  {
+    "id": "images",
+    "title_ru": "Изображения",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "image_findings",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Images",
+    "title_uk": "Зображення"
+  },
+  {
+    "id": "internal_links",
+    "title_ru": "Внутренние ссылки",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "internal_link_findings",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "features": [
+      {
+        "id": "cannibalization",
+        "title_ru": "Каннибализация запросов",
+        "title_en": "Query cannibalization",
+        "title_uk": "Канібалізація запитів"
+      }
+    ],
+    "title_en": "Internal links",
+    "title_uk": "Внутрішні посилання"
+  },
+  {
+    "id": "broken_links",
+    "title_ru": "Битые ссылки и редиректы",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "link_health",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Broken links",
+    "title_uk": "Неробочі посилання"
+  },
+  {
+    "id": "indexability",
+    "title_ru": "Индексируемость",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "indexability_signals",
+    "sources": [
+      "local",
+      "gsc"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Indexability",
+    "title_uk": "Індексованість"
+  },
+  {
+    "id": "robots_sitemap",
+    "title_ru": "Robots и Sitemap",
+    "inputs": [
+      "url"
+    ],
+    "output_contract": "crawl_configuration",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Robots and sitemap",
+    "title_uk": "Robots та sitemap"
+  },
+  {
+    "id": "backlinks",
+    "title_ru": "Backlinks",
+    "inputs": [
+      "domain_or_url"
+    ],
+    "output_contract": "backlink_summary",
+    "sources": [
+      "provider"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Backlinks",
+    "title_uk": "Зворотні посилання"
+  },
+  {
+    "id": "gsc",
+    "title_ru": "Google Search Console",
+    "inputs": [
+      "oauth_property"
+    ],
+    "output_contract": "gsc_metrics",
+    "sources": [
+      "gsc"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Search Console",
+    "title_uk": "Search Console"
+  },
+  {
+    "id": "ga4",
+    "title_ru": "Google Analytics 4",
+    "inputs": [
+      "oauth_property"
+    ],
+    "output_contract": "ga4_metrics",
+    "sources": [
+      "ga4"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Google Analytics4",
+    "title_uk": "Google Analytics4"
+  },
+  {
+    "id": "ctr_opportunities",
+    "title_ru": "Возможности CTR",
+    "inputs": [
+      "gsc_metrics"
+    ],
+    "output_contract": "opportunities",
+    "sources": [
+      "gsc",
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "CTR opportunities",
+    "title_uk": "Можливості CTR"
+  },
+  {
+    "id": "ranking_opportunities",
+    "title_ru": "Возможности позиций",
+    "inputs": [
+      "gsc_metrics"
+    ],
+    "output_contract": "opportunities",
+    "sources": [
+      "gsc",
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Ranking opportunities",
+    "title_uk": "Можливості позицій"
+  },
+  {
+    "id": "conversion_opportunities",
+    "title_ru": "Трафик без результата",
+    "inputs": [
+      "gsc",
+      "ga4"
+    ],
+    "output_contract": "opportunities",
+    "sources": [
+      "gsc",
+      "ga4",
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Conversion opportunities",
+    "title_uk": "Можливості конверсії"
+  },
+  {
+    "id": "decline_detection",
+    "title_ru": "Обнаружение падений",
+    "inputs": [
+      "history"
+    ],
+    "output_contract": "alerts",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Decline detection",
+    "title_uk": "Виявлення падіння"
+  },
+  {
+    "id": "growth_opportunities",
+    "title_ru": "Новые возможности роста",
+    "inputs": [
+      "history",
+      "keywords"
+    ],
+    "output_contract": "opportunities",
+    "sources": [
+      "local",
+      "providers"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Growth opportunities",
+    "title_uk": "Можливості зростання"
+  },
+  {
+    "id": "action_plan",
+    "title_ru": "План рекомендаций",
+    "inputs": [
+      "findings"
+    ],
+    "output_contract": "prioritized_actions",
+    "sources": [
+      "local",
+      "ai"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Action plan",
+    "title_uk": "План дій"
+  },
+  {
+    "id": "fix_verification",
+    "title_ru": "Проверка исправлений",
+    "inputs": [
+      "url",
+      "baseline"
+    ],
+    "output_contract": "verified_fixes",
+    "sources": [
+      "local",
+      "providers"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Fix verification",
+    "title_uk": "Перевірка виправлень"
+  },
+  {
+    "id": "post_fix_impact",
+    "title_ru": "Результаты оптимизации",
+    "inputs": [
+      "baseline",
+      "gsc",
+      "ga4"
+    ],
+    "output_contract": "impact_comparison",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "features": [
+      {
+        "id": "revenue_attribution",
+        "title_ru": "Атрибуция дохода",
+        "title_en": "Revenue attribution",
+        "title_uk": "Атрибуція доходу"
+      }
+    ],
+    "title_en": "Post-fix impact",
+    "title_uk": "Результат оптимізації"
+  },
+  {
+    "id": "history",
+    "title_ru": "История анализов",
+    "inputs": [
+      "project"
+    ],
+    "output_contract": "analysis_history",
+    "sources": [
+      "local"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Analysis history",
+    "title_uk": "Історія аналізів"
+  },
+  {
+    "id": "monitoring",
+    "title_ru": "Мониторинг и уведомления",
+    "inputs": [
+      "rules"
+    ],
+    "output_contract": "notifications",
+    "sources": [
+      "local",
+      "smtp"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Monitoring",
+    "title_uk": "Моніторинг"
+  },
+  {
+    "id": "reports",
+    "title_ru": "Отчёты и PDF",
+    "inputs": [
+      "report_id"
+    ],
+    "output_contract": "pdf_report",
+    "sources": [
+      "php"
+    ],
+    "billing": "quote_required_if_paid",
+    "status": "planned",
+    "evidence": "source_and_timestamp_required",
+    "title_en": "Reports and PDF",
+    "title_uk": "Звіти та PDF"
+  }
+]

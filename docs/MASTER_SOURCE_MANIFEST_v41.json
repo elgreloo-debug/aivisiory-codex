@@ -1,0 +1,30 @@
+{
+  "base": {
+    "path": "/mnt/data/AIVisiory_v20/AIVisiory_MASTER_PROMPT_WORKING_v20.md",
+    "sha256": "52ba5a220be7a500ee1b5b2ed9f468f61039ad186f966bb45dc89ad226510429",
+    "bytes": 517409
+  },
+  "appendices": [
+    {
+      "path": "MASTER_PROMPT_ADDENDUM_v25.md",
+      "sha256": "3de6c70c50427567d48d7f35212bf945d427ac0907587cddde9773e86c0b90ec"
+    },
+    {
+      "path": "MASTER_PROMPT_ADDENDUM_v27.md",
+      "sha256": "8363aa05b10d40132b90585462637726fdcd6de9d0a6194c42d66b191df9b1e5"
+    },
+    {
+      "path": "MASTER_PROMPT_ADDENDUM_v29.md",
+      "sha256": "822b712c7875b190ff67cfc1dfc5803ac5a6d953cab7f2573f13ba86742ef474"
+    },
+    {
+      "path": "docs/MASTER_PROMPT_ADDENDUM_v32.md",
+      "sha256": "5195160ae12cf4a5d58c38ab5125832bbd3fbe1c165b8a3cfd8e5d05354048fa"
+    },
+    {
+      "path": "docs/MASTER_PROMPT_AMENDMENT_v30.md",
+      "sha256": "0c1d92bb595531692191d69ed01bb64a02200128bafcdc7c3de0d4032b237c5d"
+    }
+  ],
+  "rules": "v41 decisions override conflicting older statements; older documents retained for traceability"
+}

@@ -1,0 +1,9 @@
+{
+  "attempt": "scripts/run_mysql_test_stack.sh",
+  "exit_code": 77,
+  "status": "BLOCKED_ENV",
+  "reason": "Docker Compose v2 is required but Docker is not installed",
+  "database_changes": false,
+  "migrations_run": false,
+  "generated_secrets": false
+}

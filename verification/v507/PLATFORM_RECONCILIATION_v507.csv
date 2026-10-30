@@ -1,0 +1,7 @@
+﻿area,source_paths,static_state,runtime_state,limitation,status
+Cost model,config/cost_assumptions_v505.json; config/pricing.json; src/ServiceWorkbench/Executor.php,DEMO/NOT_BILLABLE in current workbench; cost not measured,No API dispatch or real charge,Customer estimates cannot represent actual provider cost yet,STATIC_NOT_ACCEPTED
+Fail-closed providers,config/provider_fail_closed_v505.json; src/Platform/Provider*; src/AI/,Existing controls vary by provider route,No live calls,Every disabled/error state still needs route/UI consumer tracing,STATIC_NOT_ACCEPTED
+Table ACL,config/table_api_acl_v505.json; public/api/tables.php,projects-only allowlist; tenant/user membership code candidate,No database request,Authenticated tenant isolation and other datasets not accepted,STATIC_NOT_ACCEPTED
+Imports and provenance,public/assets/js/service-workbench.js; src/ServiceWorkbench/Executor.php,USER_IMPORTED marker is client-provided and not an independent source assertion,service_runs source persisted,DEMO fixture provenance must be separated by trusted fixture path,STATIC_NOT_ACCEPTED
+Localization/accessibility,src/ServiceWorkbench/Text.php; public/assets/js/service-workbench.js,CSV period/provider-context messages added EN/RU/UA,Static labels only,Browser focus/live status/mobile and admin parity unverified,STATIC_NOT_ACCEPTED
+Setup/recovery,docs/LOCAL_MYSQL8_PHPMyAdmin_SETUP_v505_RU.md,Install/recovery instructions,No local XAMPP/MySQL run,Backup/restore/migration order remain unconfirmed on user's MySQL/phpMyAdmin,STATIC_NOT_ACCEPTED

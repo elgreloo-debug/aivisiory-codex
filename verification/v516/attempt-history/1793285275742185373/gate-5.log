@@ -1,0 +1,21 @@
+migration_apply 0
+migration_repeat 0
+migration_status 0
+wallet_unit 0
+wallet_sql 0
+race_setup 0
+race_verify 0
+pdo_restore 0
+wallet_http 0
+wallet_concurrency 0
+http_auth 0
+account_http 0
+service_workflow 1
+Traceback (most recent call last):
+  File "/var/www/html/scripts/integration_gate_v453.py", line 28, in <module>
+    for name,script in [('wallet_http','wallet_http_v453.py'),('wallet_concurrency','wallet_concurrency_v268.py'),('http_auth','http_auth_v268.py'),('account_http','account_http_v269.py'),('service_workflow','service_workflow_v278.py'),('project_comparison_store','project_comparison_store_v481.py'),('project_comparison_http','project_comparison_http_v483.py'),('platform_admin_http','platform_admin_http_v486.py'),('customer_settings_report_http','customer_settings_report_http_v486.py')]:run(name,['python3','tests/integration/'+script])
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/scripts/integration_gate_v453.py", line 14, in run
+    if p.returncode:raise RuntimeError('Failed '+name)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Failed service_workflow

@@ -1,0 +1,149 @@
+[
+  {
+    "file": "src/SessionGuard.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Security.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Db.php",
+    "pass_": true
+  },
+  {
+    "file": "src/LoginGuard.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Auth.php",
+    "pass_": true
+  },
+  {
+    "file": "src/ImpactEndpoint.php",
+    "pass_": true
+  },
+  {
+    "file": "src/ImpactCalculator.php",
+    "pass_": true
+  },
+  {
+    "file": "src/SafeUrlPolicy.php",
+    "pass_": true
+  },
+  {
+    "file": "src/ImpactDashboard.php",
+    "pass_": true
+  },
+  {
+    "file": "tests/architecture_v28.php",
+    "pass_": true
+  },
+  {
+    "file": "tests/integration_contract.php",
+    "pass_": true
+  },
+  {
+    "file": "tests/security_v27.php",
+    "pass_": true
+  },
+  {
+    "file": "tests/auth_contract.php",
+    "pass_": true
+  },
+  {
+    "file": "tests/routing_v29.php",
+    "pass_": true
+  },
+  {
+    "file": "public/logout.php",
+    "pass_": true
+  },
+  {
+    "file": "public/login.php",
+    "pass_": true
+  },
+  {
+    "file": "public/index.php",
+    "pass_": true
+  },
+  {
+    "file": "scripts/migrate.php",
+    "pass_": true
+  },
+  {
+    "file": "scripts/preflight.php",
+    "pass_": true
+  },
+  {
+    "file": "public/api/impact.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Pagination/SqlPager.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Routing/HttpKernel.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Routing/RouteResolver.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Locale/en.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Locale/ru.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Locale/Translator.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Locale/uk.php",
+    "pass_": true
+  },
+  {
+    "file": "src/Registry/Registry.php",
+    "pass_": true
+  },
+  {
+    "file": "tests/architecture_v28.php",
+    "pass_": true,
+    "tail": [
+      "ALL v28 CONTRACT TESTS PASSED"
+    ]
+  },
+  {
+    "file": "tests/auth_contract.php",
+    "pass_": true,
+    "tail": [
+      "PASS 13 auth/security contract checks"
+    ]
+  },
+  {
+    "file": "tests/integration_contract.php",
+    "pass_": true,
+    "tail": [
+      "PASS migration table impact_daily_metrics"
+    ]
+  },
+  {
+    "file": "tests/routing_v29.php",
+    "pass_": true,
+    "tail": [
+      "PASS client blocked for guest api_tables"
+    ]
+  },
+  {
+    "file": "tests/security_v27.php",
+    "pass_": true,
+    "tail": [
+      "PASS: 9 security checks (no database)"
+    ]
+  }
+]

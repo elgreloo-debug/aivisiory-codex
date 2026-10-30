@@ -1,0 +1,458 @@
+{
+  "source": "SYNTHETIC_TEST_INPUTS_NOT_PROVIDER_OBSERVATIONS",
+  "url": "https://example.org/page",
+  "inputs": {
+    "page_seo": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "technical_seo": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "metadata": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "content": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "geo_readiness": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "schema": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "images": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "internal_links": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "indexability": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "robots_sitemap": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>"
+    },
+    "fix_verification": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>",
+      "report_id": 1
+    },
+    "broken_links": {
+      "html": "<html lang=\"en\"><head><title>Page title</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Page</h1><a href=\"/missing\">Details</a><img src=\"x\"></body></html>",
+      "link_responses": [
+        {
+          "url": "https://example.org/missing",
+          "status": 404,
+          "observed_at": "2026-10-26T10:00:00Z"
+        }
+      ]
+    },
+    "gsc": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "rows": [
+        {
+          "date": "2026-10-20",
+          "query": "brake parts",
+          "url": "https://example.org/page",
+          "clicks": 2,
+          "impressions": 100,
+          "position": 8
+        },
+        {
+          "date": "2026-10-20",
+          "query": "brake parts",
+          "url": "https://example.org/other",
+          "clicks": 1,
+          "impressions": 50,
+          "position": 12
+        }
+      ]
+    },
+    "gsc_queries": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "rows": [
+        {
+          "date": "2026-10-20",
+          "query": "brake parts",
+          "url": "https://example.org/page",
+          "clicks": 2,
+          "impressions": 100,
+          "position": 8
+        },
+        {
+          "date": "2026-10-20",
+          "query": "brake parts",
+          "url": "https://example.org/other",
+          "clicks": 1,
+          "impressions": 50,
+          "position": 12
+        }
+      ]
+    },
+    "ga4": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "currency": "USD",
+      "rows": [
+        {
+          "date": "2026-10-20",
+          "url": "https://example.org/page",
+          "channel": "organic_search",
+          "sessions": 100,
+          "converted_sessions": 2,
+          "conversions": 3,
+          "revenue_cents": 12000
+        }
+      ]
+    },
+    "rank_tracking": {
+      "observed_at": "2026-10-26T10:00:00Z",
+      "keyword": "brake parts",
+      "location": "Kyiv",
+      "rows": [
+        {
+          "url": "https://example.org/page",
+          "position": 8
+        }
+      ]
+    },
+    "competitor_analysis": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "pages": [
+        {
+          "url": "https://example.org/page",
+          "keywords": [
+            "brake parts"
+          ]
+        },
+        {
+          "url": "https://competitor.example/page",
+          "keywords": [
+            "brake parts",
+            "brake pads"
+          ]
+        }
+      ]
+    },
+    "content_gaps": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "pages": [
+        {
+          "url": "https://example.org/page",
+          "keywords": [
+            "brake parts"
+          ]
+        },
+        {
+          "url": "https://competitor.example/page",
+          "keywords": [
+            "brake parts",
+            "brake pads"
+          ]
+        }
+      ]
+    },
+    "ai_page_analysis": {
+      "observed_at": "2026-10-26T10:00:00Z",
+      "provider": "imported-test-model",
+      "model": "synthetic-unit-model",
+      "facts": [
+        {
+          "id": "f1",
+          "observation": "The supplied HTML has no description."
+        }
+      ],
+      "suggestions": [
+        {
+          "problem": "Description missing",
+          "suggested_content": "<meta name=\"description\" content=\"Useful accurate summary\">",
+          "fact_ids": [
+            "f1"
+          ]
+        }
+      ]
+    },
+    "search_intent": {
+      "observed_at": "2026-10-26T10:00:00Z",
+      "provider": "imported-test-model",
+      "model": "synthetic-unit-model",
+      "facts": [
+        {
+          "id": "f1",
+          "observation": "The supplied HTML has no description."
+        }
+      ],
+      "suggestions": [
+        {
+          "problem": "Description missing",
+          "suggested_content": "<meta name=\"description\" content=\"Useful accurate summary\">",
+          "fact_ids": [
+            "f1"
+          ]
+        }
+      ]
+    },
+    "ai_mentions": {
+      "entity": "Auto Example",
+      "responses": [
+        {
+          "provider": "imported-test",
+          "model": "test-model",
+          "observed_at": "2026-10-26T10:00:00Z",
+          "prompt": "Where to find parts?",
+          "answer": "Auto Example is mentioned in this supplied response.",
+          "citations": [
+            "https://example.org/page"
+          ]
+        }
+      ]
+    },
+    "pagespeed": {
+      "observed_at": "2026-10-26T10:00:00Z",
+      "kind": "field_samples",
+      "lcp_ms": [
+        1000,
+        2000,
+        4500,
+        6000
+      ],
+      "inp_ms": [
+        100,
+        120,
+        150,
+        300
+      ],
+      "cls": [
+        0.01,
+        0.02,
+        0.03,
+        0.04
+      ]
+    },
+    "mobile": {
+      "observed_at": "2026-10-26T10:00:00Z",
+      "viewport_width": 375,
+      "content_width": 700
+    },
+    "backlinks": {
+      "observed_at": "2026-10-26T10:00:00Z",
+      "target_url": "https://example.org/page",
+      "rows": [
+        {
+          "source_url": "https://competitor.example/page",
+          "target_url": "https://example.org/page",
+          "anchor": "Parts",
+          "nofollow": false
+        }
+      ]
+    },
+    "ctr_opportunities": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "gsc_metrics": [
+        {
+          "query": "parts",
+          "clicks": 1,
+          "impressions": 1000,
+          "position": 8
+        }
+      ]
+    },
+    "ranking_opportunities": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "gsc_metrics": [
+        {
+          "query": "parts",
+          "clicks": 1,
+          "impressions": 1000,
+          "position": 8
+        }
+      ]
+    },
+    "conversion_opportunities": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "gsc": {
+        "clicks": 30,
+        "impressions": 1000
+      },
+      "ga4": {
+        "sessions": 120,
+        "conversions": 0
+      }
+    },
+    "decline_detection": {
+      "history": [
+        {
+          "date": "2026-10-01",
+          "value": 100
+        },
+        {
+          "date": "2026-10-20",
+          "value": 50
+        }
+      ],
+      "keywords": [
+        "parts",
+        "brakes"
+      ]
+    },
+    "growth_opportunities": {
+      "history": [
+        {
+          "date": "2026-10-01",
+          "value": 100
+        },
+        {
+          "date": "2026-10-20",
+          "value": 50
+        }
+      ],
+      "keywords": [
+        "parts",
+        "brakes"
+      ]
+    },
+    "action_plan": {
+      "findings": [
+        {
+          "code": "NOINDEX_META",
+          "severity": "critical"
+        }
+      ]
+    },
+    "post_fix_impact": {
+      "baseline": {
+        "gsc": {
+          "clicks": 10,
+          "impressions": 100
+        },
+        "ga4": {
+          "sessions": 10,
+          "conversions": 1
+        }
+      },
+      "gsc": {
+        "clicks": 20,
+        "impressions": 200
+      },
+      "ga4": {
+        "sessions": 20,
+        "conversions": 2
+      }
+    },
+    "history": {},
+    "monitoring": {
+      "observed_at": "2026-10-26T10:00:00Z",
+      "readings": {
+        "clicks": 10
+      },
+      "rules": [
+        {
+          "id": "low-clicks",
+          "metric": "clicks",
+          "operator": "lt",
+          "threshold": 20
+        }
+      ]
+    },
+    "reports": {
+      "report_id": 1
+    },
+    "keyword_research": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "rows": [
+        {
+          "keyword": "brake parts",
+          "volume": 100,
+          "difficulty": 20,
+          "intent": "commercial",
+          "target_url": "https://example.org/page"
+        },
+        {
+          "keyword": "brake parts online",
+          "volume": 50,
+          "difficulty": null,
+          "intent": "transactional"
+        }
+      ]
+    },
+    "cannibalization": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "rows": [
+        {
+          "date": "2026-10-20",
+          "query": "brake parts",
+          "url": "https://example.org/page",
+          "clicks": 2,
+          "impressions": 100,
+          "position": 8
+        },
+        {
+          "date": "2026-10-20",
+          "query": "brake parts",
+          "url": "https://example.org/other",
+          "clicks": 1,
+          "impressions": 50,
+          "position": 12
+        }
+      ]
+    },
+    "revenue_attribution": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "currency": "USD",
+      "model": "linear",
+      "orders": [
+        {
+          "id": "order1",
+          "occurred_at": "2026-10-26T10:00:00Z",
+          "revenue_cents": 101,
+          "touchpoints": [
+            {
+              "id": "t1",
+              "occurred_at": "2026-10-25T10:00:00Z",
+              "url": "https://example.org/page",
+              "channel": "organic_search"
+            },
+            {
+              "id": "t2",
+              "occurred_at": "2026-10-26T09:00:00Z",
+              "url": "https://example.org/buy",
+              "channel": "direct"
+            }
+          ]
+        }
+      ]
+    },
+    "seo_copilot": {
+      "report_id": 1,
+      "intent": "priorities"
+    },
+    "keyword_recommendations": {
+      "start": "2026-10-01",
+      "end": "2026-10-26",
+      "rows": [
+        {
+          "keyword": "brake parts",
+          "volume": 100,
+          "difficulty": 20,
+          "intent": "commercial",
+          "target_url": "https://example.org/page"
+        },
+        {
+          "keyword": "brake parts online",
+          "volume": 50,
+          "difficulty": null,
+          "intent": "transactional"
+        }
+      ]
+    }
+  }
+}

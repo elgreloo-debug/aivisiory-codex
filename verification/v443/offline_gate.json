@@ -1,0 +1,33 @@
+{
+  "scope": "Static/source checks and local unit tests only; no DB/browser/API execution",
+  "checks": {
+    "prompt_sha256": true,
+    "approved_design_requirement_documented": true,
+    "approved_design_prototype_in_archive": false,
+    "php_files_present": true,
+    "three_locales_referenced": true,
+    "no_external_calls_in_gate": true,
+    "wallet_strict_before_cast": true
+  },
+  "php_tests": {
+    "tests/test_wallet_audit_cast_guard_v443.php": {
+      "pass": true,
+      "stdout": "PASS wallet cast guard v443: 15 assertions",
+      "stderr": ""
+    },
+    "tests/test_autonomous_finance_regression_v437.php": {
+      "pass": true,
+      "stdout": "PASS autonomous finance regression v437: 17 assertions",
+      "stderr": ""
+    },
+    "tests/test_offline_factor_chain_v441.php": {
+      "pass": true,
+      "stdout": "PASS v441 offline evidence scenarios: 7; assertions=78",
+      "stderr": ""
+    }
+  },
+  "pass": true,
+  "warnings": [
+    "Approved V8.13 prototype file not found in this archive; visual parity not verified"
+  ]
+}

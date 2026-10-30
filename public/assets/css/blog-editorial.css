@@ -1,0 +1,29 @@
+
+/* Article editorial components v47 */
+.article-summary,.article-toc,.article-related{background:#eef9ff;border:1px solid #cfe8f5;border-radius:18px;padding:22px;margin:28px 0}.article-toc ol{columns:2;padding-left:25px}.article-toc a,.article-related a{color:#007cb5}.article-figure{margin:36px 0}.article-figure img{width:100%;height:auto;border-radius:18px;display:block}.article-figure figcaption{font-size:.86rem;color:#526a7b;margin-top:10px}.article-steps{counter-reset:step;list-style:none;padding:0;display:grid;gap:14px}.article-steps li{background:#f5fbff;border:1px solid #d8ebf6;border-radius:14px;padding:16px 20px}.article-pitfalls{background:#fffaf0;border-left:4px solid #edb850;padding:20px 30px;border-radius:12px}.article-table-scroll{overflow-x:auto}.article-table{width:100%;border-collapse:collapse;margin:25px 0}.article-table td,.article-table th{padding:13px;border-bottom:1px solid #d9e9f1;text-align:left}.article-faq{border-bottom:1px solid #d8e7f0;padding:16px 0}.article-faq summary{cursor:pointer;font-weight:650}.article-cta{background:linear-gradient(120deg,#edf9ff,#d6f0ff);border:1px solid #b8e3f7;border-radius:22px;padding:32px;margin:45px 0}.article-cta-primary{display:inline-block;background:#009fe3;color:white!important;border-radius:10px;padding:13px 22px;text-decoration:none;margin-right:16px}@media(max-width:640px){.article-toc ol{columns:1}.article-cta{padding:22px}}
+
+.article-shell{max-width:1040px;margin:0 auto;padding:40px 24px}.article-shell article{max-width:850px;margin:auto}.article-shell h1{font-size:clamp(2rem,4vw,3.4rem);line-height:1.13}.article-shell p,.article-shell li{font-size:1.1rem;line-height:1.85}.article-shell h2{font-size:clamp(1.5rem,2.5vw,2rem);margin-top:42px}.article-example{padding:24px;border-radius:18px;background:#f1f8ff;border:1px solid #d9eafb}.article-chapter{margin:36px 0}.article-shell img{max-width:100%;height:auto}.article-shell .blog-card{padding:22px;border:1px solid #d9eafb;border-radius:18px}.article-shell .article-cta{margin-bottom:60px}@media(max-width:650px){.article-shell{padding:24px 16px}.article-shell p,.article-shell li{font-size:1rem}.article-toc ol{columns:1}}
+
+/* Responsive related articles: 3 desktop, 2 tablet, 1 phone. */
+.related-articles{max-width:1200px;margin:64px auto 32px;padding:0 4px}
+.article-shell article{max-width:100%}
+.article-shell article > :not(.related-articles){max-width:850px;margin-left:auto;margin-right:auto}
+.related-articles-heading{text-align:center;margin-bottom:26px}
+.related-articles-heading h2{margin:0 0 8px;font-size:clamp(1.5rem,3vw,2.2rem)}
+.related-articles-heading p{margin:0 auto;color:#52677e}
+.related-articles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.related-article-card{min-width:0;overflow:hidden;border:1px solid #dce8f6;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(21,35,67,.07);display:flex;flex-direction:column}
+.related-article-image{display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#e5f6ff,#e8e6ff)}
+.related-article-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s ease}
+.related-article-image:hover img{transform:scale(1.03)}
+.related-articles-placeholder{height:100%;display:grid;place-items:center;font-weight:800;color:#176b9a}
+.related-article-content{padding:18px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.related-article-content time{color:#61758c;font-size:.84rem}
+.related-article-content h3{font-size:1.12rem;line-height:1.4;margin:9px 0}
+.related-article-content h3 a{text-decoration:none;color:#152343}
+.related-article-content h3 a:hover,.related-article-read:hover{text-decoration:underline}
+.article-shell .related-article-content p{font-size:.93rem;line-height:1.55;color:#52677e;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 16px}
+.related-article-read{margin-top:auto;font-weight:700;font-size:.94rem;text-decoration:none;color:#007fbc}
+@media(max-width:980px){.related-articles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.related-articles{margin:44px auto 20px}.related-articles-grid{grid-template-columns:minmax(0,1fr);gap:16px}.related-article-content{padding:16px}.article-shell{padding:20px 14px}.article-table-scroll{max-width:100%;overflow-x:auto}.article-shell h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.related-article-image img{transition:none}}

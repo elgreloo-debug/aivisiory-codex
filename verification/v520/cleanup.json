@@ -1,0 +1,15 @@
+{
+  "temporary_test_containers_remaining": 0,
+  "retained_containers": [
+    "aivisiory-dev-web-1",
+    "aivisiory-dev-mysql-1"
+  ],
+  "python_test_cache_removed": true,
+  "preserved": [
+    "source",
+    "previous archives",
+    ".local including safe source backups",
+    "aivisiory-dev_db volume"
+  ],
+  "global_prune": false
+}

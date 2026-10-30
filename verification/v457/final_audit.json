@@ -1,0 +1,19 @@
+{
+  "version": "v457",
+  "date": "2026-10-28",
+  "archive": "AIVisiory_v457_PRECLIENT_CONTINUATION.zip",
+  "master_prompt_sha256": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84",
+  "status": "PRE-CLIENT CONTINUATION — NOT PRODUCTION READY",
+  "checks": {
+    "offline_gate": "22/22 PASS; PHP lint 275/275",
+    "public_http_smoke": "9/9 PASS",
+    "guest_auth_http": "6/6 route/privacy checks PASS; Playwright blocked",
+    "dashboard_modes": "PASS across 3 modes x EN/RU/UA",
+    "mysql_migrations": "BLOCKED: mysqld cannot run under sandbox restrictions",
+    "apache_runtime": "BLOCKED: setgid restriction",
+    "browser_ui": "BLOCKED: Playwright/Chromium unavailable",
+    "service_e2e": "PARTIAL",
+    "seo_factors": "0/349 individually certified",
+    "external_live_calls": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": "local-html-pipeline-v501-policy",
+  "acceptance": "PARTIAL_POLICY_ONLY_PIPELINES_NOT_YET_UNIFIED",
+  "input_limits": {"url_bytes_max": 2048, "html_bytes_max": 1048576, "remote_fetch": false},
+  "common_principles": ["Use only explicitly supplied HTML/capture evidence.", "Label data USER_SUPPLIED_HTML or the captured source; never infer a remote crawl.", "No computed CSS visibility, ranking, index status, or external link response without corresponding evidence.", "Missing source data is NOT_MEASURED rather than PASS."],
+  "paths": {
+    "local_page_analyzer": {"file": "src/Services/LocalPageAnalyzer.php", "scope": "selected HTML signals, visible-text heuristic, exact-token search_intent", "version": "local-html-signals-v2"},
+    "local_page_bundle": {"file": "src/Services/LocalPageBundle.php", "scope": "LocalPageAnalyzer plus optional DiagnosticReport build", "version": "input diagnostic_version v272"},
+    "page_report": {"file": "src/Seo/PageReportPipeline.php", "scope": "factor report assembler plus cross-page integrations", "version": "component versions; not unified with LocalPageAnalyzer"},
+    "service_workbench": {"file": "src/ServiceWorkbench/Executor.php", "scope": "LocalPageBundle diagnostics filtered by service; search_intent separately runs LocalPageAnalyzer", "version": "service-workbench-v281"}
+  },
+  "unresolved": ["Align DOM text extraction and block boundaries across all four paths.", "Expose a shared analyzer version and capture provenance in every report shape.", "Map rule IDs and NOT_MEASURED semantics to each factor before UI certification.", "Keep comparison limited to matched source, method, version and period."]
+}

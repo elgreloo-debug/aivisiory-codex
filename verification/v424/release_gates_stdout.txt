@@ -1,0 +1,14 @@
+{
+    "passed": 20,
+    "failed": 0,
+    "total": 20,
+    "php_extensions": {
+        "dom": false,
+        "mbstring": false,
+        "pdo_mysql": false
+    },
+    "database_integration": "NOT_TESTED",
+    "browser_integration": "NOT_TESTED",
+    "external_api_integration": "NOT_TESTED",
+    "pdf_export_integration": "NOT_TESTED"
+}

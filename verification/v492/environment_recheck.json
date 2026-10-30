@@ -1,0 +1,20 @@
+{
+  "version": "v491",
+  "observed_at": "2026-10-28",
+  "php": {"version": "8.3.6", "dom": true, "mbstring": true, "pdo_mysql": true, "pdo_sqlite": true},
+  "mysql_client": "8.0.46",
+  "mysql_server": {
+    "installed": true,
+    "current_loopback_listener": false,
+    "disposable_start_attempts": [
+      {"result": "BLOCKED", "cause": "default secure-file-priv directory /var/lib/mysql-files is absent"},
+      {"result": "BLOCKED", "cause": "mysqld cannot create a UNIX socket in this environment: Operation not permitted; TCP listener did not start"}
+    ],
+    "database_migrations_executed": false
+  },
+  "apache": {"binary": "Apache/2.4.58 present", "config_test": "BLOCKED: /etc/apache2/apache2.conf is absent", "service_acceptance": false},
+  "phpmyadmin": {"installed": false, "expected_path_present": false},
+  "browser": {"chrome": false, "chromium": false},
+  "docker_engine": "UNAVAILABLE: earlier read-only probe found no Docker Engine API/socket",
+  "external_integrations": "NOT CALLED"
+}

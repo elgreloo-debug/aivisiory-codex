@@ -1,0 +1,17 @@
+{
+  "command": [
+    "node",
+    "tests/batch_import_reader_v519.js"
+  ],
+  "exit_code": 0,
+  "scope": "Developer-only Node test,not a production dependency",
+  "cases": [
+    "CSV1201records chunks500/500/201",
+    "Quoted multiline and doubled quote",
+    "UTF8 and CRLF split at arbitrary byte boundaries",
+    "Canonical JSON1201rows chunking",
+    "Period/context mismatch rejected",
+    "Invalid UTF8 JSON rejected",
+    "Unterminated quote rejected"
+  ]
+}

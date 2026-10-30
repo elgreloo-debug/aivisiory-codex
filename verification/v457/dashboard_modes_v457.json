@@ -1,0 +1,23 @@
+{
+  "version": "v457",
+  "scope": "dashboard mode selection and workspace navigation",
+  "modes": [
+    "business",
+    "professional",
+    "agency"
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "tests": [
+    "tests/dashboard_modes_v457.php",
+    "tests/dashboard_navigation_v203.php",
+    "tests/dashboard_project_switcher_v207.php",
+    "tests/dashboard_localization_v206.php",
+    "tests/growth_dashboard_v97.php"
+  ],
+  "result": "PASS",
+  "details": "Query-selected mode is validated and defaults to business; project id remains selected; navigation points to existing workspace routes."
+}

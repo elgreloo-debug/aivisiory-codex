@@ -1,0 +1,149 @@
+{
+  "scope": "Actual local HTTP sessions,operator TOTP,quote/expiry/consent/run/refund/review; no real provider",
+  "checks": [
+    {
+      "name": "guest cannot view operator refunds",
+      "status": "PASS"
+    },
+    {
+      "name": "customer login",
+      "status": "PASS"
+    },
+    {
+      "name": "test mode explicitly disclosed by server",
+      "status": "PASS"
+    },
+    {
+      "name": "customer cannot enter operator UI",
+      "status": "PASS"
+    },
+    {
+      "name": "fund mock wallet",
+      "status": "PASS"
+    },
+    {
+      "name": "fund mock wallet replay",
+      "status": "PASS"
+    },
+    {
+      "name": "mock server price cannot be replaced by client",
+      "status": "PASS"
+    },
+    {
+      "name": "missing explicit signed confirmation rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "expired signed quote rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "signed consent reserves",
+      "status": "PASS"
+    },
+    {
+      "name": "confirm replay",
+      "status": "PASS"
+    },
+    {
+      "name": "real mock HTTP execution",
+      "status": "PASS"
+    },
+    {
+      "name": "persisted result and actual charge shown",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor authenticates using password and TOTP",
+      "status": "PASS"
+    },
+    {
+      "name": "operator authenticates using password and TOTP",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor reads but has no refund form",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor forged write denied",
+      "status": "PASS"
+    },
+    {
+      "name": "operator confirmation required",
+      "status": "PASS"
+    },
+    {
+      "name": "operator amount is exact cents",
+      "status": "PASS"
+    },
+    {
+      "name": "double submit is idempotent",
+      "status": "PASS"
+    },
+    {
+      "name": "partial refund scoped to customer job",
+      "status": "PASS"
+    },
+    {
+      "name": "full refund visible in history",
+      "status": "PASS"
+    },
+    {
+      "name": "refunded job list filter",
+      "status": "PASS"
+    },
+    {
+      "name": "review quote consent",
+      "status": "PASS"
+    },
+    {
+      "name": "mock uncertain result requires review",
+      "status": "PASS"
+    },
+    {
+      "name": "operator terminal review resolution",
+      "status": "PASS"
+    },
+    {
+      "name": "review reserve released",
+      "status": "PASS"
+    },
+    {
+      "name": "audit reasons and actions persisted",
+      "status": "PASS"
+    },
+    {
+      "name": "fully refunded operation has no actionable form",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled operation has no reconcile form",
+      "status": "PASS"
+    },
+    {
+      "name": "filtered operator list clamps oversized page",
+      "status": "PASS"
+    },
+    {
+      "name": "array search filter is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid state filter is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid page filter is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "audit reason search narrows entries",
+      "status": "PASS"
+    },
+    {
+      "name": "search metacharacters stay literal",
+      "status": "PASS"
+    }
+  ]
+}

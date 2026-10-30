@@ -1,0 +1,87 @@
+[
+  {
+    "test": "test_factor_source_boundary_v320.php",
+    "status": "PASS",
+    "output": "PASS factor source boundary v320\n"
+  },
+  {
+    "test": "test_factor_report_assembler_v316.php",
+    "status": "PASS",
+    "output": "PASS factor report assembler v316\n"
+  },
+  {
+    "test": "test_canonical_factor_catalog_v313.php",
+    "status": "PASS",
+    "output": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks\n"
+  },
+  {
+    "test": "test_factor_evidence_v308.php",
+    "status": "PASS",
+    "output": "PASS factor evidence v308\n"
+  },
+  {
+    "test": "test_factor_evidence_v309.php",
+    "status": "PASS",
+    "output": "PASS factor evidence v309\n"
+  },
+  {
+    "test": "test_factor_evidence_v310.php",
+    "status": "PASS",
+    "output": "PASS v310\n"
+  },
+  {
+    "test": "test_factor_evidence_v311.php",
+    "status": "PASS",
+    "output": "PASS factor evidence v311\n"
+  },
+  {
+    "test": "test_http_factor_evidence_v314.php",
+    "status": "PASS",
+    "output": "HTTP_FACTOR_EVIDENCE_V314 PASS\n"
+  },
+  {
+    "test": "test_http_factor_evidence_v315.php",
+    "status": "PASS",
+    "output": "HTTP_FACTOR_EVIDENCE_V315 PASS\n"
+  },
+  {
+    "test": "test_factor_merge_v314.php",
+    "status": "PASS",
+    "output": "FACTOR_MERGE_V314 PASS\n"
+  },
+  {
+    "test": "test_factor_recommendations_v318.php",
+    "status": "PASS",
+    "output": "PASS factor recommendations v318\n"
+  },
+  {
+    "test": "test_factor_recommendations_v319.php",
+    "status": "PASS",
+    "output": "PASS factor recommendations v319\n"
+  },
+  {
+    "test": "test_action_report_freshness_v302.php",
+    "status": "PASS",
+    "output": "PASS: stale report updates rejected\n"
+  },
+  {
+    "test": "test_stored_report_action_bridge_v301.php",
+    "status": "PASS",
+    "output": "PASS: stored report action bridge v301\n"
+  },
+  {
+    "test": "test_wallet_v38.php",
+    "status": "PASS",
+    "output": "wallet_v38: 17/17 PASS\n"
+  },
+  {
+    "test": "wallet_reservation_v137.php",
+    "status": "PASS",
+    "output": "Wallet reservation repository v137 contract passed (no MySQL runtime)\n"
+  },
+  {
+    "test": "wallet_settlement_v140.php",
+    "status": "PASS",
+    "output": "Wallet settlement v140 contract passed (no MySQL runtime)\n"
+  }
+]

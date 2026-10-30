@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "test": "025 applied to populated 024 and repeated safely",
+      "status": "PASS"
+    },
+    {
+      "test": "existing password hash unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "existing balance unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "existing URL identity preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "first local report persisted and reopened after upgrade",
+      "status": "PASS"
+    }
+  ]
+}

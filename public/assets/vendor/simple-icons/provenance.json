@@ -1,0 +1,27 @@
+[
+  {
+    "file": "googleanalytics.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googleanalytics.svg",
+    "sha256": "b21a9cd9544cefee6f2d09a38523cb2bc06a0d7606dd50af35675c11211d8a61"
+  },
+  {
+    "file": "googlesearchconsole.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googlesearchconsole.svg",
+    "sha256": "2a9115b4cd3e3bcda3ff8cdb5732ff02ef3674ba72007bc3b3f7f9d69cf90f0e"
+  },
+  {
+    "file": "openai.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg",
+    "sha256": "2b4a04ddc2395b20d168694d3850ce2050a702c4a0cdeb4d8b31b9a970481a8c"
+  },
+  {
+    "file": "pagespeedinsights.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/pagespeedinsights.svg",
+    "sha256": "76defda30d5ff864d083896dc52d311f6e3245a6412bd93052d09d98a66fa74d"
+  },
+  {
+    "file": "google.svg",
+    "source": "https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/google.svg",
+    "sha256": "d8cf9fb2d5e234e03254f1d6400d8cc8160c309b010d031a64f37084b5a21d01"
+  }
+]

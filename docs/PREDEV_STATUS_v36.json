@@ -1,0 +1,57 @@
+[
+  {
+    "id": "master",
+    "requirement": "Consolidate canonical master prompt",
+    "status": "OPEN"
+  },
+  {
+    "id": "services",
+    "requirement": "Implement and test 35 exact service contracts",
+    "status": "OPEN"
+  },
+  {
+    "id": "content",
+    "requirement": "Finish 3-language landing pages",
+    "status": "OPEN"
+  },
+  {
+    "id": "blog",
+    "requirement": "Finish and illustrate 18 articles",
+    "status": "OPEN"
+  },
+  {
+    "id": "design",
+    "requirement": "Compare against immutable V8.13",
+    "status": "OPEN"
+  },
+  {
+    "id": "mysql",
+    "requirement": "Test migrations and seed against MySQL",
+    "status": "OPEN"
+  },
+  {
+    "id": "finance",
+    "requirement": "Validate transactional wallet and pricing",
+    "status": "OPEN"
+  },
+  {
+    "id": "security",
+    "requirement": "Close concurrency and SSRF security gaps",
+    "status": "OPEN"
+  },
+  {
+    "id": "admin",
+    "requirement": "Design all admin states and provider cost reporting",
+    "status": "OPEN"
+  },
+  {
+    "id": "dashboard",
+    "requirement": "Validate all dashboard screens and server tables",
+    "status": "OPEN"
+  },
+  {
+    "id": "integrations",
+    "requirement": "Verify providers in sandbox/real authorized environments",
+    "status": "OPEN"
+  }
+]

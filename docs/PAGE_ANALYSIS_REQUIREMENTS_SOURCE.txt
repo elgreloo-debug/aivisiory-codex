@@ -1,0 +1,911 @@
+# AIVisiory.com — комплексный аудит полноты SEO, AI Visibility, CRO и Growth Analytics
+
+## 1. Главная задача
+
+Проведи максимально полный технический и функциональный аудит проекта **AIVisiory.com** на основе последнего полного архива проекта.
+
+**Цель:** убедиться, что AIVisiory.com способен анализировать все основные факторы, влияющие на:
+
+1. Органические позиции сайта в Google.
+2. Органический поисковый трафик.
+3. CTR в поисковой выдаче.
+4. Индексацию и доступность страниц.
+5. Видимость в Google AI Overviews и AI Mode.
+6. Упоминания и цитирования в ChatGPT, Perplexity, Copilot и других AI-системах.
+7. Качество контента и соответствие поисковому намерению.
+8. Конверсии, заявки, покупки и доход.
+9. Пользовательский опыт и производительность.
+10. Авторитетность сайта, бренда и отдельных страниц.
+11. Конкурентоспособность страниц.
+12. Потенциал дальнейшего роста трафика и продаж.
+
+**Не ограничивайся наличием функций в интерфейсе.** Проверь, действительно ли каждый фактор анализируется, корректно ли рассчитывается, сохраняется ли результат, отображается ли клиенту и формируются ли полезные рекомендации.
+
+Не утверждай, что анализ работает, только потому, что в проекте присутствует соответствующий PHP-класс, метод, API-адаптер или интерфейс.
+
+---
+
+## 2. Обязательные ограничения
+
+Соблюдай существующие утверждённые требования проекта.
+
+- Архитектура: PHP 8.x, MySQL/PDO, Bootstrap 5, JavaScript.
+- Без Laravel, React, Node.js и обязательного Composer.
+- Сохранить все существующие сервисы и их функциональность.
+- Не удалять рабочие функции.
+- Не создавать дублирующие сервисы без необходимости.
+- Сохранить утверждённый дизайн публичного сайта V8.13.
+- Сохранить локализации EN/RU/UA.
+- Сохранить Pay-as-you-go и существующую финансовую архитектуру.
+- Соблюдать целевую маржинальность 70%.
+- Максимально оптимизировать расходы на внешние API.
+- Не подключать реальные внешние API до завершения основной разработки.
+- Использовать mock-адаптеры и тестовые данные для автономных проверок.
+- Не менять бизнес-модель и утверждённые пользовательские сценарии без необходимости.
+- Не объявлять проект готовым к production без реальных проверок.
+
+Проверяй доступность PHP, MySQL, HTTP-сервера и браузерного тестирования фактически, а не предполагай их наличие.
+
+---
+
+# 3. Полный перечень факторов для аудита
+
+Проверь наличие и реальную реализацию каждого из перечисленных факторов.
+
+## A. Technical SEO
+
+Проверить:
+
+- HTTP status codes.
+- Indexability.
+- Meta robots.
+- X-Robots-Tag.
+- robots.txt.
+- XML sitemap.
+- Canonical URL.
+- Redirect chains.
+- Redirect loops.
+- HTTP/HTTPS.
+- Mixed content.
+- URL structure.
+- URL parameters.
+- Duplicate URLs.
+- JavaScript rendering.
+- Mobile rendering.
+- Googlebot accessibility.
+- Crawl depth.
+- Orphan pages.
+- Soft 404.
+- Broken links.
+- Hreflang.
+- Pagination.
+- Structured data validation.
+- Server response stability.
+- 4xx/5xx errors.
+- Internal crawlability.
+- Content accessibility.
+- Security-related SEO problems.
+- Duplicate and near-duplicate pages.
+- Incorrect canonicalization.
+- Sitemap consistency.
+- Index coverage.
+- Rendering differences between raw HTML and rendered DOM.
+- Robots directives conflicts.
+
+Разделяй проверки, доступные при анализе одного URL, и проверки, требующие краулинга, Search Console или других данных.
+
+## B. On-Page SEO
+
+Проверить:
+
+- Title Tag.
+- Meta Description.
+- H1.
+- H2–H6.
+- Primary Keyword.
+- Secondary Keywords.
+- Search Intent.
+- Semantic Coverage.
+- Content Originality.
+- Content Depth.
+- Content Freshness.
+- Keyword Placement.
+- Keyword Stuffing.
+- Image Alt.
+- Image Filename.
+- Internal Anchor Text.
+- External References.
+- Content Formatting.
+- FAQ Content.
+- Duplicate Content.
+- Topical Relevance.
+- Content Readability.
+- Content Accuracy.
+- Search Intent Alignment.
+- Missing Important Sections.
+- Keyword Cannibalization.
+- Content Gap.
+- Topical Clusters.
+- Entity Coverage.
+- Information Gain.
+- Helpful Content.
+- Content-to-Query Relevance.
+
+Не используй искусственные нормы плотности ключевых слов или обязательного количества слов как универсальные факторы ранжирования.
+
+## C. Core Web Vitals и производительность
+
+Проверить:
+
+- Largest Contentful Paint (LCP).
+- Interaction to Next Paint (INP).
+- Cumulative Layout Shift (CLS).
+- Time to First Byte (TTFB).
+- First Contentful Paint (FCP).
+- Lighthouse Performance.
+- Render-blocking resources.
+- CSS optimization.
+- JavaScript optimization.
+- Image compression.
+- WebP/AVIF.
+- Lazy Loading.
+- Browser caching.
+- CDN.
+- Font optimization.
+- HTML/CSS/JS payload.
+- Mobile performance.
+- Desktop performance.
+- Third-party scripts.
+- Network requests.
+- Main-thread blocking.
+- Server response time.
+
+Использовать ориентиры хорошего Core Web Vitals:
+
+- LCP ≤ 2,5 секунды.
+- INP ≤ 200 мс.
+- CLS ≤ 0,1.
+
+Учитывать реальные пользовательские данные и 75-й процентиль, если источник их предоставляет. Не подменять полевые данные лабораторными.
+
+## D. E-E-A-T, качество и доверие
+
+Проверить:
+
+- Experience.
+- Expertise.
+- Authoritativeness.
+- Trustworthiness.
+- Author information.
+- Company information.
+- Contact information.
+- Privacy Policy.
+- Terms of Service.
+- Source credibility.
+- Factual accuracy.
+- Evidence and references.
+- Real case studies.
+- Testimonials.
+- Reviews.
+- Content ownership.
+- Editorial transparency.
+- Update dates.
+- Reputation signals.
+- Commercial trust.
+- Potentially misleading claims.
+
+Не представлять E-E-A-T как отдельный официальный числовой сигнал ранжирования Google.
+
+## E. Internal Linking и архитектура сайта
+
+Проверить:
+
+- Internal linking.
+- Topic clusters.
+- Breadcrumbs.
+- Navigation hierarchy.
+- Hub pages.
+- Orphan pages.
+- Crawl depth.
+- Broken internal links.
+- Anchor relevance.
+- Internal link distribution.
+- Important landing pages.
+- Cannibalization.
+- Category hierarchy.
+- Contextual links.
+- Link opportunities.
+- Excessive internal links.
+- Pagination links.
+
+## F. Off-Page SEO
+
+Проверить при наличии необходимых данных:
+
+- Backlink profile.
+- Referring domains.
+- Link relevance.
+- Link quality.
+- Anchor diversity.
+- Lost backlinks.
+- New backlinks.
+- Link velocity.
+- Toxic or suspicious patterns.
+- Brand mentions.
+- Digital PR.
+- Competitor backlinks.
+- Link opportunities.
+- Authority signals.
+- Unnatural link patterns.
+
+Не выдавать собственные метрики авторитетности за официальные метрики Google.
+
+## G. AI Visibility / GEO / AEO
+
+Это обязательное стратегическое направление.
+
+Проверить:
+
+- AI crawler accessibility.
+- AI Search eligibility.
+- Google AI Overviews visibility.
+- Google AI Mode visibility.
+- ChatGPT visibility.
+- Perplexity visibility.
+- Microsoft Copilot visibility.
+- AI Answer Relevance.
+- Entity Clarity.
+- Factual Accuracy.
+- Source Credibility.
+- Unique Information.
+- Answer Completeness.
+- Content Structure.
+- Brand Consistency.
+- Citation Potential.
+- Topical Authority.
+- Information Freshness.
+- AI Referral Traffic.
+- AI Mentions.
+- AI Citations.
+- Prompt Coverage.
+- Competitor AI Share.
+- AI Brand Visibility.
+- AI Recommendation Presence.
+- AI Source Attribution.
+- AI Content Accessibility.
+- AI Answer Coverage.
+- Brand Entity Consistency.
+- Structured Information Quality.
+
+Особенно важно:
+
+1. Отдельно измерять реальные AI-упоминания и цитирования.
+2. Не смешивать фактические результаты AI-мониторинга с прогнозами.
+3. Не обещать попадание в AI-ответы после исправления конкретного фактора.
+4. Не утверждать, что `llms.txt` или специальная AI-разметка обязательны для Google.
+5. Учитывать нестабильность AI-ответов между повторными запросами.
+6. Сохранять модель, провайдера, дату, запрос, источник и результаты проверки.
+7. Указывать, какие AI-платформы реально проверены.
+8. Отмечать недоступные источники как NEEDS_CONNECTION или NOT_MEASURED.
+
+Разработай прозрачную методику AI Visibility Score, не выдавая её за официальный показатель поисковых систем.
+
+## H. Conversion Rate Optimization
+
+Проверить:
+
+- Value Proposition.
+- CTA Visibility.
+- CTA Clarity.
+- Above-the-Fold Content.
+- Form Friction.
+- Trust Signals.
+- Pricing Clarity.
+- Mobile Conversion.
+- Checkout UX.
+- Contact Accessibility.
+- Navigation Clarity.
+- Error Handling.
+- Product Information.
+- Social Proof.
+- Objection Handling.
+- Accessibility.
+- A/B Testing Opportunities.
+- Lead Generation.
+- Conversion Funnel.
+- Landing Page Effectiveness.
+- User Journey.
+- Form Abandonment.
+- Purchase Friction.
+- Conversion Tracking.
+
+Метрики:
+
+- Conversion Rate.
+- Lead Conversion Rate.
+- Revenue per Session.
+- Average Order Value.
+- Funnel Drop-off.
+- Qualified Lead Rate.
+- Revenue.
+- Profit, если данные доступны.
+
+Если нет GA4, CRM или данных о заказах, не придумывай реальные показатели конверсии.
+
+## I. UX/UI и пользовательское поведение
+
+Проверить:
+
+- Mobile responsiveness.
+- Readability.
+- Visual hierarchy.
+- Navigation usability.
+- Accessibility.
+- Form usability.
+- Search and filters.
+- Pop-ups.
+- Layout stability.
+- Error messages.
+- User engagement.
+- Scroll depth.
+- CTA interactions.
+- Repeat visits.
+- Navigation paths.
+- Mobile usability.
+- User friction.
+- Interface clarity.
+
+Поведенческие метрики не должны автоматически считаться прямыми факторами ранжирования Google.
+
+## J. Search Intent и конкурентный анализ
+
+Проверить:
+
+- Informational intent.
+- Commercial intent.
+- Transactional intent.
+- Navigational intent.
+- Local intent.
+- SERP competitors.
+- Content gaps.
+- Keyword gaps.
+- Topic gaps.
+- Competitor ranking.
+- Competitor content quality.
+- Competitor page structure.
+- Competitor backlinks.
+- SERP features.
+- Search demand.
+- Seasonal demand.
+- Commercial relevance.
+- Keyword difficulty, если есть подходящий источник.
+- Ranking opportunities.
+
+## K. SERP Optimization и CTR
+
+Проверить:
+
+- Search impressions.
+- Organic clicks.
+- CTR.
+- Average position.
+- Query-level performance.
+- Page-level performance.
+- Device-level performance.
+- Country-level performance.
+- Title effectiveness.
+- Description effectiveness.
+- Rich results.
+- SERP features.
+- Search appearance.
+- AI Overviews presence, если можно подтвердить.
+- CTR decline.
+- Ranking decline.
+- Search demand changes.
+- Snippet optimization opportunities.
+
+Не прогнозировать точное увеличение CTR без подходящей модели и данных.
+
+## L. Structured Data
+
+Проверить релевантные типы:
+
+- Organization.
+- LocalBusiness.
+- Product.
+- Offer.
+- AggregateRating.
+- BreadcrumbList.
+- Article.
+- BlogPosting.
+- VideoObject.
+- Recipe.
+- Event.
+- JobPosting.
+- SoftwareApplication.
+- FAQPage, где применимо.
+- Другие подходящие типы Schema.org.
+
+Проверять синтаксис, обязательные и рекомендуемые свойства, соответствие видимому содержимому и поддерживаемые Google возможности.
+
+## M. E-commerce и B2B SEO
+
+Проверить:
+
+- Product SEO.
+- Product descriptions.
+- Product specifications.
+- Availability.
+- Pricing.
+- Product images.
+- Reviews.
+- Category SEO.
+- Faceted navigation.
+- Product variants.
+- Merchant Center data.
+- B2B registration.
+- Request a Quote.
+- Lead forms.
+- Delivery information.
+- Returns and guarantees.
+- Commercial trust.
+- Stock information.
+- Product compatibility.
+- Catalog navigation.
+- Transactional intent.
+- Purchase funnel.
+
+## N. Local и International SEO
+
+Проверить:
+
+- Google Business Profile.
+- Local relevance.
+- Business information consistency.
+- Address.
+- Opening hours.
+- Business categories.
+- Local reviews.
+- Local landing pages.
+- Regional search intent.
+- Hreflang.
+- Language localization.
+- Currency localization.
+- Regional content.
+- Translation quality.
+- International canonicalization.
+
+## O. Analytics и Attribution
+
+Проверить:
+
+- Google Search Console.
+- Google Analytics 4.
+- PageSpeed Insights.
+- DataForSEO.
+- Backlink data.
+- AI Monitoring.
+- CRM attribution.
+- Revenue attribution.
+- Conversion tracking.
+- Traffic source classification.
+- Landing page performance.
+- Event tracking.
+- Revenue reporting.
+- Historical comparisons.
+- Data freshness.
+- Data reliability.
+- API data availability.
+- Missing data handling.
+
+Каждая метрика должна иметь источник, период, единицу измерения и статус достоверности.
+
+## P. Growth Opportunities
+
+Обязательно выявлять:
+
+1. High Impressions / Low CTR.
+2. Keywords ranking 4–20.
+3. High Traffic / Low Conversion.
+4. Low Keyword Coverage.
+5. Declining Content.
+6. Competitor Content Gaps.
+7. Keyword Cannibalization.
+8. Weak Internal Linking.
+9. Low Commercial Intent Traffic.
+10. AI Citation Opportunities.
+11. Indexation Blockers.
+12. High Revenue / CRO Opportunities.
+13. Missing Topic Clusters.
+14. Underperforming Landing Pages.
+15. High-Value Keyword Opportunities.
+16. Content Refresh Opportunities.
+17. SERP Feature Opportunities.
+18. Mobile UX Improvements.
+19. Conversion Funnel Improvements.
+20. Competitor Weakness Opportunities.
+
+---
+
+# 4. Проверь покрытие всех факторов существующими сервисами
+
+Сначала найди реальный реестр сервисов в архиве.
+
+Проверь каждый существующий сервис, включая:
+
+- SEO Audit.
+- Page Analyzer.
+- GSC.
+- GA4.
+- AI SEO.
+- AI Visibility / GEO.
+- Competitor Analysis.
+- Keyword Research.
+- Content Gap.
+- Internal Linking.
+- Cannibalization.
+- Revenue Attribution.
+- SEO Recommendations.
+- SEO Copilot.
+- SEO Reports.
+- Alerts / Monitoring.
+- Growth Opportunities.
+- Backlinks.
+- PageSpeed / Core Web Vitals.
+
+И остальные сервисы из фактического реестра проекта.
+
+Не предполагай, что перечень выше является полным или что количество сервисов обязательно совпадает с заявленным.
+
+Создай матрицу:
+
+| Factor | Service | Implemented | Tested | Data Source | Client Output | Missing |
+|---|---|---|---|---|---|---|
+
+Для каждого фактора укажи:
+
+- IMPLEMENTED_AND_TESTED.
+- IMPLEMENTED_NOT_TESTED.
+- PARTIALLY_IMPLEMENTED.
+- MOCK_ONLY.
+- NEEDS_CONNECTION.
+- NOT_IMPLEMENTED.
+- NOT_APPLICABLE.
+
+Определи, какие факторы отсутствуют, какие реализованы поверхностно, какие требуют улучшения и какие уже работают корректно.
+
+---
+
+# 5. Проверка реальной глубины анализа
+
+Для каждого анализатора выясни:
+
+1. Какие входные данные он принимает?
+2. Как происходит валидация URL?
+3. Какие проверки выполняет?
+4. Какие источники использует?
+5. Какие алгоритмы расчёта применяет?
+6. Какие результаты возвращает?
+7. Где сохраняются результаты?
+8. Как клиент видит результаты?
+9. Какие рекомендации формируются?
+10. Есть ли доказательства найденной проблемы?
+11. Можно ли проверить исправление?
+12. Есть ли история изменений?
+13. Есть ли защита от повторных платных запросов?
+14. Есть ли тесты?
+15. Работает ли сервис при отсутствии внешнего API?
+16. Правильно ли рассчитывается стоимость операции?
+
+Не принимай пустые результаты, демонстрационные числа или заглушки за полноценный анализ.
+
+---
+
+# 6. Единая система рекомендаций
+
+Каждая рекомендация должна иметь стандартизированную структуру:
+
+- Recommendation ID.
+- Project ID.
+- URL.
+- Service.
+- Category.
+- Factor.
+- Problem.
+- Evidence.
+- Data Source.
+- Severity.
+- Priority.
+- Business Impact.
+- Recommended Fix.
+- Implementation Steps.
+- Suggested Code or Content.
+- Estimated Effort.
+- Expected Outcome.
+- Confidence.
+- Verification Method.
+- Current Status.
+- Created At.
+- Updated At.
+- Analysis Version.
+
+Если AI предлагает изменить Title, Description, H1, текст, ссылки, структуру или код, клиент должен получить готовое предложение, а не абстрактную рекомендацию.
+
+Проверяй безопасность генерируемого кода и не допускай автоматического применения потенциально опасных изменений.
+
+---
+
+# 7. Приоритизация рекомендаций
+
+Разработай прозрачную систему приоритетов с учётом:
+
+- Severity.
+- Potential SEO Impact.
+- Potential Traffic Impact.
+- Potential Conversion Impact.
+- Potential Revenue Impact.
+- AI Visibility Opportunity.
+- Implementation Effort.
+- Confidence.
+- Data Quality.
+- Dependencies.
+- Estimated Cost.
+
+Не ставь низкозначительные косметические изменения выше критических проблем индексации.
+
+Отдельно выделяй:
+
+- Critical Fixes.
+- Quick Wins.
+- High-Impact Opportunities.
+- Content Opportunities.
+- AI Visibility Opportunities.
+- Conversion Opportunities.
+- Long-Term Improvements.
+
+Прогнозируемый эффект должен быть обозначен как оценка, а не гарантированный результат.
+
+---
+
+# 8. Scoring System
+
+Проверь и при необходимости улучши существующие SEO, Visibility и Growth Scores с сохранением совместимости и версионирования.
+
+Предусмотри диагностические измерения:
+
+- Technical Health.
+- On-Page SEO.
+- Content Quality.
+- Performance.
+- E-E-A-T Readiness.
+- Internal Linking.
+- AI Visibility Readiness.
+- Observed AI Visibility.
+- Conversion Readiness.
+- Growth Opportunity.
+
+Не обязательно создавать отдельную глобальную оценку для каждого направления. Сначала проверь существующую архитектуру.
+
+Требования:
+
+1. Прозрачные формулы.
+2. Объяснимые веса.
+3. Версионирование.
+4. Сопоставимость исторических результатов.
+5. Отдельная обработка отсутствующих данных.
+6. Отсутствие искусственно высоких оценок.
+7. Отсутствие наказания за неприменимые факторы.
+8. Отдельное отображение readiness и фактических результатов.
+
+---
+
+# 9. Интерфейс Page Analyzer
+
+Главный принцип: **результаты анализа и рекомендации должны находиться вместе на одной странице**, без необходимости постоянно переходить между разделами.
+
+Клиент должен видеть:
+
+1. URL и дату анализа.
+2. Общую диагностическую картину.
+3. SEO Health.
+4. AI Visibility.
+5. Conversion Readiness.
+6. Content Quality.
+7. Technical Health.
+8. Growth Opportunities.
+9. Критические проблемы.
+10. Рекомендации по приоритетам.
+11. Доказательства проблем.
+12. Конкретные инструкции исправления.
+13. Готовые тексты или фрагменты кода.
+14. Историю анализа.
+15. Изменения показателей.
+16. Возможность повторной проверки.
+17. Источники данных.
+18. Статусы неподключённых интеграций.
+
+Используй утверждённую дизайн-систему проекта.
+
+Не перегружай интерфейс десятками одновременно раскрытых блоков. Используй компактные сводки, фильтры, раскрывающиеся детали и удобную мобильную адаптацию.
+
+---
+
+# 10. Оптимизация стоимости AI и API
+
+Это обязательное требование.
+
+Используй:
+
+- Локальные PHP-проверки для технических факторов.
+- Детерминированные алгоритмы там, где AI не нужен.
+- Groq для подходящих простых AI-задач.
+- Claude только для сложных задач, где это оправдано.
+- DataForSEO для необходимых внешних поисковых данных.
+- GSC/GA4 для фактических пользовательских показателей.
+- Кеширование с корректным TTL.
+- Дедупликацию запросов.
+- Батчинг.
+- Оптимизацию токенов.
+- Повторное использование достоверных результатов.
+- Ограничение ненужных повторных анализов.
+- Контроль стоимости до выполнения операции.
+
+Соблюдай финансовую последовательность:
+
+QUOTE → CONFIRM → RESERVE → RUN → CHARGE → RELEASE.
+
+Проверь идемпотентность, корректность списаний, возврат неиспользованных резервов и расчёт маржи.
+
+Нельзя ради увеличения числа проверяемых факторов создавать неконтролируемые расходы на внешние сервисы.
+
+---
+
+# 11. Функциональные тесты
+
+Проверь следующие сценарии:
+
+- Валидный URL.
+- Невалидный URL.
+- Недоступный URL.
+- HTTP 404.
+- HTTP 500.
+- Redirect.
+- Canonical conflict.
+- Noindex.
+- Robots blocking.
+- Empty page.
+- JavaScript-heavy page.
+- Large HTML.
+- Duplicate content.
+- Missing Title.
+- Missing H1.
+- Multiple H1.
+- Broken links.
+- Missing alt.
+- Invalid structured data.
+- Slow page.
+- Mobile usability problems.
+- Multilingual page.
+- E-commerce page.
+- B2B landing page.
+- Blog article.
+- SaaS landing page.
+- No GSC connection.
+- No GA4 connection.
+- No AI provider connection.
+- Empty provider response.
+- API timeout simulation.
+- Insufficient balance.
+- Duplicate operation.
+- Interrupted operation.
+- Unauthorized access.
+- Cross-project data isolation.
+- Incorrect recommendation data.
+- Historical result compatibility.
+
+Для каждого теста укажи:
+
+- Test ID.
+- Tested Component.
+- Input.
+- Expected Result.
+- Actual Result.
+- PASS / FAIL / BLOCKED.
+- Evidence.
+- Fix, если требуется.
+
+Не утверждай, что тест прошёл, если он фактически не запускался.
+
+---
+
+# 12. Исправление и улучшение проекта
+
+После аудита:
+
+1. Определи отсутствующие обязательные факторы.
+2. Определи неправильно реализованные проверки.
+3. Найди дублирующую логику.
+4. Проверь существующие контракты данных.
+5. Составь план исправлений.
+6. Исправь ошибки, которые можно безопасно исправить.
+7. Добавь недостающие локальные проверки.
+8. Улучши генерацию рекомендаций.
+9. Проверь корректность расчётов.
+10. Добавь необходимые тесты.
+11. Проверь отсутствие регрессий.
+12. Обнови документацию.
+13. Обнови мастер-промпт и спецификации проекта.
+14. Сохрани все рабочие функции.
+
+Не создавай новую архитектуру с нуля, если существующая позволяет корректно реализовать необходимые изменения.
+
+---
+
+# 13. Обязательный итоговый отчёт
+
+Предоставь полный отчёт по результатам аудита.
+
+## A. Общая готовность
+
+- Сколько сервисов найдено.
+- Сколько сервисов реально проверено.
+- Сколько факторов предусмотрено.
+- Сколько факторов реализовано.
+- Сколько факторов проверено тестами.
+- Сколько факторов реализовано частично.
+- Сколько факторов отсутствует.
+- Сколько требуют внешних API.
+- Сколько работают автономно.
+
+## B. Матрица покрытия
+
+Покажи все факторы по категориям, их статус и соответствующий сервис.
+
+## C. Обнаруженные проблемы
+
+Раздели проблемы по критичности и влиянию.
+
+## D. Выполненные исправления
+
+Перечисли изменённые файлы, функции, миграции и тесты.
+
+## E. Тестирование
+
+Предоставь фактические результаты выполненных тестов.
+
+## F. Ограничения
+
+Отдельно укажи всё, что не удалось проверить из-за отсутствия окружения, MySQL, браузера или внешних API.
+
+## G. Следующие приоритеты
+
+Определи конкретные задачи, необходимые для завершения разработки.
+
+## H. Готовность к запуску
+
+Не используй статус READY FOR PRODUCTION, пока не пройдены обязательные технические, функциональные, финансовые, интеграционные и безопасностные проверки.
+
+---
+
+# 14. Критерии завершения
+
+Задача считается выполненной только тогда, когда:
+
+- Все перечисленные факторы проверены на предмет покрытия.
+- Создана полная матрица факторов и сервисов.
+- Для каждого фактора определён источник данных.
+- Отсутствующие проверки явно зафиксированы.
+- Критические ошибки исправлены либо обоснованно заблокированы.
+- Реализованные проверки подтверждены тестами.
+- Рекомендации содержат практические действия.
+- Клиентский интерфейс показывает результаты и рекомендации вместе.
+- Сохранены существующие сервисы.
+- Сохранены архитектура, локализации и утверждённый дизайн.
+- Финансовая логика не нарушена.
+- Не добавлены ненужные расходы на API.
+- Документация обновлена.
+- Подготовлен полный технический отчёт.
+
+**Начни с проверки реального архива проекта и инвентаризации всех сервисов. Не делай предположений о готовности функциональности без проверки кода и тестов.**
+
+Главный результат: AIVisiory.com должен не просто анализировать SEO-факторы, а помогать клиенту систематически улучшать поисковую видимость, AI-присутствие, качество трафика, конверсии и коммерческие результаты на основе достоверных данных и конкретных рекомендаций.

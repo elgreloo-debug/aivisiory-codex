@@ -1,0 +1,29 @@
+{
+  "factors": 349,
+  "direct_php_identifier_reference_rows": 38,
+  "verification_counts": {
+    "input_verified": {
+      "NO": 349
+    },
+    "evidence_verified": {
+      "NO": 349
+    },
+    "algorithm_verified": {
+      "NO": 349
+    },
+    "tenant_acl_verified": {
+      "NO": 349
+    },
+    "billing_verified": {
+      "NO": 349
+    },
+    "output_verified": {
+      "NO": 349
+    },
+    "end_to_end_certified": {
+      "NO": 349
+    }
+  },
+  "certified_e2e": 0,
+  "note": "Static inventory only; no live data, tenant SQL, browser or provider execution."
+}

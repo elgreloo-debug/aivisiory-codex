@@ -1,0 +1,34 @@
+{
+    "scope": "Disposable PDO snapshot\/restore, not mysqldump, production MySQL or offsite recovery",
+    "tables": 62,
+    "cases": [
+        {
+            "test": "target must not pre-exist",
+            "status": "PASS"
+        },
+        {
+            "test": "canary must not pre-exist",
+            "status": "PASS"
+        },
+        {
+            "test": "binary-safe backup roundtrip",
+            "status": "PASS"
+        },
+        {
+            "test": "all tables and row hashes recovered",
+            "status": "PASS"
+        },
+        {
+            "test": "source unchanged",
+            "status": "PASS"
+        },
+        {
+            "test": "restored foreign keys enforced",
+            "status": "PASS"
+        },
+        {
+            "test": "restored minimum amount enforced",
+            "status": "PASS"
+        }
+    ]
+}

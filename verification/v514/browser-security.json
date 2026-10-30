@@ -1,0 +1,20 @@
+[
+  {
+    "locale": "en",
+    "status": "PASS",
+    "errors": [],
+    "breadcrumb_display": "flex"
+  },
+  {
+    "locale": "ru",
+    "status": "PASS",
+    "errors": [],
+    "breadcrumb_display": "flex"
+  },
+  {
+    "locale": "uk",
+    "status": "PASS",
+    "errors": [],
+    "breadcrumb_display": "flex"
+  }
+]

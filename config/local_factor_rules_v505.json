@@ -1,0 +1,154 @@
+{
+  "version": "local-factor-rule-registry-v505-static",
+  "acceptance": "STATIC_MAPPING_ONLY_NOT_FACTOR_CERTIFICATION",
+  "factor_ids": "config/factors.json",
+  "traceability": "verification/v505/FACTOR_349_RECONCILIATION_v505.csv",
+  "groups": {
+    "A": {
+      "scope": "Technical SEO",
+      "candidate_sources": [
+        "src/Seo/HtmlSignals.php",
+        "src/Seo/HttpFactorEvidence.php",
+        "src/Seo/FactorEvidence.php"
+      ],
+      "requires_user_capture_for_http": true
+    },
+    "B": {
+      "scope": "On-page content",
+      "candidate_sources": [
+        "src/Seo/ContentEvidence.php",
+        "src/Seo/TrustedVisibleText.php",
+        "src/Seo/FactorEvidence.php"
+      ],
+      "html_subset_possible": true
+    },
+    "C": {
+      "scope": "Performance and CWV",
+      "candidate_sources": [
+        "src/ServiceWorkbench/Analyses.php::pagespeed",
+        "src/ServiceWorkbench/Analytics.php"
+      ],
+      "requires_imported_field_or_lab_data": true
+    },
+    "D": {
+      "scope": "Trust, quality and provenance",
+      "candidate_sources": [
+        "src/Seo/TrustProvenanceEvidence.php",
+        "src/Seo/MarkupFactorEvidence.php"
+      ],
+      "human_or_external_validation_required_for_claims": true
+    },
+    "E": {
+      "scope": "Internal linking and site architecture",
+      "candidate_sources": [
+        "src/Seo/SiteInternalLinkGraph.php",
+        "src/Seo/ProjectGraphFactorIntegration.php",
+        "src/PageSet/PageSetReport.php"
+      ],
+      "scope_is_user_supplied_page_set": true
+    },
+    "F": {
+      "scope": "Off-page evidence",
+      "candidate_sources": [
+        "src/ServiceWorkbench/Analyses.php::backlinks",
+        "src/Services/OfflineServiceGateway.php"
+      ],
+      "source_import_required": true
+    },
+    "G": {
+      "scope": "AI visibility and answer readiness",
+      "candidate_sources": [
+        "src/Seo/AnswerStructureEvidence.php",
+        "src/Seo/EntityEvidence.php",
+        "src/ServiceWorkbench/Analyses.php::ai_mentions"
+      ],
+      "readiness_distinct_from_observed_mentions": true
+    },
+    "H": {
+      "scope": "Conversion and business outcomes",
+      "candidate_sources": [
+        "src/Services/LocalAdditionalProcessors.php::conversion_opportunities",
+        "src/ServiceWorkbench/Analytics.php::ga4"
+      ],
+      "no_causal_uplift_without_experiment": true
+    },
+    "I": {
+      "scope": "UX and rendered behavior",
+      "candidate_sources": [
+        "src/Seo/HtmlSignals.php",
+        "src/ServiceWorkbench/Analyses.php::mobile"
+      ],
+      "browser_measurements_not_available_to_static_html": true
+    },
+    "J": {
+      "scope": "Intent and competitor evidence",
+      "candidate_sources": [
+        "src/ServiceWorkbench/Executor.php::search_intent",
+        "src/ServiceWorkbench/Analytics.php::keywords"
+      ],
+      "local_search_intent_is_exact_token_only": true
+    },
+    "K": {
+      "scope": "SERP and CTR",
+      "candidate_sources": [
+        "src/ServiceWorkbench/Analytics.php::gsc",
+        "src/Services/LocalDataProcessors.php::ctr_opportunities"
+      ],
+      "period_country_device_provenance_required": true
+    },
+    "L": {
+      "scope": "Structured data",
+      "candidate_sources": [
+        "src/Seo/StructuredDataDiagnostics.php",
+        "src/Audit/SchemaAudit.php",
+        "src/Seo/MarkupFactorEvidence.php"
+      ],
+      "rich_result_eligibility_not_inferred": true
+    },
+    "M": {
+      "scope": "E-commerce and B2B",
+      "candidate_sources": [
+        "src/Seo/MarkupFactorEvidence.php",
+        "src/Seo/HtmlSignals.php"
+      ],
+      "business_data_must_be_supplied": true
+    },
+    "N": {
+      "scope": "Local and international",
+      "candidate_sources": [
+        "src/Seo/InternationalSeoEvidence.php",
+        "src/Seo/MarkupFactorEvidence.php"
+      ],
+      "sitewide_consistency_requires_page_set": true
+    },
+    "O": {
+      "scope": "Analytics and attribution",
+      "candidate_sources": [
+        "src/ServiceWorkbench/Analytics.php",
+        "src/Google/GoogleMetrics.php"
+      ],
+      "live_google_access_disabled": true
+    },
+    "P": {
+      "scope": "Growth opportunities",
+      "candidate_sources": [
+        "src/Services/LocalDataProcessors.php",
+        "src/Growth/OpportunityEngine.php",
+        "src/Growth/ImpactReview.php"
+      ],
+      "effect_is_hypothesis_without_business_measurement": true
+    }
+  },
+  "result_states": [
+    "PASS",
+    "ISSUE",
+    "NOT_MEASURED",
+    "BLOCKED",
+    "NEEDS_DATA",
+    "NEEDS_CONNECTION"
+  ],
+  "scoring": "Emit PASS/ISSUE only when exact factor source and minimum evidence contract exist. Missing or out-of-scope data stays NOT_MEASURED/BLOCKED. Never penalize not-applicable facts or convert missing to zero.",
+  "unresolved": "Each row has category source scope and literal references where present; none of those establish algorithm correctness, evidence, UI, persistence, ACL, cost or recheck acceptance.",
+  "e2e_certification": "0/349",
+  "source_literal_index": "verification/v504/FACTOR_CODE_LITERAL_INDEX_v504.csv"
+}

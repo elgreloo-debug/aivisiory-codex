@@ -1,0 +1,32 @@
+{
+  "version": "v514",
+  "version_number": 514,
+  "date": "2026-10-29",
+  "status": "NO-GO",
+  "production_ready": false,
+  "factors_total": 349,
+  "services_total": 35,
+  "factor_e2e_certified": 0,
+  "service_e2e_certified": 0,
+  "php_tests": {
+    "PASS": 400,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0
+  },
+  "gate_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "browser_authenticated": {
+    "passed": 214,
+    "failed": 0
+  },
+  "browser_navigation": 22,
+  "admin_locales_without_console_errors": 3,
+  "scope": "Fresh bounded local tests; external providers, real payments and full 349-factor acceptance unrun."
+}

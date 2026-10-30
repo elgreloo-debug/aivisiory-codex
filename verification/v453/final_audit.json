@@ -1,0 +1,82 @@
+{
+  "version": "v453",
+  "production_ready": false,
+  "environment": {
+    "php": "8.3.6",
+    "db": "MariaDB 10.11.14",
+    "extensions": [
+      "DOM",
+      "mbstring",
+      "PDO MySQL"
+    ],
+    "http": "PHP development server",
+    "target_mysql": "BLOCKED_NOT_AVAILABLE",
+    "apache": "BLOCKED_NOT_AVAILABLE",
+    "chrome": "BLOCKED_SEGFAULT_ON_VERSION"
+  },
+  "migrations": {
+    "count": 35,
+    "clean_apply": "PASS",
+    "repeat": "PASS",
+    "missing_numbers": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "new": "041_wallet_topups.sql"
+  },
+  "tests": {
+    "offline_suites_pass": 21,
+    "offline_suites_fail": 0,
+    "php_lint_files": 275,
+    "php_lint_errors": 0,
+    "wallet_unit_assertions": 37,
+    "wallet_sql_cases": 24,
+    "wallet_http_cases": 48,
+    "auth_http_cases": 22,
+    "account_http_cases": 61,
+    "service_http_sql_cases": 272,
+    "service_positive": 35,
+    "service_negative": 35,
+    "service_oversize": 35,
+    "topup_race": {
+      "requests": 8,
+      "credits": 1,
+      "replays": 7
+    },
+    "pdo_restore": {
+      "tables": 61,
+      "cases": 7,
+      "scope": "Disposable PDO snapshot and restore; not a production backup tool"
+    }
+  },
+  "factor_e2e": {
+    "total": 349,
+    "certified": 0,
+    "status": "BLOCKED_INDIVIDUAL_ACCEPTANCE_NOT_COMPLETED"
+  },
+  "payment_status": "LOCAL_CONTRACT_TESTED_LIVE_ADAPTER_NOT_IMPLEMENTED",
+  "live_external_calls": 0,
+  "reference": {
+    "library_file_id": "libfile_dd7c2a0a394c8191859a4ae6fe9e0e32",
+    "path": "docs/design/AIVisiory_PUBLIC_SITE_DESIGN_PROTOTYPE_v8_13.html",
+    "bytes": 451832,
+    "sha256": "d97a0fb800e9ce5e420336880fe277a5dc29b962be21c706c9150b9aec230baf",
+    "original_preserved": true,
+    "visual_parity": "BLOCKED_BROWSER",
+    "source_color_comparison": "Both sources use #009fe3; this does not establish visual parity."
+  },
+  "limitations": [
+    "Refunds, configurable spending budgets and verified paid-job settlement incomplete",
+    "PayPal order/capture/webhook adapter not implemented or enabled",
+    "All 35 services tested with supplied data, not all paid/provider flows",
+    "Individual 349-factor certification not performed",
+    "Chrome rendering, Apache and target MySQL unavailable",
+    "V8.13 obtained; visual parity not established",
+    "27 canonical routes remain planned; admin localization incomplete",
+    "Production deployment, operational backups and load acceptance remain pending"
+  ]
+}

@@ -1,0 +1,6 @@
+PASS factor measurement evidence v411
+PASS factor evidence v311
+PASS factor recommendations v318
+PASS factor recommendations v319
+PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410
+PASS factor-support algorithms v409

@@ -1,0 +1,10 @@
+{
+    "scope": "DEMO local analyzer microbenchmark, not production capacity or external API performance",
+    "iterations": 25,
+    "input_bytes": 2516,
+    "p50_ms": 1.869226,
+    "p95_ms": 3.275464,
+    "peak_memory_bytes": 6291456,
+    "report_bytes": 530528,
+    "oversized_input_rejected": true
+}

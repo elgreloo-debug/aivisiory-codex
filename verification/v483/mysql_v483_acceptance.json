@@ -1,0 +1,153 @@
+{
+  "version": "v483",
+  "mysql_version": "8.0.46-0ubuntu0.24.04.3",
+  "scope": "temporary disposable loopback MySQL 8; no external integrations",
+  "integration_gate": [
+    {
+      "name": "migration_apply",
+      "status": "PASS"
+    },
+    {
+      "name": "migration_repeat",
+      "status": "PASS"
+    },
+    {
+      "name": "migration_status",
+      "status": "PASS"
+    },
+    {
+      "name": "wallet_unit",
+      "status": "PASS"
+    },
+    {
+      "name": "wallet_sql",
+      "status": "PASS"
+    },
+    {
+      "name": "race_setup",
+      "status": "PASS"
+    },
+    {
+      "name": "race_verify",
+      "status": "PASS"
+    },
+    {
+      "name": "pdo_restore",
+      "status": "PASS"
+    },
+    {
+      "name": "wallet_http",
+      "status": "PASS"
+    },
+    {
+      "name": "wallet_concurrency",
+      "status": "PASS"
+    },
+    {
+      "name": "http_auth",
+      "status": "PASS"
+    },
+    {
+      "name": "account_http",
+      "status": "PASS"
+    },
+    {
+      "name": "service_workflow",
+      "status": "PASS"
+    },
+    {
+      "name": "project_comparison_store",
+      "status": "PASS"
+    },
+    {
+      "name": "project_comparison_http",
+      "status": "PASS"
+    }
+  ],
+  "project_comparison_cases": [
+    {
+      "test": "comparison report persisted and reopened with factor evidence",
+      "status": "PASS"
+    },
+    {
+      "test": "identical comparison request is idempotent",
+      "status": "PASS"
+    },
+    {
+      "test": "keyword comparison uses same persistent report contract",
+      "status": "PASS"
+    },
+    {
+      "test": "changed link snapshot creates a new A19 recheck report",
+      "status": "PASS"
+    },
+    {
+      "test": "identical changed-snapshot recheck remains idempotent",
+      "status": "PASS"
+    },
+    {
+      "test": "saved comparison history is scoped and ordered for the project user",
+      "status": "PASS"
+    },
+    {
+      "test": "nonmember cannot enumerate saved comparison history",
+      "status": "PASS"
+    },
+    {
+      "test": "same-tenant nonmember cannot read comparison report",
+      "status": "PASS"
+    },
+    {
+      "test": "foreign or missing selected URL rejected",
+      "status": "PASS"
+    }
+  ],
+  "migration_042_apply_repeat": "PASS",
+  "external_integrations": "NOT CALLED",
+  "apache_browser": "NOT RUN: no browser binary; authenticated loopback HTTP passed",
+  "production_readiness": "NOT READY",
+  "changed_snapshot_recheck": "PASS: store() writes changed snapshot; changed A19 report is persisted; repeated request is idempotent; scoped history lists both versions",
+  "customer_delta_render_tests": 13,
+  "authenticated_comparison_http_cases": [
+    {
+      "test": "login form provides CSRF token",
+      "status": "PASS"
+    },
+    {
+      "test": "customer session authenticates",
+      "status": "PASS"
+    },
+    {
+      "test": "customer comparison form loads selected project pages",
+      "status": "PASS"
+    },
+    {
+      "test": "comparison form POST redirects to persisted report",
+      "status": "PASS"
+    },
+    {
+      "test": "repeated customer POST reopens same idempotent report",
+      "status": "PASS"
+    },
+    {
+      "test": "redirected customer report renders stored comparison",
+      "status": "PASS"
+    },
+    {
+      "test": "latest report opens with customer A19 delta",
+      "status": "PASS"
+    },
+    {
+      "test": "delta is localized in Russian",
+      "status": "PASS"
+    },
+    {
+      "test": "delta is localized in Ukrainian",
+      "status": "PASS"
+    },
+    {
+      "test": "nonexistent report fails closed",
+      "status": "PASS"
+    }
+  ]
+}

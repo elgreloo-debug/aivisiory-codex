@@ -1,0 +1,8 @@
+=== tests/test_content_readability_factor_v374.php
+PASS content readability factor v374
+=== tests/test_unified_factor_actions_v372.php
+PASS unified canonical factor actions v372
+=== tests/test_jsonld_factor_v368.php
+PASS v368 JSON-LD factor and recommendations
+=== tests/test_trust_factor_mapping_v370.php
+PASS provenance factor mapping

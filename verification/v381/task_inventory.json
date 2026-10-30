@@ -1,0 +1,17 @@
+{
+  "version": "v381",
+  "factor_count": 349,
+  "service_count": 35,
+  "factor_states": {
+    "STATIC_MAPPING_FOUND_NOT_END_TO_END_VERIFIED": 34,
+    "NO_MAPPING_FOUND_IN_TWO_PAGE_ANALYZERS": 315
+  },
+  "service_states": {
+    "LOCAL_PROCESSOR": 22,
+    "NEEDS_CONNECTION_OR_IMPLEMENTATION": 6,
+    "BOUND_FIXTURE_ONLY": 4,
+    "LOCAL_EVIDENCE_PROCESSOR": 3
+  },
+  "autonomous_tasks_document": "docs/AUTONOMOUS_BACKLOG_v381.md",
+  "new_fix": "Unicode brand label boundary matching"
+}

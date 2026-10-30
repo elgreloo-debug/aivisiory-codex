@@ -1,0 +1,14 @@
+{
+  "version": "v436",
+  "new_evidence_assertions": 9,
+  "new_evidence_assertions_passed": 9,
+  "php_files_linted": 679,
+  "php_lint_errors": 0,
+  "existing_finance_locale_assertions_passed": 86,
+  "factor_matrix_rows": 349,
+  "mysql": "NOT_TESTED",
+  "browser": "NOT_TESTED",
+  "live_apis": "NOT_CONNECTED",
+  "positive_service_scenarios": "18 passed; 17 blocked by environment (prior evidence)",
+  "clean_build_policy": "remove only transient caches; preserve historic audit evidence"
+}

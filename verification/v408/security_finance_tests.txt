@@ -1,0 +1,29 @@
+== test_systematic_35_349_v402.php ==
+{
+    "services_checked": 35,
+    "services_pass": 35,
+    "services_failed": [],
+    "factors_checked": 349,
+    "unmeasured_without_evidence": 349,
+    "certified_without_evidence": 0
+}
+== test_security_regression_v383.php ==
+PASS security regression v383
+== test_project_link_security_v397.php ==
+PASS link ACL static and HTTP route contract
+== test_linked_wallet_guards_v353.php ==
+PASS linked wallet guards v353 (static and validation only)
+== test_wallet_v38.php ==
+wallet_v38: 17/17 PASS
+== wallet_reservation_v137.php ==
+Wallet reservation repository v137 contract passed (no MySQL runtime)
+== wallet_settlement_v140.php ==
+Wallet settlement v140 contract passed (no MySQL runtime)
+== wallet_integrity_v144.php ==
+PASS: 5 wallet integrity fixtures
+== wallet_integrity_hardening_v145.php ==
+PASS: 7 wallet integrity hardening fixtures
+== local_security_v233.php ==
+PASS 5 local security assertions
+== local_security_v242.php ==
+PASS 5 URL and topic security checks

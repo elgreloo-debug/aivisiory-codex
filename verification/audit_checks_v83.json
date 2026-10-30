@@ -1,0 +1,615 @@
+{
+  "version": "v83",
+  "checks": [
+    {
+      "name": "index.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/index.php\n"
+    },
+    {
+      "name": "public/account_security.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/account_security.php\n"
+    },
+    {
+      "name": "public/admin.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/admin.php\n"
+    },
+    {
+      "name": "public/admin_logins.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/admin_logins.php\n"
+    },
+    {
+      "name": "public/api/impact.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/api/impact.php\n"
+    },
+    {
+      "name": "public/blog_more.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/blog_more.php\n"
+    },
+    {
+      "name": "public/demo_prices_admin.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/demo_prices_admin.php\n"
+    },
+    {
+      "name": "public/google_callback.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/google_callback.php\n"
+    },
+    {
+      "name": "public/google_connect.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/google_connect.php\n"
+    },
+    {
+      "name": "public/google_link_start.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/google_link_start.php\n"
+    },
+    {
+      "name": "public/google_login_callback.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/google_login_callback.php\n"
+    },
+    {
+      "name": "public/google_login_start.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/google_login_start.php\n"
+    },
+    {
+      "name": "public/google_metrics.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/google_metrics.php\n"
+    },
+    {
+      "name": "public/google_resources.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/google_resources.php\n"
+    },
+    {
+      "name": "public/google_unlink.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/google_unlink.php\n"
+    },
+    {
+      "name": "public/index.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/index.php\n"
+    },
+    {
+      "name": "public/login.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/login.php\n"
+    },
+    {
+      "name": "public/logout.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/logout.php\n"
+    },
+    {
+      "name": "public/page_check.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/page_check.php\n"
+    },
+    {
+      "name": "public/page_check_diff.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/page_check_diff.php\n"
+    },
+    {
+      "name": "public/page_check_enqueue.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/page_check_enqueue.php\n"
+    },
+    {
+      "name": "public/page_check_history.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/page_check_history.php\n"
+    },
+    {
+      "name": "public/page_check_job.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/page_check_job.php\n"
+    },
+    {
+      "name": "public/project_create.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/project_create.php\n"
+    },
+    {
+      "name": "public/quote_preview.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/quote_preview.php\n"
+    },
+    {
+      "name": "public/router.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/router.php\n"
+    },
+    {
+      "name": "public/seo_batch_enqueue.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/seo_batch_enqueue.php\n"
+    },
+    {
+      "name": "public/seo_preview.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/seo_preview.php\n"
+    },
+    {
+      "name": "public/seo_queue_summary.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/seo_queue_summary.php\n"
+    },
+    {
+      "name": "public/site-preview.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/site-preview.php\n"
+    },
+    {
+      "name": "public/url_intake.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/public/url_intake.php\n"
+    },
+    {
+      "name": "scripts/migrate.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/scripts/migrate.php\n"
+    },
+    {
+      "name": "scripts/preflight.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/scripts/preflight.php\n"
+    },
+    {
+      "name": "scripts/seed_blog_drafts.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/scripts/seed_blog_drafts.php\n"
+    },
+    {
+      "name": "scripts/seo_worker.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/scripts/seo_worker.php\n"
+    },
+    {
+      "name": "src/Auth.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Auth.php\n"
+    },
+    {
+      "name": "src/BlogRenderer.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/BlogRenderer.php\n"
+    },
+    {
+      "name": "src/BlogRepository.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/BlogRepository.php\n"
+    },
+    {
+      "name": "src/Dashboard/DashboardView.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Dashboard/DashboardView.php\n"
+    },
+    {
+      "name": "src/Dashboard/ProjectCreator.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Dashboard/ProjectCreator.php\n"
+    },
+    {
+      "name": "src/Dashboard/ProjectRepository.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Dashboard/ProjectRepository.php\n"
+    },
+    {
+      "name": "src/Dashboard/UrlFileParser.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Dashboard/UrlFileParser.php\n"
+    },
+    {
+      "name": "src/Dashboard/UrlIntake.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Dashboard/UrlIntake.php\n"
+    },
+    {
+      "name": "src/Db.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Db.php\n"
+    },
+    {
+      "name": "src/Finance/DemoQuote.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Finance/DemoQuote.php\n"
+    },
+    {
+      "name": "src/Finance/OperationPricing.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Finance/OperationPricing.php\n"
+    },
+    {
+      "name": "src/Finance/WalletWorkflow.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Finance/WalletWorkflow.php\n"
+    },
+    {
+      "name": "src/Google/GoogleConnections.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Google/GoogleConnections.php\n"
+    },
+    {
+      "name": "src/Google/GoogleMetrics.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Google/GoogleMetrics.php\n"
+    },
+    {
+      "name": "src/Google/GoogleOAuth.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Google/GoogleOAuth.php\n"
+    },
+    {
+      "name": "src/Google/GoogleSignIn.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Google/GoogleSignIn.php\n"
+    },
+    {
+      "name": "src/Google/GoogleSignInRepository.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Google/GoogleSignInRepository.php\n"
+    },
+    {
+      "name": "src/ImpactCalculator.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/ImpactCalculator.php\n"
+    },
+    {
+      "name": "src/ImpactDashboard.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/ImpactDashboard.php\n"
+    },
+    {
+      "name": "src/ImpactEndpoint.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/ImpactEndpoint.php\n"
+    },
+    {
+      "name": "src/Locale/Translator.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Locale/Translator.php\n"
+    },
+    {
+      "name": "src/Locale/en.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Locale/en.php\n"
+    },
+    {
+      "name": "src/Locale/ru.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Locale/ru.php\n"
+    },
+    {
+      "name": "src/Locale/uk.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Locale/uk.php\n"
+    },
+    {
+      "name": "src/LoginGuard.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/LoginGuard.php\n"
+    },
+    {
+      "name": "src/Pagination/SqlPager.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Pagination/SqlPager.php\n"
+    },
+    {
+      "name": "src/PublicPage.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/PublicPage.php\n"
+    },
+    {
+      "name": "src/Recommendations/RecommendationEngine.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Recommendations/RecommendationEngine.php\n"
+    },
+    {
+      "name": "src/Recommendations/RecommendationRepository.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Recommendations/RecommendationRepository.php\n"
+    },
+    {
+      "name": "src/Registry/Registry.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Registry/Registry.php\n"
+    },
+    {
+      "name": "src/Routing/HttpKernel.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Routing/HttpKernel.php\n"
+    },
+    {
+      "name": "src/Routing/RouteResolver.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Routing/RouteResolver.php\n"
+    },
+    {
+      "name": "src/SafeUrlPolicy.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/SafeUrlPolicy.php\n"
+    },
+    {
+      "name": "src/Security.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Security.php\n"
+    },
+    {
+      "name": "src/SensitiveActionGuard.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/SensitiveActionGuard.php\n"
+    },
+    {
+      "name": "src/Seo/PageAnalyzer.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Seo/PageAnalyzer.php\n"
+    },
+    {
+      "name": "src/Seo/PageCheckDiff.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Seo/PageCheckDiff.php\n"
+    },
+    {
+      "name": "src/Seo/PageCheckHistory.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Seo/PageCheckHistory.php\n"
+    },
+    {
+      "name": "src/Seo/PageCheckLimiter.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Seo/PageCheckLimiter.php\n"
+    },
+    {
+      "name": "src/Seo/PageScore.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Seo/PageScore.php\n"
+    },
+    {
+      "name": "src/Seo/SafePageFetcher.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Seo/SafePageFetcher.php\n"
+    },
+    {
+      "name": "src/Seo/SeoJobQueue.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/Seo/SeoJobQueue.php\n"
+    },
+    {
+      "name": "src/SessionGuard.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/src/SessionGuard.php\n"
+    },
+    {
+      "name": "tests/architecture_v28.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/architecture_v28.php\n"
+    },
+    {
+      "name": "tests/audit_regression_v83.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/audit_regression_v83.php\n"
+    },
+    {
+      "name": "tests/auth_contract.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/auth_contract.php\n"
+    },
+    {
+      "name": "tests/blog_integration_v50.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/blog_integration_v50.php\n"
+    },
+    {
+      "name": "tests/dashboard_v57.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/dashboard_v57.php\n"
+    },
+    {
+      "name": "tests/demo_quote_v61.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/demo_quote_v61.php\n"
+    },
+    {
+      "name": "tests/google_link_v65.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/google_link_v65.php\n"
+    },
+    {
+      "name": "tests/google_metrics_v63.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/google_metrics_v63.php\n"
+    },
+    {
+      "name": "tests/google_oauth_v62.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/google_oauth_v62.php\n"
+    },
+    {
+      "name": "tests/google_signin_v64.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/google_signin_v64.php\n"
+    },
+    {
+      "name": "tests/google_unlink_v66.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/google_unlink_v66.php\n"
+    },
+    {
+      "name": "tests/integration/seo_queue_mysql_v81.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/integration/seo_queue_mysql_v81.php\n"
+    },
+    {
+      "name": "tests/integration_contract.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/integration_contract.php\n"
+    },
+    {
+      "name": "tests/page_analyzer_v70.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/page_analyzer_v70.php\n"
+    },
+    {
+      "name": "tests/project_creation_v58.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/project_creation_v58.php\n"
+    },
+    {
+      "name": "tests/related_articles_v54.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/related_articles_v54.php\n"
+    },
+    {
+      "name": "tests/route_alignment_v43.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/route_alignment_v43.php\n"
+    },
+    {
+      "name": "tests/routing_v29.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/routing_v29.php\n"
+    },
+    {
+      "name": "tests/security_v27.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/security_v27.php\n"
+    },
+    {
+      "name": "tests/sensitive_action_guard_v67.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/sensitive_action_guard_v67.php\n"
+    },
+    {
+      "name": "tests/seo_audit_v80.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_audit_v80.php\n"
+    },
+    {
+      "name": "tests/seo_batch_ui_v79.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_batch_ui_v79.php\n"
+    },
+    {
+      "name": "tests/seo_batch_v78.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_batch_v78.php\n"
+    },
+    {
+      "name": "tests/seo_diff_v73.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_diff_v73.php\n"
+    },
+    {
+      "name": "tests/seo_history_v72.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_history_v72.php\n"
+    },
+    {
+      "name": "tests/seo_limits_v75.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_limits_v75.php\n"
+    },
+    {
+      "name": "tests/seo_preview_v71.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_preview_v71.php\n"
+    },
+    {
+      "name": "tests/seo_queue_reliability_v77.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_queue_reliability_v77.php\n"
+    },
+    {
+      "name": "tests/seo_queue_v76.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_queue_v76.php\n"
+    },
+    {
+      "name": "tests/seo_score_v74.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/seo_score_v74.php\n"
+    },
+    {
+      "name": "tests/test_blog.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/test_blog.php\n"
+    },
+    {
+      "name": "tests/test_content_v34.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/test_content_v34.php\n"
+    },
+    {
+      "name": "tests/test_finance_v37.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/test_finance_v37.php\n"
+    },
+    {
+      "name": "tests/test_google_comparison_v69.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/test_google_comparison_v69.php\n"
+    },
+    {
+      "name": "tests/test_google_dashboard_v68.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/test_google_dashboard_v68.php\n"
+    },
+    {
+      "name": "tests/test_public_v33.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/test_public_v33.php\n"
+    },
+    {
+      "name": "tests/test_recommendations_v39.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/test_recommendations_v39.php\n"
+    },
+    {
+      "name": "tests/test_wallet_v38.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/test_wallet_v38.php\n"
+    },
+    {
+      "name": "tests/url_file_parser_v60.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/url_file_parser_v60.php\n"
+    },
+    {
+      "name": "tests/url_intake_v59.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/url_intake_v59.php\n"
+    },
+    {
+      "name": "tests/webroot_security_v56.php",
+      "status": "PASS",
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_AUDIT_REMEDIATION_v83/tests/webroot_security_v56.php\n"
+    },
+    {
+      "name": "test:url_intake_v59.php",
+      "status": "PASS",
+      "output": "URL intake v59 OK\n"
+    },
+    {
+      "name": "test:audit_regression_v83.php",
+      "status": "PASS",
+      "output": "audit_regression_v83 PASS\n"
+    },
+    {
+      "name": "test:dashboard_v57.php",
+      "status": "PASS",
+      "output": "Dashboard view tests passed\n"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "version": "v447",
+  "results": [
+    {
+      "test": "test_graph_input_contract_v447.php",
+      "pass": true,
+      "output": "PASS v447 graph input contract: 15 assertions"
+    },
+    {
+      "test": "test_offline_adversarial_v446.php",
+      "pass": true,
+      "output": "PASS v446 adversarial factor, graph, and ACL contracts: 51 assertions"
+    },
+    {
+      "test": "test_offline_security_recommendations_v445.php",
+      "pass": true,
+      "output": "PASS v445 recommendations and ACL source contracts: 38 assertions"
+    },
+    {
+      "test": "test_autonomous_finance_regression_v437.php",
+      "pass": true,
+      "output": "PASS autonomous finance regression v437: 17 assertions"
+    },
+    {
+      "test": "test_autonomous_security_finance_v438.php",
+      "pass": true,
+      "output": "PASS autonomous security finance v438: 22 assertions"
+    },
+    {
+      "test": "test_offline_factor_chain_v441.php",
+      "pass": true,
+      "output": "PASS v441 offline evidence scenarios: 7; assertions=78"
+    },
+    {
+      "test": "test_factor_matrix_integrity_v410.php",
+      "pass": true,
+      "output": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410"
+    },
+    {
+      "test": "test_wallet_adversarial_v418.php",
+      "pass": true,
+      "output": "PASS adversarial wallet audit v418"
+    },
+    {
+      "test": "test_security_regression_v383.php",
+      "pass": true,
+      "output": "PASS security regression v383"
+    },
+    {
+      "test": "test_factor_recommendations_v319.php",
+      "pass": true,
+      "output": "PASS factor recommendations v319"
+    }
+  ],
+  "production_ready": false,
+  "mysql": "NOT_RUN",
+  "external_api": "NOT_RUN",
+  "browser": "NOT_RUN"
+}

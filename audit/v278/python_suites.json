@@ -1,0 +1,92 @@
+[
+  {
+    "test": "consolidated_quality_v247.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "STATIC QUALITY {'public_pages': 25, 'localization_entries': {'en': 25, 'ru': 25, 'ua': 25}, 'js_files': 12, 'css_files': 7} ERRORS 0\n"
+  },
+  {
+    "test": "html_independent_oracle_v255.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS 7/7 independent oracle assertions\n"
+  },
+  {
+    "test": "api_auth_http_v265.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS {'path': '/api/impact.php', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/api/impact.php?project_id=1&url_id=1', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/api/impact.php', 'method': 'POST', 'expected': 405, 'status': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}\nPASS {'path': '/api/local_analyze.php', 'method': 'POST', 'expected': 401, 'status': 401, 'error': 'REQUEST_FAILED', 'pass': True}\nPASS {'path': '/api/local_analyze.php', 'method': 'GET', 'expected': 405, 'status': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}\nHTTP API auth: 5 / 5\n"
+  },
+  {
+    "test": "api_boundary_http_v266.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS {'path': '/page_check_enqueue.php', 'method': 'POST', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/page_check_enqueue.php', 'method': 'GET', 'expected': 405, 'status': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}\nPASS {'path': '/seo_batch_enqueue.php', 'method': 'POST', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/seo_batch_enqueue.php', 'method': 'GET', 'expected': 405, 'status': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}\nPASS {'path': '/action_progress.php', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/page_check_history.php', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/api/impact.php', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/api/local_analyze.php', 'method': 'POST', 'expected': 401, 'status': 401, 'error': 'REQUEST_FAILED', 'pass': True}\nHTTP API boundary: 8 / 8\n"
+  },
+  {
+    "test": "api_read_boundaries_v267.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS {'path': '/page_check_job.php', 'method': 'GET', 'status': 401, 'expected': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/page_check_job.php', 'method': 'POST', 'status': 405, 'expected': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}\nPASS {'path': '/seo_queue_summary.php', 'method': 'GET', 'status': 401, 'expected': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/seo_queue_summary.php', 'method': 'POST', 'status': 405, 'expected': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}\nPASS {'path': '/page_check_diff.php', 'method': 'GET', 'status': 401, 'expected': 401, 'error': 'UNAUTHENTICATED', 'pass': True}\nPASS {'path': '/page_check_diff.php', 'method': 'POST', 'status': 405, 'expected': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}\nAPI read boundaries: 6 / 6\n"
+  },
+  {
+    "test": "http_security_smoke_v250.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS GET /index.php 303 expected 303\nPASS GET /api/local_analyze.php 405 expected 405\nPASS POST /api/local_analyze.php 401 expected 401\n"
+  },
+  {
+    "test": "public_render_audit_v248.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PHP PUBLIC RENDER 75 / 75\n"
+  },
+  {
+    "test": "service_functional_audit_v229.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "{\"services\": 35, \"verified_functional_e2e\": 0, \"no_concrete_executor_evidence\": 4, \"missing_contracts\": 0, \"missing_evidence_files\": 0}\n"
+  },
+  {
+    "test": "unified_workspace_audit_v258.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS locale strings present\nPASS summary and recommendations same page\nPASS DOM text output instead of HTML injection\nPASS loading state and reset\nPASS authenticated API\nPASS API nonbillable\nPASS bundle priorities\nPASS no remote fetch in local bundle\nPASS 8 checks\n"
+  },
+  {
+    "test": "workspace_ui_gate_v259.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS workspace UI: localization, safe rendering, copy action, JS syntax\n"
+  },
+  {
+    "test": "validate_service_contracts_v42.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS: 35 unique service contracts, tenant rules, three-language page keys, zero missing landing routes\n"
+  },
+  {
+    "test": "validate_service_traceability_v36.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS: 35 services mapped uniquely; landing coverage, route, language and cost contract checked\n"
+  },
+  {
+    "test": "validate_route_alignment_v43.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS: 63 unique routes; all service contracts and feature landings registered; protected routes retained\n"
+  },
+  {
+    "test": "validate_readiness_v31.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "PASS: 35 services, 46+ routes, 18 drafts (6 per language), no duplicate IDs\nWARNING: editorial content, illustrations, DB import and service contracts NOT complete\n"
+  },
+  {
+    "test": "http_smoke_v174.py",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "{\n  \"version\": \"v174\",\n  \"kind\": \"PHP built-in HTTP loopback smoke\",\n  \"database\": \"NOT_TESTED\",\n  \"external_api\": \"NOT_TESTED\",\n  \"results\": [\n    {\n      \"path\": \"/aivisiory/en/\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/en/features\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/ru/\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/ru/features\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/ua/\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/ua/features\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/en/features/competitor-analysis\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/en/register\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/does-not-exist\",\n      \"result\": \"PASS\",\n      \"status\": 404,\n      \"expected\": 404,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    }\n  ],\n  \"passed\": 9,\n  \"failed\": 0\n}\n"
+  }
+]

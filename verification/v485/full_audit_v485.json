@@ -1,0 +1,156 @@
+{
+  "version": "v485",
+  "date": "2026-10-28",
+  "status": "DEVELOPMENT",
+  "production_ready": false,
+  "changes": [
+    "readiness screen now reads and validates latest release audit and both matrices",
+    "wired /admin/readiness into clean Apache and local route registry; regenerated .htaccess",
+    "corrected HTML language tags to uk for Ukrainian public pages and language switch; localized FAQ link added to blog navigation",
+    "added authenticated synthetic platform-owner/TOTP HTTP test"
+  ],
+  "environment": {
+    "php": "8.4",
+    "extensions": {
+      "dom": true,
+      "mbstring": true,
+      "pdo_mysql": true
+    },
+    "mysql_server": "8.0.46",
+    "apache_binary_available": true,
+    "browser_binary_available": false,
+    "external_integrations": "NOT CALLED",
+    "apache": {
+      "binary_available": true,
+      "configuration_available": false,
+      "runtime_http": "NOT RUN",
+      "limitation": "/etc/apache2/apache2.conf is absent; apache2 -t cannot execute in this container"
+    }
+  },
+  "php_tests": {
+    "PASS": 391,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0
+  },
+  "offline_gate": {
+    "passed": 22,
+    "total": 22,
+    "status": "PASS"
+  },
+  "php_lint": {
+    "files_checked": 721,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "database_integration": {
+    "passed_phases": 16,
+    "total_phases": 16,
+    "status": "PASS",
+    "migrations": "MySQL 8 apply, repeat, status, restore/recovery checks PASS",
+    "migration_count": 36,
+    "sequence": "001-032, 039-042; gaps 033-038 untouched"
+  },
+  "public_http_routes": {
+    "passed": 78,
+    "failed": 0,
+    "blocked": 0,
+    "total": 78,
+    "database": "DISPOSABLE_MYSQL",
+    "dynamic_blog_articles": "NOT TESTED"
+  },
+  "routes": {
+    "product_route_registry_total": 64,
+    "by_zone": {
+      "public": 27,
+      "auth": 1,
+      "customer": 19,
+      "operations": 14,
+      "platform": 3
+    },
+    "clean_apache_routes": 79,
+    "planned_routes": [
+      {
+        "path": "/dashboard/pages/{id}",
+        "zone": "customer",
+        "controller": "PLANNED_page_report"
+      },
+      {
+        "path": "/dashboard/settings",
+        "zone": "customer",
+        "controller": "PLANNED_settings"
+      },
+      {
+        "path": "/dashboard/support",
+        "zone": "customer",
+        "controller": "PLANNED_support"
+      },
+      {
+        "path": "/dashboard/notifications",
+        "zone": "customer",
+        "controller": "PLANNED_notifications"
+      },
+      {
+        "path": "/api/tables/{dataset}",
+        "zone": "customer",
+        "controller": "PLANNED_api_tables"
+      },
+      {
+        "path": "/admin/paypal",
+        "zone": "operations",
+        "controller": "PLANNED_admin_paypal"
+      },
+      {
+        "path": "/admin/support",
+        "zone": "operations",
+        "controller": "PLANNED_admin_support"
+      }
+    ]
+  },
+  "customer_cabinet": {
+    "localized_account_http": "PASS: EN/RU/UA account lifecycle and authenticated dashboard, CSRF, foreign-project denial",
+    "full_browser_visual": "NOT RUN",
+    "missing_product_routes": 5
+  },
+  "platform_admin": {
+    "synthetic_owner_2fa_http": {
+      "passed": 7,
+      "total": 7,
+      "status": "PASS"
+    },
+    "operations": "mostly read-only; provider/pricing settings are draft/configuration flows",
+    "missing_product_routes": 2,
+    "all_admin_locales": "NOT COMPLETE"
+  },
+  "services": {
+    "total": 35,
+    "e2e_certified": 0,
+    "status": "BLOCKED_E2E_NOT_CERTIFIED",
+    "shared_pipeline": "35/35 positive, negative and oversized virtual cases pass; does not certify each complete service UI/recheck/billing lifecycle"
+  },
+  "factors": {
+    "total": 349,
+    "e2e_certified": 0,
+    "status": "BLOCKED",
+    "individual_acceptance": "not completed; no factor is certified"
+  },
+  "finance_security": {
+    "wallet_concurrency": "PASS in disposable MySQL; idempotency and transaction tests passed",
+    "http_auth_csrf_acl_idor": "PASS for covered local scenarios",
+    "real_payment": "DISABLED",
+    "paypal": "NOT CALLED",
+    "reconciliation_restore": "PASS in disposable DB; external callbacks not exercised"
+  },
+  "design": {
+    "approved_v813_visual_comparison": "NOT RUN; no browser binary",
+    "browser_mobile_visual": "NOT RUN: no browser binary"
+  },
+  "launch_blockers": [
+    "complete five planned customer/API routes",
+    "complete planned admin PayPal/support routes or explicitly scope them out with owner approval",
+    "implement full platform-admin localization if EN/RU/UA required for this internal panel",
+    "complete service-specific browser-render/recheck/cost/access acceptance for all 35",
+    "complete factor-specific source-to-customer-output recheck for all 349",
+    "browser/mobile and approved V8.13 visual review",
+    "Apache production-like runtime, deployment, observability, backups and live approved integrations"
+  ]
+}

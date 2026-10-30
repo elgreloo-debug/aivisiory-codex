@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "cause": "Apache permission denied on newly created OperatorWalletQuery.php; browser had no refund form",
+  "fix": "Runtime PHP files readable0644; malformed table-scroll attribute corrected",
+  "repeat_required": true
+}

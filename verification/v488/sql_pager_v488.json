@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "assertions": 12,
+  "scope": "SQLite-only logic tests: tenant/user/project membership, revoked membership, pagination, ordering, and invalid input",
+  "command": "php tests/sql_pager_v488.php",
+  "stdout": "PASS SqlPager v488 assertions=12\n"
+}

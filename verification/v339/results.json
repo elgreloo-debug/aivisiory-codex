@@ -1,0 +1,21 @@
+{
+  "php_files": 533,
+  "lint_errors": [],
+  "selected_tests": [
+    {
+      "file": "tests/test_service_csv_export_v339.php",
+      "passed": true,
+      "output": "PASS service CSV export v339\n"
+    },
+    {
+      "file": "tests/test_local_report_csv_v338.php",
+      "passed": true,
+      "output": "PASS CSV report export v338\n"
+    },
+    {
+      "file": "tests/test_local_report_renderer_v333.php",
+      "passed": true,
+      "output": "PASS local report preview v333\n"
+    }
+  ]
+}

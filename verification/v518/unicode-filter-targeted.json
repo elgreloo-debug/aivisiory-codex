@@ -1,0 +1,8 @@
+{
+  "command": [
+    "php",
+    "tests/operator_query_filters_v518.php"
+  ],
+  "exit_code": 0,
+  "extra_case": "200 Cyrillic characters accepted,201 ASCII rejected; UTF8 character limit agrees with HTML maxlength"
+}

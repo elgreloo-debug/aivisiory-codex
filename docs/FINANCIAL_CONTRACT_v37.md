@@ -1,0 +1,8 @@
+# Financial contracts v37 — mandatory predevelopment gate
+
+- Money: integer USD cents; no floating-point wallet ledger. Price versions immutable after quote creation. Quote expires and is scoped to tenant, project, service, validated inputs, provider snapshot, and idempotency key.
+- Provider component estimate requires `VERIFIED` cost and timestamp/version provenance in persistence. `STALE`, `DEMO`, `NEEDS_CONNECTION`, or missing provider price blocks a **paid** quote; zero is never a substitute for unknown.
+- Pricing rule `P = ceil((C + fixed_fee)/(1 - target_margin - variable_fee))`; provider variable charges belong in C. PayPal wallet top-up fee is accounted separately, not charged again per analysis. PHP module accepts fee terms to support future payment scenarios; the ordinary service operation should use zero payment fees.
+- Wallet workflow: QUOTE → CONFIRM → RESERVE → RUN → SETTLE → CHARGE → RELEASE_UNUSED. Reserve and charge use ACID transactions, append-only double-entry ledger, row locking, unique idempotency keys, and no client charge exceeding confirmed quote. Retries reconcile, not duplicate. This is a design contract, **not implemented by the pricing calculator**.
+- Admin shows estimated vs actual API costs, client charge, gross profit/margin, pricing version, token input/output usage, request count, quota source/freshness. Unknown provider balance is `UNKNOWN`, not 0. Pay-as-you-go API might not have token balance at all.
+- No live price/provider accuracy can be asserted without connected credentials and actual provider tariff checks. Unit tests do not verify PayPal reconciliation or DB concurrency.

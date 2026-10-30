@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Finance;
+/** Bounded read model. All search values are bound, '%' and '_' are literal text. */
+final class OperatorWalletQuery {
+ public static function filters(array $input):array {
+  $out=[];foreach(['q','audit_q'] as $name){$v=$input[$name]??'';if(!is_string($v)||strlen($v)>800||!preg_match('//u',$v)||mb_strlen($v)>200||preg_match('/[\x00-\x1f]/',$v))throw new \InvalidArgumentException('INVALID_OPERATOR_FILTER');$out[$name]=trim($v);}
+  $state=$input['state']??'actionable';if(!is_string($state)||!in_array($state,['actionable','all','CHARGED','REVIEW_REQUIRED','CANCELLED'],true))throw new \InvalidArgumentException('INVALID_OPERATOR_FILTER');$out['state']=$state;
+  foreach(['page','audit_page'] as $name){$v=$input[$name]??'1';if(!is_int($v)&&!is_string($v)||!preg_match('/^[1-9][0-9]{0,5}$/D',(string)$v))throw new \InvalidArgumentException('INVALID_OPERATOR_PAGE');$out[$name]=(int)$v;}
+  return $out;
+ }
+ private static function authorize(\PDO $db,int $admin):void {
+  $q=$db->prepare('SELECT role,enabled FROM platform_administrators WHERE id=?');$q->execute([$admin]);$a=$q->fetch(\PDO::FETCH_ASSOC);if(!$a||!(bool)$a['enabled']||!in_array($a['role'],['owner','operator','auditor'],true))throw new \RuntimeException('FORBIDDEN');
+ }
+ private static function page(\PDO $db,string $from,string $where,array $params,string $columns,int $requested):array {
+  $q=$db->prepare('SELECT COUNT(*) FROM '.$from.' WHERE '.$where);$q->execute($params);$total=(int)$q->fetchColumn();$pages=max(1,(int)ceil($total/20));$page=min($requested,$pages);$offset=($page-1)*20;
+  $q=$db->prepare('SELECT '.$columns.' FROM '.$from.' WHERE '.$where.' ORDER BY '.(str_starts_with($from,'operator_wallet_actions')?'a.id':'o.id').' DESC LIMIT 20 OFFSET '.$offset);$q->execute($params);return ['items'=>$q->fetchAll(\PDO::FETCH_ASSOC),'total'=>$total,'page'=>$page,'pages'=>$pages];
+ }
+ public static function operations(\PDO $db,int $admin,array $filters):array {
+  self::authorize($db,$admin);$f=self::filters($filters);$where='1=1';$params=[];
+  if($f['state']==='actionable')$where="o.state IN ('CHARGED','REVIEW_REQUIRED')";elseif($f['state']!=='all'){$where='o.state=?';$params[]=$f['state'];}
+  if($f['q']!==''){$where.=' AND (LOCATE(?,COALESCE(u.email,\'\'))>0 OR CAST(o.id AS CHAR)=? OR CAST(w.user_id AS CHAR)=?)';$params=array_merge($params,[$f['q'],$f['q'],$f['q']]);}
+  return self::page($db,'billable_operations o JOIN wallet_accounts w ON w.id=o.wallet_id LEFT JOIN users u ON u.id=w.user_id',$where,$params,"o.id,o.state,o.charged_cents,w.user_id,u.email,COALESCE((SELECT SUM(l.available_delta_cents) FROM wallet_ledger l WHERE l.operation_id=o.id AND l.wallet_id=w.id AND l.event_type='REFUND'),0) AS refunded_cents",$f['page']);
+ }
+ public static function audit(\PDO $db,int $admin,int $operation,array $filters):array {
+  self::authorize($db,$admin);if($operation<1)throw new \InvalidArgumentException('INVALID_OPERATION');$f=self::filters($filters);$where='a.operation_id=?';$params=[$operation];
+  if($f['audit_q']!==''){$where.=' AND (LOCATE(?,a.reason)>0 OR LOCATE(?,p.email)>0 OR LOCATE(?,a.action)>0)';$params=array_merge($params,[$f['audit_q'],$f['audit_q'],$f['audit_q']]);}
+  return self::page($db,'operator_wallet_actions a JOIN platform_administrators p ON p.id=a.admin_id',$where,$params,'a.id,a.action,a.amount_cents,a.reason,a.created_at,p.email AS actor',$f['audit_page']);
+ }
+}

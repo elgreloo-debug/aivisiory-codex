@@ -1,0 +1,18 @@
+migration_apply 0
+migration_repeat 0
+migration_status 0
+wallet_unit 0
+wallet_sql 0
+race_setup 0
+race_verify 0
+pdo_restore 0
+wallet_http 0
+wallet_concurrency 1
+Traceback (most recent call last):
+  File "/tmp/aivisiory-mysql-v480d-97sj4qjd/AIVisiory/scripts/integration_gate_v453.py", line 28, in <module>
+    for name,script in [('wallet_http','wallet_http_v453.py'),('wallet_concurrency','wallet_concurrency_v268.py'),('http_auth','http_auth_v268.py'),('account_http','account_http_v269.py'),('service_workflow','service_workflow_v278.py')]:run(name,['python3','tests/integration/'+script])
+                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/aivisiory-mysql-v480d-97sj4qjd/AIVisiory/scripts/integration_gate_v453.py", line 14, in run
+    if p.returncode:raise RuntimeError('Failed '+name)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Failed wallet_concurrency

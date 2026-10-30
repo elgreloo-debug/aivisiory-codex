@@ -1,0 +1,10 @@
+{
+    "removed_own_fixtures": [
+        {
+            "tenant": 247,
+            "user": 367,
+            "project": 193
+        }
+    ],
+    "unrelated_data_preserved": true
+}

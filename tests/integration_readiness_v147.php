@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Platform/IntegrationReadiness.php';
+require_once __DIR__.'/../src/AI/OfflineAIService.php';
+use AIVisiory\Platform\IntegrationReadiness;
+use AIVisiory\AI\OfflineAIService;
+$read=static fn(string $name):array=>json_decode((string)file_get_contents(__DIR__.'/../config/'.$name),true,512,JSON_THROW_ON_ERROR);
+$r=IntegrationReadiness::report($read('services.json'),$read('service_execution_contracts_v42.json'),OfflineAIService::SUPPORTED);
+$assert=static function(bool $ok,string $msg):void{if(!$ok)throw new RuntimeException($msg);};
+$assert($r['service_count']===35,'35 services retained');
+$assert($r['contract_count']===35,'35 contracts retained');
+$assert($r['global_issues']===[],'no orphan mappings');
+$assert($r['launch_ready_count']===0,'never claim launch readiness');
+$assert(count(array_filter($r['services'],static fn($s)=>$s['offline_ai_supported']))===9,'9 offline AI services');
+$assert(count(array_filter($r['services'],static fn($s)=>$s['contract_complete']))===35,'all structural contracts complete');
+$assert(!$r['api_called']&&!$r['customer_charged'],'offline and no billing');
+$broken=IntegrationReadiness::report([['id'=>'x','sources'=>['groq'],'output_contract'=>'x']],[['id'=>'x','execution'=>['providers'=>[['id'=>'local']]],'response'=>['schema_id'=>'y']]],[]);
+$assert(in_array('UNMAPPED_SOURCE:groq',$broken['services'][0]['blockers'],true),'detect provider mismatch');
+$assert(in_array('OUTPUT_SCHEMA_MISMATCH',$broken['services'][0]['blockers'],true),'detect schema mismatch');
+$assert(in_array('TENANT_SCOPE_MISSING',$broken['services'][0]['blockers'],true),'detect tenant scope missing');
+$assert(in_array('COST_POLICY_MISSING',$broken['services'][0]['blockers'],true),'detect missing cost policy');
+echo "PASS 11 offline integration readiness checks\n";

@@ -1,0 +1,31 @@
+{
+    "scope": "Supplied Google wrapper metadata and normalization only",
+    "checks": [
+        "full file1201 remains complete despite empty inspection rows",
+        "partial chunk does not falsely mark complete file incomplete",
+        "JSON object key order does not alter context equality",
+        "provider total larger than file marks partial",
+        "provider total smaller than file rejected",
+        "changed native filters rejected",
+        "foreign property row rejected",
+        "URL-prefix host boundary protected",
+        "URL-prefix root without slash normalized safely",
+        "reject malformed native period",
+        "reject malformed native secret",
+        "reject malformed native count",
+        "reject malformed native provider",
+        "KWD exact1234 minor units",
+        "money precision never rounded",
+        "source flag samplingMetadatas preserved",
+        "source flag subjectToThresholding preserved",
+        "source flag dataLossFromOtherRow preserved",
+        "conflicting timezones rejected",
+        "malformed boolean flag rejected",
+        "nonzero pagination offset cannot claim full scope",
+        "reached row limit without known total remains partial",
+        "negative pagination rejected",
+        "small importer also guards pagination offset",
+        "small capped page cannot claim complete",
+        "small importer timezone mismatch rejected"
+    ]
+}

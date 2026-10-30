@@ -1,0 +1,155 @@
+{
+  "scope": "DEMO Chromium + Apache + real disposable MySQL. 35 supplied-data reports, three locales. Does not certify remote providers, every service branch or all factors.",
+  "checks": [
+    {
+      "name": "DEMO customer authenticates through Apache",
+      "status": "PASS"
+    },
+    {
+      "name": "wallet renders without real payment activation",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile customer workspace has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report prepares server-bound job through real UI",
+      "status": "PASS"
+    },
+    {
+      "name": "mock mode clearly labelled",
+      "status": "PASS"
+    },
+    {
+      "name": "mock quote requires unchecked consent",
+      "status": "PASS"
+    },
+    {
+      "name": "expired quote removes confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "mock quote consent reserve execute charge visible",
+      "status": "PASS"
+    },
+    {
+      "name": "operator refund is recorded in visible audit",
+      "status": "PASS"
+    },
+    {
+      "name": "selected job and refund restore after navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "selected job survives reload",
+      "status": "PASS"
+    },
+    {
+      "name": "reserved job cancels and releases in UI",
+      "status": "PASS"
+    },
+    {
+      "name": "manual review state shown without charge",
+      "status": "PASS"
+    },
+    {
+      "name": "operator resolves terminal review and customer sees release",
+      "status": "PASS"
+    },
+    {
+      "name": "job history mobile has no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "operator mobile layout has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled operation is read-only in browser",
+      "status": "PASS"
+    },
+    {
+      "name": "operator email search persists in form",
+      "status": "PASS"
+    },
+    {
+      "name": "operator pagination has accessible navigation name",
+      "status": "PASS"
+    },
+    {
+      "name": "batch importer renders authenticated limits",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV upload pauses only after committed batch",
+      "status": "PASS"
+    },
+    {
+      "name": "unfinished import restores after reload",
+      "status": "PASS"
+    },
+    {
+      "name": "resumed browser import accepts5001 rows",
+      "status": "PASS"
+    },
+    {
+      "name": "bulk report opens in shared report history",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical GA4 JSON beyond1000 rows completes",
+      "status": "PASS"
+    },
+    {
+      "name": "batch importer mobile has no page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "batch import ru localized",
+      "status": "PASS"
+    },
+    {
+      "name": "batch import uk localized",
+      "status": "PASS"
+    },
+    {
+      "name": "native GSC metadata automatically inspected",
+      "status": "PASS"
+    },
+    {
+      "name": "native upload pauses after batch",
+      "status": "PASS"
+    },
+    {
+      "name": "native GSC survives reload and exact prefix replay",
+      "status": "PASS"
+    },
+    {
+      "name": "native GSC report shows independent totals",
+      "status": "PASS"
+    },
+    {
+      "name": "native GA4 auto-selects service and currency",
+      "status": "PASS"
+    },
+    {
+      "name": "native GA4 KWD upload completes in browser",
+      "status": "PASS"
+    },
+    {
+      "name": "native metadata mobile has no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "partial native source visibly warns against comparison",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated pages have no severe CSP/resource console errors",
+      "status": "PASS"
+    }
+  ],
+  "passed": 37,
+  "failed": 0
+}

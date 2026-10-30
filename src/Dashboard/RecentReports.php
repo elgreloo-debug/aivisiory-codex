@@ -1,0 +1,69 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Dashboard;
+final class RecentReports {
+ public static function listForProject(\PDO $db,int $tenant,int $user,int $project,int $limit=8,string $urlFilter="",string $status="all"):array {
+  if(min($tenant,$user,$project)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
+  $limit=max(1,min(100,$limit));
+  $urlFilter=trim($urlFilter);if(strlen($urlFilter)>200)throw new \InvalidArgumentException("FILTER_TOO_LONG");
+  if(!in_array($status,["all","issues","passed"],true))throw new \InvalidArgumentException("INVALID_FILTER");
+  $sql='SELECT c.id AS check_id,c.url_id,c.checked_at,c.issues,c.passed,pu.url FROM seo_page_checks c INNER JOIN project_urls pu ON pu.id=c.url_id AND pu.project_id=c.project_id AND pu.tenant_id=c.tenant_id INNER JOIN project_memberships pm ON pm.project_id=c.project_id AND pm.tenant_id=c.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL INNER JOIN tenant_memberships tm ON tm.tenant_id=c.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE c.tenant_id=:t AND c.project_id=:p';
+  $params=['u'=>$user,'u2'=>$user,'t'=>$tenant,'p'=>$project];
+  if($urlFilter!==''){$sql.=' AND pu.url LIKE :url ESCAPE \'!\'';$params['url']='%'.str_replace(['!','%','_'],['!!','!%','!_'],$urlFilter).'%';}
+  if($status==='issues')$sql.=' AND c.issues > 0';
+  if($status==='passed')$sql.=' AND c.issues = 0';
+  $sql.=' ORDER BY c.id DESC LIMIT '.$limit;
+  $q=$db->prepare($sql);$q->execute($params);return $q->fetchAll(\PDO::FETCH_ASSOC);
+ }
+ public static function countForProject(\PDO $db,int $tenant,int $user,int $project,string $urlFilter="",string $status="all",string $from="",string $to=""):int {
+  [$where,$params]=self::queryParts($tenant,$user,$project,$urlFilter,$status,$from,$to);
+  $q=$db->prepare('SELECT COUNT(*) '.$where);$q->execute($params);return max(0,(int)$q->fetchColumn());
+ }
+ private static function queryParts(int $tenant,int $user,int $project,string $urlFilter,string $status,string $from,string $to):array {
+  if(min($tenant,$user,$project)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
+  $urlFilter=trim($urlFilter);if(strlen($urlFilter)>200)throw new \InvalidArgumentException('FILTER_TOO_LONG');
+  if(!in_array($status,['all','issues','passed'],true))throw new \InvalidArgumentException('INVALID_FILTER');
+  foreach([$from,$to] as $date){if($date!==''&&(!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date)||!self::validDate($date)))throw new \InvalidArgumentException('INVALID_DATE');}
+  if($from!==''&&$to!==''&&$from>$to)throw new \InvalidArgumentException('INVALID_DATE_RANGE');
+  $where='FROM seo_page_checks c INNER JOIN project_urls pu ON pu.id=c.url_id AND pu.project_id=c.project_id AND pu.tenant_id=c.tenant_id INNER JOIN project_memberships pm ON pm.project_id=c.project_id AND pm.tenant_id=c.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL INNER JOIN tenant_memberships tm ON tm.tenant_id=c.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE c.tenant_id=:t AND c.project_id=:p';
+  $params=['u'=>$user,'u2'=>$user,'t'=>$tenant,'p'=>$project];
+  if($urlFilter!==''){$where.=" AND pu.url LIKE :url ESCAPE '!'";$params['url']='%'.str_replace(['!','%','_'],['!!','!%','!_'],$urlFilter).'%';}
+  if($status==='issues')$where.=' AND c.issues > 0';
+  if($status==='passed')$where.=' AND c.issues = 0';
+  if($from!==''){$where.=' AND c.checked_at >= :from_date';$params['from_date']=$from.' 00:00:00';}
+  if($to!==''){$where.=' AND c.checked_at < :to_date';$params['to_date']=(new \DateTimeImmutable($to))->modify('+1 day')->format('Y-m-d').' 00:00:00';}
+  return [$where,$params];
+ }
+ private static function validDate(string $date):bool {$d=\DateTimeImmutable::createFromFormat('!Y-m-d',$date);return $d!==false&&$d->format('Y-m-d')===$date;}
+ public static function pageForProject(\PDO $db,int $tenant,int $user,int $project,int $page=1,int $perPage=20,string $urlFilter='',string $status='all',string $from='',string $to='',string $sort='newest'):array {
+  $page=max(1,min(100000,$page));$perPage=max(1,min(100,$perPage));
+  [$where,$params]=self::queryParts($tenant,$user,$project,$urlFilter,$status,$from,$to);
+  $count=$db->prepare('SELECT COUNT(*) '.$where);$count->execute($params);$total=max(0,(int)$count->fetchColumn());
+  $pages=max(1,(int)ceil($total/$perPage));$page=min($page,$pages);
+  $order=self::sortSql($sort);
+  $sql='SELECT c.id AS check_id,c.url_id,c.checked_at,c.issues,c.passed,pu.url, (SELECT COUNT(*) FROM seo_action_progress ap WHERE ap.tenant_id=c.tenant_id AND ap.project_id=c.project_id AND ap.url_id=c.url_id AND ap.user_id=:progress_user AND ap.status=\'DONE\') AS marked_done, (SELECT COUNT(*) FROM seo_action_progress ap WHERE ap.tenant_id=c.tenant_id AND ap.project_id=c.project_id AND ap.url_id=c.url_id AND ap.user_id=:progress_user2 AND ap.status=\'IN_PROGRESS\') AS in_progress '.$where.' ORDER BY '.$order.' LIMIT '.$perPage.' OFFSET '.(($page-1)*$perPage);
+  $params['progress_user']=$user;$params['progress_user2']=$user;$q=$db->prepare($sql);$q->execute($params);
+  return ['rows'=>$q->fetchAll(\PDO::FETCH_ASSOC),'total'=>$total,'page'=>$page,'pages'=>$pages];
+ }
+ public static function sortSql(string $sort):string {
+  return match($sort){'oldest'=>'c.checked_at ASC,c.id ASC','most_issues'=>'c.issues DESC,c.id DESC','fewest_issues'=>'c.issues ASC,c.id DESC',default=>'c.checked_at DESC,c.id DESC'};
+ }
+ public static function render(array $reports,int $project,string $lang,string $urlFilter="",string $status="all",int $total=0,int $page=1,int $pages=1,string $from="",string $to="",string $sort='newest'):string {
+  $lang=in_array($lang,['ru','uk','en'],true)?$lang:'ru';
+  $d=['ru'=>['title'=>'Последние анализы выбранного проекта','empty'=>'Пока нет сохранённых анализов.','open'=>'Результаты и рекомендации','all'=>'Все отчёты','issues'=>'Проблемы','passed'=>'Пройдено','filter'=>'Фильтр URL','apply'=>'Применить','any'=>'Все','with_issues'=>'С проблемами','without_issues'=>'Без проблем','date_from'=>'С даты','date_to'=>'По дату','total'=>'Всего','previous'=>'Назад','next'=>'Далее','sort'=>'Сортировка','newest'=>'Сначала новые','oldest'=>'Сначала старые','most_issues'=>'Больше проблем','fewest_issues'=>'Меньше проблем','checked'=>'Дата проверки','done'=>'Отмечено выполненным','progress'=>'В работе'], 'uk'=>['title'=>'Останні аналізи вибраного проєкту','empty'=>'Збережених аналізів поки немає.','open'=>'Результати та рекомендації','all'=>'Усі звіти','issues'=>'Проблеми','passed'=>'Пройдено','filter'=>'Фільтр URL','apply'=>'Застосувати','any'=>'Усі','with_issues'=>'З проблемами','without_issues'=>'Без проблем','date_from'=>'Від дати','date_to'=>'До дати','total'=>'Усього','previous'=>'Назад','next'=>'Далі','sort'=>'Сортування','newest'=>'Спочатку нові','oldest'=>'Спочатку старі','most_issues'=>'Більше проблем','fewest_issues'=>'Менше проблем','checked'=>'Дата перевірки','done'=>'Позначено виконаним','progress'=>'У роботі'], 'en'=>['title'=>'Recent analyses for selected project','empty'=>'No saved analyses yet.','open'=>'Results and recommendations','all'=>'All reports','issues'=>'Issues','passed'=>'Passed','filter'=>'Filter URL','apply'=>'Apply','any'=>'All','with_issues'=>'With issues','without_issues'=>'No issues','date_from'=>'From','date_to'=>'To','total'=>'Total','previous'=>'Previous','next'=>'Next','sort'=>'Sort','newest'=>'Newest first','oldest'=>'Oldest first','most_issues'=>'Most issues','fewest_issues'=>'Fewest issues','checked'=>'Checked at','done'=>'Marked done','progress'=>'In progress']][$lang];
+  $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+  $html='<section class="panel"><h2>'.$e($d['title']).'</h2>';
+  if($project<1)return $html.'<p>'.$e($d['empty']).'</p></section>';
+  if($project>0){$html.='<form method="get" action="/aivisiory/dashboard"><input type="hidden" name="project_id" value="'.$project.'"><input type="hidden" name="lang" value="'.$e($lang).'"><label>'.$e($d['filter']).' <input type="search" name="report_url" maxlength="200" value="'.$e($urlFilter).'"></label><label>Status <select name="report_status">';foreach(['all'=>'any','issues'=>'with_issues','passed'=>'without_issues'] as $value=>$label){$html.='<option value="'.$value.'"'.($status===$value?' selected':'').'>'.$e($d[$label]).'</option>';} $html.='</select></label><label>'.$e($d['sort']).' <select name="report_sort">';foreach(['newest','oldest','most_issues','fewest_issues'] as $key){$html.='<option value="'.$key.'"'.($sort===$key?' selected':'').'>'.$e($d[$key]).'</option>';}$html.='</select></label><label>'.$e($d['date_from']).' <input type="date" name="report_from" value="'.$e($from).'"></label><label>'.$e($d['date_to']).' <input type="date" name="report_to" value="'.$e($to).'"></label><button type="submit">'.$e($d['apply']).'</button></form>';}
+  $html.='<p>'.$e($d['total']).': '.max(0,$total).'</p><p><small>'. $e(['ru'=>'Статусы действий относятся к текущему пользователю и URL, а не к отдельному анализу. «Выполнено» не означает подтверждение исправления.', 'uk'=>'Статуси дій стосуються поточного користувача та URL, а не окремої перевірки. «Виконано» не означає підтвердження виправлення.', 'en'=>'Action statuses belong to the current user and URL, not an individual check. Marked done does not mean independently verified.'][$lang]).'</small></p>';
+  if(!$reports)$html.='<p>'.$e($d['empty']).'</p>';
+  else {$html.='<div class="table-scroll"><table><thead><tr><th>URL</th><th>'.$e($d['checked']).'</th><th>'.$e($d['issues']).'</th><th>'.$e($d['passed']).'</th><th>'.$e($d['progress']).'</th><th>'.$e($d['done']).'</th><th></th></tr></thead><tbody>';
+   foreach($reports as $r){$url=$r['url']??'';$urlId=filter_var($r['url_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);$checkId=filter_var($r['check_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$urlId||!$checkId||!is_string($url))continue;
+    $href='/aivisiory/seo-action-workspace?'.http_build_query(['project_id'=>$project,'url_id'=>$urlId,'check_id'=>$checkId,'lang'=>$lang]);
+    $html.='<tr><td>'.$e($url).'</td><td>'.$e($r['checked_at']??'—').'</td><td>'.max(0,(int)($r['issues']??0)).'</td><td>'.max(0,(int)($r['passed']??0)).'</td><td>'.max(0,(int)($r['in_progress']??0)).'</td><td>'.max(0,(int)($r['marked_done']??0)).'</td><td><a href="'.$e($href).'">'.$e($d['open']).'</a></td></tr>';
+   }$html.='</tbody></table></div>';
+  }
+  if($pages>1){$html.='<nav aria-label="Pagination">';foreach([[$page-1,'previous'],[$page+1,'next']] as [$target,$key]){if($target<1||$target>$pages)continue;$qs=http_build_query(['project_id'=>$project,'lang'=>$lang,'report_url'=>$urlFilter,'report_status'=>$status,'report_from'=>$from,'report_to'=>$to,'report_sort'=>$sort,'report_page'=>$target]);$html.='<a href="/aivisiory/dashboard?'.$e($qs).'">'.$e($d[$key]).'</a> ';}$html.='<span>'.$page.' / '.$pages.'</span></nav>';}
+  return $html.'<p><a href="/aivisiory/seo-reports?'.$e(http_build_query(['project_id'=>$project,'lang'=>$lang])).'">'.$e($d['all']).'</a></p></section>';
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "version": "v475",
+  "date": "2026-10-28",
+  "instruction": "Continue development and leave all tests until Codex.",
+  "tests": "NOT_RUN_BY_USER_REQUEST",
+  "php_lint": "NOT_RUN_BY_USER_REQUEST",
+  "http_browser_mysql": "NOT_RUN_BY_USER_REQUEST",
+  "external_api_calls": "NONE",
+  "paypal_sandbox_or_live": "NONE",
+  "changed": [
+    "Official API protocol guide covering Groq, Anthropic, DataForSEO, Google OAuth/GSC/GA4, PageSpeed, PayPal, SMTP and PHP/PDF local paths.",
+    "Machine-readable 35-service source and candidate-operation map.",
+    "Provider operation contracts and synthetic provider fixtures.",
+    "Updated Google UserInfo to the documented OpenID Connect endpoint and registered token exchange/refresh, GSC site discovery and GA4 account pagination operations.",
+    "Retry decision blocks blind retries for paid LLM/DataForSEO/PayPal operations."
+  ],
+  "acceptance_claim": "No new tests were performed. All 35 services remain PARTIAL_UNVERIFIED. Individual SEO factor certification remains 0/349."
+}

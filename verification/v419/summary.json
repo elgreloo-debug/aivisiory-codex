@@ -1,0 +1,11 @@
+{
+  "stage": "v419",
+  "php_lint_files": 666,
+  "new_test": "PASS",
+  "regressions": "PASS",
+  "service_no_evidence_checked": 35,
+  "factor_no_evidence_checked": 349,
+  "full_end_to_end_certified": false,
+  "external_api_tests": false,
+  "mysql_tests": false
+}

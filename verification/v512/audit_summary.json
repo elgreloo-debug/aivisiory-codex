@@ -1,0 +1,93 @@
+{
+  "handoff": "v512",
+  "date": "2026-10-29",
+  "static_inventory": {
+    "files": 2400,
+    "php": 741,
+    "javascript": 15,
+    "sql": 39,
+    "factors": 349,
+    "services": 35,
+    "service_contract_rows": 35,
+    "migration_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "migration_gaps": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ]
+  },
+  "hashes": {
+    "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "docs/FINAL_MASTER_PROMPT_2026-10-28_SOURCE.txt": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84",
+    "docs/design/AIVisiory_PUBLIC_SITE_DESIGN_PROTOTYPE_v8_13.html": "d97a0fb800e9ce5e420336880fe277a5dc29b962be21c706c9150b9aec230baf",
+    "/workspace/scratch/9936bf370ff5/reference/AIVisiory.com/AIVisiory_PUBLIC_SITE_DESIGN_PROTOTYPE_v8_13.html": "d97a0fb800e9ce5e420336880fe277a5dc29b962be21c706c9150b9aec230baf"
+  },
+  "checks": {
+    "json_parse_errors": 0,
+    "json_duplicate_key_errors": 0,
+    "python_ast_errors": 0,
+    "secret_like_named_files": 0
+  },
+  "runtime": {
+    "php_cli": "UNAVAILABLE",
+    "mysql_cli": "UNAVAILABLE",
+    "php_lint": "BLOCKED_NOT_RUN",
+    "php_tests": "BLOCKED_NOT_RUN",
+    "mysql_migrations": "BLOCKED_NOT_RUN",
+    "http_browser_acceptance": "NOT_RUN"
+  },
+  "acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "production": "NOT_READY_FOR_CLIENTS"
+  },
+  "errors": {
+    "json_parse": [],
+    "json_duplicate_keys": [],
+    "python_ast": [],
+    "secret_named_files": []
+  }
+}

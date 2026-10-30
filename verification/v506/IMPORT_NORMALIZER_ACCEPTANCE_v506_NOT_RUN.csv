@@ -1,0 +1,14 @@
+﻿case_id,expected_behavior,evidence_required,status
+GSC_CSV_SHARED_PERIOD,GSC rows derive min/max date and preserve normalized granularity,date/query/url/metric rows and output period,NOT_RUN
+GSC_CSV_POSITION_REQUIRED,Position is required for rows with positive impressions,row evidence and localized validation,NOT_RUN
+CANNIBALIZATION_GSC_CSV,Cannibalization accepts the GSC normalized CSV and retains query/date/device/country scope,"import payload, analysis output, NOT_RUN caveats",NOT_RUN
+RANK_CSV_CONTEXT,Rank import requires one timestamp/query/location context and maps URL-position rows,"input file, normalized payload, saved report provenance",NOT_RUN
+RANK_CSV_CONTEXT_MIXED,Mixed timestamp/query/location rows are rejected,localized CSV_PERIOD error,NOT_RUN
+COMPETITOR_PERIOD,Competitor/content-gap CSV requires one valid shared period,normalized pages and period,NOT_RUN
+COMPETITOR_PERIOD_MIXED,Different or reversed periods are rejected,localized CSV_PERIOD error,NOT_RUN
+COMPETITOR_OWN_PAGE,Missing owned page remains a service validation error; CSV does not infer it,service error response,NOT_RUN
+CSV_ROW_LIMIT,Imports remain bounded by file and row limits,input sizes and safe error,NOT_RUN
+CSV_DUPLICATE_QUERY_PAGE,Duplicate query/page observations are rejected under the declared signature,duplicate rows and safe error,NOT_RUN
+CSV_PROVENANCE,Imported content remains USER_IMPORTED and provider fixtures remain DEMO,saved input provenance fields,NOT_RUN
+JSON_NATIVE_PROVIDER_VARIANTS,Unlisted provider-native JSON is not silently treated as normalized input,supported shape and rejection/normalization behavior,NOT_RUN
+SERP_FULL_RESULT_BLOCKED,Rank-only data does not claim complete SERP features/snippets,UI and report limitations,NOT_RUN

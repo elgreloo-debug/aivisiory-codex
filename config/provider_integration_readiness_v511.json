@@ -1,0 +1,17 @@
+{
+  "version": "provider-readiness-v511-static",
+  "external_calls": "DISABLED",
+  "providers": {
+    "groq": {"mode":"MOCK_OR_DISABLED","credentials_mean_ready":false,"acceptance":"NOT_RUN"},
+    "claude": {"mode":"MOCK_OR_DISABLED","credentials_mean_ready":false,"acceptance":"NOT_RUN"},
+    "dataforseo": {"mode":"MOCK_OR_USER_IMPORT","credentials_mean_ready":false,"acceptance":"NOT_RUN"},
+    "google_oauth": {"mode":"DISABLED_PENDING_REDIRECT_AND_STATE_ACCEPTANCE","credentials_mean_ready":false,"acceptance":"NOT_RUN"},
+    "gsc": {"mode":"USER_IMPORT_ONLY","credentials_mean_ready":false,"acceptance":"NOT_RUN"},
+    "ga4": {"mode":"USER_IMPORT_ONLY","credentials_mean_ready":false,"acceptance":"NOT_RUN"},
+    "paypal": {"mode":"READ_ONLY_OR_DISABLED","credentials_mean_ready":false,"acceptance":"NOT_RUN"},
+    "smtp": {"mode":"DISABLED_UNLESS_TRANSPORT_VERIFIED","credentials_mean_ready":false,"acceptance":"NOT_RUN"},
+    "workers": {"mode":"OPERATOR_CONTROLLED_NOT_ACCEPTED","credentials_mean_ready":false,"acceptance":"NOT_RUN"}
+  },
+  "fail_closed_rule": "Credentials are configuration inputs, not proof of an authenticated, healthy, authorized or costed connection.",
+  "integration_activation": "Requires separate user authorization and sandbox acceptance."
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "test": "service_semantics_117_renders",
+    "exit_code": 0,
+    "stdout": "PASS service semantics v278: 819 assertions;117 new service/language PDF renders plus legacy; no provider calls\n",
+    "stderr": ""
+  },
+  {
+    "test": "all_35_service_executor_paths",
+    "exit_code": 0,
+    "stdout": "{\n    \"pass\": 80,\n    \"executed_service_fixtures\": [\n        \"rank_tracking\",\n        \"competitor_analysis\",\n        \"pagespeed\",\n        \"backlinks\"\n    ],\n    \"contract_only_services\": [\n        \"page_seo\",\n        \"technical_seo\",\n        \"metadata\",\n        \"content\",\n        \"keyword_recommendations\",\n        \"gsc_queries\",\n        \"content_gaps\",\n        \"search_intent\",\n        \"ai_page_analysis\",\n        \"geo_readiness\",\n        \"ai_mentions\",\n        \"mobile\",\n        \"schema\",\n        \"images\",\n        \"internal_links\",\n        \"broken_links\",\n        \"indexability\",\n        \"robots_sitemap\",\n        \"gsc\",\n        \"ga4\",\n        \"ctr_opportunities\",\n        \"ranking_opportunities\",\n        \"conversion_opportunities\",\n        \"decline_detection\",\n        \"growth_opportunities\",\n        \"action_plan\",\n        \"fix_verification\",\n        \"post_fix_impact\",\n        \"history\",\n        \"monitoring\",\n        \"reports\"\n    ],\n    \"functional_e2e_verified\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "test": "scripts/http_smoke_v174.py",
+    "exit_code": 0,
+    "stdout": "{\n  \"version\": \"v174\",\n  \"kind\": \"PHP built-in HTTP loopback smoke\",\n  \"database\": \"NOT_TESTED\",\n  \"external_api\": \"NOT_TESTED\",\n  \"results\": [\n    {\n      \"path\": \"/aivisiory/en/\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/en/features\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/ru/\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/ru/features\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/ua/\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/ua/features\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/en/features/competitor-analysis\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/en/register\",\n      \"result\": \"PASS\",\n      \"status\": 200,\n      \"expected\": 200,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    },\n    {\n      \"path\": \"/aivisiory/does-not-exist\",\n      \"result\": \"PASS\",\n      \"status\": 404,\n      \"expected\": 404,\n      \"body_marker_present\": true,\n      \"content_type\": \"text/html; charset=UTF-8\"\n    }\n  ],\n  \"passed\": 9,\n  \"failed\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "test": "scripts/http_security_smoke_v250.py",
+    "exit_code": 0,
+    "stdout": "PASS GET /index.php 303 expected 303\nPASS GET /api/local_analyze.php 405 expected 405\nPASS POST /api/local_analyze.php 401 expected 401\n",
+    "stderr": ""
+  },
+  {
+    "test": "tests/test_service_pipeline_v422.php",
+    "exit_code": 0,
+    "stdout": "{\n    \"services\": 35,\n    \"pipeline_validated\": 35,\n    \"positive_pass\": 35,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 0,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "test": "tests/groq_service_matrix_v138.php",
+    "exit_code": 0,
+    "stdout": "Groq service matrix: 9 offline fixtures PASS; live API NOT TESTED\n",
+    "stderr": ""
+  }
+]

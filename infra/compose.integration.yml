@@ -1,0 +1,119 @@
+# Disposable MySQL 8 test environment with local-only phpMyAdmin and Apache.
+# Requires Docker Compose and image access. Never use production credentials/data.
+services:
+  mysql:
+    image: ${AIVISIORY_TEST_MYSQL_IMAGE:-mysql:8.4}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${AIVISIORY_TEST_ROOT_PASSWORD:?Set a disposable root password}
+      MYSQL_DATABASE: aivisiory_integration_test
+      MYSQL_USER: aivisiory_test
+      MYSQL_PASSWORD: ${AIVISIORY_TEST_DB_PASSWORD:?Set a disposable DB password}
+      AIVISIORY_TEST_ADMIN_PASSWORD: ${AIVISIORY_TEST_ADMIN_PASSWORD:?Set a disposable integration-admin password}
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+    tmpfs:
+      - /var/lib/mysql:size=512m
+    volumes:
+      - ./mysql-test-init.sh:/docker-entrypoint-initdb.d/01-test-admin.sh:ro
+    networks:
+      - integration
+    ports:
+      - "127.0.0.1:${AIVISIORY_TEST_MYSQL_PORT:-33306}:3306"
+  web:
+    build:
+      context: ..
+      dockerfile: infra/php-apache-test.Dockerfile
+    environment:
+      AIVISIORY_ENV: test
+      AIVISIORY_DSN: mysql:host=mysql;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4
+      AIVISIORY_DB_USER: aivisiory_test
+      AIVISIORY_DB_PASSWORD: ${AIVISIORY_TEST_DB_PASSWORD:?Set a disposable test DB password}
+      AIVISIORY_RATE_SECRET: ${AIVISIORY_TEST_RATE_SECRET:?Set a disposable test-only rate secret}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/aivisiory/en/ >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    ports:
+      - "127.0.0.1:${AIVISIORY_TEST_WEB_PORT:-8080}:80"
+    networks:
+      - integration
+  test-runner:
+    build:
+      context: ..
+      dockerfile: infra/php-integration-test.Dockerfile
+    environment:
+      AIVISIORY_ENV: test
+      AIVISIORY_DSN: mysql:host=mysql;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4
+      AIVISIORY_DB_USER: aivisiory_test_admin
+      AIVISIORY_DB_PASSWORD: ${AIVISIORY_TEST_ADMIN_PASSWORD:?Set a disposable integration-admin password}
+      AIVISIORY_RATE_SECRET: ${AIVISIORY_TEST_RATE_SECRET:?Set a disposable test-only rate secret}
+      AIVISIORY_DISPOSABLE_DB: "YES"
+      AIVISIORY_DOCKER_TEST_RUNNER: "YES"
+      AIV_TEST_ALLOW_DESTRUCTIVE: "YES"
+      AIVISIORY_AUDIT_DIR: verification/v465
+      AIVISIORY_PHP_TEST_REPORT: verification/v465/all_root_php_tests_v465.json
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ../verification/v465:/var/www/html/verification/v465
+    networks:
+      - integration
+    profiles: [integration]
+  phpmyadmin:
+    image: phpmyadmin:5.2.3-apache
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: "3306"
+      PMA_USER: aivisiory_test
+      PMA_PASSWORD: ${AIVISIORY_TEST_DB_PASSWORD:?Set a disposable test DB password}
+      PMA_ARBITRARY: "0"
+      UPLOAD_LIMIT: 16M
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${AIVISIORY_TEST_PHPMYADMIN_PORT:-8081}:80"
+    networks:
+      - integration
+  selenium:
+    image: selenium/standalone-chromium:4.51.0-20261010
+    shm_size: 2gb
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+    networks:
+      - integration
+    profiles: [browser]
+  browser-tests:
+    build:
+      context: ..
+      dockerfile: infra/browser-test.Dockerfile
+    environment:
+      AIVISIORY_BROWSER_BASE_URL: http://web/aivisiory
+      AIVISIORY_SELENIUM_URL: http://selenium:4444
+      AIVISIORY_BROWSER_REPORT: /verification/browser_apache_smoke_v465.json
+    depends_on:
+      web:
+        condition: service_healthy
+      phpmyadmin:
+        condition: service_started
+      selenium:
+        condition: service_healthy
+    volumes:
+      - ../verification/v465:/verification
+    networks:
+      - integration
+    profiles: [browser]
+networks:
+  integration:
+    internal: true

@@ -1,0 +1,1 @@
+PASS: 35 unique service contracts, tenant rules, three-language page keys; OPEN: 15 landing paths missing from route registry

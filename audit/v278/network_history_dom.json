@@ -1,0 +1,25 @@
+{
+  "scope": "jsdom + actual HTTP/MySQL; pagination fixtures copied from a controlled HTTP report, not independent observations",
+  "cases": [
+    {
+      "test": "network initial SSR uses twenty rows",
+      "status": "PASS"
+    },
+    {
+      "test": "network next page replaces slice without overlap",
+      "status": "PASS"
+    },
+    {
+      "test": "network Show more appends distinct server slice",
+      "status": "PASS"
+    },
+    {
+      "test": "network links retain report type and project",
+      "status": "PASS"
+    },
+    {
+      "test": "network search fetches a filtered server result",
+      "status": "PASS"
+    }
+  ]
+}

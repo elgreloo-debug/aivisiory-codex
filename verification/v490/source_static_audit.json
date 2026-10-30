@@ -1,0 +1,12 @@
+{
+  "python_ast": {
+    "status": "PASS",
+    "files_checked": 95,
+    "errors": []
+  },
+  "json_syntax": {
+    "status": "PASS",
+    "files_checked": 601,
+    "errors": []
+  }
+}

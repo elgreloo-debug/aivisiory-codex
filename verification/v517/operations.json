@@ -1,0 +1,28 @@
+{
+    "scope": "Local encrypted logical backup\/isolated restore and alert spool; no offsite\/email delivery",
+    "checks": [
+        "alert dedupe",
+        "attention and recovery transitions",
+        "AES-GCM encrypted private snapshot",
+        "wrong key rejected",
+        "tamper rejected",
+        "all tables and binary-safe row contents restored",
+        "existing restore schema preserved",
+        "verified rotation keeps last2 and preserves unrelated archive",
+        "scheduled directory integrity check",
+        "GCM rejects corruption even with matching checksum; damaged archive preserved",
+        "invalid rotation preserves existing files",
+        "parallel rotation rejected by lock"
+    ],
+    "backup": {
+        "tables": 69,
+        "bytes": 461931,
+        "sha256": "c7ce274cd8b580ed71807e589a7262f6f2c8a1378fd7102baedc0ba34a6f1350",
+        "encrypted": true
+    },
+    "restore": {
+        "database": "aivisiory_restore_fd5e7e57388b",
+        "tables": 69,
+        "rows": 1604
+    }
+}

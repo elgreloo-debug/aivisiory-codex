@@ -1,0 +1,15 @@
+{
+  "removed": [
+    "tests/__pycache__/api_tables_http_v488.cpython-312.pyc",
+    "tests/integration/__pycache__/platform_admin_http_v486.cpython-312.pyc",
+    "tests/integration/__pycache__/customer_settings_report_http_v486.cpython-312.pyc",
+    "tests/integration/__pycache__/platform_admin_http_v485.cpython-312.pyc",
+    "scripts/__pycache__/factor_gap_triage_v440.cpython-313.pyc",
+    "scripts/__pycache__/audit_factor_service_coverage_v312.cpython-312.pyc",
+    "scripts/__pycache__/environment_preflight_v454.cpython-312.pyc",
+    "scripts/__pycache__/factor_gap_triage_v440.cpython-312.pyc",
+    "verification/v513/prototype-rendered.json"
+  ],
+  "bytes": 1458903,
+  "reason": "Regenerable Python bytecode and temporary browser export; source .py, immutable V8.13, runtime fragments and archives retained"
+}

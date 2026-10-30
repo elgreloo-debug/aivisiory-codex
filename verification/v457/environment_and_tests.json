@@ -1,0 +1,57 @@
+{
+  "php": {
+    "version": "8.3.6",
+    "extensions": {
+      "dom": true,
+      "mbstring": true,
+      "pdo_mysql": true,
+      "curl": true,
+      "zip": true
+    }
+  },
+  "mysql": {
+    "client": "8.0.46",
+    "server_binary": "8.0.46",
+    "initialized_datadir": "/workspace/scratch/9936bf370ff5/mysql-test/data",
+    "server_status": "BLOCKED",
+    "reason": "Managed sandbox denies UNIX socket creation; MySQL package preinst cannot add system group via audit interface."
+  },
+  "apache": {
+    "version": "2.4.58",
+    "config_syntax": "PASS",
+    "runtime_status": "BLOCKED",
+    "reason": "Managed sandbox denies setgid to www-data; system package extraction also fails ownership setting."
+  },
+  "browser": {
+    "chromium": "MISSING",
+    "playwright": "MISSING",
+    "bundled_chrome": "MALFORMED_OR_SEGFAULT"
+  },
+  "external_calls": 0,
+  "current_tests": {
+    "offline_suites_pass": 22,
+    "offline_suites_total": 22,
+    "php_lint_files": 275,
+    "php_lint_errors": 0,
+    "public_http_pass": 9,
+    "public_http_total": 9,
+    "guest_auth_checks_pass": 6,
+    "guest_auth_browser_subcheck": "BLOCKED"
+  },
+  "prompt": {
+    "file": "docs/FINAL_MASTER_PROMPT_2026-10-28_SOURCE.txt",
+    "sha256": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84",
+    "accepted": true
+  },
+  "source_archive_backup_sha256": "a73c6200af481e95525c1531538631af633ac4ba19c6f624417328c475a2c37b",
+  "matrix": {
+    "routes": 63,
+    "public_page_records": 25,
+    "services": 35,
+    "factors": 349,
+    "migrations": 35,
+    "unique_tables": 59,
+    "factor_e2e_certified": 0,
+    "service_matrix_overall": "PARTIAL"
+  }
+}

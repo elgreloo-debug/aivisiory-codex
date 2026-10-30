@@ -1,0 +1,38 @@
+{
+  "statuses": {
+    "php_runtime": "PASS",
+    "extensions": "BLOCKED",
+    "regressions": "PASS",
+    "service_pipeline": "PASS",
+    "factor_matrix": "PASS",
+    "seo_international": "PASS",
+    "migration_plan": "PASS",
+    "php_lint": "PASS",
+    "migration_manifest": "PASS",
+    "historical_artifacts": "REVIEW",
+    "mysql_integration": "NOT_RUN",
+    "wallet_concurrency": "NOT_RUN",
+    "http_browser": "NOT_RUN",
+    "pdf_export": "NOT_RUN",
+    "factor_coverage": "NOT_RUN",
+    "v813_baseline": "NOT_RUN",
+    "api_integration": "DEFERRED"
+  },
+  "php_files": 682,
+  "missing_extensions": [
+    "dom",
+    "mbstring",
+    "pdo_mysql"
+  ],
+  "blocking_gates": [
+    "extensions",
+    "mysql_integration",
+    "wallet_concurrency",
+    "http_browser",
+    "pdf_export",
+    "factor_coverage",
+    "v813_baseline",
+    "api_integration"
+  ],
+  "production_ready": false
+}

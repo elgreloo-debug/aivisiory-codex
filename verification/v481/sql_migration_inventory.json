@@ -1,0 +1,15 @@
+{
+  "file_count": 36,
+  "statement_count": 64,
+  "create_table_count": 60,
+  "foreign_key_count": 59,
+  "missing_ids": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "new_file_applied_and_repeated": "042_project_comparison_reports.sql"
+}

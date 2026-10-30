@@ -1,0 +1,12 @@
+PASS wallet ledger malformed event shape cases: 7
+PASS heading evidence and wallet adversarial boundaries v419
+PASS adversarial wallet audit v418
+{
+    "services_checked": 35,
+    "services_pass": 35,
+    "services_failed": [],
+    "factors_checked": 349,
+    "unmeasured_without_evidence": 349,
+    "certified_without_evidence": 0
+}
+PASS security regression v383

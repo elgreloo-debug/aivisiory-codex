@@ -1,0 +1,105 @@
+{
+  "scope": "offline source inspection and selected local tests",
+  "checks": {
+    "mandatory_prompt_sha256": true,
+    "wallet_audit_strict_validation": true,
+    "wallet_has_transaction_boundaries": true,
+    "localization_directory_exists": true,
+    "service_registry_exists": true,
+    "approved_design_prototype_in_archive": true
+  },
+  "risk_signals_not_confirmed_vulnerabilities": {
+    "direct_sql_interpolation": [],
+    "raw_output_echo": [],
+    "unrestricted_unserialize": [
+      {
+        "file": "tests/integration/pdo_restore_v453.php",
+        "line": 28
+      }
+    ],
+    "shell_execution": [
+      {
+        "file": "tests/mysql_integration_smoke_contract_v177.php",
+        "line": 10
+      },
+      {
+        "file": "tests/seo_worker_preflight_v161.php",
+        "line": 9
+      },
+      {
+        "file": "tests/integration/batch_import_v519.php",
+        "line": 10
+      },
+      {
+        "file": "tests/integration/batch_import_v520.php",
+        "line": 10
+      },
+      {
+        "file": "tests/integration/paid_workflow_v515.php",
+        "line": 22
+      },
+      {
+        "file": "tests/integration/paid_workflow_v516.php",
+        "line": 22
+      },
+      {
+        "file": "tests/integration/queue_soak_v516.php",
+        "line": 11
+      },
+      {
+        "file": "tests/integration/queue_soak_v516.php",
+        "line": 18
+      },
+      {
+        "file": "tests/integration/queue_soak_v517.php",
+        "line": 11
+      },
+      {
+        "file": "tests/integration/queue_soak_v517.php",
+        "line": 18
+      },
+      {
+        "file": "src/Services/ProcessDeadline.php",
+        "line": 8
+      }
+    ]
+  },
+  "tests": {
+    "tests/test_wallet_audit_cast_guard_v443.php": {
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "PASS wallet cast guard v443: 15 assertions\n",
+      "stderr": ""
+    },
+    "tests/test_wallet_adversarial_v418.php": {
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "PASS adversarial wallet audit v418\n",
+      "stderr": ""
+    },
+    "tests/test_project_link_security_v397.php": {
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "PASS link ACL static and HTTP route contract\n",
+      "stderr": ""
+    },
+    "tests/test_offline_factor_chain_v441.php": {
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "PASS v441 offline evidence scenarios: 7; assertions=78\n",
+      "stderr": ""
+    },
+    "tests/test_autonomous_finance_regression_v437.php": {
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "PASS autonomous finance regression v437: 17 assertions\n",
+      "stderr": ""
+    }
+  },
+  "limitations": [
+    "No MySQL concurrency, HTTP auth, browser, real API or payment testing",
+    "Factor registry is not proof of end-to-end implementation",
+    "V8.13 visual parity requires approved reference file and browser"
+  ],
+  "gate_pass": true
+}

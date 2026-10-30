@@ -1,0 +1,3211 @@
+{
+  "scope": "Static/integrity only; runtime evidence in final/gates.json and browser reports",
+  "counts": {
+    "php": 798,
+    "python": 141,
+    "json": 879
+  },
+  "services": 35,
+  "factors": 349,
+  "migrations": 41,
+  "immutable_hashes": {
+    "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "docs/FINAL_MASTER_PROMPT_2026-10-28_SOURCE.txt": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84",
+    "docs/design/AIVisiory_PUBLIC_SITE_DESIGN_PROTOTYPE_v8_13.html": "d97a0fb800e9ce5e420336880fe277a5dc29b962be21c706c9150b9aec230baf"
+  },
+  "errors": [],
+  "php_lint": [
+    {
+      "file": "index.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/account.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/account_security.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/action_progress.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/admin.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/admin_logins.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/ai_demo.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/ai_offline_demo.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/analysis_workspace.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/api/impact.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/api/job-billing.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/api/local_analyze.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/api/local_reports.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/api/offline-jobs.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/api/project_urls.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/api/tables.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/blog_more.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/demo_prices_admin.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/fix_verification.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/forgot_password.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/google_callback.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/google_connect.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/google_link_start.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/google_login_callback.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/google_login_start.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/google_metrics.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/google_resources.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/google_unlink.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/growth_actions.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/growth_impact.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/growth_opportunities.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/index.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/local_page_workspace.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/login.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/logout.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/notifications.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/page_check.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/page_check_diff.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/page_check_enqueue.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/page_check_history.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/page_check_job.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/page_report.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/index.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/login.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/logout.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/operations.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/paypal.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/pricing.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/providers.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/readiness.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/refunds.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/platform-admin/support.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/project_create.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/project_effectiveness.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/project_route.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/project_seo_comparison.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/project_seo_comparison_report.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/quote_preview.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/register.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/resend_verification.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/reset_password.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/router.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/seo_action_workspace.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/seo_batch_enqueue.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/seo_preview.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/seo_queue_summary.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/seo_reports.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/settings.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/site-preview.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/support.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/url_intake.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/verify_email.php",
+      "exit_code": 0
+    },
+    {
+      "file": "public/wallet.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/assert_disposable_mysql_v228.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/audit_offline_v127.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/audit_runtime_v380.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/backup_schedule.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/bootstrap_platform_owner_v117.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/build_gap_plan_v380.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/build_public_routes_v120.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/build_readiness_matrix_v379.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/concurrent_wallet_worker_v226.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/deployment_preflight_v278.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/dev_router.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/encrypted_backup.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/factor_fixture_probe_v462.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/groq_live_smoke_v173.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/integration_gate_v175.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/integration_readiness_v147.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/launch_gate_v116.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/launch_readiness_v168.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/mail_outbox.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/migrate.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/migration_static_gate_v427.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/mysql_integration_smoke_v177.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/mysql_only_gate_v176.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/mysql_wallet_tenant_v225.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/network_analysis_v274.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/offline_readiness_v244.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/operations_tick.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/preflight.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/prompt_probe_v271.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/queue_health.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/reconcile_offline_job.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/restore_snapshot.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/run_claimed_job.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/run_offline_job.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/run_offline_queue.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/runtime_preflight_v154.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/seed_blog_drafts.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/seo_worker.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/service_monitor_worker_v276.php",
+      "exit_code": 0
+    },
+    {
+      "file": "scripts/supervise_offline_job.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/AIInputPrivacy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/AIResultValidator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/GroqExecutionGate.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/GroqFixtureReview.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/GroqIntegrationContract.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/GroqServiceIntegration.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/GroqTransport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/ModelRegistry.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/ModelRegistryChange.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/ModelRegistryReviewStore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/OfflineAIService.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/OfflineDemoInput.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/OfflineModelRouter.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/OfflinePipeline.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/OfflineProviderFixtureAdapter.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/ProviderExecutionPlan.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/ProviderRequestBuilder.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/ProviderResponseNormalizer.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/AI/ServiceReadiness.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Account/AccountLifecycle.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Account/AccountPage.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Account/AccountText.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Account/MailOutbox.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ApprovedHome.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Audit/CrawlEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Audit/DiagnosticReport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Audit/DiagnosticView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Audit/HtmlAudit.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Audit/HttpEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Audit/RuleBook.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Audit/SchemaAudit.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Auth.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/BlogRenderer.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/BlogRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Crawl/HttpInspector.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Crawl/HttpTransport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Crawl/RobotsPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Crawl/SafeHttpTransport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Crawl/SitemapPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Crawl/UrlReference.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Dashboard/DashboardLocalization.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Dashboard/DashboardView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Dashboard/ProjectComparisonView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Dashboard/ProjectCreator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Dashboard/ProjectRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Dashboard/RecentReports.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Dashboard/UrlFileParser.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Dashboard/UrlIntake.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Db.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/CanonicalJson.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/ConfirmedJobReservation.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/DemoQuote.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/FixedJobQuoteRegistry.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/JobBillingPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/MockWorkflow.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/OfflineJobBillingLink.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/OfflineJobPostRun.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/OfflineJobRecovery.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/OfflineJobSettlement.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/OfflineJobStart.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/OperationPricing.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/OperatorWalletActions.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/PayPalOfflineContract.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/QuoteConfirmation.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/TargetMarginPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/TopUpGateway.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/VerifiedJobEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/WalletIntegrityAudit.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/WalletPage.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/WalletReadRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/WalletRefund.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/WalletReservationRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/WalletTopUpRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Finance/WalletWorkflow.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Google/GoogleConnections.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Google/GoogleMetrics.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Google/GoogleOAuth.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Google/GoogleSignIn.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Google/GoogleSignInRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Google/OfflineGoogleMetricsAdapter.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Google/PageMetricsScope.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Growth/ActionPlan.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Growth/ActionTracker.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Growth/GscOpportunityService.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Growth/ImpactReview.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Growth/LiveImpactService.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Growth/OpportunityEngine.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Growth/TrustedActionSelection.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Http/BoundedResponse.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ImpactCalculator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ImpactDashboard.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ImpactEndpoint.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Integration/ExternalIntegrationPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/LocalAnalysis/LocalReportStore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/LocalAnalysis/WorkspaceText.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/LocalAnalysis/WorkspaceView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Locale/Translator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Locale/en.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Locale/ru.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Locale/uk.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/LoginGuard.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/MySqlServerPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Navigation/Breadcrumbs.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/NetworkAnalysis/CapturedPageReport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/NetworkAnalysis/NetworkReportStore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/NetworkAnalysis/NetworkText.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Notifications/NotificationStore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Operations/AlertSpool.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Operations/BackupRotation.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Operations/EncryptedSnapshot.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/PageSet/PageFeatures.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/PageSet/PageSetPdf.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/PageSet/PageSetReport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/PageSet/PageSetStore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/PageSet/PageSetText.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/PageSet/PageSetView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Pagination/SqlPager.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/AdminLocale.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/DataForSeoAdapter.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/IntegrationReadiness.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/OfflineProviderTransport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/OperationsReadModel.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/PlatformAuth.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/PriceDrafts.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ProviderConnectionResult.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ProviderDiagnostics.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ProviderLiveProbe.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ProviderProfiles.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ProviderProtocolContracts.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ProviderResponseNormalizer.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ProviderVault.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ReadinessSnapshot.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Platform/ServiceContractValidator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/PublicPage.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/HtmlActionWorkspaceBridge.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/HtmlRecommendationBridge.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/LocalActionProgress.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/LocalActionView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/RecommendationEngine.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/RecommendationRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/ScopedActionWorkspace.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/StoredReportActionBridge.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Recommendations/UnifiedRecommendationView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Registry/Registry.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Routing/HttpKernel.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Routing/RouteResolver.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/SafeUrlPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Security.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/SensitiveActionGuard.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ActionProgress.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ActionProgressRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ActionReportFreshness.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/AnswerStructureEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/BrandConsistencyEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/CanonicalFactorCatalog.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ComparisonUrl.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ContentEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/CrossPageFactorIntegration.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/DatasetFactorEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/EntityEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/FactorCoverageSummary.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/FactorEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/FactorRecommendationRules.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/FactorReportAssembler.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/FixVerification.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/HtmlEvidenceInput.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/HtmlSignals.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/HtmlTextEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/HttpCaptureBinding.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/HttpFactorEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/InternalLinkEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/InternationalSeoEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/MarkupFactorEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageAnalyzer.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageCheckDiff.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageCheckHistory.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageCheckLimiter.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageReportContract.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageReportIntegrity.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageReportPipeline.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageReportPresenter.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/PageScore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ProjectComparisonReportStore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ProjectEffectiveness.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ProjectGraphFactorIntegration.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ProjectLinkSnapshotRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ProjectScopedDuplicateReport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ProjectScopedKeywordReport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/ProjectTextSnapshotRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/RecommendationTimeline.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/RobotsMetaPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/SafePageFetcher.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/SeoJobQueue.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/SeoOutcomeReport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/SeoOutcomeView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/SeoRuntimeGate.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/SiteGraphDiagnostics.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/SiteInternalLinkGraph.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/StoredFactorCoverage.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/StructuredDataDiagnostics.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/TrustProvenanceEvidence.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/TrustedInternalLinks.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Seo/TrustedVisibleText.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Analyses.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Analytics.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/BillingPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Catalog.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Csv.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/CsvDataset.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Executor.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/FormSchemas.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Input.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/JobBridge.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/MetricContract.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/MetricText.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/MonitorWorker.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/MonitoringStore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/MonitoringView.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/NativeImport.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Pdf.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/PdfText.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/RecommendationPolicy.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/ReportComparison.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Store.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Text.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/View.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/JobHistory.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/JobSupervisor.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalAdditionalProcessors.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalCannibalizationEvaluator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalContentGapEvaluator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalDataProcessors.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalDuplicateContentEvaluator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalMonitoringEvaluator.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalMonitoringTimeline.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalOperationalProcessors.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalPageAnalyzer.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalPageBundle.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalReportCsvExporter.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/LocalReportRenderer.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/MySqlOfflineJobRepository.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineEvidenceExecutors.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineJobBatchWorker.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineJobCancellation.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineJobLifecycle.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineJobQueue.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineJobRecoveryAudit.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineJobResultStore.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineJobRunner.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineResultMetadata.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/OfflineServiceGateway.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/ProcessDeadline.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/Services/QueueHealth.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/SessionGuard.php",
+      "exit_code": 0
+    },
+    {
+      "file": "src/SqlMigrationSplitter.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/access_control_mock_v263.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/account_policy_v269.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_completion_timestamp_v192.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_followup_v215.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_plan_v180.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_progress_endpoint_v183.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_progress_repository_v182.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_progress_safety_v303.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_progress_v181.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_workspace_filters_v213.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_workspace_locale_v185.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_workspace_recheck_v195.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_workspace_v184.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/action_workspace_verification_v194.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/admin_locale_v490.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_demo_boundary_v108.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_demo_ui_v109.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_entity_boundaries_v279.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_model_registry_v113.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_model_router_v111.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_offline_pipeline_v106.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_offline_v100.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_privacy_v102.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_provider_internal_v110.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_provider_normalization_v105.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_provider_preflight_v103.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_provider_request_v104.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_registry_change_v114.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_registry_review_store_v115.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_response_contract_v148.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_result_validator_v101.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/ai_router_freshness_v112.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/all_35_offline_gateway_v231.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/all_35_service_paths_v230.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/api_tables_contract_v488.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/architecture_v28.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/audit_regression_v83.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/auth_contract.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/auto_fix_verification_v196.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/autonomous_csrf_session_v264.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/backlink_evidence_v280.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/blog_integration_v50.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/breadcrumb_locale_v513.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/breadcrumbs_windows_bootstrap_v121.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/captured_page_report_v274.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/clean_app_routes_v119.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/clean_urls_breadcrumbs_v118.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/consolidated_edge_v247.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/content_gap_evidence_v292.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/crawl_policies_v273.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/csv_formats_v517.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_action_summary_v212.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_empty_state_v204.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_localization_v206.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_navigation_v203.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_pagination_v210.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_project_integrity_v205.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_project_switcher_v207.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_recent_reports_v208.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_report_filters_v209.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_shared_ui_v458.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_sort_v211.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dashboard_v57.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/data_and_pricing_v514.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/dataset_factors_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/demo_quote_v61.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/diagnostic_report_v272.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/disposable_mysql_guard_v228.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/factor_boundaries_v517.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/factor_semantics_v515.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/fix_comparison_details_v214.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/fix_verification_edge_cases_v201.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/fix_verification_integrity_v197.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/fix_verification_v193.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_binding_race_v87.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_link_v65.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_membership_lock_v88.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_metrics_revocation_v89.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_metrics_v63.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_oauth_hardening_v86.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_oauth_v62.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_refresh_race_v90.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_refresh_rotation_v91.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_signin_v64.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/google_unlink_v66.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_contract_hardening_v146.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_contract_v134.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_execution_gate_v136.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_fixture_review_v135.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_live_smoke_contract_v173.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_safe_execution_v142.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_service_integration_v141.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_service_matrix_v138.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/groq_transport_boundary_v139.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/growth_action_plan_v94.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/growth_dashboard_v97.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/growth_impact_review_v95.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/growth_impact_ui_v99.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/growth_live_impact_v98.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/growth_opportunities_v92.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/growth_tracker_v96.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/growth_trusted_save_v107.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/gsc_opportunity_service_v93.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/history_error_disclosure_v262.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_audit_v157.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_css_parser_v256.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_css_visibility_v256.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_dom_iteration_v251.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_jsonld_mime_v253.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_jsonld_visibility_v252.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_resource_hints_v288.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_signals_scope_v161.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_signals_v152.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/html_word_boundaries_v268.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/http_evidence_v272.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/impact_trends_v191.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/import_comparison_v515.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/container_fault_v517.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/factor_persistence_v513.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/migration_recovery_v513.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/mock_operator_v517.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/operations_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/operations_v517.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/paid_workflow_v515.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/paid_workflow_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/pdo_restore_v453.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/queue_soak_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/queue_soak_v517.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/schema_audit_v513.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/seo_queue_mysql_v81.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/service_acceptance_v515.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/wallet_mysql_v142.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/wallet_reconciliation_mysql_v143.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration/wallet_topup_v453.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration_contract.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration_gate_v175.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/integration_readiness_v147.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/keyword_cluster_v283.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/keyword_recommendations_v513.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/launch_gate_v116.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/launch_readiness_v168.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_additional_v240.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_adversarial_v237.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_api_content_type_v261.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_contract_security_v236.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_data_v238.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_execution_v232.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_gsc_v239.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_hardening_v234.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_html_positive_v249.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_operational_v241.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_page_bundle_v257.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_report_view_v270.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_security_v233.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/local_security_v242.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/migration_cli_v124.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/modern_image_factor_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/mysql_compose_test_contract_v460.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/mysql_integration_smoke_contract_v177.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/mysql_migration_vendor_guard_v178.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/mysql_only_gate_v176.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/mysql_runtime_policy_v179.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/native_import_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/navigation_contract_v125.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_acceptance_v235.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_adversarial_v225.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_audit_v126.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_audit_v127.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_data_matrix_v243.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_edge_cases_v245.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_four_gates_v224.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_preflight_v246.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/offline_readiness_v244.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/organic_impact_v190.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_analyzer_v70.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_check_diff_hardening_v202.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_check_history_membership_v229.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_google_metrics_wiring_v189.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_metrics_scope_v188.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_presenter_regression_v159.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_report_dedup_v163.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_report_integrity_v169.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_report_integrity_v170.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_report_pipeline_v153.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_report_presenter_v156.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_report_ui_v158.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_semantics_v164.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/page_set_v275.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/pagespeed_evidence_v281.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/pagespeed_lab_v282.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/pdf_render_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/performance_v513.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/platform_auth_v117.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/platform_price_drafts_v123.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/platform_provider_vault_v122.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/platform_readiness_snapshot_v486.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/pricing_boundary_autonomous.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/pricing_rounding_v271.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/process_deadline_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/project_creation_v58.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/project_effectiveness_contract_v221.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/project_effectiveness_v217.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/prompt_boundaries_v271.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/provider_connection_result_v132.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/provider_diagnostic_invalidation_v131.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/provider_diagnostics_v130.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/provider_live_probe_v133.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/provider_profile_hardening_v129.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/provider_profiles_v128.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/provider_protocol_contracts_v150.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/provider_response_normalizer_v155.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/public_documentroot_routes_v120.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/recommendation_timeline_v216.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/regression_runner_contract_v171.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/regression_runner_status_v172.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/related_articles_v54.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/report_comparison_v514.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/robots_consistency_v166.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/robots_meta_policy_v165.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/route_alignment_v43.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/route_registry_truth_v452.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/routing_v29.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/runtime_preflight_v154.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/safe_fetch_proxy_guard_v167.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/safe_page_fetch_limits_v382.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/security_v27.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/sensitive_action_guard_v67.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_audit_v80.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_batch_ui_v79.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_batch_v78.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_diff_v73.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_history_v72.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_input_preconditions_v162.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_limits_v75.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_outcome_report_v187.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_outcome_view_v187.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_preview_v71.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_queue_access_v85.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_queue_atomic_v84.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_queue_reliability_v77.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_queue_v76.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_reports_navigation_v186.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_runtime_gate_v160.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_score_v74.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_worker_preflight_v161.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/seo_workspace_csp_v223.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/service_adverse_v517.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/service_contract_validator_v149.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/service_inventory_v151.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/service_semantics_v278.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/service_semantics_v516.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/session_expiry_http_status_v262.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/shared_html_text_v513.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/sql_migration_splitter_v199.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/sql_pager_v488.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/support/loopback_transport_v273.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_action_report_freshness_v302.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_analytics_evidence_v293.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_answer_mapping_static_v371.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_answer_structure_v371.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_atomic_reservation_amounts_v389.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_atomic_reservation_v362.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_autonomous_finance_regression_v437.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_autonomous_hardening_v435.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_autonomous_security_finance_v438.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_billing_database_cents_v388.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_billing_workspace_v364.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_blog.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_bound_offline_fixtures_v327.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_brand_consistency_v377.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_brand_pipeline_input_v378.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_brand_unicode_boundaries_v381.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_business_boundary_v448.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_canonical_factor_catalog_v313.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_canonical_factor_semantics_v373.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_comparison_url_v398.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_confirmed_job_reservation_v361.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_content_evidence_v360.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_content_readability_factor_v374.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_content_v34.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_conversion_metrics_v284.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_cross_page_factor_integration_v395.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_ctr_interval_v285.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_duplicate_content_evidence_v391.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_entity_evidence_v369.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_evidence_integrity_v436.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_evidence_provenance_v417.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_consistency_v413.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_count_consistency_v432.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_coverage_summary_v324.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_cross_analyzer_v415.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_evidence_boundary_v418.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_evidence_contract_v323.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_evidence_guard_v431.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_evidence_v308.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_evidence_v309.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_evidence_v310.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_evidence_v311.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_integrity_v414.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_local_signals_v367.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_matrix_and_algorithms_v409.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_matrix_integrity_v410.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_measurements_v411.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_merge_v314.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_presence_v421.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_recommendations_v318.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_recommendations_v319.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_report_assembler_v316.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_report_trust_v424.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_factor_source_boundary_v320.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_finance_readability_guard_v390.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_finance_v37.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_g14_evidence_integrity_v433.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_gap_plan_v380.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_gateway_bound_v328.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_google_comparison_v69.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_google_dashboard_v68.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_graph_gap_intent_v399.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_graph_input_contract_v447.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_graph_paths_v403.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_graph_unselected_targets_v405.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_heading_and_wallet_boundaries_v419.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_heading_question_bounds_v434.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_html_action_workspace_bridge_v300.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_html_recommendation_bridge_v295.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_html_recommendation_bridge_v304.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_http_capture_binding_v322.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_http_capture_pipeline_v317.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_http_factor_evidence_v314.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_http_factor_evidence_v315.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_integrated_crosspage_v400.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_internal_link_evidence_v366.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_internal_linking_v294.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_international_factor_integrity_v425.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_international_seo_evidence_v365.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_job_billing_api_v363.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_job_billing_policy_v352.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_job_billing_policy_v386.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_job_billing_policy_v387.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_jsonld_factor_v368.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_keyword_evidence_boundaries_v410.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_linked_wallet_guards_v353.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_local_action_progress_v298.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_local_action_view_v297.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_local_content_gap_v334.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_local_report_csv_v338.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_local_report_renderer_v333.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_markup_factor_evidence_v472.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_monitoring_evaluation_v332.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_monitoring_timeline_v337.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_monitoring_transitions_v336.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_mysql_offline_job_repository_v344.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_adversarial_v446.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_batch_worker_v351.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_factor_chain_v441.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_http_worker_v349.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_integrity_v342.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_lifecycle_v341.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_queue_v348.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_recovery_v356.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_runner_v347.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_settlement_v355.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_snapshot_v343.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_job_start_v358.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_jobs_http_contract_v345.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_post_run_v357.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_recovery_v350.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_result_store_v346.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_offline_security_recommendations_v445.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_page_pipeline_runtime_v376.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_page_report_contract_v375.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_page_report_offline_chain_v376.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_platform_session_expiry_v384.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_project_comparison_view_v481.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_project_keyword_report_contract_v396.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_project_link_security_v397.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_project_scoped_duplicate_report_v392.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_project_text_snapshot_repository_v393.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_public_v33.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_quote_confirmation_v359.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_readiness_boundary_v331.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_readiness_matrix_v379.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_recommendations_v39.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_release_gates_v423.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_runtime_gates_v380.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_safe_page_redirect_capture_v466.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_scoped_action_workspace_v299.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_security_regression_v383.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_service_batch_evidence_v407.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_service_batch_evidence_v408.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_service_csv_export_v339.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_service_pipeline_v422.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_service_run_user_isolation_v385.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_site_graph_diagnostics_v401.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_site_internal_link_graph_v396.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_snapshot_write_and_cannibalization_v394.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_stored_factor_coverage_v325.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_stored_factor_coverage_v326.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_stored_factor_detail_payload_v462.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_stored_report_action_bridge_v301.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_structured_data_diagnostics_v359.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_systematic_35_349_v402.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_trust_factor_mapping_v370.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_trust_provenance_v370.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_unified_factor_actions_v372.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_unified_recommendation_view_v296.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_url_identity_v416.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_v479_virtual_acceptance.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_verified_batch_v340.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_verified_job_evidence_v354.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_verified_operational_v335.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_verified_service_gateway_v330.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_wallet_adversarial_v418.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_wallet_audit_cast_guard_v443.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_wallet_available_ledger_reconciliation_v467.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_wallet_event_shapes_v420.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_wallet_topup_v453.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_wallet_v38.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_workspace_action_overview_v305.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/test_workspace_report_resilience_v306.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/url_file_parser_v60.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/url_intake_v59.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/wallet_audit_strict_v260.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/wallet_integrity_hardening_v145.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/wallet_integrity_v144.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/wallet_reservation_v137.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/wallet_settlement_v140.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tests/webroot_security_v56.php",
+      "exit_code": 0
+    },
+    {
+      "file": "tools/audit_php_tests_v404.php",
+      "exit_code": 0
+    }
+  ]
+}

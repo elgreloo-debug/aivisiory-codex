@@ -1,0 +1,62 @@
+[
+  {
+    "name": "migration_apply",
+    "exit_code": 0
+  },
+  {
+    "name": "migration_repeat",
+    "exit_code": 0
+  },
+  {
+    "name": "migration_status",
+    "exit_code": 0
+  },
+  {
+    "name": "wallet_unit",
+    "exit_code": 0
+  },
+  {
+    "name": "wallet_sql",
+    "exit_code": 0
+  },
+  {
+    "name": "race_setup",
+    "exit_code": 0
+  },
+  {
+    "name": "race_verify",
+    "exit_code": 0
+  },
+  {
+    "name": "pdo_restore",
+    "exit_code": 0
+  },
+  {
+    "name": "wallet_http",
+    "exit_code": 0
+  },
+  {
+    "name": "wallet_concurrency",
+    "exit_code": 0
+  },
+  {
+    "name": "http_auth",
+    "exit_code": 0
+  },
+  {
+    "name": "account_http",
+    "exit_code": 0
+  },
+  {
+    "name": "service_workflow",
+    "exit_code": 0
+  },
+  {
+    "name": "project_comparison_store",
+    "exit_code": 0
+  },
+  {
+    "name": "project_comparison_http",
+    "exit_code": 0
+  }
+]

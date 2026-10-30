@@ -1,0 +1,1751 @@
+{
+    "php": "8.4.24",
+    "extensions": {
+        "dom": false,
+        "mbstring": false,
+        "pdo_sqlite": false
+    },
+    "counts": {
+        "PASS": 305,
+        "PARTIAL": 4,
+        "SKIP": 25,
+        "ENV_BLOCKED": 11,
+        "FAIL": 0
+    },
+    "results": {
+        "PASS": [
+            {
+                "test": "tests/access_control_mock_v263.php",
+                "exit_code": 0,
+                "output": "PASS active project member\nPASS other tenant denied\nPASS other user denied\nPASS other project denied\nPASS invalid tenant denied\nPASS matching URL\nPASS other tenant URL denied\nPASS other project URL denied\nPASS other URL denied\nPASS lock requires transaction\nPASS lock active member\nPASS lock other tenant denied\nPASS lock other user denied\nPASS lock other project denied\nPASS locking queries use FOR UPDATE\nPASS valid identity\nPASS string identity denied\nPASS zero tenant denied\nPASS expired session 401\nPASS CSRF 403\nPASS forbidden 403\nPASS unexpected exception internal"
+            },
+            {
+                "test": "tests/account_policy_v269.php",
+                "exit_code": 0,
+                "output": "PASS account policy: trusted URLs, ciphertext validation, password limits, long-password integrity and localized safe forms"
+            },
+            {
+                "test": "tests/action_completion_timestamp_v192.php",
+                "exit_code": 0,
+                "output": "PASS: completion date provenance, stale isolation and UI disclaimer"
+            },
+            {
+                "test": "tests/action_followup_v215.php",
+                "exit_code": 0,
+                "output": "PASS: localized follow-up guidance for saved comparisons"
+            },
+            {
+                "test": "tests/action_plan_v180.php",
+                "exit_code": 0,
+                "output": "PASS: prioritized action plan, verification, provenance, empty-state"
+            },
+            {
+                "test": "tests/action_progress_endpoint_v183.php",
+                "exit_code": 0,
+                "output": "PASS: action progress authenticated GET/POST endpoint contracts"
+            },
+            {
+                "test": "tests/action_progress_repository_v182.php",
+                "exit_code": 0,
+                "output": "PASS: action progress repository schema, scoped read/write contracts and validation"
+            },
+            {
+                "test": "tests/action_progress_safety_v303.php",
+                "exit_code": 0,
+                "output": "PASS: action progress default, untrusted status reset, stale fingerprints and bridge"
+            },
+            {
+                "test": "tests/action_progress_v181.php",
+                "exit_code": 0,
+                "output": "PASS: action progress transitions, stale evidence and invalid state guards"
+            },
+            {
+                "test": "tests/action_workspace_filters_v213.php",
+                "exit_code": 0,
+                "output": "PASS action workspace filters v213"
+            },
+            {
+                "test": "tests/action_workspace_locale_v185.php",
+                "exit_code": 0,
+                "output": "PASS: EN/RU/UK localized workspace, escaped output and preserved progress workflow"
+            },
+            {
+                "test": "tests/action_workspace_recheck_v195.php",
+                "exit_code": 0,
+                "output": "PASS action workspace live recheck contract v195"
+            },
+            {
+                "test": "tests/action_workspace_v184.php",
+                "exit_code": 0,
+                "output": "PASS: secured report UI, CSRF, same-origin API, text-only rendering, progress states"
+            },
+            {
+                "test": "tests/action_workspace_verification_v194.php",
+                "exit_code": 0,
+                "output": "PASS localized secured verification UI contract"
+            },
+            {
+                "test": "tests/ai_demo_boundary_v108.php",
+                "exit_code": 0,
+                "output": "ai_demo_boundary_v108 PASS"
+            },
+            {
+                "test": "tests/ai_demo_ui_v109.php",
+                "exit_code": 0,
+                "output": "ai_demo_ui_v109 PASS"
+            },
+            {
+                "test": "tests/ai_entity_boundaries_v279.php",
+                "exit_code": 0,
+                "output": "PASS 7 Unicode entity boundary cases"
+            },
+            {
+                "test": "tests/ai_model_registry_v113.php",
+                "exit_code": 0,
+                "output": "AI registry v113 PASS"
+            },
+            {
+                "test": "tests/ai_model_router_v111.php",
+                "exit_code": 0,
+                "output": "Offline model router v111 OK"
+            },
+            {
+                "test": "tests/ai_offline_pipeline_v106.php",
+                "exit_code": 0,
+                "output": "Offline AI pipeline v106 OK"
+            },
+            {
+                "test": "tests/ai_offline_v100.php",
+                "exit_code": 0,
+                "output": "offline AI contracts OK"
+            },
+            {
+                "test": "tests/ai_privacy_v102.php",
+                "exit_code": 0,
+                "output": "AI privacy boundary OK"
+            },
+            {
+                "test": "tests/ai_provider_internal_v110.php",
+                "exit_code": 0,
+                "output": "ai_provider_internal_v110 PASS"
+            },
+            {
+                "test": "tests/ai_provider_normalization_v105.php",
+                "exit_code": 0,
+                "output": "AI provider normalization v105 OK"
+            },
+            {
+                "test": "tests/ai_provider_preflight_v103.php",
+                "exit_code": 0,
+                "output": "AI provider offline preflight v103 OK"
+            },
+            {
+                "test": "tests/ai_provider_request_v104.php",
+                "exit_code": 0,
+                "output": "AI provider request templates v104 OK"
+            },
+            {
+                "test": "tests/ai_registry_change_v114.php",
+                "exit_code": 0,
+                "output": "AI registry change v114 PASS"
+            },
+            {
+                "test": "tests/ai_registry_review_store_v115.php",
+                "exit_code": 0,
+                "output": "AI registry persistent review static contract v115 PASS (MySQL integration unavailable)"
+            },
+            {
+                "test": "tests/ai_response_contract_v148.php",
+                "exit_code": 0,
+                "output": "PASS: 7 AI response contract tests"
+            },
+            {
+                "test": "tests/ai_result_validator_v101.php",
+                "exit_code": 0,
+                "output": "AI result validator OK"
+            },
+            {
+                "test": "tests/ai_router_freshness_v112.php",
+                "exit_code": 0,
+                "output": "Router freshness v112 OK"
+            },
+            {
+                "test": "tests/all_35_offline_gateway_v231.php",
+                "exit_code": 0,
+                "output": "{\n    \"status\": \"PASS\",\n    \"assertions\": 247,\n    \"registered\": 35,\n    \"fixture_processors\": 4,\n    \"fixture_replays_not_functional_executors\": 31,\n    \"live_api_calls\": 0,\n    \"billing_calls\": 0\n}"
+            },
+            {
+                "test": "tests/all_35_service_paths_v230.php",
+                "exit_code": 0,
+                "output": "{\n    \"pass\": 80,\n    \"executed_service_fixtures\": [\n        \"rank_tracking\",\n        \"competitor_analysis\",\n        \"pagespeed\",\n        \"backlinks\"\n    ],\n    \"contract_only_services\": [\n        \"page_seo\",\n        \"technical_seo\",\n        \"metadata\",\n        \"content\",\n        \"keyword_recommendations\",\n        \"gsc_queries\",\n        \"content_gaps\",\n        \"search_intent\",\n        \"ai_page_analysis\",\n        \"geo_readiness\",\n        \"ai_mentions\",\n        \"mobile\",\n        \"schema\",\n        \"images\",\n        \"internal_links\",\n        \"broken_links\",\n        \"indexability\",\n        \"robots_sitemap\",\n        \"gsc\",\n        \"ga4\",\n        \"ctr_opportunities\",\n        \"ranking_opportunities\",\n        \"conversion_opportunities\",\n        \"decline_detection\",\n        \"growth_opportunities\",\n        \"action_plan\",\n        \"fix_verification\",\n        \"post_fix_impact\",\n        \"history\",\n        \"monitoring\",\n        \"reports\"\n    ],\n    \"functional_e2e_verified\": 0\n}"
+            },
+            {
+                "test": "tests/architecture_v28.php",
+                "exit_code": 0,
+                "output": "PASS: 35 approved feature families present\nPASS: unique service IDs\nPASS: unique route IDs\nPASS: unique route patterns\nPASS: admin requires staff permission\nPASS: impact requires page authorization\nPASS: no false implementation claims\nPASS: locale path parsing\nPASS: unknown locale fallback\nPASS: dictionary en\nPASS: translation en\nPASS: dictionary uk\nPASS: keys parity uk\nPASS: translation uk\nPASS: dictionary ru\nPASS: keys parity ru\nPASS: translation ru\nPASS: output encoding\nPASS: contract page_seo\nPASS: contract technical_seo\nPASS: contract metadata\nPASS: contract content\nPASS: contract keyword_recommendations\nPASS: contract gsc_queries\nPASS: contract rank_tracking\nPASS: contract competitor_analysis\nPASS: contract content_gaps\nPASS: contract search_intent\nPASS: contract ai_page_analysis\nPASS: contract geo_readiness\nPASS: contract ai_mentions\nPASS: contract pagespeed\nPASS: contract mobile\nPASS: contract schema\nPASS: contract images\nPASS: contract internal_links\nPASS: contract broken_links\nPASS: contract indexability\nPASS: contract robots_sitemap\nPASS: contract backlinks\nPASS: contract gsc\nPASS: contract ga4\nPASS: contract ctr_opportunities\nPASS: contract ranking_opportunities\nPASS: contract conversion_opportunities\nPASS: contract decline_detection\nPASS: contract growth_opportunities\nPASS: contract action_plan\nPASS: contract fix_verification\nPASS: contract post_fix_impact\nPASS: contract history\nPASS: contract monitoring\nPASS: contract reports\nALL v28 CONTRACT TESTS PASSED"
+            },
+            {
+                "test": "tests/audit_regression_v83.php",
+                "exit_code": 0,
+                "output": "audit_regression_v83 PASS"
+            },
+            {
+                "test": "tests/auth_contract.php",
+                "exit_code": 0,
+                "output": "PASS 13 auth/security contract checks"
+            },
+            {
+                "test": "tests/auto_fix_verification_v196.php",
+                "exit_code": 0,
+                "output": "PASS automatic post-recheck verification, report identity guard and localized stale state"
+            },
+            {
+                "test": "tests/autonomous_csrf_session_v264.php",
+                "exit_code": 0,
+                "output": "PASS: 32 autonomous CSRF/session/status checks (no DB)"
+            },
+            {
+                "test": "tests/backlink_evidence_v280.php",
+                "exit_code": 0,
+                "output": "PASS backlink evidence metrics and strict boolean validation"
+            },
+            {
+                "test": "tests/blog_integration_v50.php",
+                "exit_code": 0,
+                "output": "Blog integration v50: PASS"
+            },
+            {
+                "test": "tests/breadcrumbs_windows_bootstrap_v121.php",
+                "exit_code": 0,
+                "output": "v121 breadcrumbs + Windows bootstrap static checks OK"
+            },
+            {
+                "test": "tests/clean_app_routes_v119.php",
+                "exit_code": 0,
+                "output": "v119 clean app route contract OK: 53 routes"
+            },
+            {
+                "test": "tests/clean_urls_breadcrumbs_v118.php",
+                "exit_code": 0,
+                "output": "Clean URL and breadcrumb checks OK"
+            },
+            {
+                "test": "tests/consolidated_edge_v247.php",
+                "exit_code": 0,
+                "output": "PASS 16 consolidated edge assertions"
+            },
+            {
+                "test": "tests/dashboard_action_summary_v212.php",
+                "exit_code": 0,
+                "output": "PASS dashboard_action_summary_v212"
+            },
+            {
+                "test": "tests/dashboard_empty_state_v204.php",
+                "exit_code": 0,
+                "output": "Dashboard empty state and project action guard passed"
+            },
+            {
+                "test": "tests/dashboard_localization_v206.php",
+                "exit_code": 0,
+                "output": "PASS dashboard localization v206"
+            },
+            {
+                "test": "tests/dashboard_navigation_v203.php",
+                "exit_code": 0,
+                "output": "Dashboard navigation and locale tests passed"
+            },
+            {
+                "test": "tests/dashboard_pagination_v210.php",
+                "exit_code": 0,
+                "output": "PASS dashboard pagination/date filters"
+            },
+            {
+                "test": "tests/dashboard_project_integrity_v205.php",
+                "exit_code": 0,
+                "output": "Dashboard strict project identifiers, deduplication, escaping and logout locales passed"
+            },
+            {
+                "test": "tests/dashboard_project_switcher_v207.php",
+                "exit_code": 0,
+                "output": "PASS dashboard project switcher v207"
+            },
+            {
+                "test": "tests/dashboard_recent_reports_v208.php",
+                "exit_code": 0,
+                "output": "PASS dashboard recent reports v208"
+            },
+            {
+                "test": "tests/dashboard_report_filters_v209.php",
+                "exit_code": 0,
+                "output": "PASS dashboard report filters v209"
+            },
+            {
+                "test": "tests/dashboard_sort_v211.php",
+                "exit_code": 0,
+                "output": "PASS dashboard report sorting"
+            },
+            {
+                "test": "tests/dashboard_v57.php",
+                "exit_code": 0,
+                "output": "Dashboard view tests passed"
+            },
+            {
+                "test": "tests/demo_quote_v61.php",
+                "exit_code": 0,
+                "output": "demo_quote_v61 PASS"
+            },
+            {
+                "test": "tests/disposable_mysql_guard_v228.php",
+                "exit_code": 0,
+                "output": "PASS unix guard precedes apply\nPASS windows guard precedes apply\nPASS guard validates live database\nPASS guard requires consent\nPASS guard requires MySQL\nPASS guard fails closed"
+            },
+            {
+                "test": "tests/fix_comparison_details_v214.php",
+                "exit_code": 0,
+                "output": "PASS detailed comparison and missing-check integrity"
+            },
+            {
+                "test": "tests/fix_verification_edge_cases_v201.php",
+                "exit_code": 0,
+                "output": "PASS new/removed check semantics and independent verification"
+            },
+            {
+                "test": "tests/fix_verification_integrity_v197.php",
+                "exit_code": 0,
+                "output": "PASS strict URL/date identity and consistent 64-character check IDs"
+            },
+            {
+                "test": "tests/fix_verification_v193.php",
+                "exit_code": 0,
+                "output": "PASS fix verification chronology and missing checks"
+            },
+            {
+                "test": "tests/google_binding_race_v87.php",
+                "exit_code": 0,
+                "output": "v87 binding/revocation static guards: OK"
+            },
+            {
+                "test": "tests/google_link_v65.php",
+                "exit_code": 0,
+                "output": "google_link_v65 OK"
+            },
+            {
+                "test": "tests/google_membership_lock_v88.php",
+                "exit_code": 0,
+                "output": "Google membership transaction lock contract: PASS (static only)"
+            },
+            {
+                "test": "tests/google_metrics_revocation_v89.php",
+                "exit_code": 0,
+                "output": "v89 Google metrics revocation guards and metrics unit tests: OK"
+            },
+            {
+                "test": "tests/google_metrics_v63.php",
+                "exit_code": 0,
+                "output": "Google metrics v63 tests passed"
+            },
+            {
+                "test": "tests/google_oauth_hardening_v86.php",
+                "exit_code": 0,
+                "output": "Google OAuth v86 checks passed"
+            },
+            {
+                "test": "tests/google_oauth_v62.php",
+                "exit_code": 0,
+                "output": "google_oauth_v62 OK"
+            },
+            {
+                "test": "tests/google_refresh_race_v90.php",
+                "exit_code": 0,
+                "output": "v90 optimistic refresh fencing guards: OK"
+            },
+            {
+                "test": "tests/google_refresh_rotation_v91.php",
+                "exit_code": 0,
+                "output": "PASS: refresh rotation is persisted\nPASS: CAS checks original refresh token\nPASS: no rotation preserves existing token\nPASS: successful CAS rechecks authorization\nPASS: revocation is checked after CAS"
+            },
+            {
+                "test": "tests/google_signin_v64.php",
+                "exit_code": 0,
+                "output": "google_signin_v64 PASS"
+            },
+            {
+                "test": "tests/google_unlink_v66.php",
+                "exit_code": 0,
+                "output": "google_unlink_v66 OK"
+            },
+            {
+                "test": "tests/groq_contract_hardening_v146.php",
+                "exit_code": 0,
+                "output": "v146 contract hardening: 9 unsafe mutations rejected"
+            },
+            {
+                "test": "tests/groq_contract_v134.php",
+                "exit_code": 0,
+                "output": "Groq contract v134 passed"
+            },
+            {
+                "test": "tests/groq_execution_gate_v136.php",
+                "exit_code": 0,
+                "output": "Groq execution gate v136 passed"
+            },
+            {
+                "test": "tests/groq_fixture_review_v135.php",
+                "exit_code": 0,
+                "output": "Groq fixture review v135 passed"
+            },
+            {
+                "test": "tests/groq_live_smoke_contract_v173.php",
+                "exit_code": 0,
+                "output": "PASS: isolated Groq live smoke contract"
+            },
+            {
+                "test": "tests/groq_safe_execution_v142.php",
+                "exit_code": 0,
+                "output": "PASS: Groq remains fail-closed; no live provider or customer charge authorized"
+            },
+            {
+                "test": "tests/groq_service_integration_v141.php",
+                "exit_code": 0,
+                "output": "Groq service integration: 9/9 offline pipelines pass; live execution disabled"
+            },
+            {
+                "test": "tests/groq_service_matrix_v138.php",
+                "exit_code": 0,
+                "output": "Groq service matrix: 9 offline fixtures PASS; live API NOT TESTED"
+            },
+            {
+                "test": "tests/groq_transport_boundary_v139.php",
+                "exit_code": 0,
+                "output": "Groq transport boundary v139 passed"
+            },
+            {
+                "test": "tests/growth_action_plan_v94.php",
+                "exit_code": 0,
+                "output": "growth action plan v94: OK"
+            },
+            {
+                "test": "tests/growth_dashboard_v97.php",
+                "exit_code": 0,
+                "output": "growth dashboard v97: OK"
+            },
+            {
+                "test": "tests/growth_impact_review_v95.php",
+                "exit_code": 0,
+                "output": "growth impact review v95: OK"
+            },
+            {
+                "test": "tests/growth_impact_ui_v99.php",
+                "exit_code": 0,
+                "output": "Growth impact UI integration static checks OK"
+            },
+            {
+                "test": "tests/growth_live_impact_v98.php",
+                "exit_code": 0,
+                "output": "growth live impact v98: OK"
+            },
+            {
+                "test": "tests/growth_opportunities_v92.php",
+                "exit_code": 0,
+                "output": "Growth opportunity tests passed"
+            },
+            {
+                "test": "tests/growth_tracker_v96.php",
+                "exit_code": 0,
+                "output": "growth tracker v96: OK"
+            },
+            {
+                "test": "tests/growth_trusted_save_v107.php",
+                "exit_code": 0,
+                "output": "growth trusted save v107: OK"
+            },
+            {
+                "test": "tests/gsc_opportunity_service_v93.php",
+                "exit_code": 0,
+                "output": "GSC opportunity service tests passed"
+            },
+            {
+                "test": "tests/history_error_disclosure_v262.php",
+                "exit_code": 0,
+                "output": "PASS: history error response disclosure contract"
+            },
+            {
+                "test": "tests/html_css_parser_v256.php",
+                "exit_code": 0,
+                "output": "PASS: 9 real PHP CSS visibility parsing cases"
+            },
+            {
+                "test": "tests/impact_trends_v191.php",
+                "exit_code": 0,
+                "output": "PASS: selectable comparable windows, dates, daily trends, organic filtering, no empty observations"
+            },
+            {
+                "test": "tests/integration_contract.php",
+                "exit_code": 0,
+                "output": "PASS endpoint loads\nPASS URL policy loads\nPASS URL rejected http://127.0.0.1\nPASS URL rejected http://localhost\nPASS URL rejected file:///etc/passwd\nPASS URL rejected http://user:pass@example.com\nPASS public domain allowed\nPASS auth fail closed\nPASS migration table tenants\nPASS migration table users\nPASS migration table projects\nPASS migration table project_memberships\nPASS migration table project_urls\nPASS migration table impact_daily_metrics"
+            },
+            {
+                "test": "tests/integration_gate_v175.php",
+                "exit_code": 0,
+                "output": "PASS integration gate correctly distinguishes readiness from a real test"
+            },
+            {
+                "test": "tests/integration_readiness_v147.php",
+                "exit_code": 0,
+                "output": "PASS 11 offline integration readiness checks"
+            },
+            {
+                "test": "tests/keyword_cluster_v283.php",
+                "exit_code": 0,
+                "output": "PASS keyword deterministic clustering"
+            },
+            {
+                "test": "tests/launch_gate_v116.php",
+                "exit_code": 0,
+                "output": "PASS launch gate read-only and fail-closed"
+            },
+            {
+                "test": "tests/launch_readiness_v168.php",
+                "exit_code": 0,
+                "output": "PASS launch readiness fail-closed, 35 services, evidence gates"
+            },
+            {
+                "test": "tests/local_additional_v240.php",
+                "exit_code": 0,
+                "output": "PASS 8 local additional assertions"
+            },
+            {
+                "test": "tests/local_api_content_type_v261.php",
+                "exit_code": 0,
+                "output": "PASS: 14 JSON media type assertions"
+            },
+            {
+                "test": "tests/local_contract_security_v236.php",
+                "exit_code": 0,
+                "output": "{\n    \"status\": \"PASS\",\n    \"passed\": 65,\n    \"failed\": [],\n    \"dom_runtime_available\": false\n}"
+            },
+            {
+                "test": "tests/local_data_v238.php",
+                "exit_code": 0,
+                "output": "PASS 16 local data assertions"
+            },
+            {
+                "test": "tests/local_gsc_v239.php",
+                "exit_code": 0,
+                "output": "PASS 6 local GSC assertions"
+            },
+            {
+                "test": "tests/local_hardening_v234.php",
+                "exit_code": 0,
+                "output": "PASS 7 local hardening assertions"
+            },
+            {
+                "test": "tests/local_operational_v241.php",
+                "exit_code": 0,
+                "output": "PASS 9 operational assertions"
+            },
+            {
+                "test": "tests/local_security_v233.php",
+                "exit_code": 0,
+                "output": "PASS 5 local security assertions"
+            },
+            {
+                "test": "tests/local_security_v242.php",
+                "exit_code": 0,
+                "output": "PASS 5 URL and topic security checks"
+            },
+            {
+                "test": "tests/migration_cli_v124.php",
+                "exit_code": 0,
+                "output": "migration_cli_v124 OK"
+            },
+            {
+                "test": "tests/mysql_integration_smoke_contract_v177.php",
+                "exit_code": 0,
+                "output": "PASS MySQL-only integration smoke contract and safe missing-credentials gate"
+            },
+            {
+                "test": "tests/mysql_migration_vendor_guard_v178.php",
+                "exit_code": 0,
+                "output": "PASS migration uses shared MySQL/MariaDB version compatibility policy"
+            },
+            {
+                "test": "tests/mysql_only_gate_v176.php",
+                "exit_code": 0,
+                "output": "PASS MySQL integration image and compatible server check"
+            },
+            {
+                "test": "tests/mysql_runtime_policy_v179.php",
+                "exit_code": 0,
+                "output": "PASS runtime MySQL vendor policy: 13 cases; enforced on Db::connect"
+            },
+            {
+                "test": "tests/navigation_contract_v125.php",
+                "exit_code": 0,
+                "output": "navigation_contract_v125 OK"
+            },
+            {
+                "test": "tests/offline_audit_v126.php",
+                "exit_code": 0,
+                "output": "PASS offline audit v126: assets, unique clean routes, 35 services, 18 sequential migrations, launch gate"
+            },
+            {
+                "test": "tests/offline_audit_v127.php",
+                "exit_code": 0,
+                "output": "PASS offline audit v127"
+            },
+            {
+                "test": "tests/offline_data_matrix_v243.php",
+                "exit_code": 0,
+                "output": "PASS 27 offline data matrix assertions"
+            },
+            {
+                "test": "tests/offline_edge_cases_v245.php",
+                "exit_code": 0,
+                "output": "PASS 10 offline edge assertions"
+            },
+            {
+                "test": "tests/offline_four_gates_v224.php",
+                "exit_code": 0,
+                "output": "PASS tenant missing denied\nPASS string identity denied\nPASS invalid tenant denied\nPASS typed tenant identity accepted\nPASS invalid project denied without query\nPASS invalid URL denied without query\nPASS project member authorized for own tenant\nPASS cross tenant project access denied\nPASS other user project access denied\nPASS authorization query tenant scoped\nPASS reserve conserves cents\nPASS settlement conserves cents\nPASS overspend rejected\nPASS overcharge rejected\nPASS closed cannot restart\nPASS non USD rejected\nPASS mock groq HTTP 200 expected success\nPASS mock anthropic HTTP 200 expected success\nPASS mock dataforseo HTTP 200 expected success\nPASS mock google_gsc HTTP 200 expected success\nPASS mock google_ga4 HTTP 200 expected success\nPASS mock pagespeed HTTP 200 expected success\nPASS mock paypal HTTP 200 expected success\nPASS mock groq HTTP 429 expected failure\nPASS mock dataforseo HTTP 200 expected failure\nPASS invalid JSON rejected\nPASS missing provider fields rejected\nPASS readonly rate-limit retry\nPASS payment write not blindly retried\nTOTAL 29 PASS"
+            },
+            {
+                "test": "tests/offline_preflight_v246.php",
+                "exit_code": 0,
+                "output": "PASS offline_preflight_v246 checks=11"
+            },
+            {
+                "test": "tests/offline_readiness_v244.php",
+                "exit_code": 0,
+                "output": "PASS 48 offline coverage assertions; no unimplemented service claims local execution"
+            },
+            {
+                "test": "tests/organic_impact_v190.php",
+                "exit_code": 0,
+                "output": "PASS organic page-scoped GA4 filtering and impact UI contract"
+            },
+            {
+                "test": "tests/page_check_diff_hardening_v202.php",
+                "exit_code": 0,
+                "output": "PASS diff URL isolation and evidence types"
+            },
+            {
+                "test": "tests/page_check_history_membership_v229.php",
+                "exit_code": 0,
+                "output": "PASS INNER JOIN project_memberships pm\nPASS pm.revoked_at IS NULL\nPASS tm.revoked_at IS NULL\nPASS pm.project_id=pu.project_id\nPASS pm.user_id=:member_project\nPASS 'member_project'=>\nPASS pu.project_id=:project_check\nPASS pu.tenant_id=:tenant_check\nPASS source-level membership gate (requires real MySQL E2E)"
+            },
+            {
+                "test": "tests/page_metrics_scope_v188.php",
+                "exit_code": 0,
+                "output": "PASS page-specific GSC/GA4 request contracts"
+            },
+            {
+                "test": "tests/page_presenter_regression_v159.php",
+                "exit_code": 0,
+                "output": "PASS: priorities, actionable recommendation, duplicate check and source validation"
+            },
+            {
+                "test": "tests/page_report_dedup_v163.php",
+                "exit_code": 0,
+                "output": "PASS: findings deduplicated and independent signals preserved"
+            },
+            {
+                "test": "tests/page_report_integrity_v169.php",
+                "exit_code": 0,
+                "output": "PASS: valid report + 8 invalid reports rejected"
+            },
+            {
+                "test": "tests/page_report_integrity_v170.php",
+                "exit_code": 0,
+                "output": "PASS: 5 disallowed report URL forms rejected"
+            },
+            {
+                "test": "tests/page_report_presenter_v156.php",
+                "exit_code": 0,
+                "output": "PASS: 12 assertions for prioritized actionable findings, noindex, invalid JSON-LD, duplicate and provenance guards"
+            },
+            {
+                "test": "tests/page_report_ui_v158.php",
+                "exit_code": 0,
+                "output": "PASS: report UI wiring and scoped retrieval static checks"
+            },
+            {
+                "test": "tests/pagespeed_evidence_v281.php",
+                "exit_code": 0,
+                "output": "PASS performance evidence boundaries and validation"
+            },
+            {
+                "test": "tests/pagespeed_lab_v282.php",
+                "exit_code": 0,
+                "output": "PASS pagespeed lab score bands and invalid inputs"
+            },
+            {
+                "test": "tests/platform_auth_v117.php",
+                "exit_code": 0,
+                "output": "platform auth v117 OK"
+            },
+            {
+                "test": "tests/platform_price_drafts_v123.php",
+                "exit_code": 0,
+                "output": "PriceDrafts offline tests passed"
+            },
+            {
+                "test": "tests/platform_provider_vault_v122.php",
+                "exit_code": 0,
+                "output": "ProviderVault offline tests passed"
+            },
+            {
+                "test": "tests/pricing_boundary_autonomous.php",
+                "exit_code": 0,
+                "output": "PASS 14 autonomous finance boundary assertions"
+            },
+            {
+                "test": "tests/pricing_rounding_v271.php",
+                "exit_code": 0,
+                "output": "PASS 97 pricing grids: rounded fees, >=70% margin, minimal valid cents and overflow rejection"
+            },
+            {
+                "test": "tests/project_creation_v58.php",
+                "exit_code": 0,
+                "output": "Project creation v58: PASS"
+            },
+            {
+                "test": "tests/project_effectiveness_contract_v221.php",
+                "exit_code": 0,
+                "output": "PASS project_effectiveness_contract_v221"
+            },
+            {
+                "test": "tests/project_effectiveness_v217.php",
+                "exit_code": 0,
+                "output": "PASS project_effectiveness_v217"
+            },
+            {
+                "test": "tests/provider_connection_result_v132.php",
+                "exit_code": 0,
+                "output": "Provider HTTP classification v132 passed"
+            },
+            {
+                "test": "tests/provider_diagnostic_invalidation_v131.php",
+                "exit_code": 0,
+                "output": "Provider diagnostics invalidation v131 passed"
+            },
+            {
+                "test": "tests/provider_diagnostics_v130.php",
+                "exit_code": 0,
+                "output": "Provider diagnostics v130 passed"
+            },
+            {
+                "test": "tests/provider_live_probe_v133.php",
+                "exit_code": 0,
+                "output": "Provider live probe v133 passed"
+            },
+            {
+                "test": "tests/provider_profile_hardening_v129.php",
+                "exit_code": 0,
+                "output": "provider_profile_hardening_v129 OK"
+            },
+            {
+                "test": "tests/provider_profiles_v128.php",
+                "exit_code": 0,
+                "output": "Provider profiles offline tests passed"
+            },
+            {
+                "test": "tests/provider_protocol_contracts_v150.php",
+                "exit_code": 0,
+                "output": "PASS 56 offline protocol checks across 7 provider APIs"
+            },
+            {
+                "test": "tests/provider_response_normalizer_v155.php",
+                "exit_code": 0,
+                "output": "PASS 15 provider response and retry regression checks"
+            },
+            {
+                "test": "tests/public_documentroot_routes_v120.php",
+                "exit_code": 0,
+                "output": "v120 public DocumentRoot route parity OK: 53 routes"
+            },
+            {
+                "test": "tests/recommendation_timeline_v216.php",
+                "exit_code": 0,
+                "output": "PASS recommendation_timeline_v216"
+            },
+            {
+                "test": "tests/related_articles_v54.php",
+                "exit_code": 0,
+                "output": "PASS related articles rendering, locale, safety and breakpoints"
+            },
+            {
+                "test": "tests/robots_meta_policy_v165.php",
+                "exit_code": 0,
+                "output": "PASS 11 robots meta policy and report integration checks"
+            },
+            {
+                "test": "tests/route_alignment_v43.php",
+                "exit_code": 0,
+                "output": "PASS: 48 localized service URLs; unknown routes rejected; admin/customer boundaries retained"
+            },
+            {
+                "test": "tests/runtime_preflight_v154.php",
+                "exit_code": 0,
+                "output": "PASS: runtime preflight correctly reports capabilities and exit status"
+            },
+            {
+                "test": "tests/safe_page_fetch_limits_v382.php",
+                "exit_code": 0,
+                "output": "PASS: safe page fetch guards present (static; no network used)"
+            },
+            {
+                "test": "tests/security_v27.php",
+                "exit_code": 0,
+                "output": "PASS: 9 security checks (no database)"
+            },
+            {
+                "test": "tests/sensitive_action_guard_v67.php",
+                "exit_code": 0,
+                "output": "sensitive_action_guard_v67 OK"
+            },
+            {
+                "test": "tests/seo_audit_v80.php",
+                "exit_code": 0,
+                "output": "seo_audit_v80 OK (static contract)"
+            },
+            {
+                "test": "tests/seo_batch_ui_v79.php",
+                "exit_code": 0,
+                "output": "seo_batch_ui_v79 OK (static contract only)"
+            },
+            {
+                "test": "tests/seo_batch_v78.php",
+                "exit_code": 0,
+                "output": "seo_batch_v78 OK (static contracts; MySQL not tested)"
+            },
+            {
+                "test": "tests/seo_diff_v73.php",
+                "exit_code": 0,
+                "output": "seo_diff_v73: OK"
+            },
+            {
+                "test": "tests/seo_history_v72.php",
+                "exit_code": 0,
+                "output": "seo_history_v72 OK (static contract; MySQL integration not tested)"
+            },
+            {
+                "test": "tests/seo_input_preconditions_v162.php",
+                "exit_code": 0,
+                "output": "PASS: 4 input/runtime precondition checks"
+            },
+            {
+                "test": "tests/seo_limits_v75.php",
+                "exit_code": 0,
+                "output": "seo_limits_v75 OK"
+            },
+            {
+                "test": "tests/seo_outcome_report_v187.php",
+                "exit_code": 0,
+                "output": "PASS SEO outcome: verified technical fixes + observed metrics + no fabricated uplift"
+            },
+            {
+                "test": "tests/seo_outcome_view_v187.php",
+                "exit_code": 0,
+                "output": "PASS localized safe SEO outcome view"
+            },
+            {
+                "test": "tests/seo_preview_v71.php",
+                "exit_code": 0,
+                "output": "SEO preview contract OK"
+            },
+            {
+                "test": "tests/seo_queue_access_v85.php",
+                "exit_code": 0,
+                "output": "seo_queue_access_v85 static contract OK"
+            },
+            {
+                "test": "tests/seo_queue_atomic_v84.php",
+                "exit_code": 0,
+                "output": "seo_queue_atomic_v84 static contract OK"
+            },
+            {
+                "test": "tests/seo_queue_reliability_v77.php",
+                "exit_code": 0,
+                "output": "seo_queue_reliability_v77 OK (unit/static; no MySQL concurrency test)"
+            },
+            {
+                "test": "tests/seo_queue_v76.php",
+                "exit_code": 0,
+                "output": "SEO queue contract OK"
+            },
+            {
+                "test": "tests/seo_reports_navigation_v186.php",
+                "exit_code": 0,
+                "output": "SEO report navigation and security contracts passed"
+            },
+            {
+                "test": "tests/seo_runtime_gate_v160.php",
+                "exit_code": 0,
+                "output": "PASS: readiness matrix and pre-rate-limit gate ordering"
+            },
+            {
+                "test": "tests/seo_score_v74.php",
+                "exit_code": 0,
+                "output": "seo_score_v74 OK"
+            },
+            {
+                "test": "tests/seo_worker_preflight_v161.php",
+                "exit_code": 0,
+                "output": "PASS: worker refuses to claim jobs when PHP extensions are missing"
+            },
+            {
+                "test": "tests/seo_workspace_csp_v223.php",
+                "exit_code": 0,
+                "output": "PASS seo_workspace_csp_v223\\n"
+            },
+            {
+                "test": "tests/service_contract_validator_v149.php",
+                "exit_code": 0,
+                "output": "{\n    \"status\": \"PASS\",\n    \"contracts\": 35,\n    \"checks\": 175,\n    \"live_api_calls\": 0,\n    \"customer_charges\": 0\n}"
+            },
+            {
+                "test": "tests/service_inventory_v151.php",
+                "exit_code": 0,
+                "output": "PASS 35/35 registry and evidence references; zero unsupported readiness claims"
+            },
+            {
+                "test": "tests/session_expiry_http_status_v262.php",
+                "exit_code": 0,
+                "output": "PASS: 10 session/status assertions"
+            },
+            {
+                "test": "tests/sql_migration_splitter_v199.php",
+                "exit_code": 0,
+                "output": "PASS: parsed 34 migration files, 62 statements; malformed SQL rejected"
+            },
+            {
+                "test": "tests/test_action_report_freshness_v302.php",
+                "exit_code": 0,
+                "output": "PASS: stale report updates rejected"
+            },
+            {
+                "test": "tests/test_answer_mapping_static_v371.php",
+                "exit_code": 0,
+                "output": "PASS answer mapping static"
+            },
+            {
+                "test": "tests/test_atomic_reservation_amounts_v389.php",
+                "exit_code": 0,
+                "output": "PASS atomic reservation amount parsing v389"
+            },
+            {
+                "test": "tests/test_atomic_reservation_v362.php",
+                "exit_code": 0,
+                "output": "PASS atomic reservation v362 (static transaction guards and signed quote)"
+            },
+            {
+                "test": "tests/test_billing_database_cents_v388.php",
+                "exit_code": 0,
+                "output": "PASS strict database cents v388"
+            },
+            {
+                "test": "tests/test_billing_workspace_v364.php",
+                "exit_code": 0,
+                "output": "PASS v364 billing workspace contract"
+            },
+            {
+                "test": "tests/test_blog.php",
+                "exit_code": 0,
+                "output": "PASS 9 blog checks"
+            },
+            {
+                "test": "tests/test_bound_offline_fixtures_v327.php",
+                "exit_code": 0,
+                "output": "PASS bound fixture tests: 16 assertions"
+            },
+            {
+                "test": "tests/test_brand_consistency_v377.php",
+                "exit_code": 0,
+                "output": "PASS brand consistency explicit-reference measurement, factor and recommendation"
+            },
+            {
+                "test": "tests/test_brand_pipeline_input_v378.php",
+                "exit_code": 0,
+                "output": "PASS brand input contract, mismatch, recommendations, unverified fallback"
+            },
+            {
+                "test": "tests/test_brand_unicode_boundaries_v381.php",
+                "exit_code": 0,
+                "output": "PASS unicode brand boundaries v381"
+            },
+            {
+                "test": "tests/test_canonical_factor_catalog_v313.php",
+                "exit_code": 0,
+                "output": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks"
+            },
+            {
+                "test": "tests/test_canonical_factor_semantics_v373.php",
+                "exit_code": 0,
+                "output": "PASS canonical factor semantics v373"
+            },
+            {
+                "test": "tests/test_comparison_url_v398.php",
+                "exit_code": 0,
+                "output": "PASS comparison URL and graph complex fixtures"
+            },
+            {
+                "test": "tests/test_confirmed_job_reservation_v361.php",
+                "exit_code": 0,
+                "output": "PASS confirmed job reservation v361 (signed quote invariants and API contract)"
+            },
+            {
+                "test": "tests/test_content_evidence_v360.php",
+                "exit_code": 0,
+                "output": "PASS content evidence v360"
+            },
+            {
+                "test": "tests/test_content_readability_factor_v374.php",
+                "exit_code": 0,
+                "output": "PASS content readability factor v374"
+            },
+            {
+                "test": "tests/test_content_v34.php",
+                "exit_code": 0,
+                "output": "PASS 75 localized page variants"
+            },
+            {
+                "test": "tests/test_conversion_metrics_v284.php",
+                "exit_code": 0,
+                "output": "PASS conversion metrics v284"
+            },
+            {
+                "test": "tests/test_cross_page_factor_integration_v395.php",
+                "exit_code": 0,
+                "output": "PASS canonical B26/B27 report integration"
+            },
+            {
+                "test": "tests/test_ctr_interval_v285.php",
+                "exit_code": 0,
+                "output": "CTR interval tests PASS"
+            },
+            {
+                "test": "tests/test_duplicate_content_evidence_v391.php",
+                "exit_code": 0,
+                "output": "PASS duplicate content evidence v391"
+            },
+            {
+                "test": "tests/test_entity_evidence_v369.php",
+                "exit_code": 0,
+                "output": "PASS entity evidence v369"
+            },
+            {
+                "test": "tests/test_factor_coverage_summary_v324.php",
+                "exit_code": 0,
+                "output": "PASS factor coverage summary v324"
+            },
+            {
+                "test": "tests/test_factor_evidence_contract_v323.php",
+                "exit_code": 0,
+                "output": "FACTOR_EVIDENCE_CONTRACT_V323 PASS"
+            },
+            {
+                "test": "tests/test_factor_evidence_v308.php",
+                "exit_code": 0,
+                "output": "PASS factor evidence v308"
+            },
+            {
+                "test": "tests/test_factor_evidence_v309.php",
+                "exit_code": 0,
+                "output": "PASS factor evidence v309"
+            },
+            {
+                "test": "tests/test_factor_evidence_v310.php",
+                "exit_code": 0,
+                "output": "PASS v310"
+            },
+            {
+                "test": "tests/test_factor_evidence_v311.php",
+                "exit_code": 0,
+                "output": "PASS factor evidence v311"
+            },
+            {
+                "test": "tests/test_factor_local_signals_v367.php",
+                "exit_code": 0,
+                "output": "PASS v367 local factor signals"
+            },
+            {
+                "test": "tests/test_factor_merge_v314.php",
+                "exit_code": 0,
+                "output": "FACTOR_MERGE_V314 PASS"
+            },
+            {
+                "test": "tests/test_factor_recommendations_v318.php",
+                "exit_code": 0,
+                "output": "PASS factor recommendations v318"
+            },
+            {
+                "test": "tests/test_factor_recommendations_v319.php",
+                "exit_code": 0,
+                "output": "PASS factor recommendations v319"
+            },
+            {
+                "test": "tests/test_factor_report_assembler_v316.php",
+                "exit_code": 0,
+                "output": "PASS factor report assembler v316"
+            },
+            {
+                "test": "tests/test_factor_source_boundary_v320.php",
+                "exit_code": 0,
+                "output": "PASS factor source boundary v320"
+            },
+            {
+                "test": "tests/test_finance_readability_guard_v390.php",
+                "exit_code": 0,
+                "output": "PASS finance and readability v390"
+            },
+            {
+                "test": "tests/test_finance_v37.php",
+                "exit_code": 0,
+                "output": "PASS cost sum\nPASS 70 percent target rounds up\nPASS profit calculated\nPASS target margin reached\nPASS rounded fees included in minimum margin-safe quote\nPASS rounded fee quote preserves target margin\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin"
+            },
+            {
+                "test": "tests/test_gap_plan_v380.php",
+                "exit_code": 0,
+                "output": "PASS gap plan, full inventory, honest test classification"
+            },
+            {
+                "test": "tests/test_gateway_bound_v328.php",
+                "exit_code": 0,
+                "output": "PASS gateway bound v328: 13 checks"
+            },
+            {
+                "test": "tests/test_google_comparison_v69.php",
+                "exit_code": 0,
+                "output": "Google comparison v69 OK"
+            },
+            {
+                "test": "tests/test_google_dashboard_v68.php",
+                "exit_code": 0,
+                "output": "OK Google dashboard contract"
+            },
+            {
+                "test": "tests/test_graph_gap_intent_v399.php",
+                "exit_code": 0,
+                "output": "PASS v399 graph depth, components, lexical gap, declared intent"
+            },
+            {
+                "test": "tests/test_graph_paths_v403.php",
+                "exit_code": 0,
+                "output": "PASS graph shortest paths v403"
+            },
+            {
+                "test": "tests/test_html_action_workspace_bridge_v300.php",
+                "exit_code": 0,
+                "output": "PASS html action workspace bridge v300"
+            },
+            {
+                "test": "tests/test_html_recommendation_bridge_v295.php",
+                "exit_code": 0,
+                "output": "PASS html recommendation bridge v295"
+            },
+            {
+                "test": "tests/test_html_recommendation_bridge_v304.php",
+                "exit_code": 0,
+                "output": "PASS: expanded HTML recommendations v304"
+            },
+            {
+                "test": "tests/test_http_capture_binding_v322.php",
+                "exit_code": 0,
+                "output": "PASS HTTP capture binding v322"
+            },
+            {
+                "test": "tests/test_http_capture_pipeline_v317.php",
+                "exit_code": 0,
+                "output": "PASS HTTP_CAPTURE_PIPELINE_V317"
+            },
+            {
+                "test": "tests/test_http_factor_evidence_v314.php",
+                "exit_code": 0,
+                "output": "HTTP_FACTOR_EVIDENCE_V314 PASS"
+            },
+            {
+                "test": "tests/test_http_factor_evidence_v315.php",
+                "exit_code": 0,
+                "output": "HTTP_FACTOR_EVIDENCE_V315 PASS"
+            },
+            {
+                "test": "tests/test_integrated_crosspage_v400.php",
+                "exit_code": 0,
+                "output": "PASS v400 integrated graph, intent and content gap report"
+            },
+            {
+                "test": "tests/test_internal_link_evidence_v366.php",
+                "exit_code": 0,
+                "output": "PASS internal link evidence v366"
+            },
+            {
+                "test": "tests/test_international_seo_evidence_v365.php",
+                "exit_code": 0,
+                "output": "PASS international SEO declarations v365"
+            },
+            {
+                "test": "tests/test_job_billing_api_v363.php",
+                "exit_code": 0,
+                "output": "PASS v363 fixed-price fail-closed registry and API contract"
+            },
+            {
+                "test": "tests/test_job_billing_policy_v352.php",
+                "exit_code": 0,
+                "output": "PASS job billing policy v352"
+            },
+            {
+                "test": "tests/test_job_billing_policy_v386.php",
+                "exit_code": 0,
+                "output": "PASS billing policy v386"
+            },
+            {
+                "test": "tests/test_job_billing_policy_v387.php",
+                "exit_code": 0,
+                "output": "PASS billing strict replay and scope v387"
+            },
+            {
+                "test": "tests/test_jsonld_factor_v368.php",
+                "exit_code": 0,
+                "output": "PASS v368 JSON-LD factor and recommendations"
+            },
+            {
+                "test": "tests/test_linked_wallet_guards_v353.php",
+                "exit_code": 0,
+                "output": "PASS linked wallet guards v353 (static and validation only)"
+            },
+            {
+                "test": "tests/test_local_action_progress_v298.php",
+                "exit_code": 0,
+                "output": "PASS local action progress v298"
+            },
+            {
+                "test": "tests/test_local_action_view_v297.php",
+                "exit_code": 0,
+                "output": "PASS local action view v297"
+            },
+            {
+                "test": "tests/test_local_content_gap_v334.php",
+                "exit_code": 0,
+                "output": "PASS content gap evaluator v334"
+            },
+            {
+                "test": "tests/test_local_report_csv_v338.php",
+                "exit_code": 0,
+                "output": "PASS CSV report export v338"
+            },
+            {
+                "test": "tests/test_local_report_renderer_v333.php",
+                "exit_code": 0,
+                "output": "PASS local report preview v333"
+            },
+            {
+                "test": "tests/test_monitoring_evaluation_v332.php",
+                "exit_code": 0,
+                "output": "PASS monitoring snapshot evaluation v332"
+            },
+            {
+                "test": "tests/test_monitoring_timeline_v337.php",
+                "exit_code": 0,
+                "output": "PASS monitoring timeline v337"
+            },
+            {
+                "test": "tests/test_monitoring_transitions_v336.php",
+                "exit_code": 0,
+                "output": "PASS monitoring transitions v336"
+            },
+            {
+                "test": "tests/test_mysql_offline_job_repository_v344.php",
+                "exit_code": 0,
+                "output": "PASS mysql offline job repository static contracts v344 (MySQL integration NOT run)"
+            },
+            {
+                "test": "tests/test_offline_batch_worker_v351.php",
+                "exit_code": 0,
+                "output": "PASS offline batch worker v351"
+            },
+            {
+                "test": "tests/test_offline_job_http_worker_v349.php",
+                "exit_code": 0,
+                "output": "PASS: API route contract, worker CLI guard, queue transaction contract, invalid worker arguments"
+            },
+            {
+                "test": "tests/test_offline_job_integrity_v342.php",
+                "exit_code": 0,
+                "output": "PASS offline job history integrity v342"
+            },
+            {
+                "test": "tests/test_offline_job_lifecycle_v341.php",
+                "exit_code": 0,
+                "output": "PASS offline job lifecycle"
+            },
+            {
+                "test": "tests/test_offline_job_queue_v348.php",
+                "exit_code": 0,
+                "output": "PASS offline job queue input contract v348"
+            },
+            {
+                "test": "tests/test_offline_job_recovery_v356.php",
+                "exit_code": 0,
+                "output": "PASS: 8 recovery decisions + static transaction guards"
+            },
+            {
+                "test": "tests/test_offline_job_runner_v347.php",
+                "exit_code": 0,
+                "output": "PASS offline job runner"
+            },
+            {
+                "test": "tests/test_offline_job_settlement_v355.php",
+                "exit_code": 0,
+                "output": "PASS v355 fixed-price billing policy and static settlement safeguards"
+            },
+            {
+                "test": "tests/test_offline_job_snapshot_v343.php",
+                "exit_code": 0,
+                "output": "PASS offline job snapshot v343"
+            },
+            {
+                "test": "tests/test_offline_job_start_v358.php",
+                "exit_code": 0,
+                "output": "PASS v358 atomic-start contract (static; MySQL integration pending)"
+            },
+            {
+                "test": "tests/test_offline_jobs_http_contract_v345.php",
+                "exit_code": 0,
+                "output": "PASS offline jobs HTTP boundary contract"
+            },
+            {
+                "test": "tests/test_offline_post_run_v357.php",
+                "exit_code": 0,
+                "output": "PASS: post-run reconciliation decisions and worker wiring"
+            },
+            {
+                "test": "tests/test_offline_recovery_v350.php",
+                "exit_code": 0,
+                "output": "PASS offline recovery triage v350"
+            },
+            {
+                "test": "tests/test_offline_result_store_v346.php",
+                "exit_code": 0,
+                "output": "PASS offline result storage contract v346 (static; no MySQL connected)"
+            },
+            {
+                "test": "tests/test_page_report_contract_v375.php",
+                "exit_code": 0,
+                "output": "PASS page report consistency v375"
+            },
+            {
+                "test": "tests/test_page_report_offline_chain_v376.php",
+                "exit_code": 0,
+                "output": "PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)"
+            },
+            {
+                "test": "tests/test_platform_session_expiry_v384.php",
+                "exit_code": 0,
+                "output": "platform session expiry v384 OK"
+            },
+            {
+                "test": "tests/test_project_link_security_v397.php",
+                "exit_code": 0,
+                "output": "PASS link ACL static and HTTP route contract"
+            },
+            {
+                "test": "tests/test_project_scoped_duplicate_report_v392.php",
+                "exit_code": 0,
+                "output": "PASS project-scoped B20 report integration"
+            },
+            {
+                "test": "tests/test_project_text_snapshot_repository_v393.php",
+                "exit_code": 0,
+                "output": "PASS: scope validation and SQL contract; real MySQL integration pending"
+            },
+            {
+                "test": "tests/test_public_v33.php",
+                "exit_code": 0,
+                "output": "OK: 75 localized page renders; locale and page rejection passed"
+            },
+            {
+                "test": "tests/test_quote_confirmation_v359.php",
+                "exit_code": 0,
+                "output": "PASS quote confirmation v359"
+            },
+            {
+                "test": "tests/test_readiness_boundary_v331.php",
+                "exit_code": 0,
+                "output": "PASS readiness boundary v331 {\"LOCAL_PROCESSOR\":22,\"NEEDS_CONNECTION_OR_IMPLEMENTATION\":6,\"BOUND_FIXTURE_ONLY\":4,\"LOCAL_EVIDENCE_PROCESSOR\":3}"
+            },
+            {
+                "test": "tests/test_readiness_matrix_v379.php",
+                "exit_code": 0,
+                "output": "PASS readiness matrix 349 factors, 35 services, conservative statuses"
+            },
+            {
+                "test": "tests/test_recommendations_v39.php",
+                "exit_code": 0,
+                "output": "recommendations_v39: 17/17 PASS"
+            },
+            {
+                "test": "tests/test_runtime_gates_v380.php",
+                "exit_code": 0,
+                "output": "PASS runtime gates and honest certification"
+            },
+            {
+                "test": "tests/test_scoped_action_workspace_v299.php",
+                "exit_code": 0,
+                "output": "PASS scoped action workspace v299"
+            },
+            {
+                "test": "tests/test_security_regression_v383.php",
+                "exit_code": 0,
+                "output": "PASS security regression v383"
+            },
+            {
+                "test": "tests/test_service_csv_export_v339.php",
+                "exit_code": 0,
+                "output": "PASS service CSV export v339"
+            },
+            {
+                "test": "tests/test_service_run_user_isolation_v385.php",
+                "exit_code": 0,
+                "output": "PASS service run user isolation static contracts"
+            },
+            {
+                "test": "tests/test_site_graph_diagnostics_v401.php",
+                "exit_code": 0,
+                "output": "PASS site graph diagnostics v401"
+            },
+            {
+                "test": "tests/test_site_internal_link_graph_v396.php",
+                "exit_code": 0,
+                "output": "PASS site internal link graph"
+            },
+            {
+                "test": "tests/test_snapshot_write_and_cannibalization_v394.php",
+                "exit_code": 0,
+                "output": "PASS: trusted snapshot write guards and offline keyword-overlap evaluator; MySQL not tested"
+            },
+            {
+                "test": "tests/test_stored_factor_coverage_v325.php",
+                "exit_code": 0,
+                "output": "PASS stored factor coverage v325"
+            },
+            {
+                "test": "tests/test_stored_factor_coverage_v326.php",
+                "exit_code": 0,
+                "output": "PASS stored factor coverage v326"
+            },
+            {
+                "test": "tests/test_stored_report_action_bridge_v301.php",
+                "exit_code": 0,
+                "output": "PASS: stored report action bridge v301"
+            },
+            {
+                "test": "tests/test_structured_data_diagnostics_v359.php",
+                "exit_code": 0,
+                "output": "PASS structured data diagnostics v359"
+            },
+            {
+                "test": "tests/test_systematic_35_349_v402.php",
+                "exit_code": 0,
+                "output": "{\n    \"services_checked\": 35,\n    \"services_pass\": 35,\n    \"services_failed\": [],\n    \"factors_checked\": 349,\n    \"unmeasured_without_evidence\": 349,\n    \"certified_without_evidence\": 0\n}"
+            },
+            {
+                "test": "tests/test_trust_factor_mapping_v370.php",
+                "exit_code": 0,
+                "output": "PASS provenance factor mapping"
+            },
+            {
+                "test": "tests/test_unified_factor_actions_v372.php",
+                "exit_code": 0,
+                "output": "PASS unified canonical factor actions v372"
+            },
+            {
+                "test": "tests/test_unified_recommendation_view_v296.php",
+                "exit_code": 0,
+                "output": "PASS unified recommendation view v296"
+            },
+            {
+                "test": "tests/test_verified_batch_v340.php",
+                "exit_code": 0,
+                "output": "PASS verified offline batch"
+            },
+            {
+                "test": "tests/test_verified_job_evidence_v354.php",
+                "exit_code": 0,
+                "output": "PASS verified job evidence v354 (pure tests; MySQL pending)"
+            },
+            {
+                "test": "tests/test_verified_operational_v335.php",
+                "exit_code": 0,
+                "output": "PASS verified operational v335"
+            },
+            {
+                "test": "tests/test_verified_service_gateway_v330.php",
+                "exit_code": 0,
+                "output": "PASS verified gateway v330: 25 local, 4 bound, 6 unavailable"
+            },
+            {
+                "test": "tests/test_wallet_v38.php",
+                "exit_code": 0,
+                "output": "wallet_v38: 17/17 PASS"
+            },
+            {
+                "test": "tests/test_workspace_action_overview_v305.php",
+                "exit_code": 0,
+                "output": "PASS workspace action overview v305"
+            },
+            {
+                "test": "tests/test_workspace_report_resilience_v306.php",
+                "exit_code": 0,
+                "output": "PASS workspace report resilience v306"
+            },
+            {
+                "test": "tests/url_file_parser_v60.php",
+                "exit_code": 0,
+                "output": "XLSX runtime test skipped: install PHP zip and SimpleXML extensions.\nOK: TXT CSV validation and XLSX capability test"
+            },
+            {
+                "test": "tests/url_intake_v59.php",
+                "exit_code": 0,
+                "output": "URL intake v59 OK"
+            },
+            {
+                "test": "tests/wallet_audit_strict_v260.php",
+                "exit_code": 0,
+                "output": "PASS: 7 strict wallet audit checks"
+            },
+            {
+                "test": "tests/wallet_integrity_hardening_v145.php",
+                "exit_code": 0,
+                "output": "PASS: 7 wallet integrity hardening fixtures"
+            },
+            {
+                "test": "tests/wallet_integrity_v144.php",
+                "exit_code": 0,
+                "output": "PASS: 5 wallet integrity fixtures"
+            },
+            {
+                "test": "tests/wallet_reservation_v137.php",
+                "exit_code": 0,
+                "output": "Wallet reservation repository v137 contract passed (no MySQL runtime)"
+            },
+            {
+                "test": "tests/wallet_settlement_v140.php",
+                "exit_code": 0,
+                "output": "Wallet settlement v140 contract passed (no MySQL runtime)"
+            },
+            {
+                "test": "tests/webroot_security_v56.php",
+                "exit_code": 0,
+                "output": "PASS: internal directories denied\nPASS: direct public directory denied\nPASS: dotfiles denied\nPASS: sql and env files denied\nPASS: no existing-file bypass\nPASS: only web assets allowed\nPASS: PHP direct access denied\nPASS: router fallback\nPASS: login routed\nPASS: blog endpoint routed"
+            }
+        ],
+        "PARTIAL": [
+            {
+                "test": "tests/page_google_metrics_wiring_v189.php",
+                "exit_code": 0,
+                "output": "PARTIAL: pdo_sqlite unavailable; static contracts verified"
+            },
+            {
+                "test": "tests/page_semantics_v164.php",
+                "exit_code": 0,
+                "output": "PASS: report validation and alt semantics; DOM execution SKIPPED (extensions unavailable)"
+            },
+            {
+                "test": "tests/robots_consistency_v166.php",
+                "exit_code": 0,
+                "output": "PASS robots parser shared and pipeline guard; DOM integration SKIPPED"
+            },
+            {
+                "test": "tests/safe_fetch_proxy_guard_v167.php",
+                "exit_code": 0,
+                "output": "PASS proxy bypass prevention, pinned DNS, TLS, redirects, URL and private IP guards (static/offline; live cURL SKIPPED)"
+            }
+        ],
+        "SKIP": [
+            {
+                "test": "tests/html_audit_v157.php",
+                "exit_code": 77,
+                "output": "SKIP: DOM and mbstring required"
+            },
+            {
+                "test": "tests/html_css_visibility_v256.php",
+                "exit_code": 77,
+                "output": "SKIP: PHP DOM required for CSS visibility regression"
+            },
+            {
+                "test": "tests/html_dom_iteration_v251.php",
+                "exit_code": 0,
+                "output": "SKIP: DOM extension required for HTML mutation test"
+            },
+            {
+                "test": "tests/html_jsonld_mime_v253.php",
+                "exit_code": 0,
+                "output": "SKIP: PHP DOM required for JSON-LD MIME functional test"
+            },
+            {
+                "test": "tests/html_jsonld_visibility_v252.php",
+                "exit_code": 0,
+                "output": "SKIP: ext-dom unavailable for JSON-LD and CSS visibility functional test"
+            },
+            {
+                "test": "tests/html_resource_hints_v288.php",
+                "exit_code": 77,
+                "output": "BLOCKED: PHP DOM extension unavailable"
+            },
+            {
+                "test": "tests/html_signals_scope_v161.php",
+                "exit_code": 77,
+                "output": "SKIP: DOM extension missing"
+            },
+            {
+                "test": "tests/html_signals_v152.php",
+                "exit_code": 77,
+                "output": "SKIP: DOM extension missing"
+            },
+            {
+                "test": "tests/html_word_boundaries_v268.php",
+                "exit_code": 77,
+                "output": "SKIP: DOM extension required"
+            },
+            {
+                "test": "tests/local_adversarial_v237.php",
+                "exit_code": 0,
+                "output": "PASS 86 adversarial validation checks (DOM positive execution blocked)"
+            },
+            {
+                "test": "tests/local_execution_v232.php",
+                "exit_code": 0,
+                "output": "SKIP: PHP DOM extension unavailable; runtime processing not verified"
+            },
+            {
+                "test": "tests/local_html_positive_v249.php",
+                "exit_code": 0,
+                "output": "SKIP: ext-dom unavailable; positive HTML assertions must run on XAMPP with DOM enabled"
+            },
+            {
+                "test": "tests/local_page_bundle_v257.php",
+                "exit_code": 0,
+                "output": "PASS 1 (DOM-dependent assertions SKIP)"
+            },
+            {
+                "test": "tests/local_report_view_v270.php",
+                "exit_code": 77,
+                "output": "SKIP: DOM required"
+            },
+            {
+                "test": "tests/offline_acceptance_v235.php",
+                "exit_code": 0,
+                "output": "{\n    \"status\": \"PARTIAL\",\n    \"assertions_passed\": 158,\n    \"failed\": [],\n    \"blocked\": [\n        \"14 real HTML execution paths: PHP ext-dom unavailable\"\n    ],\n    \"service_count\": 35,\n    \"real_external_api_calls\": 0,\n    \"real_mysql_calls\": 0\n}"
+            },
+            {
+                "test": "tests/offline_adversarial_v225.php",
+                "exit_code": 0,
+                "output": "PASS reservation new operation\nPASS reservation transaction committed\nPASS wallet and idempotency reads locked\nPASS single reserve ledger event\nPASS same-key replay recognized\nPASS replay makes no financial writes\nPASS changed quote rejected on same key\nPASS conflicting replay rolls back\nPASS injected write failure propagates\nPASS write failure rolls back transaction\nPASS missing wallet fails closed\nPASS missing wallet rollback\nPASS running operation cannot cancel\nPASS running cancellation rolls back\nPASS same settlement replay\nPASS different settlement replay rejected\nPASS reconcile requires review state\nPASS reconciliation overcharge rejected\nPASS overcharge rollback\nPASS invalid scope denied without SQL\nPASS 429 handled groq\nPASS write retry blocked groq\nPASS 429 handled anthropic\nPASS write retry blocked anthropic\nPASS 429 handled dataforseo\nPASS write retry blocked dataforseo\nPASS 429 handled google_gsc\nPASS write retry blocked google_gsc\nPASS 429 handled google_ga4\nPASS write retry blocked google_ga4\nPASS 429 handled pagespeed\nPASS write retry blocked pagespeed\nPASS 429 handled paypal\nPASS write retry blocked paypal\nPASS HTTP failure 400\nPASS HTTP failure 401\nPASS HTTP failure 403\nPASS HTTP failure 408\nPASS HTTP failure 429\nPASS HTTP failure 500\nPASS HTTP failure 503\nPASS malformed provider JSON\nPASS invalid provider payload\nPASS missing Anthropic usage\nPASS missing lighthouse data\nPASS partial DataForSEO task failure\nPASS missing DataForSEO task status\nPASS GSC empty valid\nPASS GA4 empty valid\nPASS GA4 invalid rows rejected\nPASS PayPal error inside 200 rejected\nTOTAL 51 PASS"
+            },
+            {
+                "test": "tests/page_analyzer_v70.php",
+                "exit_code": 0,
+                "output": "SKIP: DOM/mbstring missing"
+            },
+            {
+                "test": "tests/page_report_pipeline_v153.php",
+                "exit_code": 77,
+                "output": "SKIP: DOM/mbstring missing"
+            },
+            {
+                "test": "tests/regression_runner_contract_v171.php",
+                "exit_code": 0,
+                "output": "PASS: regression runner recognizes legacy SKIP and partial coverage"
+            },
+            {
+                "test": "tests/regression_runner_status_v172.php",
+                "exit_code": 0,
+                "output": "PASS: runner differentiates PASS, PARTIAL, SKIP, FAIL and TIMEOUT"
+            },
+            {
+                "test": "tests/routing_v29.php",
+                "exit_code": 0,
+                "output": "PASS route registry loaded\nPASS RU home\nPASS UA features\nPASS EN blog query\nPASS login available to guests\nPASS unsupported locale rejected\nPASS unknown route rejected\nPASS base path isolation\nPASS encoded slash rejected\nPASS double slash rejected\nPASS admin routes present\nPASS admin blocked for ordinary user admin\nPASS admin allowed for operator admin\nPASS admin blocked for ordinary user admin_users\nPASS admin allowed for operator admin_users\nPASS admin blocked for ordinary user admin_projects\nPASS admin allowed for operator admin_projects\nPASS admin blocked for ordinary user admin_services\nPASS admin allowed for operator admin_services\nPASS admin blocked for ordinary user admin_providers\nPASS admin allowed for operator admin_providers\nPASS admin blocked for ordinary user admin_costs\nPASS admin allowed for operator admin_costs\nPASS admin blocked for ordinary user admin_billing\nPASS admin allowed for operator admin_billing\nPASS admin blocked for ordinary user admin_paypal\nPASS admin allowed for operator admin_paypal\nPASS admin blocked for ordinary user admin_jobs\nPASS admin allowed for operator admin_jobs\nPASS admin blocked for ordinary user admin_security\nPASS admin allowed for operator admin_security\nPASS admin blocked for ordinary user admin_support\nPASS admin allowed for operator admin_support\nPASS admin blocked for ordinary user admin_audit\nPASS admin allowed for operator admin_audit\nPASS admin blocked for ordinary user admin_reports\nPASS admin allowed for operator admin_reports\nPASS client routes present\nPASS client blocked for guest dashboard\nPASS client blocked for guest impact\nPASS client blocked for guest projects\nPASS client blocked for guest project\nPASS client blocked for guest pages\nPASS client blocked for guest page_report\nPASS client blocked for guest recommendations\nPASS client blocked for guest keywords\nPASS client blocked for guest competitors\nPASS client blocked for guest google\nPASS client blocked for guest monitoring\nPASS client blocked for guest reports\nPASS client blocked for guest history\nPASS client blocked for guest wallet\nPASS client blocked for guest transactions\nPASS client blocked for guest settings\nPASS client blocked for guest support\nPASS client blocked for guest notifications\nPASS client blocked for guest api_tables"
+            },
+            {
+                "test": "tests/test_answer_structure_v371.php",
+                "exit_code": 0,
+                "output": "SKIP DOM_EXTENSION_REQUIRED"
+            },
+            {
+                "test": "tests/test_page_pipeline_runtime_v376.php",
+                "exit_code": 0,
+                "output": "PASS runtime preflight; actual HTML pipeline BLOCKED by missing extensions"
+            },
+            {
+                "test": "tests/test_project_keyword_report_contract_v396.php",
+                "exit_code": 0,
+                "output": "SKIP SQL integration: PDO SQLite unavailable"
+            },
+            {
+                "test": "tests/test_trust_provenance_v370.php",
+                "exit_code": 0,
+                "output": "SKIP DOM extension missing"
+            }
+        ],
+        "ENV_BLOCKED": [
+            {
+                "test": "tests/captured_page_report_v274.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/v404_work/AIVisiory/src/Audit/HtmlAudit.php:12\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/src/Audit/DiagnosticReport.php(13): AIVisiory\\Audit\\HtmlAudit::run()\n#1 /mnt/data/v404_work/AIVisiory/src/NetworkAnalysis/CapturedPageReport.php(33): AIVisiory\\Audit\\DiagnosticReport::build()\n#2 /mnt/data/v404_work/AIVisiory/tests/captured_page_report_v274.php(9): AIVisiory\\NetworkAnalysis\\CapturedPageReport::build()\n#3 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/Audit/HtmlAudit.php on line 12"
+            },
+            {
+                "test": "tests/content_gap_evidence_v292.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught Error: Call to undefined function AIVisiory\\ServiceWorkbench\\mb_strtolower() in /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Input.php:15\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Analyses.php(36): AIVisiory\\ServiceWorkbench\\Input::key()\n#1 /mnt/data/v404_work/AIVisiory/tests/content_gap_evidence_v292.php(11): AIVisiory\\ServiceWorkbench\\Analyses::run()\n#2 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Input.php on line 15"
+            },
+            {
+                "test": "tests/crawl_policies_v273.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/v404_work/AIVisiory/src/Crawl/SitemapPolicy.php:12\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/tests/crawl_policies_v273.php(35): AIVisiory\\Crawl\\SitemapPolicy::inspect()\n#1 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/Crawl/SitemapPolicy.php on line 12"
+            },
+            {
+                "test": "tests/diagnostic_report_v272.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/v404_work/AIVisiory/src/Audit/HtmlAudit.php:12\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/src/Audit/DiagnosticReport.php(13): AIVisiory\\Audit\\HtmlAudit::run()\n#1 /mnt/data/v404_work/AIVisiory/tests/diagnostic_report_v272.php(10): AIVisiory\\Audit\\DiagnosticReport::build()\n#2 /mnt/data/v404_work/AIVisiory/tests/diagnostic_report_v272.php(12): {closure:/mnt/data/v404_work/AIVisiory/tests/diagnostic_report_v272.php:10}()\n#3 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/Audit/HtmlAudit.php on line 12"
+            },
+            {
+                "test": "tests/http_evidence_v272.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/v404_work/AIVisiory/src/Audit/HtmlAudit.php:12\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/src/Audit/DiagnosticReport.php(13): AIVisiory\\Audit\\HtmlAudit::run()\n#1 /mnt/data/v404_work/AIVisiory/tests/http_evidence_v272.php(21): AIVisiory\\Audit\\DiagnosticReport::build()\n#2 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/Audit/HtmlAudit.php on line 12"
+            },
+            {
+                "test": "tests/page_set_v275.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/v404_work/AIVisiory/src/PageSet/PageFeatures.php:11\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/src/PageSet/PageSetReport.php(12): AIVisiory\\PageSet\\PageFeatures::extract()\n#1 /mnt/data/v404_work/AIVisiory/tests/page_set_v275.php(12): AIVisiory\\PageSet\\PageSetReport::analyze()\n#2 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/PageSet/PageFeatures.php on line 11"
+            },
+            {
+                "test": "tests/prompt_boundaries_v271.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught RuntimeException: PHP_DOM_EXTENSION_REQUIRED in /mnt/data/v404_work/AIVisiory/src/Services/LocalPageAnalyzer.php:31\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/tests/prompt_boundaries_v271.php(14): AIVisiory\\Services\\LocalPageAnalyzer::run()\n#1 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/Services/LocalPageAnalyzer.php on line 31"
+            },
+            {
+                "test": "tests/service_semantics_v278.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught RuntimeException: PHP_DOM_EXTENSION_REQUIRED in /mnt/data/v404_work/AIVisiory/src/Services/LocalPageAnalyzer.php:31\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/src/Services/LocalPageBundle.php(11): AIVisiory\\Services\\LocalPageAnalyzer::run()\n#1 /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Executor.php(13): AIVisiory\\Services\\LocalPageBundle::run()\n#2 /mnt/data/v404_work/AIVisiory/tests/service_semantics_v278.php(9): AIVisiory\\ServiceWorkbench\\Executor::run()\n#3 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/Services/LocalPageAnalyzer.php on line 31"
+            },
+            {
+                "test": "tests/service_workbench_v276.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught RuntimeException: PHP_DOM_EXTENSION_REQUIRED in /mnt/data/v404_work/AIVisiory/src/Services/LocalPageAnalyzer.php:31\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/src/Services/LocalPageBundle.php(11): AIVisiory\\Services\\LocalPageAnalyzer::run()\n#1 /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Executor.php(13): AIVisiory\\Services\\LocalPageBundle::run()\n#2 /mnt/data/v404_work/AIVisiory/tests/service_workbench_v276.php(8): AIVisiory\\ServiceWorkbench\\Executor::run()\n#3 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/Services/LocalPageAnalyzer.php on line 31"
+            },
+            {
+                "test": "tests/test_analytics_evidence_v293.php",
+                "exit_code": 255,
+                "output": "PHP Fatal error:  Uncaught Error: Call to undefined function AIVisiory\\ServiceWorkbench\\mb_strtolower() in /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Input.php:15\nStack trace:\n#0 /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Analytics.php(10): AIVisiory\\ServiceWorkbench\\Input::key()\n#1 /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Analytics.php(17): AIVisiory\\ServiceWorkbench\\Analytics::gsc()\n#2 /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Analyses.php(18): AIVisiory\\ServiceWorkbench\\Analytics::cannibalization()\n#3 /mnt/data/v404_work/AIVisiory/tests/test_analytics_evidence_v293.php(10): AIVisiory\\ServiceWorkbench\\Analyses::run()\n#4 {main}\n  thrown in /mnt/data/v404_work/AIVisiory/src/ServiceWorkbench/Input.php on line 15"
+            },
+            {
+                "test": "tests/test_internal_linking_v294.php",
+                "exit_code": 2,
+                "output": "BLOCKED: DOM_EXTENSION_REQUIRED"
+            }
+        ],
+        "FAIL": []
+    }
+}

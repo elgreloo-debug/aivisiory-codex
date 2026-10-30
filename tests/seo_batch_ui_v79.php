@@ -1,0 +1,3 @@
+<?php
+declare(strict_types=1);
+$p=file_get_contents(__DIR__.'/../public/seo_preview.php');$j=file_get_contents(__DIR__.'/../public/assets/js/seo-preview.js');foreach(['id="batch-start"','id="queue-summary"','class="batch-url"','/aivisiory/seo-batch-enqueue','/aivisiory/seo-queue-summary'] as $token){if(!str_contains($p,$token))throw new RuntimeException('Missing '.$token);}foreach(['cfg.batch_endpoint','cfg.summary_endpoint','JSON.stringify(ids)','textContent','ids.length>10'] as $token){if(!str_contains($j,$token))throw new RuntimeException('Missing JS '.$token);}echo "seo_batch_ui_v79 OK (static contract only)\n";

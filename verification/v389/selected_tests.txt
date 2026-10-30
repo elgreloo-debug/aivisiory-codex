@@ -1,0 +1,6 @@
+PASS confirmed job reservation v361 (signed quote invariants and API contract)
+PASS billing policy v386
+PASS billing strict replay and scope v387
+PASS atomic reservation amount parsing v389
+PASS atomic reservation v362 (static transaction guards and signed quote)
+PASS strict database cents v388

@@ -1,0 +1,63 @@
+{
+  "version": "recommendation-contract-v504-static",
+  "record_fields": {
+    "identity": [
+      "recommendation_id",
+      "project_id",
+      "url",
+      "service",
+      "category",
+      "factor"
+    ],
+    "finding": [
+      "problem",
+      "evidence",
+      "data_source",
+      "severity",
+      "priority"
+    ],
+    "action": [
+      "recommended_fix",
+      "implementation_steps",
+      "suggested_code_or_content",
+      "verification_method"
+    ],
+    "planning": [
+      "business_impact",
+      "estimated_effort",
+      "confidence",
+      "priority_inputs.dependencies",
+      "priority_inputs.estimated_cost"
+    ],
+    "lifecycle": [
+      "current_status",
+      "created_at",
+      "updated_at",
+      "analysis_version"
+    ]
+  },
+  "missing_value_policy": "Omit or explicitly mark NOT_ESTIMATED/NOT_ASSESSED; never synthesize guaranteed uplift, cost, confidence or dependency completion.",
+  "required_evidence": [
+    "source",
+    "observed_at or analysis snapshot",
+    "scope/period when applicable",
+    "limitations"
+  ],
+  "cost_policy": "Unknown cost is null/UNKNOWN_NOT_ZERO. No cost estimate can enable billing.",
+  "comparison_policy": "Compare recommendation state only when factor, source, method, version and scope are compatible.",
+  "presentation": [
+    "src/ServiceWorkbench/View.php",
+    "src/ServiceWorkbench/Pdf.php",
+    "public/assets/js/service-workbench.js"
+  ],
+  "runtime_producers_reconciled": "PARTIAL_SERVICE_WORKBENCH_ONLY_NOT_RUNTIME_VERIFIED",
+  "acceptance": "STATIC_CONTRACT_ONLY_NOT_TESTED",
+  "normalization_code": "src/ServiceWorkbench/RecommendationPolicy.php",
+  "unknown_values": {
+    "business_impact": "NOT_ESTIMATED",
+    "estimated_effort": "NOT_ASSESSED",
+    "confidence": "NOT_ASSESSED",
+    "cost_basis": "UNKNOWN_NOT_ZERO",
+    "dependencies": "empty_only_when_no_dependencies_were_supplied; producer_completeness_not_inferred"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "test": "8 concurrent attempts: exactly 5 password checks and 3 throttled",
+      "status": "PASS"
+    },
+    {
+      "test": "exactly 5 failed attempts persisted",
+      "status": "PASS"
+    }
+  ]
+}

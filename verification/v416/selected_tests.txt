@@ -1,0 +1,13 @@
+PASS URL identity normalization v416
+PASS content gap evaluator v334
+PASS: trusted snapshot write guards and offline keyword-overlap evaluator; MySQL not tested
+PASS factor cross analyzer v415
+PASS factor integrity v414
+{
+    "services_checked": 35,
+    "services_pass": 35,
+    "services_failed": [],
+    "factors_checked": 349,
+    "unmeasured_without_evidence": 349,
+    "certified_without_evidence": 0
+}

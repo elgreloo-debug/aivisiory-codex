@@ -1,0 +1,28 @@
+{
+  "lint_count": 550,
+  "lint_errors": [],
+  "tests": [
+    {
+      "test": "test_offline_job_http_worker_v349.php",
+      "passed": true,
+      "output": "PASS: API route contract, worker CLI guard, queue transaction contract, invalid worker arguments\n"
+    },
+    {
+      "test": "test_offline_job_queue_v348.php",
+      "passed": true,
+      "output": "PASS offline job queue input contract v348\n"
+    },
+    {
+      "test": "test_offline_job_runner_v347.php",
+      "passed": true,
+      "output": "PASS offline job runner\n"
+    },
+    {
+      "test": "test_offline_job_lifecycle_v341.php",
+      "passed": true,
+      "output": "PASS offline job lifecycle\n"
+    }
+  ],
+  "mysql_integration": "NOT_RUN",
+  "browser_integration": "NOT_RUN"
+}

@@ -1,0 +1,89 @@
+{
+  "version": "provider-fail-closed-v505-static",
+  "default": "DISABLED",
+  "status_values": [
+    "DISABLED",
+    "CONFIGURED_UNVERIFIED",
+    "AUTHENTICATED_UNVERIFIED",
+    "CONNECTED",
+    "UNAVAILABLE",
+    "ERROR"
+  ],
+  "transition_requirements": {
+    "CONFIGURED_UNVERIFIED": "Required config exists and passes shape checks; no claim of reachability.",
+    "AUTHENTICATED_UNVERIFIED": "Identity proof exists; no successful service operation implied.",
+    "CONNECTED": "Only after a recorded, scoped connection test and required authentication; stale tests must expire.",
+    "UNAVAILABLE": "Provider feature is intentionally disabled or unsupported; fail closed.",
+    "ERROR": "Safe user-facing error; secrets, raw provider body and stack traces excluded."
+  },
+  "providers": {
+    "Groq": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "Claude/Anthropic": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "DataForSEO": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "Google OAuth": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "GSC": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "GA4": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "PageSpeed API": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "PayPal": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "SMTP": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    },
+    "background jobs": {
+      "enabled": false,
+      "initial_state": "DISABLED",
+      "credential_presence_means_connected": false,
+      "live_calls": "NOT_ALLOWED_WITHOUT_SEPARATE_APPROVAL"
+    }
+  },
+  "operational_gaps": [
+    "Static contract only; not all runtime screens consume it.",
+    "SMTP sending is not implemented; local email export does not send.",
+    "Worker code availability does not establish a scheduled worker.",
+    "Google saved bindings do not prove valid OAuth refresh or current property access.",
+    "PayPal sandbox/live status is not accepted without end-to-end tests and reconciliation."
+  ],
+  "acceptance": "NOT_RUN"
+}

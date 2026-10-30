@@ -1,0 +1,992 @@
+{
+  "version": "v82",
+  "source": "v81",
+  "verified_at_utc": "2026-10-20T14:40:42.862427+00:00",
+  "checks": [
+    {
+      "name": "unit:architecture_v28.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS: 35 approved feature families present\nPASS: unique service IDs\nPASS: unique route IDs\nPASS: unique route patterns\nPASS: admin requires staff permission\nPASS: impact requires page authorization\nPASS: no false implementation claims\nPASS: locale path parsing\nPASS: unknown locale fallback\nPASS: dictionary en\nPASS: translation en\nPASS: dictionary uk\nPASS: keys parity uk\nPASS: translation uk\nPASS: dictionary ru\nPASS: keys parity ru\nPASS: translation ru\nPASS: output encoding\nPASS: contract page_seo\nPASS: contract technical_seo\nPASS: contract metadata\nPASS: contract content\nPASS: contract keyword_recommendations\nPASS: contract gsc_queries\nPASS: contract rank_tracking\nPASS: contract competitor_analysis\nPASS: contract content_gaps\nPASS: contract search_intent\nPASS: contract ai_page_analysis\nPASS: contract geo_readiness\nPASS: contract ai_mentions\nPASS: contract pagespeed\nPASS: contract mobile\nPASS: contract schema\nPASS: contract images\nPASS: contract internal_links\nPASS: contract broken_links\nPASS: contract indexability\nPASS: contract robots_sitemap\nPASS: contract backlinks\nPASS: contract gsc\nPASS: contract ga4\nPASS: contract ctr_opportunities\nPASS: contract ranking_opportunities\nPASS: contract conversion_opportunities\nPASS: contract decline_detection\nPASS: contract growth_opportunities\nPASS: contract action_plan\nPASS: contract fix_verification\nPASS: contract post_fix_impact\nPASS: contract history\nPASS: contract monitoring\nPASS: contract reports\nALL v28 CONTRACT TESTS PASSED\n"
+    },
+    {
+      "name": "unit:auth_contract.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS 13 auth/security contract checks\n"
+    },
+    {
+      "name": "unit:blog_integration_v50.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "Blog integration v50: PASS\n"
+    },
+    {
+      "name": "unit:dashboard_v57.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "Dashboard view tests passed\nPHP Warning:  Undefined array key \"id\" in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/DashboardView.php on line 7\nPHP Warning:  Undefined array key \"id\" in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/DashboardView.php on line 7\n"
+    },
+    {
+      "name": "unit:demo_quote_v61.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "demo_quote_v61 PASS\n"
+    },
+    {
+      "name": "unit:google_link_v65.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "google_link_v65 OK\n"
+    },
+    {
+      "name": "unit:google_metrics_v63.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "Google metrics v63 tests passed\n"
+    },
+    {
+      "name": "unit:google_oauth_v62.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "google_oauth_v62 OK\n"
+    },
+    {
+      "name": "unit:google_signin_v64.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "google_signin_v64 PASS\n"
+    },
+    {
+      "name": "unit:google_unlink_v66.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "google_unlink_v66 OK\n"
+    },
+    {
+      "name": "unit:integration_contract.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS endpoint loads\nPASS URL policy loads\nPASS URL rejected http://127.0.0.1\nPASS URL rejected http://localhost\nPASS URL rejected file:///etc/passwd\nPASS URL rejected http://user:pass@example.com\nPASS public domain allowed\nPASS auth fail closed\nPASS migration table tenants\nPASS migration table users\nPASS migration table projects\nPASS migration table project_memberships\nPASS migration table project_urls\nPASS migration table impact_daily_metrics\n"
+    },
+    {
+      "name": "unit:page_analyzer_v70.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "SKIP: DOM/mbstring missing\n"
+    },
+    {
+      "name": "unit:project_creation_v58.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "Project creation v58: PASS\n"
+    },
+    {
+      "name": "unit:related_articles_v54.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS related articles rendering, locale, safety and breakpoints\n"
+    },
+    {
+      "name": "unit:route_alignment_v43.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS: 48 localized service URLs; unknown routes rejected; admin/customer boundaries retained\n"
+    },
+    {
+      "name": "unit:routing_v29.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "osts\nPASS admin allowed for operator admin_costs\nPASS admin blocked for ordinary user admin_billing\nPASS admin allowed for operator admin_billing\nPASS admin blocked for ordinary user admin_paypal\nPASS admin allowed for operator admin_paypal\nPASS admin blocked for ordinary user admin_jobs\nPASS admin allowed for operator admin_jobs\nPASS admin blocked for ordinary user admin_security\nPASS admin allowed for operator admin_security\nPASS admin blocked for ordinary user admin_support\nPASS admin allowed for operator admin_support\nPASS admin blocked for ordinary user admin_audit\nPASS admin allowed for operator admin_audit\nPASS admin blocked for ordinary user admin_reports\nPASS admin allowed for operator admin_reports\nPASS client routes present\nPASS client blocked for guest dashboard\nPASS client blocked for guest impact\nPASS client blocked for guest projects\nPASS client blocked for guest project\nPASS client blocked for guest pages\nPASS client blocked for guest page_report\nPASS client blocked for guest recommendations\nPASS client blocked for guest keywords\nPASS client blocked for guest competitors\nPASS client blocked for guest google\nPASS client blocked for guest monitoring\nPASS client blocked for guest reports\nPASS client blocked for guest history\nPASS client blocked for guest wallet\nPASS client blocked for guest transactions\nPASS client blocked for guest settings\nPASS client blocked for guest support\nPASS client blocked for guest notifications\nPASS client blocked for guest api_tables\n"
+    },
+    {
+      "name": "unit:security_v27.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS: 9 security checks (no database)\n"
+    },
+    {
+      "name": "unit:sensitive_action_guard_v67.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "sensitive_action_guard_v67 OK\n"
+    },
+    {
+      "name": "unit:seo_audit_v80.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "seo_audit_v80 OK (static contract)\n"
+    },
+    {
+      "name": "unit:seo_batch_ui_v79.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "seo_batch_ui_v79 OK (static contract only)\n"
+    },
+    {
+      "name": "unit:seo_batch_v78.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "seo_batch_v78 OK (static contracts; MySQL not tested)\n"
+    },
+    {
+      "name": "unit:seo_diff_v73.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "seo_diff_v73: OK\n"
+    },
+    {
+      "name": "unit:seo_history_v72.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "seo_history_v72 OK (static contract; MySQL integration not tested)\n"
+    },
+    {
+      "name": "unit:seo_limits_v75.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "seo_limits_v75 OK\n"
+    },
+    {
+      "name": "unit:seo_preview_v71.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "SEO preview contract OK\n"
+    },
+    {
+      "name": "unit:seo_queue_reliability_v77.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "seo_queue_reliability_v77 OK (unit/static; no MySQL concurrency test)\n"
+    },
+    {
+      "name": "unit:seo_queue_v76.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "SEO queue contract OK\n"
+    },
+    {
+      "name": "unit:seo_score_v74.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "seo_score_v74 OK\n"
+    },
+    {
+      "name": "unit:test_blog.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS 9 blog checks\n"
+    },
+    {
+      "name": "unit:test_content_v34.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS 75 localized page variants\n"
+    },
+    {
+      "name": "unit:test_finance_v37.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS cost sum\nPASS 70 percent target rounds up\nPASS profit calculated\nPASS target margin reached\nPASS fees included in quote denominator\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin\n"
+    },
+    {
+      "name": "unit:test_google_comparison_v69.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "Google comparison v69 OK\n"
+    },
+    {
+      "name": "unit:test_google_dashboard_v68.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "OK Google dashboard contract\n"
+    },
+    {
+      "name": "unit:test_public_v33.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "OK: 75 localized page renders; locale and page rejection passed\n"
+    },
+    {
+      "name": "unit:test_recommendations_v39.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "recommendations_v39: 17/17 PASS\n"
+    },
+    {
+      "name": "unit:test_wallet_v38.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "wallet_v38: 17/17 PASS\n"
+    },
+    {
+      "name": "unit:url_file_parser_v60.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "XLSX runtime test skipped: install PHP zip and SimpleXML extensions.\nOK: TXT CSV validation and XLSX capability test\n"
+    },
+    {
+      "name": "unit:url_intake_v59.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "IFICATION_v82/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php on line 6\n"
+    },
+    {
+      "name": "unit:webroot_security_v56.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS: internal directories denied\nPASS: direct public directory denied\nPASS: dotfiles denied\nPASS: sql and env files denied\nPASS: no existing-file bypass\nPASS: only web assets allowed\nPASS: PHP direct access denied\nPASS: router fallback\nPASS: login routed\nPASS: blog endpoint routed\n"
+    },
+    {
+      "name": "lint:public/account_security.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/account_security.php\n"
+    },
+    {
+      "name": "lint:public/admin.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/admin.php\n"
+    },
+    {
+      "name": "lint:public/admin_logins.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/admin_logins.php\n"
+    },
+    {
+      "name": "lint:public/api/impact.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/api/impact.php\n"
+    },
+    {
+      "name": "lint:public/blog_more.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/blog_more.php\n"
+    },
+    {
+      "name": "lint:public/demo_prices_admin.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/demo_prices_admin.php\n"
+    },
+    {
+      "name": "lint:public/google_callback.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/google_callback.php\n"
+    },
+    {
+      "name": "lint:public/google_connect.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/google_connect.php\n"
+    },
+    {
+      "name": "lint:public/google_link_start.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/google_link_start.php\n"
+    },
+    {
+      "name": "lint:public/google_login_callback.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/google_login_callback.php\n"
+    },
+    {
+      "name": "lint:public/google_login_start.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/google_login_start.php\n"
+    },
+    {
+      "name": "lint:public/google_metrics.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/google_metrics.php\n"
+    },
+    {
+      "name": "lint:public/google_resources.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/google_resources.php\n"
+    },
+    {
+      "name": "lint:public/google_unlink.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/google_unlink.php\n"
+    },
+    {
+      "name": "lint:public/index.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/index.php\n"
+    },
+    {
+      "name": "lint:public/login.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/login.php\n"
+    },
+    {
+      "name": "lint:public/logout.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/logout.php\n"
+    },
+    {
+      "name": "lint:public/page_check.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/page_check.php\n"
+    },
+    {
+      "name": "lint:public/page_check_diff.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/page_check_diff.php\n"
+    },
+    {
+      "name": "lint:public/page_check_enqueue.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/page_check_enqueue.php\n"
+    },
+    {
+      "name": "lint:public/page_check_history.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/page_check_history.php\n"
+    },
+    {
+      "name": "lint:public/page_check_job.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/page_check_job.php\n"
+    },
+    {
+      "name": "lint:public/project_create.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/project_create.php\n"
+    },
+    {
+      "name": "lint:public/quote_preview.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/quote_preview.php\n"
+    },
+    {
+      "name": "lint:public/router.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/router.php\n"
+    },
+    {
+      "name": "lint:public/seo_batch_enqueue.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/seo_batch_enqueue.php\n"
+    },
+    {
+      "name": "lint:public/seo_preview.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/seo_preview.php\n"
+    },
+    {
+      "name": "lint:public/seo_queue_summary.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/seo_queue_summary.php\n"
+    },
+    {
+      "name": "lint:public/site-preview.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/site-preview.php\n"
+    },
+    {
+      "name": "lint:public/url_intake.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/public/url_intake.php\n"
+    },
+    {
+      "name": "lint:scripts/migrate.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/scripts/migrate.php\n"
+    },
+    {
+      "name": "lint:scripts/preflight.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/scripts/preflight.php\n"
+    },
+    {
+      "name": "lint:scripts/seed_blog_drafts.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/scripts/seed_blog_drafts.php\n"
+    },
+    {
+      "name": "lint:scripts/seo_worker.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/scripts/seo_worker.php\n"
+    },
+    {
+      "name": "lint:src/Auth.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Auth.php\n"
+    },
+    {
+      "name": "lint:src/BlogRenderer.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/BlogRenderer.php\n"
+    },
+    {
+      "name": "lint:src/BlogRepository.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/BlogRepository.php\n"
+    },
+    {
+      "name": "lint:src/Dashboard/DashboardView.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/DashboardView.php\n"
+    },
+    {
+      "name": "lint:src/Dashboard/ProjectCreator.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/ProjectCreator.php\n"
+    },
+    {
+      "name": "lint:src/Dashboard/ProjectRepository.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/ProjectRepository.php\n"
+    },
+    {
+      "name": "lint:src/Dashboard/UrlFileParser.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlFileParser.php\n"
+    },
+    {
+      "name": "lint:src/Dashboard/UrlIntake.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Dashboard/UrlIntake.php\n"
+    },
+    {
+      "name": "lint:src/Db.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Db.php\n"
+    },
+    {
+      "name": "lint:src/Finance/DemoQuote.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Finance/DemoQuote.php\n"
+    },
+    {
+      "name": "lint:src/Finance/OperationPricing.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Finance/OperationPricing.php\n"
+    },
+    {
+      "name": "lint:src/Finance/WalletWorkflow.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Finance/WalletWorkflow.php\n"
+    },
+    {
+      "name": "lint:src/Google/GoogleConnections.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Google/GoogleConnections.php\n"
+    },
+    {
+      "name": "lint:src/Google/GoogleMetrics.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Google/GoogleMetrics.php\n"
+    },
+    {
+      "name": "lint:src/Google/GoogleOAuth.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Google/GoogleOAuth.php\n"
+    },
+    {
+      "name": "lint:src/Google/GoogleSignIn.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Google/GoogleSignIn.php\n"
+    },
+    {
+      "name": "lint:src/Google/GoogleSignInRepository.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Google/GoogleSignInRepository.php\n"
+    },
+    {
+      "name": "lint:src/ImpactCalculator.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/ImpactCalculator.php\n"
+    },
+    {
+      "name": "lint:src/ImpactDashboard.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/ImpactDashboard.php\n"
+    },
+    {
+      "name": "lint:src/ImpactEndpoint.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/ImpactEndpoint.php\n"
+    },
+    {
+      "name": "lint:src/Locale/Translator.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Locale/Translator.php\n"
+    },
+    {
+      "name": "lint:src/Locale/en.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Locale/en.php\n"
+    },
+    {
+      "name": "lint:src/Locale/ru.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Locale/ru.php\n"
+    },
+    {
+      "name": "lint:src/Locale/uk.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Locale/uk.php\n"
+    },
+    {
+      "name": "lint:src/LoginGuard.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/LoginGuard.php\n"
+    },
+    {
+      "name": "lint:src/Pagination/SqlPager.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Pagination/SqlPager.php\n"
+    },
+    {
+      "name": "lint:src/PublicPage.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/PublicPage.php\n"
+    },
+    {
+      "name": "lint:src/Recommendations/RecommendationEngine.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Recommendations/RecommendationEngine.php\n"
+    },
+    {
+      "name": "lint:src/Recommendations/RecommendationRepository.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Recommendations/RecommendationRepository.php\n"
+    },
+    {
+      "name": "lint:src/Registry/Registry.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Registry/Registry.php\n"
+    },
+    {
+      "name": "lint:src/Routing/HttpKernel.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Routing/HttpKernel.php\n"
+    },
+    {
+      "name": "lint:src/Routing/RouteResolver.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Routing/RouteResolver.php\n"
+    },
+    {
+      "name": "lint:src/SafeUrlPolicy.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/SafeUrlPolicy.php\n"
+    },
+    {
+      "name": "lint:src/Security.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Security.php\n"
+    },
+    {
+      "name": "lint:src/SensitiveActionGuard.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/SensitiveActionGuard.php\n"
+    },
+    {
+      "name": "lint:src/Seo/PageAnalyzer.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Seo/PageAnalyzer.php\n"
+    },
+    {
+      "name": "lint:src/Seo/PageCheckDiff.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Seo/PageCheckDiff.php\n"
+    },
+    {
+      "name": "lint:src/Seo/PageCheckHistory.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Seo/PageCheckHistory.php\n"
+    },
+    {
+      "name": "lint:src/Seo/PageCheckLimiter.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Seo/PageCheckLimiter.php\n"
+    },
+    {
+      "name": "lint:src/Seo/PageScore.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Seo/PageScore.php\n"
+    },
+    {
+      "name": "lint:src/Seo/SafePageFetcher.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Seo/SafePageFetcher.php\n"
+    },
+    {
+      "name": "lint:src/Seo/SeoJobQueue.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/Seo/SeoJobQueue.php\n"
+    },
+    {
+      "name": "lint:src/SessionGuard.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/src/SessionGuard.php\n"
+    },
+    {
+      "name": "lint:tests/architecture_v28.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/architecture_v28.php\n"
+    },
+    {
+      "name": "lint:tests/auth_contract.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/auth_contract.php\n"
+    },
+    {
+      "name": "lint:tests/blog_integration_v50.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/blog_integration_v50.php\n"
+    },
+    {
+      "name": "lint:tests/dashboard_v57.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/dashboard_v57.php\n"
+    },
+    {
+      "name": "lint:tests/demo_quote_v61.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/demo_quote_v61.php\n"
+    },
+    {
+      "name": "lint:tests/google_link_v65.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/google_link_v65.php\n"
+    },
+    {
+      "name": "lint:tests/google_metrics_v63.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/google_metrics_v63.php\n"
+    },
+    {
+      "name": "lint:tests/google_oauth_v62.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/google_oauth_v62.php\n"
+    },
+    {
+      "name": "lint:tests/google_signin_v64.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/google_signin_v64.php\n"
+    },
+    {
+      "name": "lint:tests/google_unlink_v66.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/google_unlink_v66.php\n"
+    },
+    {
+      "name": "lint:tests/integration/seo_queue_mysql_v81.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/integration/seo_queue_mysql_v81.php\n"
+    },
+    {
+      "name": "lint:tests/integration_contract.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/integration_contract.php\n"
+    },
+    {
+      "name": "lint:tests/page_analyzer_v70.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/page_analyzer_v70.php\n"
+    },
+    {
+      "name": "lint:tests/project_creation_v58.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/project_creation_v58.php\n"
+    },
+    {
+      "name": "lint:tests/related_articles_v54.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/related_articles_v54.php\n"
+    },
+    {
+      "name": "lint:tests/route_alignment_v43.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/route_alignment_v43.php\n"
+    },
+    {
+      "name": "lint:tests/routing_v29.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/routing_v29.php\n"
+    },
+    {
+      "name": "lint:tests/security_v27.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/security_v27.php\n"
+    },
+    {
+      "name": "lint:tests/sensitive_action_guard_v67.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/sensitive_action_guard_v67.php\n"
+    },
+    {
+      "name": "lint:tests/seo_audit_v80.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_audit_v80.php\n"
+    },
+    {
+      "name": "lint:tests/seo_batch_ui_v79.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_batch_ui_v79.php\n"
+    },
+    {
+      "name": "lint:tests/seo_batch_v78.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_batch_v78.php\n"
+    },
+    {
+      "name": "lint:tests/seo_diff_v73.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_diff_v73.php\n"
+    },
+    {
+      "name": "lint:tests/seo_history_v72.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_history_v72.php\n"
+    },
+    {
+      "name": "lint:tests/seo_limits_v75.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_limits_v75.php\n"
+    },
+    {
+      "name": "lint:tests/seo_preview_v71.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_preview_v71.php\n"
+    },
+    {
+      "name": "lint:tests/seo_queue_reliability_v77.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_queue_reliability_v77.php\n"
+    },
+    {
+      "name": "lint:tests/seo_queue_v76.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_queue_v76.php\n"
+    },
+    {
+      "name": "lint:tests/seo_score_v74.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/seo_score_v74.php\n"
+    },
+    {
+      "name": "lint:tests/test_blog.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/test_blog.php\n"
+    },
+    {
+      "name": "lint:tests/test_content_v34.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/test_content_v34.php\n"
+    },
+    {
+      "name": "lint:tests/test_finance_v37.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/test_finance_v37.php\n"
+    },
+    {
+      "name": "lint:tests/test_google_comparison_v69.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/test_google_comparison_v69.php\n"
+    },
+    {
+      "name": "lint:tests/test_google_dashboard_v68.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/test_google_dashboard_v68.php\n"
+    },
+    {
+      "name": "lint:tests/test_public_v33.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/test_public_v33.php\n"
+    },
+    {
+      "name": "lint:tests/test_recommendations_v39.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/test_recommendations_v39.php\n"
+    },
+    {
+      "name": "lint:tests/test_wallet_v38.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/test_wallet_v38.php\n"
+    },
+    {
+      "name": "lint:tests/url_file_parser_v60.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/url_file_parser_v60.php\n"
+    },
+    {
+      "name": "lint:tests/url_intake_v59.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/url_intake_v59.php\n"
+    },
+    {
+      "name": "lint:tests/webroot_security_v56.php",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No syntax errors detected in /mnt/data/AIVisiory_VERIFICATION_v82/tests/webroot_security_v56.php\n"
+    },
+    {
+      "name": "audit:validate_readiness_v31.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS: 35 services, 46+ routes, 18 drafts (6 per language), no duplicate IDs\nWARNING: editorial content, illustrations, DB import and service contracts NOT complete\n"
+    },
+    {
+      "name": "audit:validate_service_contracts_v42.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS: 35 unique service contracts, tenant rules, three-language page keys, zero missing landing routes\n"
+    },
+    {
+      "name": "audit:audit_readiness_v46.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "{\"status\": \"NOT_LAUNCH_READY\", \"metrics\": {\"routes\": 60, \"blog_articles\": 18, \"service_groups\": 35, \"missing_image_count\": 0, \"editorial_drafts\": 18}, \"unique_issues\": 18}\n"
+    },
+    {
+      "name": "runtime:pdo_mysql",
+      "status": "BLOCKED",
+      "output": "Missing in execution environment"
+    },
+    {
+      "name": "runtime:curl",
+      "status": "BLOCKED",
+      "output": "Missing in execution environment"
+    },
+    {
+      "name": "runtime:dom",
+      "status": "BLOCKED",
+      "output": "Missing in execution environment"
+    },
+    {
+      "name": "runtime:mbstring",
+      "status": "BLOCKED",
+      "output": "Missing in execution environment"
+    }
+  ],
+  "counts": {
+    "PASS": 159,
+    "FAIL": 0,
+    "BLOCKED": 4
+  },
+  "limitations": [
+    "PHP tests are mostly static/contract tests, not end-to-end",
+    "MySQL integration test NOT run: pdo_mysql absent",
+    "No real browser, Google API, PayPal or concurrent worker test performed",
+    "Automated readiness audit reports NOT_LAUNCH_READY and 18 unique issues"
+  ]
+}

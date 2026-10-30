@@ -1,0 +1,55 @@
+{
+  "version": "cost-assumptions-v507-static",
+  "currency": "USD",
+  "target_margin_bps": 7000,
+  "minimum_topup_usd": 10,
+  "dispatch_enabled": false,
+  "debit_enabled": false,
+  "estimate_contract": {
+    "required_fields": [
+      "service_id",
+      "estimate_version",
+      "quantity_unit",
+      "quantity",
+      "provider_or_local_source",
+      "cost_basis",
+      "source_checked_at",
+      "ttl_seconds",
+      "uncertainty_low",
+      "uncertainty_high",
+      "markup_bps",
+      "customer_price_minor",
+      "assumption_notes",
+      "billable_status"
+    ],
+    "unknown_value_state": "UNKNOWN_NOT_ZERO",
+    "price_formula": "ceil(cost / (1 - margin_bps / 10000), currency_minor_unit)",
+    "customer_disclosure": [
+      "estimate is not a final charge",
+      "show data source and freshness",
+      "show uncertainty and non-billable state until accepted"
+    ],
+    "dispatch_gate": "BLOCKED_UNTIL_COST_BASIS_AND_MYSQL_FINANCIAL_ACCEPTANCE"
+  },
+  "catalog": [],
+  "demo_price_reference": "config/demo_prices_v61.json",
+  "demo_price_is_cost_evidence": false,
+  "reconciliation_required": true,
+  "rules": [
+    "Do not fill unknown provider/local costs with zero or demo values.",
+    "Do not alter published tariffs or wallet behavior without verified unit costs and acceptance.",
+    "No external provider dispatch or wallet debit is enabled by this catalog."
+  ],
+  "no_v505_tariff_or_cost_change": true,
+  "evidence_state_contract": {
+    "provider_cost": "UNKNOWN_NOT_ZERO",
+    "local_compute_cost": "NOT_METERED",
+    "imported_user_data_cost": "NO_PROVIDER_DISPATCH_BY_THIS_IMPORT",
+    "demo_price_reference": "NON_EVIDENCE",
+    "billable_status_without_accepted_cost_basis": "NOT_BILLABLE",
+    "requirement_for_estimate": "versioned source, checked_at, TTL, unit, quantity, uncertainty bounds, markup, customer-visible disclosure",
+    "dispatch_or_debit_enabled": false,
+    "status": "STATIC_ONLY_NOT_RECONCILED_TO_ALL_SERVICES"
+  },
+  "no_v507_tariff_or_cost_change": true
+}

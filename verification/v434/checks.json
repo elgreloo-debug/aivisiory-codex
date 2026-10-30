@@ -1,0 +1,14 @@
+{
+  "php_files": 677,
+  "lint_errors": [],
+  "new_test": "7/7 passed",
+  "previous_g14": "7/7 passed",
+  "release_stdout": "{\n    \"passed\": 20,\n    \"failed\": 0,\n    \"total\": 20,\n    \"php_extensions\": {\n        \"dom\": false,\n        \"mbstring\": false,\n        \"pdo_mysql\": false\n    },\n    \"database_integration\": \"NOT_TESTED\",\n    \"browser_integration\": \"NOT_TESTED\",\n    \"external_api_integration\": \"NOT_TESTED\",\n    \"pdf_export_integration\": \"NOT_TESTED\"\n}\n",
+  "service_stdout": "{\n    \"services\": 35,\n    \"pipeline_validated\": 18,\n    \"positive_pass\": 18,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 17,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n",
+  "limits": [
+    "No live MySQL",
+    "No live external API",
+    "No browser integration",
+    "DOM/mbstring unavailable"
+  ]
+}

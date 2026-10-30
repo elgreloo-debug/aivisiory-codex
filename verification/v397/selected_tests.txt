@@ -1,0 +1,4 @@
+PASS link ACL static and HTTP route contract
+PASS site internal link graph
+PASS canonical B26/B27 report integration
+SKIP SQL integration: PDO SQLite unavailable

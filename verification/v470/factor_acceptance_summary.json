@@ -1,0 +1,38 @@
+{
+  "version": "v470",
+  "factor_rows": 349,
+  "unique_factor_ids": 349,
+  "status_counts": {
+    "BLOCKED": 349
+  },
+  "individual_e2e_certified": 0,
+  "checks": {
+    "input_verified": {
+      "NO": 349
+    },
+    "evidence_verified": {
+      "NO": 349
+    },
+    "algorithm_verified": {
+      "NO": 349
+    },
+    "tenant_acl_verified": {
+      "NO": 349
+    },
+    "billing_verified": {
+      "NO": 349
+    },
+    "output_verified": {
+      "NO": 349
+    },
+    "end_to_end_certified": {
+      "NO": 349
+    }
+  },
+  "component_only_evidence": {
+    "A08": "Controlled HTTP redirect capture -> PageReportPipeline test passed in full PHP suite; no DB save/browser/recheck/ACL/billing acceptance.",
+    "A09": "Controlled redirect-loop guard test passed; no persisted customer-visible factor result or recheck acceptance."
+  },
+  "evidence_file": "verification/v470/all_root_php_tests_v470.json",
+  "interpretation": "Catalogue integrity and component tests do not certify a factor end to end."
+}

@@ -1,0 +1,89 @@
+{
+  "scope": "jsdom DOM execution + real local HTTP/PHP/MySQL; no browser, no external API; clipboard mocked",
+  "cases": [
+    {
+      "test": "editing during preview cannot enable stale confirmation",
+      "status": "PASS"
+    },
+    {
+      "test": "preview allows explicit confirmation",
+      "status": "PASS"
+    },
+    {
+      "test": "confirmed import renders only first server slice",
+      "status": "PASS"
+    },
+    {
+      "test": "numeric page navigation replaces first slice",
+      "status": "PASS"
+    },
+    {
+      "test": "Show more appends a distinct server slice",
+      "status": "PASS"
+    },
+    {
+      "test": "URL selection enables saved analysis",
+      "status": "PASS"
+    },
+    {
+      "test": "lost save response gives retry message",
+      "status": "PASS"
+    },
+    {
+      "test": "retry retains the original idempotency key",
+      "status": "PASS"
+    },
+    {
+      "test": "saved evidence and actions share one result area",
+      "status": "PASS"
+    },
+    {
+      "test": "untrusted evidence stays text, not HTML",
+      "status": "PASS"
+    },
+    {
+      "test": "39 checks visible in the actual new UI",
+      "status": "PASS"
+    },
+    {
+      "test": "ten dimensions are explicit without made-up scores",
+      "status": "PASS"
+    },
+    {
+      "test": "action steps and reviewable draft rendered together",
+      "status": "PASS"
+    },
+    {
+      "test": "permalink records the saved report",
+      "status": "PASS"
+    },
+    {
+      "test": "saved report appears in history",
+      "status": "PASS"
+    },
+    {
+      "test": "action plan copy receives actual recommendation text",
+      "status": "PASS"
+    },
+    {
+      "test": "dynamic same-version comparison rendered",
+      "status": "PASS"
+    },
+    {
+      "test": "HTTP input actually changes fetched report and renders unverified source",
+      "status": "PASS"
+    },
+    {
+      "test": "crawl JSON input executes actual HTTP save and dynamic source rendering",
+      "status": "PASS"
+    },
+    {
+      "test": "malformed crawl JSON does not send a save request",
+      "status": "PASS"
+    },
+    {
+      "test": "history filter requests fresh server results",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+[
+  {
+    "id": "home",
+    "path": "/{lang}/",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "PublicHome",
+    "seo": true
+  },
+  {
+    "id": "features",
+    "path": "/{lang}/features",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureIndex",
+    "seo": true
+  },
+  {
+    "id": "competitor",
+    "path": "/{lang}/features/competitor-analysis",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "blog",
+    "path": "/{lang}/blog",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "BlogIndex",
+    "seo": true
+  },
+  {
+    "id": "pricing",
+    "path": "/{lang}/pricing",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "Pricing",
+    "seo": true
+  },
+  {
+    "id": "login",
+    "path": "/login",
+    "zone": "auth",
+    "permission": "anonymous",
+    "controller": "Login",
+    "seo": false
+  },
+  {
+    "id": "dashboard",
+    "path": "/dashboard",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "Dashboard",
+    "seo": false
+  },
+  {
+    "id": "impact",
+    "path": "/api/impact",
+    "zone": "customer",
+    "permission": "customer_project_page",
+    "controller": "ImpactEndpoint",
+    "seo": false
+  },
+  {
+    "id": "admin",
+    "path": "/account/admin",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "AdminDashboard",
+    "seo": false
+  },
+  {
+    "id": "about",
+    "path": "/{lang}/about",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "PublicPage",
+    "seo": true,
+    "implementation": "implemented"
+  },
+  {
+    "id": "contact",
+    "path": "/{lang}/contact",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "PublicPage",
+    "seo": true,
+    "implementation": "implemented"
+  },
+  {
+    "id": "privacy",
+    "path": "/{lang}/privacy",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "PublicPage",
+    "seo": true,
+    "implementation": "implemented"
+  },
+  {
+    "id": "terms",
+    "path": "/{lang}/terms",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "PublicPage",
+    "seo": true,
+    "implementation": "implemented"
+  },
+  {
+    "id": "faq",
+    "path": "/{lang}/faq",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "PublicPage",
+    "seo": true,
+    "implementation": "implemented_localized_content"
+  },
+  {
+    "id": "blog_article",
+    "path": "/{lang}/blog/{slug}",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "BlogRepository",
+    "seo": true,
+    "implementation": "implemented_db_backed"
+  },
+  {
+    "id": "registration",
+    "path": "/{lang}/register",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "register.php",
+    "seo": true,
+    "implementation": "implemented_shared_entrypoint"
+  },
+  {
+    "id": "projects",
+    "path": "/dashboard/projects",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/index.php",
+    "seo": false,
+    "implementation": "legacy_dashboard_entry"
+  },
+  {
+    "id": "project",
+    "path": "/dashboard/projects/{id}",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/analysis_workspace.php",
+    "seo": false,
+    "implementation": "project_scoped_workspace_entry"
+  },
+  {
+    "id": "pages",
+    "path": "/dashboard/pages",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/analysis_workspace.php",
+    "seo": false,
+    "implementation": "shared_analysis_workspace"
+  },
+  {
+    "id": "page_report",
+    "path": "/dashboard/pages/{id}",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/page_report.php",
+    "seo": false,
+    "implementation": "implemented_scoped_local_report_redirect"
+  },
+  {
+    "id": "recommendations",
+    "path": "/dashboard/recommendations",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/index.php",
+    "seo": false,
+    "implementation": "dashboard_growth_and_reports"
+  },
+  {
+    "id": "keywords",
+    "path": "/dashboard/keywords",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/index.php",
+    "seo": false,
+    "implementation": "dashboard_google_metrics"
+  },
+  {
+    "id": "competitors",
+    "path": "/dashboard/competitors",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/index.php",
+    "seo": false,
+    "implementation": "dashboard_comparison_entry"
+  },
+  {
+    "id": "google",
+    "path": "/dashboard/integrations/google",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/index.php",
+    "seo": false,
+    "implementation": "dashboard_google_connection"
+  },
+  {
+    "id": "monitoring",
+    "path": "/dashboard/monitoring",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/analysis_workspace.php",
+    "seo": false,
+    "implementation": "shared_monitoring_workspace"
+  },
+  {
+    "id": "reports",
+    "path": "/dashboard/reports",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/index.php",
+    "seo": false,
+    "implementation": "dashboard_project_report_index"
+  },
+  {
+    "id": "history",
+    "path": "/dashboard/history",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/analysis_workspace.php",
+    "seo": false,
+    "implementation": "shared_report_history"
+  },
+  {
+    "id": "wallet",
+    "path": "/dashboard/wallet",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/wallet.php",
+    "seo": false,
+    "implementation": "implemented_local_payment_disabled"
+  },
+  {
+    "id": "transactions",
+    "path": "/dashboard/transactions",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/wallet.php",
+    "seo": false,
+    "implementation": "implemented_local_payment_disabled"
+  },
+  {
+    "id": "settings",
+    "path": "/dashboard/settings",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/settings.php",
+    "seo": false,
+    "implementation": "implemented_locale_preference"
+  },
+  {
+    "id": "support",
+    "path": "/dashboard/support",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/support.php",
+    "seo": false,
+    "implementation": "implemented_tenant_scoped_support"
+  },
+  {
+    "id": "notifications",
+    "path": "/dashboard/notifications",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/notifications.php",
+    "seo": false,
+    "implementation": "implemented_in_app_notifications"
+  },
+  {
+    "id": "api_tables",
+    "path": "/api/tables/{dataset}",
+    "zone": "customer",
+    "permission": "customer_active",
+    "controller": "public/api/tables.php",
+    "seo": false,
+    "implementation": "implemented_allowlisted_member_scoped_projects_pagination"
+  },
+  {
+    "id": "admin_users",
+    "path": "/admin/users",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "admin_projects",
+    "path": "/admin/projects",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "admin_services",
+    "path": "/admin/services",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "admin_readiness",
+    "path": "/admin/readiness",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "platform-admin/readiness.php",
+    "seo": false,
+    "implementation": "read_only_static_development_readiness"
+  },
+  {
+    "id": "admin_providers",
+    "path": "/admin/providers",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "platform-admin/providers.php",
+    "seo": false,
+    "implementation": "implemented"
+  },
+  {
+    "id": "admin_costs",
+    "path": "/admin/costs",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "admin_billing",
+    "path": "/admin/billing",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "admin_paypal",
+    "path": "/admin/paypal",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "platform-admin/paypal.php",
+    "seo": false,
+    "implementation": "read_only_disabled_integration_status"
+  },
+  {
+    "id": "admin_jobs",
+    "path": "/admin/jobs",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "admin_security",
+    "path": "/admin/security",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "admin_support",
+    "path": "/admin/support",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "public/platform-admin/support.php",
+    "seo": false,
+    "implementation": "implemented_platform_support_queue"
+  },
+  {
+    "id": "admin_audit",
+    "path": "/admin/audit",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "admin_reports",
+    "path": "/admin/reports",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "PlatformOperationsReadOnly",
+    "seo": false,
+    "implementation": "read_only_existing_data"
+  },
+  {
+    "id": "feature_ai_seo_analysis",
+    "path": "/{lang}/features/ai-seo-analysis",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_ai_visibility",
+    "path": "/{lang}/features/ai-visibility",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_backlink_analysis",
+    "path": "/{lang}/features/backlink-analysis",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_content_analysis",
+    "path": "/{lang}/features/content-analysis",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_google_analytics",
+    "path": "/{lang}/features/google-analytics",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_google_search_console",
+    "path": "/{lang}/features/google-search-console",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_internal_linking",
+    "path": "/{lang}/features/internal-linking",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_keyword_rank_tracking",
+    "path": "/{lang}/features/keyword-rank-tracking",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_keyword_research",
+    "path": "/{lang}/features/keyword-research",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_meta_tags",
+    "path": "/{lang}/features/meta-tags",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_pagespeed",
+    "path": "/{lang}/features/pagespeed",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_seo_monitoring",
+    "path": "/{lang}/features/seo-monitoring",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_seo_page_analysis",
+    "path": "/{lang}/features/seo-page-analysis",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_seo_reports",
+    "path": "/{lang}/features/seo-reports",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_technical_seo",
+    "path": "/{lang}/features/technical-seo",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "platform_admin_login",
+    "path": "/admin/login",
+    "zone": "platform",
+    "permission": "anonymous",
+    "controller": "PlatformAdminLogin",
+    "seo": false
+  },
+  {
+    "id": "platform_admin_home",
+    "path": "/admin",
+    "zone": "platform",
+    "permission": "platform_admin",
+    "controller": "PlatformAdminHome",
+    "seo": false
+  },
+  {
+    "id": "platform_admin_logout",
+    "path": "/admin/logout",
+    "zone": "platform",
+    "permission": "platform_admin",
+    "controller": "PlatformAdminLogout",
+    "seo": false
+  },
+  {
+    "id": "feature_keyword_recommendations",
+    "path": "/{lang}/features/keyword-recommendations",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "feature_post_fix_impact",
+    "path": "/{lang}/features/post-fix-impact",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "FeatureLanding",
+    "seo": true
+  },
+  {
+    "id": "admin_refunds",
+    "path": "/admin/refunds",
+    "zone": "operations",
+    "permission": "staff_authorized",
+    "controller": "public/platform-admin/refunds.php",
+    "seo": false,
+    "implementation": "internal_wallet_refunds_and_terminal_review"
+  },
+  {
+    "id": "batch_imports",
+    "path": "/batch-imports",
+    "zone": "customer",
+    "permission": "authenticated",
+    "controller": "public/batch_imports.php",
+    "seo": false
+  },
+  {
+    "id": "batch_imports_api",
+    "path": "/api/batch-imports",
+    "zone": "customer",
+    "permission": "authenticated",
+    "controller": "public/api/batch_imports.php",
+    "seo": false
+  }
+]

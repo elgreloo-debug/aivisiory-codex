@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "test": "8 connections: one reservation and 7 replays",
+      "status": "PASS"
+    },
+    {
+      "test": "overspend race: exactly 2 successful reservations",
+      "status": "PASS"
+    },
+    {
+      "test": "overspend race: only insufficient balance errors",
+      "status": "PASS"
+    },
+    {
+      "test": "exact balances and ledger after races",
+      "status": "PASS"
+    }
+  ]
+}

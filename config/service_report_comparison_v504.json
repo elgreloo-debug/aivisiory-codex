@@ -1,0 +1,30 @@
+{
+  "version": "service-report-comparison-v504-static",
+  "code": "src/ServiceWorkbench/ReportComparison.php",
+  "integration": "ServiceWorkbench Executor fix_verification emits detail.metric_comparison",
+  "identity_fields": [
+    "service",
+    "url",
+    "scope",
+    "source",
+    "analyzer_version"
+  ],
+  "metric_compatibility_fields": [
+    "unit",
+    "source",
+    "reliability"
+  ],
+  "outcomes": [
+    "COMPARABLE",
+    "PARTIAL_COMPARISON",
+    "INCOMPARABLE"
+  ],
+  "missing_metric_policy": "NOT_MEASURED; never resolved/fixed",
+  "period_policy": "Expose periods from metric provenance; no inference of equivalent calendar windows",
+  "limitations": [
+    "No independent source validation",
+    "Legacy report payload compatibility has not been executed",
+    "No persistence changes; comparison is stored in the current immutable report payload"
+  ],
+  "acceptance": "STATIC_CONTRACT_ONLY_NOT_TESTED"
+}

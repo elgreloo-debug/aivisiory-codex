@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "server": "10.11.14-MariaDB-0ubuntu0.24.04.1",
+  "database": "aivisiory_integration_test (isolated disposable)",
+  "migrations_applied": 34,
+  "first_apply": "PASS",
+  "second_apply": "PASS; 34 SKIP, 0 duplicate application",
+  "migrations_count": 34,
+  "tables_after_apply": 59,
+  "mysql_smoke_v177": "PASS",
+  "wallet_tenant_v225": "PASS",
+  "vendor_scope": "MariaDB 10.11 compatibility only; target MySQL 8.x not tested",
+  "rollback_and_restore": "BLOCKED; DDL implicit commit; mysqldump client unavailable."
+}

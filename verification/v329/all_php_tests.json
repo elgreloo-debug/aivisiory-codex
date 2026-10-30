@@ -1,0 +1,1336 @@
+{
+  "summary": {
+    "PASS": 234,
+    "FAIL": 19,
+    "SKIP": 12,
+    "TIMEOUT": 0
+  },
+  "tests": [
+    {
+      "test": "tests/access_control_mock_v263.php",
+      "status": "PASS",
+      "detail": "PASS active project member\nPASS other tenant denied\nPASS other user denied\nPASS other project denied\nPASS invalid tenant denied\nPASS matching URL\nPASS other tenant URL denied\nPASS other project URL denied\nPASS other URL denied\nPASS lock requires transaction\nPASS lock active member\nPASS lock other tenant denied\nPASS lock other user denied\nPASS lock other project denied\nPASS locking queries use FOR UPDATE\nPASS valid identity\nPASS string identity denied\nPASS zero tenant denied\nPASS expired session "
+    },
+    {
+      "test": "tests/account_policy_v269.php",
+      "status": "PASS",
+      "detail": "PASS account policy: trusted URLs, ciphertext validation, password limits, long-password integrity and localized safe forms"
+    },
+    {
+      "test": "tests/action_completion_timestamp_v192.php",
+      "status": "PASS",
+      "detail": "PASS: completion date provenance, stale isolation and UI disclaimer"
+    },
+    {
+      "test": "tests/action_followup_v215.php",
+      "status": "PASS",
+      "detail": "PASS: localized follow-up guidance for saved comparisons"
+    },
+    {
+      "test": "tests/action_plan_v180.php",
+      "status": "PASS",
+      "detail": "PASS: prioritized action plan, verification, provenance, empty-state"
+    },
+    {
+      "test": "tests/action_progress_endpoint_v183.php",
+      "status": "PASS",
+      "detail": "PASS: action progress authenticated GET/POST endpoint contracts"
+    },
+    {
+      "test": "tests/action_progress_repository_v182.php",
+      "status": "PASS",
+      "detail": "PASS: action progress repository schema, scoped read/write contracts and validation"
+    },
+    {
+      "test": "tests/action_progress_safety_v303.php",
+      "status": "PASS",
+      "detail": "PASS: action progress default, untrusted status reset, stale fingerprints and bridge"
+    },
+    {
+      "test": "tests/action_progress_v181.php",
+      "status": "PASS",
+      "detail": "PASS: action progress transitions, stale evidence and invalid state guards"
+    },
+    {
+      "test": "tests/action_workspace_filters_v213.php",
+      "status": "PASS",
+      "detail": "PASS action workspace filters v213"
+    },
+    {
+      "test": "tests/action_workspace_locale_v185.php",
+      "status": "PASS",
+      "detail": "PASS: EN/RU/UK localized workspace, escaped output and preserved progress workflow"
+    },
+    {
+      "test": "tests/action_workspace_recheck_v195.php",
+      "status": "PASS",
+      "detail": "PASS action workspace live recheck contract v195"
+    },
+    {
+      "test": "tests/action_workspace_v184.php",
+      "status": "PASS",
+      "detail": "PASS: secured report UI, CSRF, same-origin API, text-only rendering, progress states"
+    },
+    {
+      "test": "tests/action_workspace_verification_v194.php",
+      "status": "PASS",
+      "detail": "PASS localized secured verification UI contract"
+    },
+    {
+      "test": "tests/ai_demo_boundary_v108.php",
+      "status": "PASS",
+      "detail": "ai_demo_boundary_v108 PASS"
+    },
+    {
+      "test": "tests/ai_demo_ui_v109.php",
+      "status": "PASS",
+      "detail": "ai_demo_ui_v109 PASS"
+    },
+    {
+      "test": "tests/ai_entity_boundaries_v279.php",
+      "status": "PASS",
+      "detail": "PASS 7 Unicode entity boundary cases"
+    },
+    {
+      "test": "tests/ai_model_registry_v113.php",
+      "status": "PASS",
+      "detail": "AI registry v113 PASS"
+    },
+    {
+      "test": "tests/ai_model_router_v111.php",
+      "status": "PASS",
+      "detail": "Offline model router v111 OK"
+    },
+    {
+      "test": "tests/ai_offline_pipeline_v106.php",
+      "status": "PASS",
+      "detail": "Offline AI pipeline v106 OK"
+    },
+    {
+      "test": "tests/ai_offline_v100.php",
+      "status": "PASS",
+      "detail": "offline AI contracts OK"
+    },
+    {
+      "test": "tests/ai_privacy_v102.php",
+      "status": "PASS",
+      "detail": "AI privacy boundary OK"
+    },
+    {
+      "test": "tests/ai_provider_internal_v110.php",
+      "status": "PASS",
+      "detail": "ai_provider_internal_v110 PASS"
+    },
+    {
+      "test": "tests/ai_provider_normalization_v105.php",
+      "status": "PASS",
+      "detail": "AI provider normalization v105 OK"
+    },
+    {
+      "test": "tests/ai_provider_preflight_v103.php",
+      "status": "PASS",
+      "detail": "AI provider offline preflight v103 OK"
+    },
+    {
+      "test": "tests/ai_provider_request_v104.php",
+      "status": "PASS",
+      "detail": "AI provider request templates v104 OK"
+    },
+    {
+      "test": "tests/ai_registry_change_v114.php",
+      "status": "PASS",
+      "detail": "AI registry change v114 PASS"
+    },
+    {
+      "test": "tests/ai_registry_review_store_v115.php",
+      "status": "PASS",
+      "detail": "AI registry persistent review static contract v115 PASS (MySQL integration unavailable)"
+    },
+    {
+      "test": "tests/ai_response_contract_v148.php",
+      "status": "PASS",
+      "detail": "PASS: 7 AI response contract tests"
+    },
+    {
+      "test": "tests/ai_result_validator_v101.php",
+      "status": "PASS",
+      "detail": "AI result validator OK"
+    },
+    {
+      "test": "tests/ai_router_freshness_v112.php",
+      "status": "PASS",
+      "detail": "Router freshness v112 OK"
+    },
+    {
+      "test": "tests/all_35_offline_gateway_v231.php",
+      "status": "PASS",
+      "detail": "{\n    \"status\": \"PASS\",\n    \"assertions\": 247,\n    \"registered\": 35,\n    \"fixture_processors\": 4,\n    \"fixture_replays_not_functional_executors\": 31,\n    \"live_api_calls\": 0,\n    \"billing_calls\": 0\n}"
+    },
+    {
+      "test": "tests/all_35_service_paths_v230.php",
+      "status": "PASS",
+      "detail": "{\n    \"pass\": 80,\n    \"executed_service_fixtures\": [\n        \"rank_tracking\",\n        \"competitor_analysis\",\n        \"pagespeed\",\n        \"backlinks\"\n    ],\n    \"contract_only_services\": [\n        \"page_seo\",\n        \"technical_seo\",\n        \"metadata\",\n        \"content\",\n        \"keyword_recommendations\",\n        \"gsc_queries\",\n        \"content_gaps\",\n        \"search_intent\",\n        \"ai_page_analysis\",\n        \"geo_readiness\",\n        \"ai_mentions\",\n        \"mobile\",\n        \"schema\",\n        "
+    },
+    {
+      "test": "tests/architecture_v28.php",
+      "status": "PASS",
+      "detail": "PASS: 35 approved feature families present\nPASS: unique service IDs\nPASS: unique route IDs\nPASS: unique route patterns\nPASS: admin requires staff permission\nPASS: impact requires page authorization\nPASS: no false implementation claims\nPASS: locale path parsing\nPASS: unknown locale fallback\nPASS: dictionary en\nPASS: translation en\nPASS: dictionary uk\nPASS: keys parity uk\nPASS: translation uk\nPASS: dictionary ru\nPASS: keys parity ru\nPASS: translation ru\nPASS: output encoding\nPASS: contract page_se"
+    },
+    {
+      "test": "tests/audit_regression_v83.php",
+      "status": "PASS",
+      "detail": "audit_regression_v83 PASS"
+    },
+    {
+      "test": "tests/auth_contract.php",
+      "status": "PASS",
+      "detail": "PASS 13 auth/security contract checks"
+    },
+    {
+      "test": "tests/auto_fix_verification_v196.php",
+      "status": "PASS",
+      "detail": "PASS automatic post-recheck verification, report identity guard and localized stale state"
+    },
+    {
+      "test": "tests/autonomous_csrf_session_v264.php",
+      "status": "PASS",
+      "detail": "PASS: 32 autonomous CSRF/session/status checks (no DB)"
+    },
+    {
+      "test": "tests/backlink_evidence_v280.php",
+      "status": "PASS",
+      "detail": "PASS backlink evidence metrics and strict boolean validation"
+    },
+    {
+      "test": "tests/blog_integration_v50.php",
+      "status": "PASS",
+      "detail": "Blog integration v50: PASS"
+    },
+    {
+      "test": "tests/breadcrumbs_windows_bootstrap_v121.php",
+      "status": "PASS",
+      "detail": "v121 breadcrumbs + Windows bootstrap static checks OK"
+    },
+    {
+      "test": "tests/captured_page_report_v274.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/aiv_v329/AIVisiory/src/Audit/HtmlAudit.php:12\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/src/Audit/DiagnosticReport.php(13): AIVisiory\\Audit\\HtmlAudit::run()\n#1 /mnt/data/aiv_v329/AIVisiory/src/NetworkAnalysis/CapturedPageReport.php(33): AIVisiory\\Audit\\DiagnosticReport::build()\n#2 /mnt/data/aiv_v329/AIVisiory/tests/captured_page_report_v274.php(9): AIVisiory\\NetworkAnalysis\\CapturedPageReport::build()\n#3 {main}\n  thr"
+    },
+    {
+      "test": "tests/clean_app_routes_v119.php",
+      "status": "PASS",
+      "detail": "v119 clean app route contract OK: 53 routes"
+    },
+    {
+      "test": "tests/clean_urls_breadcrumbs_v118.php",
+      "status": "PASS",
+      "detail": "Clean URL and breadcrumb checks OK"
+    },
+    {
+      "test": "tests/consolidated_edge_v247.php",
+      "status": "PASS",
+      "detail": "PASS 16 consolidated edge assertions"
+    },
+    {
+      "test": "tests/content_gap_evidence_v292.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught InvalidArgumentException: INVALID_TEXT in /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Input.php:6\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Input.php(10): AIVisiory\\ServiceWorkbench\\Input::text()\n#1 /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Input.php(12): AIVisiory\\ServiceWorkbench\\Input::date()\n#2 /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Analyses.php(35): AIVisiory\\ServiceWorkbench\\Input::period()\n#3 /mnt/data/aiv_v329/AI"
+    },
+    {
+      "test": "tests/crawl_policies_v273.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/aiv_v329/AIVisiory/src/Crawl/SitemapPolicy.php:12\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/tests/crawl_policies_v273.php(35): AIVisiory\\Crawl\\SitemapPolicy::inspect()\n#1 {main}\n  thrown in /mnt/data/aiv_v329/AIVisiory/src/Crawl/SitemapPolicy.php on line 12"
+    },
+    {
+      "test": "tests/dashboard_action_summary_v212.php",
+      "status": "PASS",
+      "detail": "PASS dashboard_action_summary_v212"
+    },
+    {
+      "test": "tests/dashboard_empty_state_v204.php",
+      "status": "PASS",
+      "detail": "Dashboard empty state and project action guard passed"
+    },
+    {
+      "test": "tests/dashboard_localization_v206.php",
+      "status": "PASS",
+      "detail": "PASS dashboard localization v206"
+    },
+    {
+      "test": "tests/dashboard_navigation_v203.php",
+      "status": "PASS",
+      "detail": "Dashboard navigation and locale tests passed"
+    },
+    {
+      "test": "tests/dashboard_pagination_v210.php",
+      "status": "PASS",
+      "detail": "PASS dashboard pagination/date filters"
+    },
+    {
+      "test": "tests/dashboard_project_integrity_v205.php",
+      "status": "PASS",
+      "detail": "Dashboard strict project identifiers, deduplication, escaping and logout locales passed"
+    },
+    {
+      "test": "tests/dashboard_project_switcher_v207.php",
+      "status": "PASS",
+      "detail": "PASS dashboard project switcher v207"
+    },
+    {
+      "test": "tests/dashboard_recent_reports_v208.php",
+      "status": "PASS",
+      "detail": "PASS dashboard recent reports v208"
+    },
+    {
+      "test": "tests/dashboard_report_filters_v209.php",
+      "status": "PASS",
+      "detail": "PASS dashboard report filters v209"
+    },
+    {
+      "test": "tests/dashboard_sort_v211.php",
+      "status": "PASS",
+      "detail": "PASS dashboard report sorting"
+    },
+    {
+      "test": "tests/dashboard_v57.php",
+      "status": "PASS",
+      "detail": "Dashboard view tests passed"
+    },
+    {
+      "test": "tests/demo_quote_v61.php",
+      "status": "PASS",
+      "detail": "demo_quote_v61 PASS"
+    },
+    {
+      "test": "tests/diagnostic_report_v272.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/aiv_v329/AIVisiory/src/Audit/HtmlAudit.php:12\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/src/Audit/DiagnosticReport.php(13): AIVisiory\\Audit\\HtmlAudit::run()\n#1 /mnt/data/aiv_v329/AIVisiory/tests/diagnostic_report_v272.php(10): AIVisiory\\Audit\\DiagnosticReport::build()\n#2 /mnt/data/aiv_v329/AIVisiory/tests/diagnostic_report_v272.php(12): {closure:/mnt/data/aiv_v329/AIVisiory/tests/diagnostic_report_v272.php:10}()\n#3 {"
+    },
+    {
+      "test": "tests/disposable_mysql_guard_v228.php",
+      "status": "PASS",
+      "detail": "PASS unix guard precedes apply\nPASS windows guard precedes apply\nPASS guard validates live database\nPASS guard requires consent\nPASS guard requires MySQL\nPASS guard fails closed"
+    },
+    {
+      "test": "tests/fix_comparison_details_v214.php",
+      "status": "PASS",
+      "detail": "PASS detailed comparison and missing-check integrity"
+    },
+    {
+      "test": "tests/fix_verification_edge_cases_v201.php",
+      "status": "PASS",
+      "detail": "PASS new/removed check semantics and independent verification"
+    },
+    {
+      "test": "tests/fix_verification_integrity_v197.php",
+      "status": "PASS",
+      "detail": "PASS strict URL/date identity and consistent 64-character check IDs"
+    },
+    {
+      "test": "tests/fix_verification_v193.php",
+      "status": "PASS",
+      "detail": "PASS fix verification chronology and missing checks"
+    },
+    {
+      "test": "tests/google_binding_race_v87.php",
+      "status": "PASS",
+      "detail": "v87 binding/revocation static guards: OK"
+    },
+    {
+      "test": "tests/google_link_v65.php",
+      "status": "PASS",
+      "detail": "google_link_v65 OK"
+    },
+    {
+      "test": "tests/google_membership_lock_v88.php",
+      "status": "PASS",
+      "detail": "Google membership transaction lock contract: PASS (static only)"
+    },
+    {
+      "test": "tests/google_metrics_revocation_v89.php",
+      "status": "PASS",
+      "detail": "v89 Google metrics revocation guards and metrics unit tests: OK"
+    },
+    {
+      "test": "tests/google_metrics_v63.php",
+      "status": "PASS",
+      "detail": "Google metrics v63 tests passed"
+    },
+    {
+      "test": "tests/google_oauth_hardening_v86.php",
+      "status": "PASS",
+      "detail": "Google OAuth v86 checks passed"
+    },
+    {
+      "test": "tests/google_oauth_v62.php",
+      "status": "PASS",
+      "detail": "google_oauth_v62 OK"
+    },
+    {
+      "test": "tests/google_refresh_race_v90.php",
+      "status": "PASS",
+      "detail": "v90 optimistic refresh fencing guards: OK"
+    },
+    {
+      "test": "tests/google_refresh_rotation_v91.php",
+      "status": "PASS",
+      "detail": "PASS: refresh rotation is persisted\nPASS: CAS checks original refresh token\nPASS: no rotation preserves existing token\nPASS: successful CAS rechecks authorization\nPASS: revocation is checked after CAS"
+    },
+    {
+      "test": "tests/google_signin_v64.php",
+      "status": "PASS",
+      "detail": "google_signin_v64 PASS"
+    },
+    {
+      "test": "tests/google_unlink_v66.php",
+      "status": "PASS",
+      "detail": "google_unlink_v66 OK"
+    },
+    {
+      "test": "tests/groq_contract_hardening_v146.php",
+      "status": "PASS",
+      "detail": "v146 contract hardening: 9 unsafe mutations rejected"
+    },
+    {
+      "test": "tests/groq_contract_v134.php",
+      "status": "PASS",
+      "detail": "Groq contract v134 passed"
+    },
+    {
+      "test": "tests/groq_execution_gate_v136.php",
+      "status": "PASS",
+      "detail": "Groq execution gate v136 passed"
+    },
+    {
+      "test": "tests/groq_fixture_review_v135.php",
+      "status": "PASS",
+      "detail": "Groq fixture review v135 passed"
+    },
+    {
+      "test": "tests/groq_live_smoke_contract_v173.php",
+      "status": "PASS",
+      "detail": "PASS: isolated Groq live smoke contract"
+    },
+    {
+      "test": "tests/groq_safe_execution_v142.php",
+      "status": "PASS",
+      "detail": "PASS: Groq remains fail-closed; no live provider or customer charge authorized"
+    },
+    {
+      "test": "tests/groq_service_integration_v141.php",
+      "status": "PASS",
+      "detail": "Groq service integration: 9/9 offline pipelines pass; live execution disabled"
+    },
+    {
+      "test": "tests/groq_service_matrix_v138.php",
+      "status": "PASS",
+      "detail": "Groq service matrix: 9 offline fixtures PASS; live API NOT TESTED"
+    },
+    {
+      "test": "tests/groq_transport_boundary_v139.php",
+      "status": "PASS",
+      "detail": "Groq transport boundary v139 passed"
+    },
+    {
+      "test": "tests/growth_action_plan_v94.php",
+      "status": "PASS",
+      "detail": "growth action plan v94: OK"
+    },
+    {
+      "test": "tests/growth_dashboard_v97.php",
+      "status": "PASS",
+      "detail": "growth dashboard v97: OK"
+    },
+    {
+      "test": "tests/growth_impact_review_v95.php",
+      "status": "PASS",
+      "detail": "growth impact review v95: OK"
+    },
+    {
+      "test": "tests/growth_impact_ui_v99.php",
+      "status": "PASS",
+      "detail": "Growth impact UI integration static checks OK"
+    },
+    {
+      "test": "tests/growth_live_impact_v98.php",
+      "status": "PASS",
+      "detail": "growth live impact v98: OK"
+    },
+    {
+      "test": "tests/growth_opportunities_v92.php",
+      "status": "PASS",
+      "detail": "Growth opportunity tests passed"
+    },
+    {
+      "test": "tests/growth_tracker_v96.php",
+      "status": "PASS",
+      "detail": "growth tracker v96: OK"
+    },
+    {
+      "test": "tests/growth_trusted_save_v107.php",
+      "status": "PASS",
+      "detail": "growth trusted save v107: OK"
+    },
+    {
+      "test": "tests/gsc_opportunity_service_v93.php",
+      "status": "PASS",
+      "detail": "GSC opportunity service tests passed"
+    },
+    {
+      "test": "tests/history_error_disclosure_v262.php",
+      "status": "PASS",
+      "detail": "PASS: history error response disclosure contract"
+    },
+    {
+      "test": "tests/html_audit_v157.php",
+      "status": "FAIL",
+      "detail": "SKIP: DOM and mbstring required"
+    },
+    {
+      "test": "tests/html_css_parser_v256.php",
+      "status": "PASS",
+      "detail": "PASS: 9 real PHP CSS visibility parsing cases"
+    },
+    {
+      "test": "tests/html_css_visibility_v256.php",
+      "status": "FAIL",
+      "detail": "SKIP: PHP DOM required for CSS visibility regression"
+    },
+    {
+      "test": "tests/html_dom_iteration_v251.php",
+      "status": "SKIP",
+      "detail": "SKIP: DOM extension required for HTML mutation test"
+    },
+    {
+      "test": "tests/html_jsonld_mime_v253.php",
+      "status": "SKIP",
+      "detail": "SKIP: PHP DOM required for JSON-LD MIME functional test"
+    },
+    {
+      "test": "tests/html_jsonld_visibility_v252.php",
+      "status": "SKIP",
+      "detail": "SKIP: ext-dom unavailable for JSON-LD and CSS visibility functional test"
+    },
+    {
+      "test": "tests/html_resource_hints_v288.php",
+      "status": "FAIL",
+      "detail": "BLOCKED: PHP DOM extension unavailable"
+    },
+    {
+      "test": "tests/html_signals_scope_v161.php",
+      "status": "FAIL",
+      "detail": "SKIP: DOM extension missing"
+    },
+    {
+      "test": "tests/html_signals_v152.php",
+      "status": "FAIL",
+      "detail": "SKIP: DOM extension missing"
+    },
+    {
+      "test": "tests/html_word_boundaries_v268.php",
+      "status": "FAIL",
+      "detail": "SKIP: DOM extension required"
+    },
+    {
+      "test": "tests/http_evidence_v272.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/aiv_v329/AIVisiory/src/Audit/HtmlAudit.php:12\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/src/Audit/DiagnosticReport.php(13): AIVisiory\\Audit\\HtmlAudit::run()\n#1 /mnt/data/aiv_v329/AIVisiory/tests/http_evidence_v272.php(21): AIVisiory\\Audit\\DiagnosticReport::build()\n#2 {main}\n  thrown in /mnt/data/aiv_v329/AIVisiory/src/Audit/HtmlAudit.php on line 12"
+    },
+    {
+      "test": "tests/impact_trends_v191.php",
+      "status": "PASS",
+      "detail": "PASS: selectable comparable windows, dates, daily trends, organic filtering, no empty observations"
+    },
+    {
+      "test": "tests/integration_contract.php",
+      "status": "PASS",
+      "detail": "PASS endpoint loads\nPASS URL policy loads\nPASS URL rejected http://127.0.0.1\nPASS URL rejected http://localhost\nPASS URL rejected file:///etc/passwd\nPASS URL rejected http://user:pass@example.com\nPASS public domain allowed\nPASS auth fail closed\nPASS migration table tenants\nPASS migration table users\nPASS migration table projects\nPASS migration table project_memberships\nPASS migration table project_urls\nPASS migration table impact_daily_metrics"
+    },
+    {
+      "test": "tests/integration_gate_v175.php",
+      "status": "PASS",
+      "detail": "PASS integration gate correctly distinguishes readiness from a real test"
+    },
+    {
+      "test": "tests/integration_readiness_v147.php",
+      "status": "PASS",
+      "detail": "PASS 11 offline integration readiness checks"
+    },
+    {
+      "test": "tests/keyword_cluster_v283.php",
+      "status": "PASS",
+      "detail": "PASS keyword deterministic clustering"
+    },
+    {
+      "test": "tests/launch_gate_v116.php",
+      "status": "PASS",
+      "detail": "PASS launch gate read-only and fail-closed"
+    },
+    {
+      "test": "tests/launch_readiness_v168.php",
+      "status": "PASS",
+      "detail": "PASS launch readiness fail-closed, 35 services, evidence gates"
+    },
+    {
+      "test": "tests/local_additional_v240.php",
+      "status": "PASS",
+      "detail": "PASS 8 local additional assertions"
+    },
+    {
+      "test": "tests/local_adversarial_v237.php",
+      "status": "PASS",
+      "detail": "PASS 86 adversarial validation checks (DOM positive execution blocked)"
+    },
+    {
+      "test": "tests/local_api_content_type_v261.php",
+      "status": "PASS",
+      "detail": "PASS: 14 JSON media type assertions"
+    },
+    {
+      "test": "tests/local_contract_security_v236.php",
+      "status": "PASS",
+      "detail": "{\n    \"status\": \"PASS\",\n    \"passed\": 65,\n    \"failed\": [],\n    \"dom_runtime_available\": false\n}"
+    },
+    {
+      "test": "tests/local_data_v238.php",
+      "status": "PASS",
+      "detail": "PASS 16 local data assertions"
+    },
+    {
+      "test": "tests/local_execution_v232.php",
+      "status": "SKIP",
+      "detail": "SKIP: PHP DOM extension unavailable; runtime processing not verified"
+    },
+    {
+      "test": "tests/local_gsc_v239.php",
+      "status": "PASS",
+      "detail": "PASS 6 local GSC assertions"
+    },
+    {
+      "test": "tests/local_hardening_v234.php",
+      "status": "PASS",
+      "detail": "PASS 7 local hardening assertions"
+    },
+    {
+      "test": "tests/local_html_positive_v249.php",
+      "status": "SKIP",
+      "detail": "SKIP: ext-dom unavailable; positive HTML assertions must run on XAMPP with DOM enabled"
+    },
+    {
+      "test": "tests/local_operational_v241.php",
+      "status": "PASS",
+      "detail": "PASS 9 operational assertions"
+    },
+    {
+      "test": "tests/local_page_bundle_v257.php",
+      "status": "SKIP",
+      "detail": "PASS 1 (DOM-dependent assertions SKIP)"
+    },
+    {
+      "test": "tests/local_report_view_v270.php",
+      "status": "FAIL",
+      "detail": "SKIP: DOM required"
+    },
+    {
+      "test": "tests/local_security_v233.php",
+      "status": "PASS",
+      "detail": "PASS 5 local security assertions"
+    },
+    {
+      "test": "tests/local_security_v242.php",
+      "status": "PASS",
+      "detail": "PASS 5 URL and topic security checks"
+    },
+    {
+      "test": "tests/migration_cli_v124.php",
+      "status": "PASS",
+      "detail": "migration_cli_v124 OK"
+    },
+    {
+      "test": "tests/mysql_integration_smoke_contract_v177.php",
+      "status": "PASS",
+      "detail": "PASS MySQL-only integration smoke contract and safe missing-credentials gate"
+    },
+    {
+      "test": "tests/mysql_migration_vendor_guard_v178.php",
+      "status": "PASS",
+      "detail": "PASS migration uses shared MySQL/MariaDB version compatibility policy"
+    },
+    {
+      "test": "tests/mysql_only_gate_v176.php",
+      "status": "PASS",
+      "detail": "PASS MySQL integration image and compatible server check"
+    },
+    {
+      "test": "tests/mysql_runtime_policy_v179.php",
+      "status": "PASS",
+      "detail": "PASS runtime MySQL vendor policy: 13 cases; enforced on Db::connect"
+    },
+    {
+      "test": "tests/navigation_contract_v125.php",
+      "status": "PASS",
+      "detail": "navigation_contract_v125 OK"
+    },
+    {
+      "test": "tests/offline_acceptance_v235.php",
+      "status": "PASS",
+      "detail": "{\n    \"status\": \"PARTIAL\",\n    \"assertions_passed\": 158,\n    \"failed\": [],\n    \"blocked\": [\n        \"14 real HTML execution paths: PHP ext-dom unavailable\"\n    ],\n    \"service_count\": 35,\n    \"real_external_api_calls\": 0,\n    \"real_mysql_calls\": 0\n}"
+    },
+    {
+      "test": "tests/offline_adversarial_v225.php",
+      "status": "PASS",
+      "detail": "PASS reservation new operation\nPASS reservation transaction committed\nPASS wallet and idempotency reads locked\nPASS single reserve ledger event\nPASS same-key replay recognized\nPASS replay makes no financial writes\nPASS changed quote rejected on same key\nPASS conflicting replay rolls back\nPASS injected write failure propagates\nPASS write failure rolls back transaction\nPASS missing wallet fails closed\nPASS missing wallet rollback\nPASS running operation cannot cancel\nPASS running cancellation rolls"
+    },
+    {
+      "test": "tests/offline_audit_v126.php",
+      "status": "PASS",
+      "detail": "PASS offline audit v126: assets, unique clean routes, 35 services, 18 sequential migrations, launch gate"
+    },
+    {
+      "test": "tests/offline_audit_v127.php",
+      "status": "PASS",
+      "detail": "PASS offline audit v127"
+    },
+    {
+      "test": "tests/offline_data_matrix_v243.php",
+      "status": "PASS",
+      "detail": "PASS 27 offline data matrix assertions"
+    },
+    {
+      "test": "tests/offline_edge_cases_v245.php",
+      "status": "PASS",
+      "detail": "PASS 10 offline edge assertions"
+    },
+    {
+      "test": "tests/offline_four_gates_v224.php",
+      "status": "PASS",
+      "detail": "PASS tenant missing denied\nPASS string identity denied\nPASS invalid tenant denied\nPASS typed tenant identity accepted\nPASS invalid project denied without query\nPASS invalid URL denied without query\nPASS project member authorized for own tenant\nPASS cross tenant project access denied\nPASS other user project access denied\nPASS authorization query tenant scoped\nPASS reserve conserves cents\nPASS settlement conserves cents\nPASS overspend rejected\nPASS overcharge rejected\nPASS closed cannot restart\nPA"
+    },
+    {
+      "test": "tests/offline_preflight_v246.php",
+      "status": "PASS",
+      "detail": "PASS offline_preflight_v246 checks=11"
+    },
+    {
+      "test": "tests/offline_readiness_v244.php",
+      "status": "PASS",
+      "detail": "PASS 48 offline coverage assertions; no unimplemented service claims local execution"
+    },
+    {
+      "test": "tests/organic_impact_v190.php",
+      "status": "PASS",
+      "detail": "PASS organic page-scoped GA4 filtering and impact UI contract"
+    },
+    {
+      "test": "tests/page_analyzer_v70.php",
+      "status": "SKIP",
+      "detail": "SKIP: DOM/mbstring missing"
+    },
+    {
+      "test": "tests/page_check_diff_hardening_v202.php",
+      "status": "PASS",
+      "detail": "PASS diff URL isolation and evidence types"
+    },
+    {
+      "test": "tests/page_check_history_membership_v229.php",
+      "status": "PASS",
+      "detail": "PASS INNER JOIN project_memberships pm\nPASS pm.revoked_at IS NULL\nPASS tm.revoked_at IS NULL\nPASS pm.project_id=pu.project_id\nPASS pm.user_id=:member_project\nPASS 'member_project'=>\nPASS pu.project_id=:project_check\nPASS pu.tenant_id=:tenant_check\nPASS source-level membership gate (requires real MySQL E2E)"
+    },
+    {
+      "test": "tests/page_google_metrics_wiring_v189.php",
+      "status": "PASS",
+      "detail": "PARTIAL: pdo_sqlite unavailable; static contracts verified"
+    },
+    {
+      "test": "tests/page_metrics_scope_v188.php",
+      "status": "PASS",
+      "detail": "PASS page-specific GSC/GA4 request contracts"
+    },
+    {
+      "test": "tests/page_presenter_regression_v159.php",
+      "status": "PASS",
+      "detail": "PASS: priorities, actionable recommendation, duplicate check and source validation"
+    },
+    {
+      "test": "tests/page_report_dedup_v163.php",
+      "status": "PASS",
+      "detail": "PASS: findings deduplicated and independent signals preserved"
+    },
+    {
+      "test": "tests/page_report_integrity_v169.php",
+      "status": "PASS",
+      "detail": "PASS: valid report + 8 invalid reports rejected"
+    },
+    {
+      "test": "tests/page_report_integrity_v170.php",
+      "status": "PASS",
+      "detail": "PASS: 5 disallowed report URL forms rejected"
+    },
+    {
+      "test": "tests/page_report_pipeline_v153.php",
+      "status": "FAIL",
+      "detail": "SKIP: DOM/mbstring missing"
+    },
+    {
+      "test": "tests/page_report_presenter_v156.php",
+      "status": "PASS",
+      "detail": "PASS: 12 assertions for prioritized actionable findings, noindex, invalid JSON-LD, duplicate and provenance guards"
+    },
+    {
+      "test": "tests/page_report_ui_v158.php",
+      "status": "PASS",
+      "detail": "PASS: report UI wiring and scoped retrieval static checks"
+    },
+    {
+      "test": "tests/page_semantics_v164.php",
+      "status": "SKIP",
+      "detail": "PASS: report validation and alt semantics; DOM execution SKIPPED (extensions unavailable)"
+    },
+    {
+      "test": "tests/page_set_v275.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught Error: Class \"DOMDocument\" not found in /mnt/data/aiv_v329/AIVisiory/src/PageSet/PageFeatures.php:11\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/src/PageSet/PageSetReport.php(12): AIVisiory\\PageSet\\PageFeatures::extract()\n#1 /mnt/data/aiv_v329/AIVisiory/tests/page_set_v275.php(12): AIVisiory\\PageSet\\PageSetReport::analyze()\n#2 {main}\n  thrown in /mnt/data/aiv_v329/AIVisiory/src/PageSet/PageFeatures.php on line 11"
+    },
+    {
+      "test": "tests/pagespeed_evidence_v281.php",
+      "status": "PASS",
+      "detail": "PASS performance evidence boundaries and validation"
+    },
+    {
+      "test": "tests/pagespeed_lab_v282.php",
+      "status": "PASS",
+      "detail": "PASS pagespeed lab score bands and invalid inputs"
+    },
+    {
+      "test": "tests/platform_auth_v117.php",
+      "status": "PASS",
+      "detail": "platform auth v117 OK"
+    },
+    {
+      "test": "tests/platform_price_drafts_v123.php",
+      "status": "PASS",
+      "detail": "PriceDrafts offline tests passed"
+    },
+    {
+      "test": "tests/platform_provider_vault_v122.php",
+      "status": "PASS",
+      "detail": "ProviderVault offline tests passed"
+    },
+    {
+      "test": "tests/pricing_boundary_autonomous.php",
+      "status": "PASS",
+      "detail": "PASS 14 autonomous finance boundary assertions"
+    },
+    {
+      "test": "tests/pricing_rounding_v271.php",
+      "status": "PASS",
+      "detail": "PASS 97 pricing grids: rounded fees, >=70% margin, minimal valid cents and overflow rejection"
+    },
+    {
+      "test": "tests/project_creation_v58.php",
+      "status": "PASS",
+      "detail": "Project creation v58: PASS"
+    },
+    {
+      "test": "tests/project_effectiveness_contract_v221.php",
+      "status": "PASS",
+      "detail": "PASS project_effectiveness_contract_v221"
+    },
+    {
+      "test": "tests/project_effectiveness_v217.php",
+      "status": "PASS",
+      "detail": "PASS project_effectiveness_v217"
+    },
+    {
+      "test": "tests/prompt_boundaries_v271.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught RuntimeException: PHP_DOM_EXTENSION_REQUIRED in /mnt/data/aiv_v329/AIVisiory/src/Services/LocalPageAnalyzer.php:31\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/tests/prompt_boundaries_v271.php(14): AIVisiory\\Services\\LocalPageAnalyzer::run()\n#1 {main}\n  thrown in /mnt/data/aiv_v329/AIVisiory/src/Services/LocalPageAnalyzer.php on line 31"
+    },
+    {
+      "test": "tests/provider_connection_result_v132.php",
+      "status": "PASS",
+      "detail": "Provider HTTP classification v132 passed"
+    },
+    {
+      "test": "tests/provider_diagnostic_invalidation_v131.php",
+      "status": "PASS",
+      "detail": "Provider diagnostics invalidation v131 passed"
+    },
+    {
+      "test": "tests/provider_diagnostics_v130.php",
+      "status": "PASS",
+      "detail": "Provider diagnostics v130 passed"
+    },
+    {
+      "test": "tests/provider_live_probe_v133.php",
+      "status": "PASS",
+      "detail": "Provider live probe v133 passed"
+    },
+    {
+      "test": "tests/provider_profile_hardening_v129.php",
+      "status": "PASS",
+      "detail": "provider_profile_hardening_v129 OK"
+    },
+    {
+      "test": "tests/provider_profiles_v128.php",
+      "status": "PASS",
+      "detail": "Provider profiles offline tests passed"
+    },
+    {
+      "test": "tests/provider_protocol_contracts_v150.php",
+      "status": "PASS",
+      "detail": "PASS 56 offline protocol checks across 7 provider APIs"
+    },
+    {
+      "test": "tests/provider_response_normalizer_v155.php",
+      "status": "PASS",
+      "detail": "PASS 15 provider response and retry regression checks"
+    },
+    {
+      "test": "tests/public_documentroot_routes_v120.php",
+      "status": "PASS",
+      "detail": "v120 public DocumentRoot route parity OK: 53 routes"
+    },
+    {
+      "test": "tests/recommendation_timeline_v216.php",
+      "status": "PASS",
+      "detail": "PASS recommendation_timeline_v216"
+    },
+    {
+      "test": "tests/regression_runner_contract_v171.php",
+      "status": "SKIP",
+      "detail": "PASS: regression runner recognizes legacy SKIP and partial coverage"
+    },
+    {
+      "test": "tests/regression_runner_status_v172.php",
+      "status": "SKIP",
+      "detail": "PASS: runner differentiates PASS, PARTIAL, SKIP, FAIL and TIMEOUT"
+    },
+    {
+      "test": "tests/related_articles_v54.php",
+      "status": "PASS",
+      "detail": "PASS related articles rendering, locale, safety and breakpoints"
+    },
+    {
+      "test": "tests/robots_consistency_v166.php",
+      "status": "SKIP",
+      "detail": "PASS robots parser shared and pipeline guard; DOM integration SKIPPED"
+    },
+    {
+      "test": "tests/robots_meta_policy_v165.php",
+      "status": "PASS",
+      "detail": "PASS 11 robots meta policy and report integration checks"
+    },
+    {
+      "test": "tests/route_alignment_v43.php",
+      "status": "PASS",
+      "detail": "PASS: 48 localized service URLs; unknown routes rejected; admin/customer boundaries retained"
+    },
+    {
+      "test": "tests/routing_v29.php",
+      "status": "PASS",
+      "detail": "PASS route registry loaded\nPASS RU home\nPASS UA features\nPASS EN blog query\nPASS login available to guests\nPASS unsupported locale rejected\nPASS unknown route rejected\nPASS base path isolation\nPASS encoded slash rejected\nPASS double slash rejected\nPASS admin routes present\nPASS admin blocked for ordinary user admin\nPASS admin allowed for operator admin\nPASS admin blocked for ordinary user admin_users\nPASS admin allowed for operator admin_users\nPASS admin blocked for ordinary user admin_projects\n"
+    },
+    {
+      "test": "tests/runtime_preflight_v154.php",
+      "status": "PASS",
+      "detail": "PASS: runtime preflight correctly reports capabilities and exit status"
+    },
+    {
+      "test": "tests/safe_fetch_proxy_guard_v167.php",
+      "status": "SKIP",
+      "detail": "PASS proxy bypass prevention, pinned DNS, TLS, redirects, URL and private IP guards (static/offline; live cURL SKIPPED)"
+    },
+    {
+      "test": "tests/security_v27.php",
+      "status": "PASS",
+      "detail": "PASS: 9 security checks (no database)"
+    },
+    {
+      "test": "tests/sensitive_action_guard_v67.php",
+      "status": "PASS",
+      "detail": "sensitive_action_guard_v67 OK"
+    },
+    {
+      "test": "tests/seo_audit_v80.php",
+      "status": "PASS",
+      "detail": "seo_audit_v80 OK (static contract)"
+    },
+    {
+      "test": "tests/seo_batch_ui_v79.php",
+      "status": "PASS",
+      "detail": "seo_batch_ui_v79 OK (static contract only)"
+    },
+    {
+      "test": "tests/seo_batch_v78.php",
+      "status": "PASS",
+      "detail": "seo_batch_v78 OK (static contracts; MySQL not tested)"
+    },
+    {
+      "test": "tests/seo_diff_v73.php",
+      "status": "PASS",
+      "detail": "seo_diff_v73: OK"
+    },
+    {
+      "test": "tests/seo_history_v72.php",
+      "status": "PASS",
+      "detail": "seo_history_v72 OK (static contract; MySQL integration not tested)"
+    },
+    {
+      "test": "tests/seo_input_preconditions_v162.php",
+      "status": "PASS",
+      "detail": "PASS: 4 input/runtime precondition checks"
+    },
+    {
+      "test": "tests/seo_limits_v75.php",
+      "status": "PASS",
+      "detail": "seo_limits_v75 OK"
+    },
+    {
+      "test": "tests/seo_outcome_report_v187.php",
+      "status": "PASS",
+      "detail": "PASS SEO outcome: verified technical fixes + observed metrics + no fabricated uplift"
+    },
+    {
+      "test": "tests/seo_outcome_view_v187.php",
+      "status": "PASS",
+      "detail": "PASS localized safe SEO outcome view"
+    },
+    {
+      "test": "tests/seo_preview_v71.php",
+      "status": "PASS",
+      "detail": "SEO preview contract OK"
+    },
+    {
+      "test": "tests/seo_queue_access_v85.php",
+      "status": "PASS",
+      "detail": "seo_queue_access_v85 static contract OK"
+    },
+    {
+      "test": "tests/seo_queue_atomic_v84.php",
+      "status": "PASS",
+      "detail": "seo_queue_atomic_v84 static contract OK"
+    },
+    {
+      "test": "tests/seo_queue_reliability_v77.php",
+      "status": "PASS",
+      "detail": "seo_queue_reliability_v77 OK (unit/static; no MySQL concurrency test)"
+    },
+    {
+      "test": "tests/seo_queue_v76.php",
+      "status": "PASS",
+      "detail": "SEO queue contract OK"
+    },
+    {
+      "test": "tests/seo_reports_navigation_v186.php",
+      "status": "PASS",
+      "detail": "SEO report navigation and security contracts passed"
+    },
+    {
+      "test": "tests/seo_runtime_gate_v160.php",
+      "status": "PASS",
+      "detail": "PASS: readiness matrix and pre-rate-limit gate ordering"
+    },
+    {
+      "test": "tests/seo_score_v74.php",
+      "status": "PASS",
+      "detail": "seo_score_v74 OK"
+    },
+    {
+      "test": "tests/seo_worker_preflight_v161.php",
+      "status": "PASS",
+      "detail": "PASS: worker refuses to claim jobs when PHP extensions are missing"
+    },
+    {
+      "test": "tests/seo_workspace_csp_v223.php",
+      "status": "PASS",
+      "detail": "PASS seo_workspace_csp_v223\\n"
+    },
+    {
+      "test": "tests/service_contract_validator_v149.php",
+      "status": "PASS",
+      "detail": "{\n    \"status\": \"PASS\",\n    \"contracts\": 35,\n    \"checks\": 175,\n    \"live_api_calls\": 0,\n    \"customer_charges\": 0\n}"
+    },
+    {
+      "test": "tests/service_inventory_v151.php",
+      "status": "PASS",
+      "detail": "PASS 35/35 registry and evidence references; zero unsupported readiness claims"
+    },
+    {
+      "test": "tests/service_semantics_v278.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught RuntimeException: PHP_DOM_EXTENSION_REQUIRED in /mnt/data/aiv_v329/AIVisiory/src/Services/LocalPageAnalyzer.php:31\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/src/Services/LocalPageBundle.php(11): AIVisiory\\Services\\LocalPageAnalyzer::run()\n#1 /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Executor.php(13): AIVisiory\\Services\\LocalPageBundle::run()\n#2 /mnt/data/aiv_v329/AIVisiory/tests/service_semantics_v278.php(9): AIVisiory\\ServiceWorkbench\\Executor::run()\n#3 {ma"
+    },
+    {
+      "test": "tests/service_workbench_v276.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught RuntimeException: PHP_DOM_EXTENSION_REQUIRED in /mnt/data/aiv_v329/AIVisiory/src/Services/LocalPageAnalyzer.php:31\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/src/Services/LocalPageBundle.php(11): AIVisiory\\Services\\LocalPageAnalyzer::run()\n#1 /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Executor.php(13): AIVisiory\\Services\\LocalPageBundle::run()\n#2 /mnt/data/aiv_v329/AIVisiory/tests/service_workbench_v276.php(8): AIVisiory\\ServiceWorkbench\\Executor::run()\n#3 {ma"
+    },
+    {
+      "test": "tests/session_expiry_http_status_v262.php",
+      "status": "PASS",
+      "detail": "PASS: 10 session/status assertions"
+    },
+    {
+      "test": "tests/sql_migration_splitter_v199.php",
+      "status": "PASS",
+      "detail": "PASS: parsed 28 migration files, 56 statements; malformed SQL rejected"
+    },
+    {
+      "test": "tests/test_action_report_freshness_v302.php",
+      "status": "PASS",
+      "detail": "PASS: stale report updates rejected"
+    },
+    {
+      "test": "tests/test_analytics_evidence_v293.php",
+      "status": "FAIL",
+      "detail": "PHP Fatal error:  Uncaught Error: Call to undefined function AIVisiory\\ServiceWorkbench\\mb_strtolower() in /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Input.php:15\nStack trace:\n#0 /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Analytics.php(10): AIVisiory\\ServiceWorkbench\\Input::key()\n#1 /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Analytics.php(17): AIVisiory\\ServiceWorkbench\\Analytics::gsc()\n#2 /mnt/data/aiv_v329/AIVisiory/src/ServiceWorkbench/Analyses.php(18): AIVisiory\\ServiceW"
+    },
+    {
+      "test": "tests/test_blog.php",
+      "status": "PASS",
+      "detail": "PASS 9 blog checks"
+    },
+    {
+      "test": "tests/test_bound_offline_fixtures_v327.php",
+      "status": "PASS",
+      "detail": "PASS bound fixture tests: 16 assertions"
+    },
+    {
+      "test": "tests/test_canonical_factor_catalog_v313.php",
+      "status": "PASS",
+      "detail": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks"
+    },
+    {
+      "test": "tests/test_content_v34.php",
+      "status": "PASS",
+      "detail": "PASS 75 localized page variants"
+    },
+    {
+      "test": "tests/test_conversion_metrics_v284.php",
+      "status": "PASS",
+      "detail": "PASS conversion metrics v284"
+    },
+    {
+      "test": "tests/test_ctr_interval_v285.php",
+      "status": "PASS",
+      "detail": "CTR interval tests PASS"
+    },
+    {
+      "test": "tests/test_factor_coverage_summary_v324.php",
+      "status": "PASS",
+      "detail": "PASS factor coverage summary v324"
+    },
+    {
+      "test": "tests/test_factor_evidence_contract_v323.php",
+      "status": "PASS",
+      "detail": "FACTOR_EVIDENCE_CONTRACT_V323 PASS"
+    },
+    {
+      "test": "tests/test_factor_evidence_v308.php",
+      "status": "PASS",
+      "detail": "PASS factor evidence v308"
+    },
+    {
+      "test": "tests/test_factor_evidence_v309.php",
+      "status": "PASS",
+      "detail": "PASS factor evidence v309"
+    },
+    {
+      "test": "tests/test_factor_evidence_v310.php",
+      "status": "PASS",
+      "detail": "PASS v310"
+    },
+    {
+      "test": "tests/test_factor_evidence_v311.php",
+      "status": "PASS",
+      "detail": "PASS factor evidence v311"
+    },
+    {
+      "test": "tests/test_factor_merge_v314.php",
+      "status": "PASS",
+      "detail": "FACTOR_MERGE_V314 PASS"
+    },
+    {
+      "test": "tests/test_factor_recommendations_v318.php",
+      "status": "PASS",
+      "detail": "PASS factor recommendations v318"
+    },
+    {
+      "test": "tests/test_factor_recommendations_v319.php",
+      "status": "PASS",
+      "detail": "PASS factor recommendations v319"
+    },
+    {
+      "test": "tests/test_factor_report_assembler_v316.php",
+      "status": "PASS",
+      "detail": "PASS factor report assembler v316"
+    },
+    {
+      "test": "tests/test_factor_source_boundary_v320.php",
+      "status": "PASS",
+      "detail": "PASS factor source boundary v320"
+    },
+    {
+      "test": "tests/test_finance_v37.php",
+      "status": "PASS",
+      "detail": "PASS cost sum\nPASS 70 percent target rounds up\nPASS profit calculated\nPASS target margin reached\nPASS rounded fees included in minimum margin-safe quote\nPASS rounded fee quote preserves target margin\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin"
+    },
+    {
+      "test": "tests/test_gateway_bound_v328.php",
+      "status": "PASS",
+      "detail": "PASS gateway bound v328: 13 checks"
+    },
+    {
+      "test": "tests/test_google_comparison_v69.php",
+      "status": "PASS",
+      "detail": "Google comparison v69 OK"
+    },
+    {
+      "test": "tests/test_google_dashboard_v68.php",
+      "status": "PASS",
+      "detail": "OK Google dashboard contract"
+    },
+    {
+      "test": "tests/test_html_action_workspace_bridge_v300.php",
+      "status": "PASS",
+      "detail": "PASS html action workspace bridge v300"
+    },
+    {
+      "test": "tests/test_html_recommendation_bridge_v295.php",
+      "status": "PASS",
+      "detail": "PASS html recommendation bridge v295"
+    },
+    {
+      "test": "tests/test_html_recommendation_bridge_v304.php",
+      "status": "PASS",
+      "detail": "PASS: expanded HTML recommendations v304"
+    },
+    {
+      "test": "tests/test_http_capture_binding_v322.php",
+      "status": "PASS",
+      "detail": "PASS HTTP capture binding v322"
+    },
+    {
+      "test": "tests/test_http_capture_pipeline_v317.php",
+      "status": "PASS",
+      "detail": "PASS HTTP_CAPTURE_PIPELINE_V317"
+    },
+    {
+      "test": "tests/test_http_factor_evidence_v314.php",
+      "status": "PASS",
+      "detail": "HTTP_FACTOR_EVIDENCE_V314 PASS"
+    },
+    {
+      "test": "tests/test_http_factor_evidence_v315.php",
+      "status": "PASS",
+      "detail": "HTTP_FACTOR_EVIDENCE_V315 PASS"
+    },
+    {
+      "test": "tests/test_internal_linking_v294.php",
+      "status": "FAIL",
+      "detail": "BLOCKED: DOM_EXTENSION_REQUIRED"
+    },
+    {
+      "test": "tests/test_local_action_progress_v298.php",
+      "status": "PASS",
+      "detail": "PASS local action progress v298"
+    },
+    {
+      "test": "tests/test_local_action_view_v297.php",
+      "status": "PASS",
+      "detail": "PASS local action view v297"
+    },
+    {
+      "test": "tests/test_public_v33.php",
+      "status": "PASS",
+      "detail": "OK: 75 localized page renders; locale and page rejection passed"
+    },
+    {
+      "test": "tests/test_recommendations_v39.php",
+      "status": "PASS",
+      "detail": "recommendations_v39: 17/17 PASS"
+    },
+    {
+      "test": "tests/test_scoped_action_workspace_v299.php",
+      "status": "PASS",
+      "detail": "PASS scoped action workspace v299"
+    },
+    {
+      "test": "tests/test_stored_factor_coverage_v325.php",
+      "status": "PASS",
+      "detail": "PASS stored factor coverage v325"
+    },
+    {
+      "test": "tests/test_stored_factor_coverage_v326.php",
+      "status": "PASS",
+      "detail": "PASS stored factor coverage v326"
+    },
+    {
+      "test": "tests/test_stored_report_action_bridge_v301.php",
+      "status": "PASS",
+      "detail": "PASS: stored report action bridge v301"
+    },
+    {
+      "test": "tests/test_unified_recommendation_view_v296.php",
+      "status": "PASS",
+      "detail": "PASS unified recommendation view v296"
+    },
+    {
+      "test": "tests/test_wallet_v38.php",
+      "status": "PASS",
+      "detail": "wallet_v38: 17/17 PASS"
+    },
+    {
+      "test": "tests/test_workspace_action_overview_v305.php",
+      "status": "PASS",
+      "detail": "PASS workspace action overview v305"
+    },
+    {
+      "test": "tests/test_workspace_report_resilience_v306.php",
+      "status": "PASS",
+      "detail": "PASS workspace report resilience v306"
+    },
+    {
+      "test": "tests/url_file_parser_v60.php",
+      "status": "PASS",
+      "detail": "XLSX runtime test skipped: install PHP zip and SimpleXML extensions.\nOK: TXT CSV validation and XLSX capability test"
+    },
+    {
+      "test": "tests/url_intake_v59.php",
+      "status": "PASS",
+      "detail": "URL intake v59 OK"
+    },
+    {
+      "test": "tests/wallet_audit_strict_v260.php",
+      "status": "PASS",
+      "detail": "PASS: 7 strict wallet audit checks"
+    },
+    {
+      "test": "tests/wallet_integrity_hardening_v145.php",
+      "status": "PASS",
+      "detail": "PASS: 7 wallet integrity hardening fixtures"
+    },
+    {
+      "test": "tests/wallet_integrity_v144.php",
+      "status": "PASS",
+      "detail": "PASS: 5 wallet integrity fixtures"
+    },
+    {
+      "test": "tests/wallet_reservation_v137.php",
+      "status": "PASS",
+      "detail": "Wallet reservation repository v137 contract passed (no MySQL runtime)"
+    },
+    {
+      "test": "tests/wallet_settlement_v140.php",
+      "status": "PASS",
+      "detail": "Wallet settlement v140 contract passed (no MySQL runtime)"
+    },
+    {
+      "test": "tests/webroot_security_v56.php",
+      "status": "PASS",
+      "detail": "PASS: internal directories denied\nPASS: direct public directory denied\nPASS: dotfiles denied\nPASS: sql and env files denied\nPASS: no existing-file bypass\nPASS: only web assets allowed\nPASS: PHP direct access denied\nPASS: router fallback\nPASS: login routed\nPASS: blog endpoint routed"
+    }
+  ],
+  "duration_seconds": 5.55
+}

@@ -1,0 +1,17 @@
+{
+  "version": "provider-fail-closed-v503",
+  "approved_live_integrations": [],
+  "credential_presence_means_connection": false,
+  "disabled_dispatch": true,
+  "connected_state_requires": ["connection_tested=true", "authenticated=true"],
+  "states": {
+    "DISABLED": {"dispatch": false, "connected": false, "client_message": "Provider use is disabled; import evidence or wait for approval."},
+    "MISSING_CONFIGURATION": {"dispatch": false, "connected": false, "client_message": "Required settings are missing. No request was made."},
+    "CONFIGURED_NOT_TESTED": {"dispatch": false, "connected": false, "client_message": "Settings exist; connectivity, permission and quota are unverified."},
+    "AUTHENTICATED": {"dispatch": false, "connected": true, "client_message": "Authentication was confirmed; data access and paid actions remain unverified."},
+    "TIMEOUT": {"dispatch": false, "connected": false, "client_message": "Provider timed out; no successful result is recorded."},
+    "ERROR": {"dispatch": false, "connected": false, "client_message": "Provider failed; no substitute measurement is generated."}
+  },
+  "providers": ["Groq", "Claude/Anthropic", "DataForSEO", "Google OAuth/GSC/GA4", "PageSpeed API", "PayPal", "SMTP", "workers"],
+  "status": "STATIC_POLICY_NOT_RUNTIME_ACCEPTED"
+}

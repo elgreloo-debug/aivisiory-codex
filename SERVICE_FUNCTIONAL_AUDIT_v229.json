@@ -1,0 +1,812 @@
+{
+  "version": 229,
+  "method": "source-code evidence inventory; not a behavioral verification",
+  "summary": {
+    "services": 35,
+    "verified_functional_e2e": 0,
+    "no_concrete_executor_evidence": 4,
+    "missing_contracts": 0,
+    "missing_evidence_files": 0
+  },
+  "services": [
+    {
+      "id": "page_seo",
+      "title_ru": "SEO-анализ страницы",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php",
+        "src/Seo/PageScore.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php",
+        "src/Seo/PageScore.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "technical_seo",
+      "title_ru": "Технический SEO",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "metadata",
+      "title_ru": "Мета-теги и сниппеты",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "content",
+      "title_ru": "Анализ контента",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "dedicated_named_files": [
+        "tests/local_api_content_type_v261.php",
+        "tests/test_content_v34.php"
+      ],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "keyword_recommendations",
+      "title_ru": "Рекомендации по ключевым словам",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "gsc_queries",
+      "title_ru": "Текущие запросы Google",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Google/GoogleMetrics.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Google/GoogleMetrics.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "rank_tracking",
+      "title_ru": "Проверка позиций",
+      "declared_status": "planned",
+      "previous_triage": "PROTOCOL_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Platform/ProviderProtocolContracts.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_CONCRETE_EXECUTOR_EVIDENCE",
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "competitor_analysis",
+      "title_ru": "Анализ конкурентов",
+      "declared_status": "planned",
+      "previous_triage": "PROTOCOL_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Platform/ProviderProtocolContracts.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_CONCRETE_EXECUTOR_EVIDENCE",
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "content_gaps",
+      "title_ru": "Контентные пробелы",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "search_intent",
+      "title_ru": "Поисковое намерение",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "ai_page_analysis",
+      "title_ru": "AI-анализ страницы",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "geo_readiness",
+      "title_ru": "AI Visibility / GEO",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "ai_mentions",
+      "title_ru": "Мониторинг AI-упоминаний",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "pagespeed",
+      "title_ru": "PageSpeed / CWV",
+      "declared_status": "planned",
+      "previous_triage": "PROTOCOL_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Platform/ProviderProtocolContracts.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_CONCRETE_EXECUTOR_EVIDENCE",
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "mobile",
+      "title_ru": "Мобильная оптимизация",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "schema",
+      "title_ru": "Schema.org",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "images",
+      "title_ru": "Изображения",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "internal_links",
+      "title_ru": "Внутренние ссылки",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "broken_links",
+      "title_ru": "Битые ссылки и редиректы",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "indexability",
+      "title_ru": "Индексируемость",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "robots_sitemap",
+      "title_ru": "Robots и Sitemap",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "backlinks",
+      "title_ru": "Backlinks",
+      "declared_status": "planned",
+      "previous_triage": "PROTOCOL_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Platform/ProviderProtocolContracts.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_CONCRETE_EXECUTOR_EVIDENCE",
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "gsc",
+      "title_ru": "Google Search Console",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Google/GoogleMetrics.php",
+        "src/Google/GoogleConnections.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Google/GoogleMetrics.php",
+        "src/Google/GoogleConnections.php"
+      ],
+      "dedicated_named_files": [
+        "tests/local_gsc_v239.php",
+        "tests/gsc_opportunity_service_v93.php"
+      ],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "ga4",
+      "title_ru": "Google Analytics 4",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Google/GoogleMetrics.php",
+        "src/Google/GoogleConnections.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Google/GoogleMetrics.php",
+        "src/Google/GoogleConnections.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "ctr_opportunities",
+      "title_ru": "Возможности CTR",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php",
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php",
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "ranking_opportunities",
+      "title_ru": "Возможности позиций",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "conversion_opportunities",
+      "title_ru": "Трафик без результата",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "decline_detection",
+      "title_ru": "Обнаружение падений",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "growth_opportunities",
+      "title_ru": "Новые возможности роста",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "dedicated_named_files": [
+        "public/growth_opportunities.php",
+        "tests/growth_opportunities_v92.php"
+      ],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "action_plan",
+      "title_ru": "План рекомендаций",
+      "declared_status": "planned",
+      "previous_triage": "OFFLINE_PREPARATION_ONLY",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/AI/OfflineAIService.php",
+        "src/Growth/ActionPlan.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/AI/OfflineAIService.php",
+        "src/Growth/ActionPlan.php"
+      ],
+      "dedicated_named_files": [
+        "tests/growth_action_plan_v94.php",
+        "tests/action_plan_v180.php"
+      ],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "fix_verification",
+      "title_ru": "Проверка исправлений",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageCheckDiff.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageCheckDiff.php"
+      ],
+      "dedicated_named_files": [
+        "public/fix_verification.php",
+        "tests/fix_verification_edge_cases_v201.php",
+        "tests/auto_fix_verification_v196.php",
+        "tests/fix_verification_integrity_v197.php",
+        "tests/fix_verification_v193.php"
+      ],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "post_fix_impact",
+      "title_ru": "Результаты оптимизации",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Growth/LiveImpactService.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Growth/LiveImpactService.php"
+      ],
+      "dedicated_named_files": [],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "NO_SERVICE_SPECIFIC_SOURCE_OR_TEST_FILENAME",
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "history",
+      "title_ru": "История анализов",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageCheckHistory.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageCheckHistory.php"
+      ],
+      "dedicated_named_files": [
+        "public/page_check_history.php",
+        "public/assets/js/network-history.js",
+        "tests/seo_history_v72.php",
+        "tests/page_check_history_membership_v229.php",
+        "tests/history_error_disclosure_v262.php"
+      ],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title_ru": "Мониторинг и уведомления",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Seo/PageCheckLimiter.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Seo/PageCheckLimiter.php"
+      ],
+      "dedicated_named_files": [
+        "public/assets/js/monitoring.js"
+      ],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    },
+    {
+      "id": "reports",
+      "title_ru": "Отчёты и PDF",
+      "declared_status": "planned",
+      "previous_triage": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "contract_present": true,
+      "evidence_files_present": [
+        "src/Dashboard/DashboardView.php"
+      ],
+      "evidence_files_missing": [],
+      "concrete_executor_file_evidence": [
+        "src/Dashboard/DashboardView.php"
+      ],
+      "dedicated_named_files": [
+        "public/seo_reports.php",
+        "public/api/local_reports.php",
+        "tests/seo_reports_navigation_v186.php",
+        "tests/dashboard_recent_reports_v208.php"
+      ],
+      "audit_status": "NOT_FUNCTIONALLY_VERIFIED",
+      "open_gaps": [
+        "AUTHENTICATED_E2E_NOT_VERIFIED",
+        "REAL_PROVIDER_OR_DATABASE_NOT_VERIFIED",
+        "BILLING_END_TO_END_NOT_VERIFIED"
+      ]
+    }
+  ]
+}

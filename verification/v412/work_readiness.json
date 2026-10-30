@@ -1,0 +1,80 @@
+{
+  "version": "v412",
+  "scope": "offline source readiness; no database, browser, or API execution",
+  "runtime": {
+    "php": true,
+    "required_modules": [
+      "dom",
+      "mbstring",
+      "pdo",
+      "pdo_mysql"
+    ],
+    "missing_modules": [
+      "dom",
+      "mbstring",
+      "pdo_mysql"
+    ]
+  },
+  "checks": {
+    "service_batch": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "{\n    \"services\": 35,\n    \"positive_pass\": 18,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 17,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n\n"
+    },
+    "factor_evidence": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS factor measurement evidence v411\n\n"
+    },
+    "security": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS security regression v383\n\n"
+    },
+    "finance": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS finance and readability v390\n\n"
+    },
+    "tenant_isolation": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS service run user isolation static contracts\n\n"
+    },
+    "billing_policy": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS billing strict replay and scope v387\n\n"
+    },
+    "matrix": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410\n\n"
+    },
+    "registries": {
+      "status": "PASS",
+      "services": 35,
+      "factors": 349,
+      "matrix_rows": 349
+    }
+  },
+  "gates": {
+    "offline_source_gate": "PASS",
+    "integration_environment_gate": "BLOCKED",
+    "mysql_transaction_gate": "NOT_RUN",
+    "browser_e2e_gate": "NOT_RUN",
+    "external_provider_gate": "DEFERRED_BY_POLICY",
+    "paypal_sandbox_gate": "DEFERRED_BY_POLICY",
+    "all_349_factors_certified": false,
+    "all_35_services_e2e_certified": false
+  },
+  "next_steps": [
+    "Provision isolated PHP 8.x with DOM, mbstring, PDO MySQL and exact MySQL/phpMyAdmin version",
+    "Run all PHP tests and 35-service positive/negative fixtures; fix actual failures",
+    "Provision disposable MySQL database, run migrations and rollback; verify tenant isolation",
+    "Run wallet concurrent reservation/settlement/idempotency SQL tests with synthetic funds",
+    "Run browser E2E on public, customer, admin and EN/RU/UA; preserve approved V8.13 design",
+    "Trace each factor to actual signal, evidence, recommendation and test; keep unmeasured explicit",
+    "Only after development completion and approval connect sandbox/live external integrations"
+  ]
+}

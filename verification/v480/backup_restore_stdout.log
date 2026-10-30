@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/tmp/aivisiory-mysql-v480-hmw1ex8w/AIVisiory/tests/integration/backup_restore_v278.py", line 24, in <module>
+    check('restore target does not pre-exist',target.encode() not in existing)
+  File "/tmp/aivisiory-mysql-v480-hmw1ex8w/AIVisiory/tests/integration/backup_restore_v278.py", line 16, in check
+    if not ok:raise AssertionError(test)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: restore target does not pre-exist

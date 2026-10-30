@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "checks": 3,
+  "scope": "Local PHP HTTP: dynamic route dispatch/401, POST/405, malformed path/404; no DB credentials",
+  "command": "python3 tests/api_tables_http_v488.py",
+  "stdout": "PASS api tables unauthenticated HTTP checks=3\n"
+}

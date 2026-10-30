@@ -1,0 +1,47 @@
+{
+  "mysql": "8.0.46-0ubuntu0.24.04.3",
+  "results": [
+    {
+      "name": "full_mysql_gate",
+      "exit_code": 0,
+      "stdout": "migration_apply 0\nmigration_repeat 0\nmigration_status 0\nwallet_unit 0\nwallet_sql 0\nrace_setup 0\nrace_verify 0\npdo_restore 0\nwallet_http 0\nwallet_concurrency 0\nhttp_auth 0\naccount_http 0\nservice_workflow 0\n",
+      "stderr": ""
+    },
+    {
+      "name": "backup_restore_drill",
+      "exit_code": 0,
+      "stdout": "[{\"test\": \"restore target does not pre-exist\", \"status\": \"PASS\"}, {\"test\": \"canary name does not pre-exist\", \"status\": \"PASS\"}, {\"test\": \"actual transactional dump created\", \"status\": \"PASS\"}, {\"test\": \"all table row counts and canonical row hashes restored\", \"status\": \"PASS\"}, {\"test\": \"cents unicode and binary canary restored\", \"status\": \"PASS\"}, {\"test\": \"source database unchanged by restore\", \"status\": \"PASS\"}]\n",
+      "stderr": ""
+    },
+    {
+      "name": "account_upgrade_v269.py",
+      "exit_code": 0,
+      "stdout": "[{\"test\": \"existing password hash preserved\", \"status\": \"PASS\"}, {\"test\": \"existing account can log in without forced email verification\", \"status\": \"PASS\"}, {\"test\": \"existing wallet balance preserved\", \"status\": \"PASS\"}, {\"test\": \"session credentials version initialized\", \"status\": \"PASS\"}, {\"test\": \"24 migrations and repeat application\", \"status\": \"PASS\"}]\n",
+      "stderr": ""
+    },
+    {
+      "name": "local_upgrade_v270.py",
+      "exit_code": 0,
+      "stdout": "[{\"test\": \"025 applied to populated 024 and repeated safely\", \"status\": \"PASS\"}, {\"test\": \"existing password hash unchanged\", \"status\": \"PASS\"}, {\"test\": \"existing balance unchanged\", \"status\": \"PASS\"}, {\"test\": \"existing URL identity preserved\", \"status\": \"PASS\"}, {\"test\": \"first local report persisted and reopened after upgrade\", \"status\": \"PASS\"}]\n",
+      "stderr": ""
+    },
+    {
+      "name": "network_upgrade_v274.py",
+      "exit_code": 0,
+      "stdout": "[{\"test\": \"026 applied and repeat skipped\", \"status\": \"PASS\"}, {\"test\": \"existing passwords balances and local reports byte-for-byte preserved\", \"status\": \"PASS\"}, {\"test\": \"network table starts empty, no fabricated results\", \"status\": \"PASS\"}]\n",
+      "stderr": ""
+    },
+    {
+      "name": "page_set_upgrade_v275.py",
+      "exit_code": 0,
+      "stdout": "[{\"test\": \"027 applied and repeat skipped\", \"status\": \"PASS\"}, {\"test\": \"existing passwords wallets and local/network records preserved\", \"status\": \"PASS\"}, {\"test\": \"page-set table initially empty, no fabricated observations\", \"status\": \"PASS\"}]\n",
+      "stderr": ""
+    },
+    {
+      "name": "service_upgrade_v276.py",
+      "exit_code": 0,
+      "stdout": "[{\"test\": \"028 applied and repeat skipped\", \"status\": \"PASS\"}, {\"test\": \"existing passwords wallets and local/network records preserved\", \"status\": \"PASS\"}, {\"test\": \"service table initially empty, no fabricated observations\", \"status\": \"PASS\"}]\n",
+      "stderr": ""
+    }
+  ]
+}

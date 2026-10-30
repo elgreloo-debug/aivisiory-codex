@@ -1,0 +1,6 @@
+{
+  "api_auth": {"passed": 5, "total": 5, "scope": "actual unauthenticated local HTTP endpoints"},
+  "api_boundary": {"passed": 8, "total": 8, "scope": "actual unauthenticated local HTTP routes and methods"},
+  "http_security_smoke": {"passed": 3, "total": 3, "scope": "actual PHP HTTP, guest-only"},
+  "authenticated_sql_injection_probes": {"passed": 3, "total": 3, "scope": "service and page-set history query parameter widening rejected; sort allowlist rejected with actual HTTP/PDO/MySQL-compatible database"}
+}

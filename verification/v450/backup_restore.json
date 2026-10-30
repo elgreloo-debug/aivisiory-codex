@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED",
+  "scope": "Disposable MariaDB restore drill",
+  "prechecks": [
+    "restore target aivisiory_integration_restore_test absent",
+    "canary table name absent"
+  ],
+  "reason": "mariadb-dump/mysqldump executable is not present in the available runtime. The test stopped before creating the canary or target database.",
+  "source_db_changed": false,
+  "production_or_offsite_restore_certified": false
+}

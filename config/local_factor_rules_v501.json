@@ -1,0 +1,15 @@
+{
+  "version": "local-factor-rule-registry-v501-draft",
+  "acceptance": "STATIC_MAPPING_NOT_FACTOR_CERTIFICATION",
+  "rule_groups": {
+    "A": {"scope": "HTTP/page technical factors", "source_candidates": ["src/Seo/HttpFactorEvidence.php", "src/Seo/FactorEvidence.php"], "external_capture_required": true},
+    "B": {"scope": "visible content", "source_candidates": ["src/Seo/ContentEvidence.php", "src/Seo/TrustedVisibleText.php"], "local_html_possible": true},
+    "L": {"scope": "structured markup", "source_candidates": ["src/Seo/StructuredDataDiagnostics.php", "src/Seo/MarkupFactorEvidence.php"], "semantic_validation": false},
+    "I": {"scope": "image evidence", "source_candidates": ["src/Seo/HtmlSignals.php", "src/Seo/MarkupFactorEvidence.php"], "browser_render_required_for_dimensions": true},
+    "N": {"scope": "internationalization evidence", "source_candidates": ["src/Seo/InternationalSeoEvidence.php", "src/Seo/MarkupFactorEvidence.php"], "sitewide_consistency_requires_page_set": true}
+  },
+  "factor_result_states": ["PASS", "ISSUE", "NOT_MEASURED", "BLOCKED"],
+  "scoring_rule": "Only derive PASS or ISSUE when the required source and scope are present. External or cross-page requirements without evidence remain NOT_MEASURED/BLOCKED.",
+  "per_factor_rows": "verification/v500/FACTOR_349_TRACEABILITY_v500.csv",
+  "status": "0/349_E2E_CERTIFIED"
+}

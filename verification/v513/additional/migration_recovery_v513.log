@@ -1,0 +1,25 @@
+{
+    "scope": "DEMO disposable DDL semantics\/recovery drill, not a production migration certification",
+    "checks": [
+        {
+            "name": "refuse existing recovery target",
+            "status": "PASS"
+        },
+        {
+            "name": "partial DDL exists after next statement failed",
+            "status": "PASS"
+        },
+        {
+            "name": "failed migration was not marked applied",
+            "status": "PASS"
+        },
+        {
+            "name": "repaired schema and completion marker agree",
+            "status": "PASS"
+        },
+        {
+            "name": "post-recovery exact cents retained",
+            "status": "PASS"
+        }
+    ]
+}

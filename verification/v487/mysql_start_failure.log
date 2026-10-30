@@ -1,0 +1,9 @@
+2026-10-28T13:55:40.584624Z 0 [Warning] [MY-010101] [Server] Insecure configuration for --secure-file-priv: Location is accessible to all OS users. Consider choosing a different directory.
+2026-10-28T13:55:40.584672Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46-0ubuntu0.24.04.3) starting as process 2
+2026-10-28T13:55:40.589090Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-10-28T13:55:40.680465Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-10-28T13:55:40.825220Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-10-28T13:55:40.825245Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-10-28T13:55:40.828199Z 0 [ERROR] [MY-010269] [Server] Can't start server: UNIX Socket : Operation not permitted
+2026-10-28T13:55:40.828214Z 0 [ERROR] [MY-010119] [Server] Aborting
+2026-10-28T13:55:42.378659Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.0.46-0ubuntu0.24.04.3)  (Ubuntu).

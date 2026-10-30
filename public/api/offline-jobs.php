@@ -1,0 +1,87 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../../src/Security.php';
+require_once __DIR__.'/../../src/SessionGuard.php';
+require_once __DIR__.'/../../src/Db.php';
+require_once __DIR__.'/../../src/Services/MySqlOfflineJobRepository.php';
+require_once __DIR__.'/../../src/Services/OfflineJobResultStore.php';
+require_once __DIR__.'/../../src/Services/OfflineJobQueue.php';require_once __DIR__.'/../../src/Finance/MockWorkflow.php';
+use AIVisiory\Security\Security;
+use AIVisiory\Security\SessionGuard;
+use AIVisiory\Infrastructure\Db;
+use AIVisiory\Services\MySqlOfflineJobRepository as Jobs;
+Security::headers();header('Content-Type: application/json; charset=UTF-8');header('Cache-Control: no-store');
+$method=$_SERVER['REQUEST_METHOD']??'';
+if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');echo '{"error":"METHOD_NOT_ALLOWED"}';exit;}
+if((int)($_SERVER['CONTENT_LENGTH']??0)>2200000){http_response_code(413);echo '{"error":"REQUEST_TOO_LARGE"}';exit;}
+if(session_status()!==PHP_SESSION_ACTIVE)session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+try {
+ SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);
+ $request=$_GET;
+ if($method==='POST'){
+  Security::requireJsonContentType($_SERVER['CONTENT_TYPE']??null);
+  $raw=file_get_contents('php://input',false,null,0,2200001);
+  if(!is_string($raw)||strlen($raw)>2200000)throw new InvalidArgumentException('REQUEST_TOO_LARGE');
+  $request=json_decode($raw,true,32,JSON_THROW_ON_ERROR);
+  if(!is_array($request)||array_is_list($request))throw new InvalidArgumentException('INVALID_BODY');
+  Security::requireCsrf($request['csrf']??null);
+ }
+ $project=filter_var($request['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+ if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
+ $db=Db::connect();
+ if(!Security::projectAccess($db,$identity['tenant_id'],$identity['user_id'],$project))throw new RuntimeException('FORBIDDEN');
+ if($method==='POST'&&($request['action']??null)==='from_report'){
+  require_once __DIR__.'/../../src/ServiceWorkbench/JobBridge.php';
+  $report=filter_var($request['report_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+  if(!$report||!is_array($request['data']??null)||!is_string($request['lang']??null))throw new InvalidArgumentException('INVALID_REPORT_INPUT');
+  $record=\AIVisiory\ServiceWorkbench\JobBridge::prepare($db,$identity['tenant_id'],$identity['user_id'],$project,$report,$request['data'],$request['lang']);
+  echo json_encode(['job'=>$record,'billing_status'=>'NOT_BILLABLE','charged_cents'=>0],JSON_THROW_ON_ERROR);exit;
+ }
+ if($method==='GET'&&($request['action']??null)==='list'){
+  require_once __DIR__.'/../../src/Services/JobHistory.php';$page=filter_var($request['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100000]]);if(!$page||!is_string($request['status']??'all'))throw new InvalidArgumentException('INVALID_JOB_FILTER');
+  echo json_encode(\AIVisiory\Services\JobHistory::page($db,$identity['user_id'],$project,$page,$request['status']??'all')+['mock_enabled'=>\AIVisiory\Finance\MockWorkflow::enabled($db)],JSON_THROW_ON_ERROR);exit;
+ }
+ if($method==='POST'&&($request['action']??null)==='fund_mock_wallet'){
+  echo json_encode(\AIVisiory\Finance\MockWorkflow::fund($db,$identity['user_id']),JSON_THROW_ON_ERROR);exit;
+ }
+ $jobId=$request['job_id']??null;
+ if(!is_string($jobId)||!preg_match('/^[A-Za-z0-9_-]{1,64}$/D',$jobId))throw new InvalidArgumentException('INVALID_JOB_ID');
+ if($method==='GET'){$record=Jobs::read($db,$identity['user_id'],$project,$jobId);if($record===null)throw new RuntimeException('JOB_NOT_FOUND');
+  if(($request['include_result']??null)==='1' && $record['status']==='SUCCEEDED')$result=\AIVisiory\Services\OfflineJobResultStore::read($db,$identity['user_id'],$project,$jobId);}
+ else {
+  if(in_array($request['action']??null,['run_mock','review_mock'],true)){
+   session_write_close();echo json_encode(\AIVisiory\Finance\MockWorkflow::execute($db,$identity['user_id'],$project,$jobId,$request['action']==='review_mock'),JSON_THROW_ON_ERROR);exit;
+  }
+  if(($request['action']??null)==='cancel'){
+   require_once __DIR__.'/../../src/Services/OfflineJobCancellation.php';
+   echo json_encode(\AIVisiory\Services\OfflineJobCancellation::cancel($db,$identity['user_id'],$project,$jobId),JSON_THROW_ON_ERROR);exit;
+  }
+  // No client-controlled status transition: only server-owned executors may advance a job.
+  if(!in_array(($request['action']??null),['create','enqueue'],true))throw new InvalidArgumentException('INVALID_ACTION');
+  $action=$request['action'];
+  if(str_starts_with($jobId,'report-'))throw new DomainException('RESERVED_JOB_PREFIX');
+  if($action==='create' && !is_string($request['service']??null))throw new InvalidArgumentException('INVALID_ACTION');
+  $service=$request['service']??null;
+  $gatewayFile=__DIR__.'/../../src/Services/OfflineServiceGateway.php';require_once $gatewayFile;
+  $gateway=new \AIVisiory\Services\OfflineServiceGateway(__DIR__.'/../../config/services.json');
+  if($action==='create'){
+   if(!in_array($service,$gateway->ids(),true))throw new InvalidArgumentException('UNKNOWN_SERVICE');
+   $record=Jobs::create($db,$identity['user_id'],$project,\AIVisiory\Services\OfflineJobLifecycle::create($jobId,$service));
+   http_response_code(201);
+  }else{
+   if(array_key_exists('service',$request)||!is_array($request['input']??null))throw new InvalidArgumentException('INVALID_ENQUEUE');
+   $record=\AIVisiory\Services\OfflineJobQueue::enqueue($db,$identity['user_id'],$project,$jobId,$request['input']);
+  }
+ }
+ $billing=['billing_status'=>'NOT_BILLABLE','charged_cents'=>0];
+ $q=$db->prepare('SELECT o.id,w.id AS wallet_id,o.state,o.charged_cents FROM offline_job_billing_links l JOIN billable_operations o ON o.id=l.operation_id JOIN wallet_accounts w ON w.id=o.wallet_id AND w.user_id=l.user_id WHERE l.user_id=? AND l.project_id=? AND l.job_id=?');$q->execute([$identity['user_id'],$project,$jobId]);$operation=$q->fetch(PDO::FETCH_ASSOC);
+ if($operation){
+  $q=$db->prepare("SELECT COALESCE(SUM(available_delta_cents),0) FROM wallet_ledger WHERE wallet_id=? AND operation_id=? AND event_type='REFUND'");$q->execute([$operation['wallet_id'],$operation['id']]);$refunded=(int)$q->fetchColumn();
+  $q=$db->prepare("SELECT available_delta_cents AS amount_cents,created_at FROM wallet_ledger WHERE wallet_id=? AND operation_id=? AND event_type='REFUND' ORDER BY id DESC LIMIT 100");$q->execute([$operation['wallet_id'],$operation['id']]);$refunds=$q->fetchAll(PDO::FETCH_ASSOC);foreach($refunds as &$refund)$refund['amount_cents']=(int)$refund['amount_cents'];unset($refund);
+  $billing=['billing_status'=>$operation['state'],'charged_cents'=>(int)$operation['charged_cents'],'refunded_cents'=>$refunded,'net_charged_cents'=>(int)$operation['charged_cents']-$refunded,'refund_history'=>$refunds,'refund_history_limit'=>100];
+ }
+ echo json_encode(['job'=>$record,'mock_enabled'=>\AIVisiory\Finance\MockWorkflow::enabled($db)]+$billing+(isset($result)?['result'=>$result]:[]),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+}catch(LengthException $e){http_response_code(413);echo '{"error":"REQUEST_TOO_LARGE"}';}
+catch(InvalidArgumentException|JsonException $e){http_response_code($e->getMessage()==='UNSUPPORTED_CONTENT_TYPE'?415:422);echo '{"error":"INVALID_REQUEST"}';}
+catch(DomainException $e){http_response_code(409);echo '{"error":"JOB_CONFLICT"}';}
+catch(Throwable $e){$code=match($e->getMessage()){'UNAUTHENTICATED','SESSION_EXPIRED'=>401,'FORBIDDEN'=>403,'JOB_NOT_FOUND'=>404,default=>503};http_response_code($code);echo json_encode(['error'=>match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',default=>'SERVICE_UNAVAILABLE'}]);}

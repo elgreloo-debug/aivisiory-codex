@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Google/GoogleOAuth.php';
+use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Google\GoogleOAuth;
+Security::headers();header('Cache-Control: no-store');if(($_SERVER['REQUEST_METHOD']??'')!=='POST'){http_response_code(405);exit;}
+session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+try{SessionGuard::touch();$id=Security::requireIdentity($_SESSION);Security::requireCsrf($_POST['csrf']??null);$project=filter_var($_POST['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project||!Security::projectAccess(Db::connect(),$id['tenant_id'],$id['user_id'],$project))throw new RuntimeException('FORBIDDEN');$url=GoogleOAuth::begin($_SESSION,$id['tenant_id'],$id['user_id'],$project);header('Location: '.$url,true,303);exit;}
+catch(Throwable $e){error_log('Google connect: '.get_class($e));http_response_code(403);echo 'Не удалось начать подключение Google. Проверьте настройки и права доступа.';}

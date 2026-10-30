@@ -1,0 +1,31 @@
+{
+  "version": "v477",
+  "date": "2026-10-28",
+  "instruction": "Develop offline readiness now; defer tests to Codex.",
+  "tests": "NOT_RUN_BY_USER_REQUEST",
+  "php_lint": "NOT_RUN_BY_USER_REQUEST",
+  "http_browser_mysql": "NOT_RUN_BY_USER_REQUEST",
+  "external_api_calls": "NONE",
+  "oauth_flows": "NONE",
+  "paypal_sandbox_or_live": "NONE",
+  "changes": [
+    "DataForSeoAdapter request templates and response normalization for five documented operation families.",
+    "Allowlisted OfflineProviderTransport backed only by synthetic DEMO fixtures.",
+    "DataForSEO service mock path for rank_tracking, backlinks and keyword_recommendations with task echo binding.",
+    "PageSpeed fixture path bound to exact URL.",
+    "GSC/GA4 strict fixture column validation and shared metric normalizers.",
+    "Groq/Anthropic offline fixture normalizer using the existing AIResultValidator, including synthetic HTTP 429 cases.",
+    "Anthropic canonical alias support in provider request builder, preflight and model registry.",
+    "Google Search Console page-scoped query request construction and synthetic query-row normalization wired to gsc_queries service response contract.",
+    "DataForSEO AI mentions target metrics fixture path bound to exact provider task echo; explicitly reports that arbitrary prompts were not evaluated and the service contract is incomplete.",
+    "PayPal offline checkout mapper wired through the gateway using $10+ validation; validates synthetic order/capture shape and explicitly reports no wallet mutation or money movement.",
+    "Readiness metadata now separates provider fixture-only paths from AI preparation and unsupported prompt-level mentions."
+  ],
+  "acceptance": {
+    "services_total": 35,
+    "services_e2e_status": "PARTIAL_UNVERIFIED",
+    "factor_total": 349,
+    "factors_individually_e2e_certified": 0,
+    "new_code_execution_verified": false
+  }
+}

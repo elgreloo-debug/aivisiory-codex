@@ -1,0 +1,8 @@
+{
+  "dedicated_container_exit": 137,
+  "supervisor_and_child_container_stopped": true,
+  "interrupted_job_preserved_running": true,
+  "explicit_confirmed_stop_required": true,
+  "recovery": "PASS confirmed failure and fresh worker recovery",
+  "scope": "Dedicated worker container kill; shared web/MySQL and volumes preserved; not automatic safe retry or whole-host recovery"
+}

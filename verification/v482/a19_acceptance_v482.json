@@ -1,0 +1,61 @@
+{
+  "version": "v482",
+  "scope": "selected user-supplied project page snapshots; MySQL persistence and repository-level changed-snapshot recheck verified; no full-site crawl or browser acceptance",
+  "cases": [
+    {
+      "case": "A19 target has incoming link within selected sample",
+      "status": "PASS"
+    },
+    {
+      "case": "A19 zero incoming links is NEEDS_REVIEW only for selected sample",
+      "status": "PASS"
+    },
+    {
+      "case": "A19 evidence states sitewide orphan is unverified",
+      "status": "PASS"
+    },
+    {
+      "case": "A19 review appears in unified report action plan",
+      "status": "PASS"
+    },
+    {
+      "case": "A19 evidence source included in coverage summary",
+      "status": "PASS"
+    },
+    {
+      "case": "Existing graph depth and E01 integration remains valid",
+      "status": "PASS"
+    },
+    {
+      "case": "Keyword cross-page factors B26/B27 remain valid",
+      "status": "PASS"
+    },
+    {
+      "case": "A19 evidence and capture-time provenance persist through MySQL report store",
+      "status": "PASS"
+    },
+    {
+      "case": "Client view renders localized comparison scope, evidence and recommendation safely",
+      "status": "PASS"
+    },
+    {
+      "case": "Recent comparison history lists only this project user reports and supports reopening",
+      "status": "PASS"
+    },
+    {
+      "case": "Recent comparison history is localized and HTML-escaped in customer view",
+      "status": "PASS"
+    },
+    {
+      "case": "Changed link snapshot written through repository creates a new A19 NEEDS_REVIEW result",
+      "status": "PASS"
+    },
+    {
+      "case": "Same changed snapshot is idempotent and both versions appear in scoped history",
+      "status": "PASS"
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "e2e_certified": false
+}

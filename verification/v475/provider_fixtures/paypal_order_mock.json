@@ -1,0 +1,1 @@
+{"_fixture":{"status":"DEMO","provider":"paypal","live":false,"money_moved":false},"id":"ORDER-FIXTURE-001","status":"CREATED","intent":"CAPTURE","purchase_units":[{"reference_id":"fixture-topup","amount":{"currency_code":"USD","value":"10.00"}}]}

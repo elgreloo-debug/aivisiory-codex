@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/var/www/html/tests/integration/platform_admin_http_v486.py", line 54, in <module>
+    check('owner password and TOTP authenticate with rotated session',status==303 and headers.get('Location')=='/aivisiory/admin' and before!=after)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/tests/integration/platform_admin_http_v486.py", line 36, in check
+    if not ok: raise AssertionError(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: owner password and TOTP authenticate with rotated session

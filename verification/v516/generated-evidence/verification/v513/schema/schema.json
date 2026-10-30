@@ -1,0 +1,3993 @@
+{
+    "scope": "Actual clean disposable MySQL migration apply\/repeat and schema metadata",
+    "server_version": "8.4.13",
+    "server_vendor": "MySQL Community Server - GPL",
+    "pdo_driver": "mysql",
+    "pdo_client": "mysqlnd 8.3.36",
+    "migrations": 40,
+    "tables": [
+        "account_action_limits",
+        "account_mail_outbox",
+        "account_tokens",
+        "ai_registry_admin_permissions",
+        "ai_registry_proposals",
+        "ai_registry_review_events",
+        "ai_registry_review_state",
+        "billable_operations",
+        "blog_posts",
+        "demo_service_prices",
+        "google_connections",
+        "google_login_identities",
+        "google_resource_bindings",
+        "growth_actions",
+        "impact_daily_metrics",
+        "local_page_reports",
+        "login_attempts",
+        "login_events",
+        "network_analysis_runs",
+        "offline_analysis_job_inputs",
+        "offline_analysis_job_large_inputs",
+        "offline_analysis_job_results",
+        "offline_analysis_jobs",
+        "offline_job_billing_links",
+        "page_set_reports",
+        "payment_webhook_events",
+        "platform_admin_audit",
+        "platform_administrators",
+        "platform_price_draft_audit",
+        "platform_provider_audit",
+        "platform_provider_credentials",
+        "platform_provider_diagnostics",
+        "platform_provider_profile_audit",
+        "platform_provider_profiles",
+        "platform_service_price_drafts",
+        "project_comparison_reports",
+        "project_memberships",
+        "project_urls",
+        "projects",
+        "provider_catalog",
+        "provider_usage_daily",
+        "recommendation_events",
+        "recommendations",
+        "schema_migrations",
+        "seo_action_progress",
+        "seo_check_limits",
+        "seo_jobs",
+        "seo_page_checks",
+        "seo_page_link_snapshots",
+        "seo_page_text_snapshots",
+        "service_alerts",
+        "service_monitor_rules",
+        "service_price_versions",
+        "service_runs",
+        "support_ticket_messages",
+        "support_tickets",
+        "tenant_memberships",
+        "tenants",
+        "user_notifications",
+        "user_preferences",
+        "users",
+        "wallet_accounts",
+        "wallet_ledger",
+        "wallet_reconciliation_audit",
+        "wallet_topups"
+    ],
+    "constraints": [
+        {
+            "TABLE_NAME": "account_action_limits",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "account_mail_outbox",
+            "CONSTRAINT_NAME": "account_mail_outbox_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "account_mail_outbox",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "CONSTRAINT_NAME": "account_tokens_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "CONSTRAINT_NAME": "account_tokens_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "CONSTRAINT_NAME": "uq_account_token_hash",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "ai_registry_admin_permissions",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "ai_registry_proposals",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "ai_registry_review_events",
+            "CONSTRAINT_NAME": "fk_registry_events_proposal",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "ai_registry_review_events",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "ai_registry_review_state",
+            "CONSTRAINT_NAME": "chk_registry_singleton",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "ai_registry_review_state",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "CONSTRAINT_NAME": "billable_operations_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "CONSTRAINT_NAME": "billable_operations_chk_2",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "CONSTRAINT_NAME": "billable_operations_chk_3",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "CONSTRAINT_NAME": "billable_operations_chk_4",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "CONSTRAINT_NAME": "fk_operations_wallet",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "CONSTRAINT_NAME": "uq_wallet_idempotency",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "CONSTRAINT_NAME": "uq_blog_group_locale",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "CONSTRAINT_NAME": "uq_blog_locale_slug",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "demo_service_prices",
+            "CONSTRAINT_NAME": "demo_service_prices_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "demo_service_prices",
+            "CONSTRAINT_NAME": "demo_service_prices_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "demo_service_prices",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "CONSTRAINT_NAME": "google_connections_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "CONSTRAINT_NAME": "google_connections_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "CONSTRAINT_NAME": "uq_google_connection_scope",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "CONSTRAINT_NAME": "uq_google_project_subject",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "google_login_identities",
+            "CONSTRAINT_NAME": "google_login_identities_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "google_login_identities",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "google_login_identities",
+            "CONSTRAINT_NAME": "user_id",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "CONSTRAINT_NAME": "google_resource_bindings_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "CONSTRAINT_NAME": "uq_google_resource",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "CONSTRAINT_NAME": "uq_growth_action",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "CONSTRAINT_NAME": "impact_daily_metrics_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "CONSTRAINT_NAME": "uq_daily",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "CONSTRAINT_NAME": "local_page_reports_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "CONSTRAINT_NAME": "local_page_reports_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "CONSTRAINT_NAME": "local_page_reports_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "CONSTRAINT_NAME": "uq_local_request",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "login_attempts",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "CONSTRAINT_NAME": "login_events_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "CONSTRAINT_NAME": "login_events_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "CONSTRAINT_NAME": "network_analysis_runs_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "CONSTRAINT_NAME": "network_analysis_runs_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "CONSTRAINT_NAME": "network_analysis_runs_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "CONSTRAINT_NAME": "uq_network_request",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_inputs",
+            "CONSTRAINT_NAME": "offline_analysis_job_inputs_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_inputs",
+            "CONSTRAINT_NAME": "offline_analysis_job_inputs_chk_2",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_inputs",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_large_inputs",
+            "CONSTRAINT_NAME": "ck_large_input_bytes",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_large_inputs",
+            "CONSTRAINT_NAME": "ck_large_input_json",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_large_inputs",
+            "CONSTRAINT_NAME": "fk_large_input_job",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_large_inputs",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_results",
+            "CONSTRAINT_NAME": "fk_offline_result_job",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_results",
+            "CONSTRAINT_NAME": "offline_analysis_job_results_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_results",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "CONSTRAINT_NAME": "offline_analysis_jobs_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "CONSTRAINT_NAME": "offline_analysis_jobs_chk_2",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "CONSTRAINT_NAME": "uq_offline_job_scope",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "CONSTRAINT_NAME": "fk_billing_job",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "CONSTRAINT_NAME": "fk_billing_operation",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "CONSTRAINT_NAME": "uq_billing_job",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "CONSTRAINT_NAME": "uq_billing_operation",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "CONSTRAINT_NAME": "page_set_reports_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "CONSTRAINT_NAME": "page_set_reports_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "CONSTRAINT_NAME": "page_set_reports_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "CONSTRAINT_NAME": "uq_page_set_request",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "payment_webhook_events",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "payment_webhook_events",
+            "CONSTRAINT_NAME": "uq_provider_event",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "platform_admin_audit",
+            "CONSTRAINT_NAME": "platform_admin_audit_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "platform_admin_audit",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "platform_administrators",
+            "CONSTRAINT_NAME": "email",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "platform_administrators",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "platform_price_draft_audit",
+            "CONSTRAINT_NAME": "fk_price_audit_owner",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "platform_price_draft_audit",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_audit",
+            "CONSTRAINT_NAME": "platform_provider_audit_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_audit",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_credentials",
+            "CONSTRAINT_NAME": "platform_provider_credentials_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_credentials",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_diagnostics",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_profile_audit",
+            "CONSTRAINT_NAME": "platform_provider_profile_audit_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_profile_audit",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_profiles",
+            "CONSTRAINT_NAME": "platform_provider_profiles_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "platform_provider_profiles",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "platform_service_price_drafts",
+            "CONSTRAINT_NAME": "fk_price_draft_owner",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "platform_service_price_drafts",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "CONSTRAINT_NAME": "project_comparison_reports_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "CONSTRAINT_NAME": "project_comparison_reports_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "CONSTRAINT_NAME": "project_comparison_reports_ibfk_3",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "CONSTRAINT_NAME": "uq_project_comparison_request",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "CONSTRAINT_NAME": "project_memberships_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "CONSTRAINT_NAME": "project_memberships_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "CONSTRAINT_NAME": "project_urls_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "CONSTRAINT_NAME": "uq_url_identity",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "CONSTRAINT_NAME": "uq_url_scope",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "projects",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "projects",
+            "CONSTRAINT_NAME": "projects_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "projects",
+            "CONSTRAINT_NAME": "uq_tenant_host",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "projects",
+            "CONSTRAINT_NAME": "uq_tenant_project",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "provider_catalog",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "provider_catalog",
+            "CONSTRAINT_NAME": "provider_key",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "provider_usage_daily",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "provider_usage_daily",
+            "CONSTRAINT_NAME": "provider_usage_daily_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "CONSTRAINT_NAME": "recommendation_events_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "CONSTRAINT_NAME": "recommendation_events_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "CONSTRAINT_NAME": "uq_recommendation_event",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "CONSTRAINT_NAME": "recommendations_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "CONSTRAINT_NAME": "uq_finding",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "CONSTRAINT_NAME": "uq_recommendation_scope",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "schema_migrations",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "CONSTRAINT_NAME": "seo_action_progress_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "CONSTRAINT_NAME": "seo_action_progress_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "seo_check_limits",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "seo_page_checks",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "seo_page_link_snapshots",
+            "CONSTRAINT_NAME": "fk_link_snapshot_url",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "seo_page_link_snapshots",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "seo_page_text_snapshots",
+            "CONSTRAINT_NAME": "fk_text_snapshot_url",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "seo_page_text_snapshots",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "CONSTRAINT_NAME": "service_alerts_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "CONSTRAINT_NAME": "uq_service_alert",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "CONSTRAINT_NAME": "service_monitor_rules_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "CONSTRAINT_NAME": "service_monitor_rules_chk_2",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "CONSTRAINT_NAME": "service_monitor_rules_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "CONSTRAINT_NAME": "service_monitor_rules_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "CONSTRAINT_NAME": "uq_monitor_owner",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "service_price_versions",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "service_price_versions",
+            "CONSTRAINT_NAME": "service_price_versions_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "service_price_versions",
+            "CONSTRAINT_NAME": "uq_price_version",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "CONSTRAINT_NAME": "service_runs_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "CONSTRAINT_NAME": "service_runs_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "CONSTRAINT_NAME": "service_runs_ibfk_3",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "CONSTRAINT_NAME": "uq_service_request",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "CONSTRAINT_NAME": "uq_service_scope",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "CONSTRAINT_NAME": "fk_support_message_admin",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "CONSTRAINT_NAME": "fk_support_message_ticket",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "CONSTRAINT_NAME": "fk_support_ticket_member",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "CONSTRAINT_NAME": "uq_support_ticket_identity",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "tenant_memberships",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "tenant_memberships",
+            "CONSTRAINT_NAME": "tenant_memberships_ibfk_1",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "tenant_memberships",
+            "CONSTRAINT_NAME": "tenant_memberships_ibfk_2",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "tenants",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "CONSTRAINT_NAME": "fk_user_notification_member",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "CONSTRAINT_NAME": "uq_user_notification_event",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "user_preferences",
+            "CONSTRAINT_NAME": "fk_preferences_user",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "user_preferences",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "users",
+            "CONSTRAINT_NAME": "email",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "users",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_accounts",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_accounts",
+            "CONSTRAINT_NAME": "uq_wallet_user_currency",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "wallet_accounts",
+            "CONSTRAINT_NAME": "wallet_accounts_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "wallet_accounts",
+            "CONSTRAINT_NAME": "wallet_accounts_chk_2",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "wallet_accounts",
+            "CONSTRAINT_NAME": "wallet_accounts_chk_3",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "CONSTRAINT_NAME": "fk_ledger_operation",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "CONSTRAINT_NAME": "fk_ledger_wallet",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "CONSTRAINT_NAME": "uq_ledger_event",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "CONSTRAINT_NAME": "wallet_ledger_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "wallet_reconciliation_audit",
+            "CONSTRAINT_NAME": "fk_reconciliation_operation",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_reconciliation_audit",
+            "CONSTRAINT_NAME": "fk_reconciliation_wallet",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_reconciliation_audit",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_reconciliation_audit",
+            "CONSTRAINT_NAME": "uq_reconciliation_operation",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "wallet_reconciliation_audit",
+            "CONSTRAINT_NAME": "wallet_reconciliation_audit_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "CONSTRAINT_NAME": "fk_topup_wallet",
+            "CONSTRAINT_TYPE": "FOREIGN KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "CONSTRAINT_NAME": "PRIMARY",
+            "CONSTRAINT_TYPE": "PRIMARY KEY"
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "CONSTRAINT_NAME": "uq_topup_capture",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "CONSTRAINT_NAME": "uq_topup_key",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "CONSTRAINT_NAME": "uq_topup_order",
+            "CONSTRAINT_TYPE": "UNIQUE"
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "CONSTRAINT_NAME": "wallet_topups_chk_1",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "CONSTRAINT_NAME": "wallet_topups_chk_2",
+            "CONSTRAINT_TYPE": "CHECK"
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "CONSTRAINT_NAME": "wallet_topups_chk_3",
+            "CONSTRAINT_TYPE": "CHECK"
+        }
+    ],
+    "indexes": [
+        {
+            "TABLE_NAME": "account_action_limits",
+            "INDEX_NAME": "idx_account_limits_window",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "window_start",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "account_action_limits",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "scope_hash",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "account_action_limits",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "window_start",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "account_mail_outbox",
+            "INDEX_NAME": "idx_account_mail_pending",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "local_exported_at",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "account_mail_outbox",
+            "INDEX_NAME": "idx_account_mail_pending",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "account_mail_outbox",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "account_mail_outbox",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "INDEX_NAME": "idx_account_tokens_expiry",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "expires_at",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "INDEX_NAME": "idx_account_tokens_user",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "INDEX_NAME": "idx_account_tokens_user",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "purpose",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "INDEX_NAME": "idx_account_tokens_user",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "consumed_at",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "account_tokens",
+            "INDEX_NAME": "uq_account_token_hash",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "token_hash",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "ai_registry_admin_permissions",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "ai_registry_proposals",
+            "INDEX_NAME": "idx_registry_proposals_author",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "author_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "ai_registry_proposals",
+            "INDEX_NAME": "idx_registry_proposals_author",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "ai_registry_proposals",
+            "INDEX_NAME": "idx_registry_proposals_status",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "status",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "ai_registry_proposals",
+            "INDEX_NAME": "idx_registry_proposals_status",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "ai_registry_proposals",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "ai_registry_review_events",
+            "INDEX_NAME": "idx_registry_events_proposal",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "proposal_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "ai_registry_review_events",
+            "INDEX_NAME": "idx_registry_events_proposal",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "ai_registry_review_events",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "ai_registry_review_state",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "INDEX_NAME": "idx_operations_wallet_state",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "wallet_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "INDEX_NAME": "idx_operations_wallet_state",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "state",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "INDEX_NAME": "idx_operations_wallet_state",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "INDEX_NAME": "uq_wallet_idempotency",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "wallet_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "billable_operations",
+            "INDEX_NAME": "uq_wallet_idempotency",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "idempotency_key",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "INDEX_NAME": "idx_blog_listing",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "locale",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "INDEX_NAME": "idx_blog_listing",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "published_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "INDEX_NAME": "idx_blog_listing",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "INDEX_NAME": "uq_blog_group_locale",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "translation_group",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "INDEX_NAME": "uq_blog_group_locale",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "locale",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "INDEX_NAME": "uq_blog_locale_slug",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "locale",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "blog_posts",
+            "INDEX_NAME": "uq_blog_locale_slug",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "slug",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "demo_service_prices",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "demo_service_prices",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "service_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "demo_service_prices",
+            "INDEX_NAME": "updated_by",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "updated_by",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "uq_google_connection_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "uq_google_connection_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "uq_google_connection_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "uq_google_project_subject",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "uq_google_project_subject",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "google_connections",
+            "INDEX_NAME": "uq_google_project_subject",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "google_subject",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "google_login_identities",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "google_sub",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_login_identities",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "INDEX_NAME": "connection_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "connection_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "INDEX_NAME": "connection_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "INDEX_NAME": "connection_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "INDEX_NAME": "uq_google_resource",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "INDEX_NAME": "uq_google_resource",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "google_resource_bindings",
+            "INDEX_NAME": "uq_google_resource",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "resource_type",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "INDEX_NAME": "idx_growth_project_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "INDEX_NAME": "idx_growth_project_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "INDEX_NAME": "idx_growth_project_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "INDEX_NAME": "uq_growth_action",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "INDEX_NAME": "uq_growth_action",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "growth_actions",
+            "INDEX_NAME": "uq_growth_action",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "action_key",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "idx_daily_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "idx_daily_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "idx_daily_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "idx_daily_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "source",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "idx_daily_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "metric_date",
+            "SEQ_IN_INDEX": 5
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "source",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "metric_date",
+            "SEQ_IN_INDEX": 5
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "country",
+            "SEQ_IN_INDEX": 6
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "device",
+            "SEQ_IN_INDEX": 7
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "search_type",
+            "SEQ_IN_INDEX": 8
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "metric_definition",
+            "SEQ_IN_INDEX": 9
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "uq_daily",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "method_version",
+            "SEQ_IN_INDEX": 10
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "impact_daily_metrics",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "idx_local_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "idx_local_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "idx_local_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "idx_local_user_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "idx_local_user_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "idx_local_user_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "idx_local_user_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "uq_local_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "uq_local_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "uq_local_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "uq_local_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "request_key",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "local_page_reports",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "login_attempts",
+            "INDEX_NAME": "idx_attempts_digest_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "identity_digest",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "login_attempts",
+            "INDEX_NAME": "idx_attempts_digest_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "attempted_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "login_attempts",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "INDEX_NAME": "idx_login_events_tenant",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "INDEX_NAME": "idx_login_events_tenant",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "login_events",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "idx_network_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "idx_network_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "idx_network_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "idx_network_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "idx_network_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "idx_network_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "idx_network_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "uq_network_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "uq_network_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "uq_network_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "uq_network_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "request_key",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "network_analysis_runs",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_inputs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_inputs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_inputs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "job_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_large_inputs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_large_inputs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_large_inputs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "job_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_results",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_results",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "offline_analysis_job_results",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "job_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "INDEX_NAME": "idx_offline_job_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "INDEX_NAME": "idx_offline_job_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "INDEX_NAME": "idx_offline_job_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "INDEX_NAME": "uq_offline_job_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "INDEX_NAME": "uq_offline_job_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "offline_analysis_jobs",
+            "INDEX_NAME": "uq_offline_job_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "job_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "INDEX_NAME": "uq_billing_job",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "INDEX_NAME": "uq_billing_job",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "INDEX_NAME": "uq_billing_job",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "job_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "offline_job_billing_links",
+            "INDEX_NAME": "uq_billing_operation",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "operation_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "scope_sha256",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_user_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_user_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_user_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "idx_page_set_user_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "uq_page_set_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "uq_page_set_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "uq_page_set_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "uq_page_set_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "request_key",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "page_set_reports",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "payment_webhook_events",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "payment_webhook_events",
+            "INDEX_NAME": "uq_provider_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "payment_webhook_events",
+            "INDEX_NAME": "uq_provider_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider_event_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "platform_admin_audit",
+            "INDEX_NAME": "admin_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "admin_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_admin_audit",
+            "INDEX_NAME": "idx_admin_audit_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "occurred_at",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_admin_audit",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_administrators",
+            "INDEX_NAME": "email",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "email",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_administrators",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_price_draft_audit",
+            "INDEX_NAME": "fk_price_audit_owner",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "actor_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_price_draft_audit",
+            "INDEX_NAME": "idx_price_audit_service_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "service_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_price_draft_audit",
+            "INDEX_NAME": "idx_price_audit_service_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "occurred_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "platform_price_draft_audit",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_audit",
+            "INDEX_NAME": "admin_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "admin_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_audit",
+            "INDEX_NAME": "idx_provider_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "provider",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_audit",
+            "INDEX_NAME": "idx_provider_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "occurred_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "platform_provider_audit",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_credentials",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_credentials",
+            "INDEX_NAME": "updated_by",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "updated_by",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_diagnostics",
+            "INDEX_NAME": "idx_provider_diag_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "checked_at",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_diagnostics",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_profile_audit",
+            "INDEX_NAME": "admin_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "admin_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_profile_audit",
+            "INDEX_NAME": "idx_provider_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "provider",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_profile_audit",
+            "INDEX_NAME": "idx_provider_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "occurred_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "platform_provider_profile_audit",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_profiles",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_provider_profiles",
+            "INDEX_NAME": "updated_by",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "updated_by",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_service_price_drafts",
+            "INDEX_NAME": "fk_price_draft_owner",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "updated_by",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "platform_service_price_drafts",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "service_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "idx_project_comparison_history",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "idx_project_comparison_history",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "idx_project_comparison_history",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "target_url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "idx_project_comparison_history",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "idx_project_comparison_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "idx_project_comparison_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "idx_project_comparison_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "idx_project_comparison_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "target_url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "target_url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "target_url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "target_url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "uq_project_comparison_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "uq_project_comparison_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "uq_project_comparison_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "uq_project_comparison_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "request_key",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "project_comparison_reports",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_memberships",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "uq_url_identity",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "uq_url_identity",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "uq_url_identity",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "uq_url_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "uq_url_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "project_urls",
+            "INDEX_NAME": "uq_url_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "url_hash",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "projects",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "projects",
+            "INDEX_NAME": "uq_tenant_host",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "projects",
+            "INDEX_NAME": "uq_tenant_host",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "hostname",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "projects",
+            "INDEX_NAME": "uq_tenant_project",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "projects",
+            "INDEX_NAME": "uq_tenant_project",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "provider_catalog",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "provider_catalog",
+            "INDEX_NAME": "provider_key",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider_key",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "provider_usage_daily",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "provider_usage_daily",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "usage_day",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "actor_user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "actor_user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "idx_events_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "idx_events_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "idx_events_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "idx_events_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "idx_events_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 5
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "recommendation_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "recommendation_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "recommendation_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "recommendation_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "recommendation_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "uq_recommendation_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "recommendation_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendation_events",
+            "INDEX_NAME": "uq_recommendation_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "event_key",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "idx_recommendations_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "idx_recommendations_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "idx_recommendations_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "idx_recommendations_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "status",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "idx_recommendations_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "priority_score",
+            "SEQ_IN_INDEX": 5
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "idx_recommendations_page",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 6
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "uq_finding",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "uq_finding",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "uq_finding",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "uq_finding",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "finding_key",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "uq_recommendation_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "uq_recommendation_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "uq_recommendation_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "uq_recommendation_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "recommendations",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "schema_migrations",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "filename",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "idx_action_progress_user",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "idx_action_progress_user",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "updated_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "finding_id",
+            "SEQ_IN_INDEX": 5
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "tenant_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_action_progress",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_check_limits",
+            "INDEX_NAME": "idx_seo_check_limits_window",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "window_start",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_check_limits",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "scope_key",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_check_limits",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "window_start",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "INDEX_NAME": "idx_seo_jobs_claim",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "status",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "INDEX_NAME": "idx_seo_jobs_claim",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "available_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "INDEX_NAME": "idx_seo_jobs_claim",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "INDEX_NAME": "idx_seo_jobs_owner",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "INDEX_NAME": "idx_seo_jobs_owner",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "INDEX_NAME": "idx_seo_jobs_owner",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "INDEX_NAME": "idx_seo_jobs_owner",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "seo_jobs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_page_checks",
+            "INDEX_NAME": "idx_seo_history_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_page_checks",
+            "INDEX_NAME": "idx_seo_history_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_page_checks",
+            "INDEX_NAME": "idx_seo_history_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_page_checks",
+            "INDEX_NAME": "idx_seo_history_scope",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "seo_page_checks",
+            "INDEX_NAME": "idx_seo_history_tenant_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_page_checks",
+            "INDEX_NAME": "idx_seo_history_tenant_time",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "checked_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_page_checks",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_page_link_snapshots",
+            "INDEX_NAME": "fk_link_snapshot_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_page_link_snapshots",
+            "INDEX_NAME": "fk_link_snapshot_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_page_link_snapshots",
+            "INDEX_NAME": "fk_link_snapshot_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_page_link_snapshots",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_page_link_snapshots",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_page_link_snapshots",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_page_text_snapshots",
+            "INDEX_NAME": "fk_text_snapshot_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_page_text_snapshots",
+            "INDEX_NAME": "fk_text_snapshot_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_page_text_snapshots",
+            "INDEX_NAME": "fk_text_snapshot_url",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "seo_page_text_snapshots",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "seo_page_text_snapshots",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "seo_page_text_snapshots",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "idx_service_alerts",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "idx_service_alerts",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "idx_service_alerts",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "run_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "run_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "run_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "run_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "uq_service_alert",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "uq_service_alert",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_alerts",
+            "INDEX_NAME": "uq_service_alert",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "event_sha256",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "idx_monitor_due",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "is_active",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "idx_monitor_due",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "next_due_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "idx_monitor_due",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "uq_monitor_owner",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "uq_monitor_owner",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "uq_monitor_owner",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "uq_monitor_owner",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "rule_key",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "service_monitor_rules",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_price_versions",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_price_versions",
+            "INDEX_NAME": "provider_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "provider_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_price_versions",
+            "INDEX_NAME": "uq_price_version",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "service_key",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_price_versions",
+            "INDEX_NAME": "uq_price_version",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "effective_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_kind",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_kind",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_kind",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "service_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_kind",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_project",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "idx_service_rate",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "project_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "uq_service_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "uq_service_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "uq_service_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "uq_service_request",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "request_key",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "uq_service_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "uq_service_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "uq_service_scope",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "url_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "url_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "project_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "service_runs",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "INDEX_NAME": "fk_support_message_admin",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "platform_admin_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "INDEX_NAME": "fk_support_message_ticket",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "ticket_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "INDEX_NAME": "fk_support_message_ticket",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "INDEX_NAME": "fk_support_message_ticket",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "customer_user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "INDEX_NAME": "idx_support_message_thread",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "ticket_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "INDEX_NAME": "idx_support_message_thread",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "INDEX_NAME": "idx_support_message_thread",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "support_ticket_messages",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "idx_support_ticket_customer",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "idx_support_ticket_customer",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "idx_support_ticket_customer",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "updated_at",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "idx_support_ticket_customer",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "idx_support_ticket_queue",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "status",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "idx_support_ticket_queue",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "updated_at",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "idx_support_ticket_queue",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "uq_support_ticket_identity",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "uq_support_ticket_identity",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "support_tickets",
+            "INDEX_NAME": "uq_support_ticket_identity",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "tenant_memberships",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "tenant_memberships",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "tenant_memberships",
+            "INDEX_NAME": "user_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "tenants",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "idx_user_notification_inbox",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "idx_user_notification_inbox",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "idx_user_notification_inbox",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "read_at",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "idx_user_notification_inbox",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "created_at",
+            "SEQ_IN_INDEX": 4
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "idx_user_notification_inbox",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 5
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "uq_user_notification_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "tenant_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "uq_user_notification_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "user_notifications",
+            "INDEX_NAME": "uq_user_notification_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "event_key",
+            "SEQ_IN_INDEX": 3
+        },
+        {
+            "TABLE_NAME": "user_preferences",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "users",
+            "INDEX_NAME": "email",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "email",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "users",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_accounts",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_accounts",
+            "INDEX_NAME": "uq_wallet_user_currency",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "user_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_accounts",
+            "INDEX_NAME": "uq_wallet_user_currency",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "currency",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "INDEX_NAME": "fk_ledger_operation",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "operation_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "INDEX_NAME": "idx_ledger_wallet_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "wallet_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "INDEX_NAME": "idx_ledger_wallet_id",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "INDEX_NAME": "uq_ledger_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "wallet_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_ledger",
+            "INDEX_NAME": "uq_ledger_event",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "event_key",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "wallet_reconciliation_audit",
+            "INDEX_NAME": "fk_reconciliation_wallet",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "wallet_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_reconciliation_audit",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_reconciliation_audit",
+            "INDEX_NAME": "uq_reconciliation_operation",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "operation_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "INDEX_NAME": "idx_topup_wallet",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "wallet_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "INDEX_NAME": "idx_topup_wallet",
+            "NON_UNIQUE": 1,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "INDEX_NAME": "PRIMARY",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "INDEX_NAME": "uq_topup_capture",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider_capture_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "INDEX_NAME": "uq_topup_key",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "wallet_id",
+            "SEQ_IN_INDEX": 1
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "INDEX_NAME": "uq_topup_key",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "idempotency_key",
+            "SEQ_IN_INDEX": 2
+        },
+        {
+            "TABLE_NAME": "wallet_topups",
+            "INDEX_NAME": "uq_topup_order",
+            "NON_UNIQUE": 0,
+            "COLUMN_NAME": "provider_order_id",
+            "SEQ_IN_INDEX": 1
+        }
+    ],
+    "preserved_gap_not_fabricated": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+    ]
+}

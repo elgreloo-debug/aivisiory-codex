@@ -1,0 +1,20 @@
+{
+    "scope": "14 independent imported metric observations, not complete factor meaning or live provider certification",
+    "tested": [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+    ],
+    "cases": "weighted totals, group counts, missing dimensions, empty rows, p75, separate lab"
+}

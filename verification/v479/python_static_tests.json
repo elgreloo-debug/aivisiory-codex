@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "file": "tests/test_factor_gap_triage_v440.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "file": "tests/test_factor_service_coverage_v312.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS coverage audit v312\n",
+      "stderr": ""
+    },
+    {
+      "file": "tests/test_launch_gates_v321.py",
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "launch gates v321 PASS\n",
+      "stderr": ""
+    }
+  ],
+  "pass": true
+}

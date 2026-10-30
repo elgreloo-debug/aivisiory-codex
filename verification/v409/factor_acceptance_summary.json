@@ -1,0 +1,7 @@
+{
+  "canonical_factors": 349,
+  "direct_html_evidence_mappings": 28,
+  "without_direct_html_mapping": 321,
+  "certified_end_to_end": 0,
+  "warning": "This is an evidence inventory, not 349 implemented or tested algorithms. Other analyzers may provide additional evidence."
+}

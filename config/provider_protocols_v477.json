@@ -1,0 +1,1036 @@
+{
+  "version": "v477",
+  "created": "2026-10-28",
+  "mode": "offline_provider_mock_paths_and_disabled_payment_contract",
+  "network_calls_enabled": false,
+  "credentials_included": false,
+  "external_api_live_status": "disabled",
+  "services": [
+    {
+      "id": "page_seo",
+      "title": {
+        "en": "Page analysis",
+        "ru": "SEO-анализ страницы",
+        "ua": "Аналіз сторінки"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "page_report",
+      "sources": [
+        "local",
+        "providers"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {
+        "scope": "Generic providers source is not mapped to a concrete API; current supported path analyzes supplied HTML."
+      },
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "technical_seo",
+      "title": {
+        "en": "Technical SEO",
+        "ru": "Технический SEO",
+        "ua": "Технічне SEO"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "technical_findings",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "metadata",
+      "title": {
+        "en": "Metadata",
+        "ru": "Мета-теги и сниппеты",
+        "ua": "Мета-теги"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "metadata_findings",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "content",
+      "title": {
+        "en": "Content analysis",
+        "ru": "Анализ контента",
+        "ua": "Аналіз контенту"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "content_findings",
+      "sources": [
+        "local",
+        "ai"
+      ],
+      "candidate_operations": [
+        "groq.chat_completions",
+        "anthropic.messages"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "AI_PROVIDER_FIXTURE_NORMALIZER_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "keyword_recommendations",
+      "title": {
+        "en": "Keyword recommendations",
+        "ru": "Рекомендации по ключевым словам",
+        "ua": "Рекомендації ключових слів"
+      },
+      "inputs": [
+        "url",
+        "topic"
+      ],
+      "output_contract": "keyword_suggestions",
+      "sources": [
+        "gsc",
+        "dataforseo",
+        "ai"
+      ],
+      "candidate_operations": [
+        "dataforseo.keyword_ideas_live",
+        "google.gsc_search_analytics",
+        "google.oauth_authorization",
+        "google.token_exchange",
+        "google.token_refresh",
+        "google.gsc_list_sites"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {
+        "scope": "Keyword Ideas produces provider-category-based related terms; show location/language and null volume explicitly. GSC contributes first-party queries when connected."
+      },
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalAdditionalProcessors::run",
+      "offline_readiness_state": "PROVIDER_FIXTURE_PIPELINE_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Uses caller-supplied structured data and deterministic heuristics; provenance and upstream completeness must be proven."
+    },
+    {
+      "id": "gsc_queries",
+      "title": {
+        "en": "Google search queries",
+        "ru": "Текущие запросы Google",
+        "ua": "Пошукові запити Google"
+      },
+      "inputs": [
+        "url",
+        "oauth"
+      ],
+      "output_contract": "gsc_query_metrics",
+      "sources": [
+        "gsc"
+      ],
+      "candidate_operations": [
+        "google.oauth_authorization",
+        "google.token_exchange",
+        "google.token_refresh",
+        "google.userinfo",
+        "google.gsc_list_sites",
+        "google.gsc_search_analytics",
+        "google.gsc_query_analytics"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {
+        "scope": "Fixture uses exact URL and synthetic dates; OAuth, persistence, tenant permission and live collection remain unimplemented/unverified."
+      },
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "GoogleMetrics::fetch",
+      "offline_readiness_state": "GSC_PAGE_SCOPED_SYNTHETIC_QUERY_FIXTURE_ONLY"
+    },
+    {
+      "id": "rank_tracking",
+      "title": {
+        "en": "Rank tracking",
+        "ru": "Проверка позиций",
+        "ua": "Перевірка позицій"
+      },
+      "inputs": [
+        "keyword",
+        "location"
+      ],
+      "output_contract": "rank_observations",
+      "sources": [
+        "dataforseo"
+      ],
+      "candidate_operations": [
+        "dataforseo.google_organic_serp_live"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "OfflineEvidenceExecutors::runBound",
+      "offline_readiness_state": "PROVIDER_FIXTURE_PIPELINE_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Accepts a bound synthetic fixture only; not a real API response or verified provider fact."
+    },
+    {
+      "id": "competitor_analysis",
+      "title": {
+        "en": "Competitor analysis",
+        "ru": "Анализ конкурентов",
+        "ua": "Аналіз конкурентів"
+      },
+      "inputs": [
+        "url",
+        "competitor_urls"
+      ],
+      "output_contract": "competitor_comparison",
+      "sources": [
+        "local",
+        "providers"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {
+        "scope": "Current service requires site and competitor URLs but not seed queries; SERP API cannot be called correctly until query-generation/input contract is defined."
+      },
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "OfflineEvidenceExecutors::runBound",
+      "offline_readiness_state": "BOUND_FIXTURE_ONLY",
+      "algorithm_limits": "Accepts a bound synthetic fixture only; not a real API response or verified provider fact."
+    },
+    {
+      "id": "content_gaps",
+      "title": {
+        "en": "Content gaps",
+        "ru": "Контентные пробелы",
+        "ua": "Контентні прогалини"
+      },
+      "inputs": [
+        "url",
+        "competitors"
+      ],
+      "output_contract": "gap_findings",
+      "sources": [
+        "local",
+        "ai"
+      ],
+      "candidate_operations": [
+        "groq.chat_completions",
+        "anthropic.messages"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {
+        "scope": "AI can interpret supplied competitor evidence, but this does not fetch competitor content. A real crawl/data source remains unspecified."
+      },
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalOperationalProcessors::run",
+      "offline_readiness_state": "AI_PROVIDER_FIXTURE_NORMALIZER_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Local evaluator/renderer; still needs persistence, permission, browser and recheck acceptance."
+    },
+    {
+      "id": "search_intent",
+      "title": {
+        "en": "Search intent",
+        "ru": "Поисковое намерение",
+        "ua": "Пошуковий намір"
+      },
+      "inputs": [
+        "url",
+        "query"
+      ],
+      "output_contract": "intent_assessment",
+      "sources": [
+        "ai"
+      ],
+      "candidate_operations": [
+        "groq.chat_completions",
+        "anthropic.messages"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "AI_PROVIDER_FIXTURE_NORMALIZER_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "ai_page_analysis",
+      "title": {
+        "en": "AI page analysis",
+        "ru": "AI-анализ страницы",
+        "ua": "AI-аналіз сторінки"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "ai_recommendations",
+      "sources": [
+        "ai"
+      ],
+      "candidate_operations": [
+        "groq.chat_completions",
+        "anthropic.messages"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "No confirmed OfflineServiceGateway executor",
+      "offline_readiness_state": "AI_PROVIDER_FIXTURE_NORMALIZER_PRESENT_UNVERIFIED"
+    },
+    {
+      "id": "geo_readiness",
+      "title": {
+        "en": "AI visibility readiness",
+        "ru": "AI Visibility / GEO",
+        "ua": "Готовність до AI-пошуку"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "readiness_report",
+      "sources": [
+        "local",
+        "ai"
+      ],
+      "candidate_operations": [
+        "groq.chat_completions",
+        "anthropic.messages"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "AI_PROVIDER_FIXTURE_NORMALIZER_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "ai_mentions",
+      "title": {
+        "en": "AI mentions",
+        "ru": "Мониторинг AI-упоминаний",
+        "ua": "AI-згадки"
+      },
+      "inputs": [
+        "entity",
+        "prompts"
+      ],
+      "output_contract": "mention_evidence",
+      "sources": [
+        "provider"
+      ],
+      "candidate_operations": [
+        "dataforseo.ai_mentions_target_metrics_live"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {
+        "scope": "An offline DataForSEO target_metrics fixture is exposed for exact fixture subject example.invalid. It is aggregate visibility data and does not evaluate the service input prompts; service contract remains incomplete."
+      },
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "No confirmed OfflineServiceGateway executor",
+      "offline_readiness_state": "AGGREGATED_TARGET_METRICS_FIXTURE_ONLY_PROMPTS_UNSUPPORTED"
+    },
+    {
+      "id": "pagespeed",
+      "title": {
+        "en": "PageSpeed and CWV",
+        "ru": "PageSpeed / CWV",
+        "ua": "PageSpeed та CWV"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "performance_metrics",
+      "sources": [
+        "pagespeed"
+      ],
+      "candidate_operations": [
+        "google.pagespeed_run"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "OfflineEvidenceExecutors::runBound",
+      "offline_readiness_state": "PROVIDER_FIXTURE_PIPELINE_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Accepts a bound synthetic fixture only; not a real API response or verified provider fact."
+    },
+    {
+      "id": "mobile",
+      "title": {
+        "en": "Mobile observations",
+        "ru": "Мобильная оптимизация",
+        "ua": "Мобільні спостереження"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "mobile_findings",
+      "sources": [
+        "pagespeed",
+        "local"
+      ],
+      "candidate_operations": [
+        "google.pagespeed_run"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "schema",
+      "title": {
+        "en": "Structured data",
+        "ru": "Schema.org",
+        "ua": "Структуровані дані"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "structured_data_findings",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "images",
+      "title": {
+        "en": "Images",
+        "ru": "Изображения",
+        "ua": "Зображення"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "image_findings",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "internal_links",
+      "title": {
+        "en": "Internal links",
+        "ru": "Внутренние ссылки",
+        "ua": "Внутрішні посилання"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "internal_link_findings",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "broken_links",
+      "title": {
+        "en": "Broken links",
+        "ru": "Битые ссылки и редиректы",
+        "ua": "Неробочі посилання"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "link_health",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "indexability",
+      "title": {
+        "en": "Indexability",
+        "ru": "Индексируемость",
+        "ua": "Індексованість"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "indexability_signals",
+      "sources": [
+        "local",
+        "gsc"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {
+        "scope": "Search Analytics observations do not prove indexing state; current code only checks supplied HTML signals."
+      },
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "robots_sitemap",
+      "title": {
+        "en": "Robots and sitemap",
+        "ru": "Robots и Sitemap",
+        "ua": "Robots та sitemap"
+      },
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "crawl_configuration",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "backlinks",
+      "title": {
+        "en": "Backlinks",
+        "ru": "Backlinks",
+        "ua": "Зворотні посилання"
+      },
+      "inputs": [
+        "domain_or_url"
+      ],
+      "output_contract": "backlink_summary",
+      "sources": [
+        "provider"
+      ],
+      "candidate_operations": [
+        "dataforseo.backlinks_summary_live"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "OfflineEvidenceExecutors::runBound",
+      "offline_readiness_state": "PROVIDER_FIXTURE_PIPELINE_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Accepts a bound synthetic fixture only; not a real API response or verified provider fact."
+    },
+    {
+      "id": "gsc",
+      "title": {
+        "en": "Search Console",
+        "ru": "Google Search Console",
+        "ua": "Search Console"
+      },
+      "inputs": [
+        "oauth_property"
+      ],
+      "output_contract": "gsc_metrics",
+      "sources": [
+        "gsc"
+      ],
+      "candidate_operations": [
+        "google.oauth_authorization",
+        "google.token_exchange",
+        "google.token_refresh",
+        "google.userinfo",
+        "google.gsc_list_sites",
+        "google.gsc_search_analytics"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "GoogleMetrics::fetch",
+      "offline_readiness_state": "METRIC_FIXTURE_NORMALIZER_AND_QUERY_FIXTURE_PRESENT_UNVERIFIED"
+    },
+    {
+      "id": "ga4",
+      "title": {
+        "en": "Google Analytics4",
+        "ru": "Google Analytics 4",
+        "ua": "Google Analytics4"
+      },
+      "inputs": [
+        "oauth_property"
+      ],
+      "output_contract": "ga4_metrics",
+      "sources": [
+        "ga4"
+      ],
+      "candidate_operations": [
+        "google.oauth_authorization",
+        "google.token_exchange",
+        "google.token_refresh",
+        "google.userinfo",
+        "google.ga4_account_summaries",
+        "google.ga4_run_report"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "GoogleMetrics::fetch",
+      "offline_readiness_state": "METRIC_FIXTURE_NORMALIZER_PRESENT_UNVERIFIED"
+    },
+    {
+      "id": "ctr_opportunities",
+      "title": {
+        "en": "CTR opportunities",
+        "ru": "Возможности CTR",
+        "ua": "Можливості CTR"
+      },
+      "inputs": [
+        "gsc_metrics"
+      ],
+      "output_contract": "opportunities",
+      "sources": [
+        "gsc",
+        "local"
+      ],
+      "candidate_operations": [
+        "google.gsc_search_analytics"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalDataProcessors::run",
+      "offline_readiness_state": "LOCAL_INPUT_DATA_ONLY",
+      "algorithm_limits": "Uses caller-supplied structured data and deterministic heuristics; provenance and upstream completeness must be proven."
+    },
+    {
+      "id": "ranking_opportunities",
+      "title": {
+        "en": "Ranking opportunities",
+        "ru": "Возможности позиций",
+        "ua": "Можливості позицій"
+      },
+      "inputs": [
+        "gsc_metrics"
+      ],
+      "output_contract": "opportunities",
+      "sources": [
+        "gsc",
+        "local"
+      ],
+      "candidate_operations": [
+        "google.gsc_search_analytics"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalDataProcessors::run",
+      "offline_readiness_state": "LOCAL_INPUT_DATA_ONLY",
+      "algorithm_limits": "Uses caller-supplied structured data and deterministic heuristics; provenance and upstream completeness must be proven."
+    },
+    {
+      "id": "conversion_opportunities",
+      "title": {
+        "en": "Conversion opportunities",
+        "ru": "Трафик без результата",
+        "ua": "Можливості конверсії"
+      },
+      "inputs": [
+        "gsc",
+        "ga4"
+      ],
+      "output_contract": "opportunities",
+      "sources": [
+        "gsc",
+        "ga4",
+        "local"
+      ],
+      "candidate_operations": [
+        "google.gsc_search_analytics",
+        "google.ga4_run_report"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalAdditionalProcessors::run",
+      "offline_readiness_state": "LOCAL_INPUT_DATA_ONLY",
+      "algorithm_limits": "Uses caller-supplied structured data and deterministic heuristics; provenance and upstream completeness must be proven."
+    },
+    {
+      "id": "decline_detection",
+      "title": {
+        "en": "Decline detection",
+        "ru": "Обнаружение падений",
+        "ua": "Виявлення падіння"
+      },
+      "inputs": [
+        "history"
+      ],
+      "output_contract": "alerts",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalDataProcessors::run",
+      "offline_readiness_state": "LOCAL_INPUT_DATA_ONLY",
+      "algorithm_limits": "Uses caller-supplied structured data and deterministic heuristics; provenance and upstream completeness must be proven."
+    },
+    {
+      "id": "growth_opportunities",
+      "title": {
+        "en": "Growth opportunities",
+        "ru": "Новые возможности роста",
+        "ua": "Можливості зростання"
+      },
+      "inputs": [
+        "history",
+        "keywords"
+      ],
+      "output_contract": "opportunities",
+      "sources": [
+        "local",
+        "providers"
+      ],
+      "candidate_operations": [
+        "dataforseo.keyword_ideas_live"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {
+        "scope": "Keyword Ideas may add candidate terms if suitable historical seed keywords are supplied; its output is not a growth forecast."
+      },
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalDataProcessors::run",
+      "offline_readiness_state": "LOCAL_INPUT_DATA_ONLY",
+      "algorithm_limits": "Uses caller-supplied structured data and deterministic heuristics; provenance and upstream completeness must be proven."
+    },
+    {
+      "id": "action_plan",
+      "title": {
+        "en": "Action plan",
+        "ru": "План рекомендаций",
+        "ua": "План дій"
+      },
+      "inputs": [
+        "findings"
+      ],
+      "output_contract": "prioritized_actions",
+      "sources": [
+        "local",
+        "ai"
+      ],
+      "candidate_operations": [
+        "groq.chat_completions",
+        "anthropic.messages"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalDataProcessors::run",
+      "offline_readiness_state": "AI_PROVIDER_FIXTURE_NORMALIZER_PRESENT_UNVERIFIED",
+      "algorithm_limits": "Uses caller-supplied structured data and deterministic heuristics; provenance and upstream completeness must be proven."
+    },
+    {
+      "id": "fix_verification",
+      "title": {
+        "en": "Fix verification",
+        "ru": "Проверка исправлений",
+        "ua": "Перевірка виправлень"
+      },
+      "inputs": [
+        "url",
+        "baseline"
+      ],
+      "output_contract": "verified_fixes",
+      "sources": [
+        "local",
+        "providers"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalPageAnalyzer::run",
+      "offline_readiness_state": "LOCAL_HTML_ONLY",
+      "algorithm_limits": "Analyzes caller-supplied HTML (max 1 MiB); does not fetch the URL or represent live crawl facts. Some checks require ext-dom."
+    },
+    {
+      "id": "post_fix_impact",
+      "title": {
+        "en": "Post-fix impact",
+        "ru": "Результаты оптимизации",
+        "ua": "Результат оптимізації"
+      },
+      "inputs": [
+        "baseline",
+        "gsc",
+        "ga4"
+      ],
+      "output_contract": "impact_comparison",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [
+        "google.gsc_search_analytics",
+        "google.ga4_run_report"
+      ],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalDataProcessors::run",
+      "offline_readiness_state": "LOCAL_INPUT_DATA_ONLY",
+      "algorithm_limits": "Uses caller-supplied structured data and deterministic heuristics; provenance and upstream completeness must be proven."
+    },
+    {
+      "id": "history",
+      "title": {
+        "en": "Analysis history",
+        "ru": "История анализов",
+        "ua": "Історія аналізів"
+      },
+      "inputs": [
+        "project"
+      ],
+      "output_contract": "analysis_history",
+      "sources": [
+        "local"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "ServiceWorkbench/Store + dashboard",
+      "offline_readiness_state": "PERSISTENCE_PATH_UNVERIFIED"
+    },
+    {
+      "id": "monitoring",
+      "title": {
+        "en": "Monitoring",
+        "ru": "Мониторинг и уведомления",
+        "ua": "Моніторинг"
+      },
+      "inputs": [
+        "rules"
+      ],
+      "output_contract": "notifications",
+      "sources": [
+        "local",
+        "smtp"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalOperationalProcessors::run",
+      "offline_readiness_state": "LOCAL_EVIDENCE_PROCESSOR",
+      "algorithm_limits": "Local evaluator/renderer; still needs persistence, permission, browser and recheck acceptance."
+    },
+    {
+      "id": "reports",
+      "title": {
+        "en": "Reports and PDF",
+        "ru": "Отчёты и PDF",
+        "ua": "Звіти та PDF"
+      },
+      "inputs": [
+        "report_id"
+      ],
+      "output_contract": "pdf_report",
+      "sources": [
+        "php"
+      ],
+      "candidate_operations": [],
+      "implementation_declared": "PLANNED",
+      "status": "PARTIAL_UNVERIFIED",
+      "decision_notes": {},
+      "future_check": "request→provider/local algorithm→evidence provenance→normalization→tenant persistence→customer display→recommendation→recheck; verify all stages",
+      "observed_code_path": "LocalOperationalProcessors::run",
+      "offline_readiness_state": "LOCAL_EVIDENCE_PROCESSOR",
+      "algorithm_limits": "Local evaluator/renderer; still needs persistence, permission, browser and recheck acceptance."
+    }
+  ],
+  "providers": {
+    "groq": {
+      "auth": "Bearer API key",
+      "base": "https://api.groq.com/openai/v1",
+      "operation_ids": [
+        "groq.chat_completions"
+      ],
+      "limits": "Organization/model-specific RPM,RPD,TPM,TPD; inspect response headers and current dashboard; do not hardcode an account quota",
+      "usage": "prompt_tokens, completion_tokens, total_tokens",
+      "errors": "HTTP status plus provider error JSON; 429 can expose retry-after",
+      "status": "offline_mock_only"
+    },
+    "anthropic": {
+      "auth": "x-api-key and anthropic-version headers",
+      "base": "https://api.anthropic.com/v1",
+      "operation_ids": [
+        "anthropic.messages"
+      ],
+      "limits": "Organization/workspace-specific; inspect rate-limit headers/current console",
+      "usage": "input_tokens, output_tokens",
+      "errors": "JSON error envelope with type/message/request_id; 400,401,402,403,404,409,413,429,500,504,529 have different meanings",
+      "status": "offline_mock_only"
+    },
+    "dataforseo": {
+      "auth": "HTTP Basic login/password",
+      "base": "https://api.dataforseo.com/v3",
+      "operation_ids": [
+        "dataforseo.google_ads_search_volume_live",
+        "dataforseo.google_organic_serp_live",
+        "dataforseo.backlinks_summary_live",
+        "dataforseo.keyword_ideas_live",
+        "dataforseo.ai_mentions_target_metrics_live"
+      ],
+      "limits": "Endpoint-specific caps; account rates/pricing change; capture top-level and per-task status_code/status_message, task id and actual cost",
+      "errors": "HTTP errors and API status codes at top-level and per task; task statuses must be checked individually",
+      "billing": "Paid APIs: quote/reserve before dispatch; persist task/cost; never blindly retry ambiguous outcomes",
+      "status": "offline_mock_only"
+    },
+    "google": {
+      "auth": "OAuth 2 authorization code with state and PKCE S256; bearer access token; store encrypted refresh tokens",
+      "base": "https://accounts.google.com and Google API hosts in operation entries",
+      "operation_ids": [
+        "google.oauth_authorization",
+        "google.gsc_search_analytics",
+        "google.ga4_run_report",
+        "google.token_exchange",
+        "google.token_refresh",
+        "google.userinfo",
+        "google.gsc_list_sites",
+        "google.ga4_account_summaries"
+      ],
+      "scopes": [
+        "https://www.googleapis.com/auth/webmasters.readonly",
+        "https://www.googleapis.com/auth/analytics.readonly"
+      ],
+      "limits": "GSC quota and API row limits differ from GA4 property quotas; preserve quota metadata and data freshness",
+      "errors": "HTTP status and structured Google error; distinguish revoked/expired auth, insufficient scope, quota, empty rows and transient errors",
+      "status": "offline_mock_only; explicit approval needed before OAuth"
+    },
+    "pagespeed": {
+      "auth": "API key is optional by API contract; configured key required for managed predictable quota",
+      "base": "https://www.googleapis.com/pagespeedonline/v5",
+      "operation_ids": [
+        "google.pagespeed_run"
+      ],
+      "limits": "Google Cloud project quota; do not represent quota as provider balance or user charge",
+      "errors": "Google API error envelope; preserve Lighthouse category/audit availability and strategy",
+      "status": "offline_mock_only"
+    },
+    "paypal": {
+      "auth": "OAuth 2 client_credentials; sandbox base only in this contract",
+      "base": "https://api-m.sandbox.paypal.com",
+      "operation_ids": [
+        "paypal.oauth_token",
+        "paypal.create_order",
+        "paypal.capture_order",
+        "paypal.refund_capture",
+        "paypal.verify_webhook"
+      ],
+      "limits": "Merchant/account limits; not an SEO provider budget",
+      "idempotency": "PayPal-Request-Id for supported writes plus local unique-event ledger/reconciliation",
+      "webhooks": "Verify signature using official verification endpoint or validated method; deduplicate event id; reconcile capture/refund state",
+      "status": "disabled_contract_only; no sandbox/live requests or payment code activation"
+    },
+    "smtp": {
+      "auth": "local server mail configuration, no HTTP API",
+      "operation_ids": [],
+      "status": "local_outbox_only"
+    },
+    "php": {
+      "auth": "none",
+      "operation_ids": [],
+      "status": "local_renderer_only"
+    }
+  },
+  "policies": {
+    "mock_data_must_be_labeled": "DEMO / FIXTURE_ONLY",
+    "do_not_bill_fixture_results": true,
+    "empty_data_is_not_zero": true,
+    "retry_paid_mutations": "forbidden unless provider idempotency is verified and local reconciliation is implemented",
+    "tenant_scope": "account_id + project_id on every stored/read result",
+    "official_docs_are_authoritative": "URLs are recorded per operation; recheck before integration because APIs/quotas change"
+  },
+  "provider_adapters": {
+    "dataforseo": "DataForSeoAdapter builds inert requests and normalizes v3 fixture responses; no HTTP transport or billing.",
+    "offline_fixture_transport": "OfflineProviderTransport reads a strict fixed allowlist of DEMO fixtures only.",
+    "service_mock_pipeline": "OfflineServiceGateway::executeDataForSeoMock maps rank_tracking, backlinks and keyword_recommendations through prepare → fixture transport → normalization → explicit DEMO service result.",
+    "ai_alias": "AI request preparation and response normalizer now accept anthropic alias as well as legacy claude; all remain offline.",
+    "ai_fixtures": "OfflineProviderFixtureAdapter validates Groq/Anthropic success and rate-limit envelopes with the existing AIResultValidator; no provider call.",
+    "google_fixtures": "OfflineGoogleMetricsAdapter validates fixture column order and delegates metric conversion to the same GoogleMetrics normalizers; no OAuth/database.",
+    "pagespeed_fixture": "OfflineServiceGateway::executePageSpeedMock binds the Lighthouse fixture to the exact example URL and returns DEMO."
+  },
+  "operation_count": 21
+}

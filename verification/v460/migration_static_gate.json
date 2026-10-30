@@ -1,0 +1,17 @@
+{
+    "status": "PASS",
+    "migration_count": 35,
+    "sql_statement_count": 63,
+    "created_tables": 59,
+    "foreign_key_references": 56,
+    "version_gaps": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+    ],
+    "issues": [],
+    "database_execution": "NOT_TESTED"
+}

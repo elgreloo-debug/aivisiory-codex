@@ -1,0 +1,106 @@
+{
+  "audit": "AIVisiory full launch continuation v470",
+  "date": "2026-10-28",
+  "production_decision": "NOT_READY_FOR_CLIENTS",
+  "changes": {
+    "fixed": "Feature landing route IDs now map from their registered path slugs to localized content keys. Added a localized FAQ page in EN/RU/UA.",
+    "source_files": [
+      "public/router.php",
+      "src/PublicPage.php",
+      "content/public/pages.json",
+      "scripts/public_route_http_audit_v470.py"
+    ]
+  },
+  "specification_hashes": {
+    "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "docs/FINAL_MASTER_PROMPT_2026-10-28_SOURCE.txt": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84"
+  },
+  "test_results": {
+    "php": {
+      "PASS": 386,
+      "PARTIAL": 1,
+      "SKIP": 0,
+      "ENV_BLOCKED": 0,
+      "FAIL": 0
+    },
+    "offline_gate": "PASS",
+    "offline_suites_passed": 22,
+    "php_lint_files": 275,
+    "php_lint_errors": [],
+    "public_static_route_http": {
+      "PASS": 75,
+      "FAIL": 0,
+      "ENV_BLOCKED": 3
+    },
+    "public_routes_tested": 78,
+    "api_auth": "5/5 PASS",
+    "api_boundary": "8/8 PASS",
+    "security_smoke": "3/3 PASS (anonymous only)",
+    "static_release_gate": {
+      "passed": 20,
+      "failed": 0,
+      "total": 20,
+      "source": "v469 static gate; unchanged by these presentation-only changes"
+    },
+    "php_rendered_html_structure": {
+      "passed": 78,
+      "total": 78,
+      "scope": "title, locale, one H1 and body content; no browser/accessibility E2E"
+    }
+  },
+  "database_environment": {
+    "mysql": "8.0.46 binaries available, daemon cannot start because sandbox denies UNIX socket creation",
+    "database_migration_execution": "NOT_TESTED",
+    "phpmyadmin": "not available",
+    "apache_runtime": "blocked by sandbox setgid restriction",
+    "browser": "Chromium/Playwright unavailable"
+  },
+  "migrations": {
+    "status": "PASS",
+    "files": 35,
+    "statements": 63,
+    "tables": 59,
+    "foreign_keys": 56,
+    "gaps": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "execution": "NOT_TESTED"
+  },
+  "services": {
+    "total": 35,
+    "fixture_positive": 35,
+    "negative": 35,
+    "oversize": 35,
+    "overall": "PARTIAL; MySQL save/read, customer browser display and recheck remain unverified"
+  },
+  "factors": {
+    "catalogue_rows": 349,
+    "individual_e2e_certified": 0,
+    "blocked": 349
+  },
+  "public_route_audit": {
+    "passed": 75,
+    "failed": 0,
+    "mysql_blocked": 3,
+    "scope": "all static configured public routes, localized variants; dynamic article route excluded; HTML title/H1/lang markers and FAQ links"
+  },
+  "launch_readiness": {
+    "decision": "NOT_READY",
+    "blocked_count": 7,
+    "blocked_ids": [
+      "services_verified_ready",
+      "mysql_e2e_evidence",
+      "provider_live_evidence",
+      "browser_e2e_evidence",
+      "security_review_evidence",
+      "finance_reconciliation_evidence",
+      "legal_operations_evidence"
+    ]
+  },
+  "external_integrations": "DEFERRED pending separate owner authorization"
+}

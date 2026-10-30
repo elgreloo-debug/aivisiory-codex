@@ -1,0 +1,1 @@
+{"_fixture":{"status":"DEMO","provider":"google_ga4","live":false},"dimensionHeaders":[{"name":"date"}],"metricHeaders":[{"name":"sessions","type":"TYPE_INTEGER"}],"rowCount":1,"rows":[{"dimensionValues":[{"value":"20260101"}],"metricValues":[{"value":"12"}]}],"propertyQuota":{"tokensPerDay":{"consumed":1,"remaining":199999}}}

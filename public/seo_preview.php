@@ -1,0 +1,42 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Security.php';
+require_once __DIR__.'/../src/SessionGuard.php';
+require_once __DIR__.'/../src/Db.php';
+require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
+use AIVisiory\Security\Security;
+use AIVisiory\Security\SessionGuard;
+use AIVisiory\Infrastructure\Db;
+use AIVisiory\Dashboard\ProjectRepository;
+Security::headers();header('Content-Type: text/html; charset=utf-8');header('Cache-Control: no-store');
+session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+try {SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){header('Location: /aivisiory/login',true,303);exit;}
+function esc(string $value):string{return htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
+try {
+ $db=Db::connect();$projects=ProjectRepository::listForUser($db,$identity['tenant_id'],$identity['user_id'],50);
+ $selected=filter_var($_GET['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+ if(!$selected&&count($projects))$selected=(int)$projects[0]['id'];
+ $allowed=false;foreach($projects as $project){if((int)$project['id']===$selected)$allowed=true;}
+ if($selected&&!$allowed)throw new RuntimeException('FORBIDDEN');
+ $page=filter_var($_GET['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]])?:1;$page=min($page,100000);
+ $urls=[];$total=0;$pageSize=20;
+ if($selected){
+  $count=$db->prepare('SELECT COUNT(*) FROM project_urls WHERE tenant_id=:t AND project_id=:p');$count->execute(['t'=>$identity['tenant_id'],'p'=>$selected]);$total=(int)$count->fetchColumn();
+  $offset=($page-1)*$pageSize;
+  $stmt=$db->prepare('SELECT id,url,created_at FROM project_urls WHERE tenant_id=:t AND project_id=:p ORDER BY id DESC LIMIT 20 OFFSET '.$offset);
+  $stmt->execute(['t'=>$identity['tenant_id'],'p'=>$selected]);$urls=$stmt->fetchAll(PDO::FETCH_ASSOC);
+ }
+ $csrf=Security::csrfToken();
+} catch(Throwable $e){error_log('SEO preview unavailable: '.get_class($e));http_response_code(503);echo 'SEO preview unavailable';exit;}
+?>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка страниц — AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/seo-preview.css"><script src="/aivisiory/assets/js/seo-preview.js" defer></script><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head>
+<body><main class="wrap"><nav><a href="/aivisiory/dashboard">← Dashboard</a><span>AIVisiory · SEO</span></nav>
+<?php require_once __DIR__.'/../src/Navigation/Breadcrumbs.php'; echo \AIVisiory\Navigation\Breadcrumbs::render([['label'=>'Главная','url'=>'/aivisiory/ru/'],['label'=>'Личный кабинет','url'=>'/aivisiory/dashboard'],['label'=>'Проверка страниц']]); ?><h1>Предварительная SEO-проверка</h1><p class="muted">Проверка фактического HTML сохранённых страниц. Предварительная проверка в очереди: без списания средств, с историей и объяснимым HTML Score.</p>
+<form method="get" class="picker"><label for="project_id">Проект</label><select name="project_id" id="project_id" onchange="this.form.submit()">
+<?php foreach($projects as $project):?><option value="<?= (int)$project['id'] ?>" <?= (int)$project['id']===$selected?'selected':'' ?>><?= esc((string)$project['hostname']) ?></option><?php endforeach; ?></select><noscript><button type="submit">Открыть</button></noscript></form>
+<?php if(!$projects):?><section class="panel"><p>Сначала создайте проект и добавьте URL.</p><a href="/aivisiory/dashboard">Перейти к проектам</a></section><?php elseif(!$urls):?><section class="panel"><p>В этом проекте нет сохранённых URL.</p><a href="/aivisiory/dashboard">Добавить URL через Dashboard</a></section><?php else:?>
+<section class="panel"><h2>Массовая проверка URL</h2><p class="muted">Выберите до 10 страниц на текущей странице списка. Проверки выполняются в очереди без списаний.</p><div id="queue-summary" role="status" aria-live="polite">Загружаем статистику…</div><div class="batch-actions"><button type="button" id="batch-start">Проверить выбранные</button> <button type="button" id="queue-refresh">Обновить статус</button></div><div id="batch-result" aria-live="polite"></div></section><section class="panel"><h2>Страницы проекта <small>(<?= $total ?>)</small></h2><table><thead><tr><th><label><input type="checkbox" id="select-visible"> Выбрать</label></th><th>URL</th><th>Действие</th></tr></thead><tbody>
+<?php foreach($urls as $item):?><tr><td><input type="checkbox" class="batch-url" value="<?= (int)$item['id'] ?>" aria-label="Выбрать URL <?= (int)$item['id'] ?>"></td><td class="url"><?= esc((string)$item['url']) ?></td><td><button type="button" class="check" data-url-id="<?= (int)$item['id'] ?>">Проверить</button> <button type="button" class="history" data-url-id="<?= (int)$item['id'] ?>">История</button> <button type="button" class="diff" data-url-id="<?= (int)$item['id'] ?>">Сравнить</button></td></tr><?php endforeach;?></tbody></table>
+<?php $maxPage=max(1,(int)ceil($total/$pageSize));if($maxPage>1):?><div class="pages"><?php for($i=max(1,$page-2);$i<=min($maxPage,$page+2);$i++):?><a <?= $i===$page?'aria-current="page"':'' ?> href="?project_id=<?= (int)$selected ?>&amp;page=<?= $i ?>"><?= $i ?></a><?php endfor;?></div><?php endif;?></section>
+<section class="panel" id="result" aria-live="polite"><h2>Результат проверки</h2><p class="muted">Выберите страницу и нажмите «Проверить».</p></section>
+<?php endif;?></main><script type="application/json" id="seo-config"><?= json_encode(['project_id'=>(int)$selected,'csrf'=>$csrf,'endpoint'=>'/aivisiory/page-check-enqueue','job_endpoint'=>'/aivisiory/page-check-job','history_endpoint'=>'/aivisiory/page-check-history','diff_endpoint'=>'/aivisiory/page-check-diff','batch_endpoint'=>'/aivisiory/seo-batch-enqueue','summary_endpoint'=>'/aivisiory/seo-queue-summary'],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?></script></body></html>

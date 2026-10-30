@@ -1,0 +1,101 @@
+{
+    "scope": "real SQL with deterministic gateway fixtures, no provider calls",
+    "cases": [
+        {
+            "test": "pending does not create money",
+            "status": "PASS"
+        },
+        {
+            "test": "same intent replay",
+            "status": "PASS"
+        },
+        {
+            "test": "amount conflict",
+            "status": "PASS"
+        },
+        {
+            "test": "foreign intent inaccessible",
+            "status": "PASS"
+        },
+        {
+            "test": "foreign order attachment denied",
+            "status": "PASS"
+        },
+        {
+            "test": "order replacement denied",
+            "status": "PASS"
+        },
+        {
+            "test": "receipt mismatch currency",
+            "status": "PASS"
+        },
+        {
+            "test": "receipt mismatch status",
+            "status": "PASS"
+        },
+        {
+            "test": "receipt mismatch amount_cents",
+            "status": "PASS"
+        },
+        {
+            "test": "receipt mismatch order_id",
+            "status": "PASS"
+        },
+        {
+            "test": "receipt mismatch capture_id",
+            "status": "PASS"
+        },
+        {
+            "test": "invalid captures preserve balance",
+            "status": "PASS"
+        },
+        {
+            "test": "verified fixture credited",
+            "status": "PASS"
+        },
+        {
+            "test": "same capture replay",
+            "status": "PASS"
+        },
+        {
+            "test": "conflicting capture replay",
+            "status": "PASS"
+        },
+        {
+            "test": "capture cannot fund another wallet",
+            "status": "PASS"
+        },
+        {
+            "test": "duplicate capture rolls back second wallet",
+            "status": "PASS"
+        },
+        {
+            "test": "balance cents exact",
+            "status": "PASS"
+        },
+        {
+            "test": "topup audit passes",
+            "status": "PASS"
+        },
+        {
+            "test": "tampered credit detected",
+            "status": "PASS"
+        },
+        {
+            "test": "keyset pages 20 plus 3",
+            "status": "PASS"
+        },
+        {
+            "test": "pages do not overlap",
+            "status": "PASS"
+        },
+        {
+            "test": "foreign pagination has no rows",
+            "status": "PASS"
+        },
+        {
+            "test": "audit after multiple credits",
+            "status": "PASS"
+        }
+    ]
+}

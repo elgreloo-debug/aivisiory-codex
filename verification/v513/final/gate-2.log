@@ -1,0 +1,10 @@
+{
+    "version": "v176",
+    "mysql_only": true,
+    "configured": true,
+    "pdo_mysql": true,
+    "connected": true,
+    "vendor_verified": true,
+    "server_version": "8.4.13",
+    "error": null
+}

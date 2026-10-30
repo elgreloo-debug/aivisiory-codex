@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "test": "028 applied and repeat skipped",
+      "status": "PASS"
+    },
+    {
+      "test": "existing passwords wallets and local/network records preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "service table initially empty, no fabricated observations",
+      "status": "PASS"
+    }
+  ]
+}

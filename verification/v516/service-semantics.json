@@ -1,0 +1,250 @@
+{
+    "expected_authoring": "Hand-authored arithmetic\/set\/markup facts from fixture input; no output snapshots generated",
+    "services": [
+        {
+            "service": "page_seo",
+            "expected_reason": "MISSING_DESCRIPTION ISSUE from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "technical_seo",
+            "expected_reason": "NOINDEX_META PASS from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "metadata",
+            "expected_reason": "MISSING_DESCRIPTION ISSUE from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "content",
+            "expected_reason": "MISSING_DESCRIPTION ISSUE from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "keyword_recommendations",
+            "expected_reason": "two phrases have lexical Jaccard2\/3,one connected component",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "gsc_queries",
+            "expected_reason": "2+1 clicks;100+50 impressions; weighted position 28\/3",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "rank_tracking",
+            "expected_reason": "one supplied URL at position8",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "competitor_analysis",
+            "expected_reason": "competitor set minus own set contains brake pads only",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "content_gaps",
+            "expected_reason": "competitor set minus own set contains brake pads only",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "search_intent",
+            "expected_reason": "one supplied suggestion, grounded in declared fact f1",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "ai_page_analysis",
+            "expected_reason": "one supplied suggestion, grounded in declared fact f1",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "geo_readiness",
+            "expected_reason": "H1_COUNT PASS from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "ai_mentions",
+            "expected_reason": "one explicit whole entity mention",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "pagespeed",
+            "expected_reason": "third of4 sorted samples is nearest-rank p75",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "mobile",
+            "expected_reason": "700px content exceeds375px viewport",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "schema",
+            "expected_reason": "SCHEMA_SYNTAX NOT_APPLICABLE from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "images",
+            "expected_reason": "MISSING_ALT_ATTRIBUTE ISSUE from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "internal_links",
+            "expected_reason": "EMPTY_ANCHORS PASS from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "broken_links",
+            "expected_reason": "BROKEN_LINK_TARGET ISSUE from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "indexability",
+            "expected_reason": "NOINDEX_META PASS from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "robots_sitemap",
+            "expected_reason": "NOINDEX_META PASS from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "backlinks",
+            "expected_reason": "one unique supplied pair\/domain,not marked nofollow",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "gsc",
+            "expected_reason": "2+1 clicks;100+50 impressions; weighted position 28\/3",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "ga4",
+            "expected_reason": "100 sessions,2 converted sessions,3 events and12000 minor units",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "ctr_opportunities",
+            "expected_reason": "1\/1000 gives0.1% CTR;position8 matches disclosed heuristic",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "ranking_opportunities",
+            "expected_reason": "1\/1000 gives0.1% CTR;position8 matches disclosed heuristic",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "conversion_opportunities",
+            "expected_reason": "120 supplied sessions,zero supplied events",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "decline_detection",
+            "expected_reason": "100 to50 is50% decline",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "growth_opportunities",
+            "expected_reason": "declining series,2 distinct supplied keywords",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "action_plan",
+            "expected_reason": "critical supplied finding maps to P0",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "fix_verification",
+            "expected_reason": "MISSING_DESCRIPTION ISSUE from explicit fixture markup\/capture",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "post_fix_impact",
+            "expected_reason": "10 to20 is+10\/+100%; no causal attribution",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "history",
+            "expected_reason": "one authorized saved record",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "monitoring",
+            "expected_reason": "reading10 is less than threshold20",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        },
+        {
+            "service": "reports",
+            "expected_reason": "references exact authorized baseline",
+            "result": "PASS_BOUNDED_SEMANTICS",
+            "invalid_scope": "REJECTED",
+            "full_service_certification": false
+        }
+    ]
+}

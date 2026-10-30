@@ -1,0 +1,2542 @@
+[
+  {
+    "id": "page_seo",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "providers",
+          "connection": "configured_provider",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "page_report",
+      "required": [
+        "url",
+        "score",
+        "score_explanation",
+        "findings",
+        "recommendations"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "technical_seo",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "technical_findings",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "metadata",
+    "public_url": "/{lang}/features/meta-tags",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "metadata_findings",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "content",
+    "public_url": "/{lang}/features/content-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "ai",
+          "connection": "platform_credential",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "content_findings",
+      "required": [
+        "url",
+        "findings",
+        "recommendations"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "keyword_recommendations",
+    "public_url": "/{lang}/features/keyword-research",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url",
+        "topic"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "gsc",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        },
+        {
+          "id": "dataforseo",
+          "connection": "platform_credential",
+          "freshness_hours": 168,
+          "failure": "NEEDS_CONNECTION"
+        },
+        {
+          "id": "ai",
+          "connection": "platform_credential",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "keyword_suggestions",
+      "required": [
+        "url",
+        "keywords",
+        "source_provenance"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "gsc_queries",
+    "public_url": "/{lang}/features/google-search-console",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url",
+        "oauth"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "gsc",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "gsc_query_metrics",
+      "required": [
+        "url",
+        "period",
+        "clicks",
+        "impressions",
+        "ctr",
+        "position",
+        "queries"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "rank_tracking",
+    "public_url": "/{lang}/features/keyword-rank-tracking",
+    "customer_section": "/dashboard/keywords",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "keyword",
+        "location"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "dataforseo",
+          "connection": "platform_credential",
+          "freshness_hours": 168,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "rank_observations",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "competitor_analysis",
+    "public_url": "/{lang}/features/competitor-analysis",
+    "customer_section": "/dashboard/competitors",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url",
+        "competitor_urls"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "providers",
+          "connection": "configured_provider",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "competitor_comparison",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "content_gaps",
+    "public_url": "/{lang}/features/content-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url",
+        "competitors"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "ai",
+          "connection": "platform_credential",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "gap_findings",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "search_intent",
+    "public_url": "/{lang}/features/content-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url",
+        "query"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "ai",
+          "connection": "platform_credential",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "intent_assessment",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "ai_page_analysis",
+    "public_url": "/{lang}/features/ai-seo-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "ai",
+          "connection": "platform_credential",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "ai_recommendations",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "geo_readiness",
+    "public_url": "/{lang}/features/ai-visibility",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "ai",
+          "connection": "platform_credential",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "readiness_report",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "ai_mentions",
+    "public_url": "/{lang}/features/ai-visibility",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "entity",
+        "prompts"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "provider",
+          "connection": "configured_provider",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "mention_evidence",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "pagespeed",
+    "public_url": "/{lang}/features/pagespeed",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "pagespeed",
+          "connection": "google_api",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "performance_metrics",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "mobile",
+    "public_url": "/{lang}/features/pagespeed",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "pagespeed",
+          "connection": "google_api",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        },
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "mobile_findings",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "schema",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "structured_data_findings",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "images",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "image_findings",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "internal_links",
+    "public_url": "/{lang}/features/internal-linking",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "internal_link_findings",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "broken_links",
+    "public_url": "/{lang}/features/internal-linking",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "link_health",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "indexability",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "gsc",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "indexability_signals",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "robots_sitemap",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "crawl_configuration",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "backlinks",
+    "public_url": "/{lang}/features/backlink-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "domain_or_url"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "provider",
+          "connection": "configured_provider",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "backlink_summary",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "gsc",
+    "public_url": "/{lang}/features/google-search-console",
+    "customer_section": "/dashboard/integrations/google",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "oauth_property"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "gsc",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "gsc_metrics",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "ga4",
+    "public_url": "/{lang}/features/google-analytics",
+    "customer_section": "/dashboard/integrations/google",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "oauth_property"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "ga4",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "ga4_metrics",
+      "required": [
+        "property_id",
+        "period",
+        "metrics"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "ctr_opportunities",
+    "public_url": "/{lang}/features/google-search-console",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "gsc_metrics"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "gsc",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        },
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "opportunities",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "ranking_opportunities",
+    "public_url": "/{lang}/features/keyword-rank-tracking",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "gsc_metrics"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "gsc",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        },
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "opportunities",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "conversion_opportunities",
+    "public_url": "/{lang}/features/google-analytics",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "gsc",
+        "ga4"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "gsc",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        },
+        {
+          "id": "ga4",
+          "connection": "client_google_oauth_readonly",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        },
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "opportunities",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "decline_detection",
+    "public_url": "/{lang}/features/google-search-console",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "history"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "alerts",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "growth_opportunities",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "history",
+        "keywords"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "providers",
+          "connection": "configured_provider",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "opportunities",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "action_plan",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/recommendations",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "findings"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "ai",
+          "connection": "platform_credential",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "prioritized_actions",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "fix_verification",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "url",
+        "baseline"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "providers",
+          "connection": "configured_provider",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "verified_fixes",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "post_fix_impact",
+    "public_url": "/{lang}/features/google-analytics",
+    "customer_section": "/dashboard/reports",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "baseline",
+        "gsc",
+        "ga4"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "impact_comparison",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "history",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/history",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "project"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "analysis_history",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "monitoring",
+    "public_url": "/{lang}/features/seo-monitoring",
+    "customer_section": "/dashboard/monitoring",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "rules"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "local",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        },
+        {
+          "id": "smtp",
+          "connection": "platform_credential",
+          "freshness_hours": 24,
+          "failure": "NEEDS_CONNECTION"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "notifications",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  },
+  {
+    "id": "reports",
+    "public_url": "/{lang}/features/seo-reports",
+    "customer_section": "/dashboard/reports",
+    "admin_section": "/admin/services",
+    "request": {
+      "required": [
+        "report_id"
+      ],
+      "tenant_scope": "account_id + project_id; verify membership before every read/write",
+      "validation": "strict allowlist; URL SSRF protections where URL supplied"
+    },
+    "execution": {
+      "providers": [
+        {
+          "id": "php",
+          "connection": "none",
+          "freshness_hours": 24,
+          "failure": "ERROR"
+        }
+      ],
+      "cache": "tenant-and-provider-aware TTL; invalidate on change",
+      "cost": "local-first; quote before any paid call; log actual units"
+    },
+    "response": {
+      "schema_id": "pdf_report",
+      "required": [
+        "items",
+        "evidence"
+      ],
+      "common_required": [
+        "service_id",
+        "project_id",
+        "run_id",
+        "status",
+        "generated_at",
+        "data_freshness",
+        "evidence_type",
+        "evidence",
+        "cost_usd",
+        "customer_charge_usd"
+      ],
+      "evidence_types": [
+        "FACT",
+        "INTERPRETATION",
+        "RECOMMENDATION",
+        "FORECAST"
+      ],
+      "statuses": [
+        "VERIFIED",
+        "DEMO",
+        "NEEDS_CONNECTION",
+        "STALE",
+        "ERROR"
+      ]
+    },
+    "security": {
+      "require_project_access": true,
+      "provider_secrets_in_response": false,
+      "do_not_fabricate_metrics": true
+    },
+    "verification": {
+      "unit": "NOT_RUN",
+      "mysql_integration": "NOT_RUN",
+      "provider_integration": "NOT_RUN",
+      "ux": "NOT_RUN"
+    },
+    "implementation": "PLANNED"
+  }
+]

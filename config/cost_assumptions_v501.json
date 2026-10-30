@@ -1,0 +1,28 @@
+{
+  "version": "cost-assumptions-v501",
+  "currency": "USD",
+  "paid_dispatch_enabled": false,
+  "wallet_debits_enabled_by_this_catalog": false,
+  "catalog_state": "DEMO_QUOTES_AND_UNVERIFIED_ASSUMPTIONS_ONLY",
+  "demo_price_source": "config/demo_prices_v61.json",
+  "demo_price_status": "DEMO_NOT_COST_EVIDENCE",
+  "target_margin_bps": 7000,
+  "markup_formula": "customer_price = ceil(actual_cost / (1 - target_margin_bps / 10000), currency_minor_unit)",
+  "assumption_fields": {
+    "provider_or_local_source": null,
+    "cost_basis": null,
+    "unit": null,
+    "source_checked_at": null,
+    "ttl_seconds": null,
+    "uncertainty_range": null,
+    "markup_bps": 7000,
+    "state": "UNKNOWN_UNTIL_SOURCE_AND_UNIT_COST_ARE_VERIFIED"
+  },
+  "catalog": [],
+  "rules": [
+    "Do not treat configured demo prices as vendor cost or customer tariff approval.",
+    "Do not reserve, debit, refund, or dispatch paid work using this catalog.",
+    "Before enabling paid service, record source, billable unit, currency conversion, freshness TTL, uncertainty, and a reconciliation method.",
+    "Cost and price estimates must be versioned and explain assumptions to the client before purchase."
+  ]
+}

@@ -1,0 +1,59 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+/** Keep imported severity and factor-specific semantics through the shared report factory. */
+final class RecommendationPolicy {
+ private const SERVICES=[
+  'cannibalization'=>['B26','E12','P07'],'content_gaps'=>['B27','J07'],'competitor_analysis'=>['J08'],
+  'pagespeed'=>['C01','C02','C03'],'mobile'=>['I01','I16'],'broken_links'=>['A21'],
+  'action_plan'=>['P11'],'decline_detection'=>['P05'],'ctr_opportunities'=>['P01'],
+  'ranking_opportunities'=>['P02'],'conversion_opportunities'=>['P03'],'monitoring'=>['O15'],
+  'ai_page_analysis'=>['B23'],'search_intent'=>['B07'],'growth_opportunities'=>['P20']
+ ];
+ private const CODES=['NOINDEX_META'=>['A03'],'ROBOTS_ACCESS'=>['A05'],'HTTP_ROBOTS'=>['A04'],'CANONICAL_CONFLICT'=>['A07'],'MISSING_TITLE'=>['B01'],'MISSING_DESCRIPTION'=>['B02'],'H1_COUNT'=>['B03']];
+ public static function signal(string $service,string $code,array $evidence,string $source,string $at):array {
+  $original=$evidence['finding_code']??$evidence['code']??null;$severity=$evidence['severity']??null;
+  if(!in_array($severity,['critical','high','medium','low'],true))$severity=match($evidence['priority']??null){'P0'=>'critical','P1','high'=>'high','P3','low'=>'low',default=>'medium'};
+  if(is_string($original)&&isset(self::CODES[$original]))$code=$original;
+  $factors=self::CODES[$code]??self::SERVICES[$service]??['O16'];
+  if($code==='POOR_CWV')$factors=[match($evidence['metric']??null){'lcp_ms'=>'C01','inp_ms'=>'C02','cls'=>'C03',default=>'C06'}];
+  $category=match($factors[0][0]){'A'=>'TECHNICAL_SEO','B'=>'ON_PAGE_SEO','C'=>'PERFORMANCE','E'=>'INTERNAL_LINKING','G'=>'AI_VISIBILITY','H','I'=>'UX_CRO','O'=>'ANALYTICS',default=>'GROWTH_OPPORTUNITY'};
+  return ['code'=>$code,'factors'=>$factors,'category'=>$category,'status'=>'ISSUE','severity'=>$severity,'source'=>$source,'observed_at'=>$at,'evidence'=>$evidence];
+ }
+ public static function apply(array $rec,array $check,string $lang):array {
+  $severity=$check['severity'];$rec['severity']=$severity;$rec['priority']=$severity==='critical'?'P0':($severity==='low'?'P3':($severity==='high'?'P1':$rec['priority']));
+  if($rec['priority']==='P0')$rec['group']='CRITICAL_FIXES';
+  elseif($check['category']==='UX_CRO')$rec['group']='CONVERSION_OPPORTUNITIES';
+  elseif($check['category']==='AI_VISIBILITY')$rec['group']='AI_VISIBILITY_OPPORTUNITIES';
+  $rec['priority_inputs']['severity']=$severity;
+  if($check['category']!=='TECHNICAL_SEO'&&!in_array($check['code'],array_keys(self::CODES),true)){
+   [$steps,$verify]=match($lang){
+    'ru'=>[['Проверьте указанные наблюдения, источник, единицы и период.','Внесите изменение для указанного фактора на тестовой копии; сохраните исходные наблюдения.','Соберите новые данные того же источника и сопоставимого периода; сравните показатель и ограничения.'],'Повторите эту проверку с новыми данными того же источника и сопоставимого периода. Отсутствие данных не означает исправление.'],
+    'uk','ua'=>[['Перевірте наведені спостереження, джерело, одиниці й період.','Внесіть зміну для зазначеного фактора на тестовій копії; збережіть початкові спостереження.','Зберіть нові дані того самого джерела та порівнюваного періоду; порівняйте показник й обмеження.'],'Повторіть перевірку з новими даними того самого джерела та порівнюваного періоду. Відсутність даних не означає виправлення.'],
+    default=>[['Review the named observations, source, units and period.','Test the factor-specific change while retaining the baseline evidence.','Collect new evidence from the same source and comparable period; compare the metric and limitations.'],'Repeat this check using the same source and a comparable period. Missing data does not mean resolved.']};
+   $rec['implementation_steps']=$steps;$rec['verification_method']=$verify;
+  }
+  // Normalize the producer output to the shared evidence-first contract.
+  // Unknown impact, effort, confidence or cost stays explicitly unassessed.
+  $rec['business_impact']??=['traffic'=>null,'conversion'=>null,'revenue'=>null,'status'=>'NOT_ESTIMATED'];
+  if(is_array($rec['business_impact'])&&!isset($rec['business_impact']['status']))$rec['business_impact']['status']='NOT_ESTIMATED';
+  $rec['estimated_effort']??=['level'=>'NOT_ASSESSED','cost'=>null];
+  $rec['confidence']??=null;
+  $rec['confidence_status']=$rec['confidence']===null?'NOT_ASSESSED':'PRODUCER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED';
+  $rec['priority_inputs']??=[];
+  $rec['priority_inputs']['dependencies']??=[];
+  $rec['priority_inputs']['estimated_cost']??=null;
+  $rec['priority_inputs']['estimated_cost_status']??='NOT_ASSESSED';
+  $rec['priority_inputs']['dependencies_status']??='NOT_ASSESSED';
+  $rec['cost_basis']??=['status'=>'UNKNOWN_NOT_ZERO','currency'=>null,'amount'=>null,'source'=>null];
+  $rec['current_status']??='OPEN';
+  $rec['created_at']??=$check['observed_at']??null;
+  $rec['updated_at']??=$rec['created_at'];
+  $rec['analysis_version']??='service-workbench-v281';
+  $rec['data_source']??=$check['source']??null;
+  $rec['evidence_source']??=['source'=>$check['source']??null,'observed_at'=>$check['observed_at']??null,'scope'=>'SERVICE_WORKBENCH_CHECK'];
+  $rec['recommendation_id']??=$rec['id']??null;
+  $rec['recommendation_contract_version']='recommendation-contract-v505-static';
+  return $rec;
+ }
+}

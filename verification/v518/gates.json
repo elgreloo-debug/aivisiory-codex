@@ -1,0 +1,74 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 0,
+    "seconds": 19.297
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/mock_operator_v517.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.409
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/mock_http_v518.py"
+    ],
+    "exit_code": 0,
+    "seconds": 3.885
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/service_acceptance_v515.php"
+    ],
+    "exit_code": 0,
+    "seconds": 5.36
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/offline_gate_v453.py"
+    ],
+    "exit_code": 0,
+    "seconds": 7.586
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/integration_gate_v453.py"
+    ],
+    "exit_code": 0,
+    "seconds": 23.687
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/operations_v517.php"
+    ],
+    "exit_code": 0,
+    "seconds": 5.701
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/paid_workflow_v516.php"
+    ],
+    "exit_code": 0,
+    "seconds": 7.645
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/operator_query_v518.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.573
+  }
+]

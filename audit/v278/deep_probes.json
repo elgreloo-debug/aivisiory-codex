@@ -1,0 +1,118 @@
+[
+  {
+    "id": "D01",
+    "expected": "Critical imported action retains P0",
+    "actual": "P0",
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. Executor signal SERVICE_OPPORTUNITY uses default medium, original severity only in evidence"
+  },
+  {
+    "id": "D02",
+    "expected": "PDF serializes post-fix nested metrics without Array/warnings",
+    "actual": [],
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. Pdf::render casts each provenance value to string"
+  },
+  {
+    "id": "D03",
+    "expected": "Every metric provenance value is scalar with true unit and evidence period",
+    "actual": [
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double",
+      "double"
+    ],
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. post_fix_impact uses metrics[gsc/ga4] nested arrays wrapped as count with current snapshot period"
+  },
+  {
+    "id": "D04",
+    "expected": "Empty imported orders marked NEEDS_DATA; no confirmed revenue zero",
+    "actual": {
+      "status": "NEEDS_DATA",
+      "metrics": {
+        "orders": null,
+        "revenue_cents": null
+      }
+    },
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. Executor empty-list guard checks rows/observations/keywords only, excludes orders/allocations"
+  },
+  {
+    "id": "D05",
+    "expected": "Empty backlink evidence marked NEEDS_DATA",
+    "actual": {
+      "status": "NEEDS_DATA",
+      "metrics": {
+        "backlinks": null,
+        "referring_domains": null
+      }
+    },
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. Analyses backlink output links=[], guard does not check links"
+  },
+  {
+    "id": "D06",
+    "expected": "AI aggregate metric period tied to imported observation dates",
+    "actual": {
+      "imported": [
+        "2026-10-26T10:00:00Z"
+      ],
+      "period": {
+        "start": "2026-10-26T10:00:00Z",
+        "end": "2026-10-26T10:00:00Z",
+        "kind": "SUPPLIED_OBSERVATION_RANGE"
+      }
+    },
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. Executor falls back to processing timestamp because ai_mentions detail lacks period/observed_at"
+  },
+  {
+    "id": "D07",
+    "expected": "Identical HTML across different projects has distinct recommendation IDs",
+    "actual": {
+      "project1": "2ae075f0e7531f5b1d8fe292c6148a2a",
+      "project2": "6e0392f624cbe834f44f72892232ca50"
+    },
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. Informational scope probe only; tenant security relies on project ACL, no cross-project reads claimed"
+  },
+  {
+    "id": "D08",
+    "expected": "39 bounded operation inputs available",
+    "actual": 39,
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. tests/fixtures/service_inputs_v276.json"
+  },
+  {
+    "id": "D09",
+    "expected": "Percentage metric has percent unit",
+    "actual": "percent",
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. Executor default unit count does not recognize *_percent"
+  },
+  {
+    "id": "D10",
+    "expected": "Recommendation names the applicable factor and category",
+    "actual": {
+      "factor": [
+        "A03"
+      ],
+      "category": "TECHNICAL_SEO"
+    },
+    "status": "PASS",
+    "evidence": "Original v277 finding reproduced against v278; current outcome above. Generic service signals assign factors=[] and TECHNICAL_HTML to non-HTML actions"
+  }
+]

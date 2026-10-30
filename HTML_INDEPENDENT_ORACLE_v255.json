@@ -1,0 +1,34 @@
+{
+  "scope": "INDEPENDENT_PYTHON_HTML_REFERENCE_AND_PHP_SOURCE_GUARDS_NOT_PHP_DOM_RUNTIME",
+  "checks": [
+    {
+      "name": "jsonld MIME matching with charset and exclusion of near-match",
+      "pass": true
+    },
+    {
+      "name": "malformed JSON-LD counted",
+      "pass": true
+    },
+    {
+      "name": "hidden content excluded from independent reference",
+      "pass": true
+    },
+    {
+      "name": "visible text retained",
+      "pass": true
+    },
+    {
+      "name": "PHP implementation includes DOM availability gate",
+      "pass": true
+    },
+    {
+      "name": "PHP implementation includes JSON-LD MIME matching",
+      "pass": true
+    },
+    {
+      "name": "PHP implementation includes snapshot-before-remove",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

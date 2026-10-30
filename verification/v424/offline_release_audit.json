@@ -1,0 +1,50 @@
+{
+  "version": "v424",
+  "scope": "static/offline only",
+  "checks": {
+    "route_ids_unique": {
+      "status": "PASS",
+      "details": 63
+    },
+    "route_paths_unique_per_zone": {
+      "status": "PASS",
+      "details": null
+    },
+    "route_metadata_complete": {
+      "status": "PASS",
+      "details": [
+        "auth",
+        "customer",
+        "operations",
+        "platform",
+        "public"
+      ]
+    },
+    "service_ids_unique": {
+      "status": "PASS",
+      "details": null
+    },
+    "service_titles_three_languages": {
+      "status": "PASS",
+      "details": null
+    },
+    "factor_registry_349_unique": {
+      "status": "PASS",
+      "details": null
+    },
+    "public_baseline_reference": {
+      "status": "NOT_VERIFIED",
+      "details": []
+    }
+  },
+  "failed_checks": [],
+  "unverified": [
+    "DOM/mbstring dependent service positive cases",
+    "MySQL persistence and concurrency",
+    "HTTP/browser RBAC and CSRF",
+    "PDF export",
+    "PayPal and external providers",
+    "Responsive visual fidelity to V8.13"
+  ],
+  "artifact_policy": "No destructive cleanup of historical tests or migration files without dependency validation"
+}

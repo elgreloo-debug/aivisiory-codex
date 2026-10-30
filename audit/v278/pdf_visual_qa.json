@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "cases": [
+    "EN page_seo",
+    "RU post_fix_impact with source periods",
+    "UA action_plan P0"
+  ],
+  "pages_viewed": 3,
+  "glyphs_clipping_overlap": "No observed defect",
+  "unit_pdf_renders": 117,
+  "legacy_pdf": true,
+  "multi_page_pdf": true,
+  "provider_calls": false
+}

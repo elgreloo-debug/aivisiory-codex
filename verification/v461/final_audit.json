@@ -1,0 +1,297 @@
+{
+  "version": "v461",
+  "date": "2026-10-28",
+  "status": "NOT_READY_FOR_CLIENTS_OR_PRODUCTION",
+  "overall_readiness_score": "2/5 expert maturity estimate, not an empirical market rating",
+  "owner_direction": {
+    "persona_modes": "cancelled",
+    "shared_interface": "one interface and same client feature set for all",
+    "implementation": "Business/Professional/Agency selector and mode query removed",
+    "test": "tests/dashboard_shared_ui_v458.php PASS"
+  },
+  "prompt_hashes": {
+    "master": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84",
+    "factor_source": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc"
+  },
+  "inventory": {
+    "routes": 63,
+    "planned_canonical_routes_historical_v453": 27,
+    "public_pages": 25,
+    "seeded_blog_records": 18,
+    "services": 35,
+    "factors": 349,
+    "factor_e2e_certified": 0,
+    "migrations": 35,
+    "missing_migration_numbers": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "created_tables_static": 59
+  },
+  "historical_db_tests_v453": {
+    "environment": "PHP 8.3.6 + MariaDB 10.11.14; historical, not current MySQL 8 acceptance",
+    "migration_apply_repeat_status": "PASS",
+    "offline_suites_pass": 21,
+    "php_lint_files": 275,
+    "service_positive_negative_oversized_each": 35,
+    "service_sql_save_read_and_recommendations": "35/35 PASS; browser render/recheck 0/35 accepted",
+    "auth_http_cases": 22,
+    "account_http_cases": 61,
+    "service_http_sql_cases": 272,
+    "wallet_http_cases": 48,
+    "wallet_race": "8 requests, 1 credit, 7 replays",
+    "pdo_snapshot_restore": "61 tables; 7 cases; test snapshot only"
+  },
+  "current_v458_tests": {
+    "offline_gate": "22/22 PASS",
+    "php_lint": "275 files, 0 errors",
+    "public_http_smoke": "9/9 PASS; DB not tested",
+    "guest_route_privacy": "6/6 PASS",
+    "browser": "BLOCKED: Playwright unavailable",
+    "shared_interface": [
+      "dashboard_shared_ui_v458.php",
+      "dashboard_navigation_v203.php",
+      "dashboard_project_switcher_v207.php",
+      "dashboard_localization_v206.php",
+      "growth_dashboard_v97.php"
+    ],
+    "routes": "63 alignment PASS",
+    "service_traceability": "35 services PASS",
+    "static_contract_gate": "PASS"
+  },
+  "current_environment": {
+    "php": "8.3.6; DOM, mbstring, PDO MySQL available",
+    "mysql8": "BLOCKED in managed sandbox: UNIX socket/system group restrictions",
+    "apache": "BLOCKED: setgid restriction",
+    "browser": "BLOCKED: Playwright/Chromium unavailable",
+    "mysql8_tcp_only_attempt": "Attempted 3 configurations; MySQL aborts creating Unix socket before TCP listener; local TCP client connection refused.",
+    "apache_root_attempt": "Non-root blocked by setgid policy; Apache refuses unsafe root runtime. Apache not launched.",
+    "mysql_flavor_for_current_tests": "MySQL policy is not restricted to MySQL 8.4; MySQL runtime acceptance remains untested here.",
+    "docker": "Docker Engine and Compose unavailable in managed sandbox; Unix sockets denied."
+  },
+  "prototype": {
+    "present": true,
+    "sha256": "d97a0fb800e9ce5e420336880fe277a5dc29b962be21c706c9150b9aec230baf",
+    "visual_parity": "NOT TESTED"
+  },
+  "economics": {
+    "pay_as_you_go": "preserved",
+    "minimum_topup_usd": 10,
+    "target_margin_percent": 70,
+    "actual_margin": "UNVERIFIED",
+    "refund_budget_settlement": "INCOMPLETE"
+  },
+  "integrations": {
+    "user_authorization": "latest user instruction broadly authorizes methods needed for completion",
+    "runtime_credentials": "no provider/API environment variables are configured in this workspace; values were not read",
+    "live_calls": 0,
+    "result": "Unable to perform live integration acceptance without configured credentials/accounts."
+  },
+  "client_utility_and_risk": "Broad technical analysis/reporting base; not yet validated for customer outcomes, 349-factor trust, usability, costs or willingness-to-pay.",
+  "mysql_policy": {
+    "status": "PASS",
+    "accepted": "MySQL/Percona Server 5.7+",
+    "rejected": [
+      "MariaDB",
+      "TiDB",
+      "OceanBase",
+      "versions below 5.7"
+    ],
+    "case_count": 19,
+    "mysql_84_exclusive": false
+  },
+  "current_v460_tests": {
+    "all_root_php_scripts": {
+      "PASS": 384,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0
+    },
+    "offline_gate": "22/22 PASS; 275 PHP files linted, 0 errors",
+    "offline_suite_count": 22,
+    "php_lint_files": 275,
+    "php_lint_errors": 0,
+    "migration_static": {
+      "status": "PASS",
+      "migration_count": 35,
+      "sql_statement_count": 63,
+      "created_tables": 59,
+      "foreign_key_references": 56,
+      "version_gaps": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "issues": [],
+      "database_execution": "NOT_TESTED"
+    },
+    "compose_yaml": "PASS_STATIC_ONLY; six services, internal network, loopback ports, tmpfs DB, separate app/test-admin users, scoped phpMyAdmin",
+    "bash_python_syntax": "PASS_STATIC",
+    "test_stack_attempt": "BLOCKED: Docker Engine/Compose not installed; runner exited 77",
+    "mysql_connectivity": {
+      "version": "v176",
+      "mysql_only": true,
+      "configured": false,
+      "pdo_mysql": true,
+      "connected": false,
+      "vendor_verified": false,
+      "server_version": null,
+      "error": "MYSQL_DSN_OR_PDO_MYSQL_MISSING"
+    },
+    "mysql_migrations": "NOT_RUN",
+    "apache_mysql_phpmyadmin_chromium": "NOT_RUN",
+    "public_http": "9/9 PASS",
+    "unauthenticated_security_http": "3/3 PASS",
+    "service_supplied_fixtures": {
+      "services": 35,
+      "positive_pass": 35,
+      "negative_pass": 35,
+      "oversize_pass": 35,
+      "server_side_report_render_pass": 35,
+      "browser_e2e_certified": 0,
+      "export_certified": 0
+    },
+    "docker_launcher": "BLOCKED_ENV exit 77; no Docker Engine/Compose installed; no service started",
+    "restore_drill_in_stack": "Configured to run on the disposable test server; not run in this workspace",
+    "mysql_policy_cases": "19 PASS; MySQL/Percona 5.7+ permitted, ambiguous untagged 10.x rejected"
+  },
+  "testing_environment_solution": {
+    "default_mysql_image": "mysql:8.4; override AIVISIORY_TEST_MYSQL_IMAGE",
+    "phpmyadmin_image": "phpmyadmin:5.2.3-apache",
+    "apache_php": "PHP 8.3 Apache image with PDO MySQL, DOM and mbstring",
+    "browser": "Selenium Chromium 4.51.0; browser check script added",
+    "isolation": "internal Docker network, loopback-only host ports, tmpfs MySQL data, generated disposable passwords",
+    "launchers": [
+      "scripts/run_mysql_test_stack.ps1",
+      "scripts/run_mysql_test_stack.sh"
+    ],
+    "runtime_execution": "BLOCKED_IN_THIS_WORKSPACE; ready for Docker Desktop/Engine host",
+    "test_runner_db_user": "Separate integration-admin; not passed to Apache app",
+    "restore_drill": "Enabled by explicit disposable-only flag and exact restore database name"
+  },
+  "current_v461_tests": {
+    "full_php_suite": {
+      "PASS": 384,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "run_location": "isolated disposable copy of same source tree"
+    },
+    "offline_gate": "22/22 PASS; 275 PHP files linted, 0 errors",
+    "service_workbench_pipeline": {
+      "services": 35,
+      "pipeline_validated": 35,
+      "positive_pass": 35,
+      "positive_uncovered": 0,
+      "positive_failed": 0,
+      "positive_blocked_env": 0,
+      "negative_pass": 35,
+      "negative_failed": 0,
+      "oversize_pass": 35,
+      "oversize_failed": 0
+    },
+    "service_semantics": {
+      "assertions": 819,
+      "localized_pdf_renders": 117,
+      "provider_calls": 0,
+      "status": "PASS"
+    },
+    "legacy_offline_evidence_executor": {
+      "pass": 80,
+      "executed_service_fixtures": [
+        "rank_tracking",
+        "competitor_analysis",
+        "pagespeed",
+        "backlinks"
+      ],
+      "contract_only_services": [
+        "page_seo",
+        "technical_seo",
+        "metadata",
+        "content",
+        "keyword_recommendations",
+        "gsc_queries",
+        "content_gaps",
+        "search_intent",
+        "ai_page_analysis",
+        "geo_readiness",
+        "ai_mentions",
+        "mobile",
+        "schema",
+        "images",
+        "internal_links",
+        "broken_links",
+        "indexability",
+        "robots_sitemap",
+        "gsc",
+        "ga4",
+        "ctr_opportunities",
+        "ranking_opportunities",
+        "conversion_opportunities",
+        "decline_detection",
+        "growth_opportunities",
+        "action_plan",
+        "fix_verification",
+        "post_fix_impact",
+        "history",
+        "monitoring",
+        "reports"
+      ],
+      "functional_e2e_verified": 0
+    },
+    "mock_ai": "9/9 offline fixtures PASS; live calls 0",
+    "public_php_render": {
+      "passed": 75,
+      "total": 75,
+      "scope": "25 pages x 3 locales; server-side render, not browser"
+    },
+    "php_builtin_http": {
+      "public_pass": 9,
+      "public_total": 9,
+      "unauthenticated_security_pass": 3,
+      "security_total": 3
+    },
+    "apache": {
+      "config_syntax": "PASS",
+      "runtime": "BLOCKED_ENV: runuser cannot set groups (Operation not permitted)"
+    },
+    "mysql": {
+      "binary_version": "8.0.46",
+      "config_validation": "PASS",
+      "runtime": "BLOCKED_ENV: UNIX Socket Operation not permitted",
+      "migrations": "NOT_TESTED"
+    },
+    "migration_static": {
+      "status": "PASS",
+      "migration_count": 35,
+      "sql_statement_count": 63,
+      "created_tables": 59,
+      "foreign_key_references": 56,
+      "gaps": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "db_execution": "NOT_TESTED"
+    },
+    "docker_stack": {
+      "status": "BLOCKED_ENV",
+      "exit_code": 77,
+      "stdout": "",
+      "stderr": "Docker Compose v2 is required to run the disposable MySQL/phpMyAdmin test stack.",
+      "secrets_generated": false,
+      "database_touched": false
+    },
+    "factors_certified": "0/349",
+    "browser_service_e2e": "NOT_TESTED",
+    "production_ready": false
+  }
+}

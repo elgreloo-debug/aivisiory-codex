@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/var/www/html/tests/integration/platform_admin_http_v486.py", line 56, in <module>
+    check('owner admin overview links readiness and support',status==200 and 'Platform Administration' in home and '/aivisiory/admin/readiness' in home and '/aivisiory/admin/support' in home)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/tests/integration/platform_admin_http_v486.py", line 36, in check
+    if not ok: raise AssertionError(name)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: owner admin overview links readiness and support

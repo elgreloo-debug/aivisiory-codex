@@ -1,0 +1,14 @@
+{
+  "php_files": 518,
+  "syntax_errors": [],
+  "tests": {
+    "verified_gateway_v330": "PASS",
+    "all_35_service_paths_v230": "PASS"
+  },
+  "preflight": {
+    "PASS": 241,
+    "ENV_BLOCKED": 10,
+    "SKIP": 15
+  },
+  "release_ready": false
+}

@@ -1,0 +1,9 @@
+{
+  "master_bytes": 529157,
+  "appendices": 5,
+  "v20_preserved": true,
+  "locale_ua": true,
+  "source_hash_ok": true,
+  "php_lint_total": 44,
+  "php_lint_failed": []
+}

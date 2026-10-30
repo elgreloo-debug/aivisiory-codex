@@ -1,0 +1,27 @@
+{
+  "version": "v503-static-traceability-draft",
+  "generated_at": "2026-10-29",
+  "spec_factor_count": 349,
+  "service_count": 35,
+  "factor_rows_status": "BLOCKED_NOT_RUN",
+  "service_rows_status": "BLOCKED_NOT_RUN",
+  "service_cases_scaffolded_not_executed": 245,
+  "factor_cases_scaffolded_not_executed": 2792,
+  "external_calls": "NONE",
+  "tests_run": false,
+  "source_artifacts": [
+    "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt",
+    "config/factors.json",
+    "config/services.json",
+    "config/service_execution_contracts_v42.json",
+    "verification/v492/FACTOR_349_STATUS_MATRIX_v492.csv",
+    "verification/v492/SERVICE_35_DEVELOPMENT_MATRIX_v492.csv"
+  ],
+  "limitations": [
+    "Static candidate code paths are not proof of working behavior.",
+    "Per-factor exact algorithm/UI/persistence/ACL/cost/recheck mapping remains explicitly NOT_RECONCILED.",
+    "Several nested input schemas remain draft contracts and require runtime reconciliation.",
+    "The contract draft is not accepted until tests and target-stack E2E pass.",
+    "No tests, lint, HTTP, browser, MySQL or external API calls are run by this generator."
+  ]
+}

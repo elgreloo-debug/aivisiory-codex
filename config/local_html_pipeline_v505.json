@@ -1,0 +1,93 @@
+{
+  "version": "local-html-evidence-pipeline-v505-policy",
+  "acceptance": "STATIC_POLICY_ONLY_NOT_TESTED",
+  "limits": {
+    "html_bytes": 1048576,
+    "url_bytes": 2048,
+    "remote_fetch": false,
+    "browser_execution": false
+  },
+  "shared_evidence_contract": {
+    "required": [
+      "url",
+      "input_provenance",
+      "analysis_version",
+      "observed_at",
+      "scope",
+      "checks",
+      "limits"
+    ],
+    "missing_source_state": "NOT_MEASURED",
+    "user_html_origin": "USER_SUPPLIED_HTML",
+    "http_or_crawl_capture_origin": "USER_SUPPLIED_CAPTURE_NOT_INDEPENDENTLY_VERIFIED",
+    "remote_fetch": "DISABLED"
+  },
+  "shared_input_validator": {
+    "file": "src/Seo/HtmlEvidenceInput.php",
+    "version": "html-evidence-input-v1",
+    "used_by": [
+      "src/Services/LocalPageAnalyzer.php",
+      "src/Seo/PageReportPipeline.php"
+    ],
+    "checks": [
+      "URL bytes/scheme/host/credentials/control characters",
+      "HTML nonempty and <= 1 MiB"
+    ],
+    "status": "CODE_ADDED_NOT_TESTED"
+  },
+  "paths": {
+    "local_page_analyzer": {
+      "file": "src/Services/LocalPageAnalyzer.php",
+      "version": "local-html-signals-v2",
+      "status": "ACTIVE_CANDIDATE"
+    },
+    "local_page_bundle": {
+      "file": "src/Services/LocalPageBundle.php",
+      "status": "ACTIVE_CANDIDATE",
+      "version_control": "input diagnostic_version"
+    },
+    "service_executor": {
+      "file": "src/ServiceWorkbench/Executor.php",
+      "version": "service-workbench-v281",
+      "status": "ACTIVE_CANDIDATE"
+    },
+    "page_report_pipeline": {
+      "file": "src/Seo/PageReportPipeline.php",
+      "status": "SEPARATE_PATH_NOT_UNIFIED"
+    },
+    "report_comparison": {
+      "file": "src/ServiceWorkbench/ReportComparison.php",
+      "version": "service-report-comparison-v504-static",
+      "scope": "Stored service report metric comparison only",
+      "status": "ADDITIONAL_PATH_NOT_HTML_PARSER_UNIFICATION"
+    },
+    "page_set_sample_graph": {
+      "file": "src/PageSet/PageFeatures.php + src/PageSet/PageSetReport.php",
+      "version": "page-set-v276",
+      "scope": "Only unique exact same-origin no-query edges in 2-20 user-supplied project pages; no crawl, orphan, indexing or impact claim",
+      "status": "STATIC_CODE_ADDED_NOT_TESTED",
+      "per_page_anchor_limit": 10000,
+      "query_target_state": "EXCLUDED_AND_COUNTED_NOT_COMPARABLE",
+      "comparison_metrics": [
+        "sample_target_url_ids",
+        "in_sample_inlinks",
+        "in_sample_outlinks",
+        "out_of_sample_internal_targets",
+        "empty_anchor_instances",
+        "generic_anchor_instances",
+        "query_targets_not_compared"
+      ]
+    }
+  },
+  "unresolved": [
+    "DOM visible-text extraction and block boundaries may differ.",
+    "The shared validator covers only common input limits; it does not unify parsing or evidence algorithms.",
+    "No common analysis version is propagated by all four paths.",
+    "Per-factor NOT_MEASURED and applicability mapping is incomplete.",
+    "Cross-path comparisons require same source, parser version, method and period.",
+    "ServiceWorkbench report comparison was added in v504; HTML evidence extraction paths remain separate and are not unified.",
+    "The v276 page-set graph is a separate bounded HTML path and does not unify its parser with PageReportPipeline or ServiceWorkbench.",
+    "PageSet v276 records graph counts and comparable sample deltas; acceptance and historical report UI compatibility are unverified."
+  ],
+  "no_certification_claim": true
+}

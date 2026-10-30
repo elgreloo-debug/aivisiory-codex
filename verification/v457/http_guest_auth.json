@@ -1,0 +1,39 @@
+{
+  "scope": "actual PHP built-in HTTP server; actual guest routes; browser portion unavailable",
+  "passed": 6,
+  "total": 7,
+  "results": [
+    {
+      "test": "HTTP auth gate /seo_action_workspace.php",
+      "pass": true,
+      "status": 403
+    },
+    {
+      "test": "No private content /seo_action_workspace.php",
+      "pass": true
+    },
+    {
+      "test": "HTTP auth gate /project_effectiveness.php",
+      "pass": true,
+      "status": 401
+    },
+    {
+      "test": "No private content /project_effectiveness.php",
+      "pass": true
+    },
+    {
+      "test": "HTTP auth gate /action_progress.php",
+      "pass": true,
+      "status": 401
+    },
+    {
+      "test": "No private content /action_progress.php",
+      "pass": true
+    },
+    {
+      "test": "Playwright/Chromium browser checks",
+      "pass": false,
+      "reason": "Playwright package is missing; bundled Chrome binary is malformed/segfaults."
+    }
+  ]
+}

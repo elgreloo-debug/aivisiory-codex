@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "name": "JavaScript parses: ai-demo.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: analysis-workspace.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: approved-home.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: blog-more.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: google-dashboard.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: growth-actions.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: growth-opportunities.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: monitoring.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: network-history.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: offline-billing.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: offline-job-status.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: page-set.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: project-comparison.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: seo-preview.js",
+      "status": "PASS"
+    },
+    {
+      "name": "ES module imports: server-tables.js",
+      "status": "PASS"
+    },
+    {
+      "name": "JavaScript parses: service-workbench.js",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile navigation expands with accessible state",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape closes mobile navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "language selector navigates to Ukrainian server page",
+      "status": "PASS"
+    },
+    {
+      "name": "en primary CTA uses actual server route",
+      "status": "PASS"
+    },
+    {
+      "name": "ru primary CTA uses actual server route",
+      "status": "PASS"
+    },
+    {
+      "name": "ua primary CTA uses actual server route",
+      "status": "PASS"
+    }
+  ],
+  "passed": 22,
+  "failed": 0
+}

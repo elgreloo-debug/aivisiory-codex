@@ -1,0 +1,84 @@
+{
+    "version": "deployment-preflight-v278",
+    "generated_at": "2026-10-26T07:07:31+00:00",
+    "decision": "ENVIRONMENT_BLOCKED",
+    "production_ready": false,
+    "scope": "Read-only CLI environment checks; product acceptance, web SAPI, browser, provider, finance, backup and restore are not certified",
+    "checks": [
+        {
+            "id": "php8",
+            "status": "PASS",
+            "scope": "Actual CLI runtime"
+        },
+        {
+            "id": "extension_pdo_mysql",
+            "status": "PASS",
+            "scope": "Actual CLI extension"
+        },
+        {
+            "id": "extension_dom",
+            "status": "PASS",
+            "scope": "Actual CLI extension"
+        },
+        {
+            "id": "extension_mbstring",
+            "status": "PASS",
+            "scope": "Actual CLI extension"
+        },
+        {
+            "id": "extension_curl",
+            "status": "PASS",
+            "scope": "Actual CLI extension"
+        },
+        {
+            "id": "extension_openssl",
+            "status": "PASS",
+            "scope": "Actual CLI extension"
+        },
+        {
+            "id": "extension_zlib",
+            "status": "PASS",
+            "scope": "Actual CLI extension"
+        },
+        {
+            "id": "production_environment",
+            "status": "BLOCKED",
+            "scope": "Configuration only, does not verify web server"
+        },
+        {
+            "id": "rate_secret",
+            "status": "BLOCKED",
+            "scope": "Presence\/length only; value is never printed"
+        },
+        {
+            "id": "mail_encryption_key",
+            "status": "BLOCKED",
+            "scope": "Expected64hex secret; value is never printed"
+        },
+        {
+            "id": "platform_encryption_key",
+            "status": "BLOCKED",
+            "scope": "Expected64hex secret; value is never printed"
+        },
+        {
+            "id": "account_mail_configuration",
+            "status": "BLOCKED",
+            "scope": "Encryption\/base URL missing or invalid; secrets omitted"
+        },
+        {
+            "id": "local_mail_export_disabled",
+            "status": "PASS",
+            "scope": "Production configuration"
+        },
+        {
+            "id": "https_public_url",
+            "status": "BLOCKED",
+            "scope": "Configured URL only, not DNS\/TLS verification"
+        },
+        {
+            "id": "database_connection",
+            "status": "SKIP",
+            "scope": "Pass --database for actual read-only connection checks"
+        }
+    ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "gate": "master_spec",
+    "status": "IN_PROGRESS",
+    "evidence": "v41 consolidation exists; legacy addenda semantic conflict resolution outstanding"
+  },
+  {
+    "gate": "service_contracts",
+    "status": "IN_PROGRESS",
+    "evidence": "35 machine-readable contracts; service-specific fields and provider APIs still need validation"
+  },
+  {
+    "gate": "public_content",
+    "status": "IN_PROGRESS",
+    "evidence": "localized page drafts exist; editorial depth and v8.13 visual parity unverified"
+  },
+  {
+    "gate": "blog_18",
+    "status": "BLOCKED",
+    "evidence": "18 drafts; full editorial articles and original images not complete"
+  },
+  {
+    "gate": "customer_dashboard",
+    "status": "IN_PROGRESS",
+    "evidence": "UX specs and code skeleton; full flows not validated"
+  },
+  {
+    "gate": "operations_admin",
+    "status": "IN_PROGRESS",
+    "evidence": "admin requirements and cost fields; full UI and operations unimplemented"
+  },
+  {
+    "gate": "financial_integrity",
+    "status": "IN_PROGRESS",
+    "evidence": "wallet models and tests; MySQL concurrency and PayPal sandbox not tested"
+  },
+  {
+    "gate": "security",
+    "status": "IN_PROGRESS",
+    "evidence": "static tests; real penetration and SSRF integration tests pending"
+  },
+  {
+    "gate": "acceptance",
+    "status": "IN_PROGRESS",
+    "evidence": "automated contract validation exists; E2E tests and XAMPP verification pending"
+  }
+]

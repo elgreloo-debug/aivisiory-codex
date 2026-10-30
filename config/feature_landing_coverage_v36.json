@@ -1,0 +1,261 @@
+[
+  {
+    "slug": "ai-seo-analysis",
+    "url": "/{lang}/features/ai-seo-analysis",
+    "services": [
+      "ai_page_analysis"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "ai-visibility",
+    "url": "/{lang}/features/ai-visibility",
+    "services": [
+      "geo_readiness",
+      "ai_mentions"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "backlink-analysis",
+    "url": "/{lang}/features/backlink-analysis",
+    "services": [
+      "backlinks"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "competitor-analysis",
+    "url": "/{lang}/features/competitor-analysis",
+    "services": [
+      "competitor_analysis"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "content-analysis",
+    "url": "/{lang}/features/content-analysis",
+    "services": [
+      "content",
+      "content_gaps",
+      "search_intent"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "google-analytics",
+    "url": "/{lang}/features/google-analytics",
+    "services": [
+      "ga4",
+      "conversion_opportunities",
+      "post_fix_impact"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "google-search-console",
+    "url": "/{lang}/features/google-search-console",
+    "services": [
+      "gsc_queries",
+      "gsc",
+      "ctr_opportunities",
+      "decline_detection"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "internal-linking",
+    "url": "/{lang}/features/internal-linking",
+    "services": [
+      "internal_links",
+      "broken_links"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "keyword-rank-tracking",
+    "url": "/{lang}/features/keyword-rank-tracking",
+    "services": [
+      "rank_tracking",
+      "ranking_opportunities"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "keyword-research",
+    "url": "/{lang}/features/keyword-research",
+    "services": [
+      "keyword_recommendations"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "meta-tags",
+    "url": "/{lang}/features/meta-tags",
+    "services": [
+      "metadata"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "pagespeed",
+    "url": "/{lang}/features/pagespeed",
+    "services": [
+      "pagespeed",
+      "mobile"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "seo-monitoring",
+    "url": "/{lang}/features/seo-monitoring",
+    "services": [
+      "monitoring"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "seo-page-analysis",
+    "url": "/{lang}/features/seo-page-analysis",
+    "services": [
+      "page_seo",
+      "growth_opportunities",
+      "action_plan",
+      "fix_verification",
+      "history"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "seo-reports",
+    "url": "/{lang}/features/seo-reports",
+    "services": [
+      "reports"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  },
+  {
+    "slug": "technical-seo",
+    "url": "/{lang}/features/technical-seo",
+    "services": [
+      "technical_seo",
+      "schema",
+      "images",
+      "indexability",
+      "robots_sitemap"
+    ],
+    "languages": [
+      "en",
+      "ua",
+      "ru"
+    ],
+    "content_status": "REQUIRES_EDITORIAL_REVIEW",
+    "visual_status": "NOT_VERIFIED_V8_13",
+    "route": "feature_landing"
+  }
+]

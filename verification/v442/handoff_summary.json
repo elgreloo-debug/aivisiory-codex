@@ -1,0 +1,93 @@
+{
+  "baseline": "v441",
+  "handoff": "v442",
+  "production_ready": false,
+  "service_gate": "BLOCKED",
+  "services": {
+    "services": 35,
+    "pipeline_validated": 18,
+    "positive_pass": 18,
+    "positive_uncovered": 0,
+    "positive_failed": 0,
+    "positive_blocked_env": 17,
+    "negative_pass": 35,
+    "negative_failed": 0,
+    "oversize_pass": 35,
+    "oversize_failed": 0
+  },
+  "work_acceptance": {
+    "statuses": {
+      "php_runtime": "PASS",
+      "extensions": "BLOCKED",
+      "regressions": "PASS",
+      "service_pipeline": "PASS",
+      "factor_matrix": "PASS",
+      "seo_international": "PASS",
+      "migration_plan": "PASS",
+      "php_lint": "PASS",
+      "migration_manifest": "PASS",
+      "historical_artifacts": "REVIEW",
+      "mysql_integration": "NOT_RUN",
+      "wallet_concurrency": "NOT_RUN",
+      "http_browser": "NOT_RUN",
+      "pdf_export": "NOT_RUN",
+      "factor_coverage": "NOT_RUN",
+      "v813_baseline": "NOT_RUN",
+      "api_integration": "DEFERRED"
+    },
+    "php_files": 682,
+    "missing_extensions": [
+      "dom",
+      "mbstring",
+      "pdo_mysql"
+    ],
+    "blocking_gates": [
+      "extensions",
+      "mysql_integration",
+      "wallet_concurrency",
+      "http_browser",
+      "pdf_export",
+      "factor_coverage",
+      "v813_baseline",
+      "api_integration"
+    ],
+    "production_ready": false
+  },
+  "work_readiness": {
+    "checks": {
+      "service_batch": "PASS",
+      "factor_evidence": "PASS",
+      "security": "PASS",
+      "finance": "PASS",
+      "tenant_isolation": "PASS",
+      "billing_policy": "PASS",
+      "matrix": "PASS",
+      "registries": "PASS"
+    },
+    "runtime_missing": [
+      "dom",
+      "mbstring",
+      "pdo_mysql"
+    ],
+    "gates": {
+      "offline_source_gate": "PASS",
+      "integration_environment_gate": "BLOCKED",
+      "mysql_transaction_gate": "NOT_RUN",
+      "browser_e2e_gate": "NOT_RUN",
+      "external_provider_gate": "DEFERRED_BY_POLICY",
+      "paypal_sandbox_gate": "DEFERRED_BY_POLICY",
+      "all_349_factors_certified": false,
+      "all_35_services_e2e_certified": false
+    }
+  },
+  "mandatory_prompt_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+  "unverified": [
+    "MySQL",
+    "browser E2E",
+    "wallet concurrency",
+    "live providers",
+    "PayPal sandbox",
+    "349 factor E2E",
+    "V8.13 visual parity"
+  ]
+}

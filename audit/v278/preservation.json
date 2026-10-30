@@ -1,0 +1,12 @@
+{
+  "all28_sql_migrations_unchanged": true,
+  "base_registry_unchanged": true,
+  "public_CSS_and_existing_public_assets_unchanged": true,
+  "intentional_existing_asset_change": [
+    "AIVisiory/public/assets/js/service-workbench.js"
+  ],
+  "new_assets": [
+    "monitoring.js"
+  ],
+  "mandatory_source_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc"
+}

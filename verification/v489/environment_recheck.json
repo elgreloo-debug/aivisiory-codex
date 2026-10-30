@@ -1,0 +1,110 @@
+{
+  "version": "v454",
+  "probe_mode": "READ_ONLY",
+  "production_ready": false,
+  "runtime": {
+    "python": "3.12.14",
+    "php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PHP 8.3.6 (cli) (built: Jul 16 2026 18:30:41) (NTS)\nCopyright (c) The PHP Group\nZend Engine v4.3.6, Copyright (c) Zend Technologies\n    with Zend OPcache v8.3.6, Copyright (c), by Zend Technologies\n",
+      "stderr": "",
+      "extensions": {
+        "dom": true,
+        "mbstring": true,
+        "pdo_mysql": true
+      }
+    },
+    "mysql_client": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "/usr/bin/mysql  Ver 8.0.46-0ubuntu0.24.04.3 for Linux on x86_64 ((Ubuntu))\n",
+      "stderr": ""
+    },
+    "mariadb_client": {
+      "status": "BLOCKED",
+      "reason": "EXECUTABLE_NOT_FOUND"
+    },
+    "apache": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "Server version: Apache/2.4.58 (Ubuntu)\nServer built:   2026-07-06T16:27:55\n",
+      "stderr": ""
+    },
+    "database_loopback_3306_accepting": false,
+    "chrome": {
+      "status": "BLOCKED",
+      "reason": "EXECUTABLE_NOT_FOUND"
+    },
+    "chromium": {
+      "status": "BLOCKED",
+      "reason": "EXECUTABLE_NOT_FOUND"
+    }
+  },
+  "source_prompt": {
+    "sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "expected_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "matches_compliance_document": true
+  },
+  "migrations_static": {
+    "count": 39,
+    "duplicates": [],
+    "gaps": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "files": [
+      "001_foundation.sql",
+      "002_security_controls.sql",
+      "003_content_locale.sql",
+      "004_blog_finance_observability.sql",
+      "005_wallet_ledger.sql",
+      "006_recommendations.sql",
+      "007_demo_pricing.sql",
+      "008_google_connections.sql",
+      "009_google_signin.sql",
+      "010_google_unlink.sql",
+      "011_seo_history.sql",
+      "012_seo_rate_limits.sql",
+      "013_seo_jobs.sql",
+      "014_growth_actions.sql",
+      "015_ai_registry_review.sql",
+      "016_platform_administrators.sql",
+      "017_platform_provider_credentials.sql",
+      "018_platform_price_drafts.sql",
+      "019_platform_provider_profiles.sql",
+      "020_platform_provider_diagnostics.sql",
+      "021_provider_live_probe_status.sql",
+      "022_wallet_reconciliation_v143.sql",
+      "023_action_progress.sql",
+      "024_account_lifecycle.sql",
+      "025_local_page_reports.sql",
+      "026_network_analysis_runs.sql",
+      "027_page_set_reports.sql",
+      "028_service_runs.sql",
+      "029_offline_analysis_jobs.sql",
+      "030_offline_analysis_job_results.sql",
+      "031_offline_analysis_job_inputs.sql",
+      "032_offline_job_billing_links.sql",
+      "039_page_text_snapshots.sql",
+      "040_page_link_snapshots.sql",
+      "041_wallet_topups.sql",
+      "042_project_comparison_reports.sql",
+      "043_support_tickets.sql",
+      "044_user_notifications.sql",
+      "045_notification_membership_cascade.sql"
+    ]
+  },
+  "acceptance_matrices": {
+    "factors": 349,
+    "unique_factor_ids": 349,
+    "certified_factor_rows": 0,
+    "services": 35,
+    "unique_service_ids": 35
+  },
+  "scope_limit": "This probe does not apply migrations, connect to a database, or replace integration/browser tests."
+}

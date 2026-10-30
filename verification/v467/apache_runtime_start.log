@@ -1,0 +1,7 @@
+[Wed Oct 28 12:55:07.459951 2026] [unixd:alert] [pid 5] (22)Invalid argument: AH02156: setgid: unable to set group id to Group 33
+[Wed Oct 28 12:55:07.460347 2026] [unixd:alert] [pid 6] (22)Invalid argument: AH02156: setgid: unable to set group id to Group 33
+[Wed Oct 28 12:55:07.460643 2026] [unixd:alert] [pid 7] (22)Invalid argument: AH02156: setgid: unable to set group id to Group 33
+[Wed Oct 28 12:55:07.460859 2026] [unixd:alert] [pid 8] (22)Invalid argument: AH02156: setgid: unable to set group id to Group 33
+[Wed Oct 28 12:55:07.460971 2026] [mpm_prefork:notice] [pid 2] AH00163: Apache/2.4.58 (Ubuntu) configured -- resuming normal operations
+[Wed Oct 28 12:55:07.460989 2026] [core:notice] [pid 2] AH00094: Command line: 'apache2 -f /tmp/aivisiory-httpd-v467.conf -D FOREGROUND'
+[Wed Oct 28 12:55:07.461072 2026] [unixd:alert] [pid 9] (22)Invalid argument: AH02156: setgid: unable to set group id to Group 33

@@ -1,0 +1,107 @@
+{
+  "version": "v516",
+  "production": "NO-GO",
+  "root_php": {
+    "PASS": 408,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0
+  },
+  "regression_gates": [
+    {
+      "command": [
+        "php",
+        "tests/integration/paid_workflow_v516.php"
+      ],
+      "exit_code": 0,
+      "seconds": 11.243
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/service_acceptance_v515.php"
+      ],
+      "exit_code": 0,
+      "seconds": 9.242
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/queue_soak_v516.php"
+      ],
+      "exit_code": 0,
+      "seconds": 27.505
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/offline_gate_v453.py"
+      ],
+      "exit_code": 0,
+      "seconds": 10.169
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/operations_v516.php"
+      ],
+      "exit_code": 0,
+      "seconds": 8.381
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/run_php_unit_with_environment_report.py"
+      ],
+      "exit_code": 0,
+      "seconds": 25.341
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/integration_gate_v453.py"
+      ],
+      "exit_code": 0,
+      "seconds": 29.046
+    }
+  ],
+  "final_checks": [
+    {
+      "command": [
+        "php",
+        "tests/native_import_v516.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/schema_audit_v513.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/factor_persistence_v513.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify_release_v516.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "browser_public": 497,
+  "browser_customer": 223,
+  "services_with_bounded_semantic_cases": 35,
+  "independent_html_factor_observations": 38,
+  "independent_imported_factor_observations": 14,
+  "fully_certified_services": 0,
+  "fully_certified_factors": 0,
+  "mock_finance_checks": 35,
+  "operational_checks": 7,
+  "scope_limitations": "See docs/AUDIT_v516_RU.md sections4\u20135; no real APIs or payments, no production deployment"
+}

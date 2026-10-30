@@ -1,0 +1,33 @@
+{
+  "scope": "jsdom and real authenticated HTTP/PDO, no real browser/provider/SMTP",
+  "cases": [
+    {
+      "test": "rules and local alerts fetched from actual SQL",
+      "status": "PASS"
+    },
+    {
+      "test": "lost save response shown honestly",
+      "status": "PASS"
+    },
+    {
+      "test": "retry uses same durable request key",
+      "status": "PASS"
+    },
+    {
+      "test": "retry does not create duplicate monitor",
+      "status": "PASS"
+    },
+    {
+      "test": "pause reflected by server and UI",
+      "status": "PASS"
+    },
+    {
+      "test": "resume reflected by server and UI",
+      "status": "PASS"
+    },
+    {
+      "test": "delivery limitation visible",
+      "status": "PASS"
+    }
+  ]
+}

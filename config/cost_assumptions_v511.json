@@ -1,0 +1,12 @@
+{
+  "version": "cost-assumptions-v511-static",
+  "currency": "USD",
+  "service_prices": {},
+  "status": "UNPRICED_FAIL_CLOSED",
+  "minimum_top_up_cents": 1000,
+  "target_margin_percent": 70,
+  "price_basis": "No verified provider cost, source TTL, usage unit, uncertainty or markup currently approved per service. No client price may be inferred from target margin alone.",
+  "dispatch": "DISABLED_UNTIL_VERIFIED_FIXED_PRICE_AND_EXPLICIT_QUOTE_CONFIRMATION",
+  "local_workbench_reports": {"billable": false, "charged_cents": 0, "reservation_created": false},
+  "acceptance": "NOT_RUN"
+}

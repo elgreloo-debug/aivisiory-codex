@@ -1,0 +1,25 @@
+PASS disposable database name
+PASS table tenants
+PASS table users
+PASS table tenant_memberships
+PASS table projects
+PASS table project_memberships
+PASS table project_urls
+PASS table wallet_accounts
+PASS table billable_operations
+PASS table wallet_ledger
+PASS tenant owner project access
+PASS other tenant cannot access project
+PASS other user cannot access project
+PASS owned URL access
+PASS other tenant URL denied
+PASS revoked membership denied
+PASS wallet first reservation
+PASS wallet replay
+PASS reservation exact balances
+PASS single dispatch claim
+PASS unused reserve released
+PASS settlement idempotent
+PASS settlement exact balances
+PASS exactly one reserve and one settlement ledger
+RESULT PASS

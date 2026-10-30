@@ -1,0 +1,58 @@
+[
+  {
+    "command": [
+      "php",
+      "tests/integration/migration_recovery_v513.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.165
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/customer_settings_report_http_v486.py"
+    ],
+    "exit_code": 0,
+    "seconds": 1.491
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/diagnostic_workflow_v273.py"
+    ],
+    "exit_code": 0,
+    "seconds": 1.652
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/network_workflow_v274.py"
+    ],
+    "exit_code": 0,
+    "seconds": 3.321
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/page_set_workflow_v275.py"
+    ],
+    "exit_code": 0,
+    "seconds": 4.679
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/http_capture_v273.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.89
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/login_concurrency_v268.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.773
+  }
+]

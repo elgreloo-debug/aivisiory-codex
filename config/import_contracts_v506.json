@@ -1,0 +1,215 @@
+{
+  "version": "bounded-import-contracts-v506-static",
+  "common": {
+    "file_limit_bytes": 1048576,
+    "csv_max_data_rows": 1000,
+    "origin": "USER_IMPORTED",
+    "independent_verification": false,
+    "fixture_origin": "DEMO",
+    "formula_cells": "not evaluated; CSV is parsed as text in browser",
+    "additional_properties": "Provider payloads must be normalized to the documented app input; native provider JSON variants are not claimed supported unless listed."
+  },
+  "imports": {
+    "gsc": {
+      "columns": [
+        "date",
+        "query",
+        "url",
+        "clicks",
+        "impressions",
+        "position",
+        "device",
+        "country"
+      ],
+      "required": [
+        "date",
+        "query",
+        "url",
+        "clicks",
+        "impressions"
+      ],
+      "output": {
+        "start": "min(date)",
+        "end": "max(date)",
+        "rows": "normalized rows"
+      },
+      "rules": [
+        "one row per date/query/url/device/country",
+        "position is required when impressions > 0",
+        "all rows must lie in the shared date period"
+      ]
+    },
+    "gsc_queries": {
+      "same_as": "gsc"
+    },
+    "cannibalization": {
+      "same_as": "gsc",
+      "rules_additional": [
+        "compares only supplied GSC query/date/device/country rows",
+        "not a penalty or proof of ranking harm"
+      ]
+    },
+    "ga4": {
+      "columns": [
+        "date",
+        "url",
+        "channel",
+        "sessions",
+        "converted_sessions",
+        "conversions",
+        "revenue_cents",
+        "currency"
+      ],
+      "required": [
+        "date",
+        "url",
+        "channel",
+        "sessions",
+        "converted_sessions",
+        "conversions",
+        "revenue_cents",
+        "currency"
+      ],
+      "output": {
+        "start": "min(date)",
+        "end": "max(date)",
+        "currency": "one unique currency",
+        "rows": "normalized rows"
+      },
+      "rules": [
+        "one row per date/url/channel",
+        "converted_sessions <= sessions",
+        "mixed currency rejected"
+      ]
+    },
+    "rank_tracking": {
+      "columns": [
+        "observed_at",
+        "keyword",
+        "location",
+        "url",
+        "position"
+      ],
+      "required": [
+        "observed_at",
+        "keyword",
+        "location",
+        "url",
+        "position"
+      ],
+      "output": {
+        "observed_at": "single shared timestamp",
+        "keyword": "single shared query",
+        "location": "single shared market/location",
+        "rows": "url+position"
+      },
+      "rules": [
+        "one observation context per file",
+        "positions are imported point observations",
+        "this is not a complete SERP with features/snippets/competitor evidence"
+      ]
+    },
+    "competitor_analysis": {
+      "columns": [
+        "start",
+        "end",
+        "url",
+        "keyword"
+      ],
+      "required": [
+        "start",
+        "end",
+        "url",
+        "keyword"
+      ],
+      "output": {
+        "start": "single shared period start",
+        "end": "single shared period end",
+        "pages": "group URL and exact keyword rows"
+      },
+      "rules": [
+        "include the project URL as the owned page and at least one supplied competitor page",
+        "exact set difference only; no demand/volume/semantic equivalence inference"
+      ]
+    },
+    "content_gaps": {
+      "same_as": "competitor_analysis"
+    },
+    "backlinks": {
+      "columns": [
+        "source_url",
+        "target_url",
+        "anchor",
+        "nofollow"
+      ],
+      "required": [
+        "source_url",
+        "target_url"
+      ],
+      "rules": [
+        "all target_url values must equal the selected project URL",
+        "no authority/toxicity inference"
+      ]
+    },
+    "pagespeed": {
+      "columns": [
+        "observed_at",
+        "kind",
+        "lcp_ms",
+        "inp_ms",
+        "cls",
+        "lighthouse_performance"
+      ],
+      "required": [
+        "observed_at",
+        "kind"
+      ],
+      "rules": [
+        "one file row; sample arrays must be JSON arrays",
+        "field and lab data remain distinct",
+        "import provenance is not CrUX/provider verification"
+      ]
+    },
+    "ai_mentions": {
+      "columns": [
+        "provider",
+        "model",
+        "observed_at",
+        "prompt",
+        "answer",
+        "citations"
+      ],
+      "required": [
+        "provider",
+        "model",
+        "observed_at",
+        "prompt",
+        "answer"
+      ],
+      "rules": [
+        "citations is a JSON URL array",
+        "literal entity match only, imported answer is not independently verified"
+      ]
+    },
+    "page_set": {
+      "columns": [
+        "url_id",
+        "html"
+      ],
+      "max_rows": 20,
+      "rules": [
+        "2-20 saved URLs from current project",
+        "aggregate HTML <= 1 MiB",
+        "sample graph is not a full crawl"
+      ]
+    },
+    "unavailable_imports": [
+      "provider-native GSC/GA4 JSON variants",
+      "full SERP result/features JSON",
+      "internal-link edge bundles with source timestamps",
+      "report comparison payloads",
+      "cannibalization exports from non-GSC sources"
+    ]
+  },
+  "status": "STATIC_IMPORT_CONTRACT_NOT_ACCEPTED"
+}

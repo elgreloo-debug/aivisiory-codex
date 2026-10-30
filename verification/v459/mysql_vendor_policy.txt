@@ -1,0 +1,1 @@
+PASS Oracle MySQL 8.0/8.4-only policy: 13 cases; enforced on Db::connect

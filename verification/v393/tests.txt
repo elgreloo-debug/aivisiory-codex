@@ -1,0 +1,2 @@
+PASS: scope validation and SQL contract; real MySQL integration pending
+PASS project-scoped B20 report integration

@@ -1,0 +1,164 @@
+[
+  {
+    "locale": "ru",
+    "topic": "seo-page-audit",
+    "characters_without_whitespace": 10601,
+    "h2_count": 18,
+    "links": 12,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "uk",
+    "topic": "seo-page-audit",
+    "characters_without_whitespace": 11823,
+    "h2_count": 21,
+    "links": 12,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "en",
+    "topic": "seo-page-audit",
+    "characters_without_whitespace": 10007,
+    "h2_count": 18,
+    "links": 13,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "ru",
+    "topic": "search-console-ctr",
+    "characters_without_whitespace": 10342,
+    "h2_count": 18,
+    "links": 11,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "uk",
+    "topic": "search-console-ctr",
+    "characters_without_whitespace": 11491,
+    "h2_count": 21,
+    "links": 11,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "en",
+    "topic": "search-console-ctr",
+    "characters_without_whitespace": 11644,
+    "h2_count": 21,
+    "links": 12,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "ru",
+    "topic": "content-search-intent",
+    "characters_without_whitespace": 10168,
+    "h2_count": 18,
+    "links": 11,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "uk",
+    "topic": "content-search-intent",
+    "characters_without_whitespace": 11348,
+    "h2_count": 21,
+    "links": 11,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "en",
+    "topic": "content-search-intent",
+    "characters_without_whitespace": 11606,
+    "h2_count": 21,
+    "links": 12,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "ru",
+    "topic": "keyword-optimization",
+    "characters_without_whitespace": 10044,
+    "h2_count": 18,
+    "links": 11,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "uk",
+    "topic": "keyword-optimization",
+    "characters_without_whitespace": 11265,
+    "h2_count": 21,
+    "links": 11,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "en",
+    "topic": "keyword-optimization",
+    "characters_without_whitespace": 11279,
+    "h2_count": 21,
+    "links": 12,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "ru",
+    "topic": "technical-seo-errors",
+    "characters_without_whitespace": 10019,
+    "h2_count": 18,
+    "links": 11,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "uk",
+    "topic": "technical-seo-errors",
+    "characters_without_whitespace": 11332,
+    "h2_count": 21,
+    "links": 11,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "en",
+    "topic": "technical-seo-errors",
+    "characters_without_whitespace": 11333,
+    "h2_count": 21,
+    "links": 12,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "ru",
+    "topic": "measure-seo-impact",
+    "characters_without_whitespace": 12126,
+    "h2_count": 21,
+    "links": 12,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "uk",
+    "topic": "measure-seo-impact",
+    "characters_without_whitespace": 11184,
+    "h2_count": 21,
+    "links": 12,
+    "images": 2,
+    "has_cta": true
+  },
+  {
+    "locale": "en",
+    "topic": "measure-seo-impact",
+    "characters_without_whitespace": 11285,
+    "h2_count": 21,
+    "links": 13,
+    "images": 2,
+    "has_cta": true
+  }
+]

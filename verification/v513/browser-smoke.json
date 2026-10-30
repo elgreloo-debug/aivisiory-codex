@@ -1,0 +1,229 @@
+{
+  "scope": "Actual Chromium via Selenium against disposable MySQL-backed Apache app; no live APIs",
+  "checks": [
+    {
+      "name": "en_public_page_390px",
+      "status": "PASS",
+      "details": {
+        "title": "Website Page SEO Analysis Platform | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/en/"
+      }
+    },
+    {
+      "name": "en_public_page_no_horizontal_overflow_390px",
+      "status": "PASS",
+      "details": {
+        "width": 390
+      }
+    },
+    {
+      "name": "ru_public_page_390px",
+      "status": "PASS",
+      "details": {
+        "title": "Платформа для SEO-анализа страниц сайтов | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/ru/"
+      }
+    },
+    {
+      "name": "ru_public_page_no_horizontal_overflow_390px",
+      "status": "PASS",
+      "details": {
+        "width": 390
+      }
+    },
+    {
+      "name": "ua_public_page_390px",
+      "status": "PASS",
+      "details": {
+        "title": "Платформа для SEO-аналізу сторінок сайтів | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/ua/"
+      }
+    },
+    {
+      "name": "ua_public_page_no_horizontal_overflow_390px",
+      "status": "PASS",
+      "details": {
+        "width": 390
+      }
+    },
+    {
+      "name": "en_features_public_page_390px",
+      "status": "PASS",
+      "details": {
+        "title": "AIVisiory Features | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/en/features"
+      }
+    },
+    {
+      "name": "en_features_public_page_no_horizontal_overflow_390px",
+      "status": "PASS",
+      "details": {
+        "width": 390
+      }
+    },
+    {
+      "name": "en_public_page_768px",
+      "status": "PASS",
+      "details": {
+        "title": "Website Page SEO Analysis Platform | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/en/"
+      }
+    },
+    {
+      "name": "en_public_page_no_horizontal_overflow_768px",
+      "status": "PASS",
+      "details": {
+        "width": 768
+      }
+    },
+    {
+      "name": "ru_public_page_768px",
+      "status": "PASS",
+      "details": {
+        "title": "Платформа для SEO-анализа страниц сайтов | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/ru/"
+      }
+    },
+    {
+      "name": "ru_public_page_no_horizontal_overflow_768px",
+      "status": "PASS",
+      "details": {
+        "width": 768
+      }
+    },
+    {
+      "name": "ua_public_page_768px",
+      "status": "PASS",
+      "details": {
+        "title": "Платформа для SEO-аналізу сторінок сайтів | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/ua/"
+      }
+    },
+    {
+      "name": "ua_public_page_no_horizontal_overflow_768px",
+      "status": "PASS",
+      "details": {
+        "width": 768
+      }
+    },
+    {
+      "name": "en_features_public_page_768px",
+      "status": "PASS",
+      "details": {
+        "title": "AIVisiory Features | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/en/features"
+      }
+    },
+    {
+      "name": "en_features_public_page_no_horizontal_overflow_768px",
+      "status": "PASS",
+      "details": {
+        "width": 768
+      }
+    },
+    {
+      "name": "en_public_page_1280px",
+      "status": "PASS",
+      "details": {
+        "title": "Website Page SEO Analysis Platform | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/en/"
+      }
+    },
+    {
+      "name": "en_public_page_no_horizontal_overflow_1280px",
+      "status": "PASS",
+      "details": {
+        "width": 1280
+      }
+    },
+    {
+      "name": "ru_public_page_1280px",
+      "status": "PASS",
+      "details": {
+        "title": "Платформа для SEO-анализа страниц сайтов | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/ru/"
+      }
+    },
+    {
+      "name": "ru_public_page_no_horizontal_overflow_1280px",
+      "status": "PASS",
+      "details": {
+        "width": 1280
+      }
+    },
+    {
+      "name": "ua_public_page_1280px",
+      "status": "PASS",
+      "details": {
+        "title": "Платформа для SEO-аналізу сторінок сайтів | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/ua/"
+      }
+    },
+    {
+      "name": "ua_public_page_no_horizontal_overflow_1280px",
+      "status": "PASS",
+      "details": {
+        "width": 1280
+      }
+    },
+    {
+      "name": "en_features_public_page_1280px",
+      "status": "PASS",
+      "details": {
+        "title": "AIVisiory Features | AIVisiory",
+        "horizontal_overflow": false,
+        "url": "http://web/aivisiory/en/features"
+      }
+    },
+    {
+      "name": "en_features_public_page_no_horizontal_overflow_1280px",
+      "status": "PASS",
+      "details": {
+        "width": 1280
+      }
+    },
+    {
+      "name": "registration_form_renders",
+      "status": "PASS",
+      "details": {
+        "url": "http://web/aivisiory/register"
+      }
+    },
+    {
+      "name": "private_dashboard_redirects_guest_to_login",
+      "status": "PASS",
+      "details": {
+        "url": "http://web/aivisiory/login"
+      }
+    },
+    {
+      "name": "phpmyadmin_connects_to_disposable_mysql",
+      "status": "PASS",
+      "details": {
+        "title": "phpmyadmin / mysql | phpMyAdmin 5.2.3",
+        "database_visible": true
+      }
+    },
+    {
+      "name": "no_severe_browser_console_errors",
+      "status": "PASS",
+      "details": {
+        "count": 0,
+        "entries": []
+      }
+    }
+  ],
+  "passed": 28,
+  "failed": 0
+}

@@ -1,0 +1,32 @@
+{
+  "version": "v472",
+  "apache_binary": "Apache/2.4.58 (Ubuntu)",
+  "runtime": "BLOCKED",
+  "checks": [
+    {
+      "command": "apache2 -t -f infra/apache-test.conf",
+      "result": "FAILED_INVOCATION_PATH",
+      "detail": "Relative config path was resolved under /etc/apache2."
+    },
+    {
+      "command": "apache2 -t -d /etc/apache2 -f <project>/infra/apache-test.conf",
+      "result": "BLOCKED",
+      "detail": "No MPM loaded."
+    },
+    {
+      "command": "apache2 -t -d /etc/apache2 -f /etc/apache2/apache2.conf",
+      "result": "BLOCKED",
+      "detail": "/etc/apache2/apache2.conf is absent."
+    }
+  ],
+  "browser_binaries": {
+    "chrome": "NOT_FOUND",
+    "chromium": "NOT_FOUND"
+  },
+  "client_browser_tests": "NOT_RUN",
+  "visual_prototype_comparison": "NOT_RUN",
+  "cloud_browser_attempt": {
+    "result": "BLOCKED",
+    "detail": "Remote browser could not connect to sandbox-loopback PHP server (ERR_CONNECTION_REFUSED); no localhost bridge."
+  }
+}

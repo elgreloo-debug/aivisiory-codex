@@ -1,0 +1,1747 @@
+[
+  {
+    "ID": "A01",
+    "Category": "A Technical SEO",
+    "Factor": "HTTP status codes"
+  },
+  {
+    "ID": "A02",
+    "Category": "A Technical SEO",
+    "Factor": "Indexability"
+  },
+  {
+    "ID": "A03",
+    "Category": "A Technical SEO",
+    "Factor": "Meta robots"
+  },
+  {
+    "ID": "A04",
+    "Category": "A Technical SEO",
+    "Factor": "X-Robots-Tag"
+  },
+  {
+    "ID": "A05",
+    "Category": "A Technical SEO",
+    "Factor": "robots.txt"
+  },
+  {
+    "ID": "A06",
+    "Category": "A Technical SEO",
+    "Factor": "XML sitemap"
+  },
+  {
+    "ID": "A07",
+    "Category": "A Technical SEO",
+    "Factor": "Canonical URL"
+  },
+  {
+    "ID": "A08",
+    "Category": "A Technical SEO",
+    "Factor": "Redirect chains"
+  },
+  {
+    "ID": "A09",
+    "Category": "A Technical SEO",
+    "Factor": "Redirect loops"
+  },
+  {
+    "ID": "A10",
+    "Category": "A Technical SEO",
+    "Factor": "HTTP/HTTPS"
+  },
+  {
+    "ID": "A11",
+    "Category": "A Technical SEO",
+    "Factor": "Mixed content"
+  },
+  {
+    "ID": "A12",
+    "Category": "A Technical SEO",
+    "Factor": "URL structure"
+  },
+  {
+    "ID": "A13",
+    "Category": "A Technical SEO",
+    "Factor": "URL parameters"
+  },
+  {
+    "ID": "A14",
+    "Category": "A Technical SEO",
+    "Factor": "Duplicate URLs"
+  },
+  {
+    "ID": "A15",
+    "Category": "A Technical SEO",
+    "Factor": "JavaScript rendering"
+  },
+  {
+    "ID": "A16",
+    "Category": "A Technical SEO",
+    "Factor": "Mobile rendering"
+  },
+  {
+    "ID": "A17",
+    "Category": "A Technical SEO",
+    "Factor": "Googlebot accessibility"
+  },
+  {
+    "ID": "A18",
+    "Category": "A Technical SEO",
+    "Factor": "Crawl depth"
+  },
+  {
+    "ID": "A19",
+    "Category": "A Technical SEO",
+    "Factor": "Orphan pages"
+  },
+  {
+    "ID": "A20",
+    "Category": "A Technical SEO",
+    "Factor": "Soft 404"
+  },
+  {
+    "ID": "A21",
+    "Category": "A Technical SEO",
+    "Factor": "Broken links"
+  },
+  {
+    "ID": "A22",
+    "Category": "A Technical SEO",
+    "Factor": "Hreflang"
+  },
+  {
+    "ID": "A23",
+    "Category": "A Technical SEO",
+    "Factor": "Pagination"
+  },
+  {
+    "ID": "A24",
+    "Category": "A Technical SEO",
+    "Factor": "Structured data validation"
+  },
+  {
+    "ID": "A25",
+    "Category": "A Technical SEO",
+    "Factor": "Server response stability"
+  },
+  {
+    "ID": "A26",
+    "Category": "A Technical SEO",
+    "Factor": "4xx/5xx errors"
+  },
+  {
+    "ID": "A27",
+    "Category": "A Technical SEO",
+    "Factor": "Internal crawlability"
+  },
+  {
+    "ID": "A28",
+    "Category": "A Technical SEO",
+    "Factor": "Content accessibility"
+  },
+  {
+    "ID": "A29",
+    "Category": "A Technical SEO",
+    "Factor": "Security-related SEO problems"
+  },
+  {
+    "ID": "A30",
+    "Category": "A Technical SEO",
+    "Factor": "Duplicate and near-duplicate pages"
+  },
+  {
+    "ID": "A31",
+    "Category": "A Technical SEO",
+    "Factor": "Incorrect canonicalization"
+  },
+  {
+    "ID": "A32",
+    "Category": "A Technical SEO",
+    "Factor": "Sitemap consistency"
+  },
+  {
+    "ID": "A33",
+    "Category": "A Technical SEO",
+    "Factor": "Index coverage"
+  },
+  {
+    "ID": "A34",
+    "Category": "A Technical SEO",
+    "Factor": "Rendering differences between raw HTML and rendered DOM"
+  },
+  {
+    "ID": "A35",
+    "Category": "A Technical SEO",
+    "Factor": "Robots directives conflicts"
+  },
+  {
+    "ID": "B01",
+    "Category": "B On-Page SEO",
+    "Factor": "Title Tag"
+  },
+  {
+    "ID": "B02",
+    "Category": "B On-Page SEO",
+    "Factor": "Meta Description"
+  },
+  {
+    "ID": "B03",
+    "Category": "B On-Page SEO",
+    "Factor": "H1"
+  },
+  {
+    "ID": "B04",
+    "Category": "B On-Page SEO",
+    "Factor": "H2–H6"
+  },
+  {
+    "ID": "B05",
+    "Category": "B On-Page SEO",
+    "Factor": "Primary Keyword"
+  },
+  {
+    "ID": "B06",
+    "Category": "B On-Page SEO",
+    "Factor": "Secondary Keywords"
+  },
+  {
+    "ID": "B07",
+    "Category": "B On-Page SEO",
+    "Factor": "Search Intent"
+  },
+  {
+    "ID": "B08",
+    "Category": "B On-Page SEO",
+    "Factor": "Semantic Coverage"
+  },
+  {
+    "ID": "B09",
+    "Category": "B On-Page SEO",
+    "Factor": "Content Originality"
+  },
+  {
+    "ID": "B10",
+    "Category": "B On-Page SEO",
+    "Factor": "Content Depth"
+  },
+  {
+    "ID": "B11",
+    "Category": "B On-Page SEO",
+    "Factor": "Content Freshness"
+  },
+  {
+    "ID": "B12",
+    "Category": "B On-Page SEO",
+    "Factor": "Keyword Placement"
+  },
+  {
+    "ID": "B13",
+    "Category": "B On-Page SEO",
+    "Factor": "Keyword Stuffing"
+  },
+  {
+    "ID": "B14",
+    "Category": "B On-Page SEO",
+    "Factor": "Image Alt"
+  },
+  {
+    "ID": "B15",
+    "Category": "B On-Page SEO",
+    "Factor": "Image Filename"
+  },
+  {
+    "ID": "B16",
+    "Category": "B On-Page SEO",
+    "Factor": "Internal Anchor Text"
+  },
+  {
+    "ID": "B17",
+    "Category": "B On-Page SEO",
+    "Factor": "External References"
+  },
+  {
+    "ID": "B18",
+    "Category": "B On-Page SEO",
+    "Factor": "Content Formatting"
+  },
+  {
+    "ID": "B19",
+    "Category": "B On-Page SEO",
+    "Factor": "FAQ Content"
+  },
+  {
+    "ID": "B20",
+    "Category": "B On-Page SEO",
+    "Factor": "Duplicate Content"
+  },
+  {
+    "ID": "B21",
+    "Category": "B On-Page SEO",
+    "Factor": "Topical Relevance"
+  },
+  {
+    "ID": "B22",
+    "Category": "B On-Page SEO",
+    "Factor": "Content Readability"
+  },
+  {
+    "ID": "B23",
+    "Category": "B On-Page SEO",
+    "Factor": "Content Accuracy"
+  },
+  {
+    "ID": "B24",
+    "Category": "B On-Page SEO",
+    "Factor": "Search Intent Alignment"
+  },
+  {
+    "ID": "B25",
+    "Category": "B On-Page SEO",
+    "Factor": "Missing Important Sections"
+  },
+  {
+    "ID": "B26",
+    "Category": "B On-Page SEO",
+    "Factor": "Keyword Cannibalization"
+  },
+  {
+    "ID": "B27",
+    "Category": "B On-Page SEO",
+    "Factor": "Content Gap"
+  },
+  {
+    "ID": "B28",
+    "Category": "B On-Page SEO",
+    "Factor": "Topical Clusters"
+  },
+  {
+    "ID": "B29",
+    "Category": "B On-Page SEO",
+    "Factor": "Entity Coverage"
+  },
+  {
+    "ID": "B30",
+    "Category": "B On-Page SEO",
+    "Factor": "Information Gain"
+  },
+  {
+    "ID": "B31",
+    "Category": "B On-Page SEO",
+    "Factor": "Helpful Content"
+  },
+  {
+    "ID": "B32",
+    "Category": "B On-Page SEO",
+    "Factor": "Content-to-Query Relevance"
+  },
+  {
+    "ID": "C01",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Largest Contentful Paint (LCP)"
+  },
+  {
+    "ID": "C02",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Interaction to Next Paint (INP)"
+  },
+  {
+    "ID": "C03",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Cumulative Layout Shift (CLS)"
+  },
+  {
+    "ID": "C04",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Time to First Byte (TTFB)"
+  },
+  {
+    "ID": "C05",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "First Contentful Paint (FCP)"
+  },
+  {
+    "ID": "C06",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Lighthouse Performance"
+  },
+  {
+    "ID": "C07",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Render-blocking resources"
+  },
+  {
+    "ID": "C08",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "CSS optimization"
+  },
+  {
+    "ID": "C09",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "JavaScript optimization"
+  },
+  {
+    "ID": "C10",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Image compression"
+  },
+  {
+    "ID": "C11",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "WebP/AVIF"
+  },
+  {
+    "ID": "C12",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Lazy Loading"
+  },
+  {
+    "ID": "C13",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Browser caching"
+  },
+  {
+    "ID": "C14",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "CDN"
+  },
+  {
+    "ID": "C15",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Font optimization"
+  },
+  {
+    "ID": "C16",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "HTML/CSS/JS payload"
+  },
+  {
+    "ID": "C17",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Mobile performance"
+  },
+  {
+    "ID": "C18",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Desktop performance"
+  },
+  {
+    "ID": "C19",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Third-party scripts"
+  },
+  {
+    "ID": "C20",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Network requests"
+  },
+  {
+    "ID": "C21",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Main-thread blocking"
+  },
+  {
+    "ID": "C22",
+    "Category": "C Core Web Vitals и производительность",
+    "Factor": "Server response time"
+  },
+  {
+    "ID": "D01",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Experience"
+  },
+  {
+    "ID": "D02",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Expertise"
+  },
+  {
+    "ID": "D03",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Authoritativeness"
+  },
+  {
+    "ID": "D04",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Trustworthiness"
+  },
+  {
+    "ID": "D05",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Author information"
+  },
+  {
+    "ID": "D06",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Company information"
+  },
+  {
+    "ID": "D07",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Contact information"
+  },
+  {
+    "ID": "D08",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Privacy Policy"
+  },
+  {
+    "ID": "D09",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Terms of Service"
+  },
+  {
+    "ID": "D10",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Source credibility"
+  },
+  {
+    "ID": "D11",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Factual accuracy"
+  },
+  {
+    "ID": "D12",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Evidence and references"
+  },
+  {
+    "ID": "D13",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Real case studies"
+  },
+  {
+    "ID": "D14",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Testimonials"
+  },
+  {
+    "ID": "D15",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Reviews"
+  },
+  {
+    "ID": "D16",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Content ownership"
+  },
+  {
+    "ID": "D17",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Editorial transparency"
+  },
+  {
+    "ID": "D18",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Update dates"
+  },
+  {
+    "ID": "D19",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Reputation signals"
+  },
+  {
+    "ID": "D20",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Commercial trust"
+  },
+  {
+    "ID": "D21",
+    "Category": "D E-E-A-T, качество и доверие",
+    "Factor": "Potentially misleading claims"
+  },
+  {
+    "ID": "E01",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Internal linking"
+  },
+  {
+    "ID": "E02",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Topic clusters"
+  },
+  {
+    "ID": "E03",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Breadcrumbs"
+  },
+  {
+    "ID": "E04",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Navigation hierarchy"
+  },
+  {
+    "ID": "E05",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Hub pages"
+  },
+  {
+    "ID": "E06",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Orphan pages"
+  },
+  {
+    "ID": "E07",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Crawl depth"
+  },
+  {
+    "ID": "E08",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Broken internal links"
+  },
+  {
+    "ID": "E09",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Anchor relevance"
+  },
+  {
+    "ID": "E10",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Internal link distribution"
+  },
+  {
+    "ID": "E11",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Important landing pages"
+  },
+  {
+    "ID": "E12",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Cannibalization"
+  },
+  {
+    "ID": "E13",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Category hierarchy"
+  },
+  {
+    "ID": "E14",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Contextual links"
+  },
+  {
+    "ID": "E15",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Link opportunities"
+  },
+  {
+    "ID": "E16",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Excessive internal links"
+  },
+  {
+    "ID": "E17",
+    "Category": "E Internal Linking и архитектура сайта",
+    "Factor": "Pagination links"
+  },
+  {
+    "ID": "F01",
+    "Category": "F Off-Page SEO",
+    "Factor": "Backlink profile"
+  },
+  {
+    "ID": "F02",
+    "Category": "F Off-Page SEO",
+    "Factor": "Referring domains"
+  },
+  {
+    "ID": "F03",
+    "Category": "F Off-Page SEO",
+    "Factor": "Link relevance"
+  },
+  {
+    "ID": "F04",
+    "Category": "F Off-Page SEO",
+    "Factor": "Link quality"
+  },
+  {
+    "ID": "F05",
+    "Category": "F Off-Page SEO",
+    "Factor": "Anchor diversity"
+  },
+  {
+    "ID": "F06",
+    "Category": "F Off-Page SEO",
+    "Factor": "Lost backlinks"
+  },
+  {
+    "ID": "F07",
+    "Category": "F Off-Page SEO",
+    "Factor": "New backlinks"
+  },
+  {
+    "ID": "F08",
+    "Category": "F Off-Page SEO",
+    "Factor": "Link velocity"
+  },
+  {
+    "ID": "F09",
+    "Category": "F Off-Page SEO",
+    "Factor": "Toxic or suspicious patterns"
+  },
+  {
+    "ID": "F10",
+    "Category": "F Off-Page SEO",
+    "Factor": "Brand mentions"
+  },
+  {
+    "ID": "F11",
+    "Category": "F Off-Page SEO",
+    "Factor": "Digital PR"
+  },
+  {
+    "ID": "F12",
+    "Category": "F Off-Page SEO",
+    "Factor": "Competitor backlinks"
+  },
+  {
+    "ID": "F13",
+    "Category": "F Off-Page SEO",
+    "Factor": "Link opportunities"
+  },
+  {
+    "ID": "F14",
+    "Category": "F Off-Page SEO",
+    "Factor": "Authority signals"
+  },
+  {
+    "ID": "F15",
+    "Category": "F Off-Page SEO",
+    "Factor": "Unnatural link patterns"
+  },
+  {
+    "ID": "G01",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI crawler accessibility"
+  },
+  {
+    "ID": "G02",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Search eligibility"
+  },
+  {
+    "ID": "G03",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Google AI Overviews visibility"
+  },
+  {
+    "ID": "G04",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Google AI Mode visibility"
+  },
+  {
+    "ID": "G05",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "ChatGPT visibility"
+  },
+  {
+    "ID": "G06",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Perplexity visibility"
+  },
+  {
+    "ID": "G07",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Microsoft Copilot visibility"
+  },
+  {
+    "ID": "G08",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Answer Relevance"
+  },
+  {
+    "ID": "G09",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Entity Clarity"
+  },
+  {
+    "ID": "G10",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Factual Accuracy"
+  },
+  {
+    "ID": "G11",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Source Credibility"
+  },
+  {
+    "ID": "G12",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Unique Information"
+  },
+  {
+    "ID": "G13",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Answer Completeness"
+  },
+  {
+    "ID": "G14",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Content Structure"
+  },
+  {
+    "ID": "G15",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Brand Consistency"
+  },
+  {
+    "ID": "G16",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Citation Potential"
+  },
+  {
+    "ID": "G17",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Topical Authority"
+  },
+  {
+    "ID": "G18",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Information Freshness"
+  },
+  {
+    "ID": "G19",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Referral Traffic"
+  },
+  {
+    "ID": "G20",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Mentions"
+  },
+  {
+    "ID": "G21",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Citations"
+  },
+  {
+    "ID": "G22",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Prompt Coverage"
+  },
+  {
+    "ID": "G23",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Competitor AI Share"
+  },
+  {
+    "ID": "G24",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Brand Visibility"
+  },
+  {
+    "ID": "G25",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Recommendation Presence"
+  },
+  {
+    "ID": "G26",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Source Attribution"
+  },
+  {
+    "ID": "G27",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Content Accessibility"
+  },
+  {
+    "ID": "G28",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "AI Answer Coverage"
+  },
+  {
+    "ID": "G29",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Brand Entity Consistency"
+  },
+  {
+    "ID": "G30",
+    "Category": "G AI Visibility / GEO / AEO",
+    "Factor": "Structured Information Quality"
+  },
+  {
+    "ID": "H01",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Value Proposition"
+  },
+  {
+    "ID": "H02",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "CTA Visibility"
+  },
+  {
+    "ID": "H03",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "CTA Clarity"
+  },
+  {
+    "ID": "H04",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Above-the-Fold Content"
+  },
+  {
+    "ID": "H05",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Form Friction"
+  },
+  {
+    "ID": "H06",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Trust Signals"
+  },
+  {
+    "ID": "H07",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Pricing Clarity"
+  },
+  {
+    "ID": "H08",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Mobile Conversion"
+  },
+  {
+    "ID": "H09",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Checkout UX"
+  },
+  {
+    "ID": "H10",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Contact Accessibility"
+  },
+  {
+    "ID": "H11",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Navigation Clarity"
+  },
+  {
+    "ID": "H12",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Error Handling"
+  },
+  {
+    "ID": "H13",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Product Information"
+  },
+  {
+    "ID": "H14",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Social Proof"
+  },
+  {
+    "ID": "H15",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Objection Handling"
+  },
+  {
+    "ID": "H16",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Accessibility"
+  },
+  {
+    "ID": "H17",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "A/B Testing Opportunities"
+  },
+  {
+    "ID": "H18",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Lead Generation"
+  },
+  {
+    "ID": "H19",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Conversion Funnel"
+  },
+  {
+    "ID": "H20",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Landing Page Effectiveness"
+  },
+  {
+    "ID": "H21",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "User Journey"
+  },
+  {
+    "ID": "H22",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Form Abandonment"
+  },
+  {
+    "ID": "H23",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Purchase Friction"
+  },
+  {
+    "ID": "H24",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Conversion Tracking"
+  },
+  {
+    "ID": "H25",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Conversion Rate"
+  },
+  {
+    "ID": "H26",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Lead Conversion Rate"
+  },
+  {
+    "ID": "H27",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Revenue per Session"
+  },
+  {
+    "ID": "H28",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Average Order Value"
+  },
+  {
+    "ID": "H29",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Funnel Drop-off"
+  },
+  {
+    "ID": "H30",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Qualified Lead Rate"
+  },
+  {
+    "ID": "H31",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Revenue"
+  },
+  {
+    "ID": "H32",
+    "Category": "H Conversion Rate Optimization",
+    "Factor": "Profit, если данные доступны"
+  },
+  {
+    "ID": "I01",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Mobile responsiveness"
+  },
+  {
+    "ID": "I02",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Readability"
+  },
+  {
+    "ID": "I03",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Visual hierarchy"
+  },
+  {
+    "ID": "I04",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Navigation usability"
+  },
+  {
+    "ID": "I05",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Accessibility"
+  },
+  {
+    "ID": "I06",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Form usability"
+  },
+  {
+    "ID": "I07",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Search and filters"
+  },
+  {
+    "ID": "I08",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Pop-ups"
+  },
+  {
+    "ID": "I09",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Layout stability"
+  },
+  {
+    "ID": "I10",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Error messages"
+  },
+  {
+    "ID": "I11",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "User engagement"
+  },
+  {
+    "ID": "I12",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Scroll depth"
+  },
+  {
+    "ID": "I13",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "CTA interactions"
+  },
+  {
+    "ID": "I14",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Repeat visits"
+  },
+  {
+    "ID": "I15",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Navigation paths"
+  },
+  {
+    "ID": "I16",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Mobile usability"
+  },
+  {
+    "ID": "I17",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "User friction"
+  },
+  {
+    "ID": "I18",
+    "Category": "I UX/UI и пользовательское поведение",
+    "Factor": "Interface clarity"
+  },
+  {
+    "ID": "J01",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Informational intent"
+  },
+  {
+    "ID": "J02",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Commercial intent"
+  },
+  {
+    "ID": "J03",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Transactional intent"
+  },
+  {
+    "ID": "J04",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Navigational intent"
+  },
+  {
+    "ID": "J05",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Local intent"
+  },
+  {
+    "ID": "J06",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "SERP competitors"
+  },
+  {
+    "ID": "J07",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Content gaps"
+  },
+  {
+    "ID": "J08",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Keyword gaps"
+  },
+  {
+    "ID": "J09",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Topic gaps"
+  },
+  {
+    "ID": "J10",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Competitor ranking"
+  },
+  {
+    "ID": "J11",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Competitor content quality"
+  },
+  {
+    "ID": "J12",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Competitor page structure"
+  },
+  {
+    "ID": "J13",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Competitor backlinks"
+  },
+  {
+    "ID": "J14",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "SERP features"
+  },
+  {
+    "ID": "J15",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Search demand"
+  },
+  {
+    "ID": "J16",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Seasonal demand"
+  },
+  {
+    "ID": "J17",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Commercial relevance"
+  },
+  {
+    "ID": "J18",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Keyword difficulty, если есть подходящий источник"
+  },
+  {
+    "ID": "J19",
+    "Category": "J Search Intent и конкурентный анализ",
+    "Factor": "Ranking opportunities"
+  },
+  {
+    "ID": "K01",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Search impressions"
+  },
+  {
+    "ID": "K02",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Organic clicks"
+  },
+  {
+    "ID": "K03",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "CTR"
+  },
+  {
+    "ID": "K04",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Average position"
+  },
+  {
+    "ID": "K05",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Query-level performance"
+  },
+  {
+    "ID": "K06",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Page-level performance"
+  },
+  {
+    "ID": "K07",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Device-level performance"
+  },
+  {
+    "ID": "K08",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Country-level performance"
+  },
+  {
+    "ID": "K09",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Title effectiveness"
+  },
+  {
+    "ID": "K10",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Description effectiveness"
+  },
+  {
+    "ID": "K11",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Rich results"
+  },
+  {
+    "ID": "K12",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "SERP features"
+  },
+  {
+    "ID": "K13",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Search appearance"
+  },
+  {
+    "ID": "K14",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "AI Overviews presence, если можно подтвердить"
+  },
+  {
+    "ID": "K15",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "CTR decline"
+  },
+  {
+    "ID": "K16",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Ranking decline"
+  },
+  {
+    "ID": "K17",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Search demand changes"
+  },
+  {
+    "ID": "K18",
+    "Category": "K SERP Optimization и CTR",
+    "Factor": "Snippet optimization opportunities"
+  },
+  {
+    "ID": "L01",
+    "Category": "L Structured Data",
+    "Factor": "Organization"
+  },
+  {
+    "ID": "L02",
+    "Category": "L Structured Data",
+    "Factor": "LocalBusiness"
+  },
+  {
+    "ID": "L03",
+    "Category": "L Structured Data",
+    "Factor": "Product"
+  },
+  {
+    "ID": "L04",
+    "Category": "L Structured Data",
+    "Factor": "Offer"
+  },
+  {
+    "ID": "L05",
+    "Category": "L Structured Data",
+    "Factor": "AggregateRating"
+  },
+  {
+    "ID": "L06",
+    "Category": "L Structured Data",
+    "Factor": "BreadcrumbList"
+  },
+  {
+    "ID": "L07",
+    "Category": "L Structured Data",
+    "Factor": "Article"
+  },
+  {
+    "ID": "L08",
+    "Category": "L Structured Data",
+    "Factor": "BlogPosting"
+  },
+  {
+    "ID": "L09",
+    "Category": "L Structured Data",
+    "Factor": "VideoObject"
+  },
+  {
+    "ID": "L10",
+    "Category": "L Structured Data",
+    "Factor": "Recipe"
+  },
+  {
+    "ID": "L11",
+    "Category": "L Structured Data",
+    "Factor": "Event"
+  },
+  {
+    "ID": "L12",
+    "Category": "L Structured Data",
+    "Factor": "JobPosting"
+  },
+  {
+    "ID": "L13",
+    "Category": "L Structured Data",
+    "Factor": "SoftwareApplication"
+  },
+  {
+    "ID": "L14",
+    "Category": "L Structured Data",
+    "Factor": "FAQPage, где применимо"
+  },
+  {
+    "ID": "L15",
+    "Category": "L Structured Data",
+    "Factor": "Другие подходящие типы Schema.org"
+  },
+  {
+    "ID": "M01",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Product SEO"
+  },
+  {
+    "ID": "M02",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Product descriptions"
+  },
+  {
+    "ID": "M03",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Product specifications"
+  },
+  {
+    "ID": "M04",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Availability"
+  },
+  {
+    "ID": "M05",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Pricing"
+  },
+  {
+    "ID": "M06",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Product images"
+  },
+  {
+    "ID": "M07",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Reviews"
+  },
+  {
+    "ID": "M08",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Category SEO"
+  },
+  {
+    "ID": "M09",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Faceted navigation"
+  },
+  {
+    "ID": "M10",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Product variants"
+  },
+  {
+    "ID": "M11",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Merchant Center data"
+  },
+  {
+    "ID": "M12",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "B2B registration"
+  },
+  {
+    "ID": "M13",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Request a Quote"
+  },
+  {
+    "ID": "M14",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Lead forms"
+  },
+  {
+    "ID": "M15",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Delivery information"
+  },
+  {
+    "ID": "M16",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Returns and guarantees"
+  },
+  {
+    "ID": "M17",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Commercial trust"
+  },
+  {
+    "ID": "M18",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Stock information"
+  },
+  {
+    "ID": "M19",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Product compatibility"
+  },
+  {
+    "ID": "M20",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Catalog navigation"
+  },
+  {
+    "ID": "M21",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Transactional intent"
+  },
+  {
+    "ID": "M22",
+    "Category": "M E-commerce и B2B SEO",
+    "Factor": "Purchase funnel"
+  },
+  {
+    "ID": "N01",
+    "Category": "N Local и International SEO",
+    "Factor": "Google Business Profile"
+  },
+  {
+    "ID": "N02",
+    "Category": "N Local и International SEO",
+    "Factor": "Local relevance"
+  },
+  {
+    "ID": "N03",
+    "Category": "N Local и International SEO",
+    "Factor": "Business information consistency"
+  },
+  {
+    "ID": "N04",
+    "Category": "N Local и International SEO",
+    "Factor": "Address"
+  },
+  {
+    "ID": "N05",
+    "Category": "N Local и International SEO",
+    "Factor": "Opening hours"
+  },
+  {
+    "ID": "N06",
+    "Category": "N Local и International SEO",
+    "Factor": "Business categories"
+  },
+  {
+    "ID": "N07",
+    "Category": "N Local и International SEO",
+    "Factor": "Local reviews"
+  },
+  {
+    "ID": "N08",
+    "Category": "N Local и International SEO",
+    "Factor": "Local landing pages"
+  },
+  {
+    "ID": "N09",
+    "Category": "N Local и International SEO",
+    "Factor": "Regional search intent"
+  },
+  {
+    "ID": "N10",
+    "Category": "N Local и International SEO",
+    "Factor": "Hreflang"
+  },
+  {
+    "ID": "N11",
+    "Category": "N Local и International SEO",
+    "Factor": "Language localization"
+  },
+  {
+    "ID": "N12",
+    "Category": "N Local и International SEO",
+    "Factor": "Currency localization"
+  },
+  {
+    "ID": "N13",
+    "Category": "N Local и International SEO",
+    "Factor": "Regional content"
+  },
+  {
+    "ID": "N14",
+    "Category": "N Local и International SEO",
+    "Factor": "Translation quality"
+  },
+  {
+    "ID": "N15",
+    "Category": "N Local и International SEO",
+    "Factor": "International canonicalization"
+  },
+  {
+    "ID": "O01",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Google Search Console"
+  },
+  {
+    "ID": "O02",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Google Analytics 4"
+  },
+  {
+    "ID": "O03",
+    "Category": "O Analytics и Attribution",
+    "Factor": "PageSpeed Insights"
+  },
+  {
+    "ID": "O04",
+    "Category": "O Analytics и Attribution",
+    "Factor": "DataForSEO"
+  },
+  {
+    "ID": "O05",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Backlink data"
+  },
+  {
+    "ID": "O06",
+    "Category": "O Analytics и Attribution",
+    "Factor": "AI Monitoring"
+  },
+  {
+    "ID": "O07",
+    "Category": "O Analytics и Attribution",
+    "Factor": "CRM attribution"
+  },
+  {
+    "ID": "O08",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Revenue attribution"
+  },
+  {
+    "ID": "O09",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Conversion tracking"
+  },
+  {
+    "ID": "O10",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Traffic source classification"
+  },
+  {
+    "ID": "O11",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Landing page performance"
+  },
+  {
+    "ID": "O12",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Event tracking"
+  },
+  {
+    "ID": "O13",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Revenue reporting"
+  },
+  {
+    "ID": "O14",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Historical comparisons"
+  },
+  {
+    "ID": "O15",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Data freshness"
+  },
+  {
+    "ID": "O16",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Data reliability"
+  },
+  {
+    "ID": "O17",
+    "Category": "O Analytics и Attribution",
+    "Factor": "API data availability"
+  },
+  {
+    "ID": "O18",
+    "Category": "O Analytics и Attribution",
+    "Factor": "Missing data handling"
+  },
+  {
+    "ID": "P01",
+    "Category": "P Growth Opportunities",
+    "Factor": "High Impressions / Low CTR"
+  },
+  {
+    "ID": "P02",
+    "Category": "P Growth Opportunities",
+    "Factor": "Keywords ranking 4–20"
+  },
+  {
+    "ID": "P03",
+    "Category": "P Growth Opportunities",
+    "Factor": "High Traffic / Low Conversion"
+  },
+  {
+    "ID": "P04",
+    "Category": "P Growth Opportunities",
+    "Factor": "Low Keyword Coverage"
+  },
+  {
+    "ID": "P05",
+    "Category": "P Growth Opportunities",
+    "Factor": "Declining Content"
+  },
+  {
+    "ID": "P06",
+    "Category": "P Growth Opportunities",
+    "Factor": "Competitor Content Gaps"
+  },
+  {
+    "ID": "P07",
+    "Category": "P Growth Opportunities",
+    "Factor": "Keyword Cannibalization"
+  },
+  {
+    "ID": "P08",
+    "Category": "P Growth Opportunities",
+    "Factor": "Weak Internal Linking"
+  },
+  {
+    "ID": "P09",
+    "Category": "P Growth Opportunities",
+    "Factor": "Low Commercial Intent Traffic"
+  },
+  {
+    "ID": "P10",
+    "Category": "P Growth Opportunities",
+    "Factor": "AI Citation Opportunities"
+  },
+  {
+    "ID": "P11",
+    "Category": "P Growth Opportunities",
+    "Factor": "Indexation Blockers"
+  },
+  {
+    "ID": "P12",
+    "Category": "P Growth Opportunities",
+    "Factor": "High Revenue / CRO Opportunities"
+  },
+  {
+    "ID": "P13",
+    "Category": "P Growth Opportunities",
+    "Factor": "Missing Topic Clusters"
+  },
+  {
+    "ID": "P14",
+    "Category": "P Growth Opportunities",
+    "Factor": "Underperforming Landing Pages"
+  },
+  {
+    "ID": "P15",
+    "Category": "P Growth Opportunities",
+    "Factor": "High-Value Keyword Opportunities"
+  },
+  {
+    "ID": "P16",
+    "Category": "P Growth Opportunities",
+    "Factor": "Content Refresh Opportunities"
+  },
+  {
+    "ID": "P17",
+    "Category": "P Growth Opportunities",
+    "Factor": "SERP Feature Opportunities"
+  },
+  {
+    "ID": "P18",
+    "Category": "P Growth Opportunities",
+    "Factor": "Mobile UX Improvements"
+  },
+  {
+    "ID": "P19",
+    "Category": "P Growth Opportunities",
+    "Factor": "Conversion Funnel Improvements"
+  },
+  {
+    "ID": "P20",
+    "Category": "P Growth Opportunities",
+    "Factor": "Competitor Weakness Opportunities"
+  }
+]

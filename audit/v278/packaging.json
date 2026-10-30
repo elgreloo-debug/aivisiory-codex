@@ -1,0 +1,15 @@
+{
+  "historical_evidence_separated": true,
+  "removed_generated_root_outputs": [
+    "HTTP_SECURITY_SMOKE_v250.json",
+    "GROQ_TEST_MATRIX_v138.json",
+    "PUBLIC_RENDER_AUDIT_v248.json",
+    "SERVICE_FUNCTIONAL_AUDIT_v229.json",
+    "HTML_INDEPENDENT_ORACLE_v255.json",
+    "CONSOLIDATED_QUALITY_v247.json",
+    "HTTP_SMOKE_REPORT_v174.json",
+    "API_READ_BOUNDARIES_v267.json"
+  ],
+  "compatibility_inventory_fixture": "SERVICE_IMPLEMENTATION_AUDIT_v151.json; tests/service_inventory_v151.php",
+  "all_runtime_source_files_retained": true
+}

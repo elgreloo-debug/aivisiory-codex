@@ -1,0 +1,8 @@
+{
+  "command": [
+    "php",
+    "tests/integration/batch_import_v519.php"
+  ],
+  "exit_code": 0,
+  "checks": 38
+}

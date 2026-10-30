@@ -1,0 +1,138 @@
+{
+    "summary": {
+        "passed": 20,
+        "failed": 0,
+        "total": 20,
+        "php_extensions": {
+            "dom": true,
+            "mbstring": true,
+            "pdo_mysql": true
+        },
+        "database_integration": "NOT_TESTED",
+        "browser_integration": "NOT_TESTED",
+        "external_api_integration": "NOT_TESTED",
+        "pdf_export_integration": "NOT_TESTED"
+    },
+    "groups": {
+        "service_pipeline": {
+            "file": "test_service_pipeline_v422.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 0,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}"
+        },
+        "offline_page_to_report": {
+            "file": "test_page_report_offline_chain_v376.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)"
+        },
+        "report_preview": {
+            "file": "test_local_report_renderer_v333.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS local report preview v333"
+        },
+        "report_csv": {
+            "file": "test_local_report_csv_v338.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS CSV report export v338"
+        },
+        "report_contract": {
+            "file": "test_page_report_contract_v375.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS page report consistency v375"
+        },
+        "report_action_freshness": {
+            "file": "test_action_report_freshness_v302.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS: stale report updates rejected"
+        },
+        "report_factor_assembly": {
+            "file": "test_factor_report_assembler_v316.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS factor report assembler v316"
+        },
+        "auth_contract": {
+            "file": "auth_contract.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS 13 auth/security contract checks"
+        },
+        "auth_platform": {
+            "file": "platform_auth_v117.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "platform auth v117 OK"
+        },
+        "csrf_session": {
+            "file": "autonomous_csrf_session_v264.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS: 32 autonomous CSRF/session/status checks (no DB)"
+        },
+        "project_link_security": {
+            "file": "test_project_link_security_v397.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS link ACL static and HTTP route contract"
+        },
+        "project_report_isolation": {
+            "file": "test_project_scoped_duplicate_report_v392.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS project-scoped B20 report integration"
+        },
+        "wallet_integrity": {
+            "file": "wallet_integrity_v144.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS: 5 wallet integrity fixtures"
+        },
+        "wallet_integrity_hardening": {
+            "file": "wallet_integrity_hardening_v145.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS: 7 wallet integrity hardening fixtures"
+        },
+        "wallet_audit_strict": {
+            "file": "wallet_audit_strict_v260.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS: 7 strict wallet audit checks"
+        },
+        "wallet_adversarial": {
+            "file": "test_wallet_adversarial_v418.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS adversarial wallet audit v418"
+        },
+        "wallet_malformed_events": {
+            "file": "test_wallet_event_shapes_v420.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS wallet ledger malformed event shape cases: 7"
+        },
+        "wallet_boundaries": {
+            "file": "test_heading_and_wallet_boundaries_v419.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS heading evidence and wallet adversarial boundaries v419"
+        },
+        "finance_readability": {
+            "file": "test_finance_readability_guard_v390.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS finance and readability v390"
+        },
+        "finance_pricing": {
+            "file": "test_finance_v37.php",
+            "status": "PASS",
+            "exit_code": 0,
+            "output": "PASS rounded fee quote preserves target margin\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin"
+        }
+    }
+}

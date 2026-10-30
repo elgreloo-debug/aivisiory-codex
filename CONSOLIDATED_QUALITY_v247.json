@@ -1,0 +1,15 @@
+{
+  "scope": "STATIC_ONLY_NOT_BROWSER_E2E",
+  "stats": {
+    "public_pages": 25,
+    "localization_entries": {
+      "en": 25,
+      "ru": 25,
+      "ua": 25
+    },
+    "js_files": 12,
+    "css_files": 7
+  },
+  "errors": [],
+  "passed": true
+}

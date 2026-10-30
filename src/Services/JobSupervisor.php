@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Services;
+require_once __DIR__.'/ProcessDeadline.php';require_once __DIR__.'/OfflineJobRunner.php';require_once __DIR__.'/../Finance/OfflineJobPostRun.php';
+/** One local PHP child per claimed job. No external dispatch or automatic retry. */
+final class JobSupervisor {
+ public static function run(\PDO $db,int $user,int $project,string $job,int $seconds=60):array {
+  $command=[PHP_SAPI==='cli'?PHP_BINARY:'/usr/local/bin/php',__DIR__.'/../../scripts/run_claimed_job.php',(string)$user,(string)$project,$job];
+  return self::runWithTrustedCommand($db,$user,$project,$job,$seconds,$command);
+ }
+ /** Internal/test boundary only. Command is server-owned, never HTTP input. */
+ public static function runWithTrustedCommand(\PDO $db,int $user,int $project,string $job,int $seconds,array $command):array {
+  if($seconds<1||$seconds>3600)throw new \InvalidArgumentException('INVALID_PROCESS_LIMIT');
+  $q=$db->prepare('SELECT operation_id FROM offline_job_billing_links WHERE user_id=? AND project_id=? AND job_id=?');$q->execute([$user,$project,$job]);
+  $claimed=$q->fetchColumn()!==false?\AIVisiory\Finance\OfflineJobStart::claim($db,$user,$project,$job):OfflineJobQueue::claim($db,$user,$project,$job);
+  // This invocation owns the exclusive VALIDATED -> RUNNING transition before spawning.
+  try{$process=ProcessDeadline::run($command,$seconds);}
+  catch(\Throwable $e){$process=['timed_out'=>false,'stop_confirmed'=>$e->getMessage()==='WORKER_NOT_STARTED','exit_code'=>-1,'pid'=>null];}
+  if(!$process['stop_confirmed'])return ['job_id'=>$job,'status'=>'RUNNING','stop_confirmed'=>false,'recovery'=>'MANUAL_REVIEW'];
+  $record=MySqlOfflineJobRepository::read($db,$user,$project,$job);
+  if($record['status']==='RUNNING')$record=MySqlOfflineJobRepository::advance($db,$user,$project,$job,2,'FAILED',$process['timed_out']?'EXECUTION_TIMEOUT':'WORKER_EXITED_WITHOUT_RESULT');
+  // If completion won the deadline race, honor its committed result. Never overwrite it.
+  $billing=\AIVisiory\Finance\OfflineJobPostRun::afterRun($db,$user,$project,$job,$record['status']);
+  return ['job_id'=>$job,'status'=>$record['status'],'timed_out'=>$process['timed_out'],'stop_confirmed'=>true,'exit_code'=>$process['exit_code'],'billing'=>$billing];
+ }
+}

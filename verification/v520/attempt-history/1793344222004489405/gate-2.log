@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/var/www/html/tests/integration/mock_http_v520.py", line 118, in <module>
+    php('''$x=json_decode(getenv('AIV517_IDS'),true);$q=$db->prepare('SELECT id FROM wallet_accounts WHERE user_id=?');$q->execute([$x['user']]);$wid=$q->fetchColumn();if($wid){$db->prepare('DELETE a FROM operator_wallet_actions a JOIN billable_operations o ON o.id=a.operation_id WHERE o.wallet_id=?')->execute([$wid]);$db->prepare('DELETE FROM offline_job_billing_links WHERE user_id=?')->execute([$x['user']]);foreach(['wallet_reconciliation_audit','wallet_ledger','billable_operations','wallet_topups'] as $t)$db->prepare('DELETE FROM '.$t.' WHERE wallet_id=?')->execute([$wid]);$db->prepare('DELETE FROM wallet_accounts WHERE id=?')->execute([$wid]);}foreach(['service_import_sessions','offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_jobs','service_runs','project_memberships'] as $t)$db->prepare('DELETE FROM '.$t.' WHERE project_id=?')->execute([$x['project']]);$db->prepare('DELETE FROM projects WHERE id=?')->execute([$x['project']]);$db->prepare('DELETE FROM tenant_memberships WHERE tenant_id=?')->execute([$x['tenant']]);$db->prepare('DELETE FROM users WHERE id=?')->execute([$x['user']]);$db->prepare('DELETE FROM tenants WHERE id=?')->execute([$x['tenant']]);foreach($x['admins'] as $a){$db->prepare('DELETE FROM platform_admin_audit WHERE admin_id=?')->execute([$a['id']]);$db->prepare('DELETE FROM platform_administrators WHERE id=?')->execute([$a['id']]);}echo 'null';''')
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/tests/integration/mock_http_v520.py", line 8, in php
+    p=subprocess.run(['php'],input='<?php require "src/Db.php";require "src/Platform/PlatformAuth.php";$db=\\AIVisiory\\Infrastructure\\Db::connect();'+code,cwd=r,env=env,capture_output=True,text=True,timeout=30)
+  File "/usr/lib/python3.13/subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1902, in _execute_child
+    self.pid = _fork_exec(
+               ~~~~~~~~~~^
+            args, executable_list,
+            ^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+            process_group, gid, gids, uid, umask,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            preexec_fn, _USE_VFORK)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: expected str, bytes or os.PathLike object, not dict

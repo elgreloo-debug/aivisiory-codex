@@ -1,0 +1,3 @@
+# v515 — 2026-10-29
+
+Реализован Workbench report → durable job bridge и worker dispatch; mock reserve/charge/refund/cancel/recovery с replay и конкурентными проверками. Добавлены отдельные bounded integration cases 35 сервисов, независимые expected observations 38 факторов, исправлены sentence boundaries и отсутствующее evidence N11/N15. Усилены sample/period/method comparison и CSV numeric precision. Shared V8.13 navigation/footer перенесены на контентные public страницы, исправлены два отсутствующих маршрута, добавлены keyboard safeguards. Добавлены queue health CLI и 50-job bounded smoke. Полный отчёт: AUDIT_v515_RU.md. Production NO-GO; полный остаток указан явно. Документы v514 сохранены в history/v514-before-v515.

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "all PHP files in repository excluding packaged ZIP contents",
+  "files_checked": 734,
+  "errors": []
+}

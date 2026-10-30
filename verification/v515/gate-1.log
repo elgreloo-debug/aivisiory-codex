@@ -1,0 +1,6 @@
+PHP Warning:  Undefined array key "charged_cents" in /var/www/html/tests/integration/paid_workflow_v515.php on line 61
+PHP Fatal error:  Uncaught RuntimeException: verified completion charges mock cents in /var/www/html/tests/integration/paid_workflow_v515.php:16
+Stack trace:
+#0 /var/www/html/tests/integration/paid_workflow_v515.php(61): expect515('verified comple...', Object(Closure))
+#1 {main}
+  thrown in /var/www/html/tests/integration/paid_workflow_v515.php on line 16

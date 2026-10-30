@@ -1,0 +1,20 @@
+{
+    "scope": "Bounded single-worker local 50-job drain, NOT production load certification",
+    "jobs": 50,
+    "seconds": 3.1594600677490234,
+    "jobs_per_second": 15.825488826520541,
+    "replay_scanned": 0,
+    "health": {
+        "checked_at": "2026-10-30T06:12:18Z",
+        "queue_counts": {
+            "SUCCEEDED": 54,
+            "REJECTED": 1,
+            "FAILED": 3
+        },
+        "oldest_pending_seconds": 0,
+        "stale_running": 0,
+        "terminal_unreconciled": 0,
+        "requires_attention": false,
+        "policy": "Read-only; stale RUNNING needs worker\/dependency investigation before any financial action"
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "threshold_cases": [
+        "C01 2500 good",
+        "C01 4000 needs_improvement",
+        "C01 4001 poor",
+        "C02 200 good",
+        "C02 500 needs_improvement",
+        "C02 501 poor",
+        "C03 0.1 good",
+        "C03 0.25 needs_improvement",
+        "C03 1.25 poor",
+        "C04 800 good",
+        "C04 1800 needs_improvement",
+        "C04 1801 poor",
+        "C05 1800 good",
+        "C05 3000 needs_improvement",
+        "C05 3001 poor",
+        "C06 0.9 good",
+        "C06 0.5 needs_improvement",
+        "C06 0.49 poor"
+    ],
+    "zero_unknown_and_duplicate_cases": 7,
+    "scope": "Existing imported factor observations; does not certify complete meanings or external sources"
+}

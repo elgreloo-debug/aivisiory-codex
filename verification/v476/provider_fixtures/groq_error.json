@@ -1,0 +1,1 @@
+{"_fixture":{"status":"DEMO","provider":"groq","live":false,"http_status":429},"error":{"message":"Synthetic provider rate limit fixture","type":"rate_limit_error"}}

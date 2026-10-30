@@ -1,0 +1,15 @@
+# Operator installation only; not installed automatically. Use safe environment settings for DB/key.
+* * * * * cd /srv/aivisiory && php scripts/operations_tick.php >> /var/log/aivisiory-operations.log 2>&1
+# Run scoped supervised workers via your process manager; each job owns a deadline.
+# php scripts/supervise_offline_job.php USER_ID PROJECT_ID JOB_ID 60
+# Daily encrypted export: use a private, access-restricted path and a unique filename.
+# 0 2 * * * cd /srv/aivisiory && php scripts/encrypted_backup.php export /private/backups/UNIQUE_PATH.aiv
+# Offsite transfer, retention, key escrow, alert delivery and production restore require deployment configuration.
+# v517: bounded verified rotation and separate integrity check (install only in the target environment).
+# 0 2 * * * cd /srv/aivisiory && php scripts/backup_schedule.php rotate /private/backups/aivisiory 7
+# 0 3 * * * cd /srv/aivisiory && php scripts/backup_schedule.php verify /private/backups/aivisiory
+# v519: expire at most10 abandoned import sessions per invocation (UTC timestamps).
+# */10 * * * * cd /srv/aivisiory && php scripts/expire_batch_imports.php 10
+# v521: purge only terminal import metadata after the approved retention interval.
+# This never deletes completed reports. Install only after setting the retention policy.
+# 20 3 * * * cd /srv/aivisiory && php scripts/purge_import_metadata.php 30 100

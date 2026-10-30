@@ -1,0 +1,12 @@
+{
+  "version": "v91",
+  "php_files_checked": 127,
+  "php_lint_failures": [],
+  "js_files_checked": 4,
+  "js_check_failures": [],
+  "regression_exit_code": 0,
+  "regression_stdout": "PASS: refresh rotation is persisted\nPASS: CAS checks original refresh token\nPASS: no rotation preserves existing token\nPASS: successful CAS rechecks authorization\nPASS: revocation is checked after CAS\n",
+  "regression_stderr": "",
+  "mysql_integration": "not_run",
+  "google_live": "not_run"
+}

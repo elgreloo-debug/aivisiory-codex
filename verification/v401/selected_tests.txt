@@ -1,0 +1,15 @@
+== tests/test_site_graph_diagnostics_v401.php
+PASS site graph diagnostics v401
+exit=0
+== tests/test_site_internal_link_graph_v396.php
+PASS site internal link graph
+exit=0
+== tests/test_graph_gap_intent_v399.php
+PASS v399 graph depth, components, lexical gap, declared intent
+exit=0
+== tests/test_integrated_crosspage_v400.php
+PASS v400 integrated graph, intent and content gap report
+exit=0
+== tests/test_cross_page_factor_integration_v395.php
+PASS canonical B26/B27 report integration
+exit=0

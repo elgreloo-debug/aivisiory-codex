@@ -1,0 +1,1 @@
+{"_fixture":{"status":"DEMO","provider":"paypal","live":false,"signature_valid":false},"id":"WH-EVENT-FIXTURE-001","event_type":"PAYMENT.CAPTURE.COMPLETED","resource":{"id":"CAPTURE-FIXTURE-001","status":"COMPLETED"}}

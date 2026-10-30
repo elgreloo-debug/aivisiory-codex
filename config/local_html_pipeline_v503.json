@@ -1,0 +1,21 @@
+{
+  "version": "local-html-evidence-pipeline-v503-policy",
+  "acceptance": "POLICY_ONLY_CODE_PATHS_NOT_YET_UNIFIED",
+  "limits": {"html_bytes": 1048576, "url_bytes": 2048, "remote_fetch": false, "browser_execution": false},
+  "shared_evidence_contract": {
+    "required": ["url", "input_provenance", "analysis_version", "observed_at", "scope", "checks", "limits"],
+    "missing_source_state": "NOT_MEASURED",
+    "user_html_origin": "USER_SUPPLIED_HTML",
+    "http_or_crawl_capture_origin": "USER_SUPPLIED_CAPTURE_NOT_INDEPENDENTLY_VERIFIED",
+    "remote_fetch": "DISABLED"
+  },
+  "shared_input_validator": {"file": "src/Seo/HtmlEvidenceInput.php", "version": "html-evidence-input-v1", "used_by": ["src/Services/LocalPageAnalyzer.php", "src/Seo/PageReportPipeline.php"], "checks": ["URL bytes/scheme/host/credentials/control characters", "HTML nonempty and <= 1 MiB"], "status": "CODE_ADDED_NOT_TESTED"},
+  "paths": {
+    "local_page_analyzer": {"file": "src/Services/LocalPageAnalyzer.php", "version": "local-html-signals-v2", "status": "ACTIVE_CANDIDATE"},
+    "local_page_bundle": {"file": "src/Services/LocalPageBundle.php", "status": "ACTIVE_CANDIDATE", "version_control": "input diagnostic_version"},
+    "service_executor": {"file": "src/ServiceWorkbench/Executor.php", "version": "service-workbench-v281", "status": "ACTIVE_CANDIDATE"},
+    "page_report_pipeline": {"file": "src/Seo/PageReportPipeline.php", "status": "SEPARATE_PATH_NOT_UNIFIED"}
+  },
+  "unresolved": ["DOM visible-text extraction and block boundaries may differ.", "The shared validator covers only common input limits; it does not unify parsing or evidence algorithms.", "No common analysis version is propagated by all four paths.", "Per-factor NOT_MEASURED and applicability mapping is incomplete.", "Cross-path comparisons require same source, parser version, method and period."],
+  "no_certification_claim": true
+}

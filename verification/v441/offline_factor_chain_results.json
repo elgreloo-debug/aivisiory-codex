@@ -1,0 +1,56 @@
+{
+    "scope": "OFFLINE FactorEvidence from supplied normalized signals, not DOM extraction, recommendations, persistence, billing, tenant or end-to-end",
+    "cases": {
+        "valid_page": {
+            "status": "PASS",
+            "checked_factors": [
+                "B01",
+                "B02",
+                "B14",
+                "B19",
+                "A10"
+            ]
+        },
+        "missing_title": {
+            "status": "PASS",
+            "checked_factors": [
+                "B01"
+            ]
+        },
+        "image_missing_alt": {
+            "status": "PASS",
+            "checked_factors": [
+                "B14"
+            ]
+        },
+        "faq_without_answer": {
+            "status": "PASS",
+            "checked_factors": [
+                "B19"
+            ]
+        },
+        "conflicting_faq_evidence": {
+            "status": "PASS",
+            "checked_factors": [
+                "B19"
+            ]
+        },
+        "http_url": {
+            "status": "PASS",
+            "checked_factors": [
+                "A10"
+            ]
+        },
+        "missing_input": {
+            "status": "PASS",
+            "checked_factors": [
+                "B01",
+                "B14",
+                "B19",
+                "A10"
+            ]
+        }
+    },
+    "assertions": 78,
+    "certified_factors": 0
+}

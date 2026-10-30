@@ -1,0 +1,9 @@
+{
+  "services": 35,
+  "positive_pass": 35,
+  "negative_pass": 35,
+  "oversize_pass": 35,
+  "server_side_report_render_pass": 35,
+  "browser_e2e_certified": 0,
+  "export_certified": 0
+}

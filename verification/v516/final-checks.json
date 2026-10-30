@@ -1,0 +1,30 @@
+[
+  {
+    "command": [
+      "php",
+      "tests/native_import_v516.php"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/schema_audit_v513.php"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/factor_persistence_v513.php"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/verify_release_v516.py"
+    ],
+    "exit_code": 0
+  }
+]

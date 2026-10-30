@@ -1,0 +1,12 @@
+﻿case_id,expected_behavior,evidence_required,status
+PAGE_SET_GRAPH_IN_SET,Internal graph counts only targets in the explicit project page set; no full-site inference,"request payload, project membership outcome, saved report evidence",NOT_RUN
+PAGE_SET_EXTERNAL_TARGETS,"Same-origin targets outside the provided set are counted as uncovered targets, not links to foreign hosts","request, URL provenance, sample size",NOT_RUN
+PAGE_SET_QUERY_TARGETS,Query-bearing internal targets are excluded and reported NOT_COMPARABLE,"request, excluded-target count",NOT_RUN
+PAGE_SET_EMPTY_GENERIC_ANCHORS,Counts are scoped to same-origin no-query anchors in supplied HTML only,"request, per-page metrics, limitation",NOT_RUN
+PAGE_SET_LIMITS,"2–20 pages, aggregate HTML limit and per-page anchor complexity limit are enforced",boundary requests and safe error shape,NOT_RUN
+PAGE_SET_COMPARISON,Only same analyzer version and selected page scope can compare graph counts; missing fields stay NOT_MEASURED,baseline/new report identities and deltas,NOT_RUN
+PAGE_SET_V275_READ,Existing v275 records remain readable; v275-to-v276 comparison is not comparable,stored legacy record and version state,NOT_RUN
+PAGE_SET_PROJECT_ACL,Each selected URL and report read stays within project membership,two-user/two-project request evidence,NOT_RUN
+PAGE_SET_EDGE_TARGET_DELTA,"The comparable report shows before/after sampled destination URL IDs, not only degree counts",two saved reports with same URL scope and changed internal targets,NOT_RUN
+PAGE_SET_RENDERED_LIMIT,Results disclose that anchor visibility and browser rendering are not inspected,saved result limitations and EN/RU/UA labels,NOT_RUN
+PAGE_SET_PDF_EXPORT,Authorized saved sample graph and comparison render through PDF endpoint with source/time/limits and project scoping,pdf request and parsed PDF evidence across EN/RU/UA,NOT_RUN

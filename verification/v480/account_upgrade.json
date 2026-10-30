@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "test": "existing password hash preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "existing account can log in without forced email verification",
+      "status": "PASS"
+    },
+    {
+      "test": "existing wallet balance preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "session credentials version initialized",
+      "status": "PASS"
+    },
+    {
+      "test": "24 migrations and repeat application",
+      "status": "PASS"
+    }
+  ]
+}

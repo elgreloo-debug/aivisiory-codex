@@ -1,0 +1,37 @@
+{
+  "status": "DEMO",
+  "currency": "USD",
+  "margin_bps": 7000,
+  "services": {
+    "page_seo": {
+      "name": "SEO-анализ страницы",
+      "cost_microusd": 12000,
+      "per": "url",
+      "enabled": true
+    },
+    "technical_seo": {
+      "name": "Технические проверки URL",
+      "cost_microusd": 8000,
+      "per": "url",
+      "enabled": true
+    },
+    "ai_page_analysis": {
+      "name": "AI-анализ страницы",
+      "cost_microusd": 40000,
+      "per": "url",
+      "enabled": true
+    },
+    "pagespeed": {
+      "name": "PageSpeed",
+      "cost_microusd": 0,
+      "per": "url",
+      "enabled": true
+    },
+    "keyword_recommendations": {
+      "name": "Рекомендации по ключевым словам",
+      "cost_microusd": 22000,
+      "per": "url",
+      "enabled": true
+    }
+  }
+}

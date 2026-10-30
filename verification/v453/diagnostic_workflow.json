@@ -1,0 +1,1093 @@
+{
+  "scope": "actual PHP HTTP, uploaded files and MySQL; local supplied HTML only; no live fetch, provider, payment or browser",
+  "cases": [
+    {
+      "test": "guest denied /analysis-workspace",
+      "status": "PASS"
+    },
+    {
+      "test": "guest denied /api/local-reports?project_id=1",
+      "status": "PASS"
+    },
+    {
+      "test": "guest denied /api/project-urls?project_id=1",
+      "status": "PASS"
+    },
+    {
+      "test": "real login 21",
+      "status": "PASS"
+    },
+    {
+      "test": "real login 22",
+      "status": "PASS"
+    },
+    {
+      "test": "empty workspace gives project creation",
+      "status": "PASS"
+    },
+    {
+      "test": "project created with allowed workflow return",
+      "status": "PASS"
+    },
+    {
+      "test": "created project selected",
+      "status": "PASS"
+    },
+    {
+      "test": "workspace SSR localization en",
+      "status": "PASS"
+    },
+    {
+      "test": "workspace SSR localization ru",
+      "status": "PASS"
+    },
+    {
+      "test": "workspace SSR localization ua",
+      "status": "PASS"
+    },
+    {
+      "test": "URL preview normalizes deduplicates and rejects foreign host",
+      "status": "PASS"
+    },
+    {
+      "test": "preview does not persist URLs",
+      "status": "PASS"
+    },
+    {
+      "test": "confirmed URL list saved",
+      "status": "PASS"
+    },
+    {
+      "test": "duplicate URL save creates no duplicate rows",
+      "status": "PASS"
+    },
+    {
+      "test": "real CSV upload",
+      "status": "PASS"
+    },
+    {
+      "test": "real TXT upload",
+      "status": "PASS"
+    },
+    {
+      "test": "real XLSX upload",
+      "status": "PASS"
+    },
+    {
+      "test": "URL server pagination first slice",
+      "status": "PASS"
+    },
+    {
+      "test": "URL second slice has no overlap",
+      "status": "PASS"
+    },
+    {
+      "test": "analysis persisted via real HTTP",
+      "status": "PASS"
+    },
+    {
+      "test": "39 explicit checks persisted and returned",
+      "status": "PASS"
+    },
+    {
+      "test": "23 recommendation fields persisted with real project scope",
+      "status": "PASS"
+    },
+    {
+      "test": "recommendation summary and stored issue filter agree",
+      "status": "PASS"
+    },
+    {
+      "test": "no fabricated business impact or diagnostic score",
+      "status": "PASS"
+    },
+    {
+      "test": "first snapshot reports no baseline",
+      "status": "PASS"
+    },
+    {
+      "test": "new format preserves HTTP idempotency",
+      "status": "PASS"
+    },
+    {
+      "test": "new diagnostics localized in actual SSR content en",
+      "status": "PASS"
+    },
+    {
+      "test": "new diagnostics localized in actual SSR content ru",
+      "status": "PASS"
+    },
+    {
+      "test": "new diagnostics localized in actual SSR content ua",
+      "status": "PASS"
+    },
+    {
+      "test": "corrected snapshot persisted through HTTP",
+      "status": "PASS"
+    },
+    {
+      "test": "baseline points to actual previous snapshot",
+      "status": "PASS"
+    },
+    {
+      "test": "actual resolved issues recorded",
+      "status": "PASS"
+    },
+    {
+      "test": "decorative alt is not incorrectly flagged",
+      "status": "PASS"
+    },
+    {
+      "test": "UA alias normalized without losing schema version",
+      "status": "PASS"
+    },
+    {
+      "test": "canonical and restrictive robots findings survive persistence",
+      "status": "PASS"
+    },
+    {
+      "test": "index restrictions outrank cosmetic findings",
+      "status": "PASS"
+    },
+    {
+      "test": "malicious evidence rendered as text, never active markup",
+      "status": "PASS"
+    },
+    {
+      "test": "legacy report readable after new analyzer release",
+      "status": "PASS"
+    },
+    {
+      "test": "legacy to new version never fabricates score delta",
+      "status": "PASS"
+    },
+    {
+      "test": "new-format report cannot cross tenant boundary",
+      "status": "PASS"
+    },
+    {
+      "test": "new diagnostic workflow creates neither fake live results nor charges",
+      "status": "PASS"
+    },
+    {
+      "test": "supplied HTTP capture persisted as unverified source",
+      "status": "PASS"
+    },
+    {
+      "test": "HTTP status recommendation retains original capture source/date",
+      "status": "PASS"
+    },
+    {
+      "test": "identical capture retry idempotent",
+      "status": "PASS"
+    },
+    {
+      "test": "changed HTTP capture cannot reuse key",
+      "status": "PASS"
+    },
+    {
+      "test": "sensitive HTTP headers rejected before persistence",
+      "status": "PASS"
+    },
+    {
+      "test": "capture units and source visible in SSR",
+      "status": "PASS"
+    },
+    {
+      "test": "legacy API diagnostic opt-in binds scope on the server",
+      "status": "PASS"
+    },
+    {
+      "test": "legacy API diagnostic opt-in rejects unrelated project host",
+      "status": "PASS"
+    },
+    {
+      "test": "crawl capture saved with v273 and 46 checks",
+      "status": "PASS"
+    },
+    {
+      "test": "blocking robots and redirect loop yield P0 recommendations",
+      "status": "PASS"
+    },
+    {
+      "test": "new recommendations preserve required fields and supplied source",
+      "status": "PASS"
+    },
+    {
+      "test": "raw crawl bodies never persisted in MySQL",
+      "status": "PASS"
+    },
+    {
+      "test": "crawl retry idempotent",
+      "status": "PASS"
+    },
+    {
+      "test": "changed crawl cannot reuse key",
+      "status": "PASS"
+    },
+    {
+      "test": "foreign robots capture rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "scalar crawl capture rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "crawl evidence visible in SSR en",
+      "status": "PASS"
+    },
+    {
+      "test": "crawl evidence visible in SSR ru",
+      "status": "PASS"
+    },
+    {
+      "test": "crawl evidence visible in SSR ua",
+      "status": "PASS"
+    },
+    {
+      "test": "corrected captures resolve robots and loop using real baseline",
+      "status": "PASS"
+    },
+    {
+      "test": "crawl reports enforce tenant ACL",
+      "status": "PASS"
+    },
+    {
+      "test": "legacy endpoint invalid crawl returns 422 not 503",
+      "status": "PASS"
+    },
+    {
+      "test": "network capture actually completed",
+      "status": "PASS"
+    },
+    {
+      "test": "separate network report readable through authenticated HTTP",
+      "status": "PASS"
+    },
+    {
+      "test": "capture is not mislabeled as user HTML or live public site",
+      "status": "PASS"
+    },
+    {
+      "test": "captured robots actually produces P0",
+      "status": "PASS"
+    },
+    {
+      "test": "replay performs no additional HTTP requests",
+      "status": "PASS"
+    },
+    {
+      "test": "fetched HTML body not retained in MySQL",
+      "status": "PASS"
+    },
+    {
+      "test": "network result SSR and language link en",
+      "status": "PASS"
+    },
+    {
+      "test": "network result SSR and language link ru",
+      "status": "PASS"
+    },
+    {
+      "test": "network result SSR and language link ua",
+      "status": "PASS"
+    },
+    {
+      "test": "network result cross-tenant denied",
+      "status": "PASS"
+    },
+    {
+      "test": "network result wrong project denied",
+      "status": "PASS"
+    },
+    {
+      "test": "customer cannot dispatch network capture via local POST",
+      "status": "PASS"
+    },
+    {
+      "test": "actual changed robots response resolves previous finding",
+      "status": "PASS"
+    },
+    {
+      "test": "actual captured /404 status persisted",
+      "status": "PASS"
+    },
+    {
+      "test": "actual captured /500 status persisted",
+      "status": "PASS"
+    },
+    {
+      "test": "actual captured /loop status persisted",
+      "status": "PASS"
+    },
+    {
+      "test": "actual loop detected without fake markup results",
+      "status": "PASS"
+    },
+    {
+      "test": "actual captured /binary status persisted",
+      "status": "PASS"
+    },
+    {
+      "test": "actual binary response never diagnosed as missing title",
+      "status": "PASS"
+    },
+    {
+      "test": "actual captured /start status persisted",
+      "status": "PASS"
+    },
+    {
+      "test": "redirect report retains requested URL and final document URL",
+      "status": "PASS"
+    },
+    {
+      "test": "network server pagination limited and disjoint",
+      "status": "PASS"
+    },
+    {
+      "test": "network search escapes SQL wildcard characters",
+      "status": "PASS"
+    },
+    {
+      "test": "network issue filter and sorting executed in SQL",
+      "status": "PASS"
+    },
+    {
+      "test": "network sort allowlist rejects invalid value",
+      "status": "PASS"
+    },
+    {
+      "test": "membership revoked during actual HTTP never publishes report",
+      "status": "PASS"
+    },
+    {
+      "test": "failed run replay never redispatches",
+      "status": "PASS"
+    },
+    {
+      "test": "changed language cannot reuse network request key",
+      "status": "PASS"
+    },
+    {
+      "test": "interrupted capture replay remains pending without redispatch",
+      "status": "PASS"
+    },
+    {
+      "test": "operator diagnostic does not touch customer wallet",
+      "status": "PASS"
+    },
+    {
+      "test": "page set saved by real authenticated HTTP",
+      "status": "PASS"
+    },
+    {
+      "test": "missing hreflang return detected with exact target evidence",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set recommendations keep23 fields and source",
+      "status": "PASS"
+    },
+    {
+      "test": "hreflang recommendation includes reviewable return tag",
+      "status": "PASS"
+    },
+    {
+      "test": "normalized text and raw bodies not persisted",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set retry idempotent",
+      "status": "PASS"
+    },
+    {
+      "test": "page ordering does not change retry identity",
+      "status": "PASS"
+    },
+    {
+      "test": "changed HTML cannot reuse page-set key",
+      "status": "PASS"
+    },
+    {
+      "test": "corrected page set resolves known checks",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set read cross-tenant forbidden",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set wrong own project returns404",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set cannot mix owned projects",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set actual SSR localization en",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set actual SSR localization ru",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set actual SSR localization ua",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set malformed/forged inputs rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set malformed/forged inputs rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set malformed/forged inputs rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set malformed/forged inputs rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set sorting allowlist",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set history server search",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set processing performs no fixture HTTP requests",
+      "status": "PASS"
+    },
+    {
+      "test": "supplied page set causes no wallet charge",
+      "status": "PASS"
+    },
+    {
+      "test": "set history real SQL pagination bounded and disjoint",
+      "status": "PASS"
+    },
+    {
+      "test": "set history filters and sorts on server",
+      "status": "PASS"
+    },
+    {
+      "test": "page set rate limit enforced before new analysis (HTTP 429, {\"error\":\"RATE_LIMIT\"})",
+      "status": "PASS"
+    },
+    {
+      "test": "existing page-set retry still works at limit",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted page_seo",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened page_seo",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid page_seo",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted technical_seo",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened technical_seo",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid technical_seo",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted metadata",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened metadata",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid metadata",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted content",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened content",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid content",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted geo_readiness",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened geo_readiness",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid geo_readiness",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted schema",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened schema",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid schema",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted images",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened images",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid images",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted internal_links",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened internal_links",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid internal_links",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted indexability",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened indexability",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid indexability",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted robots_sitemap",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened robots_sitemap",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid robots_sitemap",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted fix_verification",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened fix_verification",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid fix_verification",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted broken_links",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened broken_links",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid broken_links",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted gsc",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened gsc",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid gsc",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted gsc_queries",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened gsc_queries",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid gsc_queries",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted ga4",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened ga4",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid ga4",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted rank_tracking",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened rank_tracking",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid rank_tracking",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted competitor_analysis",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened competitor_analysis",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid competitor_analysis",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted content_gaps",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened content_gaps",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid content_gaps",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted ai_page_analysis",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened ai_page_analysis",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid ai_page_analysis",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted search_intent",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened search_intent",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid search_intent",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted ai_mentions",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened ai_mentions",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid ai_mentions",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted pagespeed",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened pagespeed",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid pagespeed",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted mobile",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened mobile",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid mobile",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted backlinks",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened backlinks",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid backlinks",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted ctr_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened ctr_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid ctr_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted ranking_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened ranking_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid ranking_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted conversion_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened conversion_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid conversion_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted decline_detection",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened decline_detection",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid decline_detection",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted growth_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened growth_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid growth_opportunities",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted action_plan",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened action_plan",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid action_plan",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted post_fix_impact",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened post_fix_impact",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid post_fix_impact",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted history",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened history",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid history",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted monitoring",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened monitoring",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid monitoring",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted reports",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened reports",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid reports",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted keyword_research",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened keyword_research",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid keyword_research",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted cannibalization",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened cannibalization",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid cannibalization",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted revenue_attribution",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened revenue_attribution",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid revenue_attribution",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted seo_copilot",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened seo_copilot",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid seo_copilot",
+      "status": "PASS"
+    },
+    {
+      "test": "service execution persisted keyword_recommendations",
+      "status": "PASS"
+    },
+    {
+      "test": "service output reopened keyword_recommendations",
+      "status": "PASS"
+    },
+    {
+      "test": "service recommendations valid keyword_recommendations",
+      "status": "PASS"
+    },
+    {
+      "test": "service replay no duplicate run",
+      "status": "PASS"
+    },
+    {
+      "test": "changed service input conflicts with old key",
+      "status": "PASS"
+    },
+    {
+      "test": "service report cross-tenant denied",
+      "status": "PASS"
+    },
+    {
+      "test": "service report wrong project denied",
+      "status": "PASS"
+    },
+    {
+      "test": "service URL ownership enforced",
+      "status": "PASS"
+    },
+    {
+      "test": "service secret fields rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "report export cannot bind foreign project data",
+      "status": "PASS"
+    },
+    {
+      "test": "missing provider has no invented metrics",
+      "status": "PASS"
+    },
+    {
+      "test": "service report localized SSR en",
+      "status": "PASS"
+    },
+    {
+      "test": "service report localized SSR ru",
+      "status": "PASS"
+    },
+    {
+      "test": "service report localized SSR ua",
+      "status": "PASS"
+    },
+    {
+      "test": "all service history pagination bounded",
+      "status": "PASS"
+    },
+    {
+      "test": "service history filters in SQL",
+      "status": "PASS"
+    },
+    {
+      "test": "service history SQL injection string cannot widen results",
+      "status": "PASS"
+    },
+    {
+      "test": "page-set history SQL injection string cannot widen results",
+      "status": "PASS"
+    },
+    {
+      "test": "report sort SQL injection rejected by allowlist",
+      "status": "PASS"
+    },
+    {
+      "test": "authenticated PHP PDF endpoint returns real document",
+      "status": "PASS"
+    },
+    {
+      "test": "monitor alert persisted with deduplication",
+      "status": "PASS"
+    },
+    {
+      "test": "monitor schedule persisted",
+      "status": "PASS"
+    },
+    {
+      "test": "worker evaluates saved reports without invented readings",
+      "status": "PASS"
+    },
+    {
+      "test": "worker respects due time",
+      "status": "PASS"
+    },
+    {
+      "test": "worker skips unchanged source",
+      "status": "PASS"
+    },
+    {
+      "test": "monitor owner reads saved rules",
+      "status": "PASS"
+    },
+    {
+      "test": "monitor can be paused",
+      "status": "PASS"
+    },
+    {
+      "test": "paused monitor worker idle",
+      "status": "PASS"
+    },
+    {
+      "test": "monitor can be resumed",
+      "status": "PASS"
+    },
+    {
+      "test": "monitor alerts cross tenant denied",
+      "status": "PASS"
+    },
+    {
+      "test": "monitor toggle wrong project denied",
+      "status": "PASS"
+    },
+    {
+      "test": "monitor toggle boolean enforced",
+      "status": "PASS"
+    },
+    {
+      "test": "fresh measured GSC saved for worker",
+      "status": "PASS"
+    },
+    {
+      "test": "worker creates real local alert from measured source",
+      "status": "PASS"
+    },
+    {
+      "test": "project reads source-bound local alerts",
+      "status": "PASS"
+    },
+    {
+      "test": "worker does not repeat alert for unchanged source",
+      "status": "PASS"
+    },
+    {
+      "test": "service operations do not mutate wallets",
+      "status": "PASS"
+    }
+  ]
+}

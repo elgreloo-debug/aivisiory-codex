@@ -1,0 +1,29 @@
+{
+  "scope": "Independent Poppler text and first-page render EN/RU/UK; not tagged-PDF/screen-reader certification",
+  "checks": [
+    {
+      "locale": "en",
+      "unicode_text": "PASS",
+      "factor_evidence": "PASS",
+      "readable_percent": "PASS",
+      "independent_rasterization": "PASS",
+      "pdf_bytes": 396513
+    },
+    {
+      "locale": "ru",
+      "unicode_text": "PASS",
+      "factor_evidence": "PASS",
+      "readable_percent": "PASS",
+      "independent_rasterization": "PASS",
+      "pdf_bytes": 397888
+    },
+    {
+      "locale": "uk",
+      "unicode_text": "PASS",
+      "factor_evidence": "PASS",
+      "readable_percent": "PASS",
+      "independent_rasterization": "PASS",
+      "pdf_bytes": 397212
+    }
+  ]
+}

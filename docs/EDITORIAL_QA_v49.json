@@ -1,0 +1,146 @@
+[
+  {
+    "locale": "ru",
+    "slug": "seo-page-audit",
+    "words_approx": 954,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "uk",
+    "slug": "seo-page-audit",
+    "words_approx": 938,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "en",
+    "slug": "seo-page-audit",
+    "words_approx": 1124,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "ru",
+    "slug": "search-console-ctr",
+    "words_approx": 946,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "uk",
+    "slug": "search-console-ctr",
+    "words_approx": 919,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "en",
+    "slug": "search-console-ctr",
+    "words_approx": 1086,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "ru",
+    "slug": "content-search-intent",
+    "words_approx": 914,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "uk",
+    "slug": "content-search-intent",
+    "words_approx": 902,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "en",
+    "slug": "content-search-intent",
+    "words_approx": 1056,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "ru",
+    "slug": "keyword-optimization",
+    "words_approx": 911,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "uk",
+    "slug": "keyword-optimization",
+    "words_approx": 900,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "en",
+    "slug": "keyword-optimization",
+    "words_approx": 1047,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "ru",
+    "slug": "technical-seo-errors",
+    "words_approx": 901,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "uk",
+    "slug": "technical-seo-errors",
+    "words_approx": 890,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "en",
+    "slug": "technical-seo-errors",
+    "words_approx": 1042,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "ru",
+    "slug": "measure-seo-impact",
+    "words_approx": 900,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "uk",
+    "slug": "measure-seo-impact",
+    "words_approx": 889,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  },
+  {
+    "locale": "en",
+    "slug": "measure-seo-impact",
+    "words_approx": 1040,
+    "cta": true,
+    "images": 2,
+    "sections": 13
+  }
+]

@@ -1,0 +1,24 @@
+﻿case_id,expected_behavior,evidence_required,status
+GSC_NATIVE_WRAPPER_POSITIVE,Map date/query/page dimensions and preserve requested period,"normalized GSC payload, USER_IMPORTED provenance",NOT_RUN
+GSC_MISSING_DIMENSIONS,Reject response without explicit requested dimension order,localized provider-context error,NOT_RUN
+GSC_POSITION_MISSING,Reject positive impressions without a position value,row and error evidence,NOT_RUN
+GSC_ZERO_IMPRESSIONS,Keep position null when impressions are zero,normalized row and provenance,NOT_RUN
+GSC_UNKNOWN_DIMENSION,Reject an unmodeled dimension rather than silently collapsing rows,localized provider-context error,NOT_RUN
+GSC_DUPLICATE_DIMENSION,Reject duplicate dimension names,localized provider-context error,NOT_RUN
+GSC_OUTSIDE_PERIOD,Reject row outside declared wrapper period,localized provider-context error,NOT_RUN
+GA4_NATIVE_WRAPPER_POSITIVE,Map date/pageLocation/channel/session/events/revenue and currency,normalized GA4 payload and units,NOT_RUN
+GA4_CONVERTED_SESSIONS_ABSENT,Keep converted_sessions and conversion_rate NOT_MEASURED/null,metric provenance,NOT_RUN
+GA4_REVENUE_PRECISION,Reject totalRevenue with unsupported precision rather than silently round,safe localized error,NOT_RUN
+GA4_ZERO_DECIMAL_CURRENCY,Normalize zero-decimal currency to integer minor units without multiplying by 100,currency-aware amount and provenance,NOT_RUN
+GA4_THREE_DECIMAL_CURRENCY,Normalize three-decimal currency to integer minor units without rounding,currency-aware amount and provenance,NOT_RUN
+GA4_CURRENCY_PRECISION_NONZERO_EXCESS,Reject non-zero fractional digits beyond currency precision,localized provider-context error,NOT_RUN
+GA4_CURRENCY_MISSING,Reject missing currencyCode,safe localized error,NOT_RUN
+GA4_CURRENCY_ROOT_FALLBACK,Reject wrapper with root-level currency but missing response.metadata.currencyCode,localized provider-context error,NOT_RUN
+GA4_DIMENSION_MISSING,Reject rows without required pageLocation/channel/date,safe localized error,NOT_RUN
+GA4_UNKNOWN_DIMENSION_OR_METRIC,Reject unmodeled headers rather than silently losing granularity,localized provider-context error,NOT_RUN
+GA4_DUPLICATE_HEADER,Reject duplicate dimension or metric header names,localized provider-context error,NOT_RUN
+GA4_OUTSIDE_PERIOD,Reject rows outside declared period,safe localized error,NOT_RUN
+PROVIDER_FIXTURE_DEMO,Keep fixture status separate from user-imported evidence,persisted origin/status metadata,NOT_RUN
+SERVICE_GA4_CSV_OPTIONAL_CONVERTED_SESSIONS,Allow omission without inventing zero conversion sessions,saved report fields and metric provenance,NOT_RUN
+SOURCE_JSON_SIZE,Enforce file and row bounds before mapping,oversized payload and safe error,NOT_RUN
+SERP_FULL_RESULTS_BLOCKED,Do not label rank-only URL rows as complete SERP analysis,UI and result limitations,NOT_RUN

@@ -1,0 +1,70 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LOCAL_ROOT_PASSWORD}
+      MYSQL_DATABASE: aivisiory_integration_test
+      MYSQL_USER: aivisiory_test
+      MYSQL_PASSWORD: ${LOCAL_DB_PASSWORD}
+      AIVISIORY_TEST_ADMIN_PASSWORD: ${LOCAL_ADMIN_PASSWORD}
+    volumes:
+      - db:/var/lib/mysql
+      - ../infra/mysql-test-init.sh:/docker-entrypoint-initdb.d/01-test-admin.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -u root --silent']
+      interval: 3s
+      timeout: 5s
+      retries: 60
+    networks: [local]
+  web:
+    image: aivisiory-dev:php83
+    environment: &appenv
+      AIVISIORY_ENV: test
+      AIVISIORY_ENABLE_MOCK_WORKFLOW: 'YES'
+      AIVISIORY_PLATFORM_ENCRYPTION_KEY: ${LOCAL_RATE_SECRET}
+      AIVISIORY_DSN: 'mysql:host=mysql;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+      AIVISIORY_DB_USER: aivisiory_test
+      AIVISIORY_DB_PASSWORD: ${LOCAL_DB_PASSWORD}
+      AIVISIORY_RATE_SECRET: ${LOCAL_RATE_SECRET}
+    volumes: &source
+      - ..:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [local]
+  runner:
+    image: aivisiory-dev:php83
+    environment:
+      <<: *appenv
+      AIVISIORY_DB_USER: aivisiory_test_admin
+      AIVISIORY_DB_PASSWORD: ${LOCAL_ADMIN_PASSWORD}
+      AIVISIORY_DISPOSABLE_DB: 'YES'
+      AIVISIORY_DOCKER_TEST_RUNNER: 'YES'
+      AIV_TEST_ALLOW_DESTRUCTIVE: 'YES'
+      AIVISIORY_AUDIT_DIR: verification/cloud-onboarding
+      AIVISIORY_PHP_TEST_REPORT: verification/cloud-onboarding/php-tests.json
+    volumes: *source
+    networks: [local]
+    profiles: [tools]
+    command: ['bash', 'scripts/run_mysql_integration_container.sh']
+  phpmyadmin:
+    image: phpmyadmin:5.2.3-apache
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: aivisiory_test
+      PMA_PASSWORD: ${LOCAL_DB_PASSWORD}
+      PMA_ARBITRARY: '0'
+    networks: [local]
+  browser:
+    image: aivisiory-browser:v513
+    volumes:
+      - ..:/var/www/html
+    shm_size: 1gb
+    networks: [local]
+    profiles: [tools]
+    command: ['chromedriver', '--port=9515', '--allowed-ips=', '--allowed-origins=*']
+networks:
+  local:
+    internal: true
+volumes:
+  db:

@@ -1,0 +1,4 @@
+{
+  "description": "Fail closed. Only explicitly verified fixed-price services may be added by an operator after cost validation; never enable DEMO prices for real charges.",
+  "services": {}
+}

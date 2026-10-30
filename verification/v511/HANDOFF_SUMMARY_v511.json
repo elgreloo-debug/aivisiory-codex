@@ -1,0 +1,14 @@
+{
+  "handoff": "v511",
+  "factor_rows": 349,
+  "factor_exact_id_mentions": 132,
+  "factor_not_accepted": 349,
+  "service_rows": 35,
+  "service_not_accepted": 35,
+  "acceptance_cases": 524,
+  "acceptance_cases_run": 0,
+  "verified_prices_configured": 0,
+  "production_ready": false,
+  "tests_run": false,
+  "change_state": "FIXED_UNVERIFIED"
+}

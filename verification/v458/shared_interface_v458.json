@@ -1,0 +1,16 @@
+{
+  "version": "v458",
+  "test": "tests/dashboard_shared_ui_v458.php",
+  "result": "PASS",
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "assertions": [
+    "persona-mode selector absent",
+    "DashboardView has no mode parameter",
+    "same five workspace links in all locales",
+    "selected project preserved"
+  ]
+}

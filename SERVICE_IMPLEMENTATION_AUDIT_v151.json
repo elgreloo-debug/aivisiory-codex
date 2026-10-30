@@ -1,0 +1,738 @@
+{
+  "version": 151,
+  "audit_type": "SOURCE_CODE_EVIDENCE_TRIAGE",
+  "disclaimer": "File existence is not proof of feature completeness. No live API, real billing or 35-service E2E verification. API dependencies are preliminary, not exhaustive.",
+  "service_count": 35,
+  "contract_count": 35,
+  "statuses": {
+    "OFFLINE_PREPARATION_ONLY": 9,
+    "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED": 22,
+    "PROTOCOL_ONLY": 4
+  },
+  "services": [
+    {
+      "id": "page_seo",
+      "title": "SEO-анализ страницы",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php",
+        "src/Seo/PageScore.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "technical_seo",
+      "title": "Технический SEO",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "metadata",
+      "title": "Мета-теги и сниппеты",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Анализ контента",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "keyword_recommendations",
+      "title": "Рекомендации по ключевым словам",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic",
+        "dataforseo"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "gsc_queries",
+      "title": "Текущие запросы Google",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Google/GoogleMetrics.php"
+      ],
+      "api_dependencies": [
+        "google_gsc"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "rank_tracking",
+      "title": "Проверка позиций",
+      "status": "PROTOCOL_ONLY",
+      "evidence_files": [
+        "src/Platform/ProviderProtocolContracts.php"
+      ],
+      "api_dependencies": [
+        "dataforseo"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "competitor_analysis",
+      "title": "Анализ конкурентов",
+      "status": "PROTOCOL_ONLY",
+      "evidence_files": [
+        "src/Platform/ProviderProtocolContracts.php"
+      ],
+      "api_dependencies": [
+        "dataforseo"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "content_gaps",
+      "title": "Контентные пробелы",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "search_intent",
+      "title": "Поисковое намерение",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "ai_page_analysis",
+      "title": "AI-анализ страницы",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "geo_readiness",
+      "title": "AI Visibility / GEO",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "ai_mentions",
+      "title": "Мониторинг AI-упоминаний",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "pagespeed",
+      "title": "PageSpeed / CWV",
+      "status": "PROTOCOL_ONLY",
+      "evidence_files": [
+        "src/Platform/ProviderProtocolContracts.php"
+      ],
+      "api_dependencies": [
+        "pagespeed"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "Мобильная оптимизация",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [
+        "pagespeed"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "schema",
+      "title": "Schema.org",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "images",
+      "title": "Изображения",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "internal_links",
+      "title": "Внутренние ссылки",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "broken_links",
+      "title": "Битые ссылки и редиректы",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "indexability",
+      "title": "Индексируемость",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "robots_sitemap",
+      "title": "Robots и Sitemap",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageAnalyzer.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "backlinks",
+      "title": "Backlinks",
+      "status": "PROTOCOL_ONLY",
+      "evidence_files": [
+        "src/Platform/ProviderProtocolContracts.php"
+      ],
+      "api_dependencies": [
+        "dataforseo"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "gsc",
+      "title": "Google Search Console",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Google/GoogleMetrics.php",
+        "src/Google/GoogleConnections.php"
+      ],
+      "api_dependencies": [
+        "google_gsc"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "ga4",
+      "title": "Google Analytics 4",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Google/GoogleMetrics.php",
+        "src/Google/GoogleConnections.php"
+      ],
+      "api_dependencies": [
+        "google_ga4"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "ctr_opportunities",
+      "title": "Возможности CTR",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php",
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic",
+        "google_gsc"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "ranking_opportunities",
+      "title": "Возможности позиций",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "api_dependencies": [
+        "google_gsc"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "conversion_opportunities",
+      "title": "Трафик без результата",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "api_dependencies": [
+        "google_ga4"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "decline_detection",
+      "title": "Обнаружение падений",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "api_dependencies": [
+        "google_gsc"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "growth_opportunities",
+      "title": "Новые возможности роста",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Growth/OpportunityEngine.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "action_plan",
+      "title": "План рекомендаций",
+      "status": "OFFLINE_PREPARATION_ONLY",
+      "evidence_files": [
+        "src/AI/OfflineAIService.php",
+        "src/Growth/ActionPlan.php"
+      ],
+      "api_dependencies": [
+        "groq",
+        "anthropic"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "fix_verification",
+      "title": "Проверка исправлений",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageCheckDiff.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "post_fix_impact",
+      "title": "Результаты оптимизации",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Growth/LiveImpactService.php"
+      ],
+      "api_dependencies": [
+        "google_ga4"
+      ],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "history",
+      "title": "История анализов",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageCheckHistory.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "Мониторинг и уведомления",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Seo/PageCheckLimiter.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    },
+    {
+      "id": "reports",
+      "title": "Отчёты и PDF",
+      "status": "PARTIAL_CODE_PRESENT_NOT_E2E_VERIFIED",
+      "evidence_files": [
+        "src/Dashboard/DashboardView.php"
+      ],
+      "api_dependencies": [],
+      "provider_adapter_verified": false,
+      "report_persistence_verified": false,
+      "billing_e2e_verified": false,
+      "client_ui_e2e_verified": false,
+      "live_api_verified": false,
+      "required_next": [
+        "Inspect algorithm and test with realistic fixture",
+        "Implement provider adapter where required",
+        "Verify tenant-scoped persistence, UI and billing end-to-end"
+      ]
+    }
+  ],
+  "next_gate": "Implement fixture-driven provider adapters and complete end-to-end flows, starting with page_seo and GSC; verify all 35 before launch."
+}

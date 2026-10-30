@@ -1,0 +1,34 @@
+{
+    "scope": "Seven supplied HTTP observations,20 independent bounded assertions. No live-source or full factor certification",
+    "factors": [
+        "A01",
+        "A04",
+        "A08",
+        "A09",
+        "A26",
+        "C04",
+        "C22"
+    ],
+    "checks": [
+        "A01 independent expected value",
+        "A26 independent expected value",
+        "A08 independent expected value",
+        "A09 independent expected value",
+        "C04 independent expected value",
+        "C22 independent expected value",
+        "A04 exact supplied restrictions",
+        "wrong Location target needs review",
+        "ambiguous Location cannot validate chain",
+        "missing Location needs review",
+        "304 is not redirect",
+        "503 final is not success",
+        "nonredirect cannot lead to another captured hop",
+        "missing timings are not zero",
+        "normalized repeated URL detected",
+        "reject timing",
+        "reject header",
+        "reject credential",
+        "reject control",
+        "reject nan"
+    ]
+}

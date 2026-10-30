@@ -1,0 +1,20 @@
+{
+  "status": "PASS_STATIC_ONLY",
+  "services": [
+    "browser-tests",
+    "mysql",
+    "phpmyadmin",
+    "selenium",
+    "test-runner",
+    "web"
+  ],
+  "network_internal": true,
+  "mysql_tmpfs": true,
+  "phpmyadmin_host": "mysql",
+  "phpmyadmin_localhost_only": true,
+  "pma_database_user": "aivisiory_test (single DB privileges)",
+  "restore_runner_admin": "separate user; scoped DB privileges and create/drop for disposable restore",
+  "test_runner_profile": "integration",
+  "browser_test_profile": "browser",
+  "runtime_config_validation": "NOT_RUN_DOCKER_COMPOSE_UNAVAILABLE"
+}

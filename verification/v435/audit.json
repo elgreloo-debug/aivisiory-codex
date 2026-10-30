@@ -1,0 +1,41 @@
+{
+  "version": "v435",
+  "scope": "offline only",
+  "checks": {
+    "finance_locale_security": {
+      "pass": true,
+      "returncode": 0,
+      "tail": "PASS autonomous hardening v435: 86 assertions\n"
+    },
+    "regression": {
+      "pass": true,
+      "returncode": 0,
+      "tail": "{\n    \"passed\": 20,\n    \"failed\": 0,\n    \"total\": 20,\n    \"php_extensions\": {\n        \"dom\": false,\n        \"mbstring\": false,\n        \"pdo_mysql\": false\n    },\n    \"database_integration\": \"NOT_TESTED\",\n    \"browser_integration\": \"NOT_TESTED\",\n    \"external_api_integration\": \"NOT_TESTED\",\n    \"pdf_export_integration\": \"NOT_TESTED\"\n}\n"
+    },
+    "factor_matrix": {
+      "pass": true,
+      "returncode": 0,
+      "tail": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410\n"
+    },
+    "service_pipeline": {
+      "pass": true,
+      "returncode": 0,
+      "tail": "{\n    \"services\": 35,\n    \"pipeline_validated\": 18,\n    \"positive_pass\": 18,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 17,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n"
+    },
+    "php_lint": {
+      "pass": true,
+      "total": 678,
+      "failed": []
+    }
+  },
+  "production_ready": false,
+  "remaining": [
+    "17 positive service scenarios blocked by DOM/mbstring",
+    "MySQL migrations and concurrency",
+    "browser, PDF and live auth flows",
+    "349 factor coverage not equal 349 verified measurements",
+    "full UI localization beyond dictionary parity",
+    "approved V8.13 original comparison",
+    "external API tests deliberately deferred"
+  ]
+}

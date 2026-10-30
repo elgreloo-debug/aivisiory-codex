@@ -1,0 +1,57 @@
+{
+  "scope": "jsdom + actual PHP HTTP/MySQL; lost response simulated, no real browser",
+  "cases": [
+    {
+      "test": "same URL cannot be added twice in UI",
+      "status": "PASS"
+    },
+    {
+      "test": "two supplied pages enable comparison",
+      "status": "PASS"
+    },
+    {
+      "test": "lost successful response offers retry",
+      "status": "PASS"
+    },
+    {
+      "test": "retry keeps same key",
+      "status": "PASS"
+    },
+    {
+      "test": "real saved duplicate and hreflang findings rendered",
+      "status": "PASS"
+    },
+    {
+      "test": "raw content not returned as evidence",
+      "status": "PASS"
+    },
+    {
+      "test": "suggested link code rendered as text",
+      "status": "PASS"
+    },
+    {
+      "test": "permalink retains set report type",
+      "status": "PASS"
+    },
+    {
+      "test": "saved set appears in actual history",
+      "status": "PASS"
+    },
+    {
+      "test": "corrected main text and return link resolve four checks",
+      "status": "PASS"
+    },
+    {
+      "test": "changed input generates a new request key",
+      "status": "PASS"
+    },
+    {
+      "test": "set history filter uses fresh server result",
+      "status": "PASS"
+    },
+    {
+      "test": "removing second page disables comparison",
+      "status": "PASS"
+    }
+  ]
+}

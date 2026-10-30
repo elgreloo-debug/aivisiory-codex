@@ -1,0 +1,169 @@
+{
+  "article_count": 18,
+  "ready_for_publication": true,
+  "issues_by_type": {},
+  "articles": [
+    {
+      "locale": "ru",
+      "slug": "seo-page-audit",
+      "visible_nonspace_chars": 11101,
+      "headings": 21,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "uk",
+      "slug": "seo-page-audit",
+      "visible_nonspace_chars": 13967,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "en",
+      "slug": "seo-page-audit",
+      "visible_nonspace_chars": 10472,
+      "headings": 21,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "ru",
+      "slug": "search-console-ctr",
+      "visible_nonspace_chars": 10860,
+      "headings": 21,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "uk",
+      "slug": "search-console-ctr",
+      "visible_nonspace_chars": 13688,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "en",
+      "slug": "search-console-ctr",
+      "visible_nonspace_chars": 14049,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "ru",
+      "slug": "content-search-intent",
+      "visible_nonspace_chars": 10658,
+      "headings": 21,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "uk",
+      "slug": "content-search-intent",
+      "visible_nonspace_chars": 13475,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "en",
+      "slug": "content-search-intent",
+      "visible_nonspace_chars": 13873,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "ru",
+      "slug": "keyword-optimization",
+      "visible_nonspace_chars": 10544,
+      "headings": 21,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "uk",
+      "slug": "keyword-optimization",
+      "visible_nonspace_chars": 13469,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "en",
+      "slug": "keyword-optimization",
+      "visible_nonspace_chars": 13609,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "ru",
+      "slug": "technical-seo-errors",
+      "visible_nonspace_chars": 10511,
+      "headings": 21,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "uk",
+      "slug": "technical-seo-errors",
+      "visible_nonspace_chars": 13546,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "en",
+      "slug": "technical-seo-errors",
+      "visible_nonspace_chars": 13643,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "ru",
+      "slug": "measure-seo-impact",
+      "visible_nonspace_chars": 14728,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "uk",
+      "slug": "measure-seo-impact",
+      "visible_nonspace_chars": 13325,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    },
+    {
+      "locale": "en",
+      "slug": "measure-seo-impact",
+      "visible_nonspace_chars": 13590,
+      "headings": 24,
+      "inline_images": 2,
+      "repeated_long_paragraphs": 0,
+      "issues": []
+    }
+  ]
+}

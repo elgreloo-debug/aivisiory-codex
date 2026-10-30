@@ -1,0 +1,15 @@
+{
+  "scope": "Actual loopback HTTP/cURL; no external provider calls",
+  "results": {
+    "small": {
+      "ok": true,
+      "overflow": false,
+      "bytes": 100
+    },
+    "large": {
+      "ok": false,
+      "overflow": true,
+      "bytes": 0
+    }
+  }
+}

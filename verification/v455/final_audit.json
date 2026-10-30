@@ -1,0 +1,217 @@
+{
+  "version": "v455",
+  "date": "2026-10-28",
+  "production_ready": false,
+  "scope": "Audit against the latest user prompt and preserved source prompt. No PHP product code was changed because PHP/database/HTTP/browser regression is unavailable in this environment.",
+  "latest_prompt": {
+    "source_file": "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt",
+    "sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "expected_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "match": true,
+    "prompt_sections_reviewed": 12
+  },
+  "current_run": {
+    "environment": {
+      "python": "3.12.14",
+      "php": {
+        "status": "BLOCKED",
+        "reason": "PHP_NOT_IN_PATH"
+      },
+      "mysql_client": {
+        "status": "BLOCKED",
+        "reason": "EXECUTABLE_NOT_FOUND"
+      },
+      "mariadb_client": {
+        "status": "BLOCKED",
+        "reason": "EXECUTABLE_NOT_FOUND"
+      },
+      "apache": {
+        "status": "BLOCKED",
+        "reason": "EXECUTABLE_NOT_FOUND"
+      },
+      "database_loopback_3306_accepting": false,
+      "chrome": {
+        "status": "BLOCKED",
+        "reason": "EXECUTABLE_NOT_FOUND"
+      },
+      "chromium": {
+        "status": "BLOCKED",
+        "reason": "EXECUTABLE_NOT_FOUND"
+      }
+    },
+    "static_contract_gate": "PASS",
+    "route_alignment": "PASS: 63 unique routes; service contracts and public feature routes present; protected routes retained",
+    "service_traceability": "PASS: 35 mapped with locale, route and cost contract checks; does not establish functional E2E",
+    "factor_registry": "PASS: 349 unique rows; 349 blocked for individual full E2E certification",
+    "service_matrix": "35 unique rows; overall PARTIAL",
+    "offline_gate": {
+      "status": "BLOCKED",
+      "reason": "PHP_BINARY_NOT_FOUND",
+      "php_suites_blocked": 21,
+      "php_lint_files_executed": 0
+    },
+    "python_syntax": "PASS: offline gate and environment preflight scripts compile",
+    "external_live_calls": 0
+  },
+  "prior_v453_evidence_not_rerun": {
+    "source": "verification/v453/final_audit.json",
+    "runtime": {
+      "php": "8.3.6",
+      "db": "MariaDB 10.11.14",
+      "extensions": [
+        "DOM",
+        "mbstring",
+        "PDO MySQL"
+      ],
+      "http": "PHP development server",
+      "target_mysql": "BLOCKED_NOT_AVAILABLE",
+      "apache": "BLOCKED_NOT_AVAILABLE",
+      "chrome": "BLOCKED_SEGFAULT_ON_VERSION"
+    },
+    "migrations": {
+      "count": 35,
+      "clean_apply": "PASS",
+      "repeat": "PASS",
+      "missing_numbers": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "new": "041_wallet_topups.sql"
+    },
+    "tests": {
+      "offline_suites_pass": 21,
+      "offline_suites_fail": 0,
+      "php_lint_files": 275,
+      "php_lint_errors": 0,
+      "wallet_unit_assertions": 37,
+      "wallet_sql_cases": 24,
+      "wallet_http_cases": 48,
+      "auth_http_cases": 22,
+      "account_http_cases": 61,
+      "service_http_sql_cases": 272,
+      "service_positive": 35,
+      "service_negative": 35,
+      "service_oversize": 35,
+      "topup_race": {
+        "requests": 8,
+        "credits": 1,
+        "replays": 7
+      },
+      "pdo_restore": {
+        "tables": 61,
+        "cases": 7,
+        "scope": "Disposable PDO snapshot and restore; not a production backup tool"
+      }
+    },
+    "factor_e2e": {
+      "total": 349,
+      "certified": 0,
+      "status": "BLOCKED_INDIVIDUAL_ACCEPTANCE_NOT_COMPLETED"
+    },
+    "limitations": [
+      "Refunds, configurable spending budgets and verified paid-job settlement incomplete",
+      "PayPal order/capture/webhook adapter not implemented or enabled",
+      "All 35 services tested with supplied data, not all paid/provider flows",
+      "Individual 349-factor certification not performed",
+      "Chrome rendering, Apache and target MySQL unavailable",
+      "V8.13 obtained; visual parity not established",
+      "27 canonical routes remain planned; admin localization incomplete",
+      "Production deployment, operational backups and load acceptance remain pending"
+    ]
+  },
+  "confirmed_fixes_in_v455": [
+    {
+      "file": "scripts/offline_gate_v453.py",
+      "issue": "A missing PHP executable raised FileNotFoundError and prevented a structured current-run result.",
+      "change": "Runner now writes BLOCKED status and per-suite reasons without claiming PHP lint; current evidence is isolated in verification/v455 and historical verification/v453/offline_gate.json is preserved.",
+      "verification": "Executed in this environment: expected exit code 2 and valid JSON with 21 blocked suites."
+    },
+    {
+      "file": "AGENTS.md and docs/MANDATORY_PROMPT_COMPLIANCE.md",
+      "issue": "Old Groq authorization text conflicted with the later explicit no-live-integrations instruction.",
+      "change": "Documented that the old authorization is superseded; real providers/payments remain disabled until separate approval.",
+      "verification": "String assertions and current-prompt hash check PASS."
+    }
+  ],
+  "latest_prompt_audit": [
+    {
+      "section": 1,
+      "topic": "Project source/specification",
+      "status": "PASS_WITH_BLOCKERS",
+      "evidence": "Required docs and source prompt present; source SHA matches; v453/v454 audit reports retained."
+    },
+    {
+      "section": 2,
+      "topic": "Architecture",
+      "status": "PARTIAL",
+      "evidence": "Static PHP sources, service registry, factor catalog and locales present; runtime and production server not runnable here."
+    },
+    {
+      "section": 3,
+      "topic": "Environment and migrations",
+      "status": "BLOCKED_FOR_CURRENT_RERUN",
+      "evidence": "No PHP, MySQL/MariaDB client/server, Apache, or browser. 35 migration files, no duplicate versions, gaps 033–038; historical MariaDB clean/repeat PASS in v453, not rerun."
+    },
+    {
+      "section": 4,
+      "topic": "Security",
+      "status": "HISTORICAL_PASS_CURRENT_RERUN_BLOCKED",
+      "evidence": "v453 recorded auth/account/wallet HTTP scenarios; no new HTTP tests could run. Production-target MySQL/Apache acceptance remains outstanding."
+    },
+    {
+      "section": 5,
+      "topic": "Finance",
+      "status": "PARTIAL",
+      "evidence": "v453 local wallet unit/SQL/HTTP and 8-request idempotency race recorded. Refunds, configurable budgets and verified paid-job settlement remain incomplete; cost/margin acceptance is not complete."
+    },
+    {
+      "section": 6,
+      "topic": "35 services",
+      "status": "PARTIAL",
+      "evidence": "v453 local supplied-data positive/negative/oversize coverage recorded for 35; service matrix overall PARTIAL. Browser rendering, factor recheck and provider/payment flows are not certified."
+    },
+    {
+      "section": 7,
+      "topic": "349 SEO factors",
+      "status": "BLOCKED",
+      "evidence": "349 unique matrix rows; 0 individually E2E certified; current status BLOCKED."
+    },
+    {
+      "section": 8,
+      "topic": "UI/localization/accessibility",
+      "status": "BLOCKED_FOR_BROWSER_ACCEPTANCE",
+      "evidence": "EN/RU/UA assets and V8.13 prototype are present; visual parity, mobile, accessibility and client/admin browser acceptance are unverified; admin localization noted incomplete in v453."
+    },
+    {
+      "section": 9,
+      "topic": "Performance/cost",
+      "status": "PARTIAL",
+      "evidence": "Historical top-up concurrency/deduplication evidence exists; broad load, queue, retry, cache/resource and cost-margin acceptance remains pending."
+    },
+    {
+      "section": 10,
+      "topic": "External integrations",
+      "status": "PASS_FOR_CONSTRAINT",
+      "evidence": "No live external calls made; real integrations remain deferred. Mock coverage does not certify provider behavior."
+    },
+    {
+      "section": 11,
+      "topic": "Work sequence and quality",
+      "status": "PARTIAL",
+      "evidence": "Confirmed documentation conflict and audit-runner failure fixed; comprehensive code regressions remain blocked by missing PHP/DB/browser."
+    },
+    {
+      "section": 12,
+      "topic": "Deliverables/readiness",
+      "status": "BLOCKED",
+      "evidence": "No production-ready claim. Full launch acceptance, audited factor/service matrices, target-platform testing, release package and operational checks still required."
+    }
+  ],
+  "migration_gap_note": "Do not add dummy migrations 033–038. Validate origin of gaps from project history and deployment state before altering migration sequence.",
+  "release_decision": "NOT_READY_FOR_CLIENTS",
+  "external_integrations": "Groq, Claude, DataForSEO, Google OAuth, GSC, GA4 and PayPal were not called or connected. Separate approval remains required."
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "actual PHP server, guests only",
+  "results": [
+    {
+      "test": "HTTP auth gate /seo_action_workspace.php",
+      "pass": true,
+      "detail": "403"
+    },
+    {
+      "test": "no private content /seo_action_workspace.php",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "HTTP auth gate /project_effectiveness.php",
+      "pass": true,
+      "detail": "401"
+    },
+    {
+      "test": "no private content /project_effectiveness.php",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "HTTP auth gate /action_progress.php",
+      "pass": true,
+      "detail": "401"
+    },
+    {
+      "test": "no private content /action_progress.php",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Chromium installed",
+      "pass": false,
+      "detail": "playwright missing"
+    }
+  ],
+  "passed": 6,
+  "total": 7
+}

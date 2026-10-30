@@ -1,0 +1,24 @@
+{
+  "version": "v501-static-traceability-draft",
+  "generated_at": "2026-10-28",
+  "spec_factor_count": 349,
+  "service_count": 35,
+  "factor_rows_status": "BLOCKED_NOT_RUN",
+  "service_rows_status": "BLOCKED_NOT_RUN",
+  "service_cases_scaffolded_not_executed": 245,
+  "external_calls": "NONE",
+  "tests_run": false,
+  "source_artifacts": [
+    "config/factors.json",
+    "config/services.json",
+    "config/service_execution_contracts_v42.json",
+    "verification/v492/FACTOR_349_STATUS_MATRIX_v492.csv",
+    "verification/v492/SERVICE_35_DEVELOPMENT_MATRIX_v492.csv"
+  ],
+  "limitations": [
+    "Static candidate code paths are not proof of working behavior.",
+    "Factor code touchpoints are category candidates and require per-ID verification.",
+    "Several nested input schemas are not yet fully reconciled to all runtime branches.",
+    "The contract draft is not accepted until tests and target-stack E2E pass."
+  ]
+}

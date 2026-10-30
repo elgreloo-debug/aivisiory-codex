@@ -1,0 +1,1980 @@
+{
+  "home": {
+    "ru": {
+      "title": "Платформа для SEO-анализа страниц сайтов",
+      "description": "SEO-анализ страниц с конкретными рекомендациями и проверкой изменений.",
+      "sections": [
+        {
+          "heading": "Как пользоваться платформой",
+          "body": "Выберите проект и страницу, изучите доступные проверки, подтвердите стоимость операции до запуска и работайте с приоритетными рекомендациями."
+        }
+      ]
+    },
+    "en": {
+      "title": "Website Page SEO Analysis Platform",
+      "description": "Analyze individual pages, prioritize fixes, and measure what changed.",
+      "sections": [
+        {
+          "heading": "How to use the platform",
+          "body": "Choose a project and URL, review available checks, confirm the price before running and work through prioritized recommendations."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Платформа для SEO-аналізу сторінок сайтів",
+      "description": "Аналізуйте сторінки, виправляйте проблеми та перевіряйте результати.",
+      "sections": [
+        {
+          "heading": "Як користуватися платформою",
+          "body": "Оберіть проєкт і URL, перегляньте доступні перевірки, підтвердьте вартість до запуску й працюйте з пріоритетними рекомендаціями."
+        }
+      ]
+    }
+  },
+  "features": {
+    "ru": {
+      "title": "Возможности AIVisiory",
+      "description": "Инструменты для анализа страниц, контента, запросов и результатов исправлений.",
+      "sections": [
+        {
+          "heading": "Как пользоваться платформой",
+          "body": "Выберите проект и страницу, изучите доступные проверки, подтвердите стоимость операции до запуска и работайте с приоритетными рекомендациями."
+        }
+      ]
+    },
+    "en": {
+      "title": "AIVisiory Features",
+      "description": "Tools for page, content, query and post-fix analysis.",
+      "sections": [
+        {
+          "heading": "How to use the platform",
+          "body": "Choose a project and URL, review available checks, confirm the price before running and work through prioritized recommendations."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Можливості AIVisiory",
+      "description": "Інструменти для аналізу сторінок, контенту, запитів і результатів.",
+      "sections": [
+        {
+          "heading": "Як користуватися платформою",
+          "body": "Оберіть проєкт і URL, перегляньте доступні перевірки, підтвердьте вартість до запуску й працюйте з пріоритетними рекомендаціями."
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "ru": {
+      "title": "Оплата по факту использования",
+      "description": "Пополняйте баланс и подтверждайте стоимость каждой операции до запуска.",
+      "sections": [
+        {
+          "heading": "Как пользоваться платформой",
+          "body": "Выберите проект и страницу, изучите доступные проверки, подтвердите стоимость операции до запуска и работайте с приоритетными рекомендациями."
+        }
+      ]
+    },
+    "en": {
+      "title": "Pay per Use",
+      "description": "Top up your wallet and approve each operation price before it runs.",
+      "sections": [
+        {
+          "heading": "How to use the platform",
+          "body": "Choose a project and URL, review available checks, confirm the price before running and work through prioritized recommendations."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Оплата за використання",
+      "description": "Поповнюйте баланс і підтверджуйте вартість кожної операції до запуску.",
+      "sections": [
+        {
+          "heading": "Як користуватися платформою",
+          "body": "Оберіть проєкт і URL, перегляньте доступні перевірки, підтвердьте вартість до запуску й працюйте з пріоритетними рекомендаціями."
+        }
+      ]
+    }
+  },
+  "about": {
+    "ru": {
+      "title": "Об AIVisiory",
+      "description": "Создаём инструменты, которые помогают превращать SEO-данные в понятный план действий.",
+      "sections": [
+        {
+          "heading": "Как пользоваться платформой",
+          "body": "Выберите проект и страницу, изучите доступные проверки, подтвердите стоимость операции до запуска и работайте с приоритетными рекомендациями."
+        }
+      ]
+    },
+    "en": {
+      "title": "About AIVisiory",
+      "description": "We turn SEO signals into understandable action plans.",
+      "sections": [
+        {
+          "heading": "How to use the platform",
+          "body": "Choose a project and URL, review available checks, confirm the price before running and work through prioritized recommendations."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Про AIVisiory",
+      "description": "Перетворюємо SEO-дані на зрозумілий план дій.",
+      "sections": [
+        {
+          "heading": "Як користуватися платформою",
+          "body": "Оберіть проєкт і URL, перегляньте доступні перевірки, підтвердьте вартість до запуску й працюйте з пріоритетними рекомендаціями."
+        }
+      ]
+    }
+  },
+  "contact": {
+    "ru": {
+      "title": "Связаться с AIVisiory",
+      "description": "Вопросы о возможностях, оплате и работе платформы.",
+      "sections": [
+        {
+          "heading": "Как пользоваться платформой",
+          "body": "Выберите проект и страницу, изучите доступные проверки, подтвердите стоимость операции до запуска и работайте с приоритетными рекомендациями."
+        }
+      ]
+    },
+    "en": {
+      "title": "Contact AIVisiory",
+      "description": "Questions about features, billing, and the platform.",
+      "sections": [
+        {
+          "heading": "How to use the platform",
+          "body": "Choose a project and URL, review available checks, confirm the price before running and work through prioritized recommendations."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Зв’язатися з AIVisiory",
+      "description": "Запитання про можливості, оплату й роботу платформи.",
+      "sections": [
+        {
+          "heading": "Як користуватися платформою",
+          "body": "Оберіть проєкт і URL, перегляньте доступні перевірки, підтвердьте вартість до запуску й працюйте з пріоритетними рекомендаціями."
+        }
+      ]
+    }
+  },
+  "competitor": {
+    "ru": {
+      "title": "Анализ конкурентов",
+      "description": "Сравнивайте выбранные страницы по темам, структуре и поисковым намерениям.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Сравните выбранные URL конкурентов, структуру разделов и темы."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Сопоставьте поисковое намерение, заголовки, покрытие вопросов и внутренние ссылки."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Получите список недостающих тем с примерами разделов для своей страницы."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "Competitor Analysis",
+      "description": "Compare selected pages for topics, structure, and search intent.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Compare selected competitor URLs, page structure and topic coverage."
+        },
+        {
+          "heading": "How it works",
+          "body": "Review search intent, headings, questions answered and internal links."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Get a prioritized list of missing topics and suggested sections."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Аналіз конкурентів",
+      "description": "Порівнюйте вибрані сторінки за темами, структурою й наміром пошуку.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Порівняйте вибрані URL конкурентів, структуру сторінок і теми."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Перевірте пошуковий намір, заголовки, відповіді на запитання та внутрішні посилання."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Отримайте пріоритетний список відсутніх тем і запропонованих розділів."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_seo-page-analysis": {
+    "ru": {
+      "title": "SEO-анализ страницы",
+      "description": "Что проверяет инструмент «SEO-анализ страницы», какие данные нужны и как использовать рекомендации.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Проверьте конкретный URL, а не весь сайт целиком."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Оцените заголовки, индексируемость, контент, ссылки и технические сигналы."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Исправляйте рекомендации по приоритету и повторно проверяйте URL."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "Page SEO Analysis",
+      "description": "Learn what Page SEO Analysis checks, what inputs it needs, and how to use the findings.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Inspect one selected URL rather than crawling an entire website."
+        },
+        {
+          "heading": "How it works",
+          "body": "Review metadata, indexability, content, links and technical signals."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Prioritize fixes and recheck the same URL."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "SEO-аналіз сторінки",
+      "description": "Дізнайтеся, що перевіряє SEO-аналіз сторінки, які дані потрібні та як використати висновки.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Перевіряйте конкретну URL-адресу, а не скануйте весь сайт."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Оцініть метадані, індексацію, контент, посилання й технічні сигнали."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Виправляйте проблеми за пріоритетом і перевіряйте URL повторно."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_keyword-recommendations": {
+    "ru": {
+      "title": "Рекомендации по ключевым словам",
+      "description": "Что проверяет инструмент «Рекомендации по ключевым словам», какие данные нужны и как использовать рекомендации.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Найдите релевантные запросы для конкретной страницы."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Разделите основные, дополнительные и нерелевантные запросы по намерению."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Обновите структуру и текст без механического повторения ключевых слов."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "Keyword Recommendations",
+      "description": "Learn what Keyword Recommendations checks, what inputs it needs, and how to use the findings.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Find relevant queries for a specific page."
+        },
+        {
+          "heading": "How it works",
+          "body": "Separate primary, supporting and irrelevant queries by intent."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Improve structure and copy without keyword stuffing."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Рекомендації щодо ключових слів",
+      "description": "Дізнайтеся, що перевіряє Рекомендації щодо ключових слів, які дані потрібні та як використати висновки.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Знайдіть релевантні запити для конкретної сторінки."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Розділіть основні, додаткові й нерелевантні запити за наміром."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Поліпшуйте структуру й текст без надмірного повторення ключових слів."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_content-analysis": {
+    "ru": {
+      "title": "Анализ контента",
+      "description": "Что проверяет инструмент «Анализ контента», какие данные нужны и как использовать рекомендации.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Проверьте, насколько текст отвечает задаче посетителя."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Определите пробелы в фактах, вопросах, структуре и полезных деталях."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Получите план улучшений с указанием разделов, а не абстрактную оценку."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "Content Analysis",
+      "description": "Learn what Content Analysis checks, what inputs it needs, and how to use the findings.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Check whether the content answers the visitor’s real task."
+        },
+        {
+          "heading": "How it works",
+          "body": "Identify missing facts, questions, structure and helpful details."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Receive section-level improvements rather than a vague score."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Аналіз контенту",
+      "description": "Дізнайтеся, що перевіряє Аналіз контенту, які дані потрібні та як використати висновки.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Перевірте, чи відповідає текст реальній потребі відвідувача."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Знайдіть прогалини у фактах, питаннях, структурі й корисних деталях."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Отримайте покрокові покращення розділів замість абстрактної оцінки."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_pagespeed": {
+    "ru": {
+      "title": "Скорость и Core Web Vitals",
+      "description": "Что проверяет инструмент «Скорость и Core Web Vitals», какие данные нужны и как использовать рекомендации.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Проверьте скорость выбранной страницы и удобство загрузки."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Сопоставьте лабораторные метрики с доступными полевыми данными."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Получите технические рекомендации без обещаний гарантированного роста."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "Speed and Core Web Vitals",
+      "description": "Learn what Speed and Core Web Vitals checks, what inputs it needs, and how to use the findings.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Assess load performance and usability for a selected page."
+        },
+        {
+          "heading": "How it works",
+          "body": "Distinguish lab metrics from available field measurements."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Get technical fixes without promises of ranking gains."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Швидкість і Core Web Vitals",
+      "description": "Дізнайтеся, що перевіряє Швидкість і Core Web Vitals, які дані потрібні та як використати висновки.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Оцініть швидкість завантаження й зручність вибраної сторінки."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Розрізняйте лабораторні метрики й доступні польові дані."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Отримайте технічні рекомендації без гарантій зростання позицій."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_google-search-console": {
+    "ru": {
+      "title": "Google Search Console",
+      "description": "Что проверяет инструмент «Google Search Console», какие данные нужны и как использовать рекомендации.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Подключите свой ресурс Google Search Console с правом чтения."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Изучайте запросы, показы, клики, CTR и позиции за выбранный период."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Находите страницы с высоким потенциалом улучшения сниппета и контента."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "Google Search Console",
+      "description": "Learn what Google Search Console checks, what inputs it needs, and how to use the findings.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Connect your own Google Search Console property read-only."
+        },
+        {
+          "heading": "How it works",
+          "body": "Explore queries, impressions, clicks, CTR and average position by period."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Find pages with opportunities to improve snippets and content."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Google Search Console",
+      "description": "Дізнайтеся, що перевіряє Google Search Console, які дані потрібні та як використати висновки.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Підключіть власний ресурс Google Search Console лише для читання."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Аналізуйте запити, покази, кліки, CTR і середню позицію за період."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Знаходьте сторінки з потенціалом покращення сніпетів і контенту."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_google-analytics": {
+    "ru": {
+      "title": "Google Analytics 4",
+      "description": "Что проверяет инструмент «Google Analytics 4», какие данные нужны и как использовать рекомендации.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Подключите свой ресурс GA4 с доступом только для чтения."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Смотрите органические сеансы, вовлечённость и настроенные ключевые события."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Сопоставляйте изменения трафика с бизнес-результатами без ложной атрибуции."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "Google Analytics 4",
+      "description": "Learn what Google Analytics 4 checks, what inputs it needs, and how to use the findings.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Connect your GA4 property with read-only access."
+        },
+        {
+          "heading": "How it works",
+          "body": "Review organic sessions, engagement and configured key events."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Compare traffic and business outcomes without claiming causation."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Google Analytics 4",
+      "description": "Дізнайтеся, що перевіряє Google Analytics 4, які дані потрібні та як використати висновки.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Підключіть власний ресурс GA4 із доступом лише для читання."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Переглядайте органічні сеанси, залученість і налаштовані ключові події."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Порівнюйте трафік і бізнес-результати без необґрунтованих висновків."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_ai-visibility": {
+    "ru": {
+      "title": "Видимость в AI-поиске",
+      "description": "Что проверяет инструмент «Видимость в AI-поиске», какие данные нужны и как использовать рекомендации.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Оцените, насколько страница понятна AI-поиску и системам ответов."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Проверьте структуру, подтверждаемость утверждений и доступность фактов."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Отделяйте рекомендации по готовности от реально подтверждённых упоминаний."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "AI Search Visibility",
+      "description": "Learn what AI Search Visibility checks, what inputs it needs, and how to use the findings.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Evaluate how clearly a page communicates facts to AI answer systems."
+        },
+        {
+          "heading": "How it works",
+          "body": "Check structure, verifiable claims and accessibility of key facts."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Keep readiness recommendations separate from verified AI mentions."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Видимість в AI-пошуку",
+      "description": "Дізнайтеся, що перевіряє Видимість в AI-пошуку, які дані потрібні та як використати висновки.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Оцініть зрозумілість сторінки для AI-пошуку й систем відповідей."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Перевірте структуру, перевірюваність тверджень і доступність фактів."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Відокремлюйте рекомендації від підтверджених згадок у AI."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_post-fix-impact": {
+    "ru": {
+      "title": "Результаты после исправлений",
+      "description": "Что проверяет инструмент «Результаты после исправлений», какие данные нужны и как использовать рекомендации.",
+      "sections": [
+        {
+          "heading": "Задача",
+          "body": "Отмечайте исправленные рекомендации и запускайте повторную проверку."
+        },
+        {
+          "heading": "Как работает",
+          "body": "Сравнивайте периоды до и после с учётом задержек и сезонности."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Отдельно показывайте проверенные изменения страницы и динамику GSC/GA4."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к данным Google?",
+          "a": "Для данных GSC и GA4 требуется подключение соответствующего ресурса с доступом только для чтения. Остальные проверки зависят от выбранной функции."
+        },
+        {
+          "q": "Гарантирует ли анализ рост трафика?",
+          "a": "Нет. Рекомендации помогают выбрать и проверить улучшения; позиции и трафик зависят от многих факторов."
+        }
+      ]
+    },
+    "en": {
+      "title": "Post-fix Impact",
+      "description": "Learn what Post-fix Impact checks, what inputs it needs, and how to use the findings.",
+      "sections": [
+        {
+          "heading": "Goal",
+          "body": "Mark completed fixes and run a fresh verification."
+        },
+        {
+          "heading": "How it works",
+          "body": "Compare before/after periods while considering delays and seasonality."
+        },
+        {
+          "heading": "Next actions",
+          "body": "Separate verified page changes from observed GSC/GA4 trends."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need to connect Google data?",
+          "a": "GSC and GA4 insights require connecting your property with read-only access. Other checks depend on the selected tool."
+        },
+        {
+          "q": "Does analysis guarantee traffic growth?",
+          "a": "No. Recommendations help you choose and verify improvements; rankings and traffic depend on many factors."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Результати після виправлень",
+      "description": "Дізнайтеся, що перевіряє Результати після виправлень, які дані потрібні та як використати висновки.",
+      "sections": [
+        {
+          "heading": "Завдання",
+          "body": "Позначайте виправлені рекомендації й запускайте повторну перевірку."
+        },
+        {
+          "heading": "Як це працює",
+          "body": "Порівнюйте періоди до й після з урахуванням затримок і сезонності."
+        },
+        {
+          "heading": "Що робити з результатом",
+          "body": "Окремо показуйте перевірені зміни сторінки та динаміку GSC/GA4."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібно підключати дані Google?",
+          "a": "Для даних GSC і GA4 потрібне підключення власного ресурсу з доступом лише для читання. Інші перевірки залежать від інструмента."
+        },
+        {
+          "q": "Чи гарантує аналіз зростання трафіку?",
+          "a": "Ні. Рекомендації допомагають обрати й перевірити зміни; позиції та трафік залежать від багатьох чинників."
+        }
+      ]
+    }
+  },
+  "feature_keyword-research": {
+    "ru": {
+      "title": "Подбор ключевых слов",
+      "description": "Изучите релевантные поисковые запросы для выбранной страницы.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Изучите релевантные поисковые запросы для выбранной страницы."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "Ввод пользователя, данные подключённых источников и доступные показатели спроса."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Группируйте запросы по намерению и выбирайте темы, соответствующие содержимому страницы."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "Оценки спроса зависят от источника и не являются обещанием трафика."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "Keyword research",
+      "description": "Explore relevant queries for a selected page.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Explore relevant queries for a selected page."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "User inputs, connected sources and available demand estimates."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Group queries by intent and select topics that fit the page."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "Demand estimates depend on the source and do not promise traffic."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Дослідження ключових слів",
+      "description": "Вивчайте релевантні пошукові запити для вибраної сторінки.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Вивчайте релевантні пошукові запити для вибраної сторінки."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "Дані користувача, підключені джерела й доступні оцінки попиту."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Групуйте запити за наміром і обирайте теми, що відповідають сторінці."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Оцінки попиту залежать від джерела та не гарантують трафік."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "feature_ai-seo-analysis": {
+    "ru": {
+      "title": "AI-анализ SEO-страницы",
+      "description": "Разберите текст, заголовки и структуру конкретного URL в контексте задачи посетителя.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Разберите текст, заголовки и структуру конкретного URL в контексте задачи посетителя."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "HTML страницы и заданная пользователем цель; дополнительные источники подключаются отдельно."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Сравните выявленные пробелы с поисковым намерением, подготовьте редактируемые рекомендации и повторите проверку после изменений."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "AI-оценка является интерпретацией, а не фактом о ранжировании."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "AI SEO page analysis",
+      "description": "Review a URL’s copy, headings and structure against the visitor’s task.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Review a URL’s copy, headings and structure against the visitor’s task."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "Page HTML and the user-defined goal; optional sources require separate connections."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Inspect gaps against search intent, review suggested edits and recheck after publishing."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "AI assessments are interpretations, not ranking facts."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "ШІ-аналіз SEO-сторінки",
+      "description": "Оцініть текст, заголовки й структуру URL відповідно до потреб відвідувача.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Оцініть текст, заголовки й структуру URL відповідно до потреб відвідувача."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "HTML сторінки та мета користувача; додаткові джерела підключаються окремо."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Перевірте прогалини щодо наміру пошуку, відредагуйте поради й повторіть аналіз після змін."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Оцінки ШІ — інтерпретації, а не факти про ранжування."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "feature_backlink-analysis": {
+    "ru": {
+      "title": "Анализ обратных ссылок",
+      "description": "Изучите доступные данные о ссылках на выбранную страницу или домен.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Изучите доступные данные о ссылках на выбранную страницу или домен."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "Данные подключённого поставщика ссылочных метрик; полнота покрытия зависит от его индекса."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Проверьте релевантность ссылающихся страниц, динамику и потенциально проблемные ссылки вручную."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "Отсутствие ссылки в индексе поставщика не означает её отсутствия в интернете."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "Backlink analysis",
+      "description": "Explore available links to a page or domain.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Explore available links to a page or domain."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "Connected backlink data provider; index coverage varies."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Review referring-page relevance, changes over time and suspicious links manually."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "A missing record in a provider index does not prove a link does not exist."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Аналіз зворотних посилань",
+      "description": "Дослідіть доступні дані про посилання на сторінку чи домен.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Дослідіть доступні дані про посилання на сторінку чи домен."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "Підключений постачальник посилальних даних; повнота індексу різниться."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Перевірте доречність донорів, динаміку й підозрілі посилання вручну."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Відсутність запису в індексі не доводить відсутності посилання."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "feature_internal-linking": {
+    "ru": {
+      "title": "Внутренняя перелинковка",
+      "description": "Найдите возможности связать релевантные страницы понятными ссылками.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Найдите возможности связать релевантные страницы понятными ссылками."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "URL и доступные ссылки выбранных страниц; полноценный обход всего сайта не выполняется."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Добавьте контекстные ссылки с информативным анкором, затем проверьте их доступность."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "Рекомендация не означает, что каждая предложенная ссылка необходима."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "Internal linking",
+      "description": "Find opportunities to connect relevant pages with useful links.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Find opportunities to connect relevant pages with useful links."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "Selected URLs and their accessible links; no full-site crawl is performed."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Add contextual links with descriptive anchors, then verify the destinations."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "Not every suggested link should be added."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Внутрішня перелінковка",
+      "description": "Знайдіть можливості пов’язати релевантні сторінки корисними посиланнями.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Знайдіть можливості пов’язати релевантні сторінки корисними посиланнями."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "Вибрані URL та доступні посилання; повний обхід сайту не виконується."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Додайте контекстні посилання з описовими анкорами та перевірте адреси."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Не кожне запропоноване посилання потрібно додавати."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "feature_keyword-rank-tracking": {
+    "ru": {
+      "title": "Отслеживание позиций ключевых слов",
+      "description": "Проверяйте позиции выбранных запросов с учётом региона, языка и устройства.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Проверяйте позиции выбранных запросов с учётом региона, языка и устройства."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "Список запросов и параметры выдачи; позиции предоставляет подключённый API."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Сравнивайте результаты только при одинаковых настройках и фиксируйте дату измерения."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "Позиции меняются; измерение не гарантирует место в выдаче каждого пользователя."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "Keyword rank tracking",
+      "description": "Track selected queries by location, language and device.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Track selected queries by location, language and device."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "Keywords and search settings; a connected API supplies rank data."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Compare only matching settings and record the measurement date."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "Rankings fluctuate and differ between searchers."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Відстеження позицій запитів",
+      "description": "Перевіряйте позиції запитів за регіоном, мовою та пристроєм.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Перевіряйте позиції запитів за регіоном, мовою та пристроєм."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "Список запитів і параметри пошуку; позиції надає підключений API."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Порівнюйте однакові налаштування та зберігайте дату вимірювання."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Позиції змінюються та можуть відрізнятися між користувачами."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "feature_meta-tags": {
+    "ru": {
+      "title": "Анализ метатегов",
+      "description": "Проверьте title, description, заголовок H1 и другие доступные элементы выбранной страницы.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Проверьте title, description, заголовок H1 и другие доступные элементы выбранной страницы."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "HTML указанного URL; поисковый сниппет может отличаться от description."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Уберите дублирование, уточните смысл страницы и проверьте длину и читабельность текста."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "Корректный метатег сам по себе не гарантирует клики или позиции."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "Meta tag analysis",
+      "description": "Inspect title, description, H1 and other available page elements.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Inspect title, description, H1 and other available page elements."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "HTML of the selected URL; search engines may rewrite snippets."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Remove duplication, clarify page intent and review text readability."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "Valid tags alone do not guarantee clicks or rankings."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Аналіз метатегів",
+      "description": "Перевірте title, description, H1 та інші доступні елементи сторінки.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Перевірте title, description, H1 та інші доступні елементи сторінки."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "HTML вибраного URL; пошукова система може змінювати сніпет."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Усуньте дублювання, уточніть зміст сторінки й перевірте читабельність."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Коректні теги не гарантують кліків або позицій."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "feature_seo-monitoring": {
+    "ru": {
+      "title": "SEO-мониторинг изменений",
+      "description": "Следите за доступными сигналами и повторными проверками выбранных страниц.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Следите за доступными сигналами и повторными проверками выбранных страниц."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "Сохранённые измерения и подключённые источники; частота зависит от настроек и лимитов."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Разбирайте предупреждения, сравнивайте одинаковые периоды и отмечайте выполненные действия."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "Отсутствие предупреждения не доказывает отсутствие проблем."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "SEO change monitoring",
+      "description": "Review available signals and repeat checks for selected pages.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Review available signals and repeat checks for selected pages."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "Stored observations and connected sources; frequency depends on limits and settings."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Investigate alerts, compare like-for-like periods and record actions."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "No alert does not prove that a page has no issues."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "SEO-моніторинг змін",
+      "description": "Відстежуйте доступні сигнали й повторні перевірки вибраних сторінок.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Відстежуйте доступні сигнали й повторні перевірки вибраних сторінок."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "Збережені вимірювання та підключені джерела; частота залежить від лімітів."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Перевіряйте сповіщення, порівнюйте однакові періоди й фіксуйте дії."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Відсутність сповіщення не доводить відсутності проблем."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "feature_seo-reports": {
+    "ru": {
+      "title": "SEO-отчёты по страницам",
+      "description": "Собирайте результаты проверок, доказательства и список следующих действий по URL.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Собирайте результаты проверок, доказательства и список следующих действий по URL."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "Сохранённые отчёты и подключённые данные; непроверенные поля помечаются явно."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Фильтруйте рекомендации по приоритету, выгружайте доступный отчёт и проверяйте исправления."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "Прогнозы и интерпретации нельзя представлять как измеренный рост."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "Page SEO reports",
+      "description": "Combine page checks, evidence and next actions into a structured report.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Combine page checks, evidence and next actions into a structured report."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "Stored results and connected data; unverified fields are labeled."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Prioritize actions, export an available report and recheck fixes."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "Forecasts and interpretations are not measured growth."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "SEO-звіти за сторінками",
+      "description": "Об’єднуйте перевірки сторінок, докази й подальші дії у звіт.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Об’єднуйте перевірки сторінок, докази й подальші дії у звіт."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "Збережені результати та підключені дані; неперевірені поля позначені."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Визначайте пріоритети, експортуйте доступний звіт і перевіряйте виправлення."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Прогнози та інтерпретації не є виміряним зростанням."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "feature_technical-seo": {
+    "ru": {
+      "title": "Техническое SEO страницы",
+      "description": "Проверьте доступность URL, индексационные директивы и технические сигналы конкретной страницы.",
+      "sections": [
+        {
+          "heading": "Что анализируется",
+          "body": "Проверьте доступность URL, индексационные директивы и технические сигналы конкретной страницы."
+        },
+        {
+          "heading": "Источники и требования",
+          "body": "Ответ HTTP, HTML, robots-правила и доступные метаданные; это не полный аудит сайта."
+        },
+        {
+          "heading": "Что делать с результатом",
+          "body": "Устраните блокировки, проверьте канонический URL и повторите проверку."
+        },
+        {
+          "heading": "Ограничения и достоверность",
+          "body": "Внешняя проверка не подтверждает фактическую индексацию в Google."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Нужен ли доступ к Google?",
+          "a": "Для данных Google Search Console и GA4 требуется разрешение на чтение. Другие источники подключаются по необходимости."
+        },
+        {
+          "q": "Гарантируется ли рост SEO?",
+          "a": "Нет. Отчёт помогает принять решение и проверить изменения, но не гарантирует позиции, трафик или продажи."
+        }
+      ]
+    },
+    "en": {
+      "title": "Page technical SEO",
+      "description": "Inspect URL accessibility, index directives and page-level technical signals.",
+      "sections": [
+        {
+          "heading": "What is checked",
+          "body": "Inspect URL accessibility, index directives and page-level technical signals."
+        },
+        {
+          "heading": "Data sources and requirements",
+          "body": "HTTP response, HTML and robots directives; not a full-site audit."
+        },
+        {
+          "heading": "How to act on results",
+          "body": "Resolve blockers, review canonical URLs and repeat the check."
+        },
+        {
+          "heading": "Limits and evidence",
+          "body": "An external check cannot confirm actual Google indexing."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is Google access required?",
+          "a": "Google Search Console and GA4 data require read-only authorization. Other sources are connected as needed."
+        },
+        {
+          "q": "Does this guarantee SEO growth?",
+          "a": "No. Reports support decisions and verification but cannot guarantee rankings, traffic or sales."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Технічне SEO сторінки",
+      "description": "Перевірте доступність URL, директиви індексації й технічні сигнали сторінки.",
+      "sections": [
+        {
+          "heading": "Що аналізується",
+          "body": "Перевірте доступність URL, директиви індексації й технічні сигнали сторінки."
+        },
+        {
+          "heading": "Джерела та вимоги",
+          "body": "HTTP-відповідь, HTML та robots-директиви; це не повний аудит сайту."
+        },
+        {
+          "heading": "Як діяти за результатами",
+          "body": "Усуньте блокування, перевірте canonical і повторіть аналіз."
+        },
+        {
+          "heading": "Обмеження й достовірність",
+          "body": "Зовнішня перевірка не підтверджує фактичну індексацію Google."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи потрібен доступ до Google?",
+          "a": "Для даних Google Search Console і GA4 потрібен дозвіл лише на читання. Інші джерела підключаються за потреби."
+        },
+        {
+          "q": "Чи гарантоване зростання SEO?",
+          "a": "Ні. Звіт допомагає ухвалити рішення й перевірити зміни, але не гарантує позицій, трафіку чи продажів."
+        }
+      ]
+    }
+  },
+  "privacy": {
+    "ru": {
+      "title": "Политика конфиденциальности",
+      "description": "Информация о правилах использования сервиса. Полный юридический текст будет опубликован до коммерческого запуска.",
+      "sections": [
+        {
+          "heading": "Политика конфиденциальности",
+          "body": "Юридические реквизиты, сроки хранения данных, правила обработки платежей и контакт ответственного лица требуют утверждения до запуска."
+        }
+      ]
+    },
+    "en": {
+      "title": "Privacy policy",
+      "description": "Information about service use. Final legal terms must be published before commercial launch.",
+      "sections": [
+        {
+          "heading": "Privacy policy",
+          "body": "Legal identity, retention periods, payment terms and responsible contact must be approved before launch."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Політика конфіденційності",
+      "description": "Інформація про використання сервісу. Остаточний юридичний текст буде оприлюднено до комерційного запуску.",
+      "sections": [
+        {
+          "heading": "Політика конфіденційності",
+          "body": "Юридичні реквізити, строки зберігання даних, платіжні умови й контакт відповідальної особи потрібно затвердити до запуску."
+        }
+      ]
+    }
+  },
+  "terms": {
+    "ru": {
+      "title": "Условия использования",
+      "description": "Информация о правилах использования сервиса. Полный юридический текст будет опубликован до коммерческого запуска.",
+      "sections": [
+        {
+          "heading": "Условия использования",
+          "body": "Юридические реквизиты, сроки хранения данных, правила обработки платежей и контакт ответственного лица требуют утверждения до запуска."
+        }
+      ]
+    },
+    "en": {
+      "title": "Terms of service",
+      "description": "Information about service use. Final legal terms must be published before commercial launch.",
+      "sections": [
+        {
+          "heading": "Terms of service",
+          "body": "Legal identity, retention periods, payment terms and responsible contact must be approved before launch."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Умови користування",
+      "description": "Інформація про використання сервісу. Остаточний юридичний текст буде оприлюднено до комерційного запуску.",
+      "sections": [
+        {
+          "heading": "Умови користування",
+          "body": "Юридичні реквізити, строки зберігання даних, платіжні умови й контакт відповідальної особи потрібно затвердити до запуску."
+        }
+      ]
+    }
+  },
+  "faq": {
+    "en": {
+      "title": "Frequently asked questions",
+      "description": "Answers about AIVisiory reports, evidence and available data sources.",
+      "sections": [
+        {
+          "heading": "Understand what the report can verify",
+          "body": "AIVisiory reports findings from the inputs and data sources available for a selected analysis. Recommendations are guidance for review; the service does not promise ranking gains or automatically change your website."
+        },
+        {
+          "heading": "Availability of connected data",
+          "body": "Some metrics require an external account or provider connection. A report should distinguish observed page evidence from unavailable or unconnected data."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does an analysis guarantee higher search rankings?",
+          "a": "No. Search rankings depend on many factors outside the analysis. Reports describe observed signals and possible improvements; they do not guarantee results."
+        },
+        {
+          "q": "Are Google Search Console, Analytics and AI visibility metrics always included?",
+          "a": "No. Provider-based metrics require an available, authorized connection and may not be part of every analysis. Missing data should not be treated as a zero or a confirmed problem."
+        },
+        {
+          "q": "Will AIVisiory change my website automatically?",
+          "a": "No. The report provides findings and recommendations for you or your team to review and implement."
+        },
+        {
+          "q": "Which interface languages are available?",
+          "a": "The public site is available in English, Russian and Ukrainian."
+        }
+      ]
+    },
+    "ru": {
+      "title": "Частые вопросы",
+      "description": "Ответы о проверках AIVisiory, доказательствах и доступных источниках данных.",
+      "sections": [
+        {
+          "heading": "Что подтверждает отчёт",
+          "body": "AIVisiory формирует выводы на основе входных данных и источников, доступных для выбранного анализа. Рекомендации нужно проверить перед применением; сервис не обещает рост позиций и не меняет сайт автоматически."
+        },
+        {
+          "heading": "Доступность подключённых данных",
+          "body": "Для некоторых метрик нужна авторизация во внешнем сервисе или подключение провайдера. В отчёте следует отличать наблюдаемые данные страницы от отсутствующих или неподключённых источников."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Гарантирует ли анализ рост позиций в поиске?",
+          "a": "Нет. На позиции влияет множество факторов, которые не контролируются анализом. Отчёт показывает наблюдаемые сигналы и возможные улучшения, но не гарантирует результат."
+        },
+        {
+          "q": "Всегда ли доступны метрики Google Search Console, Analytics и AI-видимости?",
+          "a": "Нет. Метрики провайдеров требуют доступного и авторизованного подключения и могут отсутствовать в отдельных проверках. Отсутствующие данные нельзя считать нулевым значением или подтверждённой проблемой."
+        },
+        {
+          "q": "AIVisiory автоматически изменит мой сайт?",
+          "a": "Нет. Отчёт содержит выводы и рекомендации, которые вы или ваша команда можете проверить и внедрить."
+        },
+        {
+          "q": "На каких языках доступен интерфейс?",
+          "a": "Публичный сайт доступен на английском, русском и украинском языках."
+        }
+      ]
+    },
+    "ua": {
+      "title": "Поширені запитання",
+      "description": "Відповіді про звіти AIVisiory, докази та доступні джерела даних.",
+      "sections": [
+        {
+          "heading": "Що підтверджує звіт",
+          "body": "AIVisiory формує висновки на основі вхідних даних і джерел, доступних для вибраного аналізу. Рекомендації потрібно перевірити перед застосуванням; сервіс не обіцяє зростання позицій і не змінює сайт автоматично."
+        },
+        {
+          "heading": "Доступність підключених даних",
+          "body": "Для деяких метрик потрібна авторизація у зовнішньому сервісі або підключення провайдера. У звіті слід відрізняти спостережувані дані сторінки від відсутніх або непідключених джерел."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Чи гарантує аналіз зростання позицій у пошуку?",
+          "a": "Ні. На позиції впливає багато чинників, які не контролюються аналізом. Звіт показує спостережувані сигнали та можливі покращення, але не гарантує результат."
+        },
+        {
+          "q": "Чи завжди доступні метрики Google Search Console, Analytics та AI-видимості?",
+          "a": "Ні. Метрики провайдерів потребують доступного й авторизованого підключення та можуть бути відсутні в окремих перевірках. Відсутні дані не можна вважати нульовим значенням або підтвердженою проблемою."
+        },
+        {
+          "q": "Чи змінить AIVisiory мій сайт автоматично?",
+          "a": "Ні. Звіт містить висновки та рекомендації, які ви або ваша команда можете перевірити й упровадити."
+        },
+        {
+          "q": "Якими мовами доступний інтерфейс?",
+          "a": "Публічний сайт доступний англійською, російською та українською мовами."
+        }
+      ]
+    }
+  }
+}

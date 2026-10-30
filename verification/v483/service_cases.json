@@ -1,0 +1,197 @@
+[
+  {
+    "service": "page_seo",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "technical_seo",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "metadata",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "content",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "geo_readiness",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "schema",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "images",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "internal_links",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "indexability",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "robots_sitemap",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "fix_verification",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "broken_links",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "gsc",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "gsc_queries",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "ga4",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "rank_tracking",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "competitor_analysis",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "content_gaps",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "ai_page_analysis",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "search_intent",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "ai_mentions",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "pagespeed",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "mobile",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "backlinks",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "ctr_opportunities",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "ranking_opportunities",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "conversion_opportunities",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "decline_detection",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "growth_opportunities",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "action_plan",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "post_fix_impact",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "history",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "monitoring",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "reports",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "keyword_research",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "cannibalization",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "revenue_attribution",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "seo_copilot",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  },
+  {
+    "service": "keyword_recommendations",
+    "status": "PASS",
+    "scope": "provided data algorithms + actual HTTP/PDO; live provider/commercial/full factor certification excluded"
+  }
+]

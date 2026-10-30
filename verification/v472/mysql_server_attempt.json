@@ -1,0 +1,12 @@
+{
+  "version": "v472",
+  "mysql_server": "Oracle MySQL 8.0.46",
+  "isolated_datadir_initialized": true,
+  "startup_result": "BLOCKED",
+  "error": "mysqld could not create required UNIX socket: Operation not permitted",
+  "docker_result": "BLOCKED",
+  "docker_error": "permission denied on /var/run/docker.sock",
+  "database_created_or_migrations_applied": false,
+  "production_database_touched": false,
+  "notes": "A first local startup attempt also required an explicit secure-file-priv directory; after supplying a private temporary path, the remaining sandbox socket restriction prevented service startup."
+}

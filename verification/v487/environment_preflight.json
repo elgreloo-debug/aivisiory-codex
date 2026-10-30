@@ -1,0 +1,17 @@
+{
+  "version": "v487",
+  "php": "8.3.6",
+  "php_extensions": [
+    "dom",
+    "mbstring",
+    "pdo_mysql",
+    "pdo_sqlite"
+  ],
+  "mysql_client": "8.0.46",
+  "mysql_server": "attempted disposable MySQL 8.0.46 start; failed: UNIX socket Operation not permitted; TCP unavailable",
+  "apache": "binary exists; config missing; apache2 -t fails",
+  "phpmyadmin": "not installed",
+  "browser": "not found",
+  "docker": "Docker CLI 29.1.3 and Compose 2.40.3 available; daemon unavailable: Docker API socket permission denied and socket absent",
+  "external_integrations": "not called"
+}

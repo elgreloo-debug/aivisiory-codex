@@ -1,0 +1,1995 @@
+{
+  "scope": "Shared approved V8.13 chrome; route, responsive, locale and keyboard checks. Not pixel-perfect acceptance of every prototype section.",
+  "checks": [
+    {
+      "name": "en/home/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/home/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/features/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/features/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/pricing/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/pricing/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/about/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/about/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/contact/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/contact/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/competitor/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/competitor/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-page-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-page-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-recommendations/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-recommendations/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_content-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_content-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_pagespeed/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_pagespeed/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-search-console/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-search-console/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-analytics/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-analytics/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-visibility/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-visibility/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_post-fix-impact/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_post-fix-impact/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-research/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-research/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-seo-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-seo-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_backlink-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_backlink-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_internal-linking/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_internal-linking/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-rank-tracking/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-rank-tracking/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_meta-tags/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_meta-tags/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-monitoring/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-monitoring/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-reports/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-reports/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_technical-seo/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_technical-seo/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/privacy/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/privacy/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/terms/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/terms/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/faq/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/faq/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/blog/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/blog/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/home/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/home/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/features/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/features/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/pricing/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/pricing/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/about/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/about/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/contact/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/contact/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/competitor/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/competitor/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-page-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-page-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-recommendations/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-recommendations/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_content-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_content-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_pagespeed/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_pagespeed/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-search-console/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-search-console/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-analytics/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-analytics/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-visibility/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-visibility/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_post-fix-impact/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_post-fix-impact/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-research/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-research/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-seo-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-seo-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_backlink-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_backlink-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_internal-linking/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_internal-linking/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-rank-tracking/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-rank-tracking/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_meta-tags/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_meta-tags/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-monitoring/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-monitoring/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-reports/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-reports/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_technical-seo/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_technical-seo/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/privacy/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/privacy/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/terms/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/terms/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/faq/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/faq/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/blog/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/blog/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/home/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/home/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/features/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/features/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/pricing/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/pricing/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/about/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/about/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/contact/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/contact/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/competitor/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/competitor/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-page-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-page-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-recommendations/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-recommendations/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_content-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_content-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_pagespeed/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_pagespeed/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-search-console/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-search-console/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-analytics/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_google-analytics/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-visibility/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-visibility/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_post-fix-impact/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_post-fix-impact/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-research/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-research/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-seo-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_ai-seo-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_backlink-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_backlink-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_internal-linking/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_internal-linking/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-rank-tracking/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_keyword-rank-tracking/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_meta-tags/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_meta-tags/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-monitoring/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-monitoring/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-reports/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_seo-reports/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_technical-seo/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/feature_technical-seo/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/privacy/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/privacy/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/terms/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/terms/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/faq/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/faq/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/blog/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "en/blog/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en: skip link is keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "en: skip link moves focus to content",
+      "status": "PASS"
+    },
+    {
+      "name": "en: Escape closes mobile menu and returns focus",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/home/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/home/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/features/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/features/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/pricing/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/pricing/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/about/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/about/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/contact/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/contact/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/competitor/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/competitor/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-page-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-page-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-recommendations/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-recommendations/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_content-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_content-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_pagespeed/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_pagespeed/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-search-console/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-search-console/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-analytics/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-analytics/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-visibility/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-visibility/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_post-fix-impact/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_post-fix-impact/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-research/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-research/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-seo-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-seo-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_backlink-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_backlink-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_internal-linking/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_internal-linking/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-rank-tracking/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-rank-tracking/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_meta-tags/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_meta-tags/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-monitoring/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-monitoring/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-reports/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-reports/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_technical-seo/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_technical-seo/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/privacy/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/privacy/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/terms/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/terms/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/faq/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/faq/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/blog/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/blog/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/home/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/home/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/features/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/features/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/pricing/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/pricing/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/about/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/about/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/contact/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/contact/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/competitor/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/competitor/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-page-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-page-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-recommendations/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-recommendations/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_content-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_content-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_pagespeed/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_pagespeed/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-search-console/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-search-console/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-analytics/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-analytics/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-visibility/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-visibility/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_post-fix-impact/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_post-fix-impact/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-research/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-research/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-seo-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-seo-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_backlink-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_backlink-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_internal-linking/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_internal-linking/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-rank-tracking/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-rank-tracking/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_meta-tags/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_meta-tags/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-monitoring/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-monitoring/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-reports/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-reports/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_technical-seo/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_technical-seo/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/privacy/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/privacy/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/terms/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/terms/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/faq/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/faq/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/blog/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/blog/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/home/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/home/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/features/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/features/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/pricing/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/pricing/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/about/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/about/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/contact/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/contact/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/competitor/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/competitor/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-page-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-page-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-recommendations/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-recommendations/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_content-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_content-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_pagespeed/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_pagespeed/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-search-console/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-search-console/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-analytics/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_google-analytics/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-visibility/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-visibility/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_post-fix-impact/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_post-fix-impact/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-research/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-research/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-seo-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_ai-seo-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_backlink-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_backlink-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_internal-linking/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_internal-linking/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-rank-tracking/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_keyword-rank-tracking/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_meta-tags/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_meta-tags/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-monitoring/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-monitoring/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-reports/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_seo-reports/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_technical-seo/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/feature_technical-seo/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/privacy/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/privacy/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/terms/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/terms/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/faq/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/faq/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/blog/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/blog/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru: skip link is keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "ru: skip link moves focus to content",
+      "status": "PASS"
+    },
+    {
+      "name": "ru: Escape closes mobile menu and returns focus",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/home/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/home/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/features/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/features/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/pricing/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/pricing/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/about/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/about/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/contact/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/contact/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/competitor/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/competitor/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-page-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-page-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-recommendations/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-recommendations/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_content-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_content-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_pagespeed/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_pagespeed/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-search-console/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-search-console/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-analytics/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-analytics/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-visibility/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-visibility/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_post-fix-impact/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_post-fix-impact/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-research/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-research/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-seo-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-seo-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_backlink-analysis/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_backlink-analysis/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_internal-linking/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_internal-linking/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-rank-tracking/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-rank-tracking/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_meta-tags/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_meta-tags/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-monitoring/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-monitoring/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-reports/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-reports/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_technical-seo/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_technical-seo/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/privacy/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/privacy/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/terms/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/terms/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/faq/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/faq/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/blog/390: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/blog/390: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/home/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/home/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/features/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/features/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/pricing/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/pricing/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/about/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/about/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/contact/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/contact/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/competitor/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/competitor/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-page-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-page-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-recommendations/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-recommendations/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_content-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_content-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_pagespeed/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_pagespeed/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-search-console/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-search-console/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-analytics/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-analytics/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-visibility/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-visibility/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_post-fix-impact/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_post-fix-impact/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-research/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-research/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-seo-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-seo-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_backlink-analysis/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_backlink-analysis/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_internal-linking/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_internal-linking/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-rank-tracking/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-rank-tracking/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_meta-tags/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_meta-tags/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-monitoring/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-monitoring/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-reports/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-reports/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_technical-seo/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_technical-seo/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/privacy/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/privacy/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/terms/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/terms/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/faq/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/faq/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/blog/768: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/blog/768: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/home/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/home/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/features/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/features/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/pricing/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/pricing/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/about/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/about/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/contact/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/contact/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/competitor/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/competitor/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-page-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-page-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-recommendations/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-recommendations/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_content-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_content-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_pagespeed/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_pagespeed/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-search-console/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-search-console/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-analytics/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_google-analytics/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-visibility/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-visibility/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_post-fix-impact/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_post-fix-impact/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-research/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-research/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-seo-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_ai-seo-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_backlink-analysis/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_backlink-analysis/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_internal-linking/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_internal-linking/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-rank-tracking/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_keyword-rank-tracking/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_meta-tags/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_meta-tags/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-monitoring/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-monitoring/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-reports/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_seo-reports/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_technical-seo/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/feature_technical-seo/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/privacy/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/privacy/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/terms/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/terms/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/faq/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/faq/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/blog/1280: localized approved navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "ua/blog/1280: content present and no overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ua: skip link is keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "ua: skip link moves focus to content",
+      "status": "PASS"
+    },
+    {
+      "name": "ua: Escape closes mobile menu and returns focus",
+      "status": "PASS"
+    },
+    {
+      "name": "locale switch preserves interior route",
+      "status": "PASS"
+    },
+    {
+      "name": "no severe public CSP/resource errors",
+      "status": "PASS"
+    }
+  ],
+  "passed": 497,
+  "failed": 0
+}

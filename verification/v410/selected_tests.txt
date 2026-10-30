@@ -1,0 +1,4 @@
+PASS: keyword input boundaries and evidence deduplication v410
+PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410
+PASS content gap evaluator v334
+PASS: trusted snapshot write guards and offline keyword-overlap evaluator; MySQL not tested

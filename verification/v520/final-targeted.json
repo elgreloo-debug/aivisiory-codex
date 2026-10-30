@@ -1,0 +1,7 @@
+{
+  "native_checks": 26,
+  "batch_checks": 51,
+  "small_native_regression": "PASS",
+  "focused_browser_checks": 37,
+  "exit_code": 0
+}

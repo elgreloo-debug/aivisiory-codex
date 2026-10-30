@@ -1,0 +1,92 @@
+{
+  "version": "v426",
+  "scope": "read-only offline audit, not launch certification",
+  "inventory": {
+    "services": 35,
+    "factors": 349,
+    "routes": 63,
+    "php": 672,
+    "sql_migrations": 34,
+    "php_tests": 366,
+    "documentation_files": 213,
+    "project_files": 1272,
+    "root_versioned_reports": 13,
+    "verification_version_dirs": 97,
+    "audit_version_dirs": 1
+  },
+  "runtime": {
+    "php": "PHP 8.4.24 (cli) (built: Jul 31 2026 05:11:11) (NTS)",
+    "missing_required_extensions": [
+      "dom",
+      "mbstring",
+      "pdo_mysql"
+    ]
+  },
+  "checks": {
+    "release_gates": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output_tail": "{\n    \"passed\": 20,\n    \"failed\": 0,\n    \"total\": 20,\n    \"php_extensions\": {\n        \"dom\": false,\n        \"mbstring\": false,\n        \"pdo_mysql\": false\n    },\n    \"database_integration\": \"NOT_TESTED\",\n    \"browser_integration\": \"NOT_TESTED\",\n    \"external_api_integration\": \"NOT_TESTED\",\n    \"pdf_export_integration\": \"NOT_TESTED\"\n}\n\n"
+    },
+    "service_pipeline": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output_tail": "{\n    \"services\": 35,\n    \"pipeline_validated\": 18,\n    \"positive_pass\": 18,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 17,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n\n"
+    },
+    "factor_matrix": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output_tail": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410\n\n"
+    },
+    "international_factors": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output_tail": "PASS international factor integrity v425\n\n"
+    }
+  },
+  "issues": [
+    {
+      "priority": "P0",
+      "issue": "Missing PHP extensions for full positive test suite",
+      "evidence": [
+        "dom",
+        "mbstring",
+        "pdo_mysql"
+      ],
+      "next": "Enable on disposable integration PHP runtime"
+    },
+    {
+      "priority": "P0",
+      "issue": "Approved V8.13 HTML reference not found by filename in archive",
+      "next": "Locate approved immutable prototype in Library and verify checksum before UI acceptance"
+    },
+    {
+      "priority": "P0",
+      "issue": "Disposable MySQL migrations/persistence and concurrent wallet operations",
+      "status": "NOT_TESTED"
+    },
+    {
+      "priority": "P0",
+      "issue": "Authenticated HTTP tenant/CSRF/RBAC flows",
+      "status": "NOT_TESTED"
+    },
+    {
+      "priority": "P0",
+      "issue": "PDF export via HTTP",
+      "status": "NOT_TESTED"
+    },
+    {
+      "priority": "P0",
+      "issue": "Browser EN/RU/UA/mobile and approved design comparison",
+      "status": "NOT_TESTED"
+    }
+  ],
+  "certification": {
+    "all_35_services_positive_e2e": false,
+    "all_349_factors_measured": false,
+    "mysql_persistence": false,
+    "http_browser": false,
+    "real_api": false,
+    "production_ready": false
+  }
+}

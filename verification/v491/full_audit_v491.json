@@ -1,0 +1,374 @@
+{
+  "version": "v491",
+  "version_number": 491,
+  "date": "2026-10-28",
+  "status": "DEVELOPMENT",
+  "production_ready": false,
+  "scope": "Deep source/runtime-readiness audit. Fixed stale README handoff; reran local public HTTP routes, migration parser, full PHP/offline/lint and source syntax checks. Attempted disposable MySQL 8 startup; sandbox blocks UNIX socket creation before TCP listener starts.",
+  "specification": {
+    "source": "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt",
+    "sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "expected_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "hash_matches": true,
+    "factor_categories": 16,
+    "factor_rows": 349,
+    "factor_unique_ids": 349,
+    "services_required": 35
+  },
+  "environment": {
+    "php": "8.3.6",
+    "extensions": {
+      "dom": true,
+      "mbstring": true,
+      "pdo_mysql": true,
+      "pdo_sqlite": true
+    },
+    "mysql_client": "8.0.46",
+    "mysql_server_current": "BLOCKED_ENV: loopback listener absent; isolated mysqld startup rejected UNIX socket creation by sandbox",
+    "apache_binary": "Apache 2.4.58 present; apache2 -t blocked because /etc/apache2/apache2.conf is absent",
+    "phpmyadmin": "not installed",
+    "browser_binary": "Chrome/Chromium unavailable",
+    "docker": "Docker Engine API unavailable per prior probe",
+    "external_integrations": "NOT CALLED",
+    "prototype": "docs/design/AIVisiory_PUBLIC_SITE_DESIGN_PROTOTYPE_v8_13.html exists; visual comparison NOT RUN"
+  },
+  "current_checks": {
+    "php_tests": {
+      "PASS": 394,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "report": "verification/v491/php_test_report.json",
+      "note": "Test files pass; not a count of 394 behavioral assertions."
+    },
+    "offline_gate": {
+      "status": "PASS",
+      "passed": 26,
+      "total": 26,
+      "report": "verification/v491/offline_gate.json"
+    },
+    "php_lint": {
+      "scope": "src/public/scripts/tests",
+      "files_checked": 732,
+      "errors": [],
+      "status": "PASS",
+      "report": "verification/v491/php_lint.json"
+    },
+    "public_http_routes": {
+      "PASS": 75,
+      "FAIL": 0,
+      "ENV_BLOCKED": 3,
+      "total": 78,
+      "status": "PASS_WITH_ENV_BLOCKS",
+      "report": "verification/v491/public_route_http_audit.json",
+      "blocked_reason": "EN/RU/UA blog pages require the absent database-backed store."
+    },
+    "public_route_database": "NOT_TESTED; route audit used the PHP built-in server without MySQL.",
+    "api_tables_unauthenticated_http": {
+      "passed": 3,
+      "total": 3,
+      "status": "PASS"
+    },
+    "sql_pager_sqlite": {
+      "assertions": 12,
+      "status": "PASS"
+    },
+    "migration_static_gate": {
+      "status": "PASS_STATIC_ONLY",
+      "migration_count": 39,
+      "sql_statement_count": 69,
+      "created_tables": 63,
+      "foreign_key_references": 64,
+      "duplicate_versions": 0,
+      "version_gaps": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "issues": [],
+      "database_execution": "NOT_TESTED",
+      "report": "verification/v491/migration_static_gate.json"
+    },
+    "admin_locale_contract": {
+      "assertions": 94,
+      "status": "PASS",
+      "test": "tests/admin_locale_v490.php",
+      "scope": "source/catalog contracts; no browser rendering"
+    },
+    "external_integrations": "NOT CALLED; prior user instruction requires separate approval.",
+    "registry_integrity": {
+      "status": "PASS",
+      "services": 35,
+      "factors": 349,
+      "errors": [],
+      "report": "verification/v491/launch_gates_structural.json"
+    },
+    "factor_local_html_evidence": {
+      "observed": 28,
+      "without_local_html_evidence": 321,
+      "certified": 0,
+      "report": "verification/v491/factor_service_coverage.json",
+      "note": "HTML signal presence is not individual factor validation or E2E certification."
+    },
+    "environment_recheck": {
+      "php": "8.3.6; DOM, mbstring, PDO MySQL available",
+      "mysql_client": "8.0.46",
+      "mysql_server": "not running; temporary MySQL launch blocked by UNIX socket policy",
+      "apache": "binary available; apache2 -t blocked because /etc/apache2/apache2.conf is absent",
+      "phpmyadmin": "not installed",
+      "browser": "Chrome/Chromium unavailable",
+      "report": "verification/v491/environment_recheck.json"
+    },
+    "migrations_static": {
+      "status": "PASS_STATIC_ONLY",
+      "count": 39,
+      "duplicate_versions": 0,
+      "gaps": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "database_execution": "NOT_RUN_IN_V490"
+    },
+    "source_static_syntax": {
+      "python_ast": {
+        "status": "PASS",
+        "files_checked": 95,
+        "errors": 0
+      },
+      "json_syntax": {
+        "status": "PASS",
+        "files_checked": 607,
+        "errors": 0
+      },
+      "report": "verification/v491/source_static_audit.json"
+    },
+    "disposable_mysql_startup": {
+      "status": "BLOCKED_ENV",
+      "attempts": 2,
+      "reason": "mysqld initializes a temporary MySQL 8 datadir, but the sandbox rejects UNIX socket creation (Operation not permitted) before TCP is bound.",
+      "database_migrations_executed": false,
+      "evidence": "verification/v491/mysql_disposable_migration.json"
+    },
+    "readme_handoff": {
+      "status": "FIXED",
+      "issue": "README pointed readers at v449/v435/v430/v427/v426/v278 as current and contained obsolete permissions/instructions.",
+      "result": "README now links to v491 audit and marks historical notes as historical."
+    }
+  },
+  "historical_database_evidence": {
+    "version": "v486",
+    "status": "PASS_HISTORICAL_NOT_RERUN_IN_V491",
+    "mysql_server": "8.0.46",
+    "integration_phases": 17,
+    "integration_passed": 17,
+    "customer_settings_report_support_notifications_http": "21/21 PASS",
+    "platform_admin_http": "12/12 PASS",
+    "migration_execution": "apply/repeat/status/restore PASS, migrations 001-032 and 039-045",
+    "evidence": "verification/v486/",
+    "caveat": "Historical disposable MySQL evidence is not a v491 rerun; current isolated mysqld launch failed before TCP, so no database schema was touched in v491."
+  },
+  "routes": {
+    "registered": 64,
+    "clean_apache_routes": 85,
+    "planned_routes": [
+      {
+        "id": "admin_paypal",
+        "path": "/admin/paypal",
+        "controller": "PLANNED_admin_paypal"
+      }
+    ],
+    "public_route_http": {
+      "pass": 75,
+      "fail": 0,
+      "blocked_environment": 3,
+      "total": 78,
+      "last_observed_version": "v491",
+      "blocked": "EN/RU/UA blog pages need MySQL-backed data."
+    },
+    "api_tables": {
+      "status": "IMPLEMENTED_BOUNDED_ALLOWLIST",
+      "path": "/api/tables/{dataset}",
+      "supported_datasets": [
+        "projects"
+      ],
+      "tenant_and_user_membership_scoped": true,
+      "page_max": 1000,
+      "page_size_max": 100,
+      "authenticated_mysql_http": "NOT_TESTED_ENVIRONMENT",
+      "ui_integration": "NOT_INTEGRATED; existing project views retain dedicated repository rendering"
+    }
+  },
+  "services": {
+    "total": 35,
+    "e2e_certified": 0,
+    "classification": {
+      "PARTIAL_LOCAL_PROCESSOR": 22,
+      "MOCK_ONLY_OR_FIXTURE_PATH": 9,
+      "PREPARATION_ONLY": 3,
+      "NEEDS_CONNECTION_OR_IMPLEMENTATION": 1
+    },
+    "acceptance": {
+      "BLOCKED_E2E_NOT_CERTIFIED": 35
+    },
+    "shared_virtual_pipeline": {
+      "services": 35,
+      "pipeline_validated": 35,
+      "positive_pass": 35,
+      "positive_uncovered": 0,
+      "positive_failed": 0,
+      "positive_blocked_env": 0,
+      "negative_pass": 35,
+      "negative_failed": 0,
+      "oversize_pass": 35,
+      "oversize_failed": 0
+    },
+    "assessment": "The shared local fixture pipeline passes positive, negative and oversized input contracts for 35 services. All remain BLOCKED_E2E_NOT_CERTIFIED because source provenance, persistence, client render/recheck, ACL and cost are not individually accepted."
+  },
+  "factors": {
+    "total": 349,
+    "e2e_certified": 0,
+    "category_rows": {
+      "A Technical SEO": 35,
+      "B On-Page SEO": 32,
+      "C Core Web Vitals и производительность": 22,
+      "D E-E-A-T, качество и доверие": 21,
+      "E Internal Linking и архитектура сайта": 17,
+      "F Off-Page SEO": 15,
+      "G AI Visibility / GEO / AEO": 30,
+      "H Conversion Rate Optimization": 32,
+      "I UX/UI и пользовательское поведение": 18,
+      "J Search Intent и конкурентный анализ": 19,
+      "K SERP Optimization и CTR": 18,
+      "L Structured Data": 15,
+      "M E-commerce и B2B SEO": 22,
+      "N Local и International SEO": 15,
+      "O Analytics и Attribution": 18,
+      "P Growth Opportunities": 20
+    },
+    "acceptance": {
+      "BLOCKED": 349
+    },
+    "assessment": "28 factors have code-level local HTML evidence observations and 321 do not in the coverage inventory; zero factors have individual E2E certification across source, applicability, algorithm, proof, persistence, client output, recommendation, recheck, ACL and cost."
+  },
+  "finance_security": {
+    "wallet_unit_and_offline_contracts": "PASS in current v491 PHP/offline regression suite; production MySQL transaction acceptance remains BLOCKED.",
+    "wallet_concurrency_http_and_restore": "PASS in v486 historical disposable MySQL evidence; not rerun in v491 because the isolated MySQL server could not start.",
+    "live_payment": "DISABLED",
+    "target_topup_minimum_usd": 10,
+    "target_margin_percent": 70,
+    "security": "Current PHP/offline security regression contracts PASS; full DB-backed authenticated security scenarios not rerun in v491 because MySQL/Apache runtime is blocked."
+  },
+  "design": {
+    "approved_v813_prototype_present": true,
+    "visual_comparison": "NOT RUN (no browser)"
+  },
+  "readiness_scorecard": {
+    "architecture_and_code_conventions": 4,
+    "public_site": 3,
+    "customer_cabinet": 3,
+    "platform_admin": 3,
+    "services": 2,
+    "seo_factor_coverage": 1,
+    "finance": 3,
+    "security_certification": 2,
+    "localization": 4,
+    "design_accessibility": 1,
+    "production_operations": 1,
+    "overall_client_launch_readiness": 2,
+    "scale": "indicative 1–5 engineering audit judgement; not a test pass rate",
+    "score_note": "Admin/localization ratings reflect code and source-contract evidence only. No browser rendering was tested. Overall launch readiness remains 2/5 because P0 service, factor and target-environment acceptance remain open.",
+    "rationale": {
+      "platform_admin": "3/5: core screens/localized error states are source-tested; database-backed staff workflows and browser acceptance are open.",
+      "localization": "4/5: catalogs and locale retention are source-tested; browser, mobile and accessibility rendering are open.",
+      "overall_client_launch_readiness": "2/5: zero certified services/factors plus current MySQL/Apache/browser and production acceptance gaps block launch."
+    }
+  },
+  "top_findings": [
+    {
+      "priority": "P0",
+      "finding": "Individual service and SEO-factor lifecycle certification is 0/35 and 0/349. The generic 35-service fixture pipeline is not E2E acceptance."
+    },
+    {
+      "priority": "P0",
+      "finding": "Fresh MySQL migration/apply/repeat/restore could not run: mysqld initializes but sandbox prohibits UNIX socket creation; TCP never starts. Apache config and browser are also unavailable."
+    },
+    {
+      "priority": "P0",
+      "finding": "The analyzer registry has 35 services and 349 factors, but coverage varies: 22 partial local processors, 9 mock/fixture paths, 3 preparation-only, and 1 needs connection/implementation."
+    },
+    {
+      "priority": "P1",
+      "finding": "Public routes are 75/78 PASS; three database-backed blog landing pages return 503 without MySQL."
+    },
+    {
+      "priority": "P1",
+      "finding": "Approved V8.13 HTML prototype is present, but visual comparison, mobile browser and accessibility acceptance have not run."
+    },
+    {
+      "priority": "P1",
+      "finding": "README current handoff was stale and contradicted current integration permissions; corrected in v491."
+    },
+    {
+      "priority": "P1",
+      "finding": "Payment/provider integrations remain disabled by explicit user instruction; current live finance, callback, reconciliation and production cost checks are not accepted."
+    }
+  ],
+  "launch_blockers": [
+    "individual end-to-end acceptance for all 35 services",
+    "individual end-to-end acceptance for all 349 SEO factors with row-specific PASS/FAIL/BLOCKED evidence",
+    "fresh MySQL 8 database startup and apply/repeat/status/backup/restore on a supported environment; preserve migration gaps 033–038 until source history explains them",
+    "authenticated MySQL/Apache HTTP security acceptance for sessions, RBAC, CSRF, IDOR, XSS, SQLi, tenant/project isolation, export, jobs and admin actions",
+    "browser/mobile customer, public and admin acceptance in EN/RU/UA plus accessibility and V8.13 visual comparison",
+    "database-backed blog page/article acceptance",
+    "full wallet quote/reserve/run/charge/release/refund/idempotency/concurrency/reconciliation and cost accounting on MySQL",
+    "operational acceptance: Apache/PHP deployment, secrets/TLS, monitoring/logs, backup/recovery, queue/cron/retries/limits/load",
+    "separate authorization and sandbox protocol for external providers/payments before any provider-backed or payment workflow acceptance",
+    "resolve planned /admin/paypal scope and decide whether further safe datasets beyond projects are required for /api/tables/{dataset}"
+  ],
+  "source_hash_matches": true,
+  "services_total": 35,
+  "service_e2e_certified": 0,
+  "factors_total": 349,
+  "factor_e2e_certified": 0,
+  "customer_cabinet": {
+    "api_tables_http": {
+      "unauthenticated_boundary": "3/3 PASS",
+      "sqlite_pager_scope": "12 assertions PASS",
+      "authenticated_mysql_scenario": "NOT_TESTED_ENVIRONMENT"
+    },
+    "full_browser_visual": "NOT RUN"
+  },
+  "changes": [
+    "implemented /api/tables/{dataset} for allowlisted projects dataset",
+    "member-scoped SQL pagination with bounded page size/depth and allowlisted sort",
+    "wired dataset dynamic path in Apache route generator and local dev router",
+    "added SQLite data-scope tests, API route contract test and guest HTTP tests",
+    "updated readiness snapshot test to validate latest audit rather than hardcoded v486",
+    "introduced shared AdminLocale resolver and translation catalogs for admin login, overview, support, providers and price drafts",
+    "preserved locale on admin navigation/forms and retained owner/role/CSRF/price-draft/provider action boundaries",
+    "added 80 localization/source-contract assertions; did not execute provider probes or live integrations",
+    "corrected localized price-draft unavailable state and localized owner-only access denial for provider/pricing pages",
+    "localized support not-found/access errors and retained selected ticket while switching language",
+    "preserved language when returning from operations/readiness screens",
+    "extended admin locale regression contract to 94 assertions",
+    "corrected stale and conflicting root README handoff/integration claims",
+    "reran public route HTTP audit: 75 PASS, 0 FAIL, 3 DB-dependent blog routes ENV_BLOCKED",
+    "reran migration static parser: 39 migrations, 69 statements, 63 CREATE TABLE, 64 references, zero parse issues; no database execution",
+    "attempted isolated MySQL 8 startup twice and captured the sandbox socket block; temporary datadir removed without schema application"
+  ],
+  "notes": [
+    "The 394 PHP PASS count is passing test files, not individual assertions.",
+    "The offline gate is a selected regression subset; the structural checks do not certify customer outcomes.",
+    "The 35-service shared pipeline and 28 factor local-HTML evidence do not change the 0/35 and 0/349 E2E certification counts.",
+    "Python AST and all repository JSON syntax checks passed; this is static syntax evidence, not runtime/service behavior.",
+    "The v491 disposable MySQL report records a failed startup attempt, not a migration test; no MySQL database was modified.",
+    "The V8.13 prototype file exists, but file presence is not visual acceptance.",
+    "README was updated; historical v278 material remains in versioned project records and must not be treated as current instructions."
+  ]
+}

@@ -1,0 +1,597 @@
+[
+  {
+    "file": "tests/test_action_report_freshness_v302.php",
+    "state": "PASS",
+    "detail": "PASS: stale report updates rejected"
+  },
+  {
+    "file": "tests/test_analytics_evidence_v293.php",
+    "state": "FAIL",
+    "detail": "ch/Input.php:15\nStack trace:\n#0 /mnt/data/v400_work/AIVisiory/src/ServiceWorkbench/Analytics.php(10): AIVisiory\\ServiceWorkbench\\Input::key()\n#1 /mnt/data/v400_work/AIVisiory/src/ServiceWorkbench/Analytics.php(17): AIVisiory\\ServiceWorkbench\\Analytics::gsc()\n#2 /mnt/data/v400_work/AIVisiory/src/ServiceWorkbench/Analyses.php(18): AIVisiory\\ServiceWorkbench\\Analytics::cannibalization()\n#3 /mnt/data/v400_work/AIVisiory/tests/test_analytics_evidence_v293.php(10): AIVisiory\\ServiceWorkbench\\Analyses::run()\n#4 {main}\n  thrown in /mnt/data/v400_work/AIVisiory/src/ServiceWorkbench/Input.php on line 15"
+  },
+  {
+    "file": "tests/test_answer_mapping_static_v371.php",
+    "state": "PASS",
+    "detail": "PASS answer mapping static"
+  },
+  {
+    "file": "tests/test_answer_structure_v371.php",
+    "state": "SKIP",
+    "detail": "SKIP DOM_EXTENSION_REQUIRED"
+  },
+  {
+    "file": "tests/test_atomic_reservation_amounts_v389.php",
+    "state": "PASS",
+    "detail": "PASS atomic reservation amount parsing v389"
+  },
+  {
+    "file": "tests/test_atomic_reservation_v362.php",
+    "state": "PASS",
+    "detail": "PASS atomic reservation v362 (static transaction guards and signed quote)"
+  },
+  {
+    "file": "tests/test_billing_database_cents_v388.php",
+    "state": "PASS",
+    "detail": "PASS strict database cents v388"
+  },
+  {
+    "file": "tests/test_billing_workspace_v364.php",
+    "state": "PASS",
+    "detail": "PASS v364 billing workspace contract"
+  },
+  {
+    "file": "tests/test_blog.php",
+    "state": "PASS",
+    "detail": "PASS 9 blog checks"
+  },
+  {
+    "file": "tests/test_bound_offline_fixtures_v327.php",
+    "state": "PASS",
+    "detail": "PASS bound fixture tests: 16 assertions"
+  },
+  {
+    "file": "tests/test_brand_consistency_v377.php",
+    "state": "PASS",
+    "detail": "PASS brand consistency explicit-reference measurement, factor and recommendation"
+  },
+  {
+    "file": "tests/test_brand_pipeline_input_v378.php",
+    "state": "PASS",
+    "detail": "PASS brand input contract, mismatch, recommendations, unverified fallback"
+  },
+  {
+    "file": "tests/test_brand_unicode_boundaries_v381.php",
+    "state": "PASS",
+    "detail": "PASS unicode brand boundaries v381"
+  },
+  {
+    "file": "tests/test_canonical_factor_catalog_v313.php",
+    "state": "PASS",
+    "detail": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks"
+  },
+  {
+    "file": "tests/test_canonical_factor_semantics_v373.php",
+    "state": "PASS",
+    "detail": "PASS canonical factor semantics v373"
+  },
+  {
+    "file": "tests/test_comparison_url_v398.php",
+    "state": "PASS",
+    "detail": "PASS comparison URL and graph complex fixtures"
+  },
+  {
+    "file": "tests/test_confirmed_job_reservation_v361.php",
+    "state": "PASS",
+    "detail": "PASS confirmed job reservation v361 (signed quote invariants and API contract)"
+  },
+  {
+    "file": "tests/test_content_evidence_v360.php",
+    "state": "PASS",
+    "detail": "PASS content evidence v360"
+  },
+  {
+    "file": "tests/test_content_readability_factor_v374.php",
+    "state": "PASS",
+    "detail": "PASS content readability factor v374"
+  },
+  {
+    "file": "tests/test_content_v34.php",
+    "state": "PASS",
+    "detail": "PASS 75 localized page variants"
+  },
+  {
+    "file": "tests/test_conversion_metrics_v284.php",
+    "state": "PASS",
+    "detail": "PASS conversion metrics v284"
+  },
+  {
+    "file": "tests/test_cross_page_factor_integration_v395.php",
+    "state": "PASS",
+    "detail": "PASS canonical B26/B27 report integration"
+  },
+  {
+    "file": "tests/test_ctr_interval_v285.php",
+    "state": "PASS",
+    "detail": "CTR interval tests PASS"
+  },
+  {
+    "file": "tests/test_duplicate_content_evidence_v391.php",
+    "state": "PASS",
+    "detail": "PASS duplicate content evidence v391"
+  },
+  {
+    "file": "tests/test_entity_evidence_v369.php",
+    "state": "PASS",
+    "detail": "PASS entity evidence v369"
+  },
+  {
+    "file": "tests/test_factor_coverage_summary_v324.php",
+    "state": "PASS",
+    "detail": "PASS factor coverage summary v324"
+  },
+  {
+    "file": "tests/test_factor_evidence_contract_v323.php",
+    "state": "PASS",
+    "detail": "FACTOR_EVIDENCE_CONTRACT_V323 PASS"
+  },
+  {
+    "file": "tests/test_factor_evidence_v308.php",
+    "state": "PASS",
+    "detail": "PASS factor evidence v308"
+  },
+  {
+    "file": "tests/test_factor_evidence_v309.php",
+    "state": "PASS",
+    "detail": "PASS factor evidence v309"
+  },
+  {
+    "file": "tests/test_factor_evidence_v310.php",
+    "state": "PASS",
+    "detail": "PASS v310"
+  },
+  {
+    "file": "tests/test_factor_evidence_v311.php",
+    "state": "PASS",
+    "detail": "PASS factor evidence v311"
+  },
+  {
+    "file": "tests/test_factor_local_signals_v367.php",
+    "state": "PASS",
+    "detail": "PASS v367 local factor signals"
+  },
+  {
+    "file": "tests/test_factor_merge_v314.php",
+    "state": "PASS",
+    "detail": "FACTOR_MERGE_V314 PASS"
+  },
+  {
+    "file": "tests/test_factor_recommendations_v318.php",
+    "state": "PASS",
+    "detail": "PASS factor recommendations v318"
+  },
+  {
+    "file": "tests/test_factor_recommendations_v319.php",
+    "state": "PASS",
+    "detail": "PASS factor recommendations v319"
+  },
+  {
+    "file": "tests/test_factor_report_assembler_v316.php",
+    "state": "PASS",
+    "detail": "PASS factor report assembler v316"
+  },
+  {
+    "file": "tests/test_factor_source_boundary_v320.php",
+    "state": "PASS",
+    "detail": "PASS factor source boundary v320"
+  },
+  {
+    "file": "tests/test_finance_readability_guard_v390.php",
+    "state": "PASS",
+    "detail": "PASS finance and readability v390"
+  },
+  {
+    "file": "tests/test_finance_v37.php",
+    "state": "PASS",
+    "detail": "PASS cost sum\nPASS 70 percent target rounds up\nPASS profit calculated\nPASS target margin reached\nPASS rounded fees included in minimum margin-safe quote\nPASS rounded fee quote preserves target margin\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin"
+  },
+  {
+    "file": "tests/test_gap_plan_v380.php",
+    "state": "PASS",
+    "detail": "PASS gap plan, full inventory, honest test classification"
+  },
+  {
+    "file": "tests/test_gateway_bound_v328.php",
+    "state": "PASS",
+    "detail": "PASS gateway bound v328: 13 checks"
+  },
+  {
+    "file": "tests/test_google_comparison_v69.php",
+    "state": "PASS",
+    "detail": "Google comparison v69 OK"
+  },
+  {
+    "file": "tests/test_google_dashboard_v68.php",
+    "state": "PASS",
+    "detail": "OK Google dashboard contract"
+  },
+  {
+    "file": "tests/test_graph_gap_intent_v399.php",
+    "state": "PASS",
+    "detail": "PASS v399 graph depth, components, lexical gap, declared intent"
+  },
+  {
+    "file": "tests/test_html_action_workspace_bridge_v300.php",
+    "state": "PASS",
+    "detail": "PASS html action workspace bridge v300"
+  },
+  {
+    "file": "tests/test_html_recommendation_bridge_v295.php",
+    "state": "PASS",
+    "detail": "PASS html recommendation bridge v295"
+  },
+  {
+    "file": "tests/test_html_recommendation_bridge_v304.php",
+    "state": "PASS",
+    "detail": "PASS: expanded HTML recommendations v304"
+  },
+  {
+    "file": "tests/test_http_capture_binding_v322.php",
+    "state": "PASS",
+    "detail": "PASS HTTP capture binding v322"
+  },
+  {
+    "file": "tests/test_http_capture_pipeline_v317.php",
+    "state": "PASS",
+    "detail": "PASS HTTP_CAPTURE_PIPELINE_V317"
+  },
+  {
+    "file": "tests/test_http_factor_evidence_v314.php",
+    "state": "PASS",
+    "detail": "HTTP_FACTOR_EVIDENCE_V314 PASS"
+  },
+  {
+    "file": "tests/test_http_factor_evidence_v315.php",
+    "state": "PASS",
+    "detail": "HTTP_FACTOR_EVIDENCE_V315 PASS"
+  },
+  {
+    "file": "tests/test_integrated_crosspage_v400.php",
+    "state": "PASS",
+    "detail": "PASS v400 integrated graph, intent and content gap report"
+  },
+  {
+    "file": "tests/test_internal_link_evidence_v366.php",
+    "state": "PASS",
+    "detail": "PASS internal link evidence v366"
+  },
+  {
+    "file": "tests/test_internal_linking_v294.php",
+    "state": "FAIL",
+    "detail": "BLOCKED: DOM_EXTENSION_REQUIRED"
+  },
+  {
+    "file": "tests/test_international_seo_evidence_v365.php",
+    "state": "PASS",
+    "detail": "PASS international SEO declarations v365"
+  },
+  {
+    "file": "tests/test_job_billing_api_v363.php",
+    "state": "PASS",
+    "detail": "PASS v363 fixed-price fail-closed registry and API contract"
+  },
+  {
+    "file": "tests/test_job_billing_policy_v352.php",
+    "state": "PASS",
+    "detail": "PASS job billing policy v352"
+  },
+  {
+    "file": "tests/test_job_billing_policy_v386.php",
+    "state": "PASS",
+    "detail": "PASS billing policy v386"
+  },
+  {
+    "file": "tests/test_job_billing_policy_v387.php",
+    "state": "PASS",
+    "detail": "PASS billing strict replay and scope v387"
+  },
+  {
+    "file": "tests/test_jsonld_factor_v368.php",
+    "state": "PASS",
+    "detail": "PASS v368 JSON-LD factor and recommendations"
+  },
+  {
+    "file": "tests/test_linked_wallet_guards_v353.php",
+    "state": "PASS",
+    "detail": "PASS linked wallet guards v353 (static and validation only)"
+  },
+  {
+    "file": "tests/test_local_action_progress_v298.php",
+    "state": "PASS",
+    "detail": "PASS local action progress v298"
+  },
+  {
+    "file": "tests/test_local_action_view_v297.php",
+    "state": "PASS",
+    "detail": "PASS local action view v297"
+  },
+  {
+    "file": "tests/test_local_content_gap_v334.php",
+    "state": "PASS",
+    "detail": "PASS content gap evaluator v334"
+  },
+  {
+    "file": "tests/test_local_report_csv_v338.php",
+    "state": "PASS",
+    "detail": "PASS CSV report export v338"
+  },
+  {
+    "file": "tests/test_local_report_renderer_v333.php",
+    "state": "PASS",
+    "detail": "PASS local report preview v333"
+  },
+  {
+    "file": "tests/test_monitoring_evaluation_v332.php",
+    "state": "PASS",
+    "detail": "PASS monitoring snapshot evaluation v332"
+  },
+  {
+    "file": "tests/test_monitoring_timeline_v337.php",
+    "state": "PASS",
+    "detail": "PASS monitoring timeline v337"
+  },
+  {
+    "file": "tests/test_monitoring_transitions_v336.php",
+    "state": "PASS",
+    "detail": "PASS monitoring transitions v336"
+  },
+  {
+    "file": "tests/test_mysql_offline_job_repository_v344.php",
+    "state": "PASS",
+    "detail": "PASS mysql offline job repository static contracts v344 (MySQL integration NOT run)"
+  },
+  {
+    "file": "tests/test_offline_batch_worker_v351.php",
+    "state": "PASS",
+    "detail": "PASS offline batch worker v351"
+  },
+  {
+    "file": "tests/test_offline_job_http_worker_v349.php",
+    "state": "PASS",
+    "detail": "PASS: API route contract, worker CLI guard, queue transaction contract, invalid worker arguments"
+  },
+  {
+    "file": "tests/test_offline_job_integrity_v342.php",
+    "state": "PASS",
+    "detail": "PASS offline job history integrity v342"
+  },
+  {
+    "file": "tests/test_offline_job_lifecycle_v341.php",
+    "state": "PASS",
+    "detail": "PASS offline job lifecycle"
+  },
+  {
+    "file": "tests/test_offline_job_queue_v348.php",
+    "state": "PASS",
+    "detail": "PASS offline job queue input contract v348"
+  },
+  {
+    "file": "tests/test_offline_job_recovery_v356.php",
+    "state": "PASS",
+    "detail": "PASS: 8 recovery decisions + static transaction guards"
+  },
+  {
+    "file": "tests/test_offline_job_runner_v347.php",
+    "state": "PASS",
+    "detail": "PASS offline job runner"
+  },
+  {
+    "file": "tests/test_offline_job_settlement_v355.php",
+    "state": "PASS",
+    "detail": "PASS v355 fixed-price billing policy and static settlement safeguards"
+  },
+  {
+    "file": "tests/test_offline_job_snapshot_v343.php",
+    "state": "PASS",
+    "detail": "PASS offline job snapshot v343"
+  },
+  {
+    "file": "tests/test_offline_job_start_v358.php",
+    "state": "PASS",
+    "detail": "PASS v358 atomic-start contract (static; MySQL integration pending)"
+  },
+  {
+    "file": "tests/test_offline_jobs_http_contract_v345.php",
+    "state": "PASS",
+    "detail": "PASS offline jobs HTTP boundary contract"
+  },
+  {
+    "file": "tests/test_offline_post_run_v357.php",
+    "state": "PASS",
+    "detail": "PASS: post-run reconciliation decisions and worker wiring"
+  },
+  {
+    "file": "tests/test_offline_recovery_v350.php",
+    "state": "PASS",
+    "detail": "PASS offline recovery triage v350"
+  },
+  {
+    "file": "tests/test_offline_result_store_v346.php",
+    "state": "PASS",
+    "detail": "PASS offline result storage contract v346 (static; no MySQL connected)"
+  },
+  {
+    "file": "tests/test_page_pipeline_runtime_v376.php",
+    "state": "PASS",
+    "detail": "PASS runtime preflight; actual HTML pipeline BLOCKED by missing extensions"
+  },
+  {
+    "file": "tests/test_page_report_contract_v375.php",
+    "state": "PASS",
+    "detail": "PASS page report consistency v375"
+  },
+  {
+    "file": "tests/test_page_report_offline_chain_v376.php",
+    "state": "PASS",
+    "detail": "PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)"
+  },
+  {
+    "file": "tests/test_platform_session_expiry_v384.php",
+    "state": "PASS",
+    "detail": "platform session expiry v384 OK"
+  },
+  {
+    "file": "tests/test_project_keyword_report_contract_v396.php",
+    "state": "SKIP",
+    "detail": "SKIP SQL integration: PDO SQLite unavailable"
+  },
+  {
+    "file": "tests/test_project_link_security_v397.php",
+    "state": "PASS",
+    "detail": "PASS link ACL static and HTTP route contract"
+  },
+  {
+    "file": "tests/test_project_scoped_duplicate_report_v392.php",
+    "state": "PASS",
+    "detail": "PASS project-scoped B20 report integration"
+  },
+  {
+    "file": "tests/test_project_text_snapshot_repository_v393.php",
+    "state": "PASS",
+    "detail": "PASS: scope validation and SQL contract; real MySQL integration pending"
+  },
+  {
+    "file": "tests/test_public_v33.php",
+    "state": "PASS",
+    "detail": "OK: 75 localized page renders; locale and page rejection passed"
+  },
+  {
+    "file": "tests/test_quote_confirmation_v359.php",
+    "state": "PASS",
+    "detail": "PASS quote confirmation v359"
+  },
+  {
+    "file": "tests/test_readiness_boundary_v331.php",
+    "state": "PASS",
+    "detail": "PASS readiness boundary v331 {\"LOCAL_PROCESSOR\":22,\"NEEDS_CONNECTION_OR_IMPLEMENTATION\":6,\"BOUND_FIXTURE_ONLY\":4,\"LOCAL_EVIDENCE_PROCESSOR\":3}"
+  },
+  {
+    "file": "tests/test_readiness_matrix_v379.php",
+    "state": "PASS",
+    "detail": "PASS readiness matrix 349 factors, 35 services, conservative statuses"
+  },
+  {
+    "file": "tests/test_recommendations_v39.php",
+    "state": "PASS",
+    "detail": "recommendations_v39: 17/17 PASS"
+  },
+  {
+    "file": "tests/test_runtime_gates_v380.php",
+    "state": "PASS",
+    "detail": "PASS runtime gates and honest certification"
+  },
+  {
+    "file": "tests/test_scoped_action_workspace_v299.php",
+    "state": "PASS",
+    "detail": "PASS scoped action workspace v299"
+  },
+  {
+    "file": "tests/test_security_regression_v383.php",
+    "state": "PASS",
+    "detail": "PASS security regression v383"
+  },
+  {
+    "file": "tests/test_service_csv_export_v339.php",
+    "state": "PASS",
+    "detail": "PASS service CSV export v339"
+  },
+  {
+    "file": "tests/test_service_run_user_isolation_v385.php",
+    "state": "PASS",
+    "detail": "PASS service run user isolation static contracts"
+  },
+  {
+    "file": "tests/test_site_internal_link_graph_v396.php",
+    "state": "PASS",
+    "detail": "PASS site internal link graph"
+  },
+  {
+    "file": "tests/test_snapshot_write_and_cannibalization_v394.php",
+    "state": "PASS",
+    "detail": "PASS: trusted snapshot write guards and offline keyword-overlap evaluator; MySQL not tested"
+  },
+  {
+    "file": "tests/test_stored_factor_coverage_v325.php",
+    "state": "PASS",
+    "detail": "PASS stored factor coverage v325"
+  },
+  {
+    "file": "tests/test_stored_factor_coverage_v326.php",
+    "state": "PASS",
+    "detail": "PASS stored factor coverage v326"
+  },
+  {
+    "file": "tests/test_stored_report_action_bridge_v301.php",
+    "state": "PASS",
+    "detail": "PASS: stored report action bridge v301"
+  },
+  {
+    "file": "tests/test_structured_data_diagnostics_v359.php",
+    "state": "PASS",
+    "detail": "PASS structured data diagnostics v359"
+  },
+  {
+    "file": "tests/test_trust_factor_mapping_v370.php",
+    "state": "PASS",
+    "detail": "PASS provenance factor mapping"
+  },
+  {
+    "file": "tests/test_trust_provenance_v370.php",
+    "state": "SKIP",
+    "detail": "SKIP DOM extension missing"
+  },
+  {
+    "file": "tests/test_unified_factor_actions_v372.php",
+    "state": "PASS",
+    "detail": "PASS unified canonical factor actions v372"
+  },
+  {
+    "file": "tests/test_unified_recommendation_view_v296.php",
+    "state": "PASS",
+    "detail": "PASS unified recommendation view v296"
+  },
+  {
+    "file": "tests/test_verified_batch_v340.php",
+    "state": "PASS",
+    "detail": "PASS verified offline batch"
+  },
+  {
+    "file": "tests/test_verified_job_evidence_v354.php",
+    "state": "PASS",
+    "detail": "PASS verified job evidence v354 (pure tests; MySQL pending)"
+  },
+  {
+    "file": "tests/test_verified_operational_v335.php",
+    "state": "PASS",
+    "detail": "PASS verified operational v335"
+  },
+  {
+    "file": "tests/test_verified_service_gateway_v330.php",
+    "state": "PASS",
+    "detail": "PASS verified gateway v330: 25 local, 4 bound, 6 unavailable"
+  },
+  {
+    "file": "tests/test_wallet_v38.php",
+    "state": "PASS",
+    "detail": "wallet_v38: 17/17 PASS"
+  },
+  {
+    "file": "tests/test_workspace_action_overview_v305.php",
+    "state": "PASS",
+    "detail": "PASS workspace action overview v305"
+  },
+  {
+    "file": "tests/test_workspace_report_resilience_v306.php",
+    "state": "PASS",
+    "detail": "PASS workspace report resilience v306"
+  }
+]

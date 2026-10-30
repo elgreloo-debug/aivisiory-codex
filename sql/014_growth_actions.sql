@@ -1,0 +1,17 @@
+-- Apply after 013. No billing, no external provider calls.
+CREATE TABLE IF NOT EXISTS growth_actions (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ tenant_id BIGINT UNSIGNED NOT NULL,
+ project_id BIGINT UNSIGNED NOT NULL,
+ action_key CHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ url VARCHAR(2048) NOT NULL,
+ kind ENUM('CTR_REVIEW','NEAR_PAGE_ONE') NOT NULL,
+ baseline_json JSON NOT NULL,
+ status ENUM('SUGGESTED','PLANNED','IN_PROGRESS','IMPLEMENTED','DISMISSED') NOT NULL DEFAULT 'SUGGESTED',
+ created_by BIGINT UNSIGNED NOT NULL,
+ updated_by BIGINT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_growth_action (tenant_id,project_id,action_key),
+ KEY idx_growth_project_page (tenant_id,project_id,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

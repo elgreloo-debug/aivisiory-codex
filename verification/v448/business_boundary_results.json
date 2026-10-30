@@ -1,0 +1,37 @@
+[
+  {
+    "command": "php tests/test_business_boundary_v448.php",
+    "returncode": 0,
+    "output": "PASS v448 business boundary assertions=32\n"
+  },
+  {
+    "command": "php tests/test_graph_input_contract_v447.php",
+    "returncode": 0,
+    "output": "PASS v447 graph input contract: 15 assertions\n"
+  },
+  {
+    "command": "php tests/test_offline_security_recommendations_v445.php",
+    "returncode": 0,
+    "output": "PASS v445 recommendations and ACL source contracts: 38 assertions\n"
+  },
+  {
+    "command": "php tests/test_autonomous_finance_regression_v437.php",
+    "returncode": 0,
+    "output": "PASS autonomous finance regression v437: 17 assertions\n"
+  },
+  {
+    "command": "php tests/test_wallet_adversarial_v418.php",
+    "returncode": 0,
+    "output": "PASS adversarial wallet audit v418\n"
+  },
+  {
+    "command": "php tests/test_service_pipeline_v422.php",
+    "returncode": 0,
+    "output": "{\n    \"services\": 35,\n    \"pipeline_validated\": 18,\n    \"positive_pass\": 18,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 17,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n"
+  },
+  {
+    "command": "python3 scripts/work_handoff_gate_v442.py",
+    "returncode": 0,
+    "output": "{\n  \"checks\": {\n    \"docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt\": true,\n    \"docs/MANDATORY_PROMPT_COMPLIANCE.md\": true,\n    \"config/services.json\": true,\n    \"config/factors.json\": true,\n    \"scripts/work_acceptance_v430.py\": true,\n    \"docs/WORK_HANDOFF_v442_2026-10-27.md\": true,\n    \"scripts/static_contract_gate_v436.py\": true,\n    \"scripts/service_readiness_v429.py\": true,\n    \"mandatory_prompt_sha256_match\": true\n  },\n  \"mandatory_prompt_sha256\": \"e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc\",\n  \"source_gate\": \"PASS\",\n  \"production_ready\": false,\n  \"integration_tests\": \"NOT_RUN\"\n}\n"
+  }
+]

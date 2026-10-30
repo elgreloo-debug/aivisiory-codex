@@ -1,0 +1,184 @@
+{
+  "version": "v451",
+  "generated_date": "2026-10-27",
+  "status": "DEVELOPMENT",
+  "production_ready": false,
+  "source_prompt_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+  "environment": {
+    "php": "8.3.6",
+    "extensions": {
+      "dom": true,
+      "mbstring": true,
+      "pdo_mysql": true
+    },
+    "database_tested": "MariaDB 10.11.14",
+    "target_mysql_8": "NOT_TESTED",
+    "apache": "NOT_AVAILABLE_IN_CURRENT_WORK_RUNTIME",
+    "headless_chrome": "BLOCKED_SEGFAULT",
+    "browser_cdp_localhost": "BLOCKED: user-browser connection to the workspace PHP server returned ERR_CONNECTION_REFUSED."
+  },
+  "migrations": {
+    "static_status": "PASS",
+    "files": 34,
+    "applied_once": "PASS",
+    "reapply_idempotency": "PASS",
+    "pending_after_reapply": 0,
+    "tables_after_apply": 59,
+    "gaps": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "gap_finding": "No applied/source references to missing files were found in this archive; provenance is unavailable, so gaps remain unexplained and no placeholder migrations were added.",
+    "rollback": "BLOCKED: MySQL DDL auto-commits; no down migrations; full dump/restore drill could not run because mariadb-dump is unavailable."
+  },
+  "tests": {
+    "offline_release_gates": {
+      "passed": 20,
+      "failed": 0
+    },
+    "offline_gate_suites": {
+      "passed": 11,
+      "failed": 0
+    },
+    "php_lint": {
+      "files": 687,
+      "failures": 0
+    },
+    "service_pipeline": {
+      "services": 35,
+      "positive_pass": 35,
+      "negative_pass": 35,
+      "oversize_pass": 35,
+      "scope": "Curated HTML/supplied datasets; not provider integration or every factor certification."
+    },
+    "http_auth": {
+      "passed": 22,
+      "scope": "Actual PHP built-in HTTP and MariaDB-backed test data."
+    },
+    "account_http": {
+      "passed": 61,
+      "scope": "Registration, sessions, recovery, token protections and EN/RU/UA route/message checks."
+    },
+    "diagnostic_workflow": {
+      "passed": 64,
+      "scope": "Actual HTTP/PDO, local/synthetic capture fixtures; no live public fetch or paid API."
+    },
+    "service_workflow": {
+      "passed": 280,
+      "scope": "All 35 registry services executed, persisted/read via HTTP/PDO, recommendations and local UI/JS checks; includes 3 authenticated SQL-injection probes. Provider integrations deferred."
+    },
+    "wallet_concurrency": {
+      "passed": 4,
+      "scope": "Real concurrent PDO connections and exact balance/ledger checks."
+    },
+    "wallet_mysql_v142": "PASS",
+    "wallet_reconciliation_v143": "PASS",
+    "mysql_smoke_v177": "PASS",
+    "public_http_smoke": {
+      "passed": 9,
+      "failed": 0
+    },
+    "pdf_endpoint": "PASS in service_workflow_v278; actual PDF response bytes checked.",
+    "backup_restore": "BLOCKED: required mariadb-dump executable is absent; canary and restore target were verified absent, then the drill stopped before writes.",
+    "api_auth_http": {
+      "passed": 5,
+      "scope": "Unauthenticated local HTTP routes."
+    },
+    "api_boundary_http": {
+      "passed": 8,
+      "scope": "Unauthenticated local HTTP route/method boundaries."
+    },
+    "http_security_smoke": {
+      "passed": 3,
+      "scope": "Guest-only PHP HTTP smoke."
+    },
+    "v451_additional_security_finance_regressions": {
+      "passed": 27,
+      "failed": 0,
+      "scope": "13 security/project/queue/report suites and 14 finance/security policy suites, local only."
+    },
+    "platform_price_margin_guard": "PASS; exact 70% passes, above-target passes, below-target (including 69.9999%) and crafted save payloads reject."
+  },
+  "coverage": {
+    "services_total": 35,
+    "services_local_data_positive_pass": 35,
+    "services_full_production_acceptance": 0,
+    "factors_total": 349,
+    "factors_e2e_certified": 0,
+    "factor_rows_status_blocked": 349,
+    "reason": "Individual factor source, algorithm, evidence, recommendation, persisted output, customer-visible display, recheck, ACL and cost were not jointly certified for any factor.",
+    "factor_matrix_rows": 349,
+    "service_matrix_rows": 35
+  },
+  "security": {
+    "http_login_session_csrf_project_scope": "PASS in tested routes",
+    "two_test_users_two_projects": "PASS in tested scenarios",
+    "id_or_project_cross_access": "PASS in tested APIs/reports",
+    "sqli_xss_upload_ssrf_full_threat_acceptance": "PARTIAL/BLOCKED; limited suites only, no complete threat-model sign-off",
+    "pdf_reports_queue_admin_routes": "PARTIAL; local workflow/report tests passed, full route matrix remains open.",
+    "sql_injection_probes": {
+      "passed": 3,
+      "scope": "SQL-like report filters did not widen service/page-set history; hostile sort rejected by allowlist over real HTTP/PDO."
+    }
+  },
+  "finance": {
+    "reserve_settle_release_replay": "PASS",
+    "concurrent_overspend": "PASS",
+    "manual_reconciliation": "PASS",
+    "rounding_refunds_budget_limits_margin_cost_accounting": "PARTIAL/BLOCKED; not all commercial acceptance cases completed.",
+    "real_payment": "DEFERRED_BY_USER",
+    "platform_price_drafts": {
+      "status": "PASS_OFFLINE_CONTRACT",
+      "change": "PriceDrafts now rejects draft margins below 7000 bps in both input validation and persistence boundary; stored margin must match recomputed cost/price.",
+      "test": "platform_price_drafts_v123.php with assertions enabled; direct save bypass rejected before opening a PDO transaction.",
+      "scope_limit": "No real admin HTTP/browser flow and no paid-price publication or PayPal integration tested."
+    },
+    "wallet_topup_minimum_10_usd": {
+      "status": "BLOCKED_NOT_IMPLEMENTED",
+      "evidence": "config/routes.json marks /dashboard/wallet and /dashboard/transactions as PLANNED; no customer top-up flow or minimum USD 10 funding rule exists in src/public.",
+      "live_payment": "DEFERRED_BY_USER"
+    }
+  },
+  "ui": {
+    "public_http_routes_en_ru_ua": "PASS at PHP HTTP/SSR smoke scope",
+    "jsdom_workflows": "PASS in 280-case workflow suite",
+    "actual_browser_render": "BLOCKED: Chrome 156 headless exited 139 before rendering; no browser visual claim.",
+    "v8_13_visual_baseline": "BLOCKED: original approved prototype absent from archive and no Library search match; request source file before parity claim."
+  },
+  "external_integrations": {
+    "Groq": "DEFERRED_BY_USER",
+    "Claude": "DEFERRED_BY_USER",
+    "DataForSEO": "DEFERRED_BY_USER",
+    "Google OAuth/GSC/GA4": "DEFERRED_BY_USER",
+    "PayPal": "DEFERRED_BY_USER"
+  },
+  "production_blockers": [
+    "Implement the customer wallet and transactions UI/routes, minimum $10 top-up policy, and a PayPal sandbox adapter/test fixture; keep live PayPal deferred until separate user approval.",
+    "Run browser E2E on a reachable Chromium runtime for public, authenticated customer and admin routes at desktop/mobile sizes.",
+    "Obtain original approved V8.13 prototype and perform visual comparison.",
+    "Certify all 349 factors individually with complete evidence/persistence/UI/recheck/ACL/cost chain.",
+    "Complete exact target MySQL version/variant integration, migration recovery and backup/restore drill.",
+    "Complete finance: rounding/refunds/budget controls/margin/cost reconciliation and failure recovery.",
+    "Complete full security review of SSRF, uploads, XSS, SQLi, session/RBAC/IDOR, queues, admin and exports.",
+    "Obtain separate approval for real provider/OAuth/PayPal integration tests."
+  ],
+  "archive_hygiene": "Preserved the full source, migrations and historical verification evidence; no history or features removed.",
+  "service_matrix_counts": {
+    "partial": 35,
+    "blocked": 0
+  },
+  "changed_files": [
+    "src/Platform/PriceDrafts.php",
+    "tests/platform_price_drafts_v123.php",
+    "docs/WORK_ACCEPTANCE_v451_2026-10-27.md",
+    "verification/v451/final_audit.json",
+    "verification/v451/finance_security_regressions.json",
+    "verification/v451/offline_gate_details.json"
+  ],
+  "service_pipeline_note": "17 earlier BLOCKED_ENV positive scenarios became runnable after enabling DOM and mbstring; a distinct fix_verification fixture now passes with a genuine baseline report. No service implementation was treated as complete solely from this result.",
+  "historical_integrity": "v449 and v422 historical outputs were restored after the v451 offline gate run; current v451 evidence is stored separately."
+}

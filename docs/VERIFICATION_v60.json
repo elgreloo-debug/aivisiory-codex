@@ -1,0 +1,103 @@
+{
+  "php_files": 62,
+  "lint_errors": [],
+  "tests_passed": 19,
+  "tests_total": 19,
+  "tests": [
+    {
+      "name": "architecture_v28.php",
+      "passed": true,
+      "output": "ASS: contract conversion_opportunities\nPASS: contract decline_detection\nPASS: contract growth_opportunities\nPASS: contract action_plan\nPASS: contract fix_verification\nPASS: contract post_fix_impact\nPASS: contract history\nPASS: contract monitoring\nPASS: contract reports\nALL v28 CONTRACT TESTS PASSED\n"
+    },
+    {
+      "name": "auth_contract.php",
+      "passed": true,
+      "output": "PASS 13 auth/security contract checks\n"
+    },
+    {
+      "name": "blog_integration_v50.php",
+      "passed": true,
+      "output": "Blog integration v50: PASS\n"
+    },
+    {
+      "name": "dashboard_v57.php",
+      "passed": true,
+      "output": "Dashboard view tests passed\nPHP Warning:  Undefined array key \"id\" in /mnt/data/AIVisiory_MULTIFORMAT_IMPORT_v60/src/Dashboard/DashboardView.php on line 7\nPHP Warning:  Undefined array key \"id\" in /mnt/data/AIVisiory_MULTIFORMAT_IMPORT_v60/src/Dashboard/DashboardView.php on line 7\n"
+    },
+    {
+      "name": "integration_contract.php",
+      "passed": true,
+      "output": "\nPASS URL rejected http://user:pass@example.com\nPASS public domain allowed\nPASS auth fail closed\nPASS migration table tenants\nPASS migration table users\nPASS migration table projects\nPASS migration table project_memberships\nPASS migration table project_urls\nPASS migration table impact_daily_metrics\n"
+    },
+    {
+      "name": "project_creation_v58.php",
+      "passed": true,
+      "output": "Project creation v58: PASS\n"
+    },
+    {
+      "name": "related_articles_v54.php",
+      "passed": true,
+      "output": "PASS related articles rendering, locale, safety and breakpoints\n"
+    },
+    {
+      "name": "route_alignment_v43.php",
+      "passed": true,
+      "output": "PASS: 48 localized service URLs; unknown routes rejected; admin/customer boundaries retained\n"
+    },
+    {
+      "name": "routing_v29.php",
+      "passed": true,
+      "output": "d for guest reports\nPASS client blocked for guest history\nPASS client blocked for guest wallet\nPASS client blocked for guest transactions\nPASS client blocked for guest settings\nPASS client blocked for guest support\nPASS client blocked for guest notifications\nPASS client blocked for guest api_tables\n"
+    },
+    {
+      "name": "security_v27.php",
+      "passed": true,
+      "output": "PASS: 9 security checks (no database)\n"
+    },
+    {
+      "name": "test_blog.php",
+      "passed": true,
+      "output": "PASS 9 blog checks\n"
+    },
+    {
+      "name": "test_content_v34.php",
+      "passed": true,
+      "output": "PASS 75 localized page variants\n"
+    },
+    {
+      "name": "test_finance_v37.php",
+      "passed": true,
+      "output": "PASS target margin reached\nPASS fees included in quote denominator\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin\n"
+    },
+    {
+      "name": "test_public_v33.php",
+      "passed": true,
+      "output": "OK: 75 localized page renders; locale and page rejection passed\n"
+    },
+    {
+      "name": "test_recommendations_v39.php",
+      "passed": true,
+      "output": "recommendations_v39: 17/17 PASS\n"
+    },
+    {
+      "name": "test_wallet_v38.php",
+      "passed": true,
+      "output": "wallet_v38: 17/17 PASS\n"
+    },
+    {
+      "name": "url_file_parser_v60.php",
+      "passed": true,
+      "output": "XLSX runtime test skipped: install PHP zip and SimpleXML extensions.\nOK: TXT CSV validation and XLSX capability test\n"
+    },
+    {
+      "name": "url_intake_v59.php",
+      "passed": true,
+      "output": "character class at offset 16 in /mnt/data/AIVisiory_MULTIFORMAT_IMPORT_v60/src/Dashboard/UrlIntake.php on line 6\nPHP Warning:  preg_match(): Compilation failed: missing terminating ] for character class at offset 16 in /mnt/data/AIVisiory_MULTIFORMAT_IMPORT_v60/src/Dashboard/UrlIntake.php on line 6\n"
+    },
+    {
+      "name": "webroot_security_v56.php",
+      "passed": true,
+      "output": "PASS: internal directories denied\nPASS: direct public directory denied\nPASS: dotfiles denied\nPASS: sql and env files denied\nPASS: no existing-file bypass\nPASS: only web assets allowed\nPASS: PHP direct access denied\nPASS: router fallback\nPASS: login routed\nPASS: blog endpoint routed\n"
+    }
+  ]
+}

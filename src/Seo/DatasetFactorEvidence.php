@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Seo;
+require_once __DIR__.'/CanonicalFactorCatalog.php';require_once __DIR__.'/../ServiceWorkbench/Analytics.php';require_once __DIR__.'/../ServiceWorkbench/Analyses.php';
+/** Explicit imported metrics only, never ranking effects or externally verified facts. */
+final class DatasetFactorEvidence {
+ public static function build(string $service,array $data):array {
+  $items=[];$add=static function(string $id,array $evidence,bool $measured=true)use(&$items):void{$items[$id]=['factor_id'=>$id,'status'=>$measured?'OBSERVED':'NOT_MEASURED','source'=>'USER_IMPORTED_DATA','evidence'=>$evidence,'limitation'=>'Supplied dataset only; property, freshness, sampling and provider authenticity are not independently verified. No ranking or causal claim.'];};
+  if(in_array($service,['gsc','gsc_queries','cannibalization'],true)){
+   $g=\AIVisiory\ServiceWorkbench\Analytics::gsc($data);$present=count($g['rows'])>0;
+   foreach(['K01'=>'impressions','K02'=>'clicks','K03'=>'ctr','K04'=>'position'] as $id=>$metric)$add($id,[$metric=>$g['metrics'][$metric],'period'=>$g['period']],$present&&$g['metrics'][$metric]!==null);
+   foreach(['K05'=>'query','K06'=>'url','K07'=>'device','K08'=>'country'] as $id=>$dimension){$groups=[];$complete=$present;
+    foreach($g['rows'] as $row){$key=$row[$dimension];if(in_array($dimension,['device','country'],true)&&$key==='all')$complete=false;$groups[$key]??=['clicks'=>0,'impressions'=>0,'weighted_position_sum'=>0];$groups[$key]['clicks']+=$row['clicks'];$groups[$key]['impressions']+=$row['impressions'];$groups[$key]['weighted_position_sum']+=($row['position']??0)*$row['impressions'];}
+    ksort($groups,SORT_STRING);foreach($groups as &$group){$i=$group['impressions'];$group['ctr']=$i?$group['clicks']/$i:null;$group['position']=$i?$group['weighted_position_sum']/$i:null;unset($group['weighted_position_sum']);}unset($group);
+    $add($id,['dimension'=>$dimension,'groups'=>$complete?$groups:[],'period'=>$g['period']],$complete);
+   }
+  }elseif($service==='pagespeed'){
+   $p=\AIVisiory\ServiceWorkbench\Analyses::run('pagespeed',$data);
+   foreach(['C01'=>'lcp_ms','C02'=>'inp_ms','C03'=>'cls','C04'=>'ttfb_ms','C05'=>'fcp_ms','C06'=>'lighthouse_performance'] as $id=>$metric){$v=$p['metrics'][$metric]??null;$add($id,[$metric=>$v,'assessment'=>$p['assessments'][$metric]??null,'kind'=>$p['kind']],$v!==null);}
+  }else throw new \InvalidArgumentException('UNSUPPORTED_DATASET_FACTOR_SOURCE');
+  $registry=CanonicalFactorCatalog::load(__DIR__.'/../../config/factors.json');$report=CanonicalFactorCatalog::report($registry,['factors'=>$items]);$report['sources']=['USER_IMPORTED_DATA'];$report['measured_count']=$report['counts']['OBSERVED']+$report['counts']['NEEDS_REVIEW'];return $report;
+ }
+}

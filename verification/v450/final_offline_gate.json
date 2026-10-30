@@ -1,0 +1,24 @@
+{
+  "offline_suites_passed": 11,
+  "offline_suites_failed": 0,
+  "php_lint_files": 687,
+  "php_lint_failures": 0,
+  "services": {
+    "total": 35,
+    "pipeline_pass": 35,
+    "negative_pass": 35,
+    "oversized_input_pass": 35
+  },
+  "factors": {
+    "total": 349,
+    "end_to_end_certified": 0
+  },
+  "version_gaps": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ]
+}

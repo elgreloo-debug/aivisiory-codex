@@ -1,0 +1,95 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/Input.php';
+/** Deterministic calculations on explicitly imported data. No live observations or causal claims. */
+final class Analytics {
+ public static function gsc(array $d):array {
+  $period=Input::period($d);$rows=Input::rows($d['rows']??null,1000,true);$seen=[];$out=[];$clicks=0;$impressions=0;$weighted=0;
+  foreach($rows as $r){$date=Input::date($r['date']??null);if($date<$period['start']||$date>$period['end'])throw new \InvalidArgumentException('ROW_OUTSIDE_PERIOD');$query=Input::text($r['query']??null);$url=Input::url($r['url']??null);$device=Input::text($r['device']??'all',20);$country=Input::text($r['country']??'all',20);$c=Input::integer($r['clicks']??null);$i=Input::integer($r['impressions']??null);if($c>$i)throw new \InvalidArgumentException('INCONSISTENT_GSC');$p=$r['position']??null;if($i>0){$p=Input::number($p,1000);if($p<1)throw new \InvalidArgumentException('INVALID_POSITION');}elseif($p!==null)throw new \InvalidArgumentException('POSITION_WITHOUT_IMPRESSIONS');
+   $key=json_encode([$date,Input::key($query),$url,$device,$country]);if(isset($seen[$key]))throw new \InvalidArgumentException('DUPLICATE_GSC_ROW');$seen[$key]=true;$out[]=['date'=>$date,'query'=>$query,'url'=>$url,'device'=>$device,'country'=>$country,'clicks'=>$c,'impressions'=>$i,'position'=>$p];$clicks+=$c;$impressions+=$i;$weighted+=($p??0)*$i;
+  }
+  return ['period'=>$period,'rows'=>$out,'metrics'=>['clicks'=>$clicks,'impressions'=>$impressions,'ctr'=>$impressions?$clicks/$impressions:null,'position'=>$impressions?$weighted/$impressions:null],'method'=>'SUM_CLICKS_IMPRESSIONS_WEIGHT_POSITION; supplied query/page/date/device/country granularity only'];
+ }
+ /** Detect overlapping imported GSC query contexts without claiming SEO harm.
+  * Aggregate by query across dates only as a second, explicitly descriptive view. */
+ public static function cannibalization(array $d):array {
+  $g=self::gsc($d);$contexts=[];$queryPages=[];
+  foreach($g['rows'] as $r){
+   if($r['impressions']===0)continue;
+   $queryKey=Input::key($r['query']);
+   $contextKey=json_encode([$queryKey,$r['date'],$r['device'],$r['country']]);
+   $contexts[$contextKey][]=$r;
+   $queryPages[$queryKey]['query']??=$r['query'];
+   $url=$r['url'];
+   $queryPages[$queryKey]['pages'][$url]??=['url'=>$url,'clicks'=>0,'impressions'=>0,'weighted_position_sum'=>0,'observed_days'=>[]];
+   $p=&$queryPages[$queryKey]['pages'][$url];
+   $p['clicks']+=$r['clicks'];$p['impressions']+=$r['impressions'];
+   $p['weighted_position_sum']+=$r['position']*$r['impressions'];
+   $p['observed_days'][$r['date']]=true;unset($p);
+  }
+  $overlaps=[];$overlapQueries=[];
+  foreach($contexts as $rows){
+   if(count(array_unique(array_column($rows,'url')))<2)continue;
+   $overlaps[]=['query'=>$rows[0]['query'],'date'=>$rows[0]['date'],'device'=>$rows[0]['device'],'country'=>$rows[0]['country'],'pages'=>$rows];
+   $overlapQueries[Input::key($rows[0]['query'])]=true;
+  }
+  $summaries=[];
+  foreach($queryPages as $key=>$group){
+   if(count($group['pages'])<2)continue;
+   $pages=[];$total=0;
+   foreach($group['pages'] as $page){
+    $total+=$page['impressions'];
+    $pages[]=['url'=>$page['url'],'clicks'=>$page['clicks'],'impressions'=>$page['impressions'],
+     'weighted_average_position'=>$page['weighted_position_sum']/$page['impressions'],
+     'observed_days'=>count($page['observed_days'])];
+   }
+   usort($pages,static fn(array $a,array $b):int=>($b['impressions']<=>$a['impressions'])?:strcmp($a['url'],$b['url']));
+   foreach($pages as &$page)$page['impression_share_percent']=round($page['impressions']*100/$total,2);
+   unset($page);
+   $summaries[]=['query'=>$group['query'],'pages'=>$pages,'total_page_impressions'=>$total,
+    'same_context_overlap'=>isset($overlapQueries[$key])];
+  }
+  usort($summaries,static fn(array $a,array $b):int=>($b['total_page_impressions']<=>$a['total_page_impressions'])?:strcmp($a['query'],$b['query']));
+  return ['period'=>$g['period'],'overlaps'=>$overlaps,'query_page_summaries'=>$summaries,
+   'metrics'=>['overlap_contexts'=>count($overlaps),'queries_with_multiple_pages'=>count($summaries),
+    'queries_with_same_context_overlap'=>count($overlapQueries)],
+   'method'=>'Same query/date/device/country overlap plus descriptive cross-date URL aggregates from imported GSC rows; page impressions may represent multiple URLs per search; no ranking harm or canonical target inferred'];
+ }
+ public static function ga4(array $d):array {$period=Input::period($d);$currency=Input::text($d['currency']??null,3);if(!preg_match('/^[A-Z]{3}$/D',$currency))throw new \InvalidArgumentException('INVALID_CURRENCY');$seen=[];$out=[];$sessions=0;$converted=0;$conversionCoverage=true;$conversions=0;$revenue=0;
+  foreach(Input::rows($d['rows']??null,1000,true) as $r){$date=Input::date($r['date']??null);if($date<$period['start']||$date>$period['end'])throw new \InvalidArgumentException('ROW_OUTSIDE_PERIOD');$url=Input::url($r['url']??null);$channel=Input::text($r['channel']??null,80);$s=Input::integer($r['sessions']??null);$cs=array_key_exists('converted_sessions',$r)&&$r['converted_sessions']!==null?Input::integer($r['converted_sessions']):null;$cv=Input::integer($r['conversions']??null);$rv=Input::integer($r['revenue_cents']??null);if(($cs!==null&&$cs>$s)||($r['currency']??$currency)!==$currency)throw new \InvalidArgumentException('INCONSISTENT_GA4');$key=json_encode([$date,$url,$channel]);if(isset($seen[$key]))throw new \InvalidArgumentException('DUPLICATE_GA4_ROW');$seen[$key]=true;$out[]=['date'=>$date,'url'=>$url,'channel'=>$channel,'sessions'=>$s,'converted_sessions'=>$cs,'conversions'=>$cv,'revenue_cents'=>$rv];$sessions+=$s;if($cs===null)$conversionCoverage=false;else $converted+=$cs;$conversions+=$cv;$revenue+=$rv;}
+  return ['period'=>$period,'currency'=>$currency,'rows'=>$out,'metrics'=>['sessions'=>$sessions,'converted_sessions'=>$conversionCoverage?$converted:null,'conversions'=>$conversions,'conversion_rate'=>$conversionCoverage&&$sessions?$converted/$sessions:null,'revenue_cents'=>$revenue],'method'=>'Session conversion uses explicitly supplied converted_sessions; when unavailable it remains null and is not inferred from event conversions. Single currency, no exchange or cross-source attribution'];
+ }
+ public static function attribution(array $d):array {$period=Input::period($d);$model=$d['model']??'last_touch';if(!in_array($model,['first_touch','last_touch','linear'],true))throw new \InvalidArgumentException('INVALID_ATTRIBUTION_MODEL');$currency=Input::text($d['currency']??null,3);if(!preg_match('/^[A-Z]{3}$/D',$currency))throw new \InvalidArgumentException('INVALID_CURRENCY');$orders=[];$alloc=[];$total=0;
+  foreach(Input::rows($d['orders']??null,500,true) as $o){$id=Input::text($o['id']??null,100);if(isset($orders[$id]))throw new \InvalidArgumentException('DUPLICATE_ORDER');$orders[$id]=true;$when=Input::stamp($o['occurred_at']??null);if(substr($when,0,10)<$period['start']||substr($when,0,10)>$period['end'])throw new \InvalidArgumentException('ORDER_OUTSIDE_PERIOD');$cents=Input::integer($o['revenue_cents']??null);if(($o['currency']??$currency)!==$currency)throw new \InvalidArgumentException('MIXED_CURRENCY');$touches=[];$seen=[];
+   foreach(Input::rows($o['touchpoints']??null,50) as $t){$key=Input::text($t['id']??null,100);if(isset($seen[$key]))throw new \InvalidArgumentException('DUPLICATE_TOUCH');$seen[$key]=true;$at=Input::stamp($t['occurred_at']??null);if($at>$when)throw new \InvalidArgumentException('TOUCH_AFTER_ORDER');$touches[]=['id'=>$key,'occurred_at'=>$at,'url'=>Input::url($t['url']??null),'channel'=>Input::text($t['channel']??null,80)];}
+   usort($touches,static fn($a,$b)=>strcmp($a['occurred_at'],$b['occurred_at'])?:strcmp($a['id'],$b['id']));$selected=$model==='first_touch'?[$touches[0]]:($model==='last_touch'?[$touches[array_key_last($touches)]]:$touches);$base=intdiv($cents,count($selected));$remainder=$cents%count($selected);foreach($selected as $i=>$t){$credit=$base+($i<$remainder?1:0);$key=json_encode([$t['url'],$t['channel']]);$alloc[$key]??=['url'=>$t['url'],'channel'=>$t['channel'],'revenue_cents'=>0];$alloc[$key]['revenue_cents']+=$credit;}$total+=$cents;
+  }
+  if(array_sum(array_column($alloc,'revenue_cents'))!==$total)throw new \LogicException('ATTRIBUTION_CONSERVATION');return ['period'=>$period,'currency'=>$currency,'model'=>$model,'allocations'=>array_values($alloc),'metrics'=>['orders'=>count($orders),'revenue_cents'=>$total],'method'=>'Descriptive allocation of supplied touchpoints, not incremental/causal revenue; linear remainder assigned by timestamp/id order'];
+ }
+ public static function keywords(array $d):array {
+  $period=Input::period($d);$rows=Input::rows($d['rows']??null,300,true);$map=[];$tokens=[];
+  foreach($rows as $r){
+   $q=Input::text($r['keyword']??null);$key=Input::key($q);
+   if(isset($map[$key]))throw new \InvalidArgumentException('DUPLICATE_KEYWORD');
+   $volume=array_key_exists('volume',$r)&&$r['volume']!==null?Input::integer($r['volume']):null;
+   $difficulty=array_key_exists('difficulty',$r)&&$r['difficulty']!==null?Input::number($r['difficulty'],100):null;
+   $intent=$r['intent']??'unknown';if(!in_array($intent,['unknown','informational','commercial','transactional','navigational','local'],true))throw new \InvalidArgumentException('INVALID_INTENT');
+   $tokens[$key]=array_values(array_unique(preg_split('/[^\p{L}\p{N}]+/u',$key,-1,PREG_SPLIT_NO_EMPTY)));
+   $map[$key]=['keyword'=>$q,'volume'=>$volume,'difficulty'=>$difficulty,'intent'=>$intent,'cluster'=>null,'target_url'=>isset($r['target_url'])?Input::url($r['target_url']):null];
+  }
+  // Stable connected components of lexical similarity. These are lexical candidates,
+  // not proof of shared search intent or semantic equivalence.
+  ksort($map,SORT_STRING);$keys=array_keys($map);$n=count($keys);$parent=range(0,max(0,$n-1));
+  $root=static function(int $i)use(&$parent):int{while($parent[$i]!==$i){$parent[$i]=$parent[$parent[$i]];$i=$parent[$i];}return $i;};
+  for($i=0;$i<$n;$i++)for($j=$i+1;$j<$n;$j++){
+   $a=$tokens[$keys[$i]];$b=$tokens[$keys[$j]];$union=array_unique(array_merge($a,$b));
+   if($union&&count(array_intersect($a,$b))/count($union)>=0.5){$ri=$root($i);$rj=$root($j);if($ri!==$rj)$parent[$rj]=$ri;}
+  }
+  $groups=[];$clusterIds=[];
+  foreach($keys as $i=>$key){$r=$root($i);if(!isset($clusterIds[$r])){$clusterIds[$r]=count($groups);$groups[]=['id'=>$clusterIds[$r],'tokens'=>[],'keywords'=>[]];}
+   $id=$clusterIds[$r];$map[$key]['cluster']=$id;$groups[$id]['keywords'][]=$map[$key]['keyword'];$groups[$id]['tokens']=array_values(array_unique(array_merge($groups[$id]['tokens'],$tokens[$key])));
+  }
+  return ['period'=>$period,'keywords'=>array_values($map),'clusters'=>$groups,'metrics'=>['keywords'=>count($map),'clusters'=>count($groups)],'method'=>'Deterministic lexical Jaccard>=0.5 connected components; transitive lexical candidates, not verified semantic intent; imported volume/difficulty/intent only'];
+ }
+}

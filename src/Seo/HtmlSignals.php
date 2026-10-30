@@ -1,0 +1,223 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Seo;
+/** Offline, deterministic page-local signals. No remote link checking, indexing or ranking claims. */
+require_once __DIR__.'/RobotsMetaPolicy.php';
+require_once __DIR__.'/StructuredDataDiagnostics.php';
+require_once __DIR__.'/ContentEvidence.php';
+require_once __DIR__.'/HtmlTextEvidence.php';
+require_once __DIR__.'/InternationalSeoEvidence.php';
+require_once __DIR__.'/InternalLinkEvidence.php';
+require_once __DIR__.'/EntityEvidence.php';
+require_once __DIR__.'/TrustProvenanceEvidence.php';
+require_once __DIR__.'/AnswerStructureEvidence.php';
+require_once __DIR__.'/BrandConsistencyEvidence.php';
+final class HtmlSignals {
+ public static function inspect(string $html,string $url,?string $verifiedBrand=null,?string $effectiveUrl=null):array {
+  if(strlen($html)>2097152)throw new \InvalidArgumentException('HTML_TOO_LARGE');
+  if(!class_exists('DOMDocument'))throw new \RuntimeException('DOM_EXTENSION_REQUIRED');
+  $baseUrl=$effectiveUrl??$url;$base=parse_url($baseUrl);if(!is_array($base)||!isset($base['scheme'],$base['host'])||trim((string)$base['host'])===''||isset($base['user'])||isset($base['pass'])||!in_array(strtolower($base['scheme']),['https','http'],true))throw new \InvalidArgumentException('INVALID_BASE_URL');
+  $doc=new \DOMDocument();$old=libxml_use_internal_errors(true);
+  try{$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);}finally{libxml_clear_errors();libxml_use_internal_errors($old);}
+  $xp=new \DOMXPath($doc);$links=['internal'=>0,'external'=>0,'fragment'=>0,'non_http'=>0,'invalid'=>0];$origin=strtolower(rtrim($base['host'],'.'));
+  foreach($xp->query('//a[@href]') as $a){$href=trim($a->getAttribute('href'));
+   if($href===''||preg_match('/[\x00-\x1f\x7f]/',$href)){$links['invalid']++;continue;}
+   if($href[0]==='#'){$links['fragment']++;continue;}
+   if(preg_match('~^(mailto:|tel:|javascript:|data:)~i',$href)){$links['non_http']++;continue;}
+   if(str_starts_with($href,'//'))$href=$base['scheme'].':'.$href;
+   $parts=parse_url($href);if($parts===false){$links['invalid']++;continue;}
+   if(isset($parts['scheme'])&&!in_array(strtolower($parts['scheme']),['http','https'],true)){$links['non_http']++;continue;}
+   if(isset($parts['user'])||isset($parts['pass'])){$links['invalid']++;continue;}
+   if(isset($parts['scheme'])&&!isset($parts['host'])){$links['invalid']++;continue;}
+   if(isset($parts['host'])&&trim((string)$parts['host'])===''){$links['invalid']++;continue;}
+   $host=strtolower(rtrim($parts['host']??$origin,'.'));$links[$host===$origin?'internal':'external']++;
+  }
+  // Page-local internal linking evidence. Raw href counts are not a crawl graph:
+  // relative variants may point to the same URL, and targets are not fetched.
+  $internalLinking=['internal_links'=>0,'unique_raw_internal_hrefs'=>0,'repeated_raw_internal_hrefs'=>0,'internal_nofollow_links'=>0,'internal_empty_text_links'=>0,'internal_image_only_links'=>0,'internal_generic_anchor_links'=>0,'external_links'=>0,'status'=>'HTML_ONLY_TARGETS_NOT_CRAWLED'];
+  $internalHrefs=[];$genericAnchors=['click here','read more','learn more','here','more','подробнее','детальніше','читати далі'];
+  foreach($xp->query('//a[@href]') as $node){
+   $href=trim($node->getAttribute('href'));
+   if($href===''||preg_match('/[\x00-\x1f\x7f]/',$href)||$href[0]==='#'||preg_match('~^(mailto:|tel:|javascript:|data:)~i',$href))continue;
+   $candidate=str_starts_with($href,'//')?$base['scheme'].':'.$href:$href;
+   $parts=parse_url($candidate);
+   if($parts===false||isset($parts['user'],$parts['pass'])||(isset($parts['scheme'])&&!in_array(strtolower($parts['scheme']),['http','https'],true))||(isset($parts['scheme'])&&!isset($parts['host'])))continue;
+   if(isset($parts['host'])&&trim((string)$parts['host'])==='')continue;
+   $host=strtolower(rtrim((string)($parts['host']??$origin),'.'));
+   if($host!==$origin){$internalLinking['external_links']++;continue;}
+   $internalLinking['internal_links']++;$internalHrefs[$href]=true;
+   if(preg_match('/(?:^|\s)nofollow(?:$|\s)/i',$node->getAttribute('rel')))$internalLinking['internal_nofollow_links']++;
+   $label=trim(preg_replace('/\s+/u',' ',$node->textContent)??'');
+   if($label===''){
+    if($xp->query('.//img[@alt]',$node)->length>0)$internalLinking['internal_image_only_links']++;
+    else $internalLinking['internal_empty_text_links']++;
+   }elseif(in_array(function_exists('mb_strtolower')?mb_strtolower($label,'UTF-8'):strtolower($label),$genericAnchors,true))$internalLinking['internal_generic_anchor_links']++;
+  }
+  $internalLinking['unique_raw_internal_hrefs']=count($internalHrefs);
+  $internalLinking['repeated_raw_internal_hrefs']=$internalLinking['internal_links']-count($internalHrefs);
+  $linkEntries=[];foreach($xp->query('//a[@href]') as $node)$linkEntries[]=['href'=>$node->getAttribute('href'),'text'=>$node->textContent,'rel'=>$node->getAttribute('rel')];
+  $normalizedInternalLinks=InternalLinkEvidence::inspect($baseUrl,$linkEntries);
+  $scripts=$xp->query('//script[translate(@type,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="application/ld+json"]');$schema=['blocks'=>0,'valid_json'=>0,'invalid_json'=>0,'types'=>[]];
+  foreach($scripts as $node){$schema['blocks']++;$data=json_decode($node->textContent,true);if(json_last_error()!==JSON_ERROR_NONE||!is_array($data)){$schema['invalid_json']++;continue;}$schema['valid_json']++;self::collectTypes($data,$schema['types'],0);}
+  $schema['types']=array_values(array_unique($schema['types']));sort($schema['types']);
+  $jsonLdBlocks=[];foreach($scripts as $node)$jsonLdBlocks[]=$node->textContent;
+  $schemaDiagnostics=StructuredDataDiagnostics::inspect($jsonLdBlocks);
+  $entityEvidence=EntityEvidence::inspect($jsonLdBlocks);
+  $robots=RobotsMetaPolicy::fromDom($xp);
+  $robotsPolicy=RobotsMetaPolicy::inspect($robots);$noindex=$robotsPolicy['noindex'];
+  // Expanded, page-local audit. These observations do not claim live SERP or indexing status.
+  $headings=[];foreach(range(1,6) as $level){$nodes=$xp->query('//h'.$level);$headings['h'.$level]=$nodes->length;}
+  $meta=[];foreach($xp->query('//meta[@property or @name]') as $node){$key=strtolower(trim($node->getAttribute('property')?:$node->getAttribute('name')));if(in_array($key,['og:title','og:description','og:image','og:url','twitter:card','twitter:title','twitter:description','twitter:image','description','viewport'],true))$meta[$key]=trim($node->getAttribute('content'));}
+  $alternates=[];foreach($xp->query('//link[@hreflang]') as $node){$language=trim($node->getAttribute('hreflang'));$href=trim($node->getAttribute('href'));if($language!==''&&$href!=='')$alternates[]=['lang'=>$language,'href'=>$href];}
+  $canonical=[];foreach($xp->query('//link[@rel]') as $node){if(preg_match('/(?:^|\s)canonical(?:$|\s)/i',$node->getAttribute('rel')))$canonical[]=trim($node->getAttribute('href'));}
+  $images=['total'=>0,'missing_alt_attribute'=>0,'empty_alt'=>0,'lazy_loaded'=>0,'missing_dimensions'=>0];
+  foreach($xp->query('//img') as $img){$images['total']++;if(!$img->hasAttribute('alt'))$images['missing_alt_attribute']++;elseif(trim($img->getAttribute('alt'))==='')$images['empty_alt']++;if(strtolower($img->getAttribute('loading'))==='lazy')$images['lazy_loaded']++;if(!$img->hasAttribute('width')||!$img->hasAttribute('height'))$images['missing_dimensions']++;}
+  $sharedText=HtmlTextEvidence::fromDocument($doc);$joined=$sharedText['text'];$wordCount=$sharedText['word_count'];
+  // On-page diagnostics are observations, not universal ranking thresholds.
+  $titles=$xp->query('//head/title');$titleTexts=[];foreach($titles as $node)$titleTexts[]=trim($node->textContent);
+  $descriptions=[];foreach($xp->query('//meta[@name]') as $node){if(strtolower(trim($node->getAttribute('name')))==='description')$descriptions[]=trim($node->getAttribute('content'));}
+  $h1Texts=[];foreach($xp->query('//h1') as $node)$h1Texts[]=trim($node->textContent);
+  $onpage=['title_count'=>count($titleTexts),'title_text'=>$titleTexts[0]??null,'empty_title_count'=>count(array_filter($titleTexts,static fn($v)=>$v==='')),'meta_description_count'=>count($descriptions),'meta_description_text'=>$descriptions[0]??null,'empty_meta_description_count'=>count(array_filter($descriptions,static fn($v)=>$v==='')),'h1_count'=>count($h1Texts),'h1_texts'=>$h1Texts,'empty_h1_count'=>count(array_filter($h1Texts,static fn($v)=>$v==='')),'status'=>'HTML_ONLY_NOT_RANKING_VERIFIED'];
+  // Deterministic content-structure diagnostics. These are observations, not ranking verdicts.
+  $headingSequence=[];$headingSkips=[];$previousLevel=0;
+  foreach($xp->query('//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6]') as $node){
+   $level=(int)substr(strtolower($node->nodeName),1);
+   $headingSequence[]=['level'=>$level,'text'=>trim($node->textContent)];
+   if($previousLevel>0&&$level>$previousLevel+1)$headingSkips[]=['from'=>$previousLevel,'to'=>$level];
+   $previousLevel=$level;
+  }
+  $anchorSignals=['total'=>0,'empty_text'=>0,'image_only'=>0,'generic_text'=>0];
+  $genericLabels=['click here','read more','learn more','here','more','подробнее','детальніше','читати далі'];
+  foreach($xp->query('//a[@href]') as $node){
+   $anchorSignals['total']++;
+   $label=trim(preg_replace('/\s+/u',' ',$node->textContent)??'');
+   if($label===''){
+    if($xp->query('.//img[@alt]',$node)->length>0)$anchorSignals['image_only']++;
+    else $anchorSignals['empty_text']++;
+   }elseif(in_array(function_exists('mb_strtolower')?mb_strtolower($label,'UTF-8'):strtolower($label),$genericLabels,true))$anchorSignals['generic_text']++;
+  }
+  $contentStructure=['heading_sequence'=>$headingSequence,'heading_level_jumps'=>$headingSkips,'anchors'=>$anchorSignals,'status'=>'HTML_ONLY_OBSERVATION'];
+  $technical=['html_lang'=>trim($doc->documentElement?->getAttribute('lang')??''),'charset_meta_detected'=>$xp->query('//meta[@charset]')->length>0,'favicon_detected'=>$xp->query('//link[contains(translate(@rel,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"icon")]')->length>0,'forms'=>$xp->query('//form')->length,'iframes'=>$xp->query('//iframe')->length];
+  // Explicit HTML content formatting evidence (not the document language).
+  $formatting=['paragraphs'=>$xp->query('//main//p | //body//p[not(ancestor::main)]')->length,
+   'lists'=>$xp->query('//ul | //ol')->length,
+   'list_items'=>$xp->query('//li')->length,
+   'tables'=>$xp->query('//table')->length,
+   'emphasis_nodes'=>$xp->query('//strong | //em | //b | //i')->length,
+   'blockquote_nodes'=>$xp->query('//blockquote')->length];
+  $pagination=[];
+  foreach($xp->query('//head/link[@rel]') as $node){
+   $rel=strtolower(trim($node->getAttribute('rel')));
+   foreach(['prev','next'] as $direction){
+    if(preg_match('/(?:^|\s)'. $direction .'(?:$|\s)/',$rel))$pagination[$direction][]=trim($node->getAttribute('href'));
+   }
+  }
+  // Transport hints are restricted to URLs literally present in the supplied HTML.
+  // They do not prove that any remote resource can be fetched or rendered.
+  $transport=['http_resource_references'=>0,'https_resource_references'=>0,'protocol_relative_references'=>0,'mixed_content_candidates'=>0];
+  $securePage=strtolower((string)$base['scheme'])==='https';
+  foreach($xp->query('//*[@src or @href or @action or @poster]') as $node){
+   foreach(['src','href','action','poster'] as $attribute){
+    if(!$node->hasAttribute($attribute))continue;
+    $value=trim($node->getAttribute($attribute));
+    if(preg_match('~^http://~i',$value)){
+     $transport['http_resource_references']++;
+     if($securePage)$transport['mixed_content_candidates']++;
+    }elseif(preg_match('~^https://~i',$value))$transport['https_resource_references']++;
+    elseif(str_starts_with($value,'//'))$transport['protocol_relative_references']++;
+   }
+  }
+  $transport['status']='HTML_ONLY_NOT_BROWSER_VERIFIED';
+  // Static, HTML-only diagnostics: no claims about browser execution or live performance.
+  $resource=['scripts_external'=>0,'scripts_inline'=>0,'stylesheets_external'=>0,'inline_styles'=>0,'images_without_lazy_loading'=>0,'images_with_srcset'=>0,'external_scripts_without_integrity'=>0,'blank_target_links_without_noopener'=>0];
+  foreach($xp->query('//script') as $node){if(trim($node->getAttribute('src'))!==''){$resource['scripts_external']++;if(!$node->hasAttribute('integrity'))$resource['external_scripts_without_integrity']++;}elseif(trim($node->textContent)!=='')$resource['scripts_inline']++;}
+  foreach($xp->query('//link[@rel]') as $node){if(preg_match('/(?:^|\s)stylesheet(?:$|\s)/i',$node->getAttribute('rel'))&&trim($node->getAttribute('href'))!=='')$resource['stylesheets_external']++;}
+  $resource['inline_styles']=$xp->query('//style')->length;
+  foreach($xp->query('//img') as $node){if(strtolower(trim($node->getAttribute('loading')))!=='lazy')$resource['images_without_lazy_loading']++;if(trim($node->getAttribute('srcset'))!=='')$resource['images_with_srcset']++;}
+  foreach($xp->query('//a[@target]') as $node){if(strtolower(trim($node->getAttribute('target')))==='_blank'&&!preg_match('/(?:^|\s)noopener(?:$|\s)/i',$node->getAttribute('rel')))$resource['blank_target_links_without_noopener']++;}
+  $resource['status']='HTML_ONLY_NOT_LIVE_MEASURED';
+  // Bounded markup observations for factors that can be described from the
+  // supplied HTML. These are not browser, network, performance or compliance
+  // measurements; consumers must preserve this limitation.
+  $markup=['html_bytes'=>strlen($html),'script_external_count'=>0,'script_inline_count'=>0,
+   'head_blocking_script_count'=>0,'stylesheet_reference_count'=>0,'head_stylesheet_reference_count'=>0,
+   'third_party_script_count'=>0,'resource_reference_count'=>0,'generic_image_filename_count'=>0,
+   'legacy_image_format_count'=>0,'webp_src_count'=>0,'avif_src_count'=>0,'modern_picture_type_count'=>0,'breadcrumb_markup_count'=>0,'navigation_count'=>$xp->query('//nav')->length,
+   'contact_link_count'=>0,'privacy_link_count'=>0,'terms_link_count'=>0,
+   'form_count'=>$xp->query('//form')->length,'form_control_count'=>0,'required_control_count'=>0,
+   'unlabelled_control_count'=>0,'unnamed_interactive_count'=>0,'insecure_form_action_count'=>0,
+   'password_form_without_post_count'=>0,'search_control_count'=>0,'filter_control_count'=>0,'cta_candidate_count'=>0,
+   'viewport_meta_count'=>$xp->query('//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="viewport"]')->length];
+  $genericImageNames=['image','img','photo','picture','banner','download','untitled'];
+  foreach($xp->query('//img[@src]') as $node){
+   $src=trim($node->getAttribute('src'));if($src!=='')$markup['resource_reference_count']++;
+   $path=parse_url($src,PHP_URL_PATH);$baseName=is_string($path)?strtolower(pathinfo($path,PATHINFO_FILENAME)):'';
+   if($baseName!==''&&(in_array($baseName,$genericImageNames,true)||preg_match('/^(?:img|image|photo)[-_]?\d+$/',$baseName)||preg_match('/^[a-f0-9]{16,}$/',$baseName)))$markup['generic_image_filename_count']++;
+   if(is_string($path)&&preg_match('/\.webp$/i',$path))$markup['webp_src_count']++;
+   if(is_string($path)&&preg_match('/\.avif$/i',$path))$markup['avif_src_count']++;
+   if(is_string($path)&&preg_match('/\.(?:bmp|tiff?)$/i',$path))$markup['legacy_image_format_count']++;
+  }
+  foreach($xp->query('//picture/source[@type]') as $node)if(in_array(strtolower(trim($node->getAttribute('type'))),['image/webp','image/avif'],true))$markup['modern_picture_type_count']++;
+  foreach($xp->query('//script') as $node){
+   $src=trim($node->getAttribute('src'));
+   if(str_starts_with(strtolower(trim($node->getAttribute('type'))),'application/ld+json'))continue;
+   if($src===''){$markup['script_inline_count']++;continue;}
+   $markup['script_external_count']++;$markup['resource_reference_count']++;
+   if($xp->query('ancestor::head',$node)->length>0&&!$node->hasAttribute('async')&&!$node->hasAttribute('defer')&&strtolower(trim($node->getAttribute('type')))!=='module')$markup['head_blocking_script_count']++;
+   $candidate=str_starts_with($src,'//')?$base['scheme'].':'.$src:$src;$resourceParts=parse_url($candidate);
+   if(is_array($resourceParts)&&isset($resourceParts['host'])&&strtolower(rtrim((string)$resourceParts['host'],'.'))!==$origin)$markup['third_party_script_count']++;
+  }
+  foreach($xp->query('//link[@href]') as $node){
+   $rel=strtolower(trim($node->getAttribute('rel')));$href=trim($node->getAttribute('href'));
+   if(preg_match('/(?:^|\s)(?:stylesheet|preload|modulepreload|icon)(?:$|\s)/',$rel)&&$href!=='')$markup['resource_reference_count']++;
+   if(preg_match('/(?:^|\s)stylesheet(?:$|\s)/',$rel)&&$href!==''){
+    $markup['stylesheet_reference_count']++;
+    if($xp->query('ancestor::head',$node)->length>0&&strtolower(trim($node->getAttribute('media')))!=='print'&&!$node->hasAttribute('disabled'))$markup['head_stylesheet_reference_count']++;
+   }
+  }
+  foreach($xp->query('//iframe[@src]|//video[@src]|//audio[@src]|//source[@src]') as $node)if(trim($node->getAttribute('src'))!=='')$markup['resource_reference_count']++;
+  $markup['breadcrumb_markup_count']=$xp->query('//nav[contains(translate(@aria-label,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"breadcrumb")] | //*[@typeof and contains(translate(@typeof,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"breadcrumblist")]')->length;
+  $markup['breadcrumb_markup_count']+=count(array_filter($schema['types'],static fn(string $type):bool=>strcasecmp($type,'BreadcrumbList')===0));
+  foreach($xp->query('//a[@href]') as $node){
+   $href=strtolower(trim($node->getAttribute('href')));$label=function_exists('mb_strtolower')?mb_strtolower(trim($node->textContent),'UTF-8'):strtolower(trim($node->textContent));
+   if(str_starts_with($href,'mailto:')||str_starts_with($href,'tel:')||preg_match('~(?:^|/)contacts?(?:/|$|[?#])~',$href)||str_contains($label,'contact')||str_contains($label,'контакт'))$markup['contact_link_count']++;
+   if(str_contains($href,'privacy')||str_contains($label,'privacy')||str_contains($label,'конфиденциаль')||str_contains($label,'конфіденц'))$markup['privacy_link_count']++;
+   if(str_contains($href,'terms')||str_contains($label,'terms')||str_contains($label,'условия')||str_contains($label,'умови'))$markup['terms_link_count']++;
+  }
+  $knownLabels=[];foreach($xp->query('//label[@for]') as $node)if(trim($node->textContent)!=='')$knownLabels[$node->getAttribute('for')]=true;
+  foreach($xp->query('//input|//textarea|//select') as $node){
+   $type=strtolower($node->getAttribute('type'));if($node->nodeName==='input'&&in_array($type,['hidden','submit','reset','button','image'],true))continue;
+   $markup['form_control_count']++;if($node->hasAttribute('required')||strtolower($node->getAttribute('aria-required'))==='true')$markup['required_control_count']++;
+   $wrap=$xp->query('ancestor::label[normalize-space(.)!=""]',$node)->length>0;$id=$node->getAttribute('id');
+   $labelledBy=trim($node->getAttribute('aria-labelledby'));$ariaReference=false;
+   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&trim($label->textContent)!==''){$ariaReference=true;break;}}
+   if(!$wrap&&!$ariaReference&&trim($node->getAttribute('aria-label'))===''&&!($id!==''&&isset($knownLabels[$id])))$markup['unlabelled_control_count']++;
+  }
+  foreach($xp->query('//form') as $node){
+   if(strtolower((string)$base['scheme'])==='https'&&preg_match('~^http://~i',trim($node->getAttribute('action'))))$markup['insecure_form_action_count']++;
+   if($xp->query('.//input[translate(@type,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="password"]',$node)->length&&strtolower($node->getAttribute('method'))!=='post')$markup['password_form_without_post_count']++;
+  }
+  foreach($xp->query('//a[@href]|//button') as $node){
+   $labelledBy=trim($node->getAttribute('aria-labelledby'));$ariaReference=false;
+   if($labelledBy!=='')foreach(preg_split('/\s+/',$labelledBy) as $reference){$label=$doc->getElementById($reference);if($label&&trim($label->textContent)!==''){$ariaReference=true;break;}}
+   $name=trim($node->textContent)!==''||trim($node->getAttribute('aria-label'))!==''||$ariaReference||trim($node->getAttribute('title'))!==''||$xp->query('.//img[normalize-space(@alt)!=""]',$node)->length>0;
+   if(!$name)$markup['unnamed_interactive_count']++;
+  }
+  $searchPattern='~(?:^|[\\s_-])(?:search|find|query|поиск|знайти|пошук)(?:$|[\\s_-])~iu';
+  $filterPattern='~(?:filter|category|price|sort|фильтр|категор|ціна|цена|сорт)(?:$|[\\s_-])~iu';
+  foreach($xp->query('//input|//textarea|//select|//button') as $node){
+   $type=strtolower(trim($node->getAttribute('type')));
+   $labelText=trim($node->textContent.' '.$node->getAttribute('name').' '.$node->getAttribute('id').' '.$node->getAttribute('placeholder').' '.$node->getAttribute('aria-label'));
+   if($type==='search'||preg_match($searchPattern,$labelText))$markup['search_control_count']++;
+   if($node->nodeName==='select'&&preg_match($filterPattern,$labelText))$markup['filter_control_count']++;
+  }
+  $ctaPattern='~(?:\\b(?:start|get started|book|contact|buy|purchase|checkout|subscribe|request|quote|analyze|analyse|run analysis|add to cart|sign up|send request|submit)\\b|начать|почати|купить|купити|заказать|замовити|заявк|аналіз|анализ|проаналіз|проанализ|связаться|зв.?язатися)~iu';
+  foreach($xp->query('//a[@href]|//button|//input[translate(@type,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="submit"]') as $node){
+   $label=trim(preg_replace('/\\s+/u',' ',$node->textContent.' '.$node->getAttribute('aria-label').' '.$node->getAttribute('value'))??'');
+   if($label!==''&&preg_match($ctaPattern,$label))$markup['cta_candidate_count']++;
+  }
+  $markup['source']='SUPPLIED_HTML_MARKUP_ONLY';
+  return ['url'=>$url,'source'=>'HTML_ONLY','links'=>$links,'internal_linking'=>$internalLinking,'normalized_internal_link_evidence'=>$normalizedInternalLinks,'structured_data'=>$schema,'structured_data_diagnostics'=>$schemaDiagnostics,'entity_evidence'=>$entityEvidence,'trust_provenance_evidence'=>TrustProvenanceEvidence::inspect($xp),'answer_structure_evidence'=>AnswerStructureEvidence::inspect($xp),'brand_consistency_evidence'=>BrandConsistencyEvidence::inspect($verifiedBrand,['html_title'=>$onpage['title_text']??null,'og_title'=>$meta['og:title']??null,'twitter_title'=>$meta['twitter:title']??null]),'robots_meta'=>$robots,'headings'=>$headings,'metadata'=>$meta,'hreflang'=>$alternates,'canonical_links'=>$canonical,'international_seo_evidence'=>InternationalSeoEvidence::inspect($url,$canonical,$alternates),'images'=>$images,'resource_hints'=>$resource,'markup_observations'=>$markup,'on_page'=>$onpage,'content_structure'=>$contentStructure,'content_evidence'=>ContentEvidence::inspect($joined,$headingSequence,$sharedText['sentence_text']),'content'=>['visible_word_count_estimate'=>$wordCount,'text_method'=>$sharedText['method'],'text_scope'=>$sharedText['scope'],'text_sha256'=>$sharedText['sha256'],'ambiguous_main'=>$sharedText['ambiguous_main'],'limitation'=>$sharedText['limitation']],'technical'=>$technical,'content_formatting'=>$formatting,'pagination_links'=>$pagination,'transport_hints'=>$transport,'noindex_meta_detected'=>$noindex,'nofollow_meta_detected'=>$robotsPolicy['nofollow'],'robots_directives'=>$robotsPolicy['directives'],'indexability_status'=>'NOT_VERIFIED','broken_links_status'=>'NOT_CHECKED','sitemap_status'=>'NOT_CHECKED'];
+ }
+ private static function collectTypes(array $data,array &$types,int $depth):void {if($depth>12)return;if(isset($data['@type'])){foreach((array)$data['@type'] as $type)if(is_string($type)&&strlen($type)<=120)$types[]=$type;}foreach($data as $value)if(is_array($value)){if(array_is_list($value)){foreach($value as $entry)if(is_array($entry))self::collectTypes($entry,$types,$depth+1);}else self::collectTypes($value,$types,$depth+1);}}
+}

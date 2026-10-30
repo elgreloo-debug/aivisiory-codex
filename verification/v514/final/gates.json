@@ -1,0 +1,58 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 0,
+    "seconds": 26.547
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/offline_gate_v453.py"
+    ],
+    "exit_code": 0,
+    "seconds": 8.907
+  },
+  {
+    "command": [
+      "php",
+      "scripts/mysql_only_gate_v176.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.029
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/integration_gate_v453.py"
+    ],
+    "exit_code": 0,
+    "seconds": 46.143
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/factor_persistence_v513.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.783
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/schema_audit_v513.php"
+    ],
+    "exit_code": 0,
+    "seconds": 5.898
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/migration_recovery_v513.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.233
+  }
+]

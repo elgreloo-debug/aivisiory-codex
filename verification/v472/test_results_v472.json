@@ -1,0 +1,118 @@
+{
+  "version": "v472",
+  "status": "NOT_READY",
+  "production_ready": false,
+  "php_full_suite": {
+    "PASS": 388,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0
+  },
+  "offline_gate": {
+    "status": "PASS",
+    "suite_count": 22,
+    "passed": 22,
+    "failed": 0,
+    "blocked": 0,
+    "lint_source_public_files": 276,
+    "lint_errors": 0
+  },
+  "standalone_markup_regression": "PASS; 10 assertions",
+  "redirect_capture_regression": "PASS",
+  "services": {
+    "services": 35,
+    "pipeline_validated": 35,
+    "positive_pass": 35,
+    "positive_uncovered": 0,
+    "positive_failed": 0,
+    "positive_blocked_env": 0,
+    "negative_pass": 35,
+    "negative_failed": 0,
+    "oversize_pass": 35,
+    "oversize_failed": 0
+  },
+  "service_e2e_certified": 0,
+  "factors": {
+    "rows": 349,
+    "unique_ids": 349,
+    "individual_e2e_certified": 0,
+    "blocked": 349
+  },
+  "public_http_routes": {
+    "PASS": 75,
+    "FAIL": 0,
+    "ENV_BLOCKED": 3
+  },
+  "migrations_static": {
+    "status": "PASS",
+    "migration_count": 35,
+    "sql_statement_count": 63,
+    "created_tables": 59,
+    "foreign_key_references": 56,
+    "version_gaps": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "issues": [],
+    "database_execution": "NOT_TESTED"
+  },
+  "environment": {
+    "php": "PHP 8.3.6 (cli) (built: Jul 16 2026 18:30:41) (NTS)",
+    "php_extensions": {
+      "dom": true,
+      "mbstring": true,
+      "pdo_mysql": true
+    },
+    "mysql_client": "/usr/bin/mysql  Ver 8.0.46-0ubuntu0.24.04.3 for Linux on x86_64 ((Ubuntu))",
+    "mysql_server_tcp_accepting": false,
+    "apache_binary": "Server version: Apache/2.4.58 (Ubuntu)",
+    "browser": "BLOCKED",
+    "docker_daemon": "BLOCKED_DOCKER_API_PERMISSION"
+  },
+  "hard_blocks": [
+    "Oracle MySQL daemon cannot create Unix sockets under sandbox policy; no real DB connection/migrations/SQL flows.",
+    "Apache runtime config/MPM unavailable; local Chrome/Chromium are absent and remote cloud browser cannot reach the sandbox loopback server.",
+    "All factor E2E certification remains 0/349; service client browser+database E2E remains blocked.",
+    "Approved V8.13 prototype is present, but visual browser comparison was not run.",
+    "Live provider and payment integrations deferred by owner."
+  ],
+  "php_full_lint": {
+    "files_checked": 703,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "package_secret_scan": {
+    "status": "NO_HIGH_CONFIDENCE_MATCHES",
+    "secret_named_paths": 0,
+    "pattern_matches": 0,
+    "limitation": "High-confidence literal patterns only; not an independent security review."
+  },
+  "wallet_local_regressions": {
+    "topup_unit_checks": 37,
+    "topup_status": "PASS",
+    "ledger_reconciliation": "PASS",
+    "scope": "Unit/local checks; no MySQL transaction or concurrency acceptance."
+  },
+  "migration_gap_analysis": {
+    "missing_versions": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "runner_requires_contiguous_numbering": false,
+    "origin_determined": false,
+    "placeholders_created": false,
+    "database_plan": "Static only; no MySQL execution."
+  },
+  "approved_design_prototype": {
+    "present": true,
+    "path": "docs/design/AIVisiory_PUBLIC_SITE_DESIGN_PROTOTYPE_v8_13.html",
+    "visual_comparison": "NOT_RUN_BROWSER_BLOCKED"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "version": "v462",
+  "date": "2026-10-28",
+  "status": "NOT_READY_FOR_CLIENTS_OR_PRODUCTION",
+  "objective": "Push factor acceptance as far as this environment supports; no factor is certified without full end-to-end proof.",
+  "inventory": {
+    "canonical_factors": 349,
+    "services": 35
+  },
+  "factor_certification": {
+    "required": 349,
+    "fully_certified": 0,
+    "fixture_observed_or_reviewed": 35,
+    "not_measured_in_any_local_fixture": 314,
+    "report_contract_valid_all_scenarios": true,
+    "matrix": "FACTOR_349_END_TO_END_CERTIFICATION_v462.csv",
+    "fixture_matrix": "FACTOR_349_FIXTURE_PROBE_MATRIX.csv",
+    "scenario_counts": {
+      "html_rich": {
+        "OBSERVED": 23,
+        "NEEDS_REVIEW": 2,
+        "NOT_MEASURED": 324
+      },
+      "html_issues": {
+        "OBSERVED": 7,
+        "NEEDS_REVIEW": 10,
+        "NOT_MEASURED": 332
+      },
+      "html_http_capture": {
+        "OBSERVED": 11,
+        "NEEDS_REVIEW": 13,
+        "NOT_MEASURED": 325
+      },
+      "project_scoped_local": {
+        "OBSERVED": 23,
+        "NEEDS_REVIEW": 5,
+        "NOT_MEASURED": 321
+      }
+    },
+    "scope": "Local synthetic HTML, a synthetic HTTP_CAPTURE, supplied keyword/text snapshots and in-memory project scope; no external traffic or MySQL writes."
+  },
+  "confirmed_fix": {
+    "file": "src/Seo/StoredFactorCoverage.php",
+    "issue": "Customer coverage API rejected the real category labels (for example A Technical SEO) because it required single-letter category keys; factor coverage therefore returned null and the UI hid it.",
+    "change": "Accept canonical letter-prefixed category labels, validate all 16 unique categories, and include validated per-factor rows for client rendering."
+  },
+  "client_surface_change": {
+    "file": "public/seo_action_workspace.php",
+    "change": "Added one expandable 349-factor catalog with search and status filtering; renders source, evidence, recommendation, limitation through textContent.",
+    "status": "PHP/CSP/static contract covered; browser visual and signed-in HTTP still BLOCKED."
+  },
+  "tests": {
+    "php_regression": {
+      "PASS": 385
+    },
+    "php_files_linted": 700,
+    "php_lint_errors": 0,
+    "new_factor_detail_test": "PASS: 349 factor payload rows and count consistency",
+    "csp_regression": "PASS",
+    "fixture_probe": "PASS: all 349 rows validated across 4 local synthetic scenarios"
+  },
+  "environment_gates": {
+    "mysql": "BLOCKED: MySQL 8.0.46 server cannot start under sandbox socket/group restrictions; Docker absent. No MariaDB/SQLite substitution.",
+    "apache": "BLOCKED: sandbox denies required group change for www-data runtime.",
+    "browser": "BLOCKED: no Chromium/Playwright/Selenium runtime available.",
+    "networked_integrations": "NOT_CALLED: user-required separate approval and configured account credentials unavailable."
+  },
+  "known_remaining": [
+    "All 349 factors remain BLOCKED for full certification; 314 have no measurement in the local fixture set.",
+    "No authenticated tenant HTTP path, database save/read, billing/cost, customer browser render, or persisted recheck was executed for any factor.",
+    "Independent or authorized source verification is absent for provider-dependent and external-data factors.",
+    "The new client list has not been visually/browser-tested in this sandbox.",
+    "Production launch remains blocked pending MySQL-backed integration, browser E2E, finance/security gates, and customer validation."
+  ],
+  "production_readiness": "NOT READY. Fixture measurements and passing standalone PHP tests do not constitute customer-ready factor certification."
+}

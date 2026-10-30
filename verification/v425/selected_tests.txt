@@ -1,0 +1,27 @@
+== tests/test_international_factor_integrity_v425.php
+PASS international factor integrity v425
+== tests/test_factor_evidence_boundary_v418.php
+PASS factor evidence boundary v418
+== tests/test_factor_evidence_v309.php
+PASS factor evidence v309
+== tests/test_factor_measurements_v411.php
+PASS factor measurement evidence v411
+== tests/test_release_gates_v423.php
+{
+    "passed": 20,
+    "failed": 0,
+    "total": 20,
+    "php_extensions": {
+        "dom": false,
+        "mbstring": false,
+        "pdo_mysql": false
+    },
+    "database_integration": "NOT_TESTED",
+    "browser_integration": "NOT_TESTED",
+    "external_api_integration": "NOT_TESTED",
+    "pdf_export_integration": "NOT_TESTED"
+}
+== tests/test_factor_matrix_integrity_v410.php
+PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410
+== tests/test_factor_cross_analyzer_v415.php
+PASS factor cross analyzer v415

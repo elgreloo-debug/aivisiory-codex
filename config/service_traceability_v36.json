@@ -1,0 +1,1221 @@
+[
+  {
+    "service_id": "page_seo",
+    "name_ru": "SEO-анализ страницы",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "page_report",
+    "data_sources": [
+      "local",
+      "providers"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "technical_seo",
+    "name_ru": "Технический SEO",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "technical_findings",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "metadata",
+    "name_ru": "Мета-теги и сниппеты",
+    "public_url": "/{lang}/features/meta-tags",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "metadata_findings",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "content",
+    "name_ru": "Анализ контента",
+    "public_url": "/{lang}/features/content-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "content_findings",
+    "data_sources": [
+      "local",
+      "ai"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "keyword_recommendations",
+    "name_ru": "Рекомендации по ключевым словам",
+    "public_url": "/{lang}/features/keyword-research",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url",
+      "topic"
+    ],
+    "output_schema": "keyword_suggestions",
+    "data_sources": [
+      "gsc",
+      "dataforseo",
+      "ai"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "gsc_queries",
+    "name_ru": "Текущие запросы Google",
+    "public_url": "/{lang}/features/google-search-console",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url",
+      "oauth"
+    ],
+    "output_schema": "gsc_query_metrics",
+    "data_sources": [
+      "gsc"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "rank_tracking",
+    "name_ru": "Проверка позиций",
+    "public_url": "/{lang}/features/keyword-rank-tracking",
+    "customer_section": "/dashboard/keywords",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "keyword",
+      "location"
+    ],
+    "output_schema": "rank_observations",
+    "data_sources": [
+      "dataforseo"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "competitor_analysis",
+    "name_ru": "Анализ конкурентов",
+    "public_url": "/{lang}/features/competitor-analysis",
+    "customer_section": "/dashboard/competitors",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url",
+      "competitor_urls"
+    ],
+    "output_schema": "competitor_comparison",
+    "data_sources": [
+      "local",
+      "providers"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "content_gaps",
+    "name_ru": "Контентные пробелы",
+    "public_url": "/{lang}/features/content-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url",
+      "competitors"
+    ],
+    "output_schema": "gap_findings",
+    "data_sources": [
+      "local",
+      "ai"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "search_intent",
+    "name_ru": "Поисковое намерение",
+    "public_url": "/{lang}/features/content-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url",
+      "query"
+    ],
+    "output_schema": "intent_assessment",
+    "data_sources": [
+      "ai"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "ai_page_analysis",
+    "name_ru": "AI-анализ страницы",
+    "public_url": "/{lang}/features/ai-seo-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "ai_recommendations",
+    "data_sources": [
+      "ai"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "geo_readiness",
+    "name_ru": "AI Visibility / GEO",
+    "public_url": "/{lang}/features/ai-visibility",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "readiness_report",
+    "data_sources": [
+      "local",
+      "ai"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "ai_mentions",
+    "name_ru": "Мониторинг AI-упоминаний",
+    "public_url": "/{lang}/features/ai-visibility",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "entity",
+      "prompts"
+    ],
+    "output_schema": "mention_evidence",
+    "data_sources": [
+      "provider"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "pagespeed",
+    "name_ru": "PageSpeed / CWV",
+    "public_url": "/{lang}/features/pagespeed",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "performance_metrics",
+    "data_sources": [
+      "pagespeed"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "mobile",
+    "name_ru": "Мобильная оптимизация",
+    "public_url": "/{lang}/features/pagespeed",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "mobile_findings",
+    "data_sources": [
+      "pagespeed",
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "schema",
+    "name_ru": "Schema.org",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "structured_data_findings",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "images",
+    "name_ru": "Изображения",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "image_findings",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "internal_links",
+    "name_ru": "Внутренние ссылки",
+    "public_url": "/{lang}/features/internal-linking",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "internal_link_findings",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "broken_links",
+    "name_ru": "Битые ссылки и редиректы",
+    "public_url": "/{lang}/features/internal-linking",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "link_health",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "indexability",
+    "name_ru": "Индексируемость",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "indexability_signals",
+    "data_sources": [
+      "local",
+      "gsc"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "robots_sitemap",
+    "name_ru": "Robots и Sitemap",
+    "public_url": "/{lang}/features/technical-seo",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url"
+    ],
+    "output_schema": "crawl_configuration",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "backlinks",
+    "name_ru": "Backlinks",
+    "public_url": "/{lang}/features/backlink-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "domain_or_url"
+    ],
+    "output_schema": "backlink_summary",
+    "data_sources": [
+      "provider"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "gsc",
+    "name_ru": "Google Search Console",
+    "public_url": "/{lang}/features/google-search-console",
+    "customer_section": "/dashboard/integrations/google",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "oauth_property"
+    ],
+    "output_schema": "gsc_metrics",
+    "data_sources": [
+      "gsc"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "ga4",
+    "name_ru": "Google Analytics 4",
+    "public_url": "/{lang}/features/google-analytics",
+    "customer_section": "/dashboard/integrations/google",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "oauth_property"
+    ],
+    "output_schema": "ga4_metrics",
+    "data_sources": [
+      "ga4"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "ctr_opportunities",
+    "name_ru": "Возможности CTR",
+    "public_url": "/{lang}/features/google-search-console",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "gsc_metrics"
+    ],
+    "output_schema": "opportunities",
+    "data_sources": [
+      "gsc",
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "ranking_opportunities",
+    "name_ru": "Возможности позиций",
+    "public_url": "/{lang}/features/keyword-rank-tracking",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "gsc_metrics"
+    ],
+    "output_schema": "opportunities",
+    "data_sources": [
+      "gsc",
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "conversion_opportunities",
+    "name_ru": "Трафик без результата",
+    "public_url": "/{lang}/features/google-analytics",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "gsc",
+      "ga4"
+    ],
+    "output_schema": "opportunities",
+    "data_sources": [
+      "gsc",
+      "ga4",
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "decline_detection",
+    "name_ru": "Обнаружение падений",
+    "public_url": "/{lang}/features/google-search-console",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "history"
+    ],
+    "output_schema": "alerts",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "growth_opportunities",
+    "name_ru": "Новые возможности роста",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "history",
+      "keywords"
+    ],
+    "output_schema": "opportunities",
+    "data_sources": [
+      "local",
+      "providers"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "action_plan",
+    "name_ru": "План рекомендаций",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/recommendations",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "findings"
+    ],
+    "output_schema": "prioritized_actions",
+    "data_sources": [
+      "local",
+      "ai"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "fix_verification",
+    "name_ru": "Проверка исправлений",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/pages",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "url",
+      "baseline"
+    ],
+    "output_schema": "verified_fixes",
+    "data_sources": [
+      "local",
+      "providers"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "post_fix_impact",
+    "name_ru": "Результаты оптимизации",
+    "public_url": "/{lang}/features/google-analytics",
+    "customer_section": "/dashboard/reports",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "baseline",
+      "gsc",
+      "ga4"
+    ],
+    "output_schema": "impact_comparison",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "history",
+    "name_ru": "История анализов",
+    "public_url": "/{lang}/features/seo-page-analysis",
+    "customer_section": "/dashboard/history",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "project"
+    ],
+    "output_schema": "analysis_history",
+    "data_sources": [
+      "local"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "monitoring",
+    "name_ru": "Мониторинг и уведомления",
+    "public_url": "/{lang}/features/seo-monitoring",
+    "customer_section": "/dashboard/monitoring",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "rules"
+    ],
+    "output_schema": "notifications",
+    "data_sources": [
+      "local",
+      "smtp"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  },
+  {
+    "service_id": "reports",
+    "name_ru": "Отчёты и PDF",
+    "public_url": "/{lang}/features/seo-reports",
+    "customer_section": "/dashboard/reports",
+    "admin_section": "/admin/services",
+    "input_fields": [
+      "report_id"
+    ],
+    "output_schema": "pdf_report",
+    "data_sources": [
+      "php"
+    ],
+    "quote_policy": "quote_required_if_paid",
+    "result_status": "PLANNED",
+    "evidence_requirements": [
+      "source",
+      "observed_at",
+      "scope",
+      "freshness",
+      "evidence_type"
+    ],
+    "cost_fields": [
+      "provider",
+      "model",
+      "usage_units",
+      "provider_cost_usd",
+      "internal_cost_usd",
+      "quoted_price_usd",
+      "settled_charge_usd",
+      "margin_usd"
+    ],
+    "verification": "NOT_IMPLEMENTED"
+  }
+]

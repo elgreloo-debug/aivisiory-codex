@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: multiworker conservation failed [{"success":1041,"unresolved":0},{"success":1031,"unresolved":0},{"success":1040,"unresolved":0},{"success":1005,"unresolved":0}] in /var/www/html/tests/integration/queue_soak_v517.php:15
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/integration/queue_soak_v517.php on line 15

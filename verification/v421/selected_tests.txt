@@ -1,0 +1,23 @@
+=== tests/test_factor_presence_v421.php
+PASS factor presence v421 (9 cases)
+=== tests/test_factor_cross_analyzer_v415.php
+PASS factor cross analyzer v415
+=== tests/test_factor_integrity_v414.php
+PASS factor integrity v414
+=== tests/test_factor_measurements_v411.php
+PASS factor measurement evidence v411
+=== tests/test_wallet_event_shapes_v420.php
+PASS wallet ledger malformed event shape cases: 7
+=== tests/test_wallet_adversarial_v418.php
+PASS adversarial wallet audit v418
+=== tests/test_systematic_35_349_v402.php
+{
+    "services_checked": 35,
+    "services_pass": 35,
+    "services_failed": [],
+    "factors_checked": 349,
+    "unmeasured_without_evidence": 349,
+    "certified_without_evidence": 0
+}
+=== tests/test_factor_matrix_integrity_v410.php
+PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410

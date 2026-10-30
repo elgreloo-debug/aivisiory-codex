@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/var/www/html/tests/integration/service_workflow_v278.py", line 270, in <module>
+    status,body,_=request(a,'/api/local-reports',spayload,True);saved_service=json.loads(body);check('service execution persisted '+service,status==201 and saved_service['saved']['result']['status']=='PARTIAL');service_id=saved_service['report_id'];runs[service]=service_id
+                                                                                               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/www/html/tests/integration/service_workflow_v278.py", line 28, in check
+    if not ok:raise AssertionError(name)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: service execution persisted keyword_recommendations

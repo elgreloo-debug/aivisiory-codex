@@ -1,0 +1,25 @@
+{
+    "scope": "1200 local jobs,4 competing batch workers; bounded multiwave test, not production SLA certification",
+    "jobs": 1200,
+    "workers": [
+        {
+            "success": 302,
+            "unresolved": 0
+        },
+        {
+            "success": 298,
+            "unresolved": 0
+        },
+        {
+            "success": 299,
+            "unresolved": 0
+        },
+        {
+            "success": 301,
+            "unresolved": 0
+        }
+    ],
+    "seconds": 17.67610216140747,
+    "persisted_results": 1200,
+    "cancel_claim_winners": 1
+}

@@ -1,0 +1,9 @@
+{
+  "version": "recommendation-contract-v511-static",
+  "status": "SOURCE_CONTRACT_CANDIDATE_NOT_ACCEPTED",
+  "required": ["recommendation_id", "service", "priority", "problem", "recommended_fix", "evidence", "data_source", "analysis_version", "verification_method", "current_status", "created_at", "updated_at"],
+  "optional": ["business_impact", "estimated_effort", "confidence", "priority_inputs.dependencies", "priority_inputs.estimated_cost", "cost_basis", "implementation_steps", "suggested_code_or_content"],
+  "interpretation": {"business_impact": "Estimate only; never promised uplift", "confidence": "Must reflect source quality, sample scope, freshness and limitations", "dependencies": "Explicit prerequisite data or approval", "cost": "Must use versioned assumption/source and disclose uncertainty", "verification_method": "A measurable recheck tied to comparable evidence", "current_status": "Workflow state; not evidence of result"},
+  "missing_fields": "Absent producer fields remain absent or NOT_ASSESSED; do not fabricate estimates",
+  "acceptance": "NOT_RUN"
+}

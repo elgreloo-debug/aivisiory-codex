@@ -1,0 +1,66 @@
+{
+  "scope": "selected offline tests only",
+  "tests": {
+    "tests/test_offline_security_recommendations_v445.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS v445 recommendations and ACL source contracts: 38 assertions",
+      "stderr": ""
+    },
+    "tests/seo_worker_preflight_v161.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS: worker refuses to claim jobs when PHP extensions are missing",
+      "stderr": ""
+    },
+    "tests/mysql_integration_smoke_contract_v177.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS MySQL-only integration smoke contract and safe missing-credentials gate",
+      "stderr": ""
+    },
+    "tests/test_factor_recommendations_v318.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS factor recommendations v318",
+      "stderr": ""
+    },
+    "tests/test_factor_recommendations_v319.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS factor recommendations v319",
+      "stderr": ""
+    },
+    "tests/test_project_link_security_v397.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS link ACL static and HTTP route contract",
+      "stderr": ""
+    },
+    "tests/test_offline_factor_chain_v441.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS v441 offline evidence scenarios: 7; assertions=78",
+      "stderr": ""
+    },
+    "tests/test_autonomous_finance_regression_v437.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS autonomous finance regression v437: 17 assertions",
+      "stderr": ""
+    },
+    "tests/test_wallet_audit_cast_guard_v443.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS wallet cast guard v443: 15 assertions",
+      "stderr": ""
+    },
+    "tests/test_wallet_adversarial_v418.php": {
+      "status": "PASS",
+      "exit_code": 0,
+      "stdout": "PASS adversarial wallet audit v418",
+      "stderr": ""
+    }
+  },
+  "all_pass": true
+}

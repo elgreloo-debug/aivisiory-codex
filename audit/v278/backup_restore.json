@@ -1,0 +1,29 @@
+{
+  "scope": "actual local disposable database dump and restore; target production MySQL and offsite recovery not certified",
+  "cases": [
+    {
+      "test": "restore target does not pre-exist",
+      "status": "PASS"
+    },
+    {
+      "test": "canary name does not pre-exist",
+      "status": "PASS"
+    },
+    {
+      "test": "actual transactional dump created",
+      "status": "PASS"
+    },
+    {
+      "test": "all table row counts and canonical row hashes restored",
+      "status": "PASS"
+    },
+    {
+      "test": "cents unicode and binary canary restored",
+      "status": "PASS"
+    },
+    {
+      "test": "source database unchanged by restore",
+      "status": "PASS"
+    }
+  ]
+}

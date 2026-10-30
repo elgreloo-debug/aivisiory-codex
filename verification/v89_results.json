@@ -1,0 +1,10 @@
+{
+  "version": "v89",
+  "php_files_linted": 125,
+  "lint_errors": [],
+  "top_level_tests": 46,
+  "tests_passed": 46,
+  "tests_failed": [],
+  "mysql_integration": "BLOCKED: pdo_mysql not installed",
+  "google_live": "NOT TESTED"
+}

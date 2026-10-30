@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "base_path": "/aivisiory",
+  "routes": [
+    {
+      "path": "/account-security",
+      "script": "public/account_security.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/account/admin",
+      "script": "public/admin.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/action-progress",
+      "script": "public/action_progress.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/admin",
+      "script": "public/platform-admin/index.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin-logins",
+      "script": "public/admin_logins.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/admin/audit",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/billing",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/costs",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/jobs",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/login",
+      "script": "public/platform-admin/login.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/logout",
+      "script": "public/platform-admin/logout.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/paypal",
+      "script": "public/platform-admin/paypal.php",
+      "zone": "operations"
+    },
+    {
+      "path": "/admin/pricing",
+      "script": "public/platform-admin/pricing.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/projects",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/providers",
+      "script": "public/platform-admin/providers.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/readiness",
+      "script": "public/platform-admin/readiness.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/reports",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/security",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/services",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/support",
+      "script": "public/platform-admin/support.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/admin/users",
+      "script": "public/platform-admin/operations.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/ai-demo",
+      "script": "public/ai_demo.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/analysis-workspace",
+      "script": "public/analysis_workspace.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/ai/offline-demo",
+      "script": "public/ai_offline_demo.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/blog/more",
+      "script": "public/blog_more.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/google/metrics",
+      "script": "public/google_metrics.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/growth/actions",
+      "script": "public/growth_actions.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/growth/impact",
+      "script": "public/growth_impact.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/growth/opportunities",
+      "script": "public/growth_opportunities.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/impact",
+      "script": "public/api/impact.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/job-billing",
+      "script": "public/api/job-billing.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/local-analyze",
+      "script": "public/api/local_analyze.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/local-reports",
+      "script": "public/api/local_reports.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/tables/{dataset}",
+      "script": "public/api/tables.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/offline-jobs",
+      "script": "public/api/offline-jobs.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/api/project-urls",
+      "script": "public/api/project_urls.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard",
+      "script": "public/index.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/competitors",
+      "script": "public/index.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/history",
+      "script": "public/analysis_workspace.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/integrations/google",
+      "script": "public/index.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/keywords",
+      "script": "public/index.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/monitoring",
+      "script": "public/analysis_workspace.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/notifications",
+      "script": "public/notifications.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/pages",
+      "script": "public/analysis_workspace.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/pages/{id}",
+      "script": "public/page_report.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/projects",
+      "script": "public/index.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/projects/{id}",
+      "script": "public/project_route.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/recommendations",
+      "script": "public/index.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/reports",
+      "script": "public/index.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/settings",
+      "script": "public/settings.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/support",
+      "script": "public/support.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/transactions",
+      "script": "public/wallet.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/dashboard/wallet",
+      "script": "public/wallet.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/demo-prices-admin",
+      "script": "public/demo_prices_admin.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/fix-verification",
+      "script": "public/fix_verification.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/forgot-password",
+      "script": "public/forgot_password.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/google-connect",
+      "script": "public/google_connect.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/google-link-start",
+      "script": "public/google_link_start.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/google-login-start",
+      "script": "public/google_login_start.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/google-resources",
+      "script": "public/google_resources.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/google-unlink",
+      "script": "public/google_unlink.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/local-page-workspace",
+      "script": "public/local_page_workspace.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/login",
+      "script": "public/login.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/logout",
+      "script": "public/logout.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/oauth/google/callback",
+      "script": "public/google_callback.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/oauth/google/login-callback",
+      "script": "public/google_login_callback.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/page-check",
+      "script": "public/page_check.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/page-check-diff",
+      "script": "public/page_check_diff.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/page-check-enqueue",
+      "script": "public/page_check_enqueue.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/page-check-history",
+      "script": "public/page_check_history.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/page-check-job",
+      "script": "public/page_check_job.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-create",
+      "script": "public/project_create.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-effectiveness",
+      "script": "public/project_effectiveness.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-seo-comparison",
+      "script": "public/project_seo_comparison.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-seo-comparison-report",
+      "script": "public/project_seo_comparison_report.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/quote-preview",
+      "script": "public/quote_preview.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/register",
+      "script": "public/register.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/resend-verification",
+      "script": "public/resend_verification.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/reset-password",
+      "script": "public/reset_password.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/seo-action-workspace",
+      "script": "public/seo_action_workspace.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/seo-batch-enqueue",
+      "script": "public/seo_batch_enqueue.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/seo-preview",
+      "script": "public/seo_preview.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/seo-queue-summary",
+      "script": "public/seo_queue_summary.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/seo-reports",
+      "script": "public/seo_reports.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/url-intake",
+      "script": "public/url_intake.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/verify-email",
+      "script": "public/verify_email.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/admin/refunds",
+      "script": "public/platform-admin/refunds.php",
+      "zone": "platform_owner"
+    },
+    {
+      "path": "/api/batch-imports",
+      "script": "public/api/batch_imports.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/batch-imports",
+      "script": "public/batch_imports.php",
+      "zone": "customer_or_api"
+    }
+  ]
+}

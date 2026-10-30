@@ -1,0 +1,214 @@
+{
+    "services": [
+        {
+            "service": "page_seo",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "technical_seo",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "metadata",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "content",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "keyword_recommendations",
+            "malformed_or_missing_authorized_source": "INVALID_INTEGER",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "gsc_queries",
+            "malformed_or_missing_authorized_source": "INCONSISTENT_GSC",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "rank_tracking",
+            "malformed_or_missing_authorized_source": "INVALID_INTEGER",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "competitor_analysis",
+            "malformed_or_missing_authorized_source": "DUPLICATE_COMPETITOR",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "content_gaps",
+            "malformed_or_missing_authorized_source": "DUPLICATE_COMPETITOR",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "search_intent",
+            "malformed_or_missing_authorized_source": "UNKNOWN_FACT_REFERENCE",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "ai_page_analysis",
+            "malformed_or_missing_authorized_source": "UNKNOWN_FACT_REFERENCE",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "geo_readiness",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "ai_mentions",
+            "malformed_or_missing_authorized_source": "DUPLICATE_AI_OBSERVATION",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "pagespeed",
+            "malformed_or_missing_authorized_source": "INVALID_METRIC",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "mobile",
+            "malformed_or_missing_authorized_source": "INVALID_VIEWPORT",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "schema",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "images",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "internal_links",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "broken_links",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "indexability",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "robots_sitemap",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "backlinks",
+            "malformed_or_missing_authorized_source": "INVALID_REFERENCE",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "gsc",
+            "malformed_or_missing_authorized_source": "INCONSISTENT_GSC",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "ga4",
+            "malformed_or_missing_authorized_source": "INVALID_INTEGER",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "ctr_opportunities",
+            "malformed_or_missing_authorized_source": "INVALID_NUMERIC_METRIC",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "ranking_opportunities",
+            "malformed_or_missing_authorized_source": "INVALID_NUMERIC_METRIC",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "conversion_opportunities",
+            "malformed_or_missing_authorized_source": "INVALID_METRIC",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "decline_detection",
+            "malformed_or_missing_authorized_source": "INVALID_HISTORY",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "growth_opportunities",
+            "malformed_or_missing_authorized_source": "INVALID_HISTORY",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "action_plan",
+            "malformed_or_missing_authorized_source": "INVALID_FINDINGS",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "fix_verification",
+            "malformed_or_missing_authorized_source": "INVALID_HTML",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "post_fix_impact",
+            "malformed_or_missing_authorized_source": "INVALID_NUMERIC_METRIC",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "history",
+            "malformed_or_missing_authorized_source": "PROJECT_HISTORY_REQUIRED",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "monitoring",
+            "malformed_or_missing_authorized_source": "INVALID_OPERATOR",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        },
+        {
+            "service": "reports",
+            "malformed_or_missing_authorized_source": "PROJECT_REPORT_REQUIRED",
+            "oversized_input": "INPUT_TOO_LARGE",
+            "scope": "Bounded negative branch; not exhaustive provider acceptance"
+        }
+    ]
+}

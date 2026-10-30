@@ -1,0 +1,84 @@
+{
+  "exit_code": 2,
+  "readiness": {
+    "schema": "launch-readiness-v168",
+    "generated_at": "2026-10-28T10:14:04+00:00",
+    "decision": "NOT_READY",
+    "blocked_count": 7,
+    "checks": [
+      {
+        "id": "php_extension_dom",
+        "status": "PASS",
+        "required": true,
+        "detail": "Available"
+      },
+      {
+        "id": "php_extension_mbstring",
+        "status": "PASS",
+        "required": true,
+        "detail": "Available"
+      },
+      {
+        "id": "php_extension_curl",
+        "status": "PASS",
+        "required": true,
+        "detail": "Available"
+      },
+      {
+        "id": "php_extension_pdo_mysql",
+        "status": "PASS",
+        "required": true,
+        "detail": "Available"
+      },
+      {
+        "id": "service_registry",
+        "status": "PASS",
+        "required": true,
+        "detail": "Expected 35 unique services; found 35"
+      },
+      {
+        "id": "services_verified_ready",
+        "status": "BLOCKED",
+        "required": true,
+        "detail": "35 services not marked ready; registry status alone is not sufficient for production approval"
+      },
+      {
+        "id": "mysql_e2e_evidence",
+        "status": "BLOCKED",
+        "required": true,
+        "detail": "No verified MySQL end-to-end run recorded for this build"
+      },
+      {
+        "id": "provider_live_evidence",
+        "status": "BLOCKED",
+        "required": true,
+        "detail": "No verified sandbox/live Groq, Claude, DataForSEO, Google and PayPal end-to-end evidence"
+      },
+      {
+        "id": "browser_e2e_evidence",
+        "status": "BLOCKED",
+        "required": true,
+        "detail": "No verified mobile/desktop browser journey evidence"
+      },
+      {
+        "id": "security_review_evidence",
+        "status": "BLOCKED",
+        "required": true,
+        "detail": "Production penetration/security and secrets/config review not signed off"
+      },
+      {
+        "id": "finance_reconciliation_evidence",
+        "status": "BLOCKED",
+        "required": true,
+        "detail": "Wallet and PayPal idempotency/reconciliation not verified end-to-end"
+      },
+      {
+        "id": "legal_operations_evidence",
+        "status": "BLOCKED",
+        "required": true,
+        "detail": "Legal, support, backups, incident recovery and monitoring sign-off pending"
+      }
+    ],
+    "note": "Offline gate; no claim of completed integration tests."
+  }
+}

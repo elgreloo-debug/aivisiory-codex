@@ -1,0 +1,252 @@
+{
+  "version": "v100",
+  "generated_at": "2026-10-21",
+  "note": "Registry-level readiness, not proof of working integration",
+  "services": [
+    {
+      "id": "page_seo",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "technical_seo",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "metadata",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "content",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "keyword_recommendations",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "gsc_queries",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "rank_tracking",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "competitor_analysis",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "content_gaps",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "search_intent",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "ai_page_analysis",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "geo_readiness",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "ai_mentions",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "pagespeed",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "mobile",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "schema",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "images",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "internal_links",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "broken_links",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "indexability",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "robots_sitemap",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "backlinks",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "gsc",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "ga4",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "ctr_opportunities",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "ranking_opportunities",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "conversion_opportunities",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "decline_detection",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "growth_opportunities",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "action_plan",
+      "registry_status": "planned",
+      "ai_offline_preparation": true,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "fix_verification",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "post_fix_impact",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "history",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "monitoring",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    },
+    {
+      "id": "reports",
+      "registry_status": "planned",
+      "ai_offline_preparation": false,
+      "provider_verified": false,
+      "launch_ready": false
+    }
+  ]
+}

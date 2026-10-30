@@ -1,0 +1,268 @@
+{
+  "production": "NO-GO",
+  "factors_total": 349,
+  "services_total": 35,
+  "factor_e2e_certified": 0,
+  "service_e2e_certified": 0,
+  "bounded_factor_ids": [
+    "A01",
+    "A03",
+    "A04",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A23",
+    "A24",
+    "A26",
+    "A27",
+    "A28",
+    "A29",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B10",
+    "B14",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B22",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C11",
+    "C12",
+    "C16",
+    "C19",
+    "C20",
+    "C22",
+    "D05",
+    "E01",
+    "G27",
+    "H16",
+    "I01",
+    "I05",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "K08",
+    "N11",
+    "N15"
+  ],
+  "bounded_factor_count": 58,
+  "remaining_without_this_oracle_coverage": 291,
+  "version": "v520",
+  "version_number": 520,
+  "root_php": {
+    "PASS": 415,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0
+  },
+  "regression_gates": [
+    {
+      "command": [
+        "python3",
+        "scripts/run_php_unit_with_environment_report.py"
+      ],
+      "exit_code": 0,
+      "seconds": 23.269
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/mock_operator_v517.php"
+      ],
+      "exit_code": 0,
+      "seconds": 0.399
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/service_acceptance_v515.php"
+      ],
+      "exit_code": 0,
+      "seconds": 5.835
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/offline_gate_v453.py"
+      ],
+      "exit_code": 0,
+      "seconds": 9.763
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/integration_gate_v453.py"
+      ],
+      "exit_code": 0,
+      "seconds": 27.466
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/operations_v517.php"
+      ],
+      "exit_code": 0,
+      "seconds": 5.809
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/paid_workflow_v516.php"
+      ],
+      "exit_code": 0,
+      "seconds": 8.354
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/operator_query_v518.php"
+      ],
+      "exit_code": 0,
+      "seconds": 0.984
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/batch_import_v520.php"
+      ],
+      "exit_code": 0,
+      "seconds": 26.067
+    },
+    {
+      "command": [
+        "python3",
+        "tests/integration/mock_http_v520.py"
+      ],
+      "exit_code": 0,
+      "seconds": 4.167
+    }
+  ],
+  "native_unit_checks": 26,
+  "batch_import_checks": 51,
+  "http_checks": 70,
+  "browser_checks": 246,
+  "migrations": 42,
+  "scope_limitations": "Supplied contextual Google exports only; no real APIs,OAuth,PayPal,commercial pricing or production deploy;35/349 full acceptance remains open. JSON source parsed within16MiB cap,server consumes bounded chunks.",
+  "final_checks": [
+    {
+      "command": [
+        "php",
+        "tests/native_batch_v520.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/route_alignment_v43.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/platform_readiness_snapshot_v486.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/report_comparison_v514.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/import_comparison_v515.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/native_import_v516.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/service_adverse_v517.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/factor_boundaries_v517.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/csv_formats_v517.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/schema_audit_v513.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/factor_persistence_v513.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify_release_v520.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "browser_focused_checks": 37,
+  "native_final_targeted": {
+    "command": [
+      "php",
+      "tests/native_batch_v520.php"
+    ],
+    "exit_code": 0,
+    "checks": 26
+  },
+  "final_batch_targeted": {
+    "command": [
+      "php",
+      "tests/integration/batch_import_v520.php"
+    ],
+    "exit_code": 0,
+    "checks": 51
+  },
+  "static_errors": []
+}

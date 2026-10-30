@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\AI;
+use AIVisiory\Integration\ExternalIntegrationPolicy;
+require_once __DIR__.'/GroqIntegrationContract.php';
+require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
+/** Network adapter, deliberately not wired to customer workflows until DB settlement is ready. */
+final class GroqTransport {
+ public static function request(array $template,string $apiKey, bool $financiallyAuthorized=false):array {
+  GroqIntegrationContract::inspectRequest($template);
+  if(!$financiallyAuthorized)throw new \LogicException('GROQ_FINANCIAL_AUTHORIZATION_REQUIRED');
+  if(!preg_match('/^gsk_[A-Za-z0-9_-]{20,160}$/D',$apiKey))throw new \InvalidArgumentException('INVALID_API_KEY_FORMAT');
+  ExternalIntegrationPolicy::assertApproved('groq');
+  if(!function_exists('curl_init'))throw new \RuntimeException('CURL_EXTENSION_REQUIRED');
+  $json=json_encode($template['body'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+  if(strlen($json)>65536)throw new \InvalidArgumentException('REQUEST_TOO_LARGE');
+  $ch=curl_init(GroqIntegrationContract::ENDPOINT);
+  if($ch===false)throw new \RuntimeException('TRANSPORT_UNAVAILABLE');
+  $body='';$overflow=false;
+  curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>$json,CURLOPT_HTTPHEADER=>['Authorization: Bearer '.$apiKey,'Content-Type: application/json','Accept: application/json'],CURLOPT_RETURNTRANSFER=>false,CURLOPT_HEADER=>false,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_TIMEOUT=>25,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_MAXREDIRS=>0,CURLOPT_USERAGENT=>'AIVisiory-Groq-Executor/1.0',CURLOPT_WRITEFUNCTION=>static function($handle,string $chunk)use(&$body,&$overflow):int {if(strlen($body)+strlen($chunk)>262144){$overflow=true;return 0;}$body.=$chunk;return strlen($chunk);}]);
+  try{$ok=curl_exec($ch);$http=(int)curl_getinfo($ch,CURLINFO_HTTP_CODE);$errno=curl_errno($ch);}finally{curl_close($ch);}
+  if($overflow)throw new \RuntimeException('GROQ_RESPONSE_TOO_LARGE');
+  if($ok===false)throw new \RuntimeException(match($errno){6=>'GROQ_DNS_ERROR',28=>'GROQ_TIMEOUT',35,51,58,60=>'GROQ_TLS_ERROR',default=>'GROQ_NETWORK_ERROR'});
+  if($http!==200)throw new \RuntimeException(match($http){400=>'GROQ_BAD_REQUEST',401=>'GROQ_AUTH_ERROR',402=>'GROQ_PAYMENT_REQUIRED',403=>'GROQ_FORBIDDEN',404=>'GROQ_MODEL_OR_ROUTE_NOT_FOUND',429=>'GROQ_RATE_LIMITED',default=>$http>=500?'GROQ_UNAVAILABLE':'GROQ_HTTP_ERROR'});
+  return ['http_status'=>200,'raw'=>$body];
+ }
+}

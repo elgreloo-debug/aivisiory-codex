@@ -1,0 +1,14 @@
+{
+  "temporary_browser_runner_containers_remaining": [],
+  "retained_project_containers": [
+    "aivisiory-dev-web-1",
+    "aivisiory-dev-mysql-1"
+  ],
+  "preserved_test_db_volume": "aivisiory-dev_db",
+  "active_local_credentials_preserved": true,
+  "disk_free_bytes": 11061207040,
+  "disk_used_bytes": 20974223360,
+  "source_caches_remaining": [],
+  "images_rebuilt": false,
+  "original_archives_preserved": true
+}

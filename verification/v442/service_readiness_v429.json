@@ -1,0 +1,20 @@
+{
+  "version": "v429",
+  "test_exit_code": 0,
+  "data_valid": true,
+  "service_gate": "BLOCKED",
+  "production_ready": false,
+  "pipeline": {
+    "services": 35,
+    "pipeline_validated": 18,
+    "positive_pass": 18,
+    "positive_uncovered": 0,
+    "positive_failed": 0,
+    "positive_blocked_env": 17,
+    "negative_pass": 35,
+    "negative_failed": 0,
+    "oversize_pass": 35,
+    "oversize_failed": 0
+  },
+  "stderr_tail": ""
+}

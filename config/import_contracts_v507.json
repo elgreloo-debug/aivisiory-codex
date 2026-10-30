@@ -1,0 +1,173 @@
+{
+  "version": "provider-and-import-normalizers-v507-static",
+  "all_external_calls": "DISABLED; file parsing only",
+  "provenance": {
+    "origin": "USER_IMPORTED",
+    "independently_verified": false,
+    "fixture_source": "DEMO; do not relabel fixture metrics as customer observations"
+  },
+  "limits": {
+    "file_bytes": 1048576,
+    "max_rows": 1000,
+    "max_citations": 50
+  },
+  "google_gsc": {
+    "wrapper": {
+      "provider": "google_gsc",
+      "period": {
+        "start": "YYYY-MM-DD",
+        "end": "YYYY-MM-DD"
+      },
+      "request_context": {
+        "dimensions": [
+          "date",
+          "query",
+          "page",
+          "device?",
+          "country?"
+        ]
+      },
+      "response": {
+        "rows": [
+          {
+            "keys": [
+              "date",
+              "query",
+              "page"
+            ],
+            "clicks": 0,
+            "impressions": 0,
+            "position": null
+          }
+        ]
+      }
+    },
+    "required_dimensions": [
+      "date",
+      "query",
+      "page"
+    ],
+    "optional_dimensions": [
+      "device",
+      "country"
+    ],
+    "mapping": {
+      "date": "keys[dimensionIndex]",
+      "query": "keys[dimensionIndex]",
+      "url": "keys[dimensionIndex]",
+      "clicks": "rows[].clicks",
+      "impressions": "rows[].impressions",
+      "position": "rows[].position; required when impressions>0"
+    },
+    "constraints": [
+      "date within supplied period",
+      "clicks <= impressions",
+      "position is null when impressions are zero; otherwise it must be finite from 1 through 1000",
+      "only date/query/page/device/country dimensions are accepted",
+      "duplicate or unknown dimensions are rejected",
+      "CTR is recomputed from clicks/impressions"
+    ],
+    "fixture_note": "provider fixtures without date/query/page request context are not accepted as measured rows"
+  },
+  "google_ga4": {
+    "wrapper": {
+      "provider": "google_ga4",
+      "period": {
+        "start": "YYYY-MM-DD",
+        "end": "YYYY-MM-DD"
+      },
+      "response": {
+        "dimensionHeaders": [
+          {
+            "name": "date"
+          },
+          {
+            "name": "pageLocation"
+          },
+          {
+            "name": "sessionDefaultChannelGroup"
+          }
+        ],
+        "metricHeaders": [
+          {
+            "name": "sessions"
+          },
+          {
+            "name": "conversions"
+          },
+          {
+            "name": "totalRevenue"
+          }
+        ],
+        "rows": [
+          {
+            "dimensionValues": [
+              {
+                "value": "YYYYMMDD"
+              },
+              {
+                "value": "https://example.invalid/"
+              },
+              {
+                "value": "Organic Search"
+              }
+            ],
+            "metricValues": [
+              {
+                "value": "0"
+              },
+              {
+                "value": "0"
+              },
+              {
+                "value": "0.00"
+              }
+            ]
+          }
+        ],
+        "metadata": {
+          "currencyCode": "USD"
+        }
+      }
+    },
+    "required_dimensions": [
+      "date",
+      "pageLocation",
+      "sessionDefaultChannelGroup"
+    ],
+    "required_metrics": [
+      "sessions",
+      "totalRevenue",
+      "conversions or keyEvents"
+    ],
+    "optional_metrics": [
+      "sessionsWithKeyEvents"
+    ],
+    "mapping": {
+      "date": "dimensionValues.date (YYYYMMDD or YYYY-MM-DD)",
+      "url": "dimensionValues.pageLocation",
+      "channel": "dimensionValues.sessionDefaultChannelGroup",
+      "sessions": "metricValues.sessions integer",
+      "conversions": "conversions or keyEvents integer count",
+      "revenue_cents": "legacy field name; totalRevenue is converted to integer ISO currency minor units using Intl currency fraction digits",
+      "converted_sessions": "sessionsWithKeyEvents if present; otherwise null"
+    },
+    "constraints": [
+      "period is supplied by user wrapper because it is not implied by response rows",
+      "currencyCode required; mixed currencies rejected",
+      "currency exponent is taken from Intl.NumberFormat; non-zero precision beyond that exponent is rejected",
+      "only date/pageLocation/sessionDefaultChannelGroup dimensions and sessions/totalRevenue/conversions/keyEvents/sessionsWithKeyEvents metrics are accepted",
+      "duplicate or unknown headers are rejected instead of silently dropping their granularity",
+      "conversion events are not converted-session counts",
+      "if sessionsWithKeyEvents is absent, converted_sessions and conversion_rate stay null",
+      "row date must be within supplied period"
+    ]
+  },
+  "remaining_unmapped": [
+    "full SERP result/features/snippet payloads",
+    "provider-native GSC rows without requested dimensions context",
+    "GA4 reports that omit pageLocation or totalRevenue",
+    "imported link graph and report-comparison envelopes"
+  ],
+  "status": "STATIC_NORMALIZER_CONTRACT_NOT_ACCEPTED"
+}

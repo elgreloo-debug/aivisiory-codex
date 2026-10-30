@@ -1,0 +1,14 @@
+{
+  "version": "v45",
+  "articles": 18,
+  "locales": {
+    "ru": 6,
+    "uk": 6,
+    "en": 6
+  },
+  "min_html_chars": 2221,
+  "missing_sections": [],
+  "publication": "DRAFT_ONLY",
+  "images": "NOT_GENERATED",
+  "mysql": "NOT_TESTED"
+}

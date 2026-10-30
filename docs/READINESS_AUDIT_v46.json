@@ -1,0 +1,37 @@
+{
+  "status": "NOT_LAUNCH_READY",
+  "metrics": {
+    "routes": 60,
+    "blog_articles": 18,
+    "service_groups": 35,
+    "missing_image_count": 0,
+    "editorial_drafts": 18
+  },
+  "blocking_issues": [
+    "Editorial draft: en/content-search-intent",
+    "Editorial draft: en/keyword-optimization",
+    "Editorial draft: en/measure-seo-impact",
+    "Editorial draft: en/search-console-ctr",
+    "Editorial draft: en/seo-page-audit",
+    "Editorial draft: en/technical-seo-errors",
+    "Editorial draft: ru/content-search-intent",
+    "Editorial draft: ru/keyword-optimization",
+    "Editorial draft: ru/measure-seo-impact",
+    "Editorial draft: ru/search-console-ctr",
+    "Editorial draft: ru/seo-page-audit",
+    "Editorial draft: ru/technical-seo-errors",
+    "Editorial draft: uk/content-search-intent",
+    "Editorial draft: uk/keyword-optimization",
+    "Editorial draft: uk/measure-seo-impact",
+    "Editorial draft: uk/search-console-ctr",
+    "Editorial draft: uk/seo-page-audit",
+    "Editorial draft: uk/technical-seo-errors"
+  ],
+  "caveats": [
+    "No real MySQL integration test",
+    "No real PayPal/Google/DataForSEO integration",
+    "No V8.13 browser screenshot comparison",
+    "No independent security audit",
+    "Legal and provider configurations pending"
+  ]
+}

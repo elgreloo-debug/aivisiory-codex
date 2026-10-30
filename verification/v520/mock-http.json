@@ -1,0 +1,285 @@
+{
+  "scope": "Actual local HTTP sessions,operator TOTP,quote/expiry/consent/run/refund/review; no real provider",
+  "checks": [
+    {
+      "name": "guest cannot view operator refunds",
+      "status": "PASS"
+    },
+    {
+      "name": "customer login",
+      "status": "PASS"
+    },
+    {
+      "name": "test mode explicitly disclosed by server",
+      "status": "PASS"
+    },
+    {
+      "name": "customer cannot enter operator UI",
+      "status": "PASS"
+    },
+    {
+      "name": "fund mock wallet",
+      "status": "PASS"
+    },
+    {
+      "name": "fund mock wallet replay",
+      "status": "PASS"
+    },
+    {
+      "name": "mock server price cannot be replaced by client",
+      "status": "PASS"
+    },
+    {
+      "name": "missing explicit signed confirmation rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "expired signed quote rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "signed consent reserves",
+      "status": "PASS"
+    },
+    {
+      "name": "confirm replay",
+      "status": "PASS"
+    },
+    {
+      "name": "real mock HTTP execution",
+      "status": "PASS"
+    },
+    {
+      "name": "persisted result and actual charge shown",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor authenticates using password and TOTP",
+      "status": "PASS"
+    },
+    {
+      "name": "operator authenticates using password and TOTP",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor reads but has no refund form",
+      "status": "PASS"
+    },
+    {
+      "name": "auditor forged write denied",
+      "status": "PASS"
+    },
+    {
+      "name": "operator confirmation required",
+      "status": "PASS"
+    },
+    {
+      "name": "operator amount is exact cents",
+      "status": "PASS"
+    },
+    {
+      "name": "double submit is idempotent",
+      "status": "PASS"
+    },
+    {
+      "name": "partial refund scoped to customer job",
+      "status": "PASS"
+    },
+    {
+      "name": "full refund visible in history",
+      "status": "PASS"
+    },
+    {
+      "name": "refunded job list filter",
+      "status": "PASS"
+    },
+    {
+      "name": "review quote consent",
+      "status": "PASS"
+    },
+    {
+      "name": "mock uncertain result requires review",
+      "status": "PASS"
+    },
+    {
+      "name": "operator terminal review resolution",
+      "status": "PASS"
+    },
+    {
+      "name": "review reserve released",
+      "status": "PASS"
+    },
+    {
+      "name": "audit reasons and actions persisted",
+      "status": "PASS"
+    },
+    {
+      "name": "fully refunded operation has no actionable form",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled operation has no reconcile form",
+      "status": "PASS"
+    },
+    {
+      "name": "filtered operator list clamps oversized page",
+      "status": "PASS"
+    },
+    {
+      "name": "array search filter is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid state filter is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid page filter is rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "audit reason search narrows entries",
+      "status": "PASS"
+    },
+    {
+      "name": "search metacharacters stay literal",
+      "status": "PASS"
+    },
+    {
+      "name": "guest cannot read batch imports",
+      "status": "PASS"
+    },
+    {
+      "name": "batch importer page is authenticated",
+      "status": "PASS"
+    },
+    {
+      "name": "batch CSRF enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "create import through real HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "create replay through HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "changed manifest through HTTP rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "append first500 rows",
+      "status": "PASS"
+    },
+    {
+      "name": "lost append response safely retried",
+      "status": "PASS"
+    },
+    {
+      "name": "cross batch duplicate HTTP409",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence gap HTTP409",
+      "status": "PASS"
+    },
+    {
+      "name": "append second500 rows",
+      "status": "PASS"
+    },
+    {
+      "name": "append beyond legacy1000 limit",
+      "status": "PASS"
+    },
+    {
+      "name": "finish requires explicit completion counts",
+      "status": "PASS"
+    },
+    {
+      "name": "stale finish counters rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP finalize persists report",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP finalize replay same report",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP bulk report independent totals",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP report discloses20row preview",
+      "status": "PASS"
+    },
+    {
+      "name": "large request HTTP413",
+      "status": "PASS"
+    },
+    {
+      "name": "import list restores selected session",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel incomplete import",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel prevents append",
+      "status": "PASS"
+    },
+    {
+      "name": "native inspect authenticates and preserves global completeness",
+      "status": "PASS"
+    },
+    {
+      "name": "native import creates through HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "native first500 HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "native premature finish is refused",
+      "status": "PASS"
+    },
+    {
+      "name": "native context change HTTP409",
+      "status": "PASS"
+    },
+    {
+      "name": "native canonical substitution HTTP422",
+      "status": "PASS"
+    },
+    {
+      "name": "native full file HTTP report",
+      "status": "PASS"
+    },
+    {
+      "name": "native full file totals and context HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "native file larger than declared total HTTP422",
+      "status": "PASS"
+    },
+    {
+      "name": "native partial export remains incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "native inspect does not bypass project access",
+      "status": "PASS"
+    },
+    {
+      "name": "native pagination offset stays incomplete",
+      "status": "PASS"
+    }
+  ]
+}

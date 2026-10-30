@@ -1,0 +1,22 @@
+{
+  "version": "v461",
+  "approach": "system Apache + PHP module, unprivileged www-data, loopback-only",
+  "database": "NOT_TESTED",
+  "external_apis": "NOT_TESTED",
+  "tests": [
+    {
+      "test": "Apache configuration syntax",
+      "status": "PASS",
+      "output": "Syntax OK"
+    },
+    {
+      "test": "Apache process start as www-data",
+      "status": "BLOCKED_ENV",
+      "exit_code": 1,
+      "stderr": "runuser: cannot set groups: Operation not permitted\n"
+    }
+  ],
+  "passed": 1,
+  "failed": 0,
+  "blocked": 1
+}

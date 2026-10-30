@@ -1,0 +1,24 @@
+{
+  "version": "v503-static-import-inventory",
+  "status": "NOT_RUNTIME_ACCEPTED",
+  "provenance": {"browser_uploaded_data": "USER_IMPORTED", "fixtures": "DEMO", "source_independently_verified": false},
+  "templates": {
+    "gsc": "CSV date/query/url/clicks/impressions; optional position/device/country; output period inferred from row dates",
+    "gsc_queries": "same as gsc; imported rows only",
+    "ga4": "CSV date/url/channel/sessions/converted_sessions/conversions/revenue_cents/currency; one currency; output period inferred",
+    "rank_tracking": "CSV url/position; observation timestamp, keyword and location supplied in form",
+    "backlinks": "CSV source_url/target_url; observation timestamp and target supplied in form",
+    "ctr_opportunities": "CSV query/clicks/impressions/position -> gsc_metrics",
+    "ranking_opportunities": "same schema as ctr_opportunities",
+    "pagespeed": "single-row CSV observed_at/kind; optional JSON arrays for lcp_ms/inp_ms/cls and optional 0..1 lighthouse_performance",
+    "ai_mentions": "CSV provider/model/observed_at/prompt/answer and optional JSON citation string array; entity supplied in form",
+    "competitor_analysis": "CSV url/keyword -> grouped pages; own project URL must be in input set and was not inferred from complete crawl",
+    "content_gaps": "CSV url/keyword -> grouped pages; only supplied keyword lists are compared",
+    "decline_detection": "CSV date/value -> sorted history; duplicate dates rejected",
+    "growth_opportunities": "CSV date/value -> sorted history; keyword list supplied separately",
+    "action_plan": "CSV code/severity with severity in critical/high/medium/low"
+  },
+  "still_not_import_normalized": ["SERP result sets", "keyword research demand/volume provider exports", "cross-page duplicate text bundles", "internal-link page graph bundles", "post-fix comparison envelopes", "provider-native GSC/GA4 API payloads beyond mapped columns"],
+  "limits": ["No provider call, crawl, URL fetch, independent source validation, semantic keyword analysis, or billing.", "URL validity and complete server schema validation happen later in the request path.", "No browser or runtime acceptance was performed."],
+  "acceptance": "NOT_RUN"
+}

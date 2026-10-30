@@ -1,0 +1,61 @@
+{
+    "model": "openai\/gpt-oss-120b",
+    "type": "OFFLINE_MOCK_ONLY",
+    "provider_requests": 0,
+    "services": {
+        "content": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        },
+        "keyword_recommendations": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        },
+        "content_gaps": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        },
+        "search_intent": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        },
+        "ai_page_analysis": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        },
+        "geo_readiness": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        },
+        "ai_mentions": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        },
+        "ctr_opportunities": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        },
+        "action_plan": {
+            "fixture": "PASS",
+            "invalid_evidence": "REJECTED",
+            "live_groq": "NOT_TESTED",
+            "real_analysis": "NOT_TESTED"
+        }
+    }
+}

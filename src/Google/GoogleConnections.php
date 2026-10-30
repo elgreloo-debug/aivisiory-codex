@@ -1,0 +1,88 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Google;
+use AIVisiory\Security\Security;
+final class GoogleConnections {
+ public static function save(\PDO $db,int $tenant,int $user,int $project,array $tokens,array $identity):void {
+  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  GoogleOAuth::validateTokens($tokens);
+  $db->beginTransaction();try {
+   Security::lockProjectAccess($db,$tenant,$user,$project);
+   $q=$db->prepare('SELECT id,refresh_token_enc FROM google_connections WHERE tenant_id=? AND project_id=? AND google_subject=? FOR UPDATE');$q->execute([$tenant,$project,$identity['sub']]);$existing=$q->fetch();
+   $refresh=isset($tokens['refresh_token'])&&is_string($tokens['refresh_token'])&&$tokens['refresh_token']!==''?GoogleOAuth::encrypt($tokens['refresh_token']):($existing['refresh_token_enc']??null);
+   if($refresh===null)throw new \RuntimeException('GOOGLE_REFRESH_MISSING');
+   $args=[$user,(string)($identity['email']??''),GoogleOAuth::encrypt($tokens['access_token']),$refresh,gmdate('Y-m-d H:i:s',time()+max(1,$tokens['expires_in']-60)),implode(' ',GoogleOAuth::SCOPES)];
+   if($existing){$q=$db->prepare('UPDATE google_connections SET user_id=?,google_email=?,access_token_enc=?,refresh_token_enc=?,expires_at=?,scopes=?,disconnected_at=NULL WHERE id=? AND tenant_id=? AND project_id=?');$q->execute([...$args,$existing['id'],$tenant,$project]);}
+   else {$q=$db->prepare('INSERT INTO google_connections(tenant_id,project_id,user_id,google_subject,google_email,access_token_enc,refresh_token_enc,expires_at,scopes) VALUES(?,?,?,?,?,?,?,?,?)');$q->execute([$tenant,$project,$user,$identity['sub'],$args[1],$args[2],$args[3],$args[4],$args[5]]);}
+   $db->commit();
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+ }
+ public static function list(\PDO $db,int $tenant,int $user,int $project):array {
+  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  $q=$db->prepare('SELECT id,google_email,expires_at FROM google_connections WHERE tenant_id=? AND project_id=? AND disconnected_at IS NULL ORDER BY id');$q->execute([$tenant,$project]);return $q->fetchAll();
+ }
+ public static function accessToken(\PDO $db,int $tenant,int $user,int $project,int $connection):string {
+  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  $q=$db->prepare('SELECT access_token_enc,refresh_token_enc,expires_at FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL');$q->execute([$connection,$tenant,$project]);$row=$q->fetch();if(!$row)throw new \RuntimeException('FORBIDDEN');
+  if(strtotime($row['expires_at'].' UTC')>time()+30)return GoogleOAuth::decrypt($row['access_token_enc']);
+  if(!$row['refresh_token_enc'])throw new \RuntimeException('GOOGLE_RECONNECT_REQUIRED');
+  $tokens=GoogleOAuth::refresh(GoogleOAuth::decrypt($row['refresh_token_enc']));
+  if(!is_string($tokens['access_token']??null)||!is_int($tokens['expires_in']??null))throw new \RuntimeException('GOOGLE_REFRESH_FAILED');
+  // Compare-and-swap: concurrent refreshes must not overwrite a token
+  // saved by a faster request. Also prevents writes after disconnection.
+  // Providers may rotate refresh tokens. Preserve the original token when no
+  // replacement is returned, and never let a stale refresh overwrite rotation.
+  $rotated=$tokens['refresh_token']??null;
+  if($rotated!==null&&(!is_string($rotated)||$rotated===''))throw new \RuntimeException('GOOGLE_REFRESH_FAILED');
+  $refreshEnc=$rotated===null?$row['refresh_token_enc']:GoogleOAuth::encrypt($rotated);
+  $q=$db->prepare('UPDATE google_connections SET access_token_enc=?,refresh_token_enc=?,expires_at=? WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL AND access_token_enc=? AND refresh_token_enc=? AND expires_at=?');
+  $q->execute([GoogleOAuth::encrypt($tokens['access_token']),$refreshEnc,gmdate('Y-m-d H:i:s',time()+max(1,$tokens['expires_in']-60)),$connection,$tenant,$project,$row['access_token_enc'],$row['refresh_token_enc'],$row['expires_at']]);
+  if($q->rowCount()===1){
+   // Authorization may have been revoked during the remote refresh request.
+   if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+   $verify=$db->prepare('SELECT id FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL');
+   $verify->execute([$connection,$tenant,$project]);
+   if(!$verify->fetchColumn())throw new \RuntimeException('GOOGLE_CONNECTION_REVOKED');
+   return $tokens['access_token'];
+  }
+  // A competing request may have refreshed first. Return only its current
+  // non-revoked token; never return the stale refresh result.
+  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  $q=$db->prepare('SELECT access_token_enc,expires_at FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL');
+  $q->execute([$connection,$tenant,$project]);$current=$q->fetch(\PDO::FETCH_ASSOC);
+  if(!$current)throw new \RuntimeException('GOOGLE_CONNECTION_REVOKED');
+  if(strtotime($current['expires_at'].' UTC')>time()+30)return GoogleOAuth::decrypt($current['access_token_enc']);
+  throw new \RuntimeException('GOOGLE_REFRESH_CONFLICT_RETRY');
+ }
+ public static function resources(string $accessToken,string $type):array {
+  if($type==='GSC'){$out=[];$next='';do{$url='https://www.googleapis.com/webmasters/v3/sites';$data=GoogleOAuth::request($url,null,$accessToken);foreach($data['siteEntry']??[] as $v){if(!is_array($v)||!in_array($v['permissionLevel']??'',['siteOwner','siteFullUser','siteRestrictedUser','siteUnverifiedUser'],true)||($v['permissionLevel']??'')==='siteUnverifiedUser')continue;$id=(string)($v['siteUrl']??'');if($id!=='')$out[]=['id'=>$id,'name'=>$id];}break;}while(false);return $out;}
+  if($type==='GA4'){$out=[];$next='';for($i=0;$i<20;$i++){$url='https://analyticsadmin.googleapis.com/v1beta/accountSummaries?pageSize=200'.($next!==''?'&pageToken='.rawurlencode($next):'');$data=GoogleOAuth::request($url,null,$accessToken);foreach($data['accountSummaries']??[] as $a){foreach($a['propertySummaries']??[] as $p){$id=(string)($p['property']??'');if(preg_match('~^properties/[0-9]+$~D',$id))$out[]=['id'=>$id,'name'=>(string)($p['displayName']??$id).' ('.$id.')'];}}$next=(string)($data['nextPageToken']??'');if($next==='')break;}return $out;}
+  throw new \InvalidArgumentException('INVALID_RESOURCE_TYPE');
+ }
+ public static function bind(\PDO $db,int $tenant,int $user,int $project,int $connection,string $type,string $resource):void {
+  if(!in_array($type,['GSC','GA4'],true)||strlen($resource)>512||$resource==='')throw new \InvalidArgumentException('INVALID_RESOURCE');
+  $token=self::accessToken($db,$tenant,$user,$project,$connection);$resources=self::resources($token,$type);$match=null;
+  foreach($resources as $r){if(hash_equals($r['id'],$resource)){$match=$r;break;}}if($match===null)throw new \RuntimeException('RESOURCE_NOT_ACCESSIBLE');
+  // The remote Google API call above can take seconds. Recheck authorization and
+  // lock the connection before writing, so concurrent disconnect cannot leave
+  // a binding attached to a revoked connection.
+  $db->beginTransaction();
+  try {
+   Security::lockProjectAccess($db,$tenant,$user,$project);
+   $q=$db->prepare('SELECT id FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL FOR UPDATE');
+   $q->execute([$connection,$tenant,$project]);
+   if(!$q->fetchColumn())throw new \RuntimeException('GOOGLE_CONNECTION_REVOKED');
+   $q=$db->prepare('INSERT INTO google_resource_bindings(tenant_id,project_id,connection_id,resource_type,resource_id,display_name) VALUES(?,?,?,?,?,?) ON DUPLICATE KEY UPDATE connection_id=VALUES(connection_id),resource_id=VALUES(resource_id),display_name=VALUES(display_name)');
+   $q->execute([$tenant,$project,$connection,$type,$resource,substr($match['name'],0,512)]);
+   $db->commit();
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+ }
+ public static function disconnect(\PDO $db,int $tenant,int $user,int $project,int $connection):void {
+  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  $db->beginTransaction();try{Security::lockProjectAccess($db,$tenant,$user,$project);$lock=$db->prepare('SELECT id FROM google_connections WHERE id=? AND tenant_id=? AND project_id=? FOR UPDATE');$lock->execute([$connection,$tenant,$project]);if(!$lock->fetchColumn())throw new \RuntimeException('FORBIDDEN');$q=$db->prepare('DELETE FROM google_resource_bindings WHERE tenant_id=? AND project_id=? AND connection_id=?');$q->execute([$tenant,$project,$connection]);$q=$db->prepare('UPDATE google_connections SET disconnected_at=UTC_TIMESTAMP(),access_token_enc=?,refresh_token_enc=NULL WHERE id=? AND tenant_id=? AND project_id=? AND disconnected_at IS NULL');$q->execute(['',$connection,$tenant,$project]);$db->commit();}catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+ }
+ public static function bindings(\PDO $db,int $tenant,int $user,int $project):array {
+  if(!Security::projectAccess($db,$tenant,$user,$project))throw new \RuntimeException('FORBIDDEN');
+  $q=$db->prepare('SELECT b.resource_type,b.display_name,b.resource_id FROM google_resource_bindings b JOIN google_connections c ON c.id=b.connection_id AND c.tenant_id=b.tenant_id AND c.project_id=b.project_id AND c.disconnected_at IS NULL WHERE b.tenant_id=? AND b.project_id=? ORDER BY b.resource_type');$q->execute([$tenant,$project]);return $q->fetchAll();
+ }
+}

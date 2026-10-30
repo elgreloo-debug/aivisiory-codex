@@ -1,0 +1,1 @@
+{"_fixture":{"status":"DEMO","provider":"pagespeed","live":false},"id":"https://example.invalid/","lighthouseResult":{"requestedUrl":"https://example.invalid/","finalDisplayedUrl":"https://example.invalid/","lighthouseVersion":"fixture","categories":{"performance":{"score":0.9}},"audits":{}}}

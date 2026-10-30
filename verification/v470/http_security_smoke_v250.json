@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "path": "/index.php",
+      "method": "GET",
+      "status": 303,
+      "expected": 303,
+      "location": "/aivisiory/login",
+      "ok": true,
+      "body_preview": ""
+    },
+    {
+      "path": "/api/local_analyze.php",
+      "method": "GET",
+      "status": 405,
+      "expected": 405,
+      "location": null,
+      "ok": true,
+      "body_preview": "{\"error\":\"METHOD_NOT_ALLOWED\"}"
+    },
+    {
+      "path": "/api/local_analyze.php",
+      "method": "POST",
+      "status": 401,
+      "expected": 401,
+      "location": null,
+      "ok": true,
+      "body_preview": "{\"error\":\"UNAUTHENTICATED\"}"
+    }
+  ],
+  "pass": 3,
+  "fail": 0,
+  "scope": "REAL_HTTP_UNAUTHENTICATED_ONLY",
+  "mysql": "NOT_TESTED",
+  "external_apis": "NOT_TESTED"
+}

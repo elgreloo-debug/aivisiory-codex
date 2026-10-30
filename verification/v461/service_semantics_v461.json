@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "assertions": 819,
+  "new_service_language_pdf_renders": 117,
+  "provider_calls": 0,
+  "source_output": "PASS service semantics v278: 819 assertions;117 new service/language PDF renders plus legacy; no provider calls"
+}

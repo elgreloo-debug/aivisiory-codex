@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "assertions": 12,
+  "scope": "loopback HTTP + PHP cURL; production public DNS/TLS not exercised"
+}

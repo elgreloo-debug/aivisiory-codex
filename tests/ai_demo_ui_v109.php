@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__);
+$page=file_get_contents($root.'/public/ai_demo.php');
+$js=file_get_contents($root.'/public/assets/js/ai-demo.js');
+$view=file_get_contents($root.'/src/Dashboard/DashboardView.php');
+assert(str_contains($page,'Security::requireIdentity($_SESSION)'));
+assert(str_contains($page,'Security::csrfToken()'));
+assert(str_contains($page,'/aivisiory/api/ai/offline-demo'));
+assert(str_contains($page,'name="observation"'));
+assert(!str_contains($page,'name="provider"'));
+assert(str_contains($page,'assets/js/ai-demo.js'));
+assert(str_contains($js,"credentials:'same-origin'"));
+assert(str_contains($js,'textContent=JSON.stringify'));
+assert(str_contains($js,'result.provider_called!==false'));
+assert(str_contains($js,'result.wallet_mutated!==false'));
+assert(str_contains($js,'ru:{')&&str_contains($js,'en:{')&&str_contains($js,'uk:{'));
+assert(str_contains($view,'href="/aivisiory/ai-demo"'));
+echo "ai_demo_ui_v109 PASS\n";

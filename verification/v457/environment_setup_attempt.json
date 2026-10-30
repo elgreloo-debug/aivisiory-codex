@@ -1,0 +1,43 @@
+{
+  "attempted_packages": [
+    "php8.3-cli",
+    "php8.3-mysql",
+    "php8.3-xml",
+    "php8.3-mbstring",
+    "php8.3-curl",
+    "php8.3-zip",
+    "mysql-server",
+    "apache2",
+    "libapache2-mod-php8.3"
+  ],
+  "installed_successfully": [
+    "php8.3-cli 8.3.6",
+    "php8.3-mysql",
+    "php8.3-xml (DOM)",
+    "php8.3-mbstring",
+    "php8.3-curl",
+    "php8.3-zip",
+    "mysql-client/server-core 8.0.46",
+    "apache2-bin 2.4.58",
+    "libapache2-mod-php8.3"
+  ],
+  "not_installed_or_incomplete": [
+    "mysql-server 8.0 server package preinstall failed to create system group via audit interface",
+    "apache2 meta package extraction failed to set ownership in /var/cache/apache2",
+    "ssl-cert was removed after its postinst could not create its system group"
+  ],
+  "mysql_server_attempt": {
+    "status": "BLOCKED",
+    "initialized_in_scratch": true,
+    "error": "UNIX Socket: Operation not permitted",
+    "tcp_accepting": false
+  },
+  "apache_attempt": {
+    "status": "BLOCKED",
+    "config_syntax": "PASS",
+    "error": "setgid: unable to set group id to Group 33",
+    "http_service_started": false
+  },
+  "apt_method": "Ubuntu snapshot apt indexes fetched with APT::Sandbox::User=root and workspace archive cache; package configuration restrictions remain.",
+  "no_project_credentials_used": true
+}

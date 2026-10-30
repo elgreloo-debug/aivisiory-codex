@@ -1,0 +1,26 @@
+{
+  "php_files_linted": 521,
+  "syntax_errors": [],
+  "selected_tests": [
+    {
+      "test": "test_monitoring_evaluation_v332.php",
+      "passed": true,
+      "output": "PASS monitoring snapshot evaluation v332\n"
+    },
+    {
+      "test": "test_verified_service_gateway_v330.php",
+      "passed": true,
+      "output": "PASS verified gateway v330: 25 local, 4 bound, 6 unavailable\n"
+    },
+    {
+      "test": "test_gateway_bound_v328.php",
+      "passed": true,
+      "output": "PASS gateway bound v328: 13 checks\n"
+    },
+    {
+      "test": "test_factor_coverage_summary_v324.php",
+      "passed": true,
+      "output": "PASS factor coverage summary v324\n"
+    }
+  ]
+}

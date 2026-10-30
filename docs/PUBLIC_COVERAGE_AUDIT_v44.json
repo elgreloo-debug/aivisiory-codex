@@ -1,0 +1,10 @@
+{
+  "version": "v44",
+  "landing_slugs": 16,
+  "missing_landing_content": [],
+  "localized_page_types": 25,
+  "localized_variants": 75,
+  "blog_articles_finished": false,
+  "design_v8_13_visual_match_verified": false,
+  "mysql_integration_verified": false
+}

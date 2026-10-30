@@ -1,0 +1,12 @@
+{
+  "routes": 46,
+  "service_groups": 35,
+  "public_content_entries": 14,
+  "blog_draft_records": 18,
+  "blog_images_verified": false,
+  "mysql_integration_verified": false,
+  "v8_13_visual_parity_verified": false,
+  "production_ready": false,
+  "php_lint_total": 37,
+  "php_lint_failures": []
+}

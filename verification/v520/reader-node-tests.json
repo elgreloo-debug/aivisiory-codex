@@ -1,0 +1,23 @@
+{
+  "commands": [
+    [
+      "node",
+      "tests/batch_import_reader_v519.js"
+    ],
+    [
+      "node",
+      "tests/native_batch_reader_v520.js"
+    ]
+  ],
+  "exit_code": 0,
+  "scope": "Developer-only Node tests; no product Node dependency",
+  "cases": [
+    "native1201row batches500/500/201",
+    "metadata inspection without data rows",
+    "global rowCount preserved",
+    "header overhead/escaped URL byte budget",
+    "legacy400k/new200k reader profile",
+    "CSV quoted UTF8/multiline regression",
+    "invalid UTF8 and metadata rejected"
+  ]
+}

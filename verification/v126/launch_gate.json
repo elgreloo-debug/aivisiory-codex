@@ -1,0 +1,113 @@
+{
+    "status": "NOT_READY",
+    "passed": 13,
+    "total": 21,
+    "checks": [
+        {
+            "check": "php_version",
+            "pass": true,
+            "detail": "8.4.24"
+        },
+        {
+            "check": "extension_pdo",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "extension_pdo_mysql",
+            "pass": false,
+            "detail": ""
+        },
+        {
+            "check": "extension_curl",
+            "pass": false,
+            "detail": ""
+        },
+        {
+            "check": "extension_openssl",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "extension_json",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "extension_mbstring",
+            "pass": false,
+            "detail": ""
+        },
+        {
+            "check": "services_json",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "services_35",
+            "pass": true,
+            "detail": "35"
+        },
+        {
+            "check": "json_routes.json",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "json_service_readiness_v100.json",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "json_ai_model_registry.example.json",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "migration_sequence_001_to_018",
+            "pass": true,
+            "detail": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+        },
+        {
+            "check": "registry_migration",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "model_review_store",
+            "pass": true,
+            "detail": ""
+        },
+        {
+            "check": "db_configured",
+            "pass": false,
+            "detail": ""
+        },
+        {
+            "check": "platform_admin_isolated",
+            "pass": true,
+            "detail": "Separate platform admin scaffold exists; live DB/2FA/browser checks still required"
+        },
+        {
+            "check": "live_mysql_integration",
+            "pass": false,
+            "detail": "Requires isolated MySQL database and migrations"
+        },
+        {
+            "check": "provider_live_integration",
+            "pass": false,
+            "detail": "Requires controlled live API tests and verified pricing"
+        },
+        {
+            "check": "wallet_paypal_e2e",
+            "pass": false,
+            "detail": "Requires sandbox payment/reconciliation and concurrency tests"
+        },
+        {
+            "check": "browser_e2e",
+            "pass": false,
+            "detail": "Requires Apache/browser/mobile and auth security tests"
+        }
+    ],
+    "side_effects": false
+}

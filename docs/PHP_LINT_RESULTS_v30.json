@@ -1,0 +1,142 @@
+[
+  [
+    "src/SessionGuard.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/SessionGuard.php"
+  ],
+  [
+    "src/Security.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Security.php"
+  ],
+  [
+    "src/Db.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Db.php"
+  ],
+  [
+    "src/LoginGuard.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/LoginGuard.php"
+  ],
+  [
+    "src/Auth.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Auth.php"
+  ],
+  [
+    "src/ImpactEndpoint.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/ImpactEndpoint.php"
+  ],
+  [
+    "src/ImpactCalculator.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/ImpactCalculator.php"
+  ],
+  [
+    "src/SafeUrlPolicy.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/SafeUrlPolicy.php"
+  ],
+  [
+    "src/ImpactDashboard.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/ImpactDashboard.php"
+  ],
+  [
+    "tests/architecture_v28.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/tests/architecture_v28.php"
+  ],
+  [
+    "tests/integration_contract.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/tests/integration_contract.php"
+  ],
+  [
+    "tests/security_v27.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/tests/security_v27.php"
+  ],
+  [
+    "tests/auth_contract.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/tests/auth_contract.php"
+  ],
+  [
+    "tests/routing_v29.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/tests/routing_v29.php"
+  ],
+  [
+    "public/logout.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/public/logout.php"
+  ],
+  [
+    "public/login.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/public/login.php"
+  ],
+  [
+    "public/index.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/public/index.php"
+  ],
+  [
+    "scripts/migrate.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/scripts/migrate.php"
+  ],
+  [
+    "scripts/preflight.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/scripts/preflight.php"
+  ],
+  [
+    "public/api/impact.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/public/api/impact.php"
+  ],
+  [
+    "src/Pagination/SqlPager.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Pagination/SqlPager.php"
+  ],
+  [
+    "src/Routing/HttpKernel.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Routing/HttpKernel.php"
+  ],
+  [
+    "src/Routing/RouteResolver.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Routing/RouteResolver.php"
+  ],
+  [
+    "src/Locale/en.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Locale/en.php"
+  ],
+  [
+    "src/Locale/ru.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Locale/ru.php"
+  ],
+  [
+    "src/Locale/Translator.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Locale/Translator.php"
+  ],
+  [
+    "src/Locale/uk.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Locale/uk.php"
+  ],
+  [
+    "src/Registry/Registry.php",
+    true,
+    "No syntax errors detected in /mnt/data/AIVisiory_READINESS_AUDIT_v30/src/Registry/Registry.php"
+  ]
+]

@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "test": "026 applied and repeat skipped",
+      "status": "PASS"
+    },
+    {
+      "test": "existing passwords balances and local reports byte-for-byte preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "network table starts empty, no fabricated results",
+      "status": "PASS"
+    }
+  ]
+}

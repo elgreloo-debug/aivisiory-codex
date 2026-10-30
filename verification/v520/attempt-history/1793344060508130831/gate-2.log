@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/var/www/html/tests/integration/mock_http_v520.py", line 104, in <module>
+    check('native first500 HTTP',imp('append',id=nid,sequence=0,payload={'native':{'header':header,'rows':native_rows(0,500),'file_rows':1201}})[1]['rows']==500)
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'rows'

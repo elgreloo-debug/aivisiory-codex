@@ -1,0 +1,296 @@
+{
+  "version": "v489",
+  "version_number": 489,
+  "date": "2026-10-28",
+  "status": "DEVELOPMENT",
+  "production_ready": false,
+  "scope": "Localized platform-admin login, overview, support, provider settings and price-draft screens in EN/RU/UA; reran PHP, offline and lint checks.",
+  "specification": {
+    "source": "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt",
+    "sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "expected_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+    "hash_matches": true,
+    "factor_categories": 16,
+    "factor_rows": 349,
+    "factor_unique_ids": 349,
+    "services_required": 35
+  },
+  "environment": {
+    "php": "8.3.6",
+    "extensions": {
+      "dom": true,
+      "mbstring": true,
+      "pdo_mysql": true,
+      "pdo_sqlite": true
+    },
+    "mysql_client": "8.0.46",
+    "mysql_server_current": "BLOCKED: mysqld cannot create UNIX socket (Operation not permitted), TCP listener did not start",
+    "apache_binary": "present, /etc/apache2/apache2.conf absent; apache2 -t blocked",
+    "phpmyadmin": "not installed at /usr/share/phpmyadmin/index.php",
+    "browser_binary": "not found",
+    "docker": "Docker CLI/Compose are installed; Docker Engine API is unavailable (permission denied; /var/run/docker.sock absent)",
+    "external_integrations": "NOT CALLED",
+    "latest_detailed_probe": "v488; not rerun during v489 code-localization work"
+  },
+  "current_checks": {
+    "php_tests": {
+      "PASS": 394,
+      "FAIL": 0,
+      "BLOCKED_ENV": 0,
+      "report": "verification/v489/php_test_report.json"
+    },
+    "offline_gate": {
+      "status": "PASS",
+      "passed": 26,
+      "total": 26,
+      "report": "verification/v489/offline_gate.json"
+    },
+    "php_lint": {
+      "scope": "src/public/scripts/tests",
+      "files_checked": 732,
+      "errors": [],
+      "status": "PASS",
+      "report": "verification/v489/php_lint.json"
+    },
+    "public_http_routes": {
+      "status": "NOT_RERUN_V489",
+      "last_observed_version": "v488",
+      "last_observed_counts": {
+        "PASS": 75,
+        "FAIL": 0,
+        "ENV_BLOCKED": 3
+      }
+    },
+    "public_route_database": "NOT_TESTED_IN_V489",
+    "api_tables_unauthenticated_http": {
+      "passed": 3,
+      "total": 3,
+      "status": "PASS"
+    },
+    "sql_pager_sqlite": {
+      "assertions": 12,
+      "status": "PASS"
+    },
+    "migration_static_gate": {
+      "status": "PASS",
+      "migration_count": 39,
+      "sql_statement_count": 69,
+      "created_tables": 63,
+      "foreign_key_references": 64,
+      "version_gaps": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "issues": [],
+      "database_execution": "NOT_TESTED"
+    },
+    "admin_locale_contract": {
+      "assertions": 80,
+      "status": "PASS",
+      "scope": "source and catalog contract; no browser rendering/database workflow"
+    },
+    "external_integrations": "NOT CALLED; optional provider probe action was not invoked"
+  },
+  "historical_database_evidence": {
+    "version": "v486",
+    "status": "PASS_HISTORICAL_NOT_RERUN_IN_V489",
+    "mysql_server": "8.0.46",
+    "integration_phases": 17,
+    "integration_passed": 17,
+    "customer_settings_report_support_notifications_http": "21/21 PASS",
+    "platform_admin_http": "12/12 PASS",
+    "migration_execution": "apply/repeat/status/restore PASS, migrations 001-032 and 039-045",
+    "evidence": "verification/v486/",
+    "caveat": "Evidence is from v486 and was not rerun in v489; current v488 sandbox probe could not start mysqld, and no DB work was part of v489."
+  },
+  "routes": {
+    "registered": 64,
+    "clean_apache_routes": 85,
+    "planned_routes": [
+      {
+        "id": "admin_paypal",
+        "path": "/admin/paypal",
+        "controller": "PLANNED_admin_paypal"
+      }
+    ],
+    "public_route_http": {
+      "pass": 75,
+      "fail": 0,
+      "blocked_environment": 3,
+      "total": 78,
+      "blocked": "blog landing page EN/RU/UA require DB-backed data in current no-DB run",
+      "last_observed_version": "v488; not rerun in v489"
+    },
+    "api_tables": {
+      "status": "IMPLEMENTED_BOUNDED_ALLOWLIST",
+      "path": "/api/tables/{dataset}",
+      "supported_datasets": [
+        "projects"
+      ],
+      "tenant_and_user_membership_scoped": true,
+      "page_max": 1000,
+      "page_size_max": 100,
+      "authenticated_mysql_http": "NOT_TESTED_ENVIRONMENT",
+      "ui_integration": "NOT_INTEGRATED; existing project views retain dedicated repository rendering"
+    }
+  },
+  "services": {
+    "total": 35,
+    "e2e_certified": 0,
+    "classification": {
+      "PARTIAL_LOCAL_PROCESSOR": 22,
+      "MOCK_ONLY_OR_FIXTURE_PATH": 9,
+      "PREPARATION_ONLY": 3,
+      "NEEDS_CONNECTION_OR_IMPLEMENTATION": 1
+    },
+    "acceptance": {
+      "BLOCKED_E2E_NOT_CERTIFIED": 35
+    },
+    "shared_virtual_pipeline": {
+      "services": 35,
+      "pipeline_validated": 35,
+      "positive_pass": 35,
+      "positive_uncovered": 0,
+      "positive_failed": 0,
+      "positive_blocked_env": 0,
+      "negative_pass": 35,
+      "negative_failed": 0,
+      "oversize_pass": 35,
+      "oversize_failed": 0
+    },
+    "assessment": "No service lifecycle change in v489; individual E2E certification remains 0/35."
+  },
+  "factors": {
+    "total": 349,
+    "e2e_certified": 0,
+    "category_rows": {
+      "A Technical SEO": 35,
+      "B On-Page SEO": 32,
+      "C Core Web Vitals и производительность": 22,
+      "D E-E-A-T, качество и доверие": 21,
+      "E Internal Linking и архитектура сайта": 17,
+      "F Off-Page SEO": 15,
+      "G AI Visibility / GEO / AEO": 30,
+      "H Conversion Rate Optimization": 32,
+      "I UX/UI и пользовательское поведение": 18,
+      "J Search Intent и конкурентный анализ": 19,
+      "K SERP Optimization и CTR": 18,
+      "L Structured Data": 15,
+      "M E-commerce и B2B SEO": 22,
+      "N Local и International SEO": 15,
+      "O Analytics и Attribution": 18,
+      "P Growth Opportunities": 20
+    },
+    "acceptance": {
+      "BLOCKED": 349
+    },
+    "assessment": "No factor lifecycle change in v489; individual E2E certification remains 0/349."
+  },
+  "finance_security": {
+    "wallet_unit_and_offline_contracts": "PASS current PHP/offline checks",
+    "wallet_concurrency_http_and_restore": "PASS in v486 historical disposable MySQL evidence; not rerun in v487",
+    "live_payment": "DISABLED",
+    "target_topup_minimum_usd": 10,
+    "target_margin_percent": 70,
+    "security": "Offline/auth/ACL/CSRF/tenant/URL and wallet regression contracts passed; full current DB-backed HTTP, Apache, browser, exports, queue and deployment acceptance blocked."
+  },
+  "design": {
+    "approved_v813_prototype_present": true,
+    "visual_comparison": "NOT RUN (no browser)"
+  },
+  "readiness_scorecard": {
+    "architecture_and_code_conventions": 4,
+    "public_site": 3,
+    "customer_cabinet": 3,
+    "platform_admin": 3,
+    "services": 2,
+    "seo_factor_coverage": 1,
+    "finance": 3,
+    "security_certification": 2,
+    "localization": 4,
+    "design_accessibility": 1,
+    "production_operations": 1,
+    "overall_client_launch_readiness": 2,
+    "scale": "indicative 1–5 engineering audit judgement; not a test pass rate",
+    "score_note": "Admin/localization ratings reflect code and source-contract evidence only. No browser rendering was tested. Overall launch readiness remains 2/5 because P0 service, factor and target-environment acceptance remain open.",
+    "rationale": {
+      "platform_admin": "3/5: five key screens localized and covered by source/catalog checks; database workflow and browser acceptance still open.",
+      "localization": "4/5: EN/RU/UA catalogs and locale retention covered for admin shell/screens; browser and accessibility rendering not verified.",
+      "overall_client_launch_readiness": "2/5: P0 MySQL/Apache, 35 service E2E, 349 factor E2E and browser acceptance remain open."
+    }
+  },
+  "top_findings": [
+    {
+      "priority": "P0",
+      "finding": "0/349 SEO factors and 0/35 services have individual end-to-end acceptance; generic fixture/contract success is not customer-ready service proof."
+    },
+    {
+      "priority": "P0",
+      "finding": "The live customer environment is unverified: current MySQL daemon cannot start, Apache config is absent, and phpMyAdmin is not installed here."
+    },
+    {
+      "priority": "P0",
+      "finding": "35/35 service virtual pipeline passes currently, but service matrix still classifies 22 partial local, 9 mock/fixture, 3 preparation-only and 1 needs-connection/implementation; evidence provenance varies."
+    },
+    {
+      "priority": "P1",
+      "finding": "Public static route audit is 75/78; three DB-dependent blog locales return 503 in current no-DB audit."
+    },
+    {
+      "priority": "P1",
+      "finding": "Admin login, overview, support, provider configuration and pricing drafts now share EN/RU/UA translations with 80 passing source/catalog assertions; authenticated database rendering and browser/accessibility acceptance remain unverified."
+    },
+    {
+      "priority": "P1",
+      "finding": "Platform admin operations/localization, browser/mobile accessibility, Apache headers/rewrite, backups/restore on target and production observability are not accepted."
+    },
+    {
+      "priority": "P1",
+      "finding": "Financial ledger safeguards have strong local/historical regression evidence, but payment provider callbacks and production reconciliation are disabled/unverified."
+    },
+    {
+      "priority": "P1",
+      "finding": "Universal table endpoint supports only the explicitly safe projects dataset; other datasets need an approved schema/ACL contract and are denied."
+    }
+  ],
+  "launch_blockers": [
+    "individual E2E acceptance for all 35 services",
+    "individual E2E acceptance for all 349 factors",
+    "fresh MySQL 8 migrations and authenticated HTTP integration on supported environment",
+    "Apache runtime and phpMyAdmin/XAMPP installation acceptance",
+    "browser/mobile and accessibility acceptance plus V8.13 visual comparison",
+    "database-backed blog pages and dynamic article routes",
+    "resolve or implement /api/tables/{dataset}; resolve /admin/paypal scope",
+    "complete operational admin/localization and production runbooks, monitoring, backups and recovery",
+    "sandbox provider/payment acceptance only after separate authorization",
+    "decide which additional datasets the universal table API must expose; only projects is currently allowlisted",
+    "run authenticated API table and membership-revocation scenarios on MySQL 8/Apache"
+  ],
+  "source_hash_matches": true,
+  "services_total": 35,
+  "service_e2e_certified": 0,
+  "factors_total": 349,
+  "factor_e2e_certified": 0,
+  "customer_cabinet": {
+    "api_tables_http": {
+      "unauthenticated_boundary": "3/3 PASS",
+      "sqlite_pager_scope": "12 assertions PASS",
+      "authenticated_mysql_scenario": "NOT_TESTED_ENVIRONMENT"
+    },
+    "full_browser_visual": "NOT RUN"
+  },
+  "changes": [
+    "implemented /api/tables/{dataset} for allowlisted projects dataset",
+    "member-scoped SQL pagination with bounded page size/depth and allowlisted sort",
+    "wired dataset dynamic path in Apache route generator and local dev router",
+    "added SQLite data-scope tests, API route contract test and guest HTTP tests",
+    "updated readiness snapshot test to validate latest audit rather than hardcoded v486",
+    "introduced shared AdminLocale resolver and translation catalogs for admin login, overview, support, providers and price drafts",
+    "preserved locale on admin navigation/forms and retained owner/role/CSRF/price-draft/provider action boundaries",
+    "added 80 localization/source-contract assertions; did not execute provider probes or live integrations"
+  ]
+}

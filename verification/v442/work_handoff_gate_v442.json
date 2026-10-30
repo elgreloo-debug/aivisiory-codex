@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "docs/PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt": true,
+    "docs/MANDATORY_PROMPT_COMPLIANCE.md": true,
+    "config/services.json": true,
+    "config/factors.json": true,
+    "scripts/work_acceptance_v430.py": true,
+    "docs/WORK_HANDOFF_v442_2026-10-27.md": true,
+    "scripts/static_contract_gate_v436.py": true,
+    "scripts/service_readiness_v429.py": true,
+    "mandatory_prompt_sha256_match": true
+  },
+  "mandatory_prompt_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+  "source_gate": "PASS",
+  "production_ready": false,
+  "integration_tests": "NOT_RUN"
+}

@@ -1,0 +1,23 @@
+{
+    "scope": "Local encrypted logical backup\/isolated restore and alert spool; no offsite\/email delivery",
+    "checks": [
+        "alert dedupe",
+        "attention and recovery transitions",
+        "AES-GCM encrypted private snapshot",
+        "wrong key rejected",
+        "tamper rejected",
+        "all tables and binary-safe row contents restored",
+        "existing restore schema preserved"
+    ],
+    "backup": {
+        "tables": 65,
+        "bytes": 346845,
+        "sha256": "605e3f6149b5baaa8160d65b121a72be80f7374379c2155d217d6630f8d376e9",
+        "encrypted": true
+    },
+    "restore": {
+        "database": "aivisiory_restore_cc2e867033d7",
+        "tables": 65,
+        "rows": 1161
+    }
+}

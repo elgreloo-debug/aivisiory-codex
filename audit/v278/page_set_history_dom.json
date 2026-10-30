@@ -1,0 +1,25 @@
+{
+  "scope": "jsdom+real HTTP/MySQL; history pagination fixture copies, not independent content analyses",
+  "cases": [
+    {
+      "test": "set history SSR limited to20 rows",
+      "status": "PASS"
+    },
+    {
+      "test": "set numeric paging replaces the slice",
+      "status": "PASS"
+    },
+    {
+      "test": "set Show more appends without duplicates",
+      "status": "PASS"
+    },
+    {
+      "test": "main workspace handler ignores new list kind",
+      "status": "PASS"
+    },
+    {
+      "test": "set history search returns fresh empty slice",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": "v482",
+  "date": "2026-10-28",
+  "php_tests": {
+    "PASS": 390,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0
+  },
+  "offline_gate": {
+    "status": "PASS",
+    "passed": 22,
+    "total": 22
+  },
+  "php_lint": {
+    "files_checked": 720,
+    "errors": [],
+    "status": "PASS"
+  },
+  "localized_comparison_view": {
+    "passed": 11,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "comparison_js_syntax": "PASS",
+  "migration_apply_repeat": "PASS",
+  "mysql_version": "8.0.46-0ubuntu0.24.04.3",
+  "mysql_integration_gate": {
+    "passed": 14,
+    "total": 14,
+    "status": "PASS"
+  },
+  "comparison_persistence_and_recheck_cases": 9,
+  "factor_A19": "PARTIAL IMPLEMENTATION / BLOCKED E2E",
+  "services_total": 35,
+  "service_e2e_certified": 0,
+  "factors_total": 349,
+  "factor_e2e_certified": 0,
+  "apache_browser": "NOT RUN: browser binary unavailable",
+  "external_integrations": "NOT CALLED",
+  "production_readiness": "NOT READY"
+}

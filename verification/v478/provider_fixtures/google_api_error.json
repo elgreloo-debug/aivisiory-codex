@@ -1,0 +1,1 @@
+{"_fixture":{"status":"DEMO","provider":"google","live":false,"http_status":429},"error":{"code":429,"message":"Synthetic quota fixture","status":"RESOURCE_EXHAUSTED"}}

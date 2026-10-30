@@ -1,0 +1,13 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/NetworkAnalysis/CapturedPageReport.php';require_once __DIR__.'/../src/LocalAnalysis/WorkspaceView.php';
+use AIVisiory\NetworkAnalysis\CapturedPageReport as R;
+use AIVisiory\Audit\DiagnosticReport as D;
+$n=0;function cp274(bool $v,string $m):void{global $n;if(!$v)throw new RuntimeException($m);$n++;}
+$url='https://example.org/';$at='2026-10-23T10:00:00Z';
+$c=['source'=>'CONTROLLED_HTTP_TEST','target_url'=>$url,'page'=>['state'=>'COMPLETE','hops'=>[['url'=>$url,'status'=>404]],'response'=>['url'=>$url,'status'=>404,'fetched_at'=>$at,'headers'=>['content-type'=>['text/html'],'x-robots-tag'=>['noindex']],'body'=>'<html><head><title>Error</title></head><body><p>private-page-marker</p></body></html>']],'errors'=>[]];
+foreach(['en','ru','ua'] as $lang){$r=R::build($c,7,$lang);cp274($r['source']==='CONTROLLED_HTTP_TEST','honest source');cp274($r['diagnostics']['version']==='controlled-diagnostics-v274','version');cp274(count($r['diagnostics']['checks'])===45,'HTML HTTP redirect checks');cp274(!str_contains(json_encode($r),'private-page-marker'),'body privacy');foreach($r['recommendations'] as $rec){cp274($rec['data_source']==='CONTROLLED_HTTP_TEST'&&$rec['evidence']['observed_at']===$at,'original timestamp');cp274(!array_diff(D::FIELDS,array_keys($rec)),'23 fields');} $view=\AIVisiory\LocalAnalysis\WorkspaceView::report(['id'=>1,'url'=>$url,'created_at'=>$at,'analyzer_version'=>'network-bundle-v274','result'=>$r],\AIVisiory\LocalAnalysis\WorkspaceText::get($lang),[],[],$lang);cp274(str_contains($view,'CONTROLLED_HTTP_TEST')&&!str_contains($view,'USER_SUPPLIED_HTML'),'truthful SSR');}
+foreach(['application/json','application/octet-stream',''] as $mime){$bad=$c;$bad['page']['response']['headers']['content-type']=[$mime];$bad['page']['response']['body']='not html';$r=R::build($bad,7);$checks=array_column($r['diagnostics']['checks'],null,'code');cp274(count($checks)===6&&!isset($checks['MISSING_TITLE']),'no fabricated HTML findings');cp274($checks['HTTP_META_CONFLICT']['status']==='NOT_MEASURED','no false header/meta conflict');}
+$empty=$c;$empty['page']['response']['body']='';cp274(R::build($empty,7)['diagnostics']['html_state']==='NOT_ANALYZED','empty body explicit');
+$a=R::build($c,7);$network=$c;$network['source']='NETWORK_HTTP';$b=R::build($network,7);cp274(D::compare($a['diagnostics'],$b['diagnostics'])['status']==='NOT_COMPARABLE','test never compared to real network');cp274(D::compare($a['diagnostics'],$a['diagnostics'])['status']==='COMPARABLE','same source comparable');
+echo "PASS captured report v274: $n assertions; component captures only\n";

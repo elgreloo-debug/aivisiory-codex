@@ -1,0 +1,100 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Services;
+/** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
+final class LocalDataProcessors {
+ public const VERSION='local-data-methods-v514';
+ public const SUPPORTED=['action_plan','decline_detection','post_fix_impact','ctr_opportunities','ranking_opportunities','growth_opportunities'];
+ private static function numeric($value):float {
+  if(!is_int($value)&&!is_float($value))throw new \InvalidArgumentException('INVALID_NUMERIC_METRIC');
+  if(!is_finite((float)$value)||$value<0)throw new \InvalidArgumentException('INVALID_NUMERIC_METRIC');
+  return (float)$value;
+ }
+ private static function countMetric($value):float {
+  $n=self::numeric($value);
+  if(floor($n)!==$n||$n>9007199254740991)throw new \InvalidArgumentException('INVALID_COUNT_METRIC');
+  return $n;
+ }
+ private static function series($history):array {
+  if(!is_array($history)||!array_is_list($history)||count($history)<2||count($history)>365)throw new \InvalidArgumentException('INVALID_HISTORY');
+  $last='';$result=[];
+  foreach($history as $point){
+   if(!is_array($point)||!is_string($point['date']??null)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$point['date']))throw new \InvalidArgumentException('INVALID_HISTORY');
+   $date=$point['date'];$dt=\DateTimeImmutable::createFromFormat('!Y-m-d',$date);
+   if(!$dt||$dt->format('Y-m-d')!==$date||$date<=$last)throw new \InvalidArgumentException('INVALID_HISTORY');
+   $result[]=['date'=>$date,'value'=>self::numeric($point['value']??null)];$last=$date;
+  }
+  return $result;
+ }
+ public static function run(string $service,array $input):array {
+  if(!in_array($service,self::SUPPORTED,true))throw new \InvalidArgumentException('LOCAL_PROCESSOR_UNAVAILABLE');
+  $result=['service'=>$service,'source'=>'USER_SUPPLIED_DATA','status'=>'LOCAL_ANALYSIS_NOT_LIVE','observed_at'=>null,'execution_kind'=>'LOCAL_DATA_PROCESSOR','limits'=>['No external data verification, no provider calls, no live results and no billing.']];
+  if($service==='ctr_opportunities'||$service==='ranking_opportunities'){
+   $rows=$input['gsc_metrics']??null;
+   if(!is_array($rows)||!array_is_list($rows)||count($rows)>1000||$rows===[])throw new \InvalidArgumentException('INVALID_GSC_METRICS');
+   $opportunities=[];$seen=[];
+   foreach($rows as $i=>$row){
+    if(!is_array($row)||!is_string($row['query']??null)||trim($row['query'])===''||strlen($row['query'])>500)throw new \InvalidArgumentException('INVALID_GSC_METRICS');
+    foreach(['clicks','impressions','position'] as $key){if(!array_key_exists($key,$row))throw new \InvalidArgumentException('INVALID_GSC_METRICS');}
+    $clicks=self::countMetric($row['clicks']);$impressions=self::countMetric($row['impressions']);$position=self::numeric($row['position']);
+    if($clicks>$impressions||$position<1||$position>1000||($impressions===0.0&&$clicks!==0.0))throw new \InvalidArgumentException('INVALID_GSC_METRICS');
+    $fingerprint=json_encode([mb_strtolower(trim($row['query']),'UTF-8'),$clicks,$impressions,$position,$row['url']??null,$row['device']??null,$row['country']??null,$row['date']??null],JSON_THROW_ON_ERROR);
+    if(isset($seen[$fingerprint]))throw new \InvalidArgumentException('DUPLICATE_GSC_METRIC');$seen[$fingerprint]=true;
+    $ctr=$impressions>0?$clicks/$impressions:0;
+   // Wilson score interval: descriptive uncertainty for supplied aggregate counts,
+   // not a Google ranking signal or a forecast of future clicks.
+   $ctrInterval=null;
+   if($impressions>0){
+    $z=1.959963984540054;$z2=$z*$z;$den=1+$z2/$impressions;
+    $center=($ctr+$z2/(2*$impressions))/$den;
+    $half=$z*sqrt(($ctr*(1-$ctr)+$z2/(4*$impressions))/$impressions)/$den;
+    $ctrInterval=['lower_percent'=>round(max(0,$center-$half)*100,3),'upper_percent'=>round(min(1,$center+$half)*100,3),'method'=>'WILSON_95_DESCRIPTIVE'];
+   }
+    $match=$service==='ctr_opportunities'?($impressions>=100&&$position<=10&&$ctr<0.03):($impressions>=50&&$position>=4&&$position<=20);
+    if($match)$opportunities[]=['query'=>$row['query'],'clicks'=>$clicks,'impressions'=>$impressions,'position'=>$position,'ctr_percent'=>round($ctr*100,2),'ctr_interval'=>$ctrInterval,'source_index'=>$i,'priority_score'=>round($impressions*($service==='ctr_opportunities'?(0.03-$ctr):1/$position),3)];
+   }
+   usort($opportunities,static fn($a,$b)=>($b['priority_score']<=>$a['priority_score'])?:($a['source_index']<=>$b['source_index']));
+   $result['result']=['opportunities'=>$opportunities,'rows_checked'=>count($rows),'method'=>'HEURISTIC_NOT_FORECAST'];
+  } elseif($service==='growth_opportunities'){
+   $history=self::series($input['history']??null);
+   $keywords=$input['keywords']??null;
+   if(!is_array($keywords)||!array_is_list($keywords)||count($keywords)>500)throw new \InvalidArgumentException('INVALID_KEYWORDS');
+   foreach($keywords as $word){if(!is_string($word)||trim($word)===''||strlen($word)>500)throw new \InvalidArgumentException('INVALID_KEYWORDS');}
+   $first=$history[0]['value'];$last=$history[count($history)-1]['value'];
+   $result['result']=['trend'=>['first'=>$first,'last'=>$last,'absolute_change'=>$last-$first,'percent_change'=>$first>0?round(($last-$first)/$first*100,2):null],'keyword_count'=>count(array_unique($keywords)),'opportunity'=>$last>$first?'REVIEW_OBSERVED_GROWTH':'REVIEW_DECLINE_OR_STAGNATION','method'=>'DESCRIPTIVE_ONLY'];
+  } elseif($service==='action_plan'){
+   $findings=$input['findings']??null;
+   if(!is_array($findings)||!array_is_list($findings)||count($findings)>500||$findings===[])throw new \InvalidArgumentException('INVALID_FINDINGS');
+   $priority=['critical'=>0,'high'=>1,'medium'=>2,'low'=>3];$actions=[];
+   foreach($findings as $index=>$f){
+    if(!is_array($f)||!is_string($f['code']??null)||!preg_match('/^[A-Z][A-Z0-9_]{1,63}$/D',$f['code'])||!isset($priority[$f['severity']??'']))throw new \InvalidArgumentException('INVALID_FINDINGS');
+    $actions[]=['finding_code'=>$f['code'],'priority'=>match($f['severity']){'critical'=>'P0','high'=>'P1','medium'=>'P2','low'=>'P3'},'severity'=>$f['severity'],'source_index'=>$index,'action_code'=>'REVIEW_'. $f['code']];
+   }
+   usort($actions,static fn($a,$b)=>($priority[$a['severity']]<=>$priority[$b['severity']])?:($a['source_index']<=>$b['source_index']));
+   $result['result']=['actions'=>$actions,'count'=>count($actions)];
+  } elseif($service==='decline_detection'){
+   $history=self::series($input['history']??null);$alerts=[];
+   for($i=1;$i<count($history);$i++){
+    $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
+    if($previous>0&&$current<$previous&&($previous-$current)/$previous>=0.2){
+     $alerts[]=['date'=>$history[$i]['date'],'previous'=>$previous,'current'=>$current,'change_percent'=>round(($current-$previous)/$previous*100,2),'severity'=>'high'];
+    }
+   }
+   $result['result']=['alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20];
+  } else {
+   $baseline=$input['baseline']??null;$gsc=$input['gsc']??null;$ga4=$input['ga4']??null;
+   if(!is_array($baseline)||!is_array($gsc)||!is_array($ga4)||!is_array($baseline['gsc']??null)||!is_array($baseline['ga4']??null))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');
+   $delta=[];
+   foreach(['gsc'=>['clicks','impressions'],'ga4'=>['sessions','conversions']] as $source=>$fields){
+    foreach($fields as $field){
+     if(!array_key_exists($field,$baseline[$source]??[])||!array_key_exists($field,${$source}))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');
+     $before=self::countMetric($baseline[$source][$field]);$after=self::countMetric(${$source}[$field]);
+     $delta[$source][$field]=['before'=>$before,'after'=>$after,'absolute_change'=>$after-$before,'percent_change'=>$before>0?round(($after-$before)/$before*100,2):null];
+    }
+   }
+   $result['result']=['metrics'=>$delta,'attribution'=>'NOT_ESTABLISHED'];
+  }
+  $result['method_version']=self::VERSION;$result['result']['method_version']=self::VERSION;
+  return $result;
+ }
+}

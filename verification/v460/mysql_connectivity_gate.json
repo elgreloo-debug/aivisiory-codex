@@ -1,0 +1,10 @@
+{
+    "version": "v176",
+    "mysql_only": true,
+    "configured": false,
+    "pdo_mysql": true,
+    "connected": false,
+    "vendor_verified": false,
+    "server_version": null,
+    "error": "MYSQL_DSN_OR_PDO_MYSQL_MISSING"
+}

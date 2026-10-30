@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__).'/src/Seo/BrandConsistencyEvidence.php';
+require_once dirname(__DIR__).'/src/Seo/FactorEvidence.php';
+require_once dirname(__DIR__).'/src/Seo/FactorRecommendationRules.php';
+use AIVisiory\Seo\BrandConsistencyEvidence;
+use AIVisiory\Seo\FactorEvidence;
+use AIVisiory\Seo\FactorRecommendationRules;
+$fields=['html_title'=>'Acme Parts | Catalog','og_title'=>'Acme Parts catalog','twitter_title'=>'Catalog'];
+$unknown=BrandConsistencyEvidence::inspect(null,$fields);
+if($unknown['status']!=='NOT_MEASURED')throw new RuntimeException('GUESSED_BRAND');
+$known=BrandConsistencyEvidence::inspect('Acme Parts',$fields);
+if($known['status']!=='NEEDS_REVIEW'||$known['matching_title_declarations']!==2||$known['nonmatching_title_fields']!==['twitter_title'])throw new RuntimeException('BAD_MISMATCH');
+$all=BrandConsistencyEvidence::inspect('Acme Parts',['html_title'=>'Acme Parts catalog']);
+if($all['status']!=='OBSERVED')throw new RuntimeException('BAD_MATCH');
+$signals=['source'=>'HTML_ONLY','brand_consistency_evidence'=>$known];
+$factor=FactorEvidence::fromSignals($signals)['factors']['G15'];
+if($factor['status']!=='NEEDS_REVIEW')throw new RuntimeException('FACTOR_NOT_MAPPED');
+$recommendation=FactorRecommendationRules::forFactor('G15',$factor['status'],$factor['evidence']);
+if(($recommendation['trigger']['count']??null)!==1)throw new RuntimeException('RECOMMENDATION_NOT_MAPPED');
+$unknownFactor=FactorEvidence::fromSignals(['source'=>'HTML_ONLY','brand_consistency_evidence'=>$unknown])['factors']['G15'];
+if($unknownFactor['status']!=='NOT_MEASURED'||FactorRecommendationRules::forFactor('G15',$unknownFactor['status'],$unknownFactor['evidence'])!==null)throw new RuntimeException('UNMEASURED_HAS_RECOMMENDATION');
+echo "PASS brand consistency explicit-reference measurement, factor and recommendation\n";

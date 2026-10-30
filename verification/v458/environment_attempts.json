@@ -1,0 +1,23 @@
+{
+  "mysql8": {
+    "binary": "mysqld 8.0.46-0ubuntu0.24.04.3",
+    "attempts": [
+      "default MySQL 8 launch",
+      "TCP-only launch with --no-defaults --user=root --skip-socket --port 3307",
+      "TCP-only launch with --mysqlx=OFF and --socket=/dev/null"
+    ],
+    "result": "All attempts abort before TCP listener starts: MySQL returns MY-010269 UNIX Socket: Operation not permitted; MySQL client on 127.0.0.1:3307 returns connection refused. No MariaDB used for current MySQL acceptance."
+  },
+  "apache": {
+    "binary": "Apache 2.4.58; custom config syntax valid",
+    "attempts": [
+      "run with www-data user/group",
+      "local root-user config for isolated test"
+    ],
+    "result": "www-data launch fails setgid to group 33 under sandbox; Apache rejects root execution unless rebuilt with BIG_SECURITY_HOLE; no root-serving override or unsafe rebuild performed."
+  },
+  "browser": {
+    "result": "BLOCKED",
+    "detail": "Playwright package unavailable; existing Chrome binary malformed and segfaults on version probe."
+  }
+}

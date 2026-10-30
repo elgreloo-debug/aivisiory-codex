@@ -1,0 +1,56 @@
+{
+  "version": "provider-and-import-normalizers-v511-static",
+  "all_external_calls": "DISABLED; local file parsing only",
+  "provenance": {
+    "origin": "USER_IMPORTED",
+    "independently_verified": false,
+    "fixture_source": "DEMO; fixtures must never be presented as customer observations",
+    "source_labels": "User-declared only; not provider authenticated"
+  },
+  "limits": {"file_bytes": 1048576, "max_rows": 1000, "max_provider_pages": 25, "max_keywords_per_page": 500},
+  "serp_snapshot": {
+    "wrapper": {"provider": "serp_snapshot", "source": {"name": "user supplied label"}, "observed_at": "RFC3339 UTC second precision", "request_context": {"keyword": "query", "location": "market or location"}, "response": {"results": [{"position": 1, "url": "https://example.invalid/", "title": "optional", "snippet": "optional", "features": ["optional supplied SERP feature"]}]}},
+    "required": ["provider", "source.name", "observed_at", "request_context.keyword", "request_context.location", "response.results[].position", "response.results[].url"],
+    "optional": ["response.results[].title", "response.results[].snippet", "response.results[].features"],
+    "period": "Not required; snapshot timestamp is observed_at. No invented date range.",
+    "bounds": {"results": 1000, "position": [1, 1000], "title_chars": 1000, "snippet_chars": 3000, "features_per_result": 50, "feature_chars": 100},
+    "duplicate_key": "position + URL",
+    "scope": "One supplied SERP snapshot; not live search, independent ranking verification, trend or complete SERP capture",
+    "acceptance_status": "NOT_RUN"
+  },
+  "google_gsc": {
+    "provider": "google_gsc",
+    "required": ["provider", "period.start", "period.end", "request_context.dimensions", "response.rows[].keys", "response.rows[].clicks", "response.rows[].impressions"],
+    "dimensions_allowed": ["date", "query", "page", "device", "country"],
+    "required_dimensions": ["date", "query", "page"],
+    "units": {"clicks": "count", "impressions": "count", "position": "average_rank_1_to_1000_or_null"},
+    "normalization": "date/query/page rows; missing device/country normalize to all; CTR and weighted position are calculated only from supplied rows",
+    "bounds": {"rows": 1000},
+    "rejections": ["unknown or duplicate dimensions", "missing required dimensions", "invalid period/date", "row outside period", "inconsistent clicks/impressions", "duplicate rows", "invalid position"],
+    "acceptance_status": "NOT_RUN"
+  },
+  "google_ga4": {
+    "provider": "google_ga4",
+    "required": ["provider", "period.start", "period.end", "response.dimensionHeaders", "response.metricHeaders", "response.metadata.currencyCode", "response.rows"],
+    "dimensions_allowed": ["date", "pageLocation", "sessionDefaultChannelGroup"],
+    "required_dimensions": ["date", "pageLocation", "sessionDefaultChannelGroup"],
+    "metrics_allowed": ["sessions", "totalRevenue", "conversions", "keyEvents", "sessionsWithKeyEvents"],
+    "required_metrics": ["sessions", "totalRevenue", "one of conversions/keyEvents"],
+    "currency": "ISO 4217 code required; totalRevenue decimal major units is converted to currency-specific minor units without nonzero precision truncation",
+    "bounds": {"rows": 1000, "integer_values": "safe JavaScript integers"},
+    "normalization": "page/date/channel rows. converted_sessions is null unless sessionsWithKeyEvents supplied; do not infer it from conversions/events.",
+    "acceptance_status": "NOT_RUN"
+  },
+  "user_keyword_set": {
+    "provider": "user_keyword_set",
+    "wrapper": {"provider": "user_keyword_set", "period": {"start": "YYYY-MM-DD", "end": "YYYY-MM-DD"}, "response": {"pages": [{"url": "project page URL", "keywords": ["user-declared term"]}]}},
+    "required": ["provider", "period.start", "period.end", "response.pages[].url", "response.pages[].keywords"],
+    "allowed_services": ["competitor_analysis", "content_gaps"],
+    "bounds": {"pages": 25, "keywords_per_page": 500, "keyword_chars": 500},
+    "source_scope": "User-provided keyword lists and page URLs only; not full crawl, SERP, search volume or semantic gap analysis",
+    "acceptance_status": "NOT_RUN"
+  },
+  "csv_rank_tracking": {"headers": ["observed_at", "keyword", "location", "source_label", "url", "position", "title", "snippet", "features"], "required": ["observed_at", "keyword", "location", "url", "position"], "features_encoding": "JSON string array", "acceptance_status": "NOT_RUN"},
+  "cross_page_json": "page-set import remains separate from service imports; input shape is {pages:[{url_id,html}]}; only 2..20 existing project URLs, total HTML <= 1 MiB, no fetch/crawl, not independently verified",
+  "acceptance_status": "NOT_RUN"
+}

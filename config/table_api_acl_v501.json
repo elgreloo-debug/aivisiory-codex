@@ -1,0 +1,20 @@
+{
+  "version": "table-api-acl-v501",
+  "route": "GET /api/tables/{dataset}",
+  "allowlist": {
+    "projects": {
+      "source_table": "projects",
+      "required_memberships": ["active tenant_memberships for current user", "active project_memberships for current user"],
+      "tenant_scope": "identity.tenant_id",
+      "user_scope": "identity.user_id",
+      "selected_columns": ["id", "hostname", "created_at"],
+      "sort": {"newest": "created_at DESC, id DESC", "oldest": "created_at ASC, id ASC"},
+      "limits": {"page_min": 1, "page_max": 1000, "size_min": 1, "size_max": 100},
+      "response": {"ok": true, "dataset": "projects", "rows": [{"id": "integer", "hostname": "string", "created_at": "datetime"}], "page": "integer", "size": "integer", "total": "integer", "pages": "integer", "has_more": "boolean"}
+    }
+  },
+  "unknown_dataset": {"http_status": 404, "body": {"error": "DATASET_NOT_FOUND"}},
+  "other_datasets": "DENY_UNTIL_SCHEMA_AND_TENANT_USER_PROJECT_ACL_APPROVED",
+  "sql_identifiers_from_request": false,
+  "acceptance": "STATIC_CONTRACT_ONLY_NOT_HTTP_OR_MYSQL_VERIFIED"
+}

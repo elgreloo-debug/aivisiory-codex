@@ -1,0 +1,4936 @@
+{
+  "schema": "aivisiory-coverage-audit-v312",
+  "basis": "v307 canonical backlog + actual FactorEvidence $add calls in PHP source",
+  "note": "HTML evidence is not full implementation or certification; no live API, database, browser or billing tests were performed.",
+  "totals": {
+    "canonical_factors": 349,
+    "canonical_services": 35,
+    "factors_with_local_html_evidence": 28,
+    "factors_without_this_evidence": 321,
+    "certified_factors": 0,
+    "certified_services": 0
+  },
+  "factors": [
+    {
+      "id": "A01",
+      "name": "HTTP status codes",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A02",
+      "name": "Indexability",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A03",
+      "name": "Meta robots",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A04",
+      "name": "X-Robots-Tag",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A05",
+      "name": "robots.txt",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A06",
+      "name": "XML sitemap",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A07",
+      "name": "Canonical URL",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A08",
+      "name": "Redirect chains",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A09",
+      "name": "Redirect loops",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A10",
+      "name": "HTTP/HTTPS",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A11",
+      "name": "Mixed content",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A12",
+      "name": "URL structure",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A13",
+      "name": "URL parameters",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A14",
+      "name": "Duplicate URLs",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A15",
+      "name": "JavaScript rendering",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A16",
+      "name": "Mobile rendering",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A17",
+      "name": "Googlebot accessibility",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A18",
+      "name": "Crawl depth",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A19",
+      "name": "Orphan pages",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A20",
+      "name": "Soft 404",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A21",
+      "name": "Broken links",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A22",
+      "name": "Hreflang",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A23",
+      "name": "Pagination",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A24",
+      "name": "Structured data validation",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A25",
+      "name": "Server response stability",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A26",
+      "name": "4xx/5xx errors",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A27",
+      "name": "Internal crawlability",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A28",
+      "name": "Content accessibility",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A29",
+      "name": "Security-related SEO problems",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A30",
+      "name": "Duplicate and near-duplicate pages",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A31",
+      "name": "Incorrect canonicalization",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A32",
+      "name": "Sitemap consistency",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A33",
+      "name": "Index coverage",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A34",
+      "name": "Rendering differences between raw HTML and rendered DOM",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "A35",
+      "name": "Robots directives conflicts",
+      "services": [
+        "technical_seo",
+        "indexability",
+        "robots_sitemap",
+        "broken_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B01",
+      "name": "Title Tag",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B02",
+      "name": "Meta Description",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B03",
+      "name": "H1",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B04",
+      "name": "H2–H6",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B05",
+      "name": "Primary Keyword",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B06",
+      "name": "Secondary Keywords",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B07",
+      "name": "Search Intent",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B08",
+      "name": "Semantic Coverage",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B09",
+      "name": "Content Originality",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B10",
+      "name": "Content Depth",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B11",
+      "name": "Content Freshness",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B12",
+      "name": "Keyword Placement",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B13",
+      "name": "Keyword Stuffing",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B14",
+      "name": "Image Alt",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B15",
+      "name": "Image Filename",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B16",
+      "name": "Internal Anchor Text",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B17",
+      "name": "External References",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B18",
+      "name": "Content Formatting",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B19",
+      "name": "FAQ Content",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B20",
+      "name": "Duplicate Content",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B21",
+      "name": "Topical Relevance",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B22",
+      "name": "Content Readability",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B23",
+      "name": "Content Accuracy",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B24",
+      "name": "Search Intent Alignment",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B25",
+      "name": "Missing Important Sections",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B26",
+      "name": "Keyword Cannibalization",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B27",
+      "name": "Content Gap",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B28",
+      "name": "Topical Clusters",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B29",
+      "name": "Entity Coverage",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B30",
+      "name": "Information Gain",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B31",
+      "name": "Helpful Content",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "B32",
+      "name": "Content-to-Query Relevance",
+      "services": [
+        "page_seo",
+        "metadata",
+        "content",
+        "search_intent"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C01",
+      "name": "Largest Contentful Paint (LCP)",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C02",
+      "name": "Interaction to Next Paint (INP)",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C03",
+      "name": "Cumulative Layout Shift (CLS)",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C04",
+      "name": "Time to First Byte (TTFB)",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C05",
+      "name": "First Contentful Paint (FCP)",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C06",
+      "name": "Lighthouse Performance",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C07",
+      "name": "Render-blocking resources",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C08",
+      "name": "CSS optimization",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C09",
+      "name": "JavaScript optimization",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C10",
+      "name": "Image compression",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C11",
+      "name": "WebP/AVIF",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C12",
+      "name": "Lazy Loading",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C13",
+      "name": "Browser caching",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C14",
+      "name": "CDN",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C15",
+      "name": "Font optimization",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C16",
+      "name": "HTML/CSS/JS payload",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C17",
+      "name": "Mobile performance",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C18",
+      "name": "Desktop performance",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C19",
+      "name": "Third-party scripts",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C20",
+      "name": "Network requests",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C21",
+      "name": "Main-thread blocking",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "C22",
+      "name": "Server response time",
+      "services": [
+        "pagespeed",
+        "mobile",
+        "images"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D01",
+      "name": "Experience",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D02",
+      "name": "Expertise",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D03",
+      "name": "Authoritativeness",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D04",
+      "name": "Trustworthiness",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D05",
+      "name": "Author information",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D06",
+      "name": "Company information",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D07",
+      "name": "Contact information",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D08",
+      "name": "Privacy Policy",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D09",
+      "name": "Terms of Service",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D10",
+      "name": "Source credibility",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D11",
+      "name": "Factual accuracy",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D12",
+      "name": "Evidence and references",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D13",
+      "name": "Real case studies",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D14",
+      "name": "Testimonials",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D15",
+      "name": "Reviews",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D16",
+      "name": "Content ownership",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D17",
+      "name": "Editorial transparency",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D18",
+      "name": "Update dates",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D19",
+      "name": "Reputation signals",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D20",
+      "name": "Commercial trust",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "D21",
+      "name": "Potentially misleading claims",
+      "services": [
+        "content",
+        "ai_page_analysis"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E01",
+      "name": "Internal linking",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E02",
+      "name": "Topic clusters",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E03",
+      "name": "Breadcrumbs",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E04",
+      "name": "Navigation hierarchy",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E05",
+      "name": "Hub pages",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E06",
+      "name": "Orphan pages",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E07",
+      "name": "Crawl depth",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E08",
+      "name": "Broken internal links",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E09",
+      "name": "Anchor relevance",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E10",
+      "name": "Internal link distribution",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E11",
+      "name": "Important landing pages",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E12",
+      "name": "Cannibalization",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E13",
+      "name": "Category hierarchy",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E14",
+      "name": "Contextual links",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E15",
+      "name": "Link opportunities",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E16",
+      "name": "Excessive internal links",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "E17",
+      "name": "Pagination links",
+      "services": [
+        "internal_links"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F01",
+      "name": "Backlink profile",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F02",
+      "name": "Referring domains",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F03",
+      "name": "Link relevance",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F04",
+      "name": "Link quality",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F05",
+      "name": "Anchor diversity",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F06",
+      "name": "Lost backlinks",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F07",
+      "name": "New backlinks",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F08",
+      "name": "Link velocity",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F09",
+      "name": "Toxic or suspicious patterns",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F10",
+      "name": "Brand mentions",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F11",
+      "name": "Digital PR",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F12",
+      "name": "Competitor backlinks",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F13",
+      "name": "Link opportunities",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F14",
+      "name": "Authority signals",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "F15",
+      "name": "Unnatural link patterns",
+      "services": [
+        "backlinks"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G01",
+      "name": "AI crawler accessibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G02",
+      "name": "AI Search eligibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G03",
+      "name": "Google AI Overviews visibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G04",
+      "name": "Google AI Mode visibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G05",
+      "name": "ChatGPT visibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G06",
+      "name": "Perplexity visibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G07",
+      "name": "Microsoft Copilot visibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G08",
+      "name": "AI Answer Relevance",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G09",
+      "name": "Entity Clarity",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G10",
+      "name": "Factual Accuracy",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G11",
+      "name": "Source Credibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G12",
+      "name": "Unique Information",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G13",
+      "name": "Answer Completeness",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G14",
+      "name": "Content Structure",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G15",
+      "name": "Brand Consistency",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G16",
+      "name": "Citation Potential",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G17",
+      "name": "Topical Authority",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G18",
+      "name": "Information Freshness",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": true,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G19",
+      "name": "AI Referral Traffic",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G20",
+      "name": "AI Mentions",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G21",
+      "name": "AI Citations",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G22",
+      "name": "Prompt Coverage",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G23",
+      "name": "Competitor AI Share",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G24",
+      "name": "AI Brand Visibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G25",
+      "name": "AI Recommendation Presence",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G26",
+      "name": "AI Source Attribution",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G27",
+      "name": "AI Content Accessibility",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G28",
+      "name": "AI Answer Coverage",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G29",
+      "name": "Brand Entity Consistency",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "G30",
+      "name": "Structured Information Quality",
+      "services": [
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H01",
+      "name": "Value Proposition",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H02",
+      "name": "CTA Visibility",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H03",
+      "name": "CTA Clarity",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H04",
+      "name": "Above-the-Fold Content",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H05",
+      "name": "Form Friction",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H06",
+      "name": "Trust Signals",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H07",
+      "name": "Pricing Clarity",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H08",
+      "name": "Mobile Conversion",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H09",
+      "name": "Checkout UX",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H10",
+      "name": "Contact Accessibility",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H11",
+      "name": "Navigation Clarity",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H12",
+      "name": "Error Handling",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H13",
+      "name": "Product Information",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H14",
+      "name": "Social Proof",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H15",
+      "name": "Objection Handling",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H16",
+      "name": "Accessibility",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H17",
+      "name": "A/B Testing Opportunities",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H18",
+      "name": "Lead Generation",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H19",
+      "name": "Conversion Funnel",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H20",
+      "name": "Landing Page Effectiveness",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H21",
+      "name": "User Journey",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H22",
+      "name": "Form Abandonment",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H23",
+      "name": "Purchase Friction",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H24",
+      "name": "Conversion Tracking",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H25",
+      "name": "Conversion Rate",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H26",
+      "name": "Lead Conversion Rate",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H27",
+      "name": "Revenue per Session",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H28",
+      "name": "Average Order Value",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H29",
+      "name": "Funnel Drop-off",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H30",
+      "name": "Qualified Lead Rate",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H31",
+      "name": "Revenue",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "H32",
+      "name": "Profit, если данные доступны",
+      "services": [
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I01",
+      "name": "Mobile responsiveness",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I02",
+      "name": "Readability",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I03",
+      "name": "Visual hierarchy",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I04",
+      "name": "Navigation usability",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I05",
+      "name": "Accessibility",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I06",
+      "name": "Form usability",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I07",
+      "name": "Search and filters",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I08",
+      "name": "Pop-ups",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I09",
+      "name": "Layout stability",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I10",
+      "name": "Error messages",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I11",
+      "name": "User engagement",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I12",
+      "name": "Scroll depth",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I13",
+      "name": "CTA interactions",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I14",
+      "name": "Repeat visits",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I15",
+      "name": "Navigation paths",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I16",
+      "name": "Mobile usability",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I17",
+      "name": "User friction",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "I18",
+      "name": "Interface clarity",
+      "services": [
+        "mobile",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J01",
+      "name": "Informational intent",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J02",
+      "name": "Commercial intent",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J03",
+      "name": "Transactional intent",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J04",
+      "name": "Navigational intent",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J05",
+      "name": "Local intent",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J06",
+      "name": "SERP competitors",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J07",
+      "name": "Content gaps",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J08",
+      "name": "Keyword gaps",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J09",
+      "name": "Topic gaps",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J10",
+      "name": "Competitor ranking",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "MOCK_ONLY",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J11",
+      "name": "Competitor content quality",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J12",
+      "name": "Competitor page structure",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J13",
+      "name": "Competitor backlinks",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J14",
+      "name": "SERP features",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J15",
+      "name": "Search demand",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J16",
+      "name": "Seasonal demand",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J17",
+      "name": "Commercial relevance",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J18",
+      "name": "Keyword difficulty, если есть подходящий источник",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "J19",
+      "name": "Ranking opportunities",
+      "services": [
+        "search_intent",
+        "competitor_analysis",
+        "content_gaps",
+        "keyword_recommendations"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K01",
+      "name": "Search impressions",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K02",
+      "name": "Organic clicks",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K03",
+      "name": "CTR",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K04",
+      "name": "Average position",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K05",
+      "name": "Query-level performance",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K06",
+      "name": "Page-level performance",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K07",
+      "name": "Device-level performance",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K08",
+      "name": "Country-level performance",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K09",
+      "name": "Title effectiveness",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K10",
+      "name": "Description effectiveness",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K11",
+      "name": "Rich results",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K12",
+      "name": "SERP features",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K13",
+      "name": "Search appearance",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K14",
+      "name": "AI Overviews presence, если можно подтвердить",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K15",
+      "name": "CTR decline",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K16",
+      "name": "Ranking decline",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K17",
+      "name": "Search demand changes",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "K18",
+      "name": "Snippet optimization opportunities",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ctr_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L01",
+      "name": "Organization",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L02",
+      "name": "LocalBusiness",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L03",
+      "name": "Product",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L04",
+      "name": "Offer",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L05",
+      "name": "AggregateRating",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L06",
+      "name": "BreadcrumbList",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L07",
+      "name": "Article",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L08",
+      "name": "BlogPosting",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L09",
+      "name": "VideoObject",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L10",
+      "name": "Recipe",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L11",
+      "name": "Event",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L12",
+      "name": "JobPosting",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L13",
+      "name": "SoftwareApplication",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L14",
+      "name": "FAQPage, где применимо",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "L15",
+      "name": "Другие подходящие типы Schema.org",
+      "services": [
+        "schema"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M01",
+      "name": "Product SEO",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M02",
+      "name": "Product descriptions",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M03",
+      "name": "Product specifications",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M04",
+      "name": "Availability",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M05",
+      "name": "Pricing",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M06",
+      "name": "Product images",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M07",
+      "name": "Reviews",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M08",
+      "name": "Category SEO",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M09",
+      "name": "Faceted navigation",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M10",
+      "name": "Product variants",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M11",
+      "name": "Merchant Center data",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M12",
+      "name": "B2B registration",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M13",
+      "name": "Request a Quote",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M14",
+      "name": "Lead forms",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M15",
+      "name": "Delivery information",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M16",
+      "name": "Returns and guarantees",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M17",
+      "name": "Commercial trust",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M18",
+      "name": "Stock information",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M19",
+      "name": "Product compatibility",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M20",
+      "name": "Catalog navigation",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M21",
+      "name": "Transactional intent",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "M22",
+      "name": "Purchase funnel",
+      "services": [
+        "content",
+        "schema",
+        "conversion_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N01",
+      "name": "Google Business Profile",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N02",
+      "name": "Local relevance",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N03",
+      "name": "Business information consistency",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N04",
+      "name": "Address",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N05",
+      "name": "Opening hours",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N06",
+      "name": "Business categories",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N07",
+      "name": "Local reviews",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N08",
+      "name": "Local landing pages",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N09",
+      "name": "Regional search intent",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N10",
+      "name": "Hreflang",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N11",
+      "name": "Language localization",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N12",
+      "name": "Currency localization",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N13",
+      "name": "Regional content",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N14",
+      "name": "Translation quality",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "N15",
+      "name": "International canonicalization",
+      "services": [
+        "technical_seo",
+        "content"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O01",
+      "name": "Google Search Console",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O02",
+      "name": "Google Analytics 4",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O03",
+      "name": "PageSpeed Insights",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O04",
+      "name": "DataForSEO",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O05",
+      "name": "Backlink data",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O06",
+      "name": "AI Monitoring",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "NEEDS_CONNECTION",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O07",
+      "name": "CRM attribution",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O08",
+      "name": "Revenue attribution",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O09",
+      "name": "Conversion tracking",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O10",
+      "name": "Traffic source classification",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O11",
+      "name": "Landing page performance",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O12",
+      "name": "Event tracking",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O13",
+      "name": "Revenue reporting",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O14",
+      "name": "Historical comparisons",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O15",
+      "name": "Data freshness",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O16",
+      "name": "Data reliability",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O17",
+      "name": "API data availability",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "O18",
+      "name": "Missing data handling",
+      "services": [
+        "gsc",
+        "ga4",
+        "pagespeed",
+        "history"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P01",
+      "name": "High Impressions / Low CTR",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P02",
+      "name": "Keywords ranking 4–20",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P03",
+      "name": "High Traffic / Low Conversion",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P04",
+      "name": "Low Keyword Coverage",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P05",
+      "name": "Declining Content",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P06",
+      "name": "Competitor Content Gaps",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P07",
+      "name": "Keyword Cannibalization",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P08",
+      "name": "Weak Internal Linking",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P09",
+      "name": "Low Commercial Intent Traffic",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P10",
+      "name": "AI Citation Opportunities",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P11",
+      "name": "Indexation Blockers",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P12",
+      "name": "High Revenue / CRO Opportunities",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P13",
+      "name": "Missing Topic Clusters",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P14",
+      "name": "Underperforming Landing Pages",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P15",
+      "name": "High-Value Keyword Opportunities",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P16",
+      "name": "Content Refresh Opportunities",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P17",
+      "name": "SERP Feature Opportunities",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P18",
+      "name": "Mobile UX Improvements",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "PARTIALLY_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P19",
+      "name": "Conversion Funnel Improvements",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    },
+    {
+      "id": "P20",
+      "name": "Competitor Weakness Opportunities",
+      "services": [
+        "growth_opportunities"
+      ],
+      "baseline_status": "NOT_IMPLEMENTED",
+      "local_html_evidence": false,
+      "certified": false,
+      "remaining": "Requires factor-specific algorithm/source validation, functional tests, report UI and Work integration certification."
+    }
+  ],
+  "services": [
+    {
+      "id": "page_seo",
+      "name": "SEO-анализ страницы",
+      "mapped_factors": 32,
+      "factors_with_local_html_evidence": 11,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "technical_seo",
+      "name": "Технический SEO",
+      "mapped_factors": 50,
+      "factors_with_local_html_evidence": 9,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "metadata",
+      "name": "Мета-теги и сниппеты",
+      "mapped_factors": 32,
+      "factors_with_local_html_evidence": 11,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "content",
+      "name": "Анализ контента",
+      "mapped_factors": 90,
+      "factors_with_local_html_evidence": 13,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "keyword_recommendations",
+      "name": "Рекомендации по ключевым словам",
+      "mapped_factors": 19,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "gsc_queries",
+      "name": "Текущие запросы Google",
+      "mapped_factors": 18,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "rank_tracking",
+      "name": "Проверка позиций",
+      "mapped_factors": 0,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "competitor_analysis",
+      "name": "Анализ конкурентов",
+      "mapped_factors": 19,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "content_gaps",
+      "name": "Контентные пробелы",
+      "mapped_factors": 19,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "search_intent",
+      "name": "Поисковое намерение",
+      "mapped_factors": 51,
+      "factors_with_local_html_evidence": 11,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "ai_page_analysis",
+      "name": "AI-анализ страницы",
+      "mapped_factors": 21,
+      "factors_with_local_html_evidence": 2,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "geo_readiness",
+      "name": "AI Visibility / GEO",
+      "mapped_factors": 30,
+      "factors_with_local_html_evidence": 5,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "ai_mentions",
+      "name": "Мониторинг AI-упоминаний",
+      "mapped_factors": 30,
+      "factors_with_local_html_evidence": 5,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "pagespeed",
+      "name": "PageSpeed / CWV",
+      "mapped_factors": 40,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "mobile",
+      "name": "Мобильная оптимизация",
+      "mapped_factors": 40,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "schema",
+      "name": "Schema.org",
+      "mapped_factors": 37,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "images",
+      "name": "Изображения",
+      "mapped_factors": 22,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "internal_links",
+      "name": "Внутренние ссылки",
+      "mapped_factors": 17,
+      "factors_with_local_html_evidence": 1,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "broken_links",
+      "name": "Битые ссылки и редиректы",
+      "mapped_factors": 35,
+      "factors_with_local_html_evidence": 9,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "indexability",
+      "name": "Индексируемость",
+      "mapped_factors": 35,
+      "factors_with_local_html_evidence": 9,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "robots_sitemap",
+      "name": "Robots и Sitemap",
+      "mapped_factors": 35,
+      "factors_with_local_html_evidence": 9,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "backlinks",
+      "name": "Backlinks",
+      "mapped_factors": 15,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "gsc",
+      "name": "Google Search Console",
+      "mapped_factors": 36,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "ga4",
+      "name": "Google Analytics 4",
+      "mapped_factors": 18,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "ctr_opportunities",
+      "name": "Возможности CTR",
+      "mapped_factors": 18,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "ranking_opportunities",
+      "name": "Возможности позиций",
+      "mapped_factors": 0,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "conversion_opportunities",
+      "name": "Трафик без результата",
+      "mapped_factors": 72,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "decline_detection",
+      "name": "Обнаружение падений",
+      "mapped_factors": 0,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "growth_opportunities",
+      "name": "Новые возможности роста",
+      "mapped_factors": 20,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "action_plan",
+      "name": "План рекомендаций",
+      "mapped_factors": 0,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "fix_verification",
+      "name": "Проверка исправлений",
+      "mapped_factors": 0,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "post_fix_impact",
+      "name": "Результаты оптимизации",
+      "mapped_factors": 0,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "history",
+      "name": "История анализов",
+      "mapped_factors": 18,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "monitoring",
+      "name": "Мониторинг и уведомления",
+      "mapped_factors": 0,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    },
+    {
+      "id": "reports",
+      "name": "Отчёты и PDF",
+      "mapped_factors": 0,
+      "factors_with_local_html_evidence": 0,
+      "certified": false,
+      "required_gates": {
+        "algorithm": true,
+        "source_provenance": true,
+        "report_ui": true,
+        "authorization": true,
+        "billing": true,
+        "functional_test": true,
+        "work_integration_test": true
+      }
+    }
+  ]
+}

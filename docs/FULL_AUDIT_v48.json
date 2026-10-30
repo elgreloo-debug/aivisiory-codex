@@ -1,0 +1,322 @@
+{
+  "date": "2026-10-20",
+  "version": "v48",
+  "source": "v47",
+  "overall_status": "NOT_READY_FOR_PRODUCTION",
+  "test_suite": {
+    "passed": 12,
+    "failed": 0,
+    "results": [
+      {
+        "test": "architecture_v28.php",
+        "exit_code": 0,
+        "last_output": "mobile\nPASS: contract schema\nPASS: contract images\nPASS: contract internal_links\nPASS: contract broken_links\nPASS: contract indexability\nPASS: contract robots_sitemap\nPASS: contract backlinks\nPASS: contract gsc\nPASS: contract ga4\nPASS: contract ctr_opportunities\nPASS: contract ranking_opportunities\nPASS: contract conversion_opportunities\nPASS: contract decline_detection\nPASS: contract growth_opportunities\nPASS: contract action_plan\nPASS: contract fix_verification\nPASS: contract post_fix_impact\nPASS: contract history\nPASS: contract monitoring\nPASS: contract reports\nALL v28 CONTRACT TESTS PASSED"
+      },
+      {
+        "test": "auth_contract.php",
+        "exit_code": 0,
+        "last_output": "PASS 13 auth/security contract checks"
+      },
+      {
+        "test": "integration_contract.php",
+        "exit_code": 0,
+        "last_output": "PASS endpoint loads\nPASS URL policy loads\nPASS URL rejected http://127.0.0.1\nPASS URL rejected http://localhost\nPASS URL rejected file:///etc/passwd\nPASS URL rejected http://user:pass@example.com\nPASS public domain allowed\nPASS auth fail closed\nPASS migration table tenants\nPASS migration table users\nPASS migration table projects\nPASS migration table project_memberships\nPASS migration table project_urls\nPASS migration table impact_daily_metrics"
+      },
+      {
+        "test": "route_alignment_v43.php",
+        "exit_code": 0,
+        "last_output": "PASS: 48 localized service URLs; unknown routes rejected; admin/customer boundaries retained"
+      },
+      {
+        "test": "routing_v29.php",
+        "exit_code": 0,
+        "last_output": "PASS client blocked for guest pages\nPASS client blocked for guest page_report\nPASS client blocked for guest recommendations\nPASS client blocked for guest keywords\nPASS client blocked for guest competitors\nPASS client blocked for guest google\nPASS client blocked for guest monitoring\nPASS client blocked for guest reports\nPASS client blocked for guest history\nPASS client blocked for guest wallet\nPASS client blocked for guest transactions\nPASS client blocked for guest settings\nPASS client blocked for guest support\nPASS client blocked for guest notifications\nPASS client blocked for guest api_tables"
+      },
+      {
+        "test": "security_v27.php",
+        "exit_code": 0,
+        "last_output": "PASS: 9 security checks (no database)"
+      },
+      {
+        "test": "test_blog.php",
+        "exit_code": 0,
+        "last_output": "PASS 9 blog checks"
+      },
+      {
+        "test": "test_content_v34.php",
+        "exit_code": 0,
+        "last_output": "PASS 75 localized page variants"
+      },
+      {
+        "test": "test_finance_v37.php",
+        "exit_code": 0,
+        "last_output": "PASS cost sum\nPASS 70 percent target rounds up\nPASS profit calculated\nPASS target margin reached\nPASS fees included in quote denominator\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin"
+      },
+      {
+        "test": "test_public_v33.php",
+        "exit_code": 0,
+        "last_output": "OK: 75 localized page renders; locale and page rejection passed"
+      },
+      {
+        "test": "test_recommendations_v39.php",
+        "exit_code": 0,
+        "last_output": "recommendations_v39: 17/17 PASS"
+      },
+      {
+        "test": "test_wallet_v38.php",
+        "exit_code": 0,
+        "last_output": "wallet_v38: 17/17 PASS"
+      }
+    ],
+    "php_files": 45,
+    "php_lint_errors": []
+  },
+  "blog": {
+    "articles": 18,
+    "word_counts": [
+      {
+        "locale": "ru",
+        "slug": "seo-page-audit",
+        "words": 541,
+        "status": "draft"
+      },
+      {
+        "locale": "uk",
+        "slug": "seo-page-audit",
+        "words": 525,
+        "status": "draft"
+      },
+      {
+        "locale": "en",
+        "slug": "seo-page-audit",
+        "words": 593,
+        "status": "draft"
+      },
+      {
+        "locale": "ru",
+        "slug": "search-console-ctr",
+        "words": 537,
+        "status": "draft"
+      },
+      {
+        "locale": "uk",
+        "slug": "search-console-ctr",
+        "words": 514,
+        "status": "draft"
+      },
+      {
+        "locale": "en",
+        "slug": "search-console-ctr",
+        "words": 567,
+        "status": "draft"
+      },
+      {
+        "locale": "ru",
+        "slug": "content-search-intent",
+        "words": 518,
+        "status": "draft"
+      },
+      {
+        "locale": "uk",
+        "slug": "content-search-intent",
+        "words": 503,
+        "status": "draft"
+      },
+      {
+        "locale": "en",
+        "slug": "content-search-intent",
+        "words": 557,
+        "status": "draft"
+      },
+      {
+        "locale": "ru",
+        "slug": "keyword-optimization",
+        "words": 511,
+        "status": "draft"
+      },
+      {
+        "locale": "uk",
+        "slug": "keyword-optimization",
+        "words": 493,
+        "status": "draft"
+      },
+      {
+        "locale": "en",
+        "slug": "keyword-optimization",
+        "words": 546,
+        "status": "draft"
+      },
+      {
+        "locale": "ru",
+        "slug": "technical-seo-errors",
+        "words": 506,
+        "status": "draft"
+      },
+      {
+        "locale": "uk",
+        "slug": "technical-seo-errors",
+        "words": 494,
+        "status": "draft"
+      },
+      {
+        "locale": "en",
+        "slug": "technical-seo-errors",
+        "words": 554,
+        "status": "draft"
+      },
+      {
+        "locale": "ru",
+        "slug": "measure-seo-impact",
+        "words": 512,
+        "status": "draft"
+      },
+      {
+        "locale": "uk",
+        "slug": "measure-seo-impact",
+        "words": 496,
+        "status": "draft"
+      },
+      {
+        "locale": "en",
+        "slug": "measure-seo-impact",
+        "words": 556,
+        "status": "draft"
+      }
+    ],
+    "images_svg": 6,
+    "status": "DRAFT_NOT_PUBLICATION_APPROVED"
+  },
+  "public_php_endpoints": [
+    "public/logout.php",
+    "public/login.php",
+    "public/blog_more.php",
+    "public/site-preview.php",
+    "public/index.php",
+    "public/api/impact.php"
+  ],
+  "verified_fixes": [
+    "Updated stale hreflang test expectation from ua to uk-UA; current renderer already emits uk-UA"
+  ],
+  "issues": [
+    {
+      "id": "AUD-01",
+      "severity": "CRITICAL",
+      "area": "product",
+      "finding": "Authenticated index.php is a login-success stub, not a customer Dashboard",
+      "evidence": "public/index.php",
+      "action": "Implement dashboard routes, projects, analysis, recommendations, billing, integrations, access control"
+    },
+    {
+      "id": "AUD-02",
+      "severity": "CRITICAL",
+      "area": "public",
+      "finding": "Public pages are served by query-driven site-preview.php, not demonstrated through actual registered locale routes",
+      "evidence": "public/site-preview.php; public/index.php; src/Routing/HttpKernel.php",
+      "action": "Implement public Apache rewrite/front controller and run HTTP smoke tests for /en /ua /ru"
+    },
+    {
+      "id": "AUD-03",
+      "severity": "CRITICAL",
+      "area": "billing",
+      "finding": "WalletWorkflow is domain-only; no proven atomic MySQL reserve/charge/settle workflow",
+      "evidence": "src/Finance/WalletWorkflow.php; sql/005_wallet_ledger.sql",
+      "action": "Implement PDO transactions, locks, idempotency, replay tests, concurrency tests"
+    },
+    {
+      "id": "AUD-04",
+      "severity": "CRITICAL",
+      "area": "integrations",
+      "finding": "No verified live GSC, GA4, DataForSEO, AI, PageSpeed, or PayPal integration",
+      "evidence": "src and public inventory; previous gate reports",
+      "action": "Implement provider adapters, OAuth, webhooks, error handling, sandbox tests"
+    },
+    {
+      "id": "AUD-05",
+      "severity": "HIGH",
+      "area": "blog",
+      "finding": "Blog card and load-more endpoints exist, but full article public route and rendering not demonstrated",
+      "evidence": "src/BlogRenderer.php; public/blog_more.php",
+      "action": "Implement server-rendered index and detail, canonical, hreflang, metadata, schema, article layout"
+    },
+    {
+      "id": "AUD-06",
+      "severity": "HIGH",
+      "area": "blog",
+      "finding": "18 articles remain drafts; visual assets are SVG diagrams; editorial depth and review still needed",
+      "evidence": "content/blog/seed_18_drafts.json; public/assets/blog",
+      "action": "Expert editorial review per locale, diagrams + supplementary imagery, human reading and SEO QA"
+    },
+    {
+      "id": "AUD-07",
+      "severity": "HIGH",
+      "area": "design",
+      "finding": "Approved user-supplied visual reference not implemented and visually verified on all templates",
+      "evidence": "public/assets/css/public.css; public/site-preview.php",
+      "action": "Implement design tokens and UI components; compare desktop/mobile screenshots with approved reference"
+    },
+    {
+      "id": "AUD-08",
+      "severity": "HIGH",
+      "area": "admin",
+      "finding": "No implemented operations admin screens for API costs, tokens, users, jobs, ledger and provider states",
+      "evidence": "public PHP endpoint inventory",
+      "action": "Build role-protected admin routes, cost reporting, queues and audit"
+    },
+    {
+      "id": "AUD-09",
+      "severity": "HIGH",
+      "area": "security",
+      "finding": "No demonstrated real DB tenant isolation, SSRF, OAuth, session, PayPal webhook or concurrency penetration/integration tests",
+      "evidence": "tests/security_v27.php; tests/integration_contract.php",
+      "action": "Run negative integration tests and independent security review"
+    },
+    {
+      "id": "AUD-10",
+      "severity": "HIGH",
+      "area": "routing",
+      "finding": "Registered route tests pass in isolation but end-to-end HTTP routing is not verified",
+      "evidence": "config/routes.json; tests/route_alignment_v43.php",
+      "action": "Apache rewrite and HTTP response matrix"
+    },
+    {
+      "id": "AUD-11",
+      "severity": "HIGH",
+      "area": "legal",
+      "finding": "Privacy/Terms are preliminary and lack validated operator details, retention and processor terms",
+      "evidence": "content/public/pages.json",
+      "action": "Finalize jurisdiction, controller identity, processor list and retention"
+    },
+    {
+      "id": "AUD-12",
+      "severity": "MEDIUM",
+      "area": "testing",
+      "finding": "Previously one public test expected hreflang ua instead of correct uk-UA",
+      "evidence": "tests/test_public_v33.php",
+      "action": "Fixed in v48; add regression suite to CI"
+    },
+    {
+      "id": "AUD-13",
+      "severity": "HIGH",
+      "area": "quality",
+      "finding": "No real MySQL migration execution or Windows XAMPP/browser acceptance verified",
+      "evidence": "sql/001..006; scripts/migrate.php",
+      "action": "Apply migrations in test DB and execute multi-device acceptance"
+    },
+    {
+      "id": "AUD-14",
+      "severity": "HIGH",
+      "area": "content",
+      "finding": "All 75 page variants exist, but editorial uniqueness, depth, UX and claim checks remain unverified",
+      "evidence": "content/public/pages.json",
+      "action": "Per-page editorial and metadata QA, remove ungrounded claims, fix link intent"
+    },
+    {
+      "id": "AUD-15",
+      "severity": "HIGH",
+      "area": "architecture",
+      "finding": "35 service groups are contracts, not 35 implemented end-to-end features",
+      "evidence": "config/service_execution_contracts_v42.json",
+      "action": "Build and test per-service providers, data provenance, report outputs and quote costs"
+    }
+  ]
+}

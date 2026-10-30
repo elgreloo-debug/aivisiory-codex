@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Preserve historical evidence while running the current local increment."""
+import os,pathlib,subprocess,json,time
+r=pathlib.Path(__file__).resolve().parents[1];out=r/'verification/v515';out.mkdir(exist_ok=True)
+original={p:p.read_bytes() for parent in ['verification','audit'] for p in (r/parent).rglob('*') if p.is_file() and 'verification/v515/' not in str(p) and p.suffix!='.pyc'}
+env=os.environ.copy();env['AIVISIORY_AUDIT_DIR']='verification/v515';env['AIVISIORY_PHP_TEST_REPORT']='verification/v515/php-tests.json';results=[]
+commands=[['python3','scripts/run_php_unit_with_environment_report.py'],['php','tests/integration/paid_workflow_v515.php'],['php','tests/integration/service_acceptance_v515.php'],['python3','scripts/offline_gate_v453.py'],['python3','scripts/integration_gate_v453.py']]
+try:
+ for i,cmd in enumerate(commands):
+  if len(cmd)>1 and not (r/cmd[1]).exists():continue
+  e=env.copy()
+  if i in [0,3]:
+   for k in ['AIVISIORY_DSN','AIVISIORY_DB_USER','AIVISIORY_DB_PASSWORD']:e.pop(k,None)
+  start=time.monotonic();p=subprocess.run(cmd,cwd=r,env=e,capture_output=True,text=True,timeout=900)
+  (out/f'gate-{i}.log').write_text(p.stdout+p.stderr);results.append({'command':cmd,'exit_code':p.returncode,'seconds':round(time.monotonic()-start,3)});print('gate',i,p.returncode,flush=True)
+finally:
+ for p,old in original.items():
+  if p.exists() and p.read_bytes()!=old:
+   dest=out/'generated-evidence'/p.relative_to(r);dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(p.read_bytes());p.write_bytes(old)
+ (out/'gates.json').write_text(json.dumps(results,indent=2))
+raise SystemExit(any(x['exit_code'] for x in results))

@@ -1,0 +1,21 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Seo/StructuredDataDiagnostics.php';
+require_once __DIR__.'/../src/Seo/FactorEvidence.php';
+require_once __DIR__.'/../src/Seo/FactorRecommendationRules.php';
+use AIVisiory\Seo\StructuredDataDiagnostics;
+use AIVisiory\Seo\FactorEvidence;
+use AIVisiory\Seo\FactorRecommendationRules;
+$diag=StructuredDataDiagnostics::inspect(['{"@type":"Article","@id":""}','{"@context":"https://schema.org","@type":"Organization","name":"Example"}']);
+if($diag['valid_json']!==2||count($diag['issues'])<2)throw new RuntimeException('STRUCTURAL_DIAGNOSTIC_FAILED');
+$e=FactorEvidence::fromSignals(['source'=>'HTML_ONLY','structured_data_diagnostics'=>$diag]);
+$f=$e['factors']['A24'];
+if($f['status']!=='NEEDS_REVIEW'||$f['evidence']['structural_issue_count']<2||$f['evidence']['entity_count']!==2)throw new RuntimeException('FACTOR_DIAGNOSTIC_FAILED');
+$r=FactorRecommendationRules::forFactor('A24',$f['status'],$f['evidence']);
+if(($r['trigger']['field']??null)!=='structural_issue_count')throw new RuntimeException('RECOMMENDATION_FAILED');
+$good=StructuredDataDiagnostics::inspect(['{"@context":"https://schema.org","@type":"Article","headline":"Hello"}']);
+$goodFactor=FactorEvidence::fromSignals(['source'=>'HTML_ONLY','structured_data_diagnostics'=>$good]);
+if($goodFactor['factors']['A24']['status']!=='OBSERVED')throw new RuntimeException('FALSE_POSITIVE');
+$missing=FactorEvidence::fromSignals(['source'=>'HTML_ONLY']);
+if($missing['factors']['A24']['status']!=='NOT_MEASURED')throw new RuntimeException('FALSE_EVIDENCE');
+echo "PASS v368 JSON-LD factor and recommendations\n";

@@ -1,0 +1,43 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 0,
+    "seconds": 22.042
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/paid_workflow_v515.php"
+    ],
+    "exit_code": 0,
+    "seconds": 1.098,
+    "corrective_evidence": "paid-workflow-final.log"
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/service_acceptance_v515.php"
+    ],
+    "exit_code": 0,
+    "seconds": 17.591
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/offline_gate_v453.py"
+    ],
+    "exit_code": 0,
+    "seconds": 15.5
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/integration_gate_v453.py"
+    ],
+    "exit_code": 0,
+    "seconds": 34.926
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "test": "test_stored_factor_coverage_v325.php",
+    "passed": true,
+    "output": "PASS stored factor coverage v325\n"
+  },
+  {
+    "test": "test_stored_factor_coverage_v326.php",
+    "passed": true,
+    "output": "PASS stored factor coverage v326\n"
+  },
+  {
+    "test": "test_factor_coverage_summary_v324.php",
+    "passed": true,
+    "output": "PASS factor coverage summary v324\n"
+  },
+  {
+    "test": "test_factor_source_boundary_v320.php",
+    "passed": true,
+    "output": "PASS factor source boundary v320\n"
+  },
+  {
+    "test": "test_factor_report_assembler_v316.php",
+    "passed": true,
+    "output": "PASS factor report assembler v316\n"
+  },
+  {
+    "test": "test_canonical_factor_catalog_v313.php",
+    "passed": true,
+    "output": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks\n"
+  }
+]

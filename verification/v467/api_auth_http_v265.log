@@ -1,0 +1,6 @@
+PASS {'path': '/api/impact.php', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+PASS {'path': '/api/impact.php?project_id=1&url_id=1', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+PASS {'path': '/api/impact.php', 'method': 'POST', 'expected': 405, 'status': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}
+PASS {'path': '/api/local_analyze.php', 'method': 'POST', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+PASS {'path': '/api/local_analyze.php', 'method': 'GET', 'expected': 405, 'status': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}
+HTTP API auth: 5 / 5

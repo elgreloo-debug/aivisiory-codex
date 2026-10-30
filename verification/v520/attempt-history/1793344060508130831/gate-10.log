@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught DomainException: IMPORT_REPLAY_CONFLICT in /var/www/html/src/ServiceWorkbench/BatchImport.php:26
+Stack trace:
+#0 /var/www/html/tests/integration/batch_import_v520.php(41): AIVisiory\ServiceWorkbench\BatchImport::create(Object(PDO), 245, 365, 190, 'gsc', Array, '9a7b23a46ce9a82...')
+#1 {main}
+  thrown in /var/www/html/src/ServiceWorkbench/BatchImport.php on line 26

@@ -1,0 +1,3 @@
+# v344 — tenant-scoped MySQL job repository
+
+Implemented `MySqlOfflineJobRepository` with `create`, `read`, `advance`, scoped by user and project; row lock and optimistic revision guard in a transaction. Added migration `029_offline_analysis_jobs.sql` and static contract test. No database was connected in this environment; this is NOT an end-to-end MySQL verification. Caller must authorize user membership of project before invoking the repository. Offline jobs are non-billable and separate from wallet operations. HTTP API, results storage beyond bounded snapshots, worker, and wallet linkage remain incomplete.

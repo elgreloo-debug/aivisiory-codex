@@ -1,0 +1,3502 @@
+{
+  "routes": [
+    {
+      "id": "home",
+      "path": "/{lang}/",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "PublicHome",
+      "seo": true
+    },
+    {
+      "id": "features",
+      "path": "/{lang}/features",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureIndex",
+      "seo": true
+    },
+    {
+      "id": "competitor",
+      "path": "/{lang}/features/competitor-analysis",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "blog",
+      "path": "/{lang}/blog",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "BlogIndex",
+      "seo": true
+    },
+    {
+      "id": "pricing",
+      "path": "/{lang}/pricing",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "Pricing",
+      "seo": true
+    },
+    {
+      "id": "login",
+      "path": "/login",
+      "zone": "auth",
+      "permission": "anonymous",
+      "controller": "Login",
+      "seo": false
+    },
+    {
+      "id": "dashboard",
+      "path": "/dashboard",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "Dashboard",
+      "seo": false
+    },
+    {
+      "id": "impact",
+      "path": "/api/impact",
+      "zone": "customer",
+      "permission": "customer_project_page",
+      "controller": "ImpactEndpoint",
+      "seo": false
+    },
+    {
+      "id": "admin",
+      "path": "/account/admin",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "AdminDashboard",
+      "seo": false
+    },
+    {
+      "id": "about",
+      "path": "/{lang}/about",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "PublicPage",
+      "seo": true,
+      "implementation": "implemented"
+    },
+    {
+      "id": "contact",
+      "path": "/{lang}/contact",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "PublicPage",
+      "seo": true,
+      "implementation": "implemented"
+    },
+    {
+      "id": "privacy",
+      "path": "/{lang}/privacy",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "PublicPage",
+      "seo": true,
+      "implementation": "implemented"
+    },
+    {
+      "id": "terms",
+      "path": "/{lang}/terms",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "PublicPage",
+      "seo": true,
+      "implementation": "implemented"
+    },
+    {
+      "id": "faq",
+      "path": "/{lang}/faq",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "PublicPage",
+      "seo": true,
+      "implementation": "implemented_localized_content"
+    },
+    {
+      "id": "blog_article",
+      "path": "/{lang}/blog/{slug}",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "BlogRepository",
+      "seo": true,
+      "implementation": "implemented_db_backed"
+    },
+    {
+      "id": "registration",
+      "path": "/{lang}/register",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "register.php",
+      "seo": true,
+      "implementation": "implemented_shared_entrypoint"
+    },
+    {
+      "id": "projects",
+      "path": "/dashboard/projects",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/index.php",
+      "seo": false,
+      "implementation": "legacy_dashboard_entry"
+    },
+    {
+      "id": "project",
+      "path": "/dashboard/projects/{id}",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/analysis_workspace.php",
+      "seo": false,
+      "implementation": "project_scoped_workspace_entry"
+    },
+    {
+      "id": "pages",
+      "path": "/dashboard/pages",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/analysis_workspace.php",
+      "seo": false,
+      "implementation": "shared_analysis_workspace"
+    },
+    {
+      "id": "page_report",
+      "path": "/dashboard/pages/{id}",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/page_report.php",
+      "seo": false,
+      "implementation": "implemented_scoped_local_report_redirect"
+    },
+    {
+      "id": "recommendations",
+      "path": "/dashboard/recommendations",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/index.php",
+      "seo": false,
+      "implementation": "dashboard_growth_and_reports"
+    },
+    {
+      "id": "keywords",
+      "path": "/dashboard/keywords",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/index.php",
+      "seo": false,
+      "implementation": "dashboard_google_metrics"
+    },
+    {
+      "id": "competitors",
+      "path": "/dashboard/competitors",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/index.php",
+      "seo": false,
+      "implementation": "dashboard_comparison_entry"
+    },
+    {
+      "id": "google",
+      "path": "/dashboard/integrations/google",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/index.php",
+      "seo": false,
+      "implementation": "dashboard_google_connection"
+    },
+    {
+      "id": "monitoring",
+      "path": "/dashboard/monitoring",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/analysis_workspace.php",
+      "seo": false,
+      "implementation": "shared_monitoring_workspace"
+    },
+    {
+      "id": "reports",
+      "path": "/dashboard/reports",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/index.php",
+      "seo": false,
+      "implementation": "dashboard_project_report_index"
+    },
+    {
+      "id": "history",
+      "path": "/dashboard/history",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/analysis_workspace.php",
+      "seo": false,
+      "implementation": "shared_report_history"
+    },
+    {
+      "id": "wallet",
+      "path": "/dashboard/wallet",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/wallet.php",
+      "seo": false,
+      "implementation": "implemented_local_payment_disabled"
+    },
+    {
+      "id": "transactions",
+      "path": "/dashboard/transactions",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/wallet.php",
+      "seo": false,
+      "implementation": "implemented_local_payment_disabled"
+    },
+    {
+      "id": "settings",
+      "path": "/dashboard/settings",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/settings.php",
+      "seo": false,
+      "implementation": "implemented_locale_preference"
+    },
+    {
+      "id": "support",
+      "path": "/dashboard/support",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/support.php",
+      "seo": false,
+      "implementation": "implemented_tenant_scoped_support"
+    },
+    {
+      "id": "notifications",
+      "path": "/dashboard/notifications",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/notifications.php",
+      "seo": false,
+      "implementation": "implemented_in_app_notifications"
+    },
+    {
+      "id": "api_tables",
+      "path": "/api/tables/{dataset}",
+      "zone": "customer",
+      "permission": "customer_active",
+      "controller": "public/api/tables.php",
+      "seo": false,
+      "implementation": "implemented_allowlisted_member_scoped_projects_pagination"
+    },
+    {
+      "id": "admin_users",
+      "path": "/admin/users",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "admin_projects",
+      "path": "/admin/projects",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "admin_services",
+      "path": "/admin/services",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "admin_readiness",
+      "path": "/admin/readiness",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "platform-admin/readiness.php",
+      "seo": false,
+      "implementation": "read_only_static_development_readiness"
+    },
+    {
+      "id": "admin_providers",
+      "path": "/admin/providers",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "platform-admin/providers.php",
+      "seo": false,
+      "implementation": "implemented"
+    },
+    {
+      "id": "admin_costs",
+      "path": "/admin/costs",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "admin_billing",
+      "path": "/admin/billing",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "admin_paypal",
+      "path": "/admin/paypal",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "platform-admin/paypal.php",
+      "seo": false,
+      "implementation": "read_only_disabled_integration_status"
+    },
+    {
+      "id": "admin_jobs",
+      "path": "/admin/jobs",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "admin_security",
+      "path": "/admin/security",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "admin_support",
+      "path": "/admin/support",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "public/platform-admin/support.php",
+      "seo": false,
+      "implementation": "implemented_platform_support_queue"
+    },
+    {
+      "id": "admin_audit",
+      "path": "/admin/audit",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "admin_reports",
+      "path": "/admin/reports",
+      "zone": "operations",
+      "permission": "staff_authorized",
+      "controller": "PlatformOperationsReadOnly",
+      "seo": false,
+      "implementation": "read_only_existing_data"
+    },
+    {
+      "id": "feature_ai_seo_analysis",
+      "path": "/{lang}/features/ai-seo-analysis",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_ai_visibility",
+      "path": "/{lang}/features/ai-visibility",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_backlink_analysis",
+      "path": "/{lang}/features/backlink-analysis",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_content_analysis",
+      "path": "/{lang}/features/content-analysis",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_google_analytics",
+      "path": "/{lang}/features/google-analytics",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_google_search_console",
+      "path": "/{lang}/features/google-search-console",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_internal_linking",
+      "path": "/{lang}/features/internal-linking",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_keyword_rank_tracking",
+      "path": "/{lang}/features/keyword-rank-tracking",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_keyword_research",
+      "path": "/{lang}/features/keyword-research",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_meta_tags",
+      "path": "/{lang}/features/meta-tags",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_pagespeed",
+      "path": "/{lang}/features/pagespeed",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_seo_monitoring",
+      "path": "/{lang}/features/seo-monitoring",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_seo_page_analysis",
+      "path": "/{lang}/features/seo-page-analysis",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_seo_reports",
+      "path": "/{lang}/features/seo-reports",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "feature_technical_seo",
+      "path": "/{lang}/features/technical-seo",
+      "zone": "public",
+      "permission": "anonymous",
+      "controller": "FeatureLanding",
+      "seo": true
+    },
+    {
+      "id": "platform_admin_login",
+      "path": "/admin/login",
+      "zone": "platform",
+      "permission": "anonymous",
+      "controller": "PlatformAdminLogin",
+      "seo": false
+    },
+    {
+      "id": "platform_admin_home",
+      "path": "/admin",
+      "zone": "platform",
+      "permission": "platform_admin",
+      "controller": "PlatformAdminHome",
+      "seo": false
+    },
+    {
+      "id": "platform_admin_logout",
+      "path": "/admin/logout",
+      "zone": "platform",
+      "permission": "platform_admin",
+      "controller": "PlatformAdminLogout",
+      "seo": false
+    }
+  ],
+  "clean_routes": {
+    "schema_version": 1,
+    "base_path": "/aivisiory",
+    "routes": [
+      {
+        "path": "/account-security",
+        "script": "public/account_security.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/account/admin",
+        "script": "public/admin.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/action-progress",
+        "script": "public/action_progress.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/admin",
+        "script": "public/platform-admin/index.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin-logins",
+        "script": "public/admin_logins.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/admin/audit",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/billing",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/costs",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/jobs",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/login",
+        "script": "public/platform-admin/login.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/logout",
+        "script": "public/platform-admin/logout.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/paypal",
+        "script": "public/platform-admin/paypal.php",
+        "zone": "operations"
+      },
+      {
+        "path": "/admin/pricing",
+        "script": "public/platform-admin/pricing.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/projects",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/providers",
+        "script": "public/platform-admin/providers.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/readiness",
+        "script": "public/platform-admin/readiness.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/reports",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/security",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/services",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/support",
+        "script": "public/platform-admin/support.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/admin/users",
+        "script": "public/platform-admin/operations.php",
+        "zone": "platform_owner"
+      },
+      {
+        "path": "/ai-demo",
+        "script": "public/ai_demo.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/analysis-workspace",
+        "script": "public/analysis_workspace.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/ai/offline-demo",
+        "script": "public/ai_offline_demo.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/blog/more",
+        "script": "public/blog_more.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/google/metrics",
+        "script": "public/google_metrics.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/growth/actions",
+        "script": "public/growth_actions.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/growth/impact",
+        "script": "public/growth_impact.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/growth/opportunities",
+        "script": "public/growth_opportunities.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/impact",
+        "script": "public/api/impact.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/job-billing",
+        "script": "public/api/job-billing.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/local-analyze",
+        "script": "public/api/local_analyze.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/local-reports",
+        "script": "public/api/local_reports.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/tables/{dataset}",
+        "script": "public/api/tables.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/offline-jobs",
+        "script": "public/api/offline-jobs.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/api/project-urls",
+        "script": "public/api/project_urls.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard",
+        "script": "public/index.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/competitors",
+        "script": "public/index.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/history",
+        "script": "public/analysis_workspace.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/integrations/google",
+        "script": "public/index.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/keywords",
+        "script": "public/index.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/monitoring",
+        "script": "public/analysis_workspace.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/notifications",
+        "script": "public/notifications.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/pages",
+        "script": "public/analysis_workspace.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/pages/{id}",
+        "script": "public/page_report.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/projects",
+        "script": "public/index.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/projects/{id}",
+        "script": "public/project_route.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/recommendations",
+        "script": "public/index.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/reports",
+        "script": "public/index.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/settings",
+        "script": "public/settings.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/support",
+        "script": "public/support.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/transactions",
+        "script": "public/wallet.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/dashboard/wallet",
+        "script": "public/wallet.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/demo-prices-admin",
+        "script": "public/demo_prices_admin.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/fix-verification",
+        "script": "public/fix_verification.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/forgot-password",
+        "script": "public/forgot_password.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/google-connect",
+        "script": "public/google_connect.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/google-link-start",
+        "script": "public/google_link_start.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/google-login-start",
+        "script": "public/google_login_start.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/google-resources",
+        "script": "public/google_resources.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/google-unlink",
+        "script": "public/google_unlink.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/local-page-workspace",
+        "script": "public/local_page_workspace.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/login",
+        "script": "public/login.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/logout",
+        "script": "public/logout.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/oauth/google/callback",
+        "script": "public/google_callback.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/oauth/google/login-callback",
+        "script": "public/google_login_callback.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/page-check",
+        "script": "public/page_check.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/page-check-diff",
+        "script": "public/page_check_diff.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/page-check-enqueue",
+        "script": "public/page_check_enqueue.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/page-check-history",
+        "script": "public/page_check_history.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/page-check-job",
+        "script": "public/page_check_job.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/project-create",
+        "script": "public/project_create.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/project-effectiveness",
+        "script": "public/project_effectiveness.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/project-seo-comparison",
+        "script": "public/project_seo_comparison.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/project-seo-comparison-report",
+        "script": "public/project_seo_comparison_report.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/quote-preview",
+        "script": "public/quote_preview.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/register",
+        "script": "public/register.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/resend-verification",
+        "script": "public/resend_verification.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/reset-password",
+        "script": "public/reset_password.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/seo-action-workspace",
+        "script": "public/seo_action_workspace.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/seo-batch-enqueue",
+        "script": "public/seo_batch_enqueue.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/seo-preview",
+        "script": "public/seo_preview.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/seo-queue-summary",
+        "script": "public/seo_queue_summary.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/seo-reports",
+        "script": "public/seo_reports.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/url-intake",
+        "script": "public/url_intake.php",
+        "zone": "customer_or_api"
+      },
+      {
+        "path": "/verify-email",
+        "script": "public/verify_email.php",
+        "zone": "customer_or_api"
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "page_seo",
+      "title_ru": "SEO-анализ страницы",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "page_report",
+      "sources": [
+        "local",
+        "providers"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Page analysis",
+      "title_uk": "Аналіз сторінки"
+    },
+    {
+      "id": "technical_seo",
+      "title_ru": "Технический SEO",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "technical_findings",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Technical SEO",
+      "title_uk": "Технічне SEO"
+    },
+    {
+      "id": "metadata",
+      "title_ru": "Мета-теги и сниппеты",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "metadata_findings",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Metadata",
+      "title_uk": "Мета-теги"
+    },
+    {
+      "id": "content",
+      "title_ru": "Анализ контента",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "content_findings",
+      "sources": [
+        "local",
+        "ai"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Content analysis",
+      "title_uk": "Аналіз контенту"
+    },
+    {
+      "id": "keyword_recommendations",
+      "title_ru": "Рекомендации по ключевым словам",
+      "inputs": [
+        "url",
+        "topic"
+      ],
+      "output_contract": "keyword_suggestions",
+      "sources": [
+        "gsc",
+        "dataforseo",
+        "ai"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "features": [
+        {
+          "id": "keyword_research",
+          "title_ru": "Исследование ключевых слов",
+          "title_en": "Keyword research",
+          "title_uk": "Дослідження ключових слів"
+        }
+      ],
+      "title_en": "Keyword recommendations",
+      "title_uk": "Рекомендації ключових слів"
+    },
+    {
+      "id": "gsc_queries",
+      "title_ru": "Текущие запросы Google",
+      "inputs": [
+        "url",
+        "oauth"
+      ],
+      "output_contract": "gsc_query_metrics",
+      "sources": [
+        "gsc"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Google search queries",
+      "title_uk": "Пошукові запити Google"
+    },
+    {
+      "id": "rank_tracking",
+      "title_ru": "Проверка позиций",
+      "inputs": [
+        "keyword",
+        "location"
+      ],
+      "output_contract": "rank_observations",
+      "sources": [
+        "dataforseo"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Rank tracking",
+      "title_uk": "Перевірка позицій"
+    },
+    {
+      "id": "competitor_analysis",
+      "title_ru": "Анализ конкурентов",
+      "inputs": [
+        "url",
+        "competitor_urls"
+      ],
+      "output_contract": "competitor_comparison",
+      "sources": [
+        "local",
+        "providers"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Competitor analysis",
+      "title_uk": "Аналіз конкурентів"
+    },
+    {
+      "id": "content_gaps",
+      "title_ru": "Контентные пробелы",
+      "inputs": [
+        "url",
+        "competitors"
+      ],
+      "output_contract": "gap_findings",
+      "sources": [
+        "local",
+        "ai"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Content gaps",
+      "title_uk": "Контентні прогалини"
+    },
+    {
+      "id": "search_intent",
+      "title_ru": "Поисковое намерение",
+      "inputs": [
+        "url",
+        "query"
+      ],
+      "output_contract": "intent_assessment",
+      "sources": [
+        "ai"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Search intent",
+      "title_uk": "Пошуковий намір"
+    },
+    {
+      "id": "ai_page_analysis",
+      "title_ru": "AI-анализ страницы",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "ai_recommendations",
+      "sources": [
+        "ai"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "features": [
+        {
+          "id": "seo_copilot",
+          "title_ru": "SEO Copilot",
+          "title_en": "SEO Copilot",
+          "title_uk": "SEO Copilot"
+        }
+      ],
+      "title_en": "AI page analysis",
+      "title_uk": "AI-аналіз сторінки"
+    },
+    {
+      "id": "geo_readiness",
+      "title_ru": "AI Visibility / GEO",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "readiness_report",
+      "sources": [
+        "local",
+        "ai"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "AI visibility readiness",
+      "title_uk": "Готовність до AI-пошуку"
+    },
+    {
+      "id": "ai_mentions",
+      "title_ru": "Мониторинг AI-упоминаний",
+      "inputs": [
+        "entity",
+        "prompts"
+      ],
+      "output_contract": "mention_evidence",
+      "sources": [
+        "provider"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "AI mentions",
+      "title_uk": "AI-згадки"
+    },
+    {
+      "id": "pagespeed",
+      "title_ru": "PageSpeed / CWV",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "performance_metrics",
+      "sources": [
+        "pagespeed"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "PageSpeed and CWV",
+      "title_uk": "PageSpeed та CWV"
+    },
+    {
+      "id": "mobile",
+      "title_ru": "Мобильная оптимизация",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "mobile_findings",
+      "sources": [
+        "pagespeed",
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Mobile observations",
+      "title_uk": "Мобільні спостереження"
+    },
+    {
+      "id": "schema",
+      "title_ru": "Schema.org",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "structured_data_findings",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Structured data",
+      "title_uk": "Структуровані дані"
+    },
+    {
+      "id": "images",
+      "title_ru": "Изображения",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "image_findings",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Images",
+      "title_uk": "Зображення"
+    },
+    {
+      "id": "internal_links",
+      "title_ru": "Внутренние ссылки",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "internal_link_findings",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "features": [
+        {
+          "id": "cannibalization",
+          "title_ru": "Каннибализация запросов",
+          "title_en": "Query cannibalization",
+          "title_uk": "Канібалізація запитів"
+        }
+      ],
+      "title_en": "Internal links",
+      "title_uk": "Внутрішні посилання"
+    },
+    {
+      "id": "broken_links",
+      "title_ru": "Битые ссылки и редиректы",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "link_health",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Broken links",
+      "title_uk": "Неробочі посилання"
+    },
+    {
+      "id": "indexability",
+      "title_ru": "Индексируемость",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "indexability_signals",
+      "sources": [
+        "local",
+        "gsc"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Indexability",
+      "title_uk": "Індексованість"
+    },
+    {
+      "id": "robots_sitemap",
+      "title_ru": "Robots и Sitemap",
+      "inputs": [
+        "url"
+      ],
+      "output_contract": "crawl_configuration",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Robots and sitemap",
+      "title_uk": "Robots та sitemap"
+    },
+    {
+      "id": "backlinks",
+      "title_ru": "Backlinks",
+      "inputs": [
+        "domain_or_url"
+      ],
+      "output_contract": "backlink_summary",
+      "sources": [
+        "provider"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Backlinks",
+      "title_uk": "Зворотні посилання"
+    },
+    {
+      "id": "gsc",
+      "title_ru": "Google Search Console",
+      "inputs": [
+        "oauth_property"
+      ],
+      "output_contract": "gsc_metrics",
+      "sources": [
+        "gsc"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Search Console",
+      "title_uk": "Search Console"
+    },
+    {
+      "id": "ga4",
+      "title_ru": "Google Analytics 4",
+      "inputs": [
+        "oauth_property"
+      ],
+      "output_contract": "ga4_metrics",
+      "sources": [
+        "ga4"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Google Analytics4",
+      "title_uk": "Google Analytics4"
+    },
+    {
+      "id": "ctr_opportunities",
+      "title_ru": "Возможности CTR",
+      "inputs": [
+        "gsc_metrics"
+      ],
+      "output_contract": "opportunities",
+      "sources": [
+        "gsc",
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "CTR opportunities",
+      "title_uk": "Можливості CTR"
+    },
+    {
+      "id": "ranking_opportunities",
+      "title_ru": "Возможности позиций",
+      "inputs": [
+        "gsc_metrics"
+      ],
+      "output_contract": "opportunities",
+      "sources": [
+        "gsc",
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Ranking opportunities",
+      "title_uk": "Можливості позицій"
+    },
+    {
+      "id": "conversion_opportunities",
+      "title_ru": "Трафик без результата",
+      "inputs": [
+        "gsc",
+        "ga4"
+      ],
+      "output_contract": "opportunities",
+      "sources": [
+        "gsc",
+        "ga4",
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Conversion opportunities",
+      "title_uk": "Можливості конверсії"
+    },
+    {
+      "id": "decline_detection",
+      "title_ru": "Обнаружение падений",
+      "inputs": [
+        "history"
+      ],
+      "output_contract": "alerts",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Decline detection",
+      "title_uk": "Виявлення падіння"
+    },
+    {
+      "id": "growth_opportunities",
+      "title_ru": "Новые возможности роста",
+      "inputs": [
+        "history",
+        "keywords"
+      ],
+      "output_contract": "opportunities",
+      "sources": [
+        "local",
+        "providers"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Growth opportunities",
+      "title_uk": "Можливості зростання"
+    },
+    {
+      "id": "action_plan",
+      "title_ru": "План рекомендаций",
+      "inputs": [
+        "findings"
+      ],
+      "output_contract": "prioritized_actions",
+      "sources": [
+        "local",
+        "ai"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Action plan",
+      "title_uk": "План дій"
+    },
+    {
+      "id": "fix_verification",
+      "title_ru": "Проверка исправлений",
+      "inputs": [
+        "url",
+        "baseline"
+      ],
+      "output_contract": "verified_fixes",
+      "sources": [
+        "local",
+        "providers"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Fix verification",
+      "title_uk": "Перевірка виправлень"
+    },
+    {
+      "id": "post_fix_impact",
+      "title_ru": "Результаты оптимизации",
+      "inputs": [
+        "baseline",
+        "gsc",
+        "ga4"
+      ],
+      "output_contract": "impact_comparison",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "features": [
+        {
+          "id": "revenue_attribution",
+          "title_ru": "Атрибуция дохода",
+          "title_en": "Revenue attribution",
+          "title_uk": "Атрибуція доходу"
+        }
+      ],
+      "title_en": "Post-fix impact",
+      "title_uk": "Результат оптимізації"
+    },
+    {
+      "id": "history",
+      "title_ru": "История анализов",
+      "inputs": [
+        "project"
+      ],
+      "output_contract": "analysis_history",
+      "sources": [
+        "local"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Analysis history",
+      "title_uk": "Історія аналізів"
+    },
+    {
+      "id": "monitoring",
+      "title_ru": "Мониторинг и уведомления",
+      "inputs": [
+        "rules"
+      ],
+      "output_contract": "notifications",
+      "sources": [
+        "local",
+        "smtp"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Monitoring",
+      "title_uk": "Моніторинг"
+    },
+    {
+      "id": "reports",
+      "title_ru": "Отчёты и PDF",
+      "inputs": [
+        "report_id"
+      ],
+      "output_contract": "pdf_report",
+      "sources": [
+        "php"
+      ],
+      "billing": "quote_required_if_paid",
+      "status": "planned",
+      "evidence": "source_and_timestamp_required",
+      "title_en": "Reports and PDF",
+      "title_uk": "Звіти та PDF"
+    }
+  ],
+  "factors": [
+    {
+      "ID": "A01",
+      "Category": "A Technical SEO",
+      "Factor": "HTTP status codes"
+    },
+    {
+      "ID": "A02",
+      "Category": "A Technical SEO",
+      "Factor": "Indexability"
+    },
+    {
+      "ID": "A03",
+      "Category": "A Technical SEO",
+      "Factor": "Meta robots"
+    },
+    {
+      "ID": "A04",
+      "Category": "A Technical SEO",
+      "Factor": "X-Robots-Tag"
+    },
+    {
+      "ID": "A05",
+      "Category": "A Technical SEO",
+      "Factor": "robots.txt"
+    },
+    {
+      "ID": "A06",
+      "Category": "A Technical SEO",
+      "Factor": "XML sitemap"
+    },
+    {
+      "ID": "A07",
+      "Category": "A Technical SEO",
+      "Factor": "Canonical URL"
+    },
+    {
+      "ID": "A08",
+      "Category": "A Technical SEO",
+      "Factor": "Redirect chains"
+    },
+    {
+      "ID": "A09",
+      "Category": "A Technical SEO",
+      "Factor": "Redirect loops"
+    },
+    {
+      "ID": "A10",
+      "Category": "A Technical SEO",
+      "Factor": "HTTP/HTTPS"
+    },
+    {
+      "ID": "A11",
+      "Category": "A Technical SEO",
+      "Factor": "Mixed content"
+    },
+    {
+      "ID": "A12",
+      "Category": "A Technical SEO",
+      "Factor": "URL structure"
+    },
+    {
+      "ID": "A13",
+      "Category": "A Technical SEO",
+      "Factor": "URL parameters"
+    },
+    {
+      "ID": "A14",
+      "Category": "A Technical SEO",
+      "Factor": "Duplicate URLs"
+    },
+    {
+      "ID": "A15",
+      "Category": "A Technical SEO",
+      "Factor": "JavaScript rendering"
+    },
+    {
+      "ID": "A16",
+      "Category": "A Technical SEO",
+      "Factor": "Mobile rendering"
+    },
+    {
+      "ID": "A17",
+      "Category": "A Technical SEO",
+      "Factor": "Googlebot accessibility"
+    },
+    {
+      "ID": "A18",
+      "Category": "A Technical SEO",
+      "Factor": "Crawl depth"
+    },
+    {
+      "ID": "A19",
+      "Category": "A Technical SEO",
+      "Factor": "Orphan pages"
+    },
+    {
+      "ID": "A20",
+      "Category": "A Technical SEO",
+      "Factor": "Soft 404"
+    },
+    {
+      "ID": "A21",
+      "Category": "A Technical SEO",
+      "Factor": "Broken links"
+    },
+    {
+      "ID": "A22",
+      "Category": "A Technical SEO",
+      "Factor": "Hreflang"
+    },
+    {
+      "ID": "A23",
+      "Category": "A Technical SEO",
+      "Factor": "Pagination"
+    },
+    {
+      "ID": "A24",
+      "Category": "A Technical SEO",
+      "Factor": "Structured data validation"
+    },
+    {
+      "ID": "A25",
+      "Category": "A Technical SEO",
+      "Factor": "Server response stability"
+    },
+    {
+      "ID": "A26",
+      "Category": "A Technical SEO",
+      "Factor": "4xx/5xx errors"
+    },
+    {
+      "ID": "A27",
+      "Category": "A Technical SEO",
+      "Factor": "Internal crawlability"
+    },
+    {
+      "ID": "A28",
+      "Category": "A Technical SEO",
+      "Factor": "Content accessibility"
+    },
+    {
+      "ID": "A29",
+      "Category": "A Technical SEO",
+      "Factor": "Security-related SEO problems"
+    },
+    {
+      "ID": "A30",
+      "Category": "A Technical SEO",
+      "Factor": "Duplicate and near-duplicate pages"
+    },
+    {
+      "ID": "A31",
+      "Category": "A Technical SEO",
+      "Factor": "Incorrect canonicalization"
+    },
+    {
+      "ID": "A32",
+      "Category": "A Technical SEO",
+      "Factor": "Sitemap consistency"
+    },
+    {
+      "ID": "A33",
+      "Category": "A Technical SEO",
+      "Factor": "Index coverage"
+    },
+    {
+      "ID": "A34",
+      "Category": "A Technical SEO",
+      "Factor": "Rendering differences between raw HTML and rendered DOM"
+    },
+    {
+      "ID": "A35",
+      "Category": "A Technical SEO",
+      "Factor": "Robots directives conflicts"
+    },
+    {
+      "ID": "B01",
+      "Category": "B On-Page SEO",
+      "Factor": "Title Tag"
+    },
+    {
+      "ID": "B02",
+      "Category": "B On-Page SEO",
+      "Factor": "Meta Description"
+    },
+    {
+      "ID": "B03",
+      "Category": "B On-Page SEO",
+      "Factor": "H1"
+    },
+    {
+      "ID": "B04",
+      "Category": "B On-Page SEO",
+      "Factor": "H2–H6"
+    },
+    {
+      "ID": "B05",
+      "Category": "B On-Page SEO",
+      "Factor": "Primary Keyword"
+    },
+    {
+      "ID": "B06",
+      "Category": "B On-Page SEO",
+      "Factor": "Secondary Keywords"
+    },
+    {
+      "ID": "B07",
+      "Category": "B On-Page SEO",
+      "Factor": "Search Intent"
+    },
+    {
+      "ID": "B08",
+      "Category": "B On-Page SEO",
+      "Factor": "Semantic Coverage"
+    },
+    {
+      "ID": "B09",
+      "Category": "B On-Page SEO",
+      "Factor": "Content Originality"
+    },
+    {
+      "ID": "B10",
+      "Category": "B On-Page SEO",
+      "Factor": "Content Depth"
+    },
+    {
+      "ID": "B11",
+      "Category": "B On-Page SEO",
+      "Factor": "Content Freshness"
+    },
+    {
+      "ID": "B12",
+      "Category": "B On-Page SEO",
+      "Factor": "Keyword Placement"
+    },
+    {
+      "ID": "B13",
+      "Category": "B On-Page SEO",
+      "Factor": "Keyword Stuffing"
+    },
+    {
+      "ID": "B14",
+      "Category": "B On-Page SEO",
+      "Factor": "Image Alt"
+    },
+    {
+      "ID": "B15",
+      "Category": "B On-Page SEO",
+      "Factor": "Image Filename"
+    },
+    {
+      "ID": "B16",
+      "Category": "B On-Page SEO",
+      "Factor": "Internal Anchor Text"
+    },
+    {
+      "ID": "B17",
+      "Category": "B On-Page SEO",
+      "Factor": "External References"
+    },
+    {
+      "ID": "B18",
+      "Category": "B On-Page SEO",
+      "Factor": "Content Formatting"
+    },
+    {
+      "ID": "B19",
+      "Category": "B On-Page SEO",
+      "Factor": "FAQ Content"
+    },
+    {
+      "ID": "B20",
+      "Category": "B On-Page SEO",
+      "Factor": "Duplicate Content"
+    },
+    {
+      "ID": "B21",
+      "Category": "B On-Page SEO",
+      "Factor": "Topical Relevance"
+    },
+    {
+      "ID": "B22",
+      "Category": "B On-Page SEO",
+      "Factor": "Content Readability"
+    },
+    {
+      "ID": "B23",
+      "Category": "B On-Page SEO",
+      "Factor": "Content Accuracy"
+    },
+    {
+      "ID": "B24",
+      "Category": "B On-Page SEO",
+      "Factor": "Search Intent Alignment"
+    },
+    {
+      "ID": "B25",
+      "Category": "B On-Page SEO",
+      "Factor": "Missing Important Sections"
+    },
+    {
+      "ID": "B26",
+      "Category": "B On-Page SEO",
+      "Factor": "Keyword Cannibalization"
+    },
+    {
+      "ID": "B27",
+      "Category": "B On-Page SEO",
+      "Factor": "Content Gap"
+    },
+    {
+      "ID": "B28",
+      "Category": "B On-Page SEO",
+      "Factor": "Topical Clusters"
+    },
+    {
+      "ID": "B29",
+      "Category": "B On-Page SEO",
+      "Factor": "Entity Coverage"
+    },
+    {
+      "ID": "B30",
+      "Category": "B On-Page SEO",
+      "Factor": "Information Gain"
+    },
+    {
+      "ID": "B31",
+      "Category": "B On-Page SEO",
+      "Factor": "Helpful Content"
+    },
+    {
+      "ID": "B32",
+      "Category": "B On-Page SEO",
+      "Factor": "Content-to-Query Relevance"
+    },
+    {
+      "ID": "C01",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Largest Contentful Paint (LCP)"
+    },
+    {
+      "ID": "C02",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Interaction to Next Paint (INP)"
+    },
+    {
+      "ID": "C03",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Cumulative Layout Shift (CLS)"
+    },
+    {
+      "ID": "C04",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Time to First Byte (TTFB)"
+    },
+    {
+      "ID": "C05",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "First Contentful Paint (FCP)"
+    },
+    {
+      "ID": "C06",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Lighthouse Performance"
+    },
+    {
+      "ID": "C07",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Render-blocking resources"
+    },
+    {
+      "ID": "C08",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "CSS optimization"
+    },
+    {
+      "ID": "C09",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "JavaScript optimization"
+    },
+    {
+      "ID": "C10",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Image compression"
+    },
+    {
+      "ID": "C11",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "WebP/AVIF"
+    },
+    {
+      "ID": "C12",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Lazy Loading"
+    },
+    {
+      "ID": "C13",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Browser caching"
+    },
+    {
+      "ID": "C14",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "CDN"
+    },
+    {
+      "ID": "C15",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Font optimization"
+    },
+    {
+      "ID": "C16",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "HTML/CSS/JS payload"
+    },
+    {
+      "ID": "C17",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Mobile performance"
+    },
+    {
+      "ID": "C18",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Desktop performance"
+    },
+    {
+      "ID": "C19",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Third-party scripts"
+    },
+    {
+      "ID": "C20",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Network requests"
+    },
+    {
+      "ID": "C21",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Main-thread blocking"
+    },
+    {
+      "ID": "C22",
+      "Category": "C Core Web Vitals и производительность",
+      "Factor": "Server response time"
+    },
+    {
+      "ID": "D01",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Experience"
+    },
+    {
+      "ID": "D02",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Expertise"
+    },
+    {
+      "ID": "D03",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Authoritativeness"
+    },
+    {
+      "ID": "D04",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Trustworthiness"
+    },
+    {
+      "ID": "D05",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Author information"
+    },
+    {
+      "ID": "D06",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Company information"
+    },
+    {
+      "ID": "D07",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Contact information"
+    },
+    {
+      "ID": "D08",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Privacy Policy"
+    },
+    {
+      "ID": "D09",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Terms of Service"
+    },
+    {
+      "ID": "D10",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Source credibility"
+    },
+    {
+      "ID": "D11",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Factual accuracy"
+    },
+    {
+      "ID": "D12",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Evidence and references"
+    },
+    {
+      "ID": "D13",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Real case studies"
+    },
+    {
+      "ID": "D14",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Testimonials"
+    },
+    {
+      "ID": "D15",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Reviews"
+    },
+    {
+      "ID": "D16",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Content ownership"
+    },
+    {
+      "ID": "D17",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Editorial transparency"
+    },
+    {
+      "ID": "D18",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Update dates"
+    },
+    {
+      "ID": "D19",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Reputation signals"
+    },
+    {
+      "ID": "D20",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Commercial trust"
+    },
+    {
+      "ID": "D21",
+      "Category": "D E-E-A-T, качество и доверие",
+      "Factor": "Potentially misleading claims"
+    },
+    {
+      "ID": "E01",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Internal linking"
+    },
+    {
+      "ID": "E02",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Topic clusters"
+    },
+    {
+      "ID": "E03",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Breadcrumbs"
+    },
+    {
+      "ID": "E04",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Navigation hierarchy"
+    },
+    {
+      "ID": "E05",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Hub pages"
+    },
+    {
+      "ID": "E06",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Orphan pages"
+    },
+    {
+      "ID": "E07",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Crawl depth"
+    },
+    {
+      "ID": "E08",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Broken internal links"
+    },
+    {
+      "ID": "E09",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Anchor relevance"
+    },
+    {
+      "ID": "E10",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Internal link distribution"
+    },
+    {
+      "ID": "E11",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Important landing pages"
+    },
+    {
+      "ID": "E12",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Cannibalization"
+    },
+    {
+      "ID": "E13",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Category hierarchy"
+    },
+    {
+      "ID": "E14",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Contextual links"
+    },
+    {
+      "ID": "E15",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Link opportunities"
+    },
+    {
+      "ID": "E16",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Excessive internal links"
+    },
+    {
+      "ID": "E17",
+      "Category": "E Internal Linking и архитектура сайта",
+      "Factor": "Pagination links"
+    },
+    {
+      "ID": "F01",
+      "Category": "F Off-Page SEO",
+      "Factor": "Backlink profile"
+    },
+    {
+      "ID": "F02",
+      "Category": "F Off-Page SEO",
+      "Factor": "Referring domains"
+    },
+    {
+      "ID": "F03",
+      "Category": "F Off-Page SEO",
+      "Factor": "Link relevance"
+    },
+    {
+      "ID": "F04",
+      "Category": "F Off-Page SEO",
+      "Factor": "Link quality"
+    },
+    {
+      "ID": "F05",
+      "Category": "F Off-Page SEO",
+      "Factor": "Anchor diversity"
+    },
+    {
+      "ID": "F06",
+      "Category": "F Off-Page SEO",
+      "Factor": "Lost backlinks"
+    },
+    {
+      "ID": "F07",
+      "Category": "F Off-Page SEO",
+      "Factor": "New backlinks"
+    },
+    {
+      "ID": "F08",
+      "Category": "F Off-Page SEO",
+      "Factor": "Link velocity"
+    },
+    {
+      "ID": "F09",
+      "Category": "F Off-Page SEO",
+      "Factor": "Toxic or suspicious patterns"
+    },
+    {
+      "ID": "F10",
+      "Category": "F Off-Page SEO",
+      "Factor": "Brand mentions"
+    },
+    {
+      "ID": "F11",
+      "Category": "F Off-Page SEO",
+      "Factor": "Digital PR"
+    },
+    {
+      "ID": "F12",
+      "Category": "F Off-Page SEO",
+      "Factor": "Competitor backlinks"
+    },
+    {
+      "ID": "F13",
+      "Category": "F Off-Page SEO",
+      "Factor": "Link opportunities"
+    },
+    {
+      "ID": "F14",
+      "Category": "F Off-Page SEO",
+      "Factor": "Authority signals"
+    },
+    {
+      "ID": "F15",
+      "Category": "F Off-Page SEO",
+      "Factor": "Unnatural link patterns"
+    },
+    {
+      "ID": "G01",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI crawler accessibility"
+    },
+    {
+      "ID": "G02",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Search eligibility"
+    },
+    {
+      "ID": "G03",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Google AI Overviews visibility"
+    },
+    {
+      "ID": "G04",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Google AI Mode visibility"
+    },
+    {
+      "ID": "G05",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "ChatGPT visibility"
+    },
+    {
+      "ID": "G06",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Perplexity visibility"
+    },
+    {
+      "ID": "G07",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Microsoft Copilot visibility"
+    },
+    {
+      "ID": "G08",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Answer Relevance"
+    },
+    {
+      "ID": "G09",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Entity Clarity"
+    },
+    {
+      "ID": "G10",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Factual Accuracy"
+    },
+    {
+      "ID": "G11",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Source Credibility"
+    },
+    {
+      "ID": "G12",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Unique Information"
+    },
+    {
+      "ID": "G13",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Answer Completeness"
+    },
+    {
+      "ID": "G14",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Content Structure"
+    },
+    {
+      "ID": "G15",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Brand Consistency"
+    },
+    {
+      "ID": "G16",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Citation Potential"
+    },
+    {
+      "ID": "G17",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Topical Authority"
+    },
+    {
+      "ID": "G18",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Information Freshness"
+    },
+    {
+      "ID": "G19",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Referral Traffic"
+    },
+    {
+      "ID": "G20",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Mentions"
+    },
+    {
+      "ID": "G21",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Citations"
+    },
+    {
+      "ID": "G22",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Prompt Coverage"
+    },
+    {
+      "ID": "G23",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Competitor AI Share"
+    },
+    {
+      "ID": "G24",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Brand Visibility"
+    },
+    {
+      "ID": "G25",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Recommendation Presence"
+    },
+    {
+      "ID": "G26",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Source Attribution"
+    },
+    {
+      "ID": "G27",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Content Accessibility"
+    },
+    {
+      "ID": "G28",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "AI Answer Coverage"
+    },
+    {
+      "ID": "G29",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Brand Entity Consistency"
+    },
+    {
+      "ID": "G30",
+      "Category": "G AI Visibility / GEO / AEO",
+      "Factor": "Structured Information Quality"
+    },
+    {
+      "ID": "H01",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Value Proposition"
+    },
+    {
+      "ID": "H02",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "CTA Visibility"
+    },
+    {
+      "ID": "H03",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "CTA Clarity"
+    },
+    {
+      "ID": "H04",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Above-the-Fold Content"
+    },
+    {
+      "ID": "H05",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Form Friction"
+    },
+    {
+      "ID": "H06",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Trust Signals"
+    },
+    {
+      "ID": "H07",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Pricing Clarity"
+    },
+    {
+      "ID": "H08",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Mobile Conversion"
+    },
+    {
+      "ID": "H09",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Checkout UX"
+    },
+    {
+      "ID": "H10",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Contact Accessibility"
+    },
+    {
+      "ID": "H11",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Navigation Clarity"
+    },
+    {
+      "ID": "H12",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Error Handling"
+    },
+    {
+      "ID": "H13",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Product Information"
+    },
+    {
+      "ID": "H14",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Social Proof"
+    },
+    {
+      "ID": "H15",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Objection Handling"
+    },
+    {
+      "ID": "H16",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Accessibility"
+    },
+    {
+      "ID": "H17",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "A/B Testing Opportunities"
+    },
+    {
+      "ID": "H18",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Lead Generation"
+    },
+    {
+      "ID": "H19",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Conversion Funnel"
+    },
+    {
+      "ID": "H20",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Landing Page Effectiveness"
+    },
+    {
+      "ID": "H21",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "User Journey"
+    },
+    {
+      "ID": "H22",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Form Abandonment"
+    },
+    {
+      "ID": "H23",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Purchase Friction"
+    },
+    {
+      "ID": "H24",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Conversion Tracking"
+    },
+    {
+      "ID": "H25",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Conversion Rate"
+    },
+    {
+      "ID": "H26",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Lead Conversion Rate"
+    },
+    {
+      "ID": "H27",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Revenue per Session"
+    },
+    {
+      "ID": "H28",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Average Order Value"
+    },
+    {
+      "ID": "H29",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Funnel Drop-off"
+    },
+    {
+      "ID": "H30",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Qualified Lead Rate"
+    },
+    {
+      "ID": "H31",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Revenue"
+    },
+    {
+      "ID": "H32",
+      "Category": "H Conversion Rate Optimization",
+      "Factor": "Profit, если данные доступны"
+    },
+    {
+      "ID": "I01",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Mobile responsiveness"
+    },
+    {
+      "ID": "I02",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Readability"
+    },
+    {
+      "ID": "I03",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Visual hierarchy"
+    },
+    {
+      "ID": "I04",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Navigation usability"
+    },
+    {
+      "ID": "I05",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Accessibility"
+    },
+    {
+      "ID": "I06",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Form usability"
+    },
+    {
+      "ID": "I07",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Search and filters"
+    },
+    {
+      "ID": "I08",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Pop-ups"
+    },
+    {
+      "ID": "I09",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Layout stability"
+    },
+    {
+      "ID": "I10",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Error messages"
+    },
+    {
+      "ID": "I11",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "User engagement"
+    },
+    {
+      "ID": "I12",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Scroll depth"
+    },
+    {
+      "ID": "I13",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "CTA interactions"
+    },
+    {
+      "ID": "I14",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Repeat visits"
+    },
+    {
+      "ID": "I15",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Navigation paths"
+    },
+    {
+      "ID": "I16",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Mobile usability"
+    },
+    {
+      "ID": "I17",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "User friction"
+    },
+    {
+      "ID": "I18",
+      "Category": "I UX/UI и пользовательское поведение",
+      "Factor": "Interface clarity"
+    },
+    {
+      "ID": "J01",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Informational intent"
+    },
+    {
+      "ID": "J02",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Commercial intent"
+    },
+    {
+      "ID": "J03",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Transactional intent"
+    },
+    {
+      "ID": "J04",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Navigational intent"
+    },
+    {
+      "ID": "J05",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Local intent"
+    },
+    {
+      "ID": "J06",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "SERP competitors"
+    },
+    {
+      "ID": "J07",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Content gaps"
+    },
+    {
+      "ID": "J08",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Keyword gaps"
+    },
+    {
+      "ID": "J09",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Topic gaps"
+    },
+    {
+      "ID": "J10",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Competitor ranking"
+    },
+    {
+      "ID": "J11",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Competitor content quality"
+    },
+    {
+      "ID": "J12",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Competitor page structure"
+    },
+    {
+      "ID": "J13",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Competitor backlinks"
+    },
+    {
+      "ID": "J14",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "SERP features"
+    },
+    {
+      "ID": "J15",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Search demand"
+    },
+    {
+      "ID": "J16",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Seasonal demand"
+    },
+    {
+      "ID": "J17",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Commercial relevance"
+    },
+    {
+      "ID": "J18",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Keyword difficulty, если есть подходящий источник"
+    },
+    {
+      "ID": "J19",
+      "Category": "J Search Intent и конкурентный анализ",
+      "Factor": "Ranking opportunities"
+    },
+    {
+      "ID": "K01",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Search impressions"
+    },
+    {
+      "ID": "K02",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Organic clicks"
+    },
+    {
+      "ID": "K03",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "CTR"
+    },
+    {
+      "ID": "K04",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Average position"
+    },
+    {
+      "ID": "K05",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Query-level performance"
+    },
+    {
+      "ID": "K06",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Page-level performance"
+    },
+    {
+      "ID": "K07",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Device-level performance"
+    },
+    {
+      "ID": "K08",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Country-level performance"
+    },
+    {
+      "ID": "K09",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Title effectiveness"
+    },
+    {
+      "ID": "K10",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Description effectiveness"
+    },
+    {
+      "ID": "K11",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Rich results"
+    },
+    {
+      "ID": "K12",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "SERP features"
+    },
+    {
+      "ID": "K13",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Search appearance"
+    },
+    {
+      "ID": "K14",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "AI Overviews presence, если можно подтвердить"
+    },
+    {
+      "ID": "K15",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "CTR decline"
+    },
+    {
+      "ID": "K16",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Ranking decline"
+    },
+    {
+      "ID": "K17",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Search demand changes"
+    },
+    {
+      "ID": "K18",
+      "Category": "K SERP Optimization и CTR",
+      "Factor": "Snippet optimization opportunities"
+    },
+    {
+      "ID": "L01",
+      "Category": "L Structured Data",
+      "Factor": "Organization"
+    },
+    {
+      "ID": "L02",
+      "Category": "L Structured Data",
+      "Factor": "LocalBusiness"
+    },
+    {
+      "ID": "L03",
+      "Category": "L Structured Data",
+      "Factor": "Product"
+    },
+    {
+      "ID": "L04",
+      "Category": "L Structured Data",
+      "Factor": "Offer"
+    },
+    {
+      "ID": "L05",
+      "Category": "L Structured Data",
+      "Factor": "AggregateRating"
+    },
+    {
+      "ID": "L06",
+      "Category": "L Structured Data",
+      "Factor": "BreadcrumbList"
+    },
+    {
+      "ID": "L07",
+      "Category": "L Structured Data",
+      "Factor": "Article"
+    },
+    {
+      "ID": "L08",
+      "Category": "L Structured Data",
+      "Factor": "BlogPosting"
+    },
+    {
+      "ID": "L09",
+      "Category": "L Structured Data",
+      "Factor": "VideoObject"
+    },
+    {
+      "ID": "L10",
+      "Category": "L Structured Data",
+      "Factor": "Recipe"
+    },
+    {
+      "ID": "L11",
+      "Category": "L Structured Data",
+      "Factor": "Event"
+    },
+    {
+      "ID": "L12",
+      "Category": "L Structured Data",
+      "Factor": "JobPosting"
+    },
+    {
+      "ID": "L13",
+      "Category": "L Structured Data",
+      "Factor": "SoftwareApplication"
+    },
+    {
+      "ID": "L14",
+      "Category": "L Structured Data",
+      "Factor": "FAQPage, где применимо"
+    },
+    {
+      "ID": "L15",
+      "Category": "L Structured Data",
+      "Factor": "Другие подходящие типы Schema.org"
+    },
+    {
+      "ID": "M01",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Product SEO"
+    },
+    {
+      "ID": "M02",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Product descriptions"
+    },
+    {
+      "ID": "M03",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Product specifications"
+    },
+    {
+      "ID": "M04",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Availability"
+    },
+    {
+      "ID": "M05",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Pricing"
+    },
+    {
+      "ID": "M06",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Product images"
+    },
+    {
+      "ID": "M07",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Reviews"
+    },
+    {
+      "ID": "M08",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Category SEO"
+    },
+    {
+      "ID": "M09",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Faceted navigation"
+    },
+    {
+      "ID": "M10",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Product variants"
+    },
+    {
+      "ID": "M11",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Merchant Center data"
+    },
+    {
+      "ID": "M12",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "B2B registration"
+    },
+    {
+      "ID": "M13",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Request a Quote"
+    },
+    {
+      "ID": "M14",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Lead forms"
+    },
+    {
+      "ID": "M15",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Delivery information"
+    },
+    {
+      "ID": "M16",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Returns and guarantees"
+    },
+    {
+      "ID": "M17",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Commercial trust"
+    },
+    {
+      "ID": "M18",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Stock information"
+    },
+    {
+      "ID": "M19",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Product compatibility"
+    },
+    {
+      "ID": "M20",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Catalog navigation"
+    },
+    {
+      "ID": "M21",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Transactional intent"
+    },
+    {
+      "ID": "M22",
+      "Category": "M E-commerce и B2B SEO",
+      "Factor": "Purchase funnel"
+    },
+    {
+      "ID": "N01",
+      "Category": "N Local и International SEO",
+      "Factor": "Google Business Profile"
+    },
+    {
+      "ID": "N02",
+      "Category": "N Local и International SEO",
+      "Factor": "Local relevance"
+    },
+    {
+      "ID": "N03",
+      "Category": "N Local и International SEO",
+      "Factor": "Business information consistency"
+    },
+    {
+      "ID": "N04",
+      "Category": "N Local и International SEO",
+      "Factor": "Address"
+    },
+    {
+      "ID": "N05",
+      "Category": "N Local и International SEO",
+      "Factor": "Opening hours"
+    },
+    {
+      "ID": "N06",
+      "Category": "N Local и International SEO",
+      "Factor": "Business categories"
+    },
+    {
+      "ID": "N07",
+      "Category": "N Local и International SEO",
+      "Factor": "Local reviews"
+    },
+    {
+      "ID": "N08",
+      "Category": "N Local и International SEO",
+      "Factor": "Local landing pages"
+    },
+    {
+      "ID": "N09",
+      "Category": "N Local и International SEO",
+      "Factor": "Regional search intent"
+    },
+    {
+      "ID": "N10",
+      "Category": "N Local и International SEO",
+      "Factor": "Hreflang"
+    },
+    {
+      "ID": "N11",
+      "Category": "N Local и International SEO",
+      "Factor": "Language localization"
+    },
+    {
+      "ID": "N12",
+      "Category": "N Local и International SEO",
+      "Factor": "Currency localization"
+    },
+    {
+      "ID": "N13",
+      "Category": "N Local и International SEO",
+      "Factor": "Regional content"
+    },
+    {
+      "ID": "N14",
+      "Category": "N Local и International SEO",
+      "Factor": "Translation quality"
+    },
+    {
+      "ID": "N15",
+      "Category": "N Local и International SEO",
+      "Factor": "International canonicalization"
+    },
+    {
+      "ID": "O01",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Google Search Console"
+    },
+    {
+      "ID": "O02",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Google Analytics 4"
+    },
+    {
+      "ID": "O03",
+      "Category": "O Analytics и Attribution",
+      "Factor": "PageSpeed Insights"
+    },
+    {
+      "ID": "O04",
+      "Category": "O Analytics и Attribution",
+      "Factor": "DataForSEO"
+    },
+    {
+      "ID": "O05",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Backlink data"
+    },
+    {
+      "ID": "O06",
+      "Category": "O Analytics и Attribution",
+      "Factor": "AI Monitoring"
+    },
+    {
+      "ID": "O07",
+      "Category": "O Analytics и Attribution",
+      "Factor": "CRM attribution"
+    },
+    {
+      "ID": "O08",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Revenue attribution"
+    },
+    {
+      "ID": "O09",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Conversion tracking"
+    },
+    {
+      "ID": "O10",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Traffic source classification"
+    },
+    {
+      "ID": "O11",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Landing page performance"
+    },
+    {
+      "ID": "O12",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Event tracking"
+    },
+    {
+      "ID": "O13",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Revenue reporting"
+    },
+    {
+      "ID": "O14",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Historical comparisons"
+    },
+    {
+      "ID": "O15",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Data freshness"
+    },
+    {
+      "ID": "O16",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Data reliability"
+    },
+    {
+      "ID": "O17",
+      "Category": "O Analytics и Attribution",
+      "Factor": "API data availability"
+    },
+    {
+      "ID": "O18",
+      "Category": "O Analytics и Attribution",
+      "Factor": "Missing data handling"
+    },
+    {
+      "ID": "P01",
+      "Category": "P Growth Opportunities",
+      "Factor": "High Impressions / Low CTR"
+    },
+    {
+      "ID": "P02",
+      "Category": "P Growth Opportunities",
+      "Factor": "Keywords ranking 4–20"
+    },
+    {
+      "ID": "P03",
+      "Category": "P Growth Opportunities",
+      "Factor": "High Traffic / Low Conversion"
+    },
+    {
+      "ID": "P04",
+      "Category": "P Growth Opportunities",
+      "Factor": "Low Keyword Coverage"
+    },
+    {
+      "ID": "P05",
+      "Category": "P Growth Opportunities",
+      "Factor": "Declining Content"
+    },
+    {
+      "ID": "P06",
+      "Category": "P Growth Opportunities",
+      "Factor": "Competitor Content Gaps"
+    },
+    {
+      "ID": "P07",
+      "Category": "P Growth Opportunities",
+      "Factor": "Keyword Cannibalization"
+    },
+    {
+      "ID": "P08",
+      "Category": "P Growth Opportunities",
+      "Factor": "Weak Internal Linking"
+    },
+    {
+      "ID": "P09",
+      "Category": "P Growth Opportunities",
+      "Factor": "Low Commercial Intent Traffic"
+    },
+    {
+      "ID": "P10",
+      "Category": "P Growth Opportunities",
+      "Factor": "AI Citation Opportunities"
+    },
+    {
+      "ID": "P11",
+      "Category": "P Growth Opportunities",
+      "Factor": "Indexation Blockers"
+    },
+    {
+      "ID": "P12",
+      "Category": "P Growth Opportunities",
+      "Factor": "High Revenue / CRO Opportunities"
+    },
+    {
+      "ID": "P13",
+      "Category": "P Growth Opportunities",
+      "Factor": "Missing Topic Clusters"
+    },
+    {
+      "ID": "P14",
+      "Category": "P Growth Opportunities",
+      "Factor": "Underperforming Landing Pages"
+    },
+    {
+      "ID": "P15",
+      "Category": "P Growth Opportunities",
+      "Factor": "High-Value Keyword Opportunities"
+    },
+    {
+      "ID": "P16",
+      "Category": "P Growth Opportunities",
+      "Factor": "Content Refresh Opportunities"
+    },
+    {
+      "ID": "P17",
+      "Category": "P Growth Opportunities",
+      "Factor": "SERP Feature Opportunities"
+    },
+    {
+      "ID": "P18",
+      "Category": "P Growth Opportunities",
+      "Factor": "Mobile UX Improvements"
+    },
+    {
+      "ID": "P19",
+      "Category": "P Growth Opportunities",
+      "Factor": "Conversion Funnel Improvements"
+    },
+    {
+      "ID": "P20",
+      "Category": "P Growth Opportunities",
+      "Factor": "Competitor Weakness Opportunities"
+    }
+  ],
+  "sql": [
+    "001_foundation.sql",
+    "002_security_controls.sql",
+    "003_content_locale.sql",
+    "004_blog_finance_observability.sql",
+    "005_wallet_ledger.sql",
+    "006_recommendations.sql",
+    "007_demo_pricing.sql",
+    "008_google_connections.sql",
+    "009_google_signin.sql",
+    "010_google_unlink.sql",
+    "011_seo_history.sql",
+    "012_seo_rate_limits.sql",
+    "013_seo_jobs.sql",
+    "014_growth_actions.sql",
+    "015_ai_registry_review.sql",
+    "016_platform_administrators.sql",
+    "017_platform_provider_credentials.sql",
+    "018_platform_price_drafts.sql",
+    "019_platform_provider_profiles.sql",
+    "020_platform_provider_diagnostics.sql",
+    "021_provider_live_probe_status.sql",
+    "022_wallet_reconciliation_v143.sql",
+    "023_action_progress.sql",
+    "024_account_lifecycle.sql",
+    "025_local_page_reports.sql",
+    "026_network_analysis_runs.sql",
+    "027_page_set_reports.sql",
+    "028_service_runs.sql",
+    "029_offline_analysis_jobs.sql",
+    "030_offline_analysis_job_results.sql",
+    "031_offline_analysis_job_inputs.sql",
+    "032_offline_job_billing_links.sql",
+    "039_page_text_snapshots.sql",
+    "040_page_link_snapshots.sql",
+    "041_wallet_topups.sql",
+    "042_project_comparison_reports.sql",
+    "043_support_tickets.sql",
+    "044_user_notifications.sql",
+    "045_notification_membership_cascade.sql"
+  ],
+  "public_php": [
+    "public/notifications.php",
+    "public/demo_prices_admin.php",
+    "public/page_report.php",
+    "public/page_check_enqueue.php",
+    "public/action_progress.php",
+    "public/google_login_callback.php",
+    "public/seo_reports.php",
+    "public/register.php",
+    "public/blog_more.php",
+    "public/ai_offline_demo.php",
+    "public/analysis_workspace.php",
+    "public/seo_queue_summary.php",
+    "public/project_route.php",
+    "public/account.php",
+    "public/project_seo_comparison_report.php",
+    "public/seo_batch_enqueue.php",
+    "public/growth_impact.php",
+    "public/project_seo_comparison.php",
+    "public/google_metrics.php",
+    "public/admin.php",
+    "public/page_check_history.php",
+    "public/account_security.php",
+    "public/admin_logins.php",
+    "public/quote_preview.php",
+    "public/index.php",
+    "public/support.php",
+    "public/seo_action_workspace.php",
+    "public/resend_verification.php",
+    "public/local_page_workspace.php",
+    "public/site-preview.php",
+    "public/url_intake.php",
+    "public/google_callback.php",
+    "public/fix_verification.php",
+    "public/project_effectiveness.php",
+    "public/forgot_password.php",
+    "public/ai_demo.php",
+    "public/wallet.php",
+    "public/router.php",
+    "public/page_check_diff.php",
+    "public/growth_opportunities.php",
+    "public/google_connect.php",
+    "public/reset_password.php",
+    "public/page_check_job.php",
+    "public/project_create.php",
+    "public/growth_actions.php",
+    "public/google_link_start.php",
+    "public/page_check.php",
+    "public/settings.php",
+    "public/google_login_start.php",
+    "public/google_resources.php",
+    "public/verify_email.php",
+    "public/google_unlink.php",
+    "public/login.php",
+    "public/seo_preview.php",
+    "public/logout.php",
+    "public/api/offline-jobs.php",
+    "public/api/local_analyze.php",
+    "public/api/project_urls.php",
+    "public/api/job-billing.php",
+    "public/api/tables.php",
+    "public/api/impact.php",
+    "public/api/local_reports.php",
+    "public/platform-admin/providers.php",
+    "public/platform-admin/pricing.php",
+    "public/platform-admin/operations.php",
+    "public/platform-admin/index.php",
+    "public/platform-admin/support.php",
+    "public/platform-admin/paypal.php",
+    "public/platform-admin/readiness.php",
+    "public/platform-admin/login.php",
+    "public/platform-admin/logout.php"
+  ],
+  "provider_files": [
+    "src/AI/AIResultValidator.php",
+    "src/AI/OfflineDemoInput.php",
+    "src/AI/GroqExecutionGate.php",
+    "src/AI/OfflineProviderFixtureAdapter.php",
+    "src/AI/OfflineModelRouter.php",
+    "src/AI/ProviderRequestBuilder.php",
+    "src/AI/GroqFixtureReview.php",
+    "src/AI/AIInputPrivacy.php",
+    "src/AI/ModelRegistry.php",
+    "src/AI/GroqTransport.php",
+    "src/AI/GroqIntegrationContract.php",
+    "src/AI/OfflinePipeline.php",
+    "src/AI/ServiceReadiness.php",
+    "src/AI/ModelRegistryReviewStore.php",
+    "src/AI/ProviderExecutionPlan.php",
+    "src/AI/OfflineAIService.php",
+    "src/AI/GroqServiceIntegration.php",
+    "src/AI/ModelRegistryChange.php",
+    "src/AI/ProviderResponseNormalizer.php",
+    "src/Google/GoogleSignInRepository.php",
+    "src/Google/GoogleSignIn.php",
+    "src/Google/GoogleMetrics.php",
+    "src/Google/GoogleConnections.php",
+    "src/Google/OfflineGoogleMetricsAdapter.php",
+    "src/Google/PageMetricsScope.php",
+    "src/Google/GoogleOAuth.php",
+    "src/Integration/ExternalIntegrationPolicy.php"
+  ]
+}

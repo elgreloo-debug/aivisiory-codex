@@ -1,0 +1,41 @@
+{
+    "version": "v380",
+    "php_version": "8.4.24",
+    "requirements": {
+        "html_dom": false,
+        "unicode_mbstring": false,
+        "pdo_mysql": false,
+        "json": true,
+        "openssl": true
+    },
+    "gates": {
+        "page_analyzer_html": {
+            "ready": false,
+            "missing": [
+                "html_dom",
+                "unicode_mbstring"
+            ]
+        },
+        "mysql_migrations_jobs_billing": {
+            "ready": false,
+            "missing": [
+                "pdo_mysql"
+            ]
+        },
+        "offline_registry_and_factor_contracts": {
+            "ready": true,
+            "missing": []
+        },
+        "oauth_token_crypto": {
+            "ready": true,
+            "missing": []
+        }
+    },
+    "claims": {
+        "real_html_tested": false,
+        "mysql_integration_tested": false,
+        "browser_tested": false,
+        "live_api_tested": false
+    },
+    "notes": "A passed extension gate is not proof of end-to-end correctness."
+}

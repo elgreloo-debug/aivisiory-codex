@@ -1,0 +1,883 @@
+{
+  "scope": "DEMO Chromium + Apache + real disposable MySQL. 35 supplied-data reports, three locales. Does not certify remote providers, every service branch or all factors.",
+  "checks": [
+    {
+      "name": "DEMO customer authenticates through Apache",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "content/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "content/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "schema/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "schema/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "images/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "images/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "history/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "history/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "reports/en: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "reports/en: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "content/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "content/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "schema/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "schema/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "images/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "images/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "history/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "history/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "reports/ru: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "reports/ru: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "content/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "content/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "schema/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "schema/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "images/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "images/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "history/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "history/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "reports/uk: persisted report and disabled billing visible",
+      "status": "PASS"
+    },
+    {
+      "name": "reports/uk: PDF endpoint remains project scoped",
+      "status": "PASS"
+    },
+    {
+      "name": "wallet renders without real payment activation",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile customer workspace has no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report prepares server-bound job through real UI",
+      "status": "PASS"
+    },
+    {
+      "name": "no severe console errors before deliberate blocked quote",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified production price stays blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "deliberate quote rejection has no unrelated console errors",
+      "status": "PASS"
+    },
+    {
+      "name": "prepared job cancels through real UI",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated pages have no severe CSP/resource console errors",
+      "status": "PASS"
+    }
+  ],
+  "passed": 219,
+  "failed": 0
+}

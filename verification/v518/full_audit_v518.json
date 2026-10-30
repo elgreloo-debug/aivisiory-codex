@@ -1,0 +1,230 @@
+{
+  "version": "v518",
+  "version_number": 518,
+  "production": "NO-GO",
+  "factors_total": 349,
+  "services_total": 35,
+  "factor_e2e_certified": 0,
+  "service_e2e_certified": 0,
+  "root_php": {
+    "PASS": 413,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0
+  },
+  "bounded_factor_ids": [
+    "A01",
+    "A03",
+    "A04",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A23",
+    "A24",
+    "A26",
+    "A27",
+    "A28",
+    "A29",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B10",
+    "B14",
+    "B15",
+    "B16",
+    "B17",
+    "B18",
+    "B22",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C11",
+    "C12",
+    "C16",
+    "C19",
+    "C20",
+    "C22",
+    "D05",
+    "E01",
+    "G27",
+    "H16",
+    "I01",
+    "I05",
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "K08",
+    "N11",
+    "N15"
+  ],
+  "bounded_factor_count": 58,
+  "remaining_without_this_oracle_coverage": 291,
+  "http_semantic_assertions": 20,
+  "operator_query_checks": 18,
+  "mock_http_checks": 36,
+  "inherited_load_evidence": "verification/v517/queue-soak.json; unchanged worker, not repeated this increment",
+  "scope_limitations": "Local regression and bounded new scenarios; no real APIs, PayPal, commercial prices, production deploy or complete35/349 certification",
+  "regression_gates": [
+    {
+      "command": [
+        "python3",
+        "scripts/run_php_unit_with_environment_report.py"
+      ],
+      "exit_code": 0,
+      "seconds": 19.297
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/mock_operator_v517.php"
+      ],
+      "exit_code": 0,
+      "seconds": 0.409
+    },
+    {
+      "command": [
+        "python3",
+        "tests/integration/mock_http_v518.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.885
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/service_acceptance_v515.php"
+      ],
+      "exit_code": 0,
+      "seconds": 5.36
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/offline_gate_v453.py"
+      ],
+      "exit_code": 0,
+      "seconds": 7.586
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/integration_gate_v453.py"
+      ],
+      "exit_code": 0,
+      "seconds": 23.687
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/operations_v517.php"
+      ],
+      "exit_code": 0,
+      "seconds": 5.701
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/paid_workflow_v516.php"
+      ],
+      "exit_code": 0,
+      "seconds": 7.645
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/operator_query_v518.php"
+      ],
+      "exit_code": 0,
+      "seconds": 0.573
+    }
+  ],
+  "final_checks": [
+    {
+      "command": [
+        "php",
+        "tests/platform_readiness_snapshot_v486.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/report_comparison_v514.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/import_comparison_v515.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/native_import_v516.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/service_adverse_v517.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/factor_boundaries_v517.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/csv_formats_v517.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/schema_audit_v513.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "php",
+        "tests/integration/factor_persistence_v513.php"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/verify_release_v518.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "browser_customer_checks": 230,
+  "browser_operator_layout_checks": 20,
+  "static_errors": []
+}

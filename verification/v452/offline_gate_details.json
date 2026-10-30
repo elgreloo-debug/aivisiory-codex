@@ -1,0 +1,161 @@
+{
+  "version": "v449",
+  "status": "DEVELOPMENT",
+  "production_ready": false,
+  "factor_matrix": {
+    "total": 349,
+    "unique_ids": 349,
+    "explicit_php_reference": 38,
+    "certified_e2e": 0,
+    "unverified": 349
+  },
+  "migrations": {
+    "count": 34,
+    "duplicate_numbers": [],
+    "missing_numbers": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "files": [
+      "001_foundation.sql",
+      "002_security_controls.sql",
+      "003_content_locale.sql",
+      "004_blog_finance_observability.sql",
+      "005_wallet_ledger.sql",
+      "006_recommendations.sql",
+      "007_demo_pricing.sql",
+      "008_google_connections.sql",
+      "009_google_signin.sql",
+      "010_google_unlink.sql",
+      "011_seo_history.sql",
+      "012_seo_rate_limits.sql",
+      "013_seo_jobs.sql",
+      "014_growth_actions.sql",
+      "015_ai_registry_review.sql",
+      "016_platform_administrators.sql",
+      "017_platform_provider_credentials.sql",
+      "018_platform_price_drafts.sql",
+      "019_platform_provider_profiles.sql",
+      "020_platform_provider_diagnostics.sql",
+      "021_provider_live_probe_status.sql",
+      "022_wallet_reconciliation_v143.sql",
+      "023_action_progress.sql",
+      "024_account_lifecycle.sql",
+      "025_local_page_reports.sql",
+      "026_network_analysis_runs.sql",
+      "027_page_set_reports.sql",
+      "028_service_runs.sql",
+      "029_offline_analysis_jobs.sql",
+      "030_offline_analysis_job_results.sql",
+      "031_offline_analysis_job_inputs.sql",
+      "032_offline_job_billing_links.sql",
+      "039_page_text_snapshots.sql",
+      "040_page_link_snapshots.sql"
+    ],
+    "note": "Number gaps are audit signals, not proof of a migration defect; inspect runner and history."
+  },
+  "source_prompt_sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+  "source_prompt_exists": true,
+  "public_content_json_valid": true,
+  "approved_v813_file_present": false,
+  "php_lint": {
+    "checked": 270,
+    "failures": []
+  },
+  "test_runs": [
+    {
+      "command": "php tests/test_business_boundary_v448.php",
+      "exit": 0,
+      "stdout_tail": "PASS v448 business boundary assertions=32\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "php tests/test_graph_input_contract_v447.php",
+      "exit": 0,
+      "stdout_tail": "PASS v447 graph input contract: 15 assertions\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "php tests/test_offline_adversarial_v446.php",
+      "exit": 0,
+      "stdout_tail": "PASS v446 adversarial factor, graph, and ACL contracts: 51 assertions\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "php tests/test_offline_security_recommendations_v445.php",
+      "exit": 0,
+      "stdout_tail": "PASS v445 recommendations and ACL source contracts: 38 assertions\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "php tests/test_offline_factor_chain_v441.php",
+      "exit": 0,
+      "stdout_tail": "PASS v441 offline evidence scenarios: 7; assertions=78\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "php tests/test_autonomous_finance_regression_v437.php",
+      "exit": 0,
+      "stdout_tail": "PASS autonomous finance regression v437: 17 assertions\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "php tests/test_autonomous_security_finance_v438.php",
+      "exit": 0,
+      "stdout_tail": "PASS autonomous security finance v438: 22 assertions\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "php tests/test_wallet_adversarial_v418.php",
+      "exit": 0,
+      "stdout_tail": "PASS adversarial wallet audit v418\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "php tests/test_factor_matrix_integrity_v410.php",
+      "exit": 0,
+      "stdout_tail": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": "python3 tests/test_factor_gap_triage_v440.py",
+      "exit": 0,
+      "stdout_tail": "",
+      "stderr_tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "command": "php tests/test_service_pipeline_v422.php",
+      "exit": 0,
+      "stdout_tail": "{\n    \"services\": 35,\n    \"pipeline_validated\": 35,\n    \"positive_pass\": 35,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 0,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "service_pipeline": {
+    "services": 35,
+    "pipeline_validated": 35,
+    "positive_pass": 35,
+    "positive_uncovered": 0,
+    "positive_failed": 0,
+    "positive_blocked_env": 0,
+    "negative_pass": 35,
+    "negative_failed": 0,
+    "oversize_pass": 35,
+    "oversize_failed": 0
+  },
+  "environment": {
+    "php_version": "8.3.6",
+    "extensions": "{\"dom\":true,\"mbstring\":true,\"pdo_mysql\":true}"
+  },
+  "gates": {
+    "mysql_live": "BLOCKED",
+    "http_browser": "NOT_RUN",
+    "external_api": "DEFERRED_BY_USER",
+    "paypal": "DEFERRED_BY_USER",
+    "factor_e2e": "BLOCKED",
+    "v813_visual": "BLOCKED"
+  }
+}

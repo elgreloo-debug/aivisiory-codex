@@ -1,0 +1,10 @@
+﻿case_id,input_condition,expected_contract,status
+SERP-01,Valid wrapper with required context and one result,Normalize to rank_tracking with source label; provenance USER_IMPORTED,NOT_RUN
+SERP-02,Zero results with valid required context,Allow empty snapshot; never state universal absence,NOT_RUN
+SERP-03,Invalid timestamp or position outside 1..1000,Reject wrapper,NOT_RUN
+SERP-04,Duplicate position+URL pair,Reject duplicate evidence row,NOT_RUN
+SERP-05,Title/snippet/features exceed bounds,Reject wrapper without truncating evidence,NOT_RUN
+SERP-06,Unsupported result property,Reject wrapper,NOT_RUN
+SERP-07,CSV with one source/query/location/time and optional fields,Normalize rows and preserve user source label,NOT_RUN
+SERP-08,CSV rows disagree on context or contain duplicate URL,Reject CSV import,NOT_RUN
+SERP-09,Saved snapshot in cabinet and PDF,Render escaped fields and explicit unverified provenance,NOT_RUN

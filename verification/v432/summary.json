@@ -1,0 +1,28 @@
+{
+  "version": "v432",
+  "new_tests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "release_regression": {
+    "passed": 20,
+    "failed": 0
+  },
+  "php_lint": {
+    "passed": 675,
+    "failed": 0
+  },
+  "factor_matrix": {
+    "rows": 349,
+    "structural_check": "PASS",
+    "all_factors_measured": false
+  },
+  "environment": {
+    "mysql": "NOT_TESTED",
+    "browser": "NOT_TESTED",
+    "external_api": "NOT_TESTED",
+    "dom": "UNAVAILABLE",
+    "mbstring": "UNAVAILABLE"
+  },
+  "production_ready": false
+}

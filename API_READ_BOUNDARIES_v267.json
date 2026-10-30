@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/page_check_job.php",
+    "method": "GET",
+    "status": 401,
+    "expected": 401,
+    "error": "UNAUTHENTICATED",
+    "pass": true
+  },
+  {
+    "path": "/page_check_job.php",
+    "method": "POST",
+    "status": 405,
+    "expected": 405,
+    "error": "METHOD_NOT_ALLOWED",
+    "pass": true
+  },
+  {
+    "path": "/seo_queue_summary.php",
+    "method": "GET",
+    "status": 401,
+    "expected": 401,
+    "error": "UNAUTHENTICATED",
+    "pass": true
+  },
+  {
+    "path": "/seo_queue_summary.php",
+    "method": "POST",
+    "status": 405,
+    "expected": 405,
+    "error": "METHOD_NOT_ALLOWED",
+    "pass": true
+  },
+  {
+    "path": "/page_check_diff.php",
+    "method": "GET",
+    "status": 401,
+    "expected": 401,
+    "error": "UNAUTHENTICATED",
+    "pass": true
+  },
+  {
+    "path": "/page_check_diff.php",
+    "method": "POST",
+    "status": 405,
+    "expected": 405,
+    "error": "METHOD_NOT_ALLOWED",
+    "pass": true
+  }
+]

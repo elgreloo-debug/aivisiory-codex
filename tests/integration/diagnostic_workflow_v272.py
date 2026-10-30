@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Real project -> URL import -> local HTML analysis -> MySQL snapshot -> SSR reopen."""
+import hashlib,http.cookiejar,io,json,os,pathlib,re,secrets,socket,subprocess,tempfile,time,urllib.request,urllib.parse,urllib.error,zipfile
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+if os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES' or not re.search(r'(?:^|;)dbname=aivisiory_integration_test(?:;|$)',os.getenv('AIVISIORY_DSN','')[6:]):
+ print('SKIP: disposable database required');raise SystemExit(77)
+rows=[];created=[]
+def check(name,ok):
+ rows.append({'test':name,'status':'PASS' if ok else 'FAIL'})
+ if not ok:raise AssertionError(name)
+def php(code):
+ p=subprocess.run(['php'],cwd=ROOT,input='<?php require "src/Db.php";$db=\\AIVisiory\\Infrastructure\\Db::connect();'+code,text=True,capture_output=True)
+ if p.returncode:raise RuntimeError(p.stderr or p.stdout)
+ return json.loads(p.stdout)
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+ def redirect_request(self,*args,**kwargs):return None
+def client():return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),NoRedirect())
+a=client();b=client();guest=client();sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close();base=f'http://127.0.0.1:{port}/aivisiory'
+log=tempfile.TemporaryFile(mode='w+');server=subprocess.Popen(['php','-S',f'127.0.0.1:{port}','-t',str(ROOT/'public'),str(ROOT/'scripts/dev_router.php')],cwd=ROOT,stdout=log,stderr=log)
+def request(c,path,data=None,json_body=False,method=None,headers=None):
+ headers=headers or {}
+ if json_body:body=json.dumps(data).encode();headers['Content-Type']='application/json'
+ elif isinstance(data,bytes):body=data
+ else:body=urllib.parse.urlencode(data).encode() if data is not None else None
+ try:r=c.open(urllib.request.Request(base+path,data=body,method=method,headers=headers),timeout=15)
+ except urllib.error.HTTPError as e:r=e
+ return r.status,r.read().decode(),r.headers
+def cfg(c,path='/analysis-workspace'):
+ status,body,_=request(c,path);assert status==200,(status,body[:200]);return json.loads(re.search(r'<script type="application/json" id="workspace-config">(.*?)</script>',body,re.S).group(1)),body
+password='Workflow-'+secrets.token_hex(12);os.environ['AIV_WORKFLOW_PASSWORD']=password
+for label in ['a','b']:
+ seed=php('$tag="'+label+'-".bin2hex(random_bytes(8));$db->prepare("INSERT INTO tenants(name) VALUES(?)")->execute([$tag]);$t=(int)$db->lastInsertId();$email=$tag."@example.invalid";$db->prepare("INSERT INTO users(email,password_hash) VALUES(?,?)")->execute([$email,password_hash(getenv("AIV_WORKFLOW_PASSWORD"),PASSWORD_DEFAULT)]);$u=(int)$db->lastInsertId();$db->prepare("INSERT INTO tenant_memberships(tenant_id,user_id,role) VALUES(?,?,?)")->execute([$t,$u,"owner"]);$db->prepare("INSERT INTO wallet_accounts(user_id,currency,available_cents) VALUES(?,?,1000)")->execute([$u,"USD"]);echo json_encode(["tenant"=>$t,"user"=>$u,"email"=>$email]);');created.append(seed)
+try:
+ for _ in range(50):
+  try:socket.create_connection(('127.0.0.1',port),.2).close();break
+  except OSError:time.sleep(.1)
+ for path in ['/analysis-workspace','/api/local-reports?project_id=1','/api/project-urls?project_id=1']:
+  status,_,_=request(guest,path);check('guest denied '+path,status==401)
+ for c,identity in [(a,created[0]),(b,created[1])]:
+  status,body,_=request(c,'/login');csrf=re.search(r'name="csrf" value="([a-f0-9]+)"',body).group(1);status,_,_=request(c,'/login',{'csrf':csrf,'email':identity['email'],'password':password});check('real login '+str(identity['user']),status==303)
+ config,body=cfg(a);check('empty workspace gives project creation',config['project']==0 and 'name="hostname"' in body)
+ host='workflow-'+secrets.token_hex(6)+'.example.invalid'
+ status,_,headers=request(a,'/project-create',{'csrf':config['csrf'],'hostname':host,'return_to':'analysis-workspace','lang':'ru'});check('project created with allowed workflow return',status==303 and '/analysis-workspace?' in headers.get('Location',''))
+ location=headers['Location'].removeprefix('/aivisiory');config,body=cfg(a,location);pid=int(config['project']);csrf=config['csrf'];check('created project selected',pid>0 and host in body)
+ for lang in ['en','ru','ua']:
+  cf,body=cfg(a,f'/analysis-workspace?project_id={pid}&lang={lang}');check('workspace SSR localization '+lang,'<html lang="'+('uk' if lang=='ua' else lang)+'"' in body and 'Warning' not in body)
+ def intake(text,mode='preview'):
+  status,body,_=request(a,'/url-intake',{'csrf':csrf,'project_id':pid,'urls':text,'mode':mode});assert status==200,(status,body);return json.loads(body)
+ preview=intake('/one\n/two\n/one\nhttps://foreign.invalid/x');check('URL preview normalizes deduplicates and rejects foreign host',preview['valid_count']==2 and preview['duplicate_count']==1 and preview['invalid_count']==1)
+ count=php('echo json_encode((int)$db->query("SELECT COUNT(*) FROM project_urls WHERE project_id='+str(pid)+'")->fetchColumn());');check('preview does not persist URLs',count==0)
+ saved=intake('/one\n/two','save');check('confirmed URL list saved',saved['saved_count']==2 and saved['charged'] is False)
+ check('duplicate URL save creates no duplicate rows',intake('/one\n/two','save')['saved_count']==0)
+ def upload(name,content):
+  boundary='----aiv'+secrets.token_hex(8);body=b''
+  for key,value in {'csrf':csrf,'project_id':str(pid),'mode':'save','urls':''}.items():body+=f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n{value}\r\n'.encode()
+  body+=f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{name}"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode()+content+f'\r\n--{boundary}--\r\n'.encode()
+  status,payload,_=request(a,'/url-intake',body,headers={'Content-Type':'multipart/form-data; boundary='+boundary});assert status==200,(status,payload);return json.loads(payload)
+ check('real CSV upload',upload('pages.csv',f'url,note\nhttps://{host}/from-csv,hello\n'.encode())['saved_count']==1)
+ check('real TXT upload',upload('pages.txt',f'https://{host}/from-txt\n'.encode())['saved_count']==1)
+ buf=io.BytesIO()
+ with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:z.writestr('xl/worksheets/sheet1.xml',f'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>https://{host}/from-xlsx</t></is></c></row></sheetData></worksheet>')
+ check('real XLSX upload',upload('pages.xlsx',buf.getvalue())['saved_count']==1)
+ intake('\n'.join('/bulk-'+str(i) for i in range(45)),'save')
+ status,body,_=request(a,f'/api/project-urls?project_id={pid}');page=json.loads(body);check('URL server pagination first slice',status==200 and len(page['items'])==20 and page['total']==50 and page['pages']==3)
+ status,body,_=request(a,f'/api/project-urls?project_id={pid}&page=2');page2=json.loads(body);check('URL second slice has no overlap',len(page2['items'])==20 and not ({x['id'] for x in page['items']} & {x['id'] for x in page2['items']}))
+ uid=int(page['items'][0]['id']);url=page['items'][0]['url'];key=secrets.token_hex(16);html='<html><head><title>Real supplied page</title></head><body><h1>Hello</h1><p>private-body-marker-'+secrets.token_hex(8)+'</p><img src="x"><script>never execute this</script></body></html>'
+ payload={'csrf':csrf,'project_id':pid,'url_id':uid,'html':html,'request_key':key}
+ status,body,_=request(a,'/api/local-reports',payload,True);data=json.loads(body);check('analysis persisted via real HTTP',status==201 and data['saved']['result']['metrics']['title']=='Real supplied page');rid=int(data['report_id'])
+ result=data['saved']['result'];diag=result['diagnostics']
+ fields={'recommendation_id','project_id','url','service','category','factor','problem','evidence','data_source','severity','priority','business_impact','recommended_fix','implementation_steps','suggested_code_or_content','estimated_effort','expected_outcome','confidence','verification_method','current_status','created_at','updated_at','analysis_version'}
+ check('39 explicit checks persisted and returned',len(diag['checks'])==39 and diag['version']=='diagnostic-report-v272')
+ check('23 recommendation fields persisted with real project scope',all(fields<=set(x) and x['project_id']==pid and x['url']==url for x in result['recommendations']))
+ check('recommendation summary and stored issue filter agree',result['summary']['findings']==len(result['findings'])==len(result['recommendations'])==diag['summary']['issues'])
+ check('no fabricated business impact or diagnostic score',all(x['score'] is None for x in diag['dimensions']) and all(x['business_impact']['revenue'] is None for x in result['recommendations']))
+ check('first snapshot reports no baseline',diag['comparison']['status']=='NO_BASELINE')
+ status,body,_=request(a,'/api/local-reports',payload,True);check('new format preserves HTTP idempotency',status==200 and json.loads(body)['replayed'] and int(json.loads(body)['report_id'])==rid)
+ for lang,label in [('en','Extended diagnostics'),('ru','Расширенная диагностика'),('ua','Розширена діагностика')]:
+  _,body=cfg(a,f'/analysis-workspace?project_id={pid}&report_id={rid}&lang={lang}');visible=re.sub(r'<script\b[^>]*>.*?</script>','',body,flags=re.S)
+  check('new diagnostics localized in actual SSR content '+lang,label in visible)
+ clean='<html lang="en"><head><title>Fixed real page</title><meta name="description" content="Accurate description"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><h1>Primary</h1><img src="x" alt="" width="10" height="10"></body></html>'
+ fixed=dict(payload,html=clean,request_key=secrets.token_hex(16),lang='ua');status,body,_=request(a,'/api/local-reports',fixed,True);fixed_result=json.loads(body);check('corrected snapshot persisted through HTTP',status==201)
+ fr=fixed_result['saved']['result'];delta=fr['diagnostics']['comparison'];check('baseline points to actual previous snapshot',delta['status']=='COMPARABLE' and delta['baseline_report_id']==rid)
+ check('actual resolved issues recorded',{'HTML_LANGUAGE','MISSING_DESCRIPTION','MISSING_VIEWPORT','MISSING_ALT_ATTRIBUTE','IMAGE_DIMENSIONS'}<=set(delta['resolved_issues']) and len(delta['new_issues'])==0)
+ check('decorative alt is not incorrectly flagged',fr['summary']['findings']==0 and fr['metrics']['images_missing_alt']==0)
+ check('UA alias normalized without losing schema version',fr['diagnostics']['language']=='uk' and fr['diagnostics']['version']=='diagnostic-report-v272')
+ malicious=clean.replace('</head>','<link rel="canonical" href="https://a.invalid/"><link rel="canonical" href="https://b.invalid/"><meta name="robots" content="index"><meta name="googlebot" content="noindex"></head>').replace('lang="en"','lang="&lt;script&gt;alert(1)&lt;/script&gt;"')
+ status,body,_=request(a,'/api/local-reports',dict(payload,html=malicious,request_key=secrets.token_hex(16)),True);bad=json.loads(body);br=bad['saved']['result'];check('canonical and restrictive robots findings survive persistence',{'CANONICAL_CONFLICT','ROBOTS_CONFLICT','NOINDEX_META'}<=set(x['code'] for x in br['findings']))
+ check('index restrictions outrank cosmetic findings',br['recommendations'][0]['priority']=='P0')
+ _,body=cfg(a,f'/analysis-workspace?project_id={pid}&report_id={bad["report_id"]}&lang=ru');visible=re.sub(r'<script\b[^>]*>.*?</script>','',body,flags=re.S);check('malicious evidence rendered as text, never active markup','<script>alert(1)</script>' not in visible and '&lt;script&gt;' in visible)
+ # Persist a real old-format bundle, then ensure read and version-comparison remain compatible.
+ legacy=php('require "src/Services/LocalPageBundle.php";$p='+str(pid)+';$u='+str(created[0]['user'])+';$t='+str(created[0]['tenant'])+';$uid='+str(uid)+';$result=\\AIVisiory\\Services\\LocalPageBundle::run(["url"=>"'+url+'","html"=>"<html><body><h1>Legacy</h1></body></html>"]);$db->prepare("INSERT INTO local_page_reports(tenant_id,project_id,url_id,user_id,request_key,input_sha256,analyzer_version,issues,report_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP())")->execute([$t,$p,$uid,$u,bin2hex(random_bytes(16)),random_bytes(32),"local-bundle-v270",count($result["findings"]),json_encode($result)]);echo json_encode((int)$db->lastInsertId());')
+ status,body,_=request(a,f'/api/local-reports?project_id={pid}&report_id={legacy}');check('legacy report readable after new analyzer release',status==200 and 'diagnostics' not in json.loads(body)['result'])
+ status,body,_=request(a,'/api/local-reports',dict(fixed,request_key=secrets.token_hex(16)),True);last=json.loads(body);check('legacy to new version never fabricates score delta',status==201 and last['saved']['result']['diagnostics']['comparison']['status']=='NOT_COMPARABLE')
+ status,_,_=request(b,f'/api/local-reports?project_id={pid}&report_id={last["report_id"]}');check('new-format report cannot cross tenant boundary',status==403)
+ state=php('$p='+str(pid)+';$u='+str(created[0]['user'])+';echo json_encode(["balance"=>(int)$db->query("SELECT available_cents FROM wallet_accounts WHERE user_id=$u")->fetchColumn(),"live"=>(int)$db->query("SELECT COUNT(*) FROM seo_page_checks WHERE project_id=$p")->fetchColumn(),"ledger"=>(int)$db->query("SELECT COUNT(*) FROM wallet_ledger l JOIN wallet_accounts w ON w.id=l.wallet_id WHERE w.user_id=$u")->fetchColumn()]);')
+ check('new diagnostic workflow creates neither fake live results nor charges',state=={'balance':1000,'live':0,'ledger':0})
+
+ capture={'status':404,'observed_at':'2026-10-23T12:00:00Z','headers':{'X-Robots-Tag':'noindex'},'ttfb_ms':101,'response_ms':202}
+ captured=dict(fixed,request_key=secrets.token_hex(16),http_evidence=capture)
+ status,body,_=request(a,'/api/local-reports',captured,True);cr=json.loads(body);check('supplied HTTP capture persisted as unverified source',status==201 and len(cr['saved']['result']['diagnostics']['checks'])==43 and cr['saved']['result']['diagnostics']['http_metric_provenance']['ttfb_ms']['unit']=='milliseconds')
+ check('HTTP status recommendation retains original capture source/date',any(x['evidence']['rule']=='HTTP_STATUS' and x['data_source']=='USER_SUPPLIED_HTTP_CAPTURE' and x['evidence']['observed_at']==capture['observed_at'] for x in cr['saved']['result']['recommendations']))
+ status,body,_=request(a,'/api/local-reports',captured,True);check('identical capture retry idempotent',status==200 and json.loads(body)['replayed'])
+ status,_,_=request(a,'/api/local-reports',dict(captured,http_evidence=dict(capture,status=500)),True);check('changed HTTP capture cannot reuse key',status==409)
+ status,_,_=request(a,'/api/local-reports',dict(captured,request_key=secrets.token_hex(16),http_evidence=dict(capture,headers={'Authorization':'must-not-persist'})),True);check('sensitive HTTP headers rejected before persistence',status==422)
+ _,body=cfg(a,f'/analysis-workspace?project_id={pid}&report_id={cr["report_id"]}&lang=ru');visible=re.sub(r'<script\b[^>]*>.*?</script>','',body,flags=re.S);check('capture units and source visible in SSR', 'milliseconds' in visible and 'USER_SUPPLIED_HTTP_CAPTURE' in visible)
+ status,body,_=request(a,'/api/local-analyze',{'csrf':csrf,'project_id':pid,'service':'page_bundle','input':{'url':url,'html':malicious,'diagnostic_version':'v272','project_id':pid+9999,'lang':'ru'}},True);compat=json.loads(body);check('legacy API diagnostic opt-in binds scope on the server',status==200 and all(x['project_id']==pid for x in compat['result']['recommendations']))
+ status,_,_=request(a,'/api/local-analyze',{'csrf':csrf,'project_id':pid,'service':'page_bundle','input':{'url':'https://foreign.invalid/','html':clean,'diagnostic_version':'v272'}},True);check('legacy API diagnostic opt-in rejects unrelated project host',status==422)
+ if os.getenv('AIV_TEST_JSDOM')=='YES':
+  status,_,headers=request(a,'/project-create',{'csrf':csrf,'hostname':'ui-'+host,'return_to':'analysis-workspace','lang':'en'});assert status==303
+  ui_path=headers['Location'].removeprefix('/aivisiory');ui_config,ui_html=cfg(a,ui_path)
+  cookie='; '.join(cookie.name+'='+cookie.value for handler in a.handlers if isinstance(handler,urllib.request.HTTPCookieProcessor) for cookie in handler.cookiejar)
+  node=subprocess.run(['node','tests/integration/workspace_dom_v272.cjs'],cwd=ROOT,input=json.dumps({'html':ui_html,'url':base+ui_path,'cookie':cookie,'source':str(ROOT/'public/assets/js/analysis-workspace.js')}),text=True,capture_output=True,timeout=40)
+  parsed=json.loads(node.stdout);(ROOT/'audit/v272/diagnostic_dom.json').write_text(json.dumps(parsed,indent=2))
+  check('new frontend branches execute against real HTTP and MySQL',node.returncode==0 and all(x['status']=='PASS' for x in parsed['cases']))
+  foreign_id=php('echo json_encode((int)$db->query("SELECT id FROM project_urls WHERE project_id='+str(ui_config['project'])+' ORDER BY id LIMIT 1")->fetchColumn());')
+  status,_,_=request(a,'/api/local-reports',dict(payload,url_id=foreign_id,request_key=secrets.token_hex(16)),True);check('same owner cannot save another project URL under current project',status==403)
+  status,_,_=request(a,f'/api/local-reports?project_id={ui_config["project"]}&report_id={rid}');check('same owner cannot read another project report with mismatched scope',status==404)
+finally:
+ server.terminate();server.wait(timeout=5);log.seek(0);logs=log.read();log.close()
+ for identity in created:
+  php('$t='+str(identity['tenant'])+';$u='+str(identity['user'])+';$db->beginTransaction();$db->exec("DELETE FROM local_page_reports WHERE tenant_id=$t");$db->exec("DELETE FROM project_urls WHERE tenant_id=$t");$db->exec("DELETE FROM project_memberships WHERE tenant_id=$t");$db->exec("DELETE FROM projects WHERE tenant_id=$t");$db->exec("DELETE FROM wallet_accounts WHERE user_id=$u");$db->exec("DELETE FROM tenant_memberships WHERE tenant_id=$t");$db->exec("DELETE FROM users WHERE id=$u");$db->exec("DELETE FROM tenants WHERE id=$t");$db->commit();echo "null";')
+ out=ROOT/'audit/v272';out.mkdir(parents=True,exist_ok=True);(out/'diagnostic_workflow.json').write_text(json.dumps({'scope':'actual PHP HTTP, uploaded files and MySQL; local supplied HTML only; no live fetch, provider, payment or browser','cases':rows},indent=2)+'\n')
+ if 'PHP Warning' in logs or 'PHP Fatal' in logs:raise RuntimeError('PHP runtime warnings/errors')
+print(json.dumps({'passed':sum(x['status']=='PASS' for x in rows),'cases':rows}));raise SystemExit(any(x['status']=='FAIL' for x in rows))

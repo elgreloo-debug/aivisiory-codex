@@ -1,0 +1,11 @@
+PASS factor integrity v414
+PASS factor consistency v413
+PASS factor measurement evidence v411
+{
+    "services_checked": 35,
+    "services_pass": 35,
+    "services_failed": [],
+    "factors_checked": 349,
+    "unmeasured_without_evidence": 349,
+    "certified_without_evidence": 0
+}

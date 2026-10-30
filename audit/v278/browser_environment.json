@@ -1,0 +1,9 @@
+{
+  "binary_repaired": true,
+  "version_check_exit": 0,
+  "version": "Google Chrome156.0.8078.47",
+  "headless_launch_exit": 134,
+  "status": "BLOCKED",
+  "reason": "Chrome process_singleton socket() Operation not permitted; managed environment prohibits required Unix socket. No browser journeys passed.",
+  "jsdom_is_not_browser": true
+}

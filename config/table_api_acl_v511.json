@@ -1,0 +1,8 @@
+{
+  "version": "table-api-acl-v511-static",
+  "allowlist": ["projects"],
+  "scope": "tenant_id + authenticated user membership + project ownership/access, enforced on every request",
+  "other_datasets": "DENY_BY_DEFAULT",
+  "required_before_expansion": ["tenant/user/project scope per table", "read/write field allowlist", "stable response schema", "row-level predicates", "audit trail", "HTTP authorization cases"],
+  "status": "STATIC_CONTRACT_NOT_RUNTIME_ACCEPTED"
+}

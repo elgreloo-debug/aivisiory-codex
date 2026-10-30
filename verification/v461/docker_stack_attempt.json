@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED_ENV",
+  "exit_code": 77,
+  "stdout": "",
+  "stderr": "Docker Compose v2 is required to run the disposable MySQL/phpMyAdmin test stack.",
+  "secrets_generated": false,
+  "database_touched": false
+}

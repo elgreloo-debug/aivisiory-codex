@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "routes_http_smoke": 9,
+  "chrome_version": "156.0.8078.47",
+  "headless_result": "Chrome binary segfaulted with exit code 139 on about:blank and project pages before DOM output or screenshots.",
+  "visual_claim": "None",
+  "v813_baseline": "Unavailable; original prototype is not in v449 archive and Library search returned no match."
+}

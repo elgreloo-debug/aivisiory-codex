@@ -1,0 +1,15 @@
+{
+  "version": "provider-fail-closed-v501",
+  "live_integrations_approved": [],
+  "states": {
+    "DISABLED": {"dispatch": false, "display_as_connected": false, "client_message": "Provider use is disabled. Import data or try again after the connection is approved and verified."},
+    "MISSING_CONFIGURATION": {"dispatch": false, "display_as_connected": false, "client_message": "Required settings are incomplete. No provider request was made."},
+    "CONFIGURED_NOT_TESTED": {"dispatch": false, "display_as_connected": false, "client_message": "Settings are present, but provider connectivity and permissions have not been verified."},
+    "AUTHENTICATED": {"dispatch": false, "display_as_connected": true, "client_message": "Authentication was verified; data access, feature permissions, quotas, and paid operations remain separately unverified."},
+    "TIMEOUT": {"dispatch": false, "display_as_connected": false, "client_message": "The provider did not respond within the configured limit. No result was recorded as a success."},
+    "ERROR": {"dispatch": false, "display_as_connected": false, "client_message": "The provider request failed. No substitute or fabricated measurement was returned."}
+  },
+  "applies_to": ["Groq", "Claude/Anthropic", "DataForSEO", "Google OAuth", "GSC", "GA4", "PageSpeed API", "PayPal", "SMTP", "background jobs"],
+  "credential_presence_is_connection": false,
+  "static_contract_only": true
+}

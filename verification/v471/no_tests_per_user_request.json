@@ -1,0 +1,18 @@
+{
+  "version": "v471",
+  "date": "2026-10-28",
+  "test_execution": "NOT_RUN_BY_USER_REQUEST",
+  "latest_verified_baseline": "v470",
+  "changes_after_baseline": [
+    "HtmlSignals extracts bounded page-local markup observations for resource, script, style, image, breadcrumb, navigation, form, contact and accessibility signals.",
+    "MarkupFactorEvidence maps those observations to additional canonical factor rows while keeping unsupported claims NOT_MEASURED.",
+    "FactorEvidence merges page-local observations and rejects duplicate factor evidence.",
+    "FactorRecommendationRules adds evidence-triggered review guidance.",
+    "PageReportPresenter surfaces selected new factor actions and deduplicates identical accessibility recommendations.",
+    "The existing single-page SEO preview now renders measured factor IDs, statuses, source, evidence, limitations and available recommendations in a collapsed details section.",
+    "FactorEvidence version was advanced to factor-evidence-v471.",
+    "The factor evidence details panel receives responsive overflow and readable preformatted evidence styles."
+  ],
+  "factor_e2e_certified": 0,
+  "warning": "Changes are unverified. No tests, lint or runtime checks were run in this work phase."
+}

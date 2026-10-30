@@ -1,0 +1,38 @@
+{
+    "version": "v462",
+    "canonical_factor_count": 349,
+    "scenarios": [
+        "html_rich",
+        "html_issues",
+        "html_http_capture",
+        "project_scoped_local"
+    ],
+    "scenario_counts": {
+        "html_rich": {
+            "OBSERVED": 44,
+            "NEEDS_REVIEW": 2,
+            "NOT_MEASURED": 303
+        },
+        "html_issues": {
+            "OBSERVED": 17,
+            "NEEDS_REVIEW": 16,
+            "NOT_MEASURED": 316
+        },
+        "html_http_capture": {
+            "OBSERVED": 21,
+            "NEEDS_REVIEW": 19,
+            "NOT_MEASURED": 309
+        },
+        "project_scoped_local": {
+            "OBSERVED": 44,
+            "NEEDS_REVIEW": 5,
+            "NOT_MEASURED": 300
+        }
+    },
+    "factors_with_fixture_observations": 56,
+    "factors_not_measured_in_any_fixture": 293,
+    "full_e2e_certified": 0,
+    "all_349_reports_contract_valid": true,
+    "scope": "Local synthetic HTML, a synthetic HTTP_CAPTURE, supplied keyword/text snapshots and in-memory project scope; no external traffic or MySQL writes.",
+    "important": "Fixture OBSERVED/NEEDS_REVIEW is not factor certification. Every factor remains blocked on persistence, authenticated tenant ACL, billing/cost, client render and persisted recheck; provider-dependent sources are not connected."
+}

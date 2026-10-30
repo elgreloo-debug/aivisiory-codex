@@ -1,0 +1,39 @@
+{
+  "version": "v474",
+  "new_admin_routes_read_only": [
+    "admin_audit",
+    "admin_billing",
+    "admin_costs",
+    "admin_jobs",
+    "admin_projects",
+    "admin_reports",
+    "admin_security",
+    "admin_services",
+    "admin_users"
+  ],
+  "admin_routes_added": 9,
+  "read_only": true,
+  "provider_api_calls": false,
+  "payment_activation": false,
+  "support_inbox": false,
+  "test_execution": "NOT_RUN_BY_USER_REQUEST",
+  "factor_e2e_certified": 0,
+  "factor_statuses": {
+    "BLOCKED": 349
+  },
+  "service_status": "35 remain PARTIAL",
+  "customer_workspace_routes_added": [
+    "competitors",
+    "google",
+    "history",
+    "keywords",
+    "monitoring",
+    "pages",
+    "project",
+    "projects",
+    "recommendations",
+    "reports"
+  ],
+  "customer_workspace_routes_added_count": 10,
+  "total_added_static_and_dynamic_routes": 19
+}

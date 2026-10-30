@@ -1,0 +1,45 @@
+{
+  "scope": "actual PHP HTTP + disposable MySQL + authenticated customer session; no browser or external services",
+  "cases": [
+    {
+      "test": "login form provides CSRF token",
+      "status": "PASS"
+    },
+    {
+      "test": "customer session authenticates",
+      "status": "PASS"
+    },
+    {
+      "test": "customer comparison form loads selected project pages",
+      "status": "PASS"
+    },
+    {
+      "test": "comparison form POST redirects to persisted report",
+      "status": "PASS"
+    },
+    {
+      "test": "repeated customer POST reopens same idempotent report",
+      "status": "PASS"
+    },
+    {
+      "test": "redirected customer report renders stored comparison",
+      "status": "PASS"
+    },
+    {
+      "test": "latest report opens with customer A19 delta",
+      "status": "PASS"
+    },
+    {
+      "test": "delta is localized in Russian",
+      "status": "PASS"
+    },
+    {
+      "test": "delta is localized in Ukrainian",
+      "status": "PASS"
+    },
+    {
+      "test": "nonexistent report fails closed",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';require_once __DIR__.'/../src/Finance/DemoQuote.php';
+use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Dashboard\ProjectRepository;use AIVisiory\Finance\DemoQuote;
+Security::headers();header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+try {SessionGuard::touch();$id=Security::requireIdentity($_SESSION);$db=Db::connect();$role=ProjectRepository::membershipRole($db,$id['tenant_id'],$id['user_id']);if(!in_array($role,['owner','admin'],true)){http_response_code(403);exit('Forbidden');}
+ $cat=DemoQuote::catalogue(__DIR__.'/../config/demo_prices_v61.json');$services=$cat['services'];
+ if(($_SERVER['REQUEST_METHOD']??'')==='POST'){
+  Security::requireCsrf($_POST['csrf']??null);$service=$_POST['service_id']??'';$raw=$_POST['cost_microusd']??null;$enabled=($_POST['enabled']??'0')==='1'?1:0;
+  if(!is_string($service)||!isset($services[$service])||!is_string($raw)||!preg_match('/^(0|[1-9][0-9]{0,8})$/D',$raw)||(int)$raw>100000000)throw new InvalidArgumentException('INVALID_PRICE');
+  $q=$db->prepare('INSERT INTO demo_service_prices (tenant_id,service_id,cost_microusd,enabled,updated_by) VALUES (:t,:s,:c,:e,:u) ON DUPLICATE KEY UPDATE cost_microusd=VALUES(cost_microusd),enabled=VALUES(enabled),updated_by=VALUES(updated_by)');
+  $q->execute(['t'=>$id['tenant_id'],'s'=>$service,'c'=>(int)$raw,'e'=>$enabled,'u'=>$id['user_id']]);header('Location: /aivisiory/demo-prices-admin?saved=1',true,303);exit;
+ }
+ $rows=DemoQuote::overrides($db,$id['tenant_id'],array_keys($services));$esc=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+ header('Content-Type: text/html; charset=utf-8');echo '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory — Демо-себестоимость</title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head><body><main class="shell">'.\AIVisiory\Navigation\Breadcrumbs::render([['label'=>'Главная','url'=>'/aivisiory/ru/'],['label'=>'Личный кабинет','url'=>'/aivisiory/dashboard'],['label'=>'Демо-себестоимость сервисов']]).'<p><a href="/aivisiory/account/admin">← Операционная панель</a></p><h1>Демо-себестоимость сервисов</h1><p><strong>ДЕМО. Не реальные цены провайдеров.</strong> Настройки действуют только для текущего аккаунта; никакие списания не разрешены.</p>';
+ foreach($services as $key=>$row){$cost=$rows[$key]['cost_microusd']??$row['cost_microusd'];$on=$rows[$key]['enabled']??(int)$row['enabled'];echo '<section class="panel"><form method="post"><h2>'.$esc($row['name']).'</h2><input type="hidden" name="csrf" value="'.$esc(Security::csrfToken()).'"><input type="hidden" name="service_id" value="'.$esc($key).'"><label>Условная себестоимость на URL (микродоллары, 1 USD = 1 000 000)</label><input type="number" min="0" max="100000000" name="cost_microusd" value="'.$esc($cost).'" required><label>Доступен <select name="enabled"><option value="1"'.($on?' selected':'').'>Да</option><option value="0"'.(!$on?' selected':'').'>Нет</option></select></label><button type="submit">Сохранить</button></form></section>';}
+ echo '</main></body></html>';
+} catch(Throwable $e){error_log('Demo price admin failed: '.get_class($e));http_response_code(503);echo 'Unavailable or invalid request';}

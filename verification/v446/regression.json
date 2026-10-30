@@ -1,0 +1,90 @@
+{
+  "scope": "Offline PHP CLI only, no MySQL, browser or external API",
+  "results": {
+    "tests/test_offline_adversarial_v446.php": {
+      "status": "PASS",
+      "stdout": "PASS v446 adversarial factor, graph, and ACL contracts: 51 assertions",
+      "stderr": ""
+    },
+    "tests/test_offline_security_recommendations_v445.php": {
+      "status": "PASS",
+      "stdout": "PASS v445 recommendations and ACL source contracts: 38 assertions",
+      "stderr": ""
+    },
+    "tests/test_wallet_audit_cast_guard_v443.php": {
+      "status": "PASS",
+      "stdout": "PASS wallet cast guard v443: 15 assertions",
+      "stderr": ""
+    },
+    "tests/test_autonomous_finance_regression_v437.php": {
+      "status": "PASS",
+      "stdout": "PASS autonomous finance regression v437: 17 assertions",
+      "stderr": ""
+    },
+    "tests/test_autonomous_security_finance_v438.php": {
+      "status": "PASS",
+      "stdout": "PASS autonomous security finance v438: 22 assertions",
+      "stderr": ""
+    },
+    "tests/test_offline_factor_chain_v441.php": {
+      "status": "PASS",
+      "stdout": "PASS v441 offline evidence scenarios: 7; assertions=78",
+      "stderr": ""
+    },
+    "tests/test_site_internal_link_graph_v396.php": {
+      "status": "PASS",
+      "stdout": "PASS site internal link graph",
+      "stderr": ""
+    },
+    "tests/test_graph_unselected_targets_v405.php": {
+      "status": "PASS",
+      "stdout": "PASS graph unselected targets v405",
+      "stderr": ""
+    },
+    "tests/test_graph_paths_v403.php": {
+      "status": "PASS",
+      "stdout": "PASS graph shortest paths v403",
+      "stderr": ""
+    },
+    "tests/test_factor_evidence_v308.php": {
+      "status": "PASS",
+      "stdout": "PASS factor evidence v308",
+      "stderr": ""
+    },
+    "tests/test_factor_recommendations_v318.php": {
+      "status": "PASS",
+      "stdout": "PASS factor recommendations v318",
+      "stderr": ""
+    },
+    "tests/test_factor_recommendations_v319.php": {
+      "status": "PASS",
+      "stdout": "PASS factor recommendations v319",
+      "stderr": ""
+    },
+    "tests/test_wallet_adversarial_v418.php": {
+      "status": "PASS",
+      "stdout": "PASS adversarial wallet audit v418",
+      "stderr": ""
+    },
+    "tests/test_wallet_event_shapes_v420.php": {
+      "status": "PASS",
+      "stdout": "PASS wallet ledger malformed event shape cases: 7",
+      "stderr": ""
+    },
+    "tests/test_project_link_security_v397.php": {
+      "status": "PASS",
+      "stdout": "PASS link ACL static and HTTP route contract",
+      "stderr": ""
+    },
+    "tests/test_security_regression_v383.php": {
+      "status": "PASS",
+      "stdout": "PASS security regression v383",
+      "stderr": ""
+    },
+    "tests/test_factor_matrix_integrity_v410.php": {
+      "status": "PASS",
+      "stdout": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410",
+      "stderr": ""
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "version": "v278",
+  "decision": "NOT_READY_FOR_PRODUCTION",
+  "services": 35,
+  "nested_modes": 4,
+  "factors": 349,
+  "complete_services_certified": 0,
+  "complete_factors_certified": 0,
+  "factor_statuses": {
+    "PARTIALLY_IMPLEMENTED": 114,
+    "NOT_IMPLEMENTED": 198,
+    "NEEDS_CONNECTION": 36,
+    "MOCK_ONLY": 1
+  },
+  "regression": {
+    "PASS": 221,
+    "PARTIAL": 1
+  },
+  "php_linted": 458,
+  "integration_phases": 24,
+  "http_pdo_assertions": 277,
+  "python_suites": {
+    "PASS": 15
+  },
+  "semantics_assertions": 747,
+  "former_defects_fixed": 8,
+  "deep_probes": {
+    "PASS": 10
+  },
+  "monitor_dom_checks": 7,
+  "backup_restore_checks": 6,
+  "db_actual": "MariaDB10.11.14; target MySQL remains untested",
+  "browser": "Version PASS; real launch BLOCKED Unix socket permission",
+  "groq": "No accessible GROQ_API_KEY; no live call",
+  "live_apis": "Deferred",
+  "task_states": {
+    "IMPLEMENTED_AND_LOCALLY_TESTED": 8,
+    "OPEN": 40,
+    "OPEN; LIVE_TEST_DEFERRED": 5,
+    "PARTIAL": 7,
+    "BLOCKED_TARGET_ENVIRONMENT": 1,
+    "BLOCKED_BROWSER_ENVIRONMENT": 1
+  }
+}

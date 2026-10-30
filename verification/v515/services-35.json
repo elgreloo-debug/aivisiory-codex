@@ -1,0 +1,600 @@
+{
+    "scope": "35 individual local integration cases; provider functionality remains unaccepted",
+    "services": [
+        {
+            "service": "page_seo",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 3,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 436948,
+                "ru": 439823,
+                "uk": 437875
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "technical_seo",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 397315,
+                "ru": 398881,
+                "uk": 398293
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "metadata",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 397984,
+                "ru": 399648,
+                "uk": 399061
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "content",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 396634,
+                "ru": 398166,
+                "uk": 397736
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "keyword_recommendations",
+            "fixture_sha256": "737acc0d41f8cc329565563098a6281683a2765a63fd34b914e59c70a4aa36bd",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 389509,
+                "ru": 390371,
+                "uk": 390259
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "gsc_queries",
+            "fixture_sha256": "e849bcd1d1e366c177148c8ad54a241e0637ca763fae708574f751d50c8bcc64",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 396570,
+                "ru": 397744,
+                "uk": 397046
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "rank_tracking",
+            "fixture_sha256": "99908054733a7a54ca80b6d63cfbfa043b2092144a4668f2c9bcf88e9cc255d5",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 391133,
+                "ru": 392088,
+                "uk": 392026
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "competitor_analysis",
+            "fixture_sha256": "fdd1486736ffecaf10f57c5039ca0db1a0c5fccd760b9fdf2ba016da43b30761",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 396005,
+                "ru": 397361,
+                "uk": 397031
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "content_gaps",
+            "fixture_sha256": "fdd1486736ffecaf10f57c5039ca0db1a0c5fccd760b9fdf2ba016da43b30761",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 395977,
+                "ru": 397333,
+                "uk": 397035
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "search_intent",
+            "fixture_sha256": "bc1a690959e4133a24517569388ed019a8e5757e5262efe867302e9056746f60",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 395467,
+                "ru": 397297,
+                "uk": 396502
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "ai_page_analysis",
+            "fixture_sha256": "bc1a690959e4133a24517569388ed019a8e5757e5262efe867302e9056746f60",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 395479,
+                "ru": 397293,
+                "uk": 396489
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "geo_readiness",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 392620,
+                "ru": 393916,
+                "uk": 393575
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "ai_mentions",
+            "fixture_sha256": "f1fe50274a462560700415becf3f7e6ceb177e941b538482c54be3dff371fc2a",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 391927,
+                "ru": 392934,
+                "uk": 392782
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "pagespeed",
+            "fixture_sha256": "d88c0bc064ace95e59e8ac58ed252c23861eb678edafd8c0e12b392c1c95489e",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 399920,
+                "ru": 401586,
+                "uk": 400915
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "mobile",
+            "fixture_sha256": "a7b1164e17d09619b524a2cab274e37b2133121408057bf490325e18d22183bd",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 395803,
+                "ru": 397207,
+                "uk": 396916
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "schema",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 407182,
+                "ru": 408841,
+                "uk": 408054
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "images",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 2,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 400491,
+                "ru": 402026,
+                "uk": 401595
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "internal_links",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 391505,
+                "ru": 392710,
+                "uk": 392450
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "broken_links",
+            "fixture_sha256": "ed4c01557271fd92f6b7b77934fbb47da22793f99e3aac7293b4d6ec061c2a3a",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 397258,
+                "ru": 398849,
+                "uk": 398368
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "indexability",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 391059,
+                "ru": 392238,
+                "uk": 391987
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "robots_sitemap",
+            "fixture_sha256": "362d4a13c28fdb5ea43d9d8ee3c2572b1a27fdbf23d37731aa479b2db0123fa6",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 390387,
+                "ru": 391455,
+                "uk": 391228
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "backlinks",
+            "fixture_sha256": "8331c8b0c8cd1e83de087082b0e597b45f024e23239bcbdee3eeda587f325600",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 390559,
+                "ru": 391492,
+                "uk": 391362
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "gsc",
+            "fixture_sha256": "e849bcd1d1e366c177148c8ad54a241e0637ca763fae708574f751d50c8bcc64",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 396517,
+                "ru": 397711,
+                "uk": 397015
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "ga4",
+            "fixture_sha256": "b6935a31c684bb4e1e461b0076c8226774f7c5d5e53629ffa41590675dfc9aaf",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_CONNECTION",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 390351,
+                "ru": 391206,
+                "uk": 391108
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "ctr_opportunities",
+            "fixture_sha256": "a094044d97c6bc134c723acac50d2f73f0c708d493f270ad6cd8f9491d44d729",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 395417,
+                "ru": 396740,
+                "uk": 396486
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "ranking_opportunities",
+            "fixture_sha256": "a094044d97c6bc134c723acac50d2f73f0c708d493f270ad6cd8f9491d44d729",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 395437,
+                "ru": 396760,
+                "uk": 396506
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "conversion_opportunities",
+            "fixture_sha256": "befd1d5e43d33214cbe81e60456c2fc5f76828c10aadc1f1fe21b6e3edace5db",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 397046,
+                "ru": 398553,
+                "uk": 398041
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "decline_detection",
+            "fixture_sha256": "96c2e07f9718c7eb76bf11a4d49f7864180bbfbf6ab8c9aba14bcabb4a618fc9",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 394626,
+                "ru": 395984,
+                "uk": 395644
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "growth_opportunities",
+            "fixture_sha256": "96c2e07f9718c7eb76bf11a4d49f7864180bbfbf6ab8c9aba14bcabb4a618fc9",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 389123,
+                "ru": 389981,
+                "uk": 389805
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "action_plan",
+            "fixture_sha256": "78ae7062fa85b7b7acef278b824dea347a416385d3ea1f413ea451ebffdc3654",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 394342,
+                "ru": 395732,
+                "uk": 395406
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "fix_verification",
+            "fixture_sha256": "2e9e0c8c2c7aab016fb3f0400ff25527f30a6f57314db516eaa85d25a96a3d8d",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 3,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 439113,
+                "ru": 442051,
+                "uk": 440052
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "post_fix_impact",
+            "fixture_sha256": "39f9543917c674664e90a9a3f604e76396005960ed79ce06f1be20f5683b04ff",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 393960,
+                "ru": 395068,
+                "uk": 394249
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "history",
+            "fixture_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "PARTIAL",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 389277,
+                "ru": 390112,
+                "uk": 389997
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "monitoring",
+            "fixture_sha256": "db90cd3da9494f96c643cbfc267145bd2f4c9bb558a0478611e66f3b2a81ffc7",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 1,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 395917,
+                "ru": 397358,
+                "uk": 396973
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        },
+        {
+            "service": "reports",
+            "fixture_sha256": "1358db767c4a0a547c74e0066ee3b8d91f69b7e761603cd16deed90e5f2bd859",
+            "valid_and_persisted": "PASS",
+            "idempotency": "PASS",
+            "repeat_analysis": "PASS",
+            "empty_state": "NEEDS_DATA",
+            "recommendations_checked": 0,
+            "invalid_secret_input": "REJECTED",
+            "revoked_access": "DENIED",
+            "localized_pdf_bytes": {
+                "en": 436948,
+                "ru": 439823,
+                "uk": 437875
+            },
+            "coverage": "BOUNDED_LOCAL_FIXTURE; all provider\/semantic branches NOT certified"
+        }
+    ]
+}

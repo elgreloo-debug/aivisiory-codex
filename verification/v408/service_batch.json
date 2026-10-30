@@ -1,0 +1,336 @@
+{
+    "summary": {
+        "services": 35,
+        "positive_pass": 35,
+        "positive_uncovered": 0,
+        "positive_failed": 0,
+        "positive_blocked_env": 0,
+        "negative_pass": 35,
+        "negative_failed": 0,
+        "oversize_pass": 35,
+        "oversize_failed": 0
+    },
+    "services": [
+        {
+            "service": "page_seo",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 39,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "technical_seo",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 9,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "metadata",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 6,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "content",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 4,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "keyword_recommendations",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "gsc_queries",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 100,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "rank_tracking",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "competitor_analysis",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "content_gaps",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "search_intent",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "ai_page_analysis",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "geo_readiness",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 4,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "ai_mentions",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "pagespeed",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 4000,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "mobile",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": true,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "schema",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 15,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "images",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 3,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "internal_links",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 2,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "broken_links",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 2,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "indexability",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 2,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "robots_sitemap",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "backlinks",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "gsc",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 5,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "ga4",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 10,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "ctr_opportunities",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": null,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "ranking_opportunities",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": null,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "conversion_opportunities",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 200,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "decline_detection",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": null,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "growth_opportunities",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": null,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "action_plan",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": null,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "fix_verification",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_HTML",
+            "observed_value": 39,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "post_fix_impact",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": {
+                "before": 10,
+                "after": 12,
+                "absolute_change": 2,
+                "percent_change": 20
+            },
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "history",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "monitoring",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        },
+        {
+            "service": "reports",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1,
+            "result_status": "PARTIAL",
+            "oversize": "PASS"
+        }
+    ],
+    "failures": []
+}

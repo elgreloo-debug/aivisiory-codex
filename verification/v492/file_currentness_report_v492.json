@@ -1,0 +1,57 @@
+{
+  "version": "v492",
+  "date": "2026-10-28",
+  "scope": "All files in the project tree except this audit output directory and its own not-yet-built archive/checksum. Historical versioned files are retained and labeled; age alone is not a defect.",
+  "files_inventoried": 2257,
+  "bytes_inventoried": 105438613,
+  "category_counts": {
+    "root_project_file": 18,
+    "historical_audit": 38,
+    "runtime_config_or_data": 28,
+    "release_archive_or_sidecar": 26,
+    "documentation": 339,
+    "runtime_code_or_asset": 337,
+    "developer_tool": 116,
+    "migration": 39,
+    "test": 441,
+    "generated_verification": 875
+  },
+  "currentness_counts": {
+    "unversioned_project_file_reviewed": 5,
+    "current_handoff_or_reference": 18,
+    "versioned_or_historical_snapshot": 28,
+    "historical_versioned_evidence": 910,
+    "active_project_file_reviewed": 953,
+    "versioned_archive_snapshot": 12,
+    "historical_versioned_document": 261,
+    "unversioned_document_reviewed": 63,
+    "generated_cache": 7
+  },
+  "validation_counts": {
+    "UTF8_READ_PASS": 1200,
+    "MARKDOWN_READ_PASS": 326,
+    "JSON_PARSE_PASS": 620,
+    "CSV_PARSE_PASS": 67,
+    "PDFINFO_PASS": 4,
+    "SHA256_MATCH": 12,
+    "ZIP_INTEGRITY_PASS": 12,
+    "HTML_PARSE_PASS": 2,
+    "XML_PARSE_PASS": 6,
+    "FONT_METADATA_PASS": 1,
+    "GENERATED_CACHE_PRESENT": 7
+  },
+  "failed_file_integrity_checks": [],
+  "markdown_link_findings": [],
+  "inventory_csv": "verification/v492/file_currentness_inventory_v492.csv",
+  "currentness_semantics": "CURRENT means reviewed as a current handoff/reference or active project file; versioned reports and archives remain historical evidence. This does not claim every code path was executed.",
+  "semantic_registry_checks": {
+    "services": 35,
+    "unique_service_ids": 35,
+    "factors": 349,
+    "unique_factor_ids": 349,
+    "crosswalk_rows": 35,
+    "crosswalk_unknown_or_missing_ids": [],
+    "crosswalk_status_mismatches": [],
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": "v474",
+  "date": "2026-10-28",
+  "user_instruction": "Continue development; defer all tests to Codex.",
+  "tests": "NOT_RUN_BY_USER_REQUEST",
+  "php_lint": "NOT_RUN_BY_USER_REQUEST",
+  "http_browser_mysql": "NOT_RUN_BY_USER_REQUEST",
+  "build_action": "Generated Apache rewrite rules from the approved route registry; this is a build step, not a test.",
+  "new_code": "Read-only platform administration views for nine routes; unverified until Codex checks.",
+  "baseline": "v472 verified evidence; v473 development remains untested.",
+  "new_customer_routes": "10 canonical customer routes now enter existing shared dashboard/workspace; not browser-tested"
+}

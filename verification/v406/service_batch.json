@@ -1,0 +1,238 @@
+{
+    "summary": {
+        "services": 35,
+        "positive_pass": 9,
+        "positive_uncovered": 21,
+        "positive_failed": 0,
+        "positive_blocked_env": 5,
+        "negative_pass": 35,
+        "negative_failed": 0
+    },
+    "services": [
+        {
+            "service": "page_seo",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "technical_seo",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "metadata",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "content",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "keyword_recommendations",
+            "positive": "BLOCKED_ENV",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE",
+            "error": "Error: Call to undefined function AIVisiory\\ServiceWorkbench\\mb_strtolower()"
+        },
+        {
+            "service": "gsc_queries",
+            "positive": "BLOCKED_ENV",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE",
+            "error": "Error: Call to undefined function AIVisiory\\ServiceWorkbench\\mb_strtolower()"
+        },
+        {
+            "service": "rank_tracking",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1
+        },
+        {
+            "service": "competitor_analysis",
+            "positive": "BLOCKED_ENV",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE",
+            "error": "Error: Call to undefined function AIVisiory\\ServiceWorkbench\\mb_strtolower()"
+        },
+        {
+            "service": "content_gaps",
+            "positive": "BLOCKED_ENV",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE",
+            "error": "Error: Call to undefined function AIVisiory\\ServiceWorkbench\\mb_strtolower()"
+        },
+        {
+            "service": "search_intent",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1
+        },
+        {
+            "service": "ai_page_analysis",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1
+        },
+        {
+            "service": "geo_readiness",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "ai_mentions",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1
+        },
+        {
+            "service": "pagespeed",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 4000
+        },
+        {
+            "service": "mobile",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": true
+        },
+        {
+            "service": "schema",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "images",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "internal_links",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "broken_links",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "indexability",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "robots_sitemap",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "backlinks",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1
+        },
+        {
+            "service": "gsc",
+            "positive": "BLOCKED_ENV",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE",
+            "error": "Error: Call to undefined function AIVisiory\\ServiceWorkbench\\mb_strtolower()"
+        },
+        {
+            "service": "ga4",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 10
+        },
+        {
+            "service": "ctr_opportunities",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "ranking_opportunities",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "conversion_opportunities",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "decline_detection",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "growth_opportunities",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "action_plan",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "fix_verification",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "post_fix_impact",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "history",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        },
+        {
+            "service": "monitoring",
+            "positive": "PASS",
+            "negative": "PASS",
+            "method": "CURATED_SUPPLIED_DATA",
+            "observed_value": 1
+        },
+        {
+            "service": "reports",
+            "positive": "NOT_COVERED",
+            "negative": "PASS",
+            "method": "NO_POSITIVE_FIXTURE"
+        }
+    ],
+    "failures": []
+}

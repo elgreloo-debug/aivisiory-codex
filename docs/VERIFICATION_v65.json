@@ -1,0 +1,7 @@
+{
+  "php_files": 84,
+  "lint_errors": [],
+  "test_scripts": 24,
+  "test_failures": [],
+  "integration_mysql_google": "not_run"
+}

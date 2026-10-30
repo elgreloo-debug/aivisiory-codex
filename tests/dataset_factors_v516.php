@@ -1,0 +1,12 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Seo/DatasetFactorEvidence.php';
+use AIVisiory\Seo\DatasetFactorEvidence as D;
+$g=['start'=>'2026-10-01','end'=>'2026-10-31','rows'=>[['date'=>'2026-10-20','query'=>'parts','url'=>'https://example.org/a','device'=>'mobile','country'=>'ukr','clicks'=>2,'impressions'=>100,'position'=>4],['date'=>'2026-10-20','query'=>'parts','url'=>'https://example.org/b','device'=>'desktop','country'=>'gbr','clicks'=>3,'impressions'=>300,'position'=>8]]];
+$r=D::build('gsc',$g);$f=$r['factors'];if(count($f)!==349||$f['K01']['evidence']['impressions']!==400||$f['K02']['evidence']['clicks']!==5||$f['K03']['evidence']['ctr']!==.0125||$f['K04']['evidence']['position']!=7)throw new RuntimeException('independent total oracle');
+if($f['K05']['evidence']['groups']['parts']['position']!=7||count($f['K06']['evidence']['groups'])!==2||$f['K07']['evidence']['groups']['mobile']['clicks']!==2||$f['K08']['evidence']['groups']['gbr']['impressions']!==300)throw new RuntimeException('dimension oracle');
+$g['rows'][0]['device']='all';if(D::build('gsc',$g)['factors']['K07']['status']!=='NOT_MEASURED')throw new RuntimeException('missing dimension not hidden');$g['rows']=[];if(D::build('gsc',$g)['factors']['K01']['status']!=='NOT_MEASURED')throw new RuntimeException('empty not zero');
+$p=['observed_at'=>'2026-10-20T00:00:00Z','kind'=>'field_samples','lcp_ms'=>[100,200,300,900],'inp_ms'=>[50,100,150,200],'cls'=>[0,.1,.2,.3],'ttfb_ms'=>[100,200,800,2000],'fcp_ms'=>[100,200,1800,4000]];
+$f=D::build('pagespeed',$p)['factors'];foreach(['C01'=>['lcp_ms',300],'C02'=>['inp_ms',150],'C03'=>['cls',.2],'C04'=>['ttfb_ms',800],'C05'=>['fcp_ms',1800]] as $id=>[$key,$value])if($f[$id]['evidence'][$key]!==$value)throw new RuntimeException($id.' nearest rank');
+$f=D::build('pagespeed',['observed_at'=>$p['observed_at'],'kind'=>'lab','lighthouse_performance'=>.91])['factors'];if($f['C06']['evidence']['lighthouse_performance']!==.91||$f['C01']['status']!=='NOT_MEASURED')throw new RuntimeException('lab is not field');
+file_put_contents(__DIR__.'/../verification/v516/dataset-factors.json',json_encode(['scope'=>'14 independent imported metric observations, not complete factor meaning or live provider certification','tested'=>array_merge(array_map(fn($i)=>sprintf('K%02d',$i),range(1,8)),array_map(fn($i)=>sprintf('C%02d',$i),range(1,6))),'cases'=>'weighted totals, group counts, missing dimensions, empty rows, p75, separate lab'],JSON_PRETTY_PRINT));echo "PASS 14 imported factor observations with independent expectations\n";

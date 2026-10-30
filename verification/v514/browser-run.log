@@ -1,0 +1,11 @@
+ Container aivisiory-dev-browser-1  Creating
+ Container aivisiory-dev-browser-1  Created
+ Container aivisiory-dev-browser-1  Starting
+ Container aivisiory-dev-browser-1  Started
+PASS strict CSP, loaded breadcrumbs CSS and favicon on admin EN/RU/UK
+{"checks": 22}
+{"checks": 214}
+ Container aivisiory-dev-browser-1  Stopping
+ Container aivisiory-dev-browser-1  Stopped
+ Container aivisiory-dev-browser-1  Removing
+ Container aivisiory-dev-browser-1  Removed

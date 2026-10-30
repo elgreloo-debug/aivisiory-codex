@@ -1,0 +1,373 @@
+{
+  "version": "v435",
+  "policy": "No historical evidence deleted; candidates are NOT deletion authorization",
+  "historical_verification_dirs": 100,
+  "referenced_folders": 54,
+  "unreferenced_candidates": [
+    "v126",
+    "v330",
+    "v331",
+    "v333",
+    "v337",
+    "v338",
+    "v339",
+    "v340",
+    "v346",
+    "v347",
+    "v348",
+    "v349",
+    "v352",
+    "v359",
+    "v360",
+    "v366",
+    "v368",
+    "v372",
+    "v373",
+    "v374",
+    "v376",
+    "v377",
+    "v381",
+    "v382",
+    "v385",
+    "v386",
+    "v388",
+    "v393",
+    "v394",
+    "v395",
+    "v396",
+    "v397",
+    "v398",
+    "v399",
+    "v402",
+    "v405",
+    "v410",
+    "v415",
+    "v416",
+    "v417",
+    "v419",
+    "v420",
+    "v425",
+    "v429",
+    "v432",
+    "v434"
+  ],
+  "references": {
+    "v307": [
+      "scripts/audit_factor_service_coverage_v312.py",
+      "tests/test_factor_service_coverage_v312.py",
+      "docs/IMPLEMENTATION_v307.md",
+      "docs/IMPLEMENTATION_v309.md"
+    ],
+    "v312": [
+      "docs/IMPLEMENTATION_v312.md"
+    ],
+    "v320": [
+      "docs/IMPLEMENTATION_v320.md"
+    ],
+    "v321": [
+      "docs/IMPLEMENTATION_v321.md"
+    ],
+    "v326": [
+      "docs/IMPLEMENTATION_v326.md"
+    ],
+    "v327": [
+      "docs/IMPLEMENTATION_v327.md"
+    ],
+    "v328": [
+      "docs/IMPLEMENTATION_v328.md"
+    ],
+    "v329": [
+      "scripts/work_handoff_preflight_v329.py",
+      "docs/WORK_HANDOFF_AND_BLOCKERS_v329.md"
+    ],
+    "v332": [
+      "docs/IMPLEMENTATION_v332.md"
+    ],
+    "v334": [
+      "docs/IMPLEMENTATION_v334.md"
+    ],
+    "v335": [
+      "docs/IMPLEMENTATION_v335.md"
+    ],
+    "v336": [
+      "docs/IMPLEMENTATION_v336.md"
+    ],
+    "v341": [
+      "docs/IMPLEMENTATION_v341.md"
+    ],
+    "v342": [
+      "docs/IMPLEMENTATION_v342.md"
+    ],
+    "v343": [
+      "docs/IMPLEMENTATION_v343.md"
+    ],
+    "v345": [
+      "docs/IMPLEMENTATION_v345.md"
+    ],
+    "v350": [
+      "docs/IMPLEMENTATION_v350.md"
+    ],
+    "v351": [
+      "docs/IMPLEMENTATION_v351.md"
+    ],
+    "v358": [
+      "docs/IMPLEMENTATION_v358.md"
+    ],
+    "v375": [
+      "docs/IMPLEMENTATION_v375.md"
+    ],
+    "v378": [
+      "docs/FULL_AUDIT_v378.md"
+    ],
+    "v379": [
+      "scripts/build_gap_plan_v380.php",
+      "scripts/build_readiness_matrix_v379.php",
+      "docs/IMPLEMENTATION_v379.md"
+    ],
+    "v380": [
+      "scripts/build_gap_plan_v380.php",
+      "scripts/audit_runtime_v380.php",
+      "tests/test_gap_plan_v380.php",
+      "docs/AUTONOMOUS_BACKLOG_v381.md",
+      "docs/IMPLEMENTATION_v380.md"
+    ],
+    "v383": [
+      "docs/IMPLEMENTATION_v383.md"
+    ],
+    "v384": [
+      "docs/IMPLEMENTATION_v384.md"
+    ],
+    "v387": [
+      "docs/IMPLEMENTATION_v387.md"
+    ],
+    "v389": [
+      "docs/IMPLEMENTATION_v389.md"
+    ],
+    "v390": [
+      "docs/IMPLEMENTATION_v390.md"
+    ],
+    "v391": [
+      "docs/IMPLEMENTATION_v391.md"
+    ],
+    "v392": [
+      "docs/IMPLEMENTATION_v392.md"
+    ],
+    "v400": [
+      "docs/IMPLEMENTATION_v400.md"
+    ],
+    "v401": [
+      "docs/IMPLEMENTATION_v401.md"
+    ],
+    "v403": [
+      "docs/IMPLEMENTATION_v403.md"
+    ],
+    "v404": [
+      "docs/IMPLEMENTATION_v404.md"
+    ],
+    "v406": [
+      "docs/IMPLEMENTATION_v406.md"
+    ],
+    "v407": [
+      "tests/test_service_batch_evidence_v407.php",
+      "docs/IMPLEMENTATION_v407.md"
+    ],
+    "v408": [
+      "tests/test_service_batch_evidence_v408.php",
+      "docs/IMPLEMENTATION_v408.md"
+    ],
+    "v409": [
+      "scripts/work_readiness_gate_v412.py",
+      "tests/test_factor_matrix_integrity_v410.php",
+      "docs/IMPLEMENTATION_v409.md"
+    ],
+    "v411": [
+      "docs/IMPLEMENTATION_v411.md"
+    ],
+    "v412": [
+      "docs/WORK_HANDOFF_v412.md"
+    ],
+    "v413": [
+      "docs/IMPLEMENTATION_v413.md"
+    ],
+    "v414": [
+      "docs/IMPLEMENTATION_v414.md"
+    ],
+    "v418": [
+      "docs/IMPLEMENTATION_v418.md"
+    ],
+    "v421": [
+      "docs/IMPLEMENTATION_v421.md"
+    ],
+    "v422": [
+      "tests/test_service_pipeline_v422.php",
+      "docs/IMPLEMENTATION_v422.md",
+      "docs/IMPLEMENTATION_v428.md"
+    ],
+    "v423": [
+      "tests/test_release_gates_v423.php",
+      "docs/IMPLEMENTATION_v423.md"
+    ],
+    "v424": [
+      "scripts/offline_release_audit_v424.py"
+    ],
+    "v426": [
+      "docs/FULL_AUDIT_AND_WORK_PLAN_v426.md"
+    ],
+    "v427": [
+      "docs/IMPLEMENTATION_v427.md"
+    ],
+    "v428": [
+      "docs/IMPLEMENTATION_v428.md"
+    ],
+    "v430": [
+      "docs/IMPLEMENTATION_v430.md"
+    ],
+    "v431": [
+      "docs/IMPLEMENTATION_v431.md"
+    ],
+    "v433": [
+      "docs/IMPLEMENTATION_v433.md"
+    ],
+    "v435": [
+      "scripts/autonomous_audit_v435.py"
+    ]
+  },
+  "migration_files": [
+    {
+      "name": "001_foundation.sql",
+      "sha256": "3c2f3498252142b6b06b0280d6ce5809b9b0f925b301315efbd5e47bba446a9e"
+    },
+    {
+      "name": "002_security_controls.sql",
+      "sha256": "bb35c573aa5b72d76aac1a615eb04f9cc9757f2532667e4f9fd28a16c4afee7e"
+    },
+    {
+      "name": "003_content_locale.sql",
+      "sha256": "f9f284b0b4c8e468070799aaf81478ce90b0d7c039b358af14aadbecb7b43605"
+    },
+    {
+      "name": "004_blog_finance_observability.sql",
+      "sha256": "5820cdf7c3ee50eec91da692c263db0c6b499f3ce81cce1d23d801c2c0cacb06"
+    },
+    {
+      "name": "005_wallet_ledger.sql",
+      "sha256": "859fc8c51752cd2469fd888317713e925d997988c91b8150bf997ef70f454640"
+    },
+    {
+      "name": "006_recommendations.sql",
+      "sha256": "75e82809e375fe693e0750d2a1dc15e5037a8172275a3d33442914b18f935cc9"
+    },
+    {
+      "name": "007_demo_pricing.sql",
+      "sha256": "9fad5e77d2c0746903fd8cadece7c8de6619db6aaec70e6f5eabb10b536b4c71"
+    },
+    {
+      "name": "008_google_connections.sql",
+      "sha256": "9698fd4a8100e6a3fcfd78487523b22791a4d3c4b508b4e0e209dd55dba16c58"
+    },
+    {
+      "name": "009_google_signin.sql",
+      "sha256": "d4ba80a4dd0d9e7f7721c964f355d102ce2cd7b1fcf84730e0ecbf71470eaa5b"
+    },
+    {
+      "name": "010_google_unlink.sql",
+      "sha256": "0ad027bec91bbf4f6c2269a424ce5633fdef9655d6736c2d0955467467a80d9b"
+    },
+    {
+      "name": "011_seo_history.sql",
+      "sha256": "fb8517ee337cec3a2cf83dee1b789b0fbf711c99c6078d652a06ddd1b702be49"
+    },
+    {
+      "name": "012_seo_rate_limits.sql",
+      "sha256": "75ffd18f03de44de4506bc4adcc7fcb5d133f8bae1641fcc2456743e6b45ef91"
+    },
+    {
+      "name": "013_seo_jobs.sql",
+      "sha256": "954707d35510df93a5cc35a8292412fe2130450d61396c8a94f63b00285bb1f3"
+    },
+    {
+      "name": "014_growth_actions.sql",
+      "sha256": "260da8443dd11975ba4d06c7b434036f91ac2d287c14b4ad98969b89598b4ccc"
+    },
+    {
+      "name": "015_ai_registry_review.sql",
+      "sha256": "c46634116bce35d89c58d85d3e56942036e49df343eed799d3987154bf632f3a"
+    },
+    {
+      "name": "016_platform_administrators.sql",
+      "sha256": "4c016e21c1abce2a0ef8ccbd8f5fa24e28bddd91c92311a8f2b5d8f0e741cd72"
+    },
+    {
+      "name": "017_platform_provider_credentials.sql",
+      "sha256": "dead67a47267a00dadf1ad9877a09c9be8fef9016a6a364ae04813c26509ddae"
+    },
+    {
+      "name": "018_platform_price_drafts.sql",
+      "sha256": "be6d5a43bf9669ffaf4a0bd7ab9e45dae9d2ac3aa89ea2cf0be2bbb79c1fffd7"
+    },
+    {
+      "name": "019_platform_provider_profiles.sql",
+      "sha256": "2fbe3afe557d17927797297aa780ab843b25d4cfbfd1a12d2d0143e7dd29a847"
+    },
+    {
+      "name": "020_platform_provider_diagnostics.sql",
+      "sha256": "27d5f2d0ff68accfbf71c71b6a6d142398fae81cd731d96f71000c4a0f26d79b"
+    },
+    {
+      "name": "021_provider_live_probe_status.sql",
+      "sha256": "1d023280ee715af8d0f174033443dd2d8d6522a2876385aadf518d05b959761b"
+    },
+    {
+      "name": "022_wallet_reconciliation_v143.sql",
+      "sha256": "2308b0bac33ef8b27740d6190ede53e4d9eadc9cdf37fff0da5db3a577dc6314"
+    },
+    {
+      "name": "023_action_progress.sql",
+      "sha256": "a5a97deb4432ff2ceeb543d1e0578678b0b9e1263f5f46fc39b44c67bd386e46"
+    },
+    {
+      "name": "024_account_lifecycle.sql",
+      "sha256": "32a66925b8423fd75493db8b5d2218455d50c17bca187d83efe6c4981620813c"
+    },
+    {
+      "name": "025_local_page_reports.sql",
+      "sha256": "ac467a6b177fd523117cdf941fdef4b5f0dee182c416fe53025871fd1e171d4a"
+    },
+    {
+      "name": "026_network_analysis_runs.sql",
+      "sha256": "210d6b0ef56b00152fe8a4092ecb16dbc80928cdce06ba36961c1f683da3b407"
+    },
+    {
+      "name": "027_page_set_reports.sql",
+      "sha256": "903e7d6be13fb6215935e9eddada1bf201214943008b01f6c339c431fa0338d9"
+    },
+    {
+      "name": "028_service_runs.sql",
+      "sha256": "66168c09c09917bb6da387bb54798cc1f97cbd34677c258aafebe4f4b3c925e3"
+    },
+    {
+      "name": "029_offline_analysis_jobs.sql",
+      "sha256": "4003d6c513301c1fc82e1d7cc0677a25956b9010a0f8ba7e65d9b11ddeb22f5b"
+    },
+    {
+      "name": "030_offline_analysis_job_results.sql",
+      "sha256": "5cc398422af17704f43f73cfdea4f04387f2d9980a2c8f10ab9730d6296c2948"
+    },
+    {
+      "name": "031_offline_analysis_job_inputs.sql",
+      "sha256": "2c4c2139f0e1e5ae5888b8ce95d88836206f52af91c005b2019036e2929e712b"
+    },
+    {
+      "name": "032_offline_job_billing_links.sql",
+      "sha256": "b3f68c673596ecf327971bd66a3775bc03d959dd2fa6220c9b027795dae3e590"
+    },
+    {
+      "name": "039_page_text_snapshots.sql",
+      "sha256": "48a81a8054f463b094fe399ac18620b991a6658a4166e9adc5b48da90da8ab52"
+    },
+    {
+      "name": "040_page_link_snapshots.sql",
+      "sha256": "983c55c8d937a3746e95c006972aa0f00c0185927d0b6117bdf303cbe7bd8410"
+    }
+  ]
+}

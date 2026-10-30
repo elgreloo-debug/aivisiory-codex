@@ -1,0 +1,18 @@
+{
+  "php_files": 665,
+  "php_lint_failed": [],
+  "selected_tests": [
+    "test_factor_evidence_boundary_v418.php",
+    "test_factor_measurements_v411.php",
+    "test_factor_integrity_v414.php",
+    "test_wallet_adversarial_v418.php",
+    "test_security_regression_v383.php",
+    "test_systematic_35_349_v402.php"
+  ],
+  "limitations": [
+    "No live MySQL transactions",
+    "DOM and mbstring unavailable",
+    "No external APIs or browser tests",
+    "349 factors are not all measured"
+  ]
+}

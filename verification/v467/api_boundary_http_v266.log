@@ -1,0 +1,9 @@
+PASS {'path': '/page_check_enqueue.php', 'method': 'POST', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+PASS {'path': '/page_check_enqueue.php', 'method': 'GET', 'expected': 405, 'status': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}
+PASS {'path': '/seo_batch_enqueue.php', 'method': 'POST', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+PASS {'path': '/seo_batch_enqueue.php', 'method': 'GET', 'expected': 405, 'status': 405, 'error': 'METHOD_NOT_ALLOWED', 'pass': True}
+PASS {'path': '/action_progress.php', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+PASS {'path': '/page_check_history.php', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+PASS {'path': '/api/impact.php', 'method': 'GET', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+PASS {'path': '/api/local_analyze.php', 'method': 'POST', 'expected': 401, 'status': 401, 'error': 'UNAUTHENTICATED', 'pass': True}
+HTTP API boundary: 8 / 8

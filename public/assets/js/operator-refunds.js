@@ -1,0 +1,2 @@
+'use strict';
+(()=>{const f=document.getElementById('operator-refund-form');if(!f)return;let busy=false;f.addEventListener('submit',e=>{if(busy){e.preventDefault();return;}busy=true;f.setAttribute('aria-busy','true');setTimeout(()=>{for(const b of f.querySelectorAll('button'))b.disabled=true;},0);});window.addEventListener('pageshow',()=>{busy=false;f.removeAttribute('aria-busy');for(const b of f.querySelectorAll('button'))b.disabled=false;});})();
