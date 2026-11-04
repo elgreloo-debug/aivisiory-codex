@@ -1,0 +1,616 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 87,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "content-empty_h1_unicode-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 83,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-empty_h1_unicode-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 87,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-empty_h1_unicode-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 85,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-empty_h2_unicode-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 84,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-empty_h2_unicode-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 88,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-empty_h2_unicode-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 86,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-multiple_meaningful_h1-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 66,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-multiple_meaningful_h1-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 69,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-multiple_meaningful_h1-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 68,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-no_headings-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 85,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-no_headings-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 90,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-no_headings-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 87,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-skipped_level-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 83,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-skipped_level-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 88,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "content-skipped_level-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 85,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-body_description_not_head-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-body_description_not_head-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 76,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-body_description_not_head-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 74,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-body_title_not_head-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-body_title_not_head-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-body_title_not_head-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-descending_levels-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-descending_levels-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-descending_levels-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-description_name_case_only-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-description_name_case_only-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-description_name_case_only-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-description_name_case_space-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-description_name_case_space-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 76,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-description_name_case_space-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 74,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_description-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_description-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 76,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_description-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_empty_title-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 72,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_empty_title-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 75,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_empty_title-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_equal_title-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 72,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_equal_title-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 76,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-duplicate_equal_title-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_description_unicode-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 72,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_description_unicode-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 75,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_description_unicode-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_h1_unicode-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_h1_unicode-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_h1_unicode-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_h2_unicode-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_h2_unicode-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_h2_unicode-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_title-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 72,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_title-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 75,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-empty_title-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-escaped_markup_title-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-escaped_markup_title-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-escaped_markup_title-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_content_attribute-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 72,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_content_attribute-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 75,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_content_attribute-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_description-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_description-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 76,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_description-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 74,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_h1-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_h1-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_h1-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_title-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 72,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_title-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 76,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-missing_title-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-multiple_meaningful_h1-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-multiple_meaningful_h1-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-multiple_meaningful_h1-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-no_headings-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-no_headings-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-no_headings-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-skipped_level-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-skipped_level-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-skipped_level-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-template_only_headings-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-template_only_headings-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-template_only_headings-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-unicode_empty_title-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 72,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-unicode_empty_title-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 75,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-unicode_empty_title-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-unicode_multilingual-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-unicode_multilingual-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-unicode_multilingual-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-valid-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 55,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-valid-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "metadata-valid-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    }
+  ]
+}

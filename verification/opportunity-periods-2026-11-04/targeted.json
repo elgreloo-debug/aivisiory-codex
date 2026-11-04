@@ -1,0 +1,100 @@
+{
+    "status": "PASS",
+    "assertions": 241,
+    "boundary_cases": [
+        {
+            "service": "ctr_opportunities",
+            "clicks": 0,
+            "impressions": 99,
+            "position": 10,
+            "expected_candidates": 0,
+            "status": "PASS"
+        },
+        {
+            "service": "ctr_opportunities",
+            "clicks": 0,
+            "impressions": 100,
+            "position": 10,
+            "expected_candidates": 1,
+            "status": "PASS"
+        },
+        {
+            "service": "ctr_opportunities",
+            "clicks": 3,
+            "impressions": 100,
+            "position": 10,
+            "expected_candidates": 0,
+            "status": "PASS"
+        },
+        {
+            "service": "ctr_opportunities",
+            "clicks": 2,
+            "impressions": 100,
+            "position": 10,
+            "expected_candidates": 1,
+            "status": "PASS"
+        },
+        {
+            "service": "ctr_opportunities",
+            "clicks": 0,
+            "impressions": 100,
+            "position": 10.001,
+            "expected_candidates": 0,
+            "status": "PASS"
+        },
+        {
+            "service": "ctr_opportunities",
+            "clicks": 0,
+            "impressions": 0,
+            "position": 1,
+            "expected_candidates": 0,
+            "status": "PASS"
+        },
+        {
+            "service": "ranking_opportunities",
+            "clicks": 0,
+            "impressions": 49,
+            "position": 4,
+            "expected_candidates": 0,
+            "status": "PASS"
+        },
+        {
+            "service": "ranking_opportunities",
+            "clicks": 0,
+            "impressions": 50,
+            "position": 4,
+            "expected_candidates": 1,
+            "status": "PASS"
+        },
+        {
+            "service": "ranking_opportunities",
+            "clicks": 0,
+            "impressions": 50,
+            "position": 20,
+            "expected_candidates": 1,
+            "status": "PASS"
+        },
+        {
+            "service": "ranking_opportunities",
+            "clicks": 0,
+            "impressions": 50,
+            "position": 3.999,
+            "expected_candidates": 0,
+            "status": "PASS"
+        },
+        {
+            "service": "ranking_opportunities",
+            "clicks": 0,
+            "impressions": 50,
+            "position": 20.001,
+            "expected_candidates": 0,
+            "status": "PASS"
+        }
+    ],
+    "locales": [
+        "en",
+        "ru",
+        "uk"
+    ],
+    "full_acceptance": false
+}

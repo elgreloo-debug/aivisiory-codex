@@ -1,0 +1,3 @@
+date,query,url,device,country,clicks,impressions,position
+2026-10-01,audit,https://example.org/a,mobile,UA,2,20,2
+2026-10-31,audit,https://example.org/a,mobile,UA,6,60,5

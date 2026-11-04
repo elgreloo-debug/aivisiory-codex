@@ -1,0 +1,126 @@
+{
+    "checks": 183,
+    "services": {
+        "gsc_weighted": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "gsc_queries_weighted": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "gsc_empty": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "gsc_zero": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "ga4_fractional_signed": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "ga4_missing_coverage_0": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "ga4_zero_sessions": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "ga4_events_not_sessions": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "ga4_empty": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "ga4_signed_limits": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        }
+    },
+    "scope": "Disposable local MySQL only; no real user data or provider calls"
+}

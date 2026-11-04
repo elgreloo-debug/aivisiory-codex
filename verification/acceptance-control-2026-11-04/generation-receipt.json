@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "Inventory consistency and existing evidence indexing only; no semantic acceptance promotion",
+  "services": 35,
+  "factors": 349,
+  "sha256": {
+    "scripts/build_acceptance_control_20261104.py": "150d8e8d654fe73906037eb6ef2c7fceccfbf38a7096654750d7e46625f13522",
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "verification/acceptance-control-2026-11-04/ledger.json": "72a9bdefebf74bb6826951b4fd0954828f7da5db4f74d98ccb83dce240d7e7ff",
+    "verification/acceptance-control-2026-11-04/services-35.csv": "ef6b67be014739df49d3f4b33473df65b52c51eecc4531770c8644ec46a956b6",
+    "verification/acceptance-control-2026-11-04/factors-349.csv": "2fb6d6dc3269da98174caf119997df5e789ef800721fab54276a8a7970c04ebc"
+  }
+}

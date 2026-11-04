@@ -1,0 +1,6 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const source=fs.readFileSync('public/assets/js/service-workbench.js','utf8'),line=source.split('\n').find(x=>x.includes('function attributedCountValue(')),ctx={};vm.createContext(ctx);vm.runInContext(line,ctx);let n=0;
+for(const [input,expected] of [['0.1',.1],['0.000001',.000001],['3.0000000',3],['1000000000000',1000000000000],['123456789.123456',123456789.123456]]){assert.equal(ctx.attributedCountValue(input),expected);n++;}
+for(const input of ['-0.1','0.1234567','1000000000000.000001','999999999999.999999','1e2','NaN']){assert.throws(()=>ctx.attributedCountValue(input));n++;}
+const a=source.indexOf(' function parseCsv('),b=source.indexOf(' function collectProfileData(',a);vm.runInContext(source.slice(a,b),ctx);ctx.csv='Date,Page,Session default channel group,Sessions,Key events,Total revenue,Currency\n20261020,https://example.org/a,organic,2,0.25,-1.25,USD\n';const r=vm.runInContext("normalizeCsv('ga4',parseCsv(csv))",ctx);assert.equal(r.rows[0].conversions,.25);assert.equal(r.rows[0].sessions,2);assert.equal(r.rows[0].revenue_cents,-125);n++;
+console.log(`PASS ${n} client attributed count checks`);

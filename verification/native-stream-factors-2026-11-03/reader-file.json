@@ -1,0 +1,8 @@
+{
+  "file_bytes": 19358036,
+  "rows": 19000,
+  "chunks": 98,
+  "output": "/workspace/aivisiory-codex/work/native-stream/gsc-batches.ndjson",
+  "heap_used_bytes": 29343616,
+  "max_rss_kib": 186544
+}

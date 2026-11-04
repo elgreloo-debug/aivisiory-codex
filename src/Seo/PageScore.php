@@ -3,7 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Seo;
 /** Versioned, deterministic score of eight HTML checks; not a Google ranking metric. */
 final class PageScore {
- public const VERSION='html8-v1';
+ public const VERSION='html8-v2-metadata';
  public const WEIGHTS=['http_status'=>20,'title'=>15,'meta_description'=>10,'h1'=>15,'canonical'=>10,'image_alt'=>10,'html_lang'=>10,'viewport'=>10];
  public static function calculate(array $report):array {
   if(($report['source']??null)!=='LIVE_HTML'||!isset($report['checks'])||!is_array($report['checks']))throw new \InvalidArgumentException('INVALID_REPORT');

@@ -1,0 +1,103 @@
+[
+  {
+    "check": "PHP lint",
+    "exit_code": 0,
+    "files": 863
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 0,
+    "seconds": 26.168
+  },
+  {
+    "command": [
+      "php",
+      "tests/factor_oracles_20261103.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.029
+  },
+  {
+    "command": [
+      "php",
+      "tests/imported_factor_measurements.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.978
+  },
+  {
+    "command": [
+      "php",
+      "tests/service_semantic_matrix.php"
+    ],
+    "exit_code": 0,
+    "seconds": 4.004
+  },
+  {
+    "command": [
+      "php",
+      "tests/factor_unknown_contracts.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.022
+  },
+  {
+    "command": [
+      "php",
+      "tests/crawl_factor_contracts.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.692
+  },
+  {
+    "command": [
+      "php",
+      "tests/factor_presentation.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.018
+  },
+  {
+    "command": [
+      "php",
+      "tests/metadata_acceptance_matrix.php"
+    ],
+    "exit_code": 0,
+    "seconds": 4.006
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/metadata_persistence.php"
+    ],
+    "exit_code": 0,
+    "seconds": 1.739
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/crawl_factor_persistence.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.531
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/service_acceptance_v515.php"
+    ],
+    "exit_code": 0,
+    "seconds": 4.508
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/paid_workflow_v516.php"
+    ],
+    "exit_code": 0,
+    "seconds": 6.514
+  }
+]

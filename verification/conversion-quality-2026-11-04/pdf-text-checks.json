@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "locale": "en",
+      "pages": 1,
+      "warning_text": "PASS"
+    },
+    {
+      "locale": "ru",
+      "pages": 1,
+      "warning_text": "PASS"
+    },
+    {
+      "locale": "uk",
+      "pages": 1,
+      "warning_text": "PASS"
+    }
+  ],
+  "scope": "Text extraction only; no visual, reading-order or PDF/UA certification"
+}

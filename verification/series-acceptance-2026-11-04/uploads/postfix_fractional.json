@@ -1,0 +1,1 @@
+{"baseline": {"gsc": {"clicks": 10, "impressions": 100}, "ga4": {"sessions": 20, "conversions": 0.1}}, "gsc": {"clicks": 15, "impressions": 150}, "ga4": {"sessions": 30, "conversions": 0.3}, "baseline_period": {"start": "2026-09-01", "end": "2026-09-30"}, "current_period": {"start": "2026-10-01", "end": "2026-10-30"}}

@@ -1,0 +1,422 @@
+{
+  "completed": false,
+  "scope": "Chromium/PHPdevrouter,nullable backlinks/rank/PageSpeed/mobile,3 locales,390/1280 widths,real JS and CSV,raw invalid numeric JSON; no provider acceptance",
+  "checks": [
+    {
+      "name": "backlinks:explicit_follow metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_follow metrics.referring_domains en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_follow metrics.follow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_follow metrics.nofollow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_follow metrics.unknown_relation_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_follow metrics.empty_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_follow metrics.unknown_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_follow width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_follow width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_nofollow metrics.follow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_nofollow metrics.nofollow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_nofollow metrics.unknown_relation_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_nofollow width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:explicit_nofollow width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_relation metrics.follow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_relation metrics.nofollow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_relation metrics.unknown_relation_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_relation width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_relation width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_relation metrics.follow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_relation metrics.nofollow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_relation metrics.unknown_relation_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_relation width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_relation width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_relations metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_relations metrics.follow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_relations metrics.nofollow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_relations metrics.unknown_relation_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_relations width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_relations width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_anchor metrics.empty_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_anchor metrics.unknown_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_anchor width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:missing_anchor width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_anchor metrics.empty_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_anchor metrics.unknown_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_anchor width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:null_anchor width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_anchor metrics.empty_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_anchor metrics.unknown_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_anchor width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_anchor width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:unicode_whitespace_anchor metrics.empty_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:unicode_whitespace_anchor metrics.unknown_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:unicode_whitespace_anchor width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:unicode_whitespace_anchor width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_anchors metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_anchors metrics.empty_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_anchors metrics.unknown_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_anchors width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:mixed_anchors width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:distinct_hosts metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:distinct_hosts metrics.referring_domains en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:distinct_hosts width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:distinct_hosts width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_rows metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_rows metrics.follow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_rows metrics.unknown_relation_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_rows width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:empty_rows width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:maximum_rows metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:maximum_rows metrics.follow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:maximum_rows metrics.unknown_relation_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:maximum_rows width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:maximum_rows width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:anchor_500_bytes metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:anchor_500_bytes metrics.empty_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:anchor_500_bytes width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:anchor_500_bytes width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:unicode_anchor_500_bytes metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:unicode_anchor_500_bytes width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:unicode_anchor_500_bytes width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:escaped_anchor metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:escaped_anchor metrics.unknown_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:escaped_anchor width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:escaped_anchor width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:formula_anchor metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:formula_anchor metrics.follow_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:formula_anchor width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks:formula_anchor width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed:lcp_ms_needs_improvement metrics.lcp_ms en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed:lcp_ms_needs_improvement width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed:lcp_ms_needs_improvement width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed:lab_half metrics.lighthouse_performance en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed:lab_half width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed:lab_half width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile:fractional_overflow metrics.horizontal_overflow en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile:fractional_overflow width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile:fractional_overflow width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile:maximum_widths metrics.horizontal_overflow en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile:maximum_widths width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile:maximum_widths width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking:rank_same_url_twice metrics.observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking:rank_same_url_twice metrics.ranked_urls en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking:rank_same_url_twice width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking:rank_same_url_twice width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking:rank_thousand metrics.observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking:rank_thousand metrics.ranked_urls en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking:rank_thousand width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking:rank_thousand width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic backlinks:mixed_anchors metrics.backlinks en",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic backlinks:mixed_anchors metrics.empty_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic backlinks:mixed_anchors metrics.unknown_anchor_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic backlinks:mixed_relations metrics.backlinks en",
+      "status": "FAIL"
+    }
+  ]
+}

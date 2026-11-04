@@ -2,11 +2,11 @@
 declare(strict_types=1);
 namespace AIVisiory\Services;
 /** Deterministic analysis of user-supplied HTML, never a remote crawl or live observation. */
-require_once __DIR__.'/../Seo/RobotsMetaPolicy.php';
+require_once __DIR__.'/../Seo/RobotsMetaPolicy.php';require_once __DIR__.'/../Seo/OnPageMetadata.php';
 require_once __DIR__.'/../Seo/HtmlEvidenceInput.php';
 require_once __DIR__.'/../Seo/HtmlTextEvidence.php';
 final class LocalPageAnalyzer {
- public const VERSION='local-html-signals-v513';
+ public const VERSION='local-html-metadata-20261103';
  public const SUPPORTED=['page_seo','technical_seo','metadata','content','search_intent','geo_readiness','mobile','schema','images','internal_links','broken_links','indexability','robots_sitemap','fix_verification'];
  /** Inspect only explicit inline declarations; never claim computed CSS visibility. */
  public static function hasHiddenInlineStyle(string $style):bool {
@@ -44,9 +44,8 @@ final class LocalPageAnalyzer {
   if(!class_exists('DOMDocument')||!class_exists('DOMXPath'))throw new \RuntimeException('PHP_DOM_EXTENSION_REQUIRED');
   $previous=libxml_use_internal_errors(true);
   try {$doc=new \DOMDocument();$doc->loadHTML('<?xml encoding="utf-8"?>'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);$xp=new \DOMXPath($doc);
-   $title=trim((string)$xp->evaluate('string(//title[1])'));
-   $description=trim((string)$xp->evaluate('string(//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="description"]/@content)'));
-   $h1=(int)$xp->evaluate('count(//h1)');$images=(int)$xp->evaluate('count(//img)');$missingAlt=(int)$xp->evaluate(!empty($input['decorative_alt_allowed'])?'count(//img[not(@alt)])':'count(//img[not(@alt) or normalize-space(@alt)=""])');
+   $metadata=\AIVisiory\Seo\OnPageMetadata::fromDom($xp);$title=$metadata['title_texts'][0]??'';$description=$metadata['description_texts'][0]??'';
+   $h1=count($metadata['h1_texts']);$images=(int)$xp->evaluate('count(//img)');$missingAlt=(int)$xp->evaluate(!empty($input['decorative_alt_allowed'])?'count(//img[not(@alt)])':'count(//img[not(@alt) or normalize-space(@alt)=""])');
    $links=(int)$xp->evaluate('count(//a)');$emptyLinks=(int)$xp->evaluate('count(//a[not(@href) or normalize-space(@href)="" or @href="#"])');
    $viewport=(int)$xp->evaluate('count(//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="viewport"])')>0;
    $robotsMeta=\AIVisiory\Seo\RobotsMetaPolicy::fromDom($xp);

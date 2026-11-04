@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "ctr_opportunities-en.pdf",
+      "pages": 2,
+      "warning_text": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-ru.pdf",
+      "pages": 2,
+      "warning_text": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-uk.pdf",
+      "pages": 2,
+      "warning_text": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-en.pdf",
+      "pages": 2,
+      "warning_text": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-ru.pdf",
+      "pages": 2,
+      "warning_text": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-uk.pdf",
+      "pages": 2,
+      "warning_text": "PASS"
+    }
+  ],
+  "scope": "Text extraction only; no visual, reading-order or PDF/UA certification"
+}

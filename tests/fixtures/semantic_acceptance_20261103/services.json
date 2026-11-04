@@ -1,0 +1,1000 @@
+{
+  "version": "semantic-service-fixtures-20261103",
+  "scope": "Independent supplied-data expectations, not complete service certification",
+  "html_baseline": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+  "url": "https://example.org/a",
+  "cases": {
+    "page_seo": {
+      "input": {
+        "html": "<html lang=\"en\"><head><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@MISSING_TITLE.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@MISSING_TITLE.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "technical_seo": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@NOINDEX_META.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@NOINDEX_META.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "metadata": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@MISSING_DESCRIPTION.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@MISSING_DESCRIPTION.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "content": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@H1_COUNT.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@H1_COUNT.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "geo_readiness": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@H1_COUNT.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@H1_COUNT.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "schema": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><script type=\"application/ld+json\">{bad}</script></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@SCHEMA_SYNTAX.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Atlas\"}</script></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@SCHEMA_SYNTAX.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "images": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@MISSING_ALT_ATTRIBUTE.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@MISSING_ALT_ATTRIBUTE.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "internal_links": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@EMPTY_ANCHORS.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@EMPTY_ANCHORS.status": "PASS"
+      },
+      "independent_reason": "Empty href is an empty destination; a descriptive anchor with /b has a destination. This does not check target availability."
+    },
+    "indexability": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@NOINDEX_META.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@NOINDEX_META.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "robots_sitemap": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@NOINDEX_META.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@NOINDEX_META.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "fix_verification": {
+      "input": {
+        "html": "<html lang=\"en\"><head><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@MISSING_TITLE.status": "ISSUE"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@MISSING_TITLE.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "broken_links": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "link_responses": [
+          {
+            "url": "https://example.org/b",
+            "status": 404,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.broken_observations": 1
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "link_responses": [
+          {
+            "url": "https://example.org/b",
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.broken_observations": 0
+      },
+      "independent_reason": "One linked URL: supplied404 is broken,200 is not; uncaptured targets remain unknown."
+    },
+    "gsc": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "rows": [
+          {
+            "date": "2026-10-20",
+            "query": "parts",
+            "url": "https://example.org/a",
+            "clicks": 2,
+            "impressions": 20,
+            "position": 4
+          },
+          {
+            "date": "2026-10-20",
+            "query": "parts",
+            "url": "https://example.org/b",
+            "clicks": 3,
+            "impressions": 30,
+            "position": 6
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.clicks": 5,
+        "metrics.impressions": 50,
+        "metrics.ctr": 0.1,
+        "metrics.position": 5.2
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "rows": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA",
+        "metrics.clicks": null
+      },
+      "independent_reason": "5/50=.1; weighted position=(20*4+30*6)/50=5.2; no rows means unknown."
+    },
+    "gsc_queries": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "rows": [
+          {
+            "date": "2026-10-20",
+            "query": "parts",
+            "url": "https://example.org/a",
+            "clicks": 2,
+            "impressions": 20,
+            "position": 4
+          },
+          {
+            "date": "2026-10-20",
+            "query": "parts",
+            "url": "https://example.org/b",
+            "clicks": 3,
+            "impressions": 30,
+            "position": 6
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.clicks": 5,
+        "metrics.impressions": 50,
+        "metrics.ctr": 0.1,
+        "metrics.position": 5.2
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "rows": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA",
+        "metrics.clicks": null
+      },
+      "independent_reason": "5/50=.1; weighted position=(20*4+30*6)/50=5.2; no rows means unknown."
+    },
+    "ga4": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "rows": [
+          {
+            "date": "2026-10-20",
+            "url": "https://example.org/a",
+            "channel": "organic",
+            "sessions": 20,
+            "converted_sessions": 2,
+            "conversions": 3.5,
+            "revenue_cents": -125
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.sessions": 20,
+        "metrics.conversion_rate": 0.1,
+        "metrics.conversions": 3.5,
+        "metrics.revenue_cents": -125
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "rows": [
+          {
+            "date": "2026-10-20",
+            "url": "https://example.org/a",
+            "channel": "organic",
+            "sessions": 20,
+            "conversions": 3.5,
+            "revenue_cents": -125
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.conversion_rate": null
+      },
+      "independent_reason": "2/20=.1;3.5 attributed events must not become converted sessions; signed revenue preserved."
+    },
+    "keyword_recommendations": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "rows": [
+          {
+            "keyword": "atlas parts",
+            "volume": 0,
+            "difficulty": null
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.keywords": 1,
+        "detail.keywords.0.volume": 0,
+        "detail.keywords.0.difficulty": null
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "rows": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      },
+      "independent_reason": "Measured zero volume differs from missing difficulty; empty set is unknown."
+    },
+    "rank_tracking": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "keyword": "parts",
+        "location": "Kyiv",
+        "rows": [
+          {
+            "url": "https://example.org/a",
+            "position": 1000
+          },
+          {
+            "url": "https://example.org/b",
+            "position": 1
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.observations": 2,
+        "detail.observations.0.position": 1
+      },
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "keyword": "parts",
+        "location": "Kyiv",
+        "rows": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      },
+      "independent_reason": "Inclusive ranks1 and1000; sorted ascending; absence from snapshot is not unranked everywhere."
+    },
+    "competitor_analysis": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "pages": [
+          {
+            "url": "https://example.org/a",
+            "keywords": [
+              "atlas"
+            ]
+          },
+          {
+            "url": "https://competitor.example/",
+            "keywords": [
+              "atlas",
+              "parts"
+            ]
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.missing_terms": 1,
+        "detail.gaps.0": "parts"
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "pages": [
+          {
+            "url": "https://example.org/a",
+            "keywords": [
+              "atlas",
+              "parts"
+            ]
+          },
+          {
+            "url": "https://competitor.example/",
+            "keywords": [
+              "atlas",
+              "parts"
+            ]
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.missing_terms": 0
+      },
+      "independent_reason": "Set difference {atlas,parts}-{atlas}={parts}; repaired set difference empty; no demand inference."
+    },
+    "content_gaps": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "pages": [
+          {
+            "url": "https://example.org/a",
+            "keywords": [
+              "atlas"
+            ]
+          },
+          {
+            "url": "https://competitor.example/",
+            "keywords": [
+              "atlas",
+              "parts"
+            ]
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.missing_terms": 1,
+        "detail.gaps.0": "parts"
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "pages": [
+          {
+            "url": "https://example.org/a",
+            "keywords": [
+              "atlas",
+              "parts"
+            ]
+          },
+          {
+            "url": "https://competitor.example/",
+            "keywords": [
+              "atlas",
+              "parts"
+            ]
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.missing_terms": 0
+      },
+      "independent_reason": "Set difference {atlas,parts}-{atlas}={parts}; repaired set difference empty; no demand inference."
+    },
+    "search_intent": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "provider": "supplied",
+        "model": "fixture",
+        "facts": [
+          {
+            "id": "f1",
+            "observation": "Title is missing in supplied HTML."
+          }
+        ],
+        "suggestions": [
+          {
+            "problem": "Missing title",
+            "suggested_content": "<title>Atlas</title>",
+            "fact_ids": [
+              "f1"
+            ]
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.reviewable_suggestions": 1
+      },
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "provider": "supplied",
+        "model": "fixture",
+        "facts": [
+          {
+            "id": "f1",
+            "observation": "Title is missing in supplied HTML."
+          }
+        ],
+        "suggestions": []
+      },
+      "counterexample_expected_paths": {
+        "metrics.reviewable_suggestions": 0
+      },
+      "independent_reason": "One suggestion references a known fact; empty draft set does not fabricate recommendations; semantic correctness remains unverified."
+    },
+    "ai_page_analysis": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "provider": "supplied",
+        "model": "fixture",
+        "facts": [
+          {
+            "id": "f1",
+            "observation": "Title is missing in supplied HTML."
+          }
+        ],
+        "suggestions": [
+          {
+            "problem": "Missing title",
+            "suggested_content": "<title>Atlas</title>",
+            "fact_ids": [
+              "f1"
+            ]
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.reviewable_suggestions": 1
+      },
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "provider": "supplied",
+        "model": "fixture",
+        "facts": [
+          {
+            "id": "f1",
+            "observation": "Title is missing in supplied HTML."
+          }
+        ],
+        "suggestions": []
+      },
+      "counterexample_expected_paths": {
+        "metrics.reviewable_suggestions": 0
+      },
+      "independent_reason": "One suggestion references a known fact; empty draft set does not fabricate recommendations; semantic correctness remains unverified."
+    },
+    "ai_mentions": {
+      "input": {
+        "entity": "Atlas",
+        "responses": [
+          {
+            "provider": "supplied",
+            "model": "fixture",
+            "observed_at": "2026-10-20T12:00:00Z",
+            "prompt": "p",
+            "answer": "Atlas sells parts.",
+            "citations": [
+              "https://example.org/a"
+            ]
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.entity_matches": 1,
+        "metrics.listed_citations": 1
+      },
+      "counterexample_input": {
+        "entity": "Atlas",
+        "responses": [
+          {
+            "provider": "supplied",
+            "model": "fixture",
+            "observed_at": "2026-10-20T12:00:00Z",
+            "prompt": "p",
+            "answer": "Atlasian is a separate token.",
+            "citations": []
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.entity_matches": 0,
+        "metrics.listed_citations": 0
+      },
+      "independent_reason": "Unicode word-boundary match must exclude Atlasian; no citation inferred from mention."
+    },
+    "pagespeed": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "kind": "field_samples",
+        "lcp_ms": [
+          4001,
+          100,
+          2500,
+          200
+        ]
+      },
+      "expected_paths": {
+        "metrics.lcp_ms": 2500,
+        "detail.assessments.lcp_ms.band": "good"
+      },
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "kind": "field_samples",
+        "lcp_ms": [
+          4001,
+          100,
+          4000,
+          200
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.lcp_ms": 4000,
+        "detail.assessments.lcp_ms.band": "needs_improvement"
+      },
+      "independent_reason": "Sorted nearest-rank p75 is third of4:2500 good boundary,4000 improvement boundary."
+    },
+    "mobile": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "viewport_width": 390,
+        "content_width": 391
+      },
+      "expected_paths": {
+        "metrics.horizontal_overflow": true
+      },
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "viewport_width": 390,
+        "content_width": 390
+      },
+      "counterexample_expected_paths": {
+        "metrics.horizontal_overflow": false
+      },
+      "independent_reason": "Content width greater than viewport only; equality does not overflow."
+    },
+    "backlinks": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "target_url": "https://example.org/a",
+        "rows": [
+          {
+            "source_url": "https://links.example/a",
+            "target_url": "https://example.org/a",
+            "anchor": "Atlas",
+            "nofollow": true
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.backlinks": 1,
+        "metrics.nofollow_links": 1,
+        "metrics.follow_links": 0
+      },
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "target_url": "https://example.org/a",
+        "rows": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA",
+        "metrics.backlinks": null
+      },
+      "independent_reason": "One explicitly nofollow pair; empty import is not proof of globally zero backlinks."
+    },
+    "ctr_opportunities": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "parts",
+            "clicks": 2,
+            "impressions": 100,
+            "position": 10
+          }
+        ]
+      },
+      "expected_paths": {
+        "detail.opportunities.0.query": "parts"
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "parts",
+            "clicks": 3,
+            "impressions": 100,
+            "position": 10
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "detail.opportunities": []
+      },
+      "independent_reason": "CTR .02<.03 but .03 is excluded; average ranking lower bound4 included,20.001 excluded. Heuristic only."
+    },
+    "ranking_opportunities": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "parts",
+            "clicks": 2,
+            "impressions": 100,
+            "position": 4
+          }
+        ]
+      },
+      "expected_paths": {
+        "detail.opportunities.0.query": "parts"
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "parts",
+            "clicks": 3,
+            "impressions": 100,
+            "position": 20.001
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "detail.opportunities": []
+      },
+      "independent_reason": "CTR .02<.03 but .03 is excluded; average ranking lower bound4 included,20.001 excluded. Heuristic only."
+    },
+    "conversion_opportunities": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc": {
+          "clicks": 0,
+          "impressions": 0
+        },
+        "ga4": {
+          "sessions": 100,
+          "conversions": 0
+        }
+      },
+      "expected_paths": {
+        "metrics.ga4_sessions": 100,
+        "detail.flags.0.code": "NO_RECORDED_CONVERSIONS"
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc": {
+          "clicks": 0,
+          "impressions": 0
+        },
+        "ga4": {
+          "sessions": 99,
+          "conversions": 0
+        }
+      },
+      "counterexample_expected_paths": {
+        "detail.flags": []
+      },
+      "independent_reason": "Explicit100-session heuristic boundary; neither case proves tracking correctness or source attribution."
+    },
+    "decline_detection": {
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-02",
+            "value": 80
+          }
+        ]
+      },
+      "expected_paths": {
+        "detail.alerts.0.change_percent": -20
+      },
+      "counterexample_input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-02",
+            "value": 81
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "detail.alerts": []
+      },
+      "independent_reason": "20% decline included;19% excluded; no causal inference."
+    },
+    "growth_opportunities": {
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-02",
+            "value": 125
+          }
+        ],
+        "keywords": [
+          "parts",
+          "parts"
+        ]
+      },
+      "expected_paths": {
+        "detail.trend.percent_change": 25,
+        "detail.keyword_count": 1,
+        "detail.opportunity": "REVIEW_OBSERVED_GROWTH"
+      },
+      "counterexample_input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 0
+          },
+          {
+            "date": "2026-10-02",
+            "value": 10
+          }
+        ],
+        "keywords": []
+      },
+      "counterexample_expected_paths": {
+        "detail.trend.percent_change": null
+      },
+      "independent_reason": "125-100=25%; duplicate keywords count once; zero baseline has no percent change."
+    },
+    "action_plan": {
+      "input": {
+        "findings": [
+          {
+            "code": "LOW_ALT",
+            "severity": "low"
+          },
+          {
+            "code": "NOINDEX_META",
+            "severity": "critical"
+          }
+        ]
+      },
+      "expected_paths": {
+        "detail.actions.0.finding_code": "NOINDEX_META",
+        "detail.actions.0.priority": "P0"
+      },
+      "counterexample_input": {
+        "findings": [
+          {
+            "code": "LOW_ALT",
+            "severity": "low"
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "detail.actions.0.priority": "P3"
+      },
+      "independent_reason": "Critical sorts ahead of low independent of input order; low priorityP3."
+    },
+    "post_fix_impact": {
+      "input": {
+        "baseline": {
+          "gsc": {
+            "clicks": 0,
+            "impressions": 100
+          },
+          "ga4": {
+            "sessions": 20,
+            "conversions": 2
+          }
+        },
+        "gsc": {
+          "clicks": 5,
+          "impressions": 150
+        },
+        "ga4": {
+          "sessions": 10,
+          "conversions": 1
+        }
+      },
+      "expected_paths": {
+        "metrics.gsc.clicks.absolute_change": 5,
+        "metrics.gsc.clicks.percent_change": null,
+        "metrics.ga4.sessions.percent_change": -50,
+        "detail.attribution": "NOT_ESTABLISHED"
+      },
+      "counterexample_input": {
+        "baseline": {
+          "gsc": {
+            "clicks": 0,
+            "impressions": 100
+          },
+          "ga4": {
+            "sessions": 20,
+            "conversions": 2
+          }
+        },
+        "gsc": {
+          "clicks": 0,
+          "impressions": 100
+        },
+        "ga4": {
+          "sessions": 20,
+          "conversions": 2
+        }
+      },
+      "counterexample_expected_paths": {
+        "metrics.ga4.sessions.absolute_change": 0
+      },
+      "independent_reason": "5-0=5 with undefined percentage;10vs20=-50%; descriptive change is not causal impact."
+    },
+    "history": {
+      "input": {},
+      "expected_paths": {
+        "metrics.records": 1
+      },
+      "counterexample_input": {},
+      "counterexample_expected_paths": {
+        "metrics.records": 0
+      },
+      "independent_reason": "Authorized context slice of one record vs empty slice; no all-time count.",
+      "counterexample_context": {
+        "records": []
+      }
+    },
+    "monitoring": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "readings": {
+          "clicks": 19
+        },
+        "rules": [
+          {
+            "id": "c",
+            "metric": "clicks",
+            "operator": "lt",
+            "threshold": 20
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.alerts": 1
+      },
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "readings": {
+          "clicks": 20
+        },
+        "rules": [
+          {
+            "id": "c",
+            "metric": "clicks",
+            "operator": "lt",
+            "threshold": 20
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.alerts": 0
+      },
+      "independent_reason": "Strict less-than threshold; equality does not alert."
+    },
+    "reports": {
+      "input": {
+        "report_id": 1
+      },
+      "expected_paths": {
+        "metrics.exported_reports": 1
+      },
+      "counterexample_input": {},
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      },
+      "independent_reason": "One authorized saved report vs no supplied report identifier; PDF acceptance separately gated."
+    }
+  }
+}

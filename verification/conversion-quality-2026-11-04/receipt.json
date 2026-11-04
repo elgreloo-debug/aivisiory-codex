@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "date": "2026-11-04",
+  "analyzer_version": "service-workbench-20261104-quality",
+  "lint_pass": [
+    "src/Services/LocalAdditionalProcessors.php",
+    "src/ServiceWorkbench/Executor.php",
+    "tests/conversion_quality_20261104.php"
+  ],
+  "targeted_php_tests": [
+    "tests/conversion_quality_20261104.php",
+    "tests/conversion_boundaries_20261104.php",
+    "tests/test_conversion_metrics_v284.php",
+    "tests/consolidated_edge_v247.php",
+    "tests/test_service_pipeline_v422.php"
+  ],
+  "new_assertions": 336,
+  "pdf_text_locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "full_suite_rerun": false,
+  "external_calls": false,
+  "source_sha256": {
+    "src/Services/LocalAdditionalProcessors.php": "cfd6eb6612c27d0e317db4cf856f1e4c343a0a4e71c20727245fc6b86b68490c",
+    "src/ServiceWorkbench/Executor.php": "8c15af265afe47a45daeb17ae8886ff27fb375d3dd56c603f5ba2ca71adb3409",
+    "tests/conversion_quality_20261104.php": "5c78bc53900d81a7e99704f2cbb0b8d0b443a793a0b91bf74bebf3763dc4bd9a",
+    "tests/check_conversion_quality_pdfs.py": "e97aed7109857a1dab8538773f02b006058f21e312f5b503d0fee70925a0a9af"
+  },
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "not_independently_proven_factors": 271,
+  "remaining": [
+    "GSC/GA4 and CTR/ranking independent matrices",
+    "Database persistence and ACL for changed branch",
+    "Real browser checks",
+    "Visual PDF, reading order and PDF/UA",
+    "Remaining service and factor acceptance"
+  ]
+}

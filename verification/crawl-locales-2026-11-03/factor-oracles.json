@@ -1,0 +1,357 @@
+{
+    "checks": 195,
+    "bounded_factors": 58,
+    "fully_accepted": 0,
+    "coverage": "New independently authored HTML\/dataset\/HTTP observations; no full source or recommendation\/UI\/PDF\/recheck acceptance",
+    "factors": {
+        "A01": {
+            "sources": {
+                "HTTP_CAPTURE": "final_status"
+            },
+            "fully_accepted": false
+        },
+        "A03": {
+            "sources": {
+                "HTML_ONLY": "meta_noindex"
+            },
+            "fully_accepted": false
+        },
+        "A04": {
+            "sources": {
+                "HTTP_CAPTURE": "potential_restrictions"
+            },
+            "fully_accepted": false
+        },
+        "A07": {
+            "sources": {
+                "HTML_ONLY": "canonical_link_count, canonical_hrefs"
+            },
+            "fully_accepted": false
+        },
+        "A08": {
+            "sources": {
+                "HTTP_CAPTURE": "redirect_hops"
+            },
+            "fully_accepted": false
+        },
+        "A09": {
+            "sources": {
+                "HTTP_CAPTURE": "repeated_url_in_capture"
+            },
+            "fully_accepted": false
+        },
+        "A10": {
+            "sources": {
+                "HTML_ONLY": "declared_url_scheme"
+            },
+            "fully_accepted": false
+        },
+        "A11": {
+            "sources": {
+                "HTML_ONLY": "http_on_https_candidates"
+            },
+            "fully_accepted": false
+        },
+        "A12": {
+            "sources": {
+                "HTML_ONLY": "url_path, path_length"
+            },
+            "fully_accepted": false
+        },
+        "A13": {
+            "sources": {
+                "HTML_ONLY": "has_query, query_length"
+            },
+            "fully_accepted": false
+        },
+        "A23": {
+            "sources": {
+                "HTML_ONLY": "prev_count, next_count"
+            },
+            "fully_accepted": false
+        },
+        "A24": {
+            "sources": {
+                "HTML_ONLY": "json_ld_blocks, invalid_json_blocks"
+            },
+            "fully_accepted": false
+        },
+        "A26": {
+            "sources": {
+                "HTTP_CAPTURE": "error_response_count"
+            },
+            "fully_accepted": false
+        },
+        "A27": {
+            "sources": {
+                "HTML_ONLY": "supplied_page_internal_links, invalid_page_link_references, targets_fetched"
+            },
+            "fully_accepted": false
+        },
+        "A28": {
+            "sources": {
+                "HTML_ONLY": "automated_issue_count"
+            },
+            "fully_accepted": false
+        },
+        "A29": {
+            "sources": {
+                "HTML_ONLY": "mixed_content_candidates, http_form_actions_on_https, password_forms_not_post"
+            },
+            "fully_accepted": false
+        },
+        "B01": {
+            "sources": {
+                "HTML_ONLY": "title_count, empty_title_count"
+            },
+            "fully_accepted": false
+        },
+        "B02": {
+            "sources": {
+                "HTML_ONLY": "description_count, empty_description_count"
+            },
+            "fully_accepted": false
+        },
+        "B03": {
+            "sources": {
+                "HTML_ONLY": "h1_count, empty_h1_count"
+            },
+            "fully_accepted": false
+        },
+        "B04": {
+            "sources": {
+                "HTML_ONLY": "heading_level_jumps"
+            },
+            "fully_accepted": false
+        },
+        "B10": {
+            "sources": {
+                "HTML_ONLY": "visible_word_count_estimate"
+            },
+            "fully_accepted": false
+        },
+        "B14": {
+            "sources": {
+                "HTML_ONLY": "image_count, missing_alt_attribute"
+            },
+            "fully_accepted": false
+        },
+        "B15": {
+            "sources": {
+                "HTML_ONLY": "image_count, generic_or_opaque_filename_count"
+            },
+            "fully_accepted": false
+        },
+        "B16": {
+            "sources": {
+                "HTML_ONLY": "internal_links, unique_internal_targets, repeated_internal_links, internal_nofollow, empty_text_anchors, generic_anchors"
+            },
+            "fully_accepted": false
+        },
+        "B17": {
+            "sources": {
+                "HTML_ONLY": "external_links"
+            },
+            "fully_accepted": false
+        },
+        "B18": {
+            "sources": {
+                "HTML_ONLY": "paragraphs, lists, list_items, tables, emphasis_nodes, blockquote_nodes"
+            },
+            "fully_accepted": false
+        },
+        "B22": {
+            "sources": {
+                "HTML_ONLY": "sentences_with_4plus_words, average_sentence_words"
+            },
+            "fully_accepted": false
+        },
+        "C01": {
+            "sources": {
+                "USER_IMPORTED_DATA": "lcp_ms p75"
+            },
+            "fully_accepted": false
+        },
+        "C02": {
+            "sources": {
+                "USER_IMPORTED_DATA": "inp_ms p75"
+            },
+            "fully_accepted": false
+        },
+        "C03": {
+            "sources": {
+                "USER_IMPORTED_DATA": "cls p75"
+            },
+            "fully_accepted": false
+        },
+        "C04": {
+            "sources": {
+                "USER_IMPORTED_DATA": "ttfb_ms p75",
+                "HTTP_CAPTURE": "captured_ttfb_ms"
+            },
+            "fully_accepted": false
+        },
+        "C05": {
+            "sources": {
+                "USER_IMPORTED_DATA": "fcp_ms p75"
+            },
+            "fully_accepted": false
+        },
+        "C06": {
+            "sources": {
+                "USER_IMPORTED_DATA": "lighthouse_performance"
+            },
+            "fully_accepted": false
+        },
+        "C07": {
+            "sources": {
+                "HTML_ONLY": "synchronous_head_scripts, head_stylesheet_references"
+            },
+            "fully_accepted": false
+        },
+        "C08": {
+            "sources": {
+                "HTML_ONLY": "stylesheet_references, inline_style_blocks"
+            },
+            "fully_accepted": false
+        },
+        "C09": {
+            "sources": {
+                "HTML_ONLY": "external_script_references, inline_script_blocks"
+            },
+            "fully_accepted": false
+        },
+        "C11": {
+            "sources": {
+                "HTML_ONLY": "bmp_or_tiff_references, webp_src_references, avif_src_references"
+            },
+            "fully_accepted": false
+        },
+        "C12": {
+            "sources": {
+                "HTML_ONLY": "image_count, lazy_loading_attribute_count"
+            },
+            "fully_accepted": false
+        },
+        "C16": {
+            "sources": {
+                "HTML_ONLY": "supplied_html_bytes"
+            },
+            "fully_accepted": false
+        },
+        "C19": {
+            "sources": {
+                "HTML_ONLY": "third_party_script_references"
+            },
+            "fully_accepted": false
+        },
+        "C20": {
+            "sources": {
+                "HTML_ONLY": "selected_resource_url_references_in_markup"
+            },
+            "fully_accepted": false
+        },
+        "C22": {
+            "sources": {
+                "HTTP_CAPTURE": "captured_response_duration_ms"
+            },
+            "fully_accepted": false
+        },
+        "D05": {
+            "sources": {
+                "HTML_ONLY": "declared_author_count"
+            },
+            "fully_accepted": false
+        },
+        "E01": {
+            "sources": {
+                "HTML_ONLY": "internal_links, unique_internal_targets, internal_nofollow, empty_internal_anchors, generic_internal_anchors"
+            },
+            "fully_accepted": false
+        },
+        "G27": {
+            "sources": {
+                "HTML_ONLY": "automated_issue_count"
+            },
+            "fully_accepted": false
+        },
+        "H16": {
+            "sources": {
+                "HTML_ONLY": "automated_issue_count"
+            },
+            "fully_accepted": false
+        },
+        "I01": {
+            "sources": {
+                "HTML_ONLY": "viewport_meta_declarations"
+            },
+            "fully_accepted": false
+        },
+        "I05": {
+            "sources": {
+                "HTML_ONLY": "automated_issue_count"
+            },
+            "fully_accepted": false
+        },
+        "K01": {
+            "sources": {
+                "USER_IMPORTED_DATA": "impressions"
+            },
+            "fully_accepted": false
+        },
+        "K02": {
+            "sources": {
+                "USER_IMPORTED_DATA": "clicks"
+            },
+            "fully_accepted": false
+        },
+        "K03": {
+            "sources": {
+                "USER_IMPORTED_DATA": "ctr"
+            },
+            "fully_accepted": false
+        },
+        "K04": {
+            "sources": {
+                "USER_IMPORTED_DATA": "position"
+            },
+            "fully_accepted": false
+        },
+        "K05": {
+            "sources": {
+                "USER_IMPORTED_DATA": "group by query"
+            },
+            "fully_accepted": false
+        },
+        "K06": {
+            "sources": {
+                "USER_IMPORTED_DATA": "group by url"
+            },
+            "fully_accepted": false
+        },
+        "K07": {
+            "sources": {
+                "USER_IMPORTED_DATA": "group by device"
+            },
+            "fully_accepted": false
+        },
+        "K08": {
+            "sources": {
+                "USER_IMPORTED_DATA": "group by country"
+            },
+            "fully_accepted": false
+        },
+        "N11": {
+            "sources": {
+                "HTML_ONLY": "html_lang, hreflang_declarations"
+            },
+            "fully_accepted": false
+        },
+        "N15": {
+            "sources": {
+                "HTML_ONLY": "canonical_declarations, hreflang_declarations, declaration_issues"
+            },
+            "fully_accepted": false
+        }
+    }
+}

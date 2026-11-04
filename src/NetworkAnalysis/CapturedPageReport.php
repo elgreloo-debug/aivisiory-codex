@@ -31,7 +31,7 @@ final class CapturedPageReport {
   }
   $crawl['redirects']=['observed_at'=>$http['observed_at'],'hops'=>$capture['page']['hops']];
   $diag=DiagnosticReport::build($html,$final,$project,$lang,$http,$crawl,$requested);
-  $version=$source==='NETWORK_HTTP'?'network-diagnostics-v274':'controlled-diagnostics-v274';
+  $version=$source==='NETWORK_HTTP'?DiagnosticReport::NETWORK_VERSION:DiagnosticReport::CONTROLLED_VERSION;
   $diag['version']=$version;$diag['source']=$source;$diag['captured_at']=$http['observed_at'];
   $diag['capture_notes']=$notes;$diag['html_state']=$html!==null?'FETCHED_STATIC_HTML':'NOT_ANALYZED';
   foreach($diag['checks'] as &$check)$check['source']=$source;unset($check);

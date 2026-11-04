@@ -1,0 +1,4 @@
+{
+    "checks": 16,
+    "scope": "Local atomic archive\/restore audit, replay, cursor and role\/scope isolation; not complete deletion\/retention acceptance"
+}

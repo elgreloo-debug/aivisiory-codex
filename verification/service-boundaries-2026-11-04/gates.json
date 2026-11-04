@@ -1,0 +1,62 @@
+[
+  {
+    "check": "targeted PHP lint",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 0,
+    "seconds": 22.142
+  },
+  {
+    "command": [
+      "php",
+      "tests/backlinks_acceptance_matrix.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.707
+  },
+  {
+    "command": [
+      "php",
+      "tests/numeric_service_boundaries.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.584
+  },
+  {
+    "command": [
+      "php",
+      "tests/feature_service_contracts.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.032
+  },
+  {
+    "command": [
+      "php",
+      "tests/csv_data_key_boundaries.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.034
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/service_boundaries_persistence.php"
+    ],
+    "exit_code": 0,
+    "seconds": 1.905
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/paid_workflow_v516.php"
+    ],
+    "exit_code": 0,
+    "seconds": 6.398
+  }
+]

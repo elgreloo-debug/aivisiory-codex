@@ -1,0 +1,1 @@
+{"findings": [{"code": "LOW_FIRST", "severity": "low"}, {"code": "CRITICAL", "severity": "critical"}, {"code": "HIGH_FIRST", "severity": "high"}, {"code": "HIGH_SECOND", "severity": "high"}]}

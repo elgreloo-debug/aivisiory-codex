@@ -1,0 +1,167 @@
+{
+  "scope": "27 focused supplied-data PDF value/bounds checks; not full visual/PDF-UA acceptance",
+  "results": [
+    {
+      "file": "empty_rows-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 1
+    },
+    {
+      "file": "empty_rows-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 1
+    },
+    {
+      "file": "empty_rows-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 1
+    },
+    {
+      "file": "fractional_overflow-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "fractional_overflow-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "fractional_overflow-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "lab_half-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 3
+    },
+    {
+      "file": "lab_half-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 3
+    },
+    {
+      "file": "lab_half-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 3
+    },
+    {
+      "file": "lcp_ms_needs_improvement-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 3
+    },
+    {
+      "file": "lcp_ms_needs_improvement-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 3
+    },
+    {
+      "file": "lcp_ms_needs_improvement-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 3
+    },
+    {
+      "file": "missing_anchor-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "missing_anchor-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "missing_anchor-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "mixed_anchors-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "mixed_anchors-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "mixed_anchors-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "mixed_relations-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "mixed_relations-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "mixed_relations-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "rank_same_url_twice-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 1
+    },
+    {
+      "file": "rank_same_url_twice-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 1
+    },
+    {
+      "file": "rank_same_url_twice-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 1
+    },
+    {
+      "file": "unicode_whitespace_anchor-en.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "unicode_whitespace_anchor-ru.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "unicode_whitespace_anchor-uk.pdf",
+      "independent_values": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    }
+  ]
+}

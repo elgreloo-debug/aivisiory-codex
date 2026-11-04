@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/ServiceWorkbench/ReportComparison.php"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/ServiceWorkbench/View.php"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/ServiceWorkbench/Pdf.php"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "tests/comparison_top_level_reasons.php"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 0
+  }
+]

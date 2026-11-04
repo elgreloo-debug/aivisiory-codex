@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "scope": "Real local Chromium file imports; original Google wrappers reach canonical PHP normalization",
+  "browser_checks": 252,
+  "previous_profile_regression_checks": 366,
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "viewport_widths": [
+    390,
+    1280
+  ],
+  "first_run_note": "Initial test incorrectly expected an internal native error code; public API correctly returns INVALID_REQUEST. First report retained; expectation corrected without changing API.",
+  "sha256": {
+    "public/assets/js/service-workbench.js": "d482a57420581ab73f84c4f9c77045f710756cc91735d61faa46a5f54f027226",
+    "tests/browser_analytics_imports.py": "bf4f1e70a3e2eb33265dfca4acd9e71dc6322a8bdf5fd2e75083edc06bd4c866",
+    "scripts/verify_browser_profile_regression_20261104.py": "b75bbc5a99c21ef1c52da94e8b3817f50002267417a2f319f2f85acbec22ee0e"
+  },
+  "real_provider_calls": false,
+  "full_suite_rerun": false,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271
+}

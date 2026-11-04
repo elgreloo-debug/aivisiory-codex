@@ -1,0 +1,58 @@
+{
+  "completed": true,
+  "scope": "Chromium real JSON uploads and persistence,series/action/post-fix,3 locales,390/1280 widths; no real sources",
+  "checks": [
+    {
+      "name": "postfix_fractional ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.ga4.conversions.absolute_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.ga4.conversions.percent_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.gsc.clicks.percent_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected detail.attribution ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected /metric_provenance/ga4.conversions.before/period/start ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional provenance starts new line ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional responsive 1280 ru",
+      "status": "PASS"
+    }
+  ]
+}

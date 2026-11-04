@@ -14,6 +14,6 @@ try{
  ok523(ProjectRepository::listForUser($db,$tenant,$owner)===[],'archived hidden from owner list');ok523(ProjectRepository::listForUser($db,$tenant,$member)===[],'archived hidden from member list');ProjectLifecycle::restore($db,$tenant,$owner,$project);ok523(count(ProjectRepository::listForUser($db,$tenant,$owner))===1,'owner restored project');
  echo "PASS $checks project lifecycle checks\n";
 }finally{if(isset($tenant)){
- $db->prepare('DELETE FROM project_memberships WHERE tenant_id=?')->execute([$tenant]);$db->prepare('DELETE FROM projects WHERE tenant_id=?')->execute([$tenant]);$db->prepare('DELETE FROM tenant_memberships WHERE tenant_id=?')->execute([$tenant]);
+ $db->prepare('DELETE FROM project_lifecycle_events WHERE tenant_id=?')->execute([$tenant]);$db->prepare('DELETE FROM project_memberships WHERE tenant_id=?')->execute([$tenant]);$db->prepare('DELETE FROM projects WHERE tenant_id=?')->execute([$tenant]);$db->prepare('DELETE FROM tenant_memberships WHERE tenant_id=?')->execute([$tenant]);
  if(isset($owner,$member))$db->prepare('DELETE FROM users WHERE id IN (?,?)')->execute([$owner,$member]);$db->prepare('DELETE FROM tenants WHERE id=?')->execute([$tenant]);
 }}

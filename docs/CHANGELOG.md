@@ -58,3 +58,16 @@ Operator search/pagination, filtered per-operation audit, read-only terminal UI;
 
 - Migration 049 применена к disposable local MySQL. Интеграционный тест подтверждает запрет member, архивацию owner, audit-поля и исключение проекта из списков owner/member; fixture teardown также проверен.
 
+
+# Причины несопоставимости — 3 ноября 2026
+
+HTML, динамический workbench и PDF показывают EN/RU/UA объяснения четырёх верхнеуровневых отказов от сравнения: project scope, identity mismatch, missing provenance, no comparable metrics. Проверяются реальные ветки compare, текст PDF и неизменность исходных отчётов. См. COMPARISON_REASONS_2026_11_03_RU.md и verification/comparison-reasons-2026-11-03.
+
+# Большие native JSON, факторные oracles, lifecycle audit и tagged PDF — 3 ноября 2026
+
+- Потоковые supplied GSC/GA4 JSON >16MiB, в том числе metadata после rows.
+-195 новых независимых assertions для58 частичных факторов; certification не повышена.
+- Migration050: atomic archive/restore audit, idempotent transitions, localized owner/admin cursor history.
+- ServiceWorkbench tagged PDF structure с устойчивыми абзацами;109 PDFs/237pages проверены независимыми parser/geometry tools, без PDF/UA certification.
+- Signed GA4 net revenue и точные fractional key events до6 decimals, persistence/replay/export и overflow rollback.
+- См. LOCAL_DEVELOPMENT_2026_11_03_RU.md;44 migrations, production NO-GO.

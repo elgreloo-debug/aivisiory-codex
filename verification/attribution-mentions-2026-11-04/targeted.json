@@ -1,0 +1,29 @@
+{
+    "status": "PASS",
+    "assertions": 227,
+    "cases": {
+        "first_touch": "PASS",
+        "last_touch": "PASS",
+        "linear": "PASS",
+        "null_currency": "PASS",
+        "mixed_currency": "PASS",
+        "negative_money": "PASS",
+        "fractional_money": "PASS",
+        "outside_period": "PASS",
+        "no_touches": "PASS",
+        "duplicate_order": "PASS",
+        "future_touch": "PASS",
+        "duplicate_touch": "PASS",
+        "ai_literal": "PASS",
+        "ai_substring": "PASS",
+        "ai_underscore": "PASS",
+        "ai_combining_after": "PASS",
+        "ai_combining_before": "PASS",
+        "ai_cyrillic": "PASS",
+        "ai_literal_symbols": "PASS",
+        "ai_duplicate": "PASS",
+        "ai_invalid_citations": "PASS",
+        "ai_invalid_time": "PASS"
+    },
+    "full_acceptance": false
+}

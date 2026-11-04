@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "version": "service-workbench-20261104-monitor",
+  "scope": "Supplied monitoring snapshots only; not automated remote monitoring/SMTP delivery",
+  "fixture_cases": 15,
+  "assertions": 225,
+  "mysql_assertions": 56,
+  "browser_assertions": 108,
+  "pdf_text_files": 9,
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "existing_tests_pass": [
+    "test_monitoring_evaluation_v332.php",
+    "test_monitoring_transitions_v336.php",
+    "test_monitoring_timeline_v337.php",
+    "test_service_pipeline_v422.php (35 positive/negative/oversize)"
+  ],
+  "full_suite_rerun": false,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271,
+  "sha256": {
+    "src/ServiceWorkbench/Analyses.php": "aef32bfd84cf079b73d4301f2982168586004190951ec9c1e6e0ad99d06a2e3b",
+    "src/ServiceWorkbench/Executor.php": "ca04835d97a550d4bbd028e5547587f32300f44b961487d360d6dffc2ce4254b",
+    "src/ServiceWorkbench/MetricText.php": "fdf31c7e059fcde54050175f42fb990f99b8a8473e86f80a087572ac65ae5eb5",
+    "tests/fixtures/monitoring_acceptance_20261104/cases.json": "a67e4b6a588d3c52215102b6dfd8088cf4a169c57fe354dd2e52725f08f05858",
+    "tests/monitoring_acceptance_20261104.php": "a6095a60715e43b0f3983ba255a58f2d941886e5941b689d0a41e4464cb6ddce",
+    "tests/integration/monitoring_acceptance_persistence.php": "714f545634849acaf1417c2850d1127e56120d79b325ef4b52cf1923b6837b96",
+    "tests/browser_monitoring_acceptance.py": "14280832a88364d492455cf615ae16d179014c505c2763a40da210904068387e",
+    "tests/check_monitoring_pdfs.py": "2c454f1ebb4faacb186e36a877c33aaad3a4583f65935a91c2779ce658579fb7"
+  },
+  "open": [
+    "Scheduled collection and actual delivery",
+    "Long-duration and timeout limits",
+    "Visual PDF,screen-reader and PDF-UA",
+    "Full monitoring acceptance"
+  ]
+}

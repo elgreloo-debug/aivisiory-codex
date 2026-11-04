@@ -1,0 +1,10 @@
+{
+    "checks": 97,
+    "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+    ],
+    "fully_accepted": 0,
+    "scope": "Independent supplied robots\/sitemap fixtures and localized workbench\/PDF; no actual crawl\/index certification"
+}

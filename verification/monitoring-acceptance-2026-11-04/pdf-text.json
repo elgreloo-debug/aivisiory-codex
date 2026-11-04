@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "triggered-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "triggered-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "triggered-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "partial-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "partial-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "partial-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "no_readings-en.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "no_readings-ru.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "no_readings-uk.pdf",
+      "pages": 1,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Localized counts and no-data limitations; not visual/PDF-UA certification"
+}

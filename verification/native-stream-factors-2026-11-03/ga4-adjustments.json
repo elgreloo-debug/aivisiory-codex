@@ -1,0 +1,4 @@
+{
+    "checks": 17,
+    "scope": "Supplied GA4 signed net revenue and exact attributed event counts, persistence\/replay\/export, bounded aggregate errors; no PSP refunds or causal attribution certification"
+}

@@ -1,0 +1,8 @@
+{
+    "checks": 107,
+    "source_bytes": 19358036,
+    "rows": 19000,
+    "chunks": 98,
+    "source": "USER_IMPORTED",
+    "scope": "Real large file through JS reader batches, PHP\/MySQL persistence, replay and PDF generation; not live API or visual acceptance"
+}

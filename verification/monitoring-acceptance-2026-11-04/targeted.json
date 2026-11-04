@@ -1,0 +1,22 @@
+{
+    "status": "PASS",
+    "assertions": 225,
+    "cases": {
+        "triggered": "PASS",
+        "equal_no_alert": "PASS",
+        "explicit_zero": "PASS",
+        "partial": "PASS",
+        "no_readings": "PASS",
+        "normalized_reading": "PASS",
+        "duplicate_reading": "PASS",
+        "numeric_string": "PASS",
+        "boolean": "PASS",
+        "negative": "PASS",
+        "duplicate_rule": "PASS",
+        "invalid_operator": "PASS",
+        "negative_threshold": "PASS",
+        "hundred_rules": "PASS",
+        "rule_limit": "PASS"
+    },
+    "full_acceptance": false
+}

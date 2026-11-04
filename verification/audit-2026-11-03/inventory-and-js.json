@@ -1,0 +1,223 @@
+{
+  "scope": "Current local bounded source/runtime audit; no full certification",
+  "services": 35,
+  "factors": 349,
+  "unique_service_ids": 35,
+  "unique_factor_ids": 349,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "factor_bounded_oracle_categories": {
+    "BOUNDED_HTTP_ORACLE": 7,
+    "NO_INDEPENDENT_ORACLE_ADDED": 291,
+    "INHERITED_BOUNDED_ORACLE": 51
+  },
+  "migrations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "migration_inventory_matches_001_032_039_049": true,
+  "immutable_hashes": {
+    "PAGE_ANALYSIS_REQUIREMENTS_SOURCE.txt": {
+      "sha256": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+      "expected": "e4b9b25fc3a2ded36ef3e25797e67e46241d4ce96253c232c0343f7d34e858dc",
+      "matches": true
+    },
+    "FINAL_MASTER_PROMPT_2026-10-28_SOURCE.txt": {
+      "sha256": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84",
+      "expected": "5f800dd24c1ce2dfc79816c3c8fb6d33082167131515fb9d1b6a3e078a9f0b84",
+      "matches": true
+    },
+    "design/AIVisiory_PUBLIC_SITE_DESIGN_PROTOTYPE_v8_13.html": {
+      "sha256": "d97a0fb800e9ce5e420336880fe277a5dc29b962be21c706c9150b9aec230baf",
+      "expected": "d97a0fb800e9ce5e420336880fe277a5dc29b962be21c706c9150b9aec230baf",
+      "matches": true
+    }
+  },
+  "js_syntax": [
+    {
+      "path": "public/assets/js/ai-demo.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/analysis-workspace.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/approved-home.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/batch-import-reader.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/batch-imports.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/blog-more.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/google-dashboard.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/growth-actions.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/growth-opportunities.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/job-history.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/monitoring.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/network-history.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/offline-billing.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/offline-job-status.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/operator-refunds.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/page-set.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/project-comparison.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/project-lifecycle.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/seo-preview.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/server-tables.js",
+      "exit_code": 0,
+      "error": ""
+    },
+    {
+      "path": "public/assets/js/service-workbench.js",
+      "exit_code": 0,
+      "error": ""
+    }
+  ],
+  "js_tests": [
+    {
+      "command": [
+        "node",
+        "tests/batch_import_reader_v519.js"
+      ],
+      "exit_code": 0,
+      "output": "PASS CSV/JSON chunking,quoted multiline,UTF8 byte boundaries,metadata and malformed records\n",
+      "seconds": 0.07
+    },
+    {
+      "command": [
+        "node",
+        "tests/native_batch_reader_v520.js"
+      ],
+      "exit_code": 0,
+      "output": "PASS native metadata,1201row chunking,global counts,manifest rejection and escaped-URL byte budget\n",
+      "seconds": 0.102
+    },
+    {
+      "command": [
+        "node",
+        "tests/streaming_canonical_json.js"
+      ],
+      "exit_code": 0,
+      "output": "PASS >16MiB stream, no whole-file read, 1201 exact rows, replay, bounded batches, metadata, malformed tail before upload, duplicates, empty, row/token limits, UTF8\n",
+      "seconds": 9.641
+    },
+    {
+      "command": [
+        "node",
+        "tests/project_lifecycle_confirmation.js"
+      ],
+      "exit_code": 0,
+      "output": "PASS cancel, confirm and unrelated forms\n",
+      "seconds": 0.042
+    }
+  ],
+  "production": "NO-GO"
+}

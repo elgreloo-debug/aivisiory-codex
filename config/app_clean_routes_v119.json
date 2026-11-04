@@ -446,6 +446,41 @@
       "path": "/batch-imports",
       "script": "public/batch_imports.php",
       "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-archive",
+      "script": "public/project_archive.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-archives",
+      "script": "public/project_archives.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-restore",
+      "script": "public/project_restore.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-history",
+      "script": "public/project_history.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/project-delete",
+      "script": "public/project_delete.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/account-delete",
+      "script": "public/account_delete.php",
+      "zone": "customer_or_api"
+    },
+    {
+      "path": "/admin/data-holds",
+      "script": "public/platform-admin/data_holds.php",
+      "zone": "platform_owner"
     }
   ]
 }

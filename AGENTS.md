@@ -1,3 +1,53 @@
+# Постоянные правила работы Codex и экономии лимита
+
+Добавлено по указанию владельца 4 ноября 2026 года. Эти правила применяются вместе с действующими ограничениями проекта ниже. Более новые явные указания пользователя определяют текущий объём работы.
+
+## Автономность и расход контекста
+
+1. Работай автономно и доводи поставленную задачу до логического завершения в пределах разрешённого объёма. Если есть реальный блокер, точно укажи его; не объявляй незавершённую работу готовой.
+2. Минимизируй расход контекста, ненужные действия и повторные запросы. Объединяй независимые чтения и проверки; выводи только нужные фрагменты и краткие результаты.
+3. Анализируй только файлы, относящиеся к текущей задаче, её зависимостям и затронутым контрактам. Начинай с известных путей и адресного поиска через `rg`.
+4. Не сканируй весь проект повторно без объективной необходимости. Сужай поиск каталогом, именем файла и типом; не перечитывай архивы и исторические отчёты целиком.
+5. Используй доступные актуальные результаты предыдущих проверок. Сопоставляй их с изменёнными файлами, версиями методик, схемой и окружением; не выдавай старый результат за новый прогон.
+6. Сначала запускай целевые тесты. Расширяй проверку при изменении общего контракта, схемы, безопасности, расчётов или при выявленной регрессии; полный набор запускай при необходимости.
+7. Не повторяй одинаковые тесты без изменений в затрагиваемом коде, фикстурах, окружении или иных новых оснований. Исправление текста в одном месте не требует повторного полного прогона несвязанных модулей.
+8. Самостоятельно находи и исправляй ошибки. Не запрашивай подтверждение для обычных разрешённых технических действий; сохраняй существующие ограничения для реальных интеграций, денег, production и пользовательских данных.
+9. Не выполняй рефакторинг, обновление зависимостей, форматирование или другие изменения вне задачи. Не откатывай чужие и ранее выполненные изменения.
+10. Если подход не работает, изучи конкретную ошибку и пересмотри причину. Не повторяй тот же вызов или полный прогон в надежде на другой результат; после исправления сначала проверь упавший сценарий.
+11. Сохраняй безопасность, стабильность и качество. Не экономь за счёт отключения защит, ослабления тестов, подгонки ожидаемых результатов или неподтверждённых заявлений о готовности.
+12. Предоставляй краткий итог: что изменено, чем проверено и какие существенные ограничения остались. Не дублируй логи, длинную хронологию и уже известные сведения.
+
+## Технические инструкции для AIVisiory
+
+- **Стек:** PHP 8.x, PDO и MySQL, Apache, Bootstrap 5.3, обычный JavaScript и CSS. Не заменяй MySQL на MariaDB и не вводи Composer, Node или фреймворк как зависимость продукта. Python и Node используются существующими средствами разработки и тестирования.
+- **Навигация:** `src/` — PHP-логика; `public/` — HTTP-страницы, API и клиентские ресурсы; `config/` — JSON-контракты и реестры; `sql/` — миграции; `resources/` — ресурсы, в том числе шрифты PDF; `infra/` — локальное окружение; `scripts/` — команды разработки и проверки. Открывай только относящиеся к задаче разделы.
+- **PHP-проверки:** тесты в корне `tests/` — исполняемые PHP-сценарии; не предполагай наличие PHPUnit. Для изменения PHP начни с `php -l` конкретных файлов и соответствующего `php tests/<сценарий>.php`. Общий запуск — `python3 scripts/run_php_unit_with_environment_report.py`; он нужен для обоснованной регрессии, а не для каждого изменения.
+- **JavaScript и Python:** для изменённого JavaScript применяй `node --check` и подходящий существующий `.js`/`.cjs` тест. Python-сценарии в `scripts/` и `tests/` управляют проверками, HTTP и браузером; выбирай конкретный сценарий. Не устанавливай npm/pip-пакеты ради задачи, если нужное средство уже есть в окружении.
+- **Окружение:** при отсутствии подходящего PHP/MySQL на хосте используй имеющиеся образы и `infra/compose.cloud.yml`. Не пересобирай образы и не запускай дополнительные контейнеры без необходимости. Сохраняй существующий тестовый том БД и приватную конфигурацию `.local/`.
+- **Интеграционные проверки:** `tests/integration/` содержит MySQL/HTTP-сценарии, `tests/fixtures/` — входы и независимые ожидаемые результаты, `tests/support/` — вспомогательные средства. Тесты с изменением данных разрешены только в явно обозначенной disposable БД `aivisiory_integration_test` с предусмотренными флагами безопасности; очищай только собственные временные записи.
+- **Браузер и PDF:** запускай существующий профильный Chromium-сценарий только при затронутом интерфейсе или клиентском поведении. Для изменения PDF проверяй затронутые образцы и локали существующими pypdf/Poppler-сценариями; общий экспорт всех сервисов нужен при обоснованном изменении общего шаблона. Различай синтаксис, структуру, извлечение текста, визуальную проверку и PDF/UA.
+- **Схема и контракты:** не меняй применённые миграции и их контрольные суммы, не заполняй исторический пропуск 033–038. Изменения алгоритмов сопровождай подходящей версией методики и адресной проверкой сравнения старых/новых отчётов; сохранённые результаты не переписывай.
+- **Безопасность и локали:** сохраняй транзакции, подготовленные SQL-запросы, CSRF, проверку прав и изоляцию проектов. Сохраняй UTF-8 и EN/RU/UA; учитывай существующий внутренний код `uk` и алиас `ua`. Не выводи секреты, токены и содержимое приватных env-файлов.
+- **Доказательства:** перед повторным запуском посмотри относящиеся к задаче результаты в `verification/` или `audit/`. Используй новый каталог вывода либо штатную обёртку сохранения исторических артефактов; проверяй, что сценарий действительно уважает параметр каталога. Фиксируй команду, область проверки, результат и основание повторного запуска, не копируя большие логи в чат.
+- **Документация:** если задача ограничена документацией или этим файлом, не запускай тестирование приложения, контейнеры, миграции и сборку архивов без отдельной необходимости. Для изменения `AGENTS.md` достаточно проверить внесённый текст и сохранность прежних правил.
+
+## Актуальный рабочий контекст
+
+Состояние: `docs/CURRENT_STATUS_RU.md`. Очередь: `docs/EXECUTION_QUEUE_RU.md`. Снимок контроля: `verification/acceptance-control-2026-11-04-r8/ledger.json`. Последний этап: `docs/DELIVERY_R8_2026_11_04_RU.md`, receipts `verification/monitoring-acceptance-2026-11-04/`. Далее оставшиеся полные локальные критерии сервисов, PDF/доступность/нагрузки и факторные спецификации. Workbench: `service-workbench-20261104-monitor`. Приёмка 0/35 и 0/349; ограниченные доказательства 78/349. Внешние проверки отдельно. Снимки реестра не перезаписывать: генерировать с новым --out. Предыдущие результаты связаны из CURRENT_STATUS; не перечитывай весь handoff.
+
+## Сохранённые действующие ограничения и история передачи
+
+Ниже исходные правила сохранены без изменений. Исторические версии, счётчики и длинные списки документов не являются основанием повторно читать весь проект или запускать все проверки. Для текущей задачи выбирай относящиеся к ней инструкции и актуальные доказательства; постоянные ограничения безопасности и архитектуры сохраняются.
+
+Latest continuation: docs/CRAWL_LOCALES_ACCEPTANCE_2026_11_03_RU.md. Bounded independent factor proofs:78/349;271 not proven. Full acceptance0/35 and0/349, NO-GO. Crawl A05/A06/A32 bind supplied file hashes; robots429 stays unavailable. Imported-factor display dictionary covers35 source-specific contexts only; never apply imported width semantics to HTML I01. Workbench version service-workbench-20261103-crawl. Evidence:verification/crawl-locales-2026-11-03.
+Latest semantic increment: docs/SEMANTIC_ACCEPTANCE_2026_11_03_RU.md. Current proof:35 bounded service contracts,75 unique bounded factors (58+17),274 without independent calculation proof. Full acceptance still0/35 and0/349. Workbench version service-workbench-20261103-factors. New evidence:verification/semantic-acceptance-2026-11-03. Never count unknown-source safety tests as implementations.
+Latest offline continuation: docs/OFFLINE_LIFECYCLE_2026_11_03_RU.md. Current migrations:45 (001–032,039–051). Privacy tests use disposable records only; never delete user source/data. No real integrations. Previous continuation notes below are historical.
+Latest continuation: docs/LOCAL_DEVELOPMENT_2026_11_03_RU.md. Current migrations:44 (001–032,039–050). Read verification/native-stream-factors-2026-11-03 and verification/tagged-pdf-2026-11-03. Native/canonical JSON >16MiB streams within64MiB/50k rows/32MiB normalized caps. Audit events persist atomically with archive/restore, no-op replays do not add events. GA4 net revenue is signed integer minor units; attributed events allow max6 decimals with exact addition/precision rejection; session conversion counts remain integers. Tagged ServiceWorkbench PDFs are not PDF/UA-certified. Full acceptance remains0/35 and0/349, production NO-GO. Earlier43-migration notes below are historical snapshots.
+
+Latest local increment: docs/COMPARISON_REASONS_2026_11_03_RU.md; top-level comparison explanations in HTML/JS/PDF, with immutable persisted reports. Evidence under verification/comparison-reasons-2026-11-03. The 417-suite count in the previous full audit is a historical snapshot; use the latest increment report for current regression.
+
+Current audit (2026-11-03): read docs/FULL_AUDIT_2026_11_03_RU.md and docs/USER_WORK_PLAN_RU.md first. Current schema has 43 migrations (001–032,039–049). Evidence: verification/audit-2026-11-03; 417 root suites PASS does not certify 35 services or 349 factors. Historical v520 notes below remain historical.
+
 # Current handoff — v520
 
 Latest v520 implementation notes supersede historical v515–519 notes below. Start with docs/AUDIT_v520_RU.md.
@@ -27,3 +77,7 @@ Current v519: read docs/AUDIT_v519_RU.md and OPERATIONS_v519_RU.md. Migration048
 Current v520: docs/AUDIT_v520_RU.md and OPERATIONS_v520_RU.md. NativeBatchImport accepts contextual Google envelopes, not live verified API data. Bind immutable header+expected file rows; global rowCount must not be compared to individual chunks. Preserve JSON object-key-order-independent equality with strict scalar/list semantics. Source loss/sampling/threshold flags must remain conservative. New reader profile200k; legacy v519 without profile400k for replay. Workbench/batch versionsv520; old reports remain read-only/comparison guarded. No new migrations;42 total.415root/70HTTP/51import/246browser evidence remains bounded.
 
 Current v521: docs/AUDIT_v521_RU.md. A completed supplied aggregate report may be deleted only by its current owner in the same project through BatchImport::deleteCompleted; ordinary reports and alerts are protected. Trusted CLI purge_import_metadata.php only purges CANCELLED/EXPIRED import metadata after retention; it never deletes completed reports and is not installed as cron. 9 disposable integration checks and v520 final static/integration gate PASS. Client production remains NO-GO.
+
+User-directed continuation (2026-11-03): read docs/USER_WORK_PLAN_RU.md for the complete 14-part scope and docs/STREAMING_JSON_INCREMENT_RU.md for the bounded canonical streaming change. Do not infer a release version from this increment. The user referenced AIVisiory_current_v523.zip, but that archive was absent from the attached filesystem when checked; do not claim to have integrated or validated it. Existing v523-named files are not proof of archive equality. Full acceptance remains 0/35 and 0/349.
+
+V523 recovery update: docs/V523_ARCHIVE_RECOVERY_RU.md records reconstruction of /workspace/deliverables/AIVisiory_current_v523.zip from committed source 7b39097. It is not the retrieved original; byte identity to the previous conversation artifact is unverified. Current working-tree edits were preserved, not included in the recovered archive.

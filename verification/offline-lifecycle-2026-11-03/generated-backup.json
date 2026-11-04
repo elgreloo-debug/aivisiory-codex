@@ -1,0 +1,4 @@
+{
+    "checks": 13,
+    "scope": "Encrypted local fresh-schema restore of STORED\/VIRTUAL and DEFAULT_GENERATED columns, real legal-hold states and uniqueness; no offsite\/PITR\/failover acceptance"
+}

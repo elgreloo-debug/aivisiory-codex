@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "scope": "Independent lexical graph/set expectations and localized summaries for four supplied keyword/gap services",
+  "assertions": 106,
+  "mysql_assertions": 70,
+  "mysql_cases": 4,
+  "pdf_text_files": 12,
+  "existing_tests_pass": [
+    "keyword_cluster_v283.php",
+    "keyword_recommendations_v513.php",
+    "content_gap_evidence_v292.php",
+    "test_service_pipeline_v422.php (35 positive/negative/oversize)"
+  ],
+  "sha256": {
+    "src/ServiceWorkbench/MetricText.php": "bc73506df24edf3cf3ca3b547f7e2c974415c17b68522f37de13c9ec3b1efc95",
+    "tests/keyword_gap_acceptance_20261104.php": "c3aae937385a61b4d6cec862c3ac613b9595741f07bf23e0e69159d27fb2d266",
+    "tests/integration/keyword_gap_persistence.php": "b36cbfb240774fce46df837e9646ed1ae5ac4d3319d36b980e3f720d0c8c5a64",
+    "tests/check_keyword_gap_pdfs.py": "e88c3b06ea726efcc7167d7b64c6d49e069cf60dc72b2b9fc26e35588e8c5579"
+  },
+  "real_provider_calls": false,
+  "full_suite_rerun": false,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271
+}

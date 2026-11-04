@@ -1,0 +1,546 @@
+{
+  "completed": true,
+  "scope": "Chromium real JSON uploads, allocation tables, saved SSR,AI mentions,3 locales,390/1280 widths; no real provider calls",
+  "checks": [
+    {
+      "name": "first_touch ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch metric orders en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch metric revenue_cents en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic table rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic allocation a en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch table headers scoped en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch persisted SSR allocation table en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch metric orders en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch metric revenue_cents en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic table rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic allocation c en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch table headers scoped en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch persisted SSR allocation table en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear metric orders en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear metric revenue_cents en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic table rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation a en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation b en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation c en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear table headers scoped en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear persisted SSR allocation table en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric entity_matches en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric listed_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric responses_with_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric entity_match_rate_percent en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch metric orders ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch metric revenue_cents ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic table rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic allocation a ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch table headers scoped ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch persisted SSR allocation table ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch metric orders ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch metric revenue_cents ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic table rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic allocation c ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch table headers scoped ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch persisted SSR allocation table ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear metric orders ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear metric revenue_cents ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic table rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation a ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation b ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation c ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear table headers scoped ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear persisted SSR allocation table ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric observations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric entity_matches ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric listed_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric responses_with_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric entity_match_rate_percent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch metric orders uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch metric revenue_cents uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic table rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic allocation a uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch table headers scoped uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch persisted SSR allocation table uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch metric orders uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch metric revenue_cents uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic table rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic allocation c uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch table headers scoped uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch persisted SSR allocation table uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear metric orders uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear metric revenue_cents uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic table rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation a uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation b uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation c uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear table headers scoped uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear persisted SSR allocation table uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric observations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric entity_matches uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric listed_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric responses_with_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal metric entity_match_rate_percent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 1280 uk",
+      "status": "PASS"
+    }
+  ]
+}

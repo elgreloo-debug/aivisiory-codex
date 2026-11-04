@@ -1,0 +1,58 @@
+[
+  {
+    "command": [
+      "php",
+      "scripts/build_public_routes_v120.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.016
+  },
+  {
+    "command": [
+      "php",
+      "tests/offline_audit_v126.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.015
+  },
+  {
+    "command": [
+      "php",
+      "tests/offline_audit_v127.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.032
+  },
+  {
+    "command": [
+      "php",
+      "tests/project_archive_ui.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.023
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/schema_audit_v513.php"
+    ],
+    "exit_code": 0,
+    "seconds": 1.733
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/project_archive_http.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.625
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/public_route_http_audit_v485.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.401
+  }
+]

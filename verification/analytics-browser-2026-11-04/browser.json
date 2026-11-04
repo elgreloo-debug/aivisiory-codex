@@ -1,0 +1,1014 @@
+{
+  "completed": true,
+  "scope": "Chromium real file uploads, canonical server normalization, GSC/GA4 CSV/native JSON,3 locales,390/1280 widths; no provider authentication",
+  "checks": [
+    {
+      "name": "gsc_native original wrapper retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native normalized preview disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native successful POST en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric clicks en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric impressions en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric ctr en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric position en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native source remains unverified en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native canonical completeness en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native visible period en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv successful POST en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric clicks en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric impressions en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric ctr en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric position en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv source remains unverified en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv visible period en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native original wrapper retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native normalized preview disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native successful POST en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric sessions en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric converted_sessions en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric conversions en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric conversion_rate en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric revenue_cents en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native source remains unverified en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native canonical completeness en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native visible period en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv successful POST en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric sessions en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric converted_sessions en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric conversions en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric conversion_rate en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric revenue_cents en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv source remains unverified en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv visible period en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset original wrapper retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset normalized preview disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset successful POST en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric clicks en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric impressions en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric ctr en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric position en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset source remains unverified en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset canonical completeness en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset visible period en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "offset responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows original wrapper retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows normalized preview disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows successful POST en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric sessions en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric converted_sessions en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric conversions en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric conversion_rate en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric revenue_cents en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows source remains unverified en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows canonical completeness en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows visible period en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property original wrapper retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property normalized preview disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property controlled 422 en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property public validation error en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property failed input not saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict original wrapper retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict normalized preview disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict controlled 422 en",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict public validation error en",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict failed input not saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total original wrapper retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total normalized preview disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total controlled 422 en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total public validation error en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total failed input not saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native original wrapper retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native normalized preview disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native successful POST ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric clicks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric impressions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric ctr ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric position ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native source remains unverified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native canonical completeness ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native visible period ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv successful POST ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric clicks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric impressions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric ctr ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric position ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv source remains unverified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv visible period ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native original wrapper retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native normalized preview disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native successful POST ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric sessions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric converted_sessions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric conversions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric conversion_rate ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric revenue_cents ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native source remains unverified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native canonical completeness ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native visible period ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv successful POST ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric sessions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric converted_sessions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric conversions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric conversion_rate ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric revenue_cents ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv source remains unverified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv visible period ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset original wrapper retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset normalized preview disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset successful POST ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric clicks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric impressions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric ctr ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric position ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset source remains unverified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset canonical completeness ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset visible period ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offset responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows original wrapper retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows normalized preview disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows successful POST ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric sessions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric converted_sessions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric conversions ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric conversion_rate ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric revenue_cents ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows source remains unverified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows canonical completeness ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows visible period ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property original wrapper retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property normalized preview disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property controlled 422 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property public validation error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property failed input not saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict original wrapper retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict normalized preview disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict controlled 422 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict public validation error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict failed input not saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total original wrapper retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total normalized preview disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total controlled 422 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total public validation error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total failed input not saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native original wrapper retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native normalized preview disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native successful POST uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric clicks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric impressions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric ctr uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native metric position uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native source remains unverified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native canonical completeness uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native visible period uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_native responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv successful POST uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric clicks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric impressions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric ctr uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv metric position uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv source remains unverified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv visible period uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_csv responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native original wrapper retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native normalized preview disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native successful POST uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric sessions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric converted_sessions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric conversions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric conversion_rate uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native metric revenue_cents uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native source remains unverified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native canonical completeness uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native visible period uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_native responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv successful POST uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric sessions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric converted_sessions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric conversions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric conversion_rate uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv metric revenue_cents uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv source remains unverified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv visible period uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4_csv responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset original wrapper retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset normalized preview disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset successful POST uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric clicks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric impressions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric ctr uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset metric position uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset source remains unverified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset canonical completeness uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset visible period uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offset responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows original wrapper retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows normalized preview disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows successful POST uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric sessions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric converted_sessions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric conversions uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric conversion_rate uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows metric revenue_cents uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows source remains unverified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows canonical completeness uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows visible period uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost_rows responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property original wrapper retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property normalized preview disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property controlled 422 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property public validation error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_property failed input not saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict original wrapper retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict normalized preview disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict controlled 422 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict public validation error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "timezone_conflict failed input not saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total original wrapper retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total normalized preview disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total controlled 422 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total public validation error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_total failed input not saved uk",
+      "status": "PASS"
+    }
+  ]
+}

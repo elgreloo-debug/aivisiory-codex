@@ -23,6 +23,7 @@ final class FactorRecommendationRules {
     return self::applicability($message,$propertyField,0);
   }
   if($status!=='NEEDS_REVIEW')return null;
+  if($id==='B04'&&is_int($evidence['empty_secondary_headings']??null)&&$evidence['empty_secondary_headings']>0)return self::action('Review empty H2–H6 headings and supply meaningful section labels where applicable.','empty_secondary_headings',$evidence['empty_secondary_headings']);
   $positive=[
    'B01'=>['empty_title_count','Review empty title elements and provide a descriptive page title.'],
    'B02'=>['empty_description_count','Review empty meta descriptions and write a useful summary where appropriate.'],

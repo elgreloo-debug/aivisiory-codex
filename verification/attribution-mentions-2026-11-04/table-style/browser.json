@@ -1,0 +1,58 @@
+{
+  "completed": true,
+  "scope": "Chromium real JSON uploads, allocation tables, saved SSR,AI mentions,3 locales,390/1280 widths; no real provider calls",
+  "checks": [
+    {
+      "name": "linear ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear metric orders ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear metric revenue_cents ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic table rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation a ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation b ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic allocation c ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear table headers scoped ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear persisted SSR allocation table ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear responsive 1280 ru",
+      "status": "PASS"
+    }
+  ]
+}

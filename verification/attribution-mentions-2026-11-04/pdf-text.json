@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "first_touch-en.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "first_touch-ru.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "first_touch-uk.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "last_touch-en.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "last_touch-ru.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "last_touch-uk.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "linear-en.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "linear-ru.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "linear-uk.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_literal-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_literal-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_literal-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Numerical allocation, entity/citation summaries and localized labels; not visual or PDF-UA certification"
+}

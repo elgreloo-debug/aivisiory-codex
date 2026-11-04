@@ -11,7 +11,7 @@ final class SessionGuard {
  }
  public static function touch():void {if(session_status()!==PHP_SESSION_ACTIVE)throw new \RuntimeException('SESSION_REQUIRED');$identity=self::validate($_SESSION,time());
   if(!is_int($_SESSION['credentials_version']??null))throw new \RuntimeException('SESSION_EXPIRED');
-  $db=\AIVisiory\Infrastructure\Db::connect();$q=$db->prepare('SELECT u.credentials_version FROM users u JOIN tenant_memberships tm ON tm.user_id=u.id WHERE u.id=? AND tm.tenant_id=? AND tm.revoked_at IS NULL');$q->execute([$identity['user_id'],$identity['tenant_id']]);$version=$q->fetchColumn();
+  $db=\AIVisiory\Infrastructure\Db::connect();$q=$db->prepare('SELECT u.credentials_version FROM users u JOIN tenant_memberships tm ON tm.user_id=u.id WHERE u.id=? AND tm.tenant_id=? AND tm.revoked_at IS NULL AND u.deleted_at IS NULL');$q->execute([$identity['user_id'],$identity['tenant_id']]);$version=$q->fetchColumn();
   if($version===false||(int)$version!==$_SESSION['credentials_version'])throw new \RuntimeException('SESSION_EXPIRED');
   $_SESSION['last_seen_at']=time();}
 }

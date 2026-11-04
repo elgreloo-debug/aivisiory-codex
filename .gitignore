@@ -3,3 +3,6 @@
 *.local.env
 __pycache__/
 *.pyc
+
+# Local intermediate fixtures, scripts and large generated inputs.
+/work/

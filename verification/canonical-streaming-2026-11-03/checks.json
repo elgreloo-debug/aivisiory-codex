@@ -1,0 +1,54 @@
+[
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/batch-import-reader.js"
+    ],
+    "exit_code": 0,
+    "seconds": 0.096,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/batch-imports.js"
+    ],
+    "exit_code": 0,
+    "seconds": 0.036,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tests/batch_import_reader_v519.js"
+    ],
+    "exit_code": 0,
+    "seconds": 0.072,
+    "stdout": "PASS CSV/JSON chunking,quoted multiline,UTF8 byte boundaries,metadata and malformed records\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tests/native_batch_reader_v520.js"
+    ],
+    "exit_code": 0,
+    "seconds": 0.161,
+    "stdout": "PASS native metadata,1201row chunking,global counts,manifest rejection and escaped-URL byte budget\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tests/streaming_canonical_json.js"
+    ],
+    "exit_code": 0,
+    "seconds": 9.824,
+    "stdout": "PASS >16MiB stream, no whole-file read, 1201 exact rows, replay, bounded batches, metadata, malformed tail before upload, duplicates, empty, row/token limits, UTF8\n",
+    "stderr": ""
+  }
+]

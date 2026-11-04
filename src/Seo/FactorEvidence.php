@@ -6,7 +6,7 @@ require_once __DIR__.'/MarkupFactorEvidence.php';
  * No Google ranking, uniqueness, page speed or live target claims.
  */
 final class FactorEvidence {
- public const VERSION='factor-evidence-v473';
+ public const VERSION='factor-evidence-20261103-metadata';
  public static function fromSignals(array $signals):array {
   if(($signals['source']??null)!=='HTML_ONLY')throw new \InvalidArgumentException('HTML_EVIDENCE_REQUIRED');
   $on=self::obj($signals,'on_page');$head=self::obj($signals,'headings');
@@ -34,9 +34,11 @@ final class FactorEvidence {
   // A jump-free list is meaningful only when heading counts are actually supplied.
   $headingCount=self::number($on,'h1_count');
   $allHeadings=self::number($head,'total');
-  $headingConflict=$allHeadings!==null&&$headingCount!==null&&$headingCount>$allHeadings;
-  $add('B04',!$validJumps||$headingConflict||(($allHeadings===null&&($headingCount===null||$headingCount===0))||$allHeadings===0)?'NOT_MEASURED':(count($jumps)===0?'OBSERVED':'NEEDS_REVIEW'),
-   ['heading_level_jumps'=>$validJumps?count($jumps):null],
+  $emptySecondary=self::number($structure,'empty_secondary_headings');
+  $invalidSecondary=array_key_exists('empty_secondary_headings',$structure)&&$emptySecondary===null;
+  $headingConflict=$invalidSecondary||($validJumps&&$allHeadings!==null&&count($jumps)>max(0,$allHeadings-1))||($emptySecondary!==null&&$allHeadings!==null&&$headingCount!==null&&$emptySecondary+$headingCount>$allHeadings)||($emptySecondary!==null&&$allHeadings!==null&&$emptySecondary>$allHeadings)||$allHeadings!==null&&$headingCount!==null&&$headingCount>$allHeadings;
+  $add('B04',!$validJumps||$headingConflict||(($allHeadings===null&&($headingCount===null||$headingCount===0))||$allHeadings===0)?'NOT_MEASURED':(count($jumps)===0&&($emptySecondary??0)===0?'OBSERVED':'NEEDS_REVIEW'),
+   ['heading_level_jumps'=>$validJumps?count($jumps):null,'empty_secondary_headings'=>$emptySecondary],
    'Heading jumps merit editorial/accessibility review; malformed heading evidence is not accepted.');
   $total=self::number($images,'total');$missing=self::number($images,'missing_alt_attribute');
   $add('B14',$total===null||$missing===null||$missing>$total?'NOT_MEASURED':($missing===0?'OBSERVED':'NEEDS_REVIEW'),['image_count'=>$total,'missing_alt_attribute'=>$missing],'Decorative images may legitimately use an empty alt attribute.');

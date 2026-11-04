@@ -1,0 +1,1521 @@
+{
+  "oracle": "gt100 triggers101, not100; lt1 triggers0. Missing measurements are not measured zero or health. Trimmed reading keys must match normalized rule metrics.",
+  "cases": {
+    "triggered": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 101
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "expected": {
+        "metrics.rules_configured": 1,
+        "metrics.rules_evaluated": 1,
+        "metrics.alerts": 1,
+        "status": "PARTIAL"
+      },
+      "pdf": true
+    },
+    "equal_no_alert": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 100
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "expected": {
+        "metrics.alerts": 0,
+        "metrics.rules_evaluated": 1
+      },
+      "pdf": false
+    },
+    "explicit_zero": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 0
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "lt",
+            "threshold": 1
+          }
+        ]
+      },
+      "expected": {
+        "metrics.alerts": 1
+      },
+      "pdf": false
+    },
+    "partial": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 101
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "missing",
+            "metric": "sessions",
+            "operator": "gt",
+            "threshold": 1
+          }
+        ]
+      },
+      "expected": {
+        "metrics.rules_configured": 2,
+        "metrics.rules_evaluated": 1,
+        "metrics.alerts": 1,
+        "detail.not_measured_rules.0": "missing"
+      },
+      "pdf": true
+    },
+    "no_readings": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {},
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "expected": {
+        "status": "NEEDS_DATA",
+        "metrics.rules_evaluated": 0,
+        "metrics.alerts": null
+      },
+      "pdf": true
+    },
+    "normalized_reading": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          " clicks ": 101
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "expected": {
+        "metrics.rules_evaluated": 1,
+        "metrics.alerts": 1
+      },
+      "pdf": false
+    },
+    "duplicate_reading": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 101,
+          " clicks ": 102
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "error": "DUPLICATE_READING",
+      "pdf": false
+    },
+    "numeric_string": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": "101"
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "error": "INVALID_METRIC",
+      "pdf": false
+    },
+    "boolean": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": true
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "error": "INVALID_METRIC",
+      "pdf": false
+    },
+    "negative": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": -1
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "error": "INVALID_METRIC",
+      "pdf": false
+    },
+    "duplicate_rule": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 101
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "error": "DUPLICATE_RULE",
+      "pdf": false
+    },
+    "invalid_operator": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 101
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "eq",
+            "threshold": 100
+          }
+        ]
+      },
+      "error": "INVALID_OPERATOR",
+      "pdf": false
+    },
+    "negative_threshold": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 101
+        },
+        "rules": [
+          {
+            "id": "high",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": -1
+          }
+        ]
+      },
+      "error": "INVALID_METRIC",
+      "pdf": false
+    },
+    "hundred_rules": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 101
+        },
+        "rules": [
+          {
+            "id": "r0",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r1",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r2",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r3",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r4",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r5",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r6",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r7",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r8",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r9",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r10",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r11",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r12",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r13",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r14",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r15",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r16",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r17",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r18",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r19",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r20",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r21",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r22",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r23",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r24",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r25",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r26",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r27",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r28",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r29",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r30",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r31",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r32",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r33",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r34",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r35",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r36",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r37",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r38",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r39",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r40",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r41",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r42",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r43",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r44",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r45",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r46",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r47",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r48",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r49",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r50",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r51",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r52",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r53",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r54",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r55",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r56",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r57",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r58",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r59",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r60",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r61",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r62",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r63",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r64",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r65",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r66",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r67",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r68",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r69",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r70",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r71",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r72",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r73",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r74",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r75",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r76",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r77",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r78",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r79",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r80",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r81",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r82",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r83",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r84",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r85",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r86",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r87",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r88",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r89",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r90",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r91",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r92",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r93",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r94",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r95",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r96",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r97",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r98",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r99",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "expected": {
+        "metrics.rules_configured": 100,
+        "metrics.rules_evaluated": 100,
+        "metrics.alerts": 100
+      },
+      "pdf": false
+    },
+    "rule_limit": {
+      "service": "monitoring",
+      "input": {
+        "observed_at": "2026-10-01T00:00:00Z",
+        "readings": {
+          "clicks": 101
+        },
+        "rules": [
+          {
+            "id": "r0",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r1",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r2",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r3",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r4",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r5",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r6",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r7",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r8",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r9",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r10",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r11",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r12",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r13",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r14",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r15",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r16",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r17",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r18",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r19",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r20",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r21",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r22",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r23",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r24",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r25",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r26",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r27",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r28",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r29",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r30",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r31",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r32",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r33",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r34",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r35",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r36",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r37",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r38",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r39",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r40",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r41",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r42",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r43",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r44",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r45",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r46",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r47",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r48",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r49",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r50",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r51",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r52",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r53",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r54",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r55",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r56",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r57",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r58",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r59",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r60",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r61",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r62",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r63",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r64",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r65",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r66",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r67",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r68",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r69",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r70",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r71",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r72",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r73",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r74",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r75",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r76",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r77",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r78",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r79",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r80",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r81",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r82",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r83",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r84",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r85",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r86",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r87",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r88",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r89",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r90",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r91",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r92",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r93",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r94",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r95",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r96",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r97",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r98",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "r99",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          },
+          {
+            "id": "extra",
+            "metric": "clicks",
+            "operator": "gt",
+            "threshold": 100
+          }
+        ]
+      },
+      "error": "INVALID_ROWS",
+      "pdf": false
+    }
+  }
+}

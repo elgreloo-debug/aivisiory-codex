@@ -1,0 +1,7 @@
+{
+  "command": "php < tests/native_batch_v520.php (in-memory receipt path redirect only)",
+  "exit_code": 0,
+  "stdout": "PASS 26 native batch semantic checks\n",
+  "stderr": "",
+  "historical_output_modified": false
+}

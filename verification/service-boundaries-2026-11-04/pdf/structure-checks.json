@@ -1,0 +1,196 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 27,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "empty_rows-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 27,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "empty_rows-ru.pdf",
+      "pages": 1,
+      "marked_text_spans": 28,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "empty_rows-uk.pdf",
+      "pages": 1,
+      "marked_text_spans": 28,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "fractional_overflow-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 54,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "fractional_overflow-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 60,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "fractional_overflow-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "lab_half-en.pdf",
+      "pages": 3,
+      "marked_text_spans": 106,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "lab_half-ru.pdf",
+      "pages": 3,
+      "marked_text_spans": 117,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "lab_half-uk.pdf",
+      "pages": 3,
+      "marked_text_spans": 109,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "lcp_ms_needs_improvement-en.pdf",
+      "pages": 3,
+      "marked_text_spans": 110,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "lcp_ms_needs_improvement-ru.pdf",
+      "pages": 3,
+      "marked_text_spans": 121,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "lcp_ms_needs_improvement-uk.pdf",
+      "pages": 3,
+      "marked_text_spans": 113,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "missing_anchor-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 62,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "missing_anchor-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 69,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "missing_anchor-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 65,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "mixed_anchors-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 63,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "mixed_anchors-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 70,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "mixed_anchors-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 66,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "mixed_relations-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 62,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "mixed_relations-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 69,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "mixed_relations-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 65,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "rank_same_url_twice-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 24,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "rank_same_url_twice-ru.pdf",
+      "pages": 1,
+      "marked_text_spans": 25,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "rank_same_url_twice-uk.pdf",
+      "pages": 1,
+      "marked_text_spans": 25,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "unicode_whitespace_anchor-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 62,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "unicode_whitespace_anchor-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 69,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "unicode_whitespace_anchor-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 65,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    }
+  ]
+}

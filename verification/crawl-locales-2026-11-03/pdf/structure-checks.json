@@ -1,0 +1,280 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 39,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "ai_mentions-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 47,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_mentions-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 52,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_mentions-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 50,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "backlinks-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "backlinks-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 64,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "backlinks-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 60,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "cannibalization-en.pdf",
+      "pages": 5,
+      "marked_text_spans": 230,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "cannibalization-ru.pdf",
+      "pages": 6,
+      "marked_text_spans": 244,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "cannibalization-uk.pdf",
+      "pages": 5,
+      "marked_text_spans": 230,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 65,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 71,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 67,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "fix_verification-en.pdf",
+      "pages": 9,
+      "marked_text_spans": 370,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "fix_verification-ru.pdf",
+      "pages": 9,
+      "marked_text_spans": 384,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "fix_verification-uk.pdf",
+      "pages": 9,
+      "marked_text_spans": 372,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 83,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4-ru.pdf",
+      "pages": 3,
+      "marked_text_spans": 93,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 85,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "indexability-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 50,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "indexability-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 54,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "indexability-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 51,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 39,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-ru.pdf",
+      "pages": 1,
+      "marked_text_spans": 44,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-uk.pdf",
+      "pages": 1,
+      "marked_text_spans": 40,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "mobile-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 54,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "mobile-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 60,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "mobile-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "page_seo-en.pdf",
+      "pages": 8,
+      "marked_text_spans": 363,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "page_seo-ru.pdf",
+      "pages": 9,
+      "marked_text_spans": 377,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "page_seo-uk.pdf",
+      "pages": 8,
+      "marked_text_spans": 365,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-en.pdf",
+      "pages": 3,
+      "marked_text_spans": 109,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-ru.pdf",
+      "pages": 3,
+      "marked_text_spans": 117,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-uk.pdf",
+      "pages": 3,
+      "marked_text_spans": 110,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "robots_sitemap-en.pdf",
+      "pages": 3,
+      "marked_text_spans": 112,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "robots_sitemap-ru.pdf",
+      "pages": 3,
+      "marked_text_spans": 123,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "robots_sitemap-uk.pdf",
+      "pages": 3,
+      "marked_text_spans": 114,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "technical_seo-en.pdf",
+      "pages": 4,
+      "marked_text_spans": 149,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "technical_seo-ru.pdf",
+      "pages": 4,
+      "marked_text_spans": 160,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "technical_seo-uk.pdf",
+      "pages": 4,
+      "marked_text_spans": 151,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    }
+  ]
+}

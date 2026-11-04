@@ -1,0 +1,180 @@
+{
+  "version": "factor-display-20261103",
+  "limitations": {
+    "A05": {
+      "en": "One supplied robots.txt and Googlebot rule selection only; source authenticity and actual crawler access/indexing are unverified.",
+      "ru": "Проверен один предоставленный robots.txt и выбор правил Googlebot. Подлинность источника, фактический доступ робота и индексирование не подтверждены.",
+      "uk": "Перевірено один наданий robots.txt і вибір правил Googlebot. Справжність джерела, фактичний доступ робота та індексування не підтверджено."
+    },
+    "A06": {
+      "en": "One supplied XML file only; no external entities, child-file fetching or proof of publication, URL access or indexing.",
+      "ru": "Проверен один XML-файл без внешних сущностей и загрузки дочерних файлов. Публикация файла, доступность URL и индексирование не подтверждены.",
+      "uk": "Перевірено один XML-файл без зовнішніх сутностей і завантаження дочірніх файлів. Публікацію файла, доступність URL та індексування не підтверджено."
+    },
+    "A32": {
+      "en": "One supplied urlset only. A sitemap index cannot establish child membership; absence here is not absence from all sitemaps. Targets/canonicals/indexing are unverified.",
+      "ru": "Проверен один предоставленный urlset. Индекс Sitemap не доказывает наличие URL в дочерних файлах; отсутствие здесь не означает отсутствия во всех Sitemap. Целевые страницы, canonical и индексирование не проверены.",
+      "uk": "Перевірено один наданий urlset. Індекс Sitemap не доводить наявність URL у дочірніх файлах; відсутність тут не означає відсутності в усіх Sitemap. Цільові сторінки, canonical та індексування не перевірено."
+    },
+    "K01": {
+      "en": "Supplied GSC rows only; property, freshness, completeness and provider authenticity are unverified. Missing dimensions remain unknown; no ranking or causal claim.",
+      "ru": "Расчёт выполнен только по предоставленным строкам GSC. Ресурс, актуальность, полнота и подлинность источника не подтверждены. Отсутствующие разрезы остаются неизвестными; влияние на ранжирование не доказано.",
+      "uk": "Розрахунок виконано лише за наданими рядками GSC. Ресурс, актуальність, повноту та справжність джерела не підтверджено. Відсутні зрізи залишаються невідомими; вплив на ранжування не доведено."
+    },
+    "K02": {
+      "en": "Supplied GSC rows only; property, freshness, completeness and provider authenticity are unverified. Missing dimensions remain unknown; no ranking or causal claim.",
+      "ru": "Расчёт выполнен только по предоставленным строкам GSC. Ресурс, актуальность, полнота и подлинность источника не подтверждены. Отсутствующие разрезы остаются неизвестными; влияние на ранжирование не доказано.",
+      "uk": "Розрахунок виконано лише за наданими рядками GSC. Ресурс, актуальність, повноту та справжність джерела не підтверджено. Відсутні зрізи залишаються невідомими; вплив на ранжування не доведено."
+    },
+    "K03": {
+      "en": "Supplied GSC rows only; property, freshness, completeness and provider authenticity are unverified. Missing dimensions remain unknown; no ranking or causal claim.",
+      "ru": "Расчёт выполнен только по предоставленным строкам GSC. Ресурс, актуальность, полнота и подлинность источника не подтверждены. Отсутствующие разрезы остаются неизвестными; влияние на ранжирование не доказано.",
+      "uk": "Розрахунок виконано лише за наданими рядками GSC. Ресурс, актуальність, повноту та справжність джерела не підтверджено. Відсутні зрізи залишаються невідомими; вплив на ранжування не доведено."
+    },
+    "K04": {
+      "en": "Supplied GSC rows only; property, freshness, completeness and provider authenticity are unverified. Missing dimensions remain unknown; no ranking or causal claim.",
+      "ru": "Расчёт выполнен только по предоставленным строкам GSC. Ресурс, актуальность, полнота и подлинность источника не подтверждены. Отсутствующие разрезы остаются неизвестными; влияние на ранжирование не доказано.",
+      "uk": "Розрахунок виконано лише за наданими рядками GSC. Ресурс, актуальність, повноту та справжність джерела не підтверджено. Відсутні зрізи залишаються невідомими; вплив на ранжування не доведено."
+    },
+    "K05": {
+      "en": "Supplied GSC rows only; property, freshness, completeness and provider authenticity are unverified. Missing dimensions remain unknown; no ranking or causal claim.",
+      "ru": "Расчёт выполнен только по предоставленным строкам GSC. Ресурс, актуальность, полнота и подлинность источника не подтверждены. Отсутствующие разрезы остаются неизвестными; влияние на ранжирование не доказано.",
+      "uk": "Розрахунок виконано лише за наданими рядками GSC. Ресурс, актуальність, повноту та справжність джерела не підтверджено. Відсутні зрізи залишаються невідомими; вплив на ранжування не доведено."
+    },
+    "K06": {
+      "en": "Supplied GSC rows only; property, freshness, completeness and provider authenticity are unverified. Missing dimensions remain unknown; no ranking or causal claim.",
+      "ru": "Расчёт выполнен только по предоставленным строкам GSC. Ресурс, актуальность, полнота и подлинность источника не подтверждены. Отсутствующие разрезы остаются неизвестными; влияние на ранжирование не доказано.",
+      "uk": "Розрахунок виконано лише за наданими рядками GSC. Ресурс, актуальність, повноту та справжність джерела не підтверджено. Відсутні зрізи залишаються невідомими; вплив на ранжування не доведено."
+    },
+    "K07": {
+      "en": "Supplied GSC rows only; property, freshness, completeness and provider authenticity are unverified. Missing dimensions remain unknown; no ranking or causal claim.",
+      "ru": "Расчёт выполнен только по предоставленным строкам GSC. Ресурс, актуальность, полнота и подлинность источника не подтверждены. Отсутствующие разрезы остаются неизвестными; влияние на ранжирование не доказано.",
+      "uk": "Розрахунок виконано лише за наданими рядками GSC. Ресурс, актуальність, повноту та справжність джерела не підтверджено. Відсутні зрізи залишаються невідомими; вплив на ранжування не доведено."
+    },
+    "K08": {
+      "en": "Supplied GSC rows only; property, freshness, completeness and provider authenticity are unverified. Missing dimensions remain unknown; no ranking or causal claim.",
+      "ru": "Расчёт выполнен только по предоставленным строкам GSC. Ресурс, актуальность, полнота и подлинность источника не подтверждены. Отсутствующие разрезы остаются неизвестными; влияние на ранжирование не доказано.",
+      "uk": "Розрахунок виконано лише за наданими рядками GSC. Ресурс, актуальність, повноту та справжність джерела не підтверджено. Відсутні зрізи залишаються невідомими; вплив на ранжування не доведено."
+    },
+    "C01": {
+      "en": "When field samples are available, this factor uses nearest-rank p75. Sample representativeness, device/source and freshness are unverified. Lab results do not establish field CWV.",
+      "ru": "При наличии полевых измерений используется p75 методом ближайшего ранга. Репрезентативность выборки, устройство, источник и актуальность не подтверждены. Лабораторный результат не заменяет полевые CWV.",
+      "uk": "За наявності польових вимірювань використовується p75 методом найближчого рангу. Репрезентативність вибірки, пристрій, джерело й актуальність не підтверджено. Лабораторний результат не замінює польові CWV."
+    },
+    "C02": {
+      "en": "When field samples are available, this factor uses nearest-rank p75. Sample representativeness, device/source and freshness are unverified. Lab results do not establish field CWV.",
+      "ru": "При наличии полевых измерений используется p75 методом ближайшего ранга. Репрезентативность выборки, устройство, источник и актуальность не подтверждены. Лабораторный результат не заменяет полевые CWV.",
+      "uk": "За наявності польових вимірювань використовується p75 методом найближчого рангу. Репрезентативність вибірки, пристрій, джерело й актуальність не підтверджено. Лабораторний результат не замінює польові CWV."
+    },
+    "C03": {
+      "en": "When field samples are available, this factor uses nearest-rank p75. Sample representativeness, device/source and freshness are unverified. Lab results do not establish field CWV.",
+      "ru": "При наличии полевых измерений используется p75 методом ближайшего ранга. Репрезентативность выборки, устройство, источник и актуальность не подтверждены. Лабораторный результат не заменяет полевые CWV.",
+      "uk": "За наявності польових вимірювань використовується p75 методом найближчого рангу. Репрезентативність вибірки, пристрій, джерело й актуальність не підтверджено. Лабораторний результат не замінює польові CWV."
+    },
+    "C04": {
+      "en": "When field samples are available, this factor uses nearest-rank p75. Sample representativeness, device/source and freshness are unverified. Lab results do not establish field CWV.",
+      "ru": "При наличии полевых измерений используется p75 методом ближайшего ранга. Репрезентативность выборки, устройство, источник и актуальность не подтверждены. Лабораторный результат не заменяет полевые CWV.",
+      "uk": "За наявності польових вимірювань використовується p75 методом найближчого рангу. Репрезентативність вибірки, пристрій, джерело й актуальність не підтверджено. Лабораторний результат не замінює польові CWV."
+    },
+    "C05": {
+      "en": "When field samples are available, this factor uses nearest-rank p75. Sample representativeness, device/source and freshness are unverified. Lab results do not establish field CWV.",
+      "ru": "При наличии полевых измерений используется p75 методом ближайшего ранга. Репрезентативность выборки, устройство, источник и актуальность не подтверждены. Лабораторный результат не заменяет полевые CWV.",
+      "uk": "За наявності польових вимірювань використовується p75 методом найближчого рангу. Репрезентативність вибірки, пристрій, джерело й актуальність не підтверджено. Лабораторний результат не замінює польові CWV."
+    },
+    "C06": {
+      "en": "This factor requires a supplied Lighthouse lab score. It does not establish field CWV, a representative user sample or an independently verified provider response.",
+      "ru": "Для фактора требуется предоставленный лабораторный балл Lighthouse. Он не подтверждает полевые CWV, репрезентативность выборки пользователей или подлинность ответа провайдера.",
+      "uk": "Для фактора потрібен наданий лабораторний бал Lighthouse. Він не підтверджує польові CWV, репрезентативність вибірки користувачів або справжність відповіді провайдера."
+    },
+    "H25": {
+      "en": "Supplied GA4 rows, one declared currency and period only; property, timezone, completeness and attribution are unverified. Every row must explicitly supply converted sessions; event counts are not converted sessions.",
+      "ru": "Предоставленные строки GA4 относятся к одной заявленной валюте и периоду. Ресурс, часовой пояс, полнота и атрибуция не подтверждены. Для каждой строки нужно явное число сессий с конверсией; число событий не заменяет число таких сессий.",
+      "uk": "Надані рядки GA4 стосуються однієї заявленої валюти й періоду. Ресурс, часовий пояс, повноту й атрибуцію не підтверджено. Для кожного рядка потрібна явна кількість сесій із конверсією; кількість подій не замінює кількості таких сесій."
+    },
+    "H27": {
+      "en": "Supplied GA4 rows, one declared currency and period only; property, timezone, completeness and attribution are unverified. Signed revenue minor units divided by sessions; zero denominator is unknown. No currency conversion or order-value inference.",
+      "ru": "Предоставленные строки GA4 относятся к одной заявленной валюте и периоду. Ресурс, часовой пояс, полнота и атрибуция не подтверждены. Выручка со знаком в минимальных денежных единицах делится на сессии; при нулевом знаменателе результат неизвестен. Обмен валют и средний чек не рассчитывались.",
+      "uk": "Надані рядки GA4 стосуються однієї заявленої валюти й періоду. Ресурс, часовий пояс, повноту й атрибуцію не підтверджено. Дохід зі знаком у мінімальних грошових одиницях ділиться на сесії; за нульового знаменника результат невідомий. Обмін валют і середній чек не розраховувалися."
+    },
+    "H31": {
+      "en": "Supplied GA4 rows, one declared currency and period only; property, timezone, completeness and attribution are unverified. Supplied signed net revenue only; no profit, tax or accounting reconciliation is inferred.",
+      "ru": "Предоставленные строки GA4 относятся к одной заявленной валюте и периоду. Ресурс, часовой пояс, полнота и атрибуция не подтверждены. Показана предоставленная чистая выручка со знаком. Прибыль, налоги и бухгалтерская сверка из неё не выводятся.",
+      "uk": "Надані рядки GA4 стосуються однієї заявленої валюти й періоду. Ресурс, часовий пояс, повноту й атрибуцію не підтверджено. Показано наданий чистий дохід зі знаком. Прибуток, податки та бухгалтерська звірка з нього не виводяться."
+    },
+    "O13": {
+      "en": "Supplied GA4 rows, one declared currency and period only; property, timezone, completeness and attribution are unverified. Supplied signed net revenue only; no profit, tax or accounting reconciliation is inferred.",
+      "ru": "Предоставленные строки GA4 относятся к одной заявленной валюте и периоду. Ресурс, часовой пояс, полнота и атрибуция не подтверждены. Показана предоставленная чистая выручка со знаком. Прибыль, налоги и бухгалтерская сверка из неё не выводятся.",
+      "uk": "Надані рядки GA4 стосуються однієї заявленої валюти й періоду. Ресурс, часовий пояс, повноту й атрибуцію не підтверджено. Показано наданий чистий дохід зі знаком. Прибуток, податки та бухгалтерська звірка з нього не виводяться."
+    },
+    "O11": {
+      "en": "Supplied GA4 rows, one declared currency and period only; property, timezone, completeness and attribution are unverified. Requires an explicit landingPage or landingPagePlusQueryString dimension; unlabelled URLs/pagePath do not prove landing-page scope.",
+      "ru": "Предоставленные строки GA4 относятся к одной заявленной валюте и периоду. Ресурс, часовой пояс, полнота и атрибуция не подтверждены. Требуется явное измерение landingPage либо landingPagePlusQueryString; URL без указания измерения и pagePath не доказывают охват посадочных страниц.",
+      "uk": "Надані рядки GA4 стосуються однієї заявленої валюти й періоду. Ресурс, часовий пояс, повноту й атрибуцію не підтверджено. Потрібен явний вимір landingPage або landingPagePlusQueryString; URL без зазначення виміру та pagePath не доводять охоплення посадкових сторінок."
+    },
+    "F01": {
+      "en": "Unique supplied source-target pairs only; relation counts require explicit true/false nofollow. Missing/null remains unknown, never follow. No live link, authority, quality or toxicity verification.",
+      "ru": "Посчитаны уникальные предоставленные пары источник–цель. Тип ссылки определяется только явным true/false nofollow; отсутствие или null остаётся неизвестным и не считается follow. Реальные ссылки, авторитет, качество и токсичность не проверялись.",
+      "uk": "Пораховано унікальні надані пари джерело–ціль. Тип посилання визначається лише явним true/false nofollow; відсутність або null залишається невідомою й не вважається follow. Реальні посилання, авторитет, якість і токсичність не перевірялися."
+    },
+    "F02": {
+      "en": "Supplied referring hostnames only; subdomains count separately, not registrable domains. No live link or authority verification.",
+      "ru": "Посчитаны только hostname источников из предоставленных данных. Поддомены учитываются отдельно; это не подсчёт регистрируемых доменов. Реальные ссылки и авторитет не проверены.",
+      "uk": "Пораховано лише hostname джерел із наданих даних. Піддомени враховуються окремо; це не підрахунок реєстрованих доменів. Реальні посилання й авторитет не перевірено."
+    },
+    "F05": {
+      "en": "Case/whitespace-normalized known anchors only. Explicit empty text differs from missing/null, which stays unknown and is excluded from anchor diversity. No relevance, naturalness or ranking verdict.",
+      "ru": "Посчитаны только известные анкоры с нормализацией регистра и пробелов. Явно пустой текст отличается от отсутствия или null: неизвестные значения исключены из разнообразия анкоров. Релевантность, естественность и влияние на позиции не оценены.",
+      "uk": "Пораховано лише відомі анкори з нормалізацією регістру й пробілів. Явно порожній текст відрізняється від відсутності або null: невідомі значення виключено з різноманітності анкорів. Релевантність, природність і вплив на позиції не оцінено."
+    },
+    "J15": {
+      "en": "Imported keyword values only; provider, locale, device, volume window and difficulty methodology are unverified. Zero differs from missing; no cross-provider comparison or demand inference.",
+      "ru": "Показаны только импортированные значения ключевых слов. Провайдер, регион, устройство, окно объёма и методика сложности не подтверждены. Ноль отличается от отсутствия данных; спрос и сопоставимость разных провайдеров не выводятся.",
+      "uk": "Показано лише імпортовані значення ключових слів. Провайдера, регіон, пристрій, вікно обсягу й методику складності не підтверджено. Нуль відрізняється від відсутності даних; попит і порівнюваність різних провайдерів не виводяться."
+    },
+    "J18": {
+      "en": "Imported keyword values only; provider, locale, device, volume window and difficulty methodology are unverified. Zero differs from missing; no cross-provider comparison or demand inference.",
+      "ru": "Показаны только импортированные значения ключевых слов. Провайдер, регион, устройство, окно объёма и методика сложности не подтверждены. Ноль отличается от отсутствия данных; спрос и сопоставимость разных провайдеров не выводятся.",
+      "uk": "Показано лише імпортовані значення ключових слів. Провайдера, регіон, пристрій, вікно обсягу й методику складності не підтверджено. Нуль відрізняється від відсутності даних; попит і порівнюваність різних провайдерів не виводяться."
+    },
+    "G20": {
+      "en": "Literal Unicode-boundary entity matching in supplied answers only; not representative brand visibility, endorsement or semantic entity resolution.",
+      "ru": "Проверено буквальное совпадение названия по границам слов Unicode в предоставленных ответах. Это не репрезентативная видимость бренда, не одобрение и не семантическое распознавание сущности.",
+      "uk": "Перевірено буквальний збіг назви за межами слів Unicode в наданих відповідях. Це не репрезентативна видимість бренду, не схвалення й не семантичне розпізнавання сутності."
+    },
+    "G21": {
+      "en": "Supplied citation lists only, possibly referencing any host; not brand-specific. URLs are not fetched, and attribution or endorsement is not established.",
+      "ru": "Посчитаны предоставленные списки цитат, которые могут ссылаться на любые сайты. Это не число цитат бренда. URL не загружались; атрибуция и одобрение не установлены.",
+      "uk": "Пораховано надані списки цитат, які можуть посилатися на будь-які сайти. Це не кількість цитат бренду. URL не завантажувалися; атрибуцію й схвалення не встановлено."
+    },
+    "B26": {
+      "en": "Same query/date/device/country overlap candidates only; different URLs across dates are not same-context overlap. Multiple pages do not prove ranking harm or justify merging.",
+      "ru": "Показаны кандидаты с совпадением query/date/device/country. Разные URL в разные даты не считаются таким совпадением. Несколько страниц не доказывают вред ранжированию и не обосновывают объединение.",
+      "uk": "Показано кандидатів зі збігом query/date/device/country. Різні URL у різні дати не вважаються таким збігом. Кілька сторінок не доводять шкоди ранжуванню й не обґрунтовують об’єднання."
+    },
+    "E12": {
+      "en": "Same query/date/device/country overlap candidates only; different URLs across dates are not same-context overlap. Multiple pages do not prove ranking harm or justify merging.",
+      "ru": "Показаны кандидаты с совпадением query/date/device/country. Разные URL в разные даты не считаются таким совпадением. Несколько страниц не доказывают вред ранжированию и не обосновывают объединение.",
+      "uk": "Показано кандидатів зі збігом query/date/device/country. Різні URL у різні дати не вважаються таким збігом. Кілька сторінок не доводять шкоди ранжуванню й не обґрунтовують об’єднання."
+    },
+    "P07": {
+      "en": "Same query/date/device/country overlap candidates only; different URLs across dates are not same-context overlap. Multiple pages do not prove ranking harm or justify merging.",
+      "ru": "Показаны кандидаты с совпадением query/date/device/country. Разные URL в разные даты не считаются таким совпадением. Несколько страниц не доказывают вред ранжированию и не обосновывают объединение.",
+      "uk": "Показано кандидатів зі збігом query/date/device/country. Різні URL у різні дати не вважаються таким збігом. Кілька сторінок не доводять шкоди ранжуванню й не обґрунтовують об’єднання."
+    },
+    "P01": {
+      "en": "Fixed candidate heuristic: impressions>=100, position<=10, CTR<3%. Supplied aggregates only; thresholds are not universal standards and scores are not forecasts.",
+      "ru": "Эвристика отбора: показы≥100, позиция≤10, CTR<3%. Использованы предоставленные агрегаты; пороги не являются универсальной нормой, оценка приоритета не является прогнозом.",
+      "uk": "Евристика відбору: покази≥100, позиція≤10, CTR<3%. Використано надані агрегати; пороги не є універсальною нормою, оцінка пріоритету не є прогнозом."
+    },
+    "P02": {
+      "en": "Fixed candidate heuristic: impressions>=50 and position in[4,20]. Supplied aggregates only; no forecast of rankings, clicks or revenue.",
+      "ru": "Эвристика отбора: показы≥50 и позиция в диапазоне[4,20]. Использованы предоставленные агрегаты; прогноз позиций, кликов и выручки не делался.",
+      "uk": "Евристика відбору: покази≥50 і позиція в діапазоні[4,20]. Використано надані агрегати; прогноз позицій, кліків і доходу не робився."
+    },
+    "I01": {
+      "en": "One supplied viewport/content-width measurement only; no browser execution, breakpoint coverage, touch or full mobile usability assessment.",
+      "ru": "Проверено одно предоставленное измерение ширины окна и содержимого. Браузер не запускался для сбора этих данных; точки адаптации, сенсорное управление и полное мобильное удобство не оценены.",
+      "uk": "Перевірено одне надане вимірювання ширини вікна й вмісту. Браузер не запускався для збору цих даних; точки адаптації, сенсорне керування й повну мобільну зручність не оцінено."
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "scope": "15 independently extracted PDFs; not full visual/PDF-UA certification",
+  "checks": [
+    {
+      "file": "page_seo-en.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "page_seo-ru.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "page_seo-uk.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "technical_seo-en.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "technical_seo-ru.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "technical_seo-uk.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "robots_sitemap-en.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "robots_sitemap-ru.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "robots_sitemap-uk.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "indexability-en.pdf",
+      "factor_ids": [
+        "A05"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "indexability-ru.pdf",
+      "factor_ids": [
+        "A05"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "indexability-uk.pdf",
+      "factor_ids": [
+        "A05"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "fix_verification-en.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "fix_verification-ru.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    },
+    {
+      "file": "fix_verification-uk.pdf",
+      "factor_ids": [
+        "A05",
+        "A06",
+        "A32"
+      ],
+      "content_binding_and_locale": "PASS"
+    }
+  ]
+}

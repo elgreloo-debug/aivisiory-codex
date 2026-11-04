@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "keyword_research-en.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_research-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_research-uk.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-en.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-uk.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "competitor_analysis-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "competitor_analysis-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "competitor_analysis-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "content_gaps-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "content_gaps-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "content_gaps-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Localized numerical summaries and supplied period; no visual/PDF-UA certification"
+}

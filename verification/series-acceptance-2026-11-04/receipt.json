@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "version": "service-workbench-20261104-series",
+  "method_version": "local-data-series-20261104",
+  "scope": "Supplied decline/growth/action plan/post-fix local branches, not complete service acceptance",
+  "fixture_cases": 21,
+  "assertions": 333,
+  "mysql_assertions": 66,
+  "mysql_cases": 4,
+  "browser_assertions": 135,
+  "focused_style_browser_assertions": 13,
+  "pdf_text_files": 12,
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "existing_pass": {
+    "consolidated_edge_v247": 16,
+    "service_semantics_v516": "35 bounded oracles",
+    "test_service_pipeline_v422": "35 positive/negative/oversize"
+  },
+  "first_run_notes": [
+    "PHP fixture path used dot notation for a literal dotted provenance key; corrected to JSON Pointer without changing expected value",
+    "Browser test initially waited for fields from its source harness; corrected to actual history/findings/baseline keys. First browser report retained."
+  ],
+  "full_suite_rerun": false,
+  "real_external_services": false,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271,
+  "sha256": {
+    "src/Services/LocalDataProcessors.php": "5b5486d8ae661ea8e142d25058dc4591e0f422c376ba14654cfae2c6d1776ca0",
+    "src/ServiceWorkbench/Executor.php": "c3625cdc3644bedb748f99025231f67a5b75e944d9856101a4a18e560e323294",
+    "src/ServiceWorkbench/MetricText.php": "66235ba7e41df98df9c64131229bd26c58e780940f4b714a4dfb79fa2b5470a4",
+    "public/assets/css/analysis-workspace.css": "235241fa9f4e3e12f849c7a0cf1c3b1fbd2b5f41be4f4b456533de317504ae93",
+    "tests/fixtures/series_acceptance_20261104/cases.json": "5fad77d7ee2d7ffe7287860662d48b314fc52b66ca6b364c029dc7cbc7827fed",
+    "tests/series_acceptance_20261104.php": "ab159e5a40bc0c436fd1948f77d4e7f3775542f07fe5e4d3d83cb4633e44b6d7",
+    "tests/integration/series_acceptance_persistence.php": "fac1706ef93ce03464c8228bfc5c963ff64408f708df246c5ec3b087bc0f723f",
+    "tests/browser_series_acceptance.py": "bfd6012b808683ee6fe9d39b034d8ad5dc91cca5c1241e6a8fa8f6ed4aca1582",
+    "tests/check_series_pdfs.py": "3eb7eacb194895dfb5ecc1a252f79d344ea628c7f22814640a437cf9007e5a01",
+    "scripts/verify_series_metric_style_20261104.py": "423db6d7dfe7b43006b044bebcd75b4280e8d904fa0b161a1cb179340cf76a10"
+  },
+  "open": [
+    "Full branch specification/source contracts",
+    "Long-duration and time limits",
+    "Complete recommendation and PDF content review",
+    "Visual PDF, reading order, PDF-UA and screen-reader",
+    "Incomplete/sampled context treatment for remaining branches"
+  ]
+}

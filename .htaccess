@@ -14,6 +14,13 @@ RewriteRule \.(?:env|ini|log|sql|sqlite|db|bak|backup|old|orig|inc|md|json|ya?ml
 # Only explicitly allowed web assets are served as static files.
 RewriteRule ^assets/(.+\.(?:css|js|svg|png|jpe?g|webp|gif|ico|woff2?))$ public/assets/$1 [L,NC]
 # Canonical extensionless application routes. Internal targets only; never redirect POST bodies.
+RewriteRule ^admin/data\-holds/?$ public/platform-admin/data_holds.php [L,NC]
+RewriteRule ^project\-delete/?$ public/project_delete.php [L,NC]
+RewriteRule ^account\-delete/?$ public/account_delete.php [L,NC]
+RewriteRule ^project\-history/?$ public/project_history.php [L,NC]
+RewriteRule ^project\-archive/?$ public/project_archive.php [L,NC]
+RewriteRule ^project\-archives/?$ public/project_archives.php [L,NC]
+RewriteRule ^project\-restore/?$ public/project_restore.php [L,NC]
 RewriteRule ^admin/readiness/?$ public/platform-admin/readiness.php [L,NC]
 RewriteRule ^admin/providers/?$ public/platform-admin/providers.php [L,NC]
 RewriteRule ^admin/login/?$ public/platform-admin/login.php [L,NC]

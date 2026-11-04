@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-03",
+  "php_tests": {
+    "PASS": 423,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0
+  },
+  "php_lint_files": 833,
+  "migrations": 44,
+  "new_factor_assertions": 195,
+  "partially_observed_factors": 58,
+  "new_large_file_rows": 19000,
+  "large_file_integration_assertions": 107,
+  "lifecycle_integration_assertions": 16,
+  "ga4_adjustment_integration_assertions": 17,
+  "tagged_pdf_structure_checked": 112,
+  "pdf_geometry_checked_pages": 237,
+  "pdf_ua_certified": false,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "production": "NO-GO",
+  "plan_complete": false
+}

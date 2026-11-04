@@ -1,0 +1,19 @@
+[
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/service-workbench.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "tests/comparison_top_level_reasons.js"
+    ],
+    "exit_code": 0,
+    "output": "PASS 24 dynamic comparison reason/immutability checks\n"
+  }
+]

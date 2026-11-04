@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../../src/Db.php';require_once __DIR__.'/../../src/Dashboard/ProjectCreator.php';require_once __DIR__.'/../../src/Dashboard/ProjectLifecycle.php';
+use AIVisiory\Infrastructure\Db;use AIVisiory\Dashboard\{ProjectCreator,ProjectLifecycle as L};
+if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||!str_contains((string)getenv('AIVISIORY_DSN'),'dbname=aivisiory_integration_test;'))exit(77);
+$db=Db::connect();$tag=bin2hex(random_bytes(6));$tenant=null;$users=[];$renamed=false;$auditBackup="audit_unavailable_".$tag;$checks=0;
+function eventOk(bool $ok,string $why):void{global $checks;if(!$ok)throw new RuntimeException($why);$checks++;}
+function eventDenied(callable $fn,string $why):void{try{$fn();throw new LogicException('accepted '.$why);}catch(RuntimeException $e){eventOk($e->getMessage()==='FORBIDDEN',$why);}}
+try{
+ $db->prepare('INSERT INTO tenants(name) VALUES(?)')->execute(['Audit '.$tag]);$tenant=(int)$db->lastInsertId();
+ foreach(['owner','member'] as $role){$db->prepare('INSERT INTO users(email) VALUES(?)')->execute([$role.'-'.$tag.'@example.invalid']);$id=(int)$db->lastInsertId();$users[]=$id;$$role=$id;$db->prepare('INSERT INTO tenant_memberships(tenant_id,user_id,role) VALUES(?,?,?)')->execute([$tenant,$id,$role]);}
+ $project=ProjectCreator::create($db,$tenant,$owner,'audit-'.$tag.'.example');$other=ProjectCreator::create($db,$tenant,$owner,'other-'.$tag.'.example');$db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$tenant,$project,$member]);
+ eventOk(L::events($db,$tenant,$owner,$project)===[],'initially empty');L::archive($db,$tenant,$owner,$project);$first=L::events($db,$tenant,$owner,$project);eventOk(count($first)===1&&$first[0]['event_type']==='ARCHIVED','archive one event');eventOk($first[0]['before_archived_at']===null&&$first[0]['after_archived_at']!==null&&(int)$first[0]['actor_user_id']===$owner,'actor and exact transition');
+ L::archive($db,$tenant,$owner,$project);eventOk(count(L::events($db,$tenant,$owner,$project))===1,'archive retry does not manufacture events');eventDenied(fn()=>L::archive($db,$tenant,$member,$project),'member cannot mutate');eventDenied(fn()=>L::events($db,$tenant,$member,$project),'member cannot read audit');
+ L::restore($db,$tenant,$owner,$project);$after=L::events($db,$tenant,$owner,$project);eventOk(count($after)===2&&$after[0]['event_type']==='RESTORED','restore retains archive event');eventOk($after[0]['before_archived_at']===$first[0]['after_archived_at']&&$after[0]['after_archived_at']===null&&(int)$after[0]['before_archived_by_user_id']===$owner,'restore keeps prior audit details');L::restore($db,$tenant,$owner,$project);eventOk(count(L::events($db,$tenant,$owner,$project))===2,'restore retry no duplicate');L::archive($db,$tenant,$owner,$project);
+ $page=L::events($db,$tenant,$owner,$project,2);$next=L::events($db,$tenant,$owner,$project,2,(int)$page[1]['id']);eventOk(count($page)===2&&count($next)===1&&(int)$next[0]['id']<(int)$page[1]['id'],'bounded cursor pagination');eventOk(L::events($db,$tenant,$owner,$other)===[],'other project isolated');eventDenied(fn()=>L::events($db,$tenant+1000000,$owner,$project),'cross tenant denied');
+ // Fault injection stays within the exact disposable schema. Renaming the
+ // table avoids granting SUPER or weakening MySQL binary-log protections.
+ $db->exec('RENAME TABLE project_lifecycle_events TO '.$auditBackup);$renamed=true;
+ try{L::restore($db,$tenant,$owner,$project);throw new LogicException('restore accepted without audit');}catch(PDOException $e){eventOk($e->getCode()==='42S02','audit write failure surfaced');}finally{$db->exec('RENAME TABLE '.$auditBackup.' TO project_lifecycle_events');$renamed=false;}
+ $q=$db->prepare('SELECT archived_at FROM projects WHERE id=?');$q->execute([$project]);eventOk($q->fetchColumn()!==null&&count(L::events($db,$tenant,$owner,$project))===3,'audit and project rollback atomically');
+ $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute([$project,$owner]);eventDenied(fn()=>L::events($db,$tenant,$owner,$project),'revoked manager read denied');eventDenied(fn()=>L::restore($db,$tenant,$owner,$project),'revoked manager write denied');
+ $out=__DIR__.'/../../verification/native-stream-factors-2026-11-03';if(!is_dir($out))mkdir($out,0775,true);file_put_contents($out.'/lifecycle-events.json',json_encode(['checks'=>$checks,'scope'=>'Local atomic archive/restore audit, replay, cursor and role/scope isolation; not complete deletion/retention acceptance'],JSON_PRETTY_PRINT));echo "PASS $checks lifecycle event integration checks\n";
+}finally{
+ if($renamed)$db->exec('RENAME TABLE '.$auditBackup.' TO project_lifecycle_events');if($tenant){$db->prepare('DELETE FROM project_lifecycle_events WHERE tenant_id=?')->execute([$tenant]);$db->prepare('DELETE FROM project_memberships WHERE tenant_id=?')->execute([$tenant]);$db->prepare('DELETE FROM projects WHERE tenant_id=?')->execute([$tenant]);$db->prepare('DELETE FROM tenant_memberships WHERE tenant_id=?')->execute([$tenant]);}foreach($users as $id)$db->prepare('DELETE FROM users WHERE id=?')->execute([$id]);if($tenant)$db->prepare('DELETE FROM tenants WHERE id=?')->execute([$tenant]);
+}

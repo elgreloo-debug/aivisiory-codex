@@ -1,0 +1,28 @@
+{
+    "status": "PASS",
+    "assertions": 336,
+    "cases": {
+        "dataset_incomplete": "PASS",
+        "dataset_sampled": "PASS",
+        "dataset_both": "PASS",
+        "dataset_declared_complete": "PASS",
+        "dataset_unknown": "PASS",
+        "gsc_incomplete": "PASS",
+        "gsc_sampled": "PASS",
+        "gsc_both": "PASS",
+        "gsc_declared_complete": "PASS",
+        "gsc_unknown": "PASS",
+        "ga4_incomplete": "PASS",
+        "ga4_sampled": "PASS",
+        "ga4_both": "PASS",
+        "ga4_declared_complete": "PASS",
+        "ga4_unknown": "PASS"
+    },
+    "locales": [
+        "en",
+        "ru",
+        "uk"
+    ],
+    "full_acceptance": false,
+    "scope": "Declared quality gate, raw metrics, repeatability, JSON roundtrip and server HTML\/PDF render; no database\/browser\/provider verification"
+}

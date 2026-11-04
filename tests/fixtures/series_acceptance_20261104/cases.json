@@ -1,0 +1,504 @@
+{
+  "oracle": "100→80 crosses inclusive20% decline,80→79 does not.100→79=-21%.0.1→0.3 events: +0.2/+200%; no causal attribution. Priority ordering is stable among equal severities.",
+  "cases": {
+    "decline_boundary": {
+      "service": "decline_detection",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-02",
+            "value": 80
+          },
+          {
+            "date": "2026-10-03",
+            "value": 79
+          }
+        ]
+      },
+      "expected": {
+        "metrics.alerts": 1,
+        "metrics.points_checked": 3,
+        "detail.alerts.0.change_percent": -20,
+        "detail.period.start": "2026-10-01"
+      },
+      "pdf": true
+    },
+    "decline_below_threshold": {
+      "service": "decline_detection",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-02",
+            "value": 80.001
+          }
+        ]
+      },
+      "expected": {
+        "metrics.alerts": 0
+      },
+      "pdf": false
+    },
+    "growth_normalized": {
+      "service": "growth_opportunities",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-02",
+            "value": 80
+          },
+          {
+            "date": "2026-10-03",
+            "value": 79
+          }
+        ],
+        "keywords": [
+          " SEO audit ",
+          "seo audit",
+          "SEO AUDIT",
+          "other"
+        ]
+      },
+      "expected": {
+        "metrics.keyword_count": 2,
+        "detail.trend.percent_change": -21,
+        "detail.opportunity": "REVIEW_DECLINE_OR_STAGNATION"
+      },
+      "pdf": true
+    },
+    "growth_zero_baseline": {
+      "service": "growth_opportunities",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 0
+          },
+          {
+            "date": "2026-10-02",
+            "value": 5
+          }
+        ],
+        "keywords": []
+      },
+      "expected": {
+        "detail.trend.percent_change": null,
+        "detail.trend.absolute_change": 5
+      },
+      "pdf": false
+    },
+    "growth_unicode_blank": {
+      "service": "growth_opportunities",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-02",
+            "value": 80
+          },
+          {
+            "date": "2026-10-03",
+            "value": 79
+          }
+        ],
+        "keywords": [
+          " "
+        ]
+      },
+      "error": "INVALID_KEYWORDS",
+      "pdf": false
+    },
+    "growth_overflow": {
+      "service": "growth_opportunities",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 1e-308
+          },
+          {
+            "date": "2026-10-02",
+            "value": 1e+308
+          }
+        ],
+        "keywords": []
+      },
+      "error": "INVALID_CALCULATED_METRIC",
+      "pdf": false
+    },
+    "decline_detection_duplicate_date": {
+      "service": "decline_detection",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-01",
+            "value": 100
+          }
+        ]
+      },
+      "error": "INVALID_HISTORY",
+      "pdf": false
+    },
+    "decline_detection_reversed": {
+      "service": "decline_detection",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-03",
+            "value": 79
+          },
+          {
+            "date": "2026-10-02",
+            "value": 80
+          },
+          {
+            "date": "2026-10-01",
+            "value": 100
+          }
+        ]
+      },
+      "error": "INVALID_HISTORY",
+      "pdf": false
+    },
+    "decline_detection_single": {
+      "service": "decline_detection",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          }
+        ]
+      },
+      "error": "INVALID_HISTORY",
+      "pdf": false
+    },
+    "growth_opportunities_duplicate_date": {
+      "service": "growth_opportunities",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-01",
+            "value": 100
+          }
+        ],
+        "keywords": []
+      },
+      "error": "INVALID_HISTORY",
+      "pdf": false
+    },
+    "growth_opportunities_reversed": {
+      "service": "growth_opportunities",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-03",
+            "value": 79
+          },
+          {
+            "date": "2026-10-02",
+            "value": 80
+          },
+          {
+            "date": "2026-10-01",
+            "value": 100
+          }
+        ],
+        "keywords": []
+      },
+      "error": "INVALID_HISTORY",
+      "pdf": false
+    },
+    "growth_opportunities_single": {
+      "service": "growth_opportunities",
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          }
+        ],
+        "keywords": []
+      },
+      "error": "INVALID_HISTORY",
+      "pdf": false
+    },
+    "action_priority": {
+      "service": "action_plan",
+      "input": {
+        "findings": [
+          {
+            "code": "LOW_FIRST",
+            "severity": "low"
+          },
+          {
+            "code": "CRITICAL",
+            "severity": "critical"
+          },
+          {
+            "code": "HIGH_FIRST",
+            "severity": "high"
+          },
+          {
+            "code": "HIGH_SECOND",
+            "severity": "high"
+          }
+        ]
+      },
+      "expected": {
+        "metrics.findings_count": 4,
+        "metrics.actions_count": 4,
+        "detail.actions.0.finding_code": "CRITICAL",
+        "detail.actions.1.finding_code": "HIGH_FIRST",
+        "detail.actions.2.finding_code": "HIGH_SECOND"
+      },
+      "pdf": true
+    },
+    "action_empty": {
+      "service": "action_plan",
+      "input": {
+        "findings": []
+      },
+      "error": "INVALID_FINDINGS",
+      "pdf": false
+    },
+    "action_invalid_severity": {
+      "service": "action_plan",
+      "input": {
+        "findings": [
+          {
+            "code": "TEST",
+            "severity": "urgent"
+          }
+        ]
+      },
+      "error": "INVALID_FINDINGS",
+      "pdf": false
+    },
+    "postfix_fractional": {
+      "service": "post_fix_impact",
+      "input": {
+        "baseline": {
+          "gsc": {
+            "clicks": 10,
+            "impressions": 100
+          },
+          "ga4": {
+            "sessions": 20,
+            "conversions": 0.1
+          }
+        },
+        "gsc": {
+          "clicks": 15,
+          "impressions": 150
+        },
+        "ga4": {
+          "sessions": 30,
+          "conversions": 0.3
+        },
+        "baseline_period": {
+          "start": "2026-09-01",
+          "end": "2026-09-30"
+        },
+        "current_period": {
+          "start": "2026-10-01",
+          "end": "2026-10-30"
+        }
+      },
+      "expected": {
+        "metrics.ga4.conversions.absolute_change": 0.2,
+        "metrics.ga4.conversions.percent_change": 200,
+        "metrics.gsc.clicks.percent_change": 50,
+        "detail.attribution": "NOT_ESTABLISHED",
+        "/metric_provenance/ga4.conversions.before/period/start": "2026-09-01"
+      },
+      "pdf": true
+    },
+    "postfix_zero_denominator": {
+      "service": "post_fix_impact",
+      "input": {
+        "baseline": {
+          "gsc": {
+            "clicks": 10,
+            "impressions": 100
+          },
+          "ga4": {
+            "sessions": 20,
+            "conversions": 0
+          }
+        },
+        "gsc": {
+          "clicks": 15,
+          "impressions": 150
+        },
+        "ga4": {
+          "sessions": 30,
+          "conversions": 0.5
+        },
+        "baseline_period": {
+          "start": "2026-09-01",
+          "end": "2026-09-30"
+        },
+        "current_period": {
+          "start": "2026-10-01",
+          "end": "2026-10-30"
+        }
+      },
+      "expected": {
+        "metrics.ga4.conversions.percent_change": null,
+        "metrics.ga4.conversions.absolute_change": 0.5
+      },
+      "pdf": false
+    },
+    "postfix_missing_period": {
+      "service": "post_fix_impact",
+      "input": {
+        "baseline": {
+          "gsc": {
+            "clicks": 10,
+            "impressions": 100
+          },
+          "ga4": {
+            "sessions": 20,
+            "conversions": 0.1
+          }
+        },
+        "gsc": {
+          "clicks": 15,
+          "impressions": 150
+        },
+        "ga4": {
+          "sessions": 30,
+          "conversions": 0.3
+        },
+        "baseline_period": {
+          "start": "2026-09-01",
+          "end": "2026-09-30"
+        }
+      },
+      "error": "COMPARISON_PERIODS_REQUIRED",
+      "pdf": false
+    },
+    "postfix_overlap": {
+      "service": "post_fix_impact",
+      "input": {
+        "baseline": {
+          "gsc": {
+            "clicks": 10,
+            "impressions": 100
+          },
+          "ga4": {
+            "sessions": 20,
+            "conversions": 0.1
+          }
+        },
+        "gsc": {
+          "clicks": 15,
+          "impressions": 150
+        },
+        "ga4": {
+          "sessions": 30,
+          "conversions": 0.3
+        },
+        "baseline_period": {
+          "start": "2026-09-01",
+          "end": "2026-09-30"
+        },
+        "current_period": {
+          "start": "2026-09-30",
+          "end": "2026-10-30"
+        }
+      },
+      "error": "OVERLAPPING_COMPARISON_PERIODS",
+      "pdf": false
+    },
+    "postfix_inconsistent": {
+      "service": "post_fix_impact",
+      "input": {
+        "baseline": {
+          "gsc": {
+            "clicks": 101,
+            "impressions": 100
+          },
+          "ga4": {
+            "sessions": 20,
+            "conversions": 0.1
+          }
+        },
+        "gsc": {
+          "clicks": 15,
+          "impressions": 150
+        },
+        "ga4": {
+          "sessions": 30,
+          "conversions": 0.3
+        },
+        "baseline_period": {
+          "start": "2026-09-01",
+          "end": "2026-09-30"
+        },
+        "current_period": {
+          "start": "2026-10-01",
+          "end": "2026-10-30"
+        }
+      },
+      "error": "INCONSISTENT_METRICS",
+      "pdf": false
+    },
+    "postfix_event_precision": {
+      "service": "post_fix_impact",
+      "input": {
+        "baseline": {
+          "gsc": {
+            "clicks": 10,
+            "impressions": 100
+          },
+          "ga4": {
+            "sessions": 20,
+            "conversions": 0.1
+          }
+        },
+        "gsc": {
+          "clicks": 15,
+          "impressions": 150
+        },
+        "ga4": {
+          "sessions": 30,
+          "conversions": 1e-07
+        },
+        "baseline_period": {
+          "start": "2026-09-01",
+          "end": "2026-09-30"
+        },
+        "current_period": {
+          "start": "2026-10-01",
+          "end": "2026-10-30"
+        }
+      },
+      "error": "ATTRIBUTION_PRECISION_LOSS",
+      "pdf": false
+    }
+  }
+}

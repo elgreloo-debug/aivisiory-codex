@@ -1,0 +1,19 @@
+{
+    "status": "PASS",
+    "assertions": 441,
+    "cases": {
+        "ctr_opportunities_incomplete": "PASS",
+        "ctr_opportunities_sampled": "PASS",
+        "ctr_opportunities_both": "PASS",
+        "ctr_opportunities_declared_complete": "PASS",
+        "ctr_opportunities_empty": "PASS",
+        "ctr_opportunities_absent": "PASS",
+        "ranking_opportunities_incomplete": "PASS",
+        "ranking_opportunities_sampled": "PASS",
+        "ranking_opportunities_both": "PASS",
+        "ranking_opportunities_declared_complete": "PASS",
+        "ranking_opportunities_empty": "PASS",
+        "ranking_opportunities_absent": "PASS"
+    },
+    "full_acceptance": false
+}

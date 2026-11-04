@@ -1,0 +1,661 @@
+{
+    "checks": 4216,
+    "cases": {
+        "valid": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "One nonempty title,description,H1,H2; consecutive hierarchy; entity decoded.",
+            "elapsed_seconds": 0.147,
+            "status": "PASS"
+        },
+        "missing_title": {
+            "expected": {
+                "B01": {
+                    "status": "NEEDS_REVIEW",
+                    "title_count": 0,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "No title declaration.",
+            "elapsed_seconds": 0.144,
+            "status": "PASS"
+        },
+        "empty_title": {
+            "expected": {
+                "B01": {
+                    "status": "NEEDS_REVIEW",
+                    "title_count": 1,
+                    "empty_title_count": 1
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "ASCII whitespace is empty.",
+            "elapsed_seconds": 0.147,
+            "status": "PASS"
+        },
+        "unicode_empty_title": {
+            "expected": {
+                "B01": {
+                    "status": "NEEDS_REVIEW",
+                    "title_count": 1,
+                    "empty_title_count": 1
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "NBSP and em space are whitespace, not a title.",
+            "elapsed_seconds": 0.141,
+            "status": "PASS"
+        },
+        "duplicate_equal_title": {
+            "expected": {
+                "B01": {
+                    "status": "NEEDS_REVIEW",
+                    "title_count": 2,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Even identical duplicate declarations require review.",
+            "elapsed_seconds": 0.146,
+            "status": "PASS"
+        },
+        "duplicate_empty_title": {
+            "expected": {
+                "B01": {
+                    "status": "NEEDS_REVIEW",
+                    "title_count": 2,
+                    "empty_title_count": 1
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Nonempty first title does not hide empty duplicate.",
+            "elapsed_seconds": 0.145,
+            "status": "PASS"
+        },
+        "body_title_not_head": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Body title is not a head title.",
+            "elapsed_seconds": 0.145,
+            "status": "PASS"
+        },
+        "missing_description": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "NEEDS_REVIEW",
+                    "description_count": 0,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "No description declaration.",
+            "elapsed_seconds": 0.145,
+            "status": "PASS"
+        },
+        "description_name_case_space": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "NEEDS_REVIEW",
+                    "description_count": 0,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Metadata names match the exact keyword ignoring ASCII case; surrounding whitespace makes a different name and is not silently repaired.",
+            "elapsed_seconds": 0.144,
+            "status": "PASS"
+        },
+        "empty_description_unicode": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "NEEDS_REVIEW",
+                    "description_count": 1,
+                    "empty_description_count": 1
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Unicode whitespace description is empty.",
+            "elapsed_seconds": 0.149,
+            "status": "PASS"
+        },
+        "missing_content_attribute": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "NEEDS_REVIEW",
+                    "description_count": 1,
+                    "empty_description_count": 1
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Missing content attribute is an empty declaration.",
+            "elapsed_seconds": 0.146,
+            "status": "PASS"
+        },
+        "duplicate_description": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "NEEDS_REVIEW",
+                    "description_count": 2,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Both descriptions are counted.",
+            "elapsed_seconds": 0.147,
+            "status": "PASS"
+        },
+        "missing_h1": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "NEEDS_REVIEW",
+                    "h1_count": 0,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "No H1; a first H2 is not itself a skipped-level transition.",
+            "elapsed_seconds": 0.141,
+            "status": "PASS"
+        },
+        "empty_h1_unicode": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "NEEDS_REVIEW",
+                    "h1_count": 1,
+                    "empty_h1_count": 1
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "H1 count alone does not prove meaningful heading text.",
+            "elapsed_seconds": 0.239,
+            "status": "PASS"
+        },
+        "multiple_meaningful_h1": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 2,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Two meaningful H1s are an observation, not automatic SEO failure.",
+            "elapsed_seconds": 0.234,
+            "status": "PASS"
+        },
+        "empty_h2_unicode": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "NEEDS_REVIEW",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 1
+                }
+            },
+            "reason": "Empty H2 requires review even without a level jump.",
+            "elapsed_seconds": 0.255,
+            "status": "PASS"
+        },
+        "skipped_level": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "NEEDS_REVIEW",
+                    "heading_level_jumps": 1,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "H1 to H3 skips one level.",
+            "elapsed_seconds": 0.253,
+            "status": "PASS"
+        },
+        "descending_levels": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "NEEDS_REVIEW",
+                    "heading_level_jumps": 1,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "H1 to H3 jumps once; H3 to H2 does not add a jump.",
+            "elapsed_seconds": 0.146,
+            "status": "PASS"
+        },
+        "no_headings": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "NEEDS_REVIEW",
+                    "h1_count": 0,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "NOT_MEASURED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "No observed heading hierarchy is unknown, not a perfect outline.",
+            "elapsed_seconds": 0.25,
+            "status": "PASS"
+        },
+        "unicode_multilingual": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Unicode whitespace is collapsed without losing Cyrillic text.",
+            "elapsed_seconds": 0.139,
+            "status": "PASS"
+        },
+        "escaped_markup_title": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Encoded text remains data in reports, not executable markup.",
+            "elapsed_seconds": 0.141,
+            "status": "PASS"
+        },
+        "description_name_case_only": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Exact metadata keyword matching is ASCII case-insensitive.",
+            "elapsed_seconds": 0.145,
+            "status": "PASS"
+        },
+        "body_description_not_head": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "NEEDS_REVIEW",
+                    "description_count": 0,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "OBSERVED",
+                    "h1_count": 1,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "OBSERVED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Body metadata is not a description declaration in the parsed head.",
+            "elapsed_seconds": 0.138,
+            "status": "PASS"
+        },
+        "template_only_headings": {
+            "expected": {
+                "B01": {
+                    "status": "OBSERVED",
+                    "title_count": 1,
+                    "empty_title_count": 0
+                },
+                "B02": {
+                    "status": "OBSERVED",
+                    "description_count": 1,
+                    "empty_description_count": 0
+                },
+                "B03": {
+                    "status": "NEEDS_REVIEW",
+                    "h1_count": 0,
+                    "empty_h1_count": 0
+                },
+                "B04": {
+                    "status": "NOT_MEASURED",
+                    "heading_level_jumps": 0,
+                    "empty_secondary_headings": 0
+                }
+            },
+            "reason": "Headings in an inert template do not establish a document outline.",
+            "elapsed_seconds": 0.137,
+            "status": "PASS"
+        }
+    },
+    "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+    ],
+    "fully_accepted": 0,
+    "scope": "Independent parsed-HTML metadata contracts; not full semantic\/source\/service certification"
+}

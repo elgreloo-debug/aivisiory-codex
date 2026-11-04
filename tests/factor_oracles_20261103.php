@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Seo/HtmlSignals.php';require_once __DIR__.'/../src/Seo/FactorEvidence.php';require_once __DIR__.'/../src/Seo/DatasetFactorEvidence.php';require_once __DIR__.'/../src/Seo/HttpFactorEvidence.php';
+use AIVisiory\Seo\{HtmlSignals,FactorEvidence,DatasetFactorEvidence as D,HttpFactorEvidence as H};
+$checks=0;$ledger=[];
+function oracleOk(bool $ok,string $case):void{global $checks;if(!$ok)throw new RuntimeException($case);$checks++;}
+function sameNumber(mixed $a,mixed $b):bool{return (is_int($a)||is_float($a))&&(is_int($b)||is_float($b))?(float)$a===(float)$b:$a===$b;}
+function recordOracle(string $id,string $source,string $claim):void{global $ledger;$ledger[$id]['sources'][$source]=$claim;$ledger[$id]['fully_accepted']=false;}
+$f=json_decode(file_get_contents(__DIR__.'/fixtures/factor_oracles_20261103/html.json'),true,512,JSON_THROW_ON_ERROR);
+$actual=FactorEvidence::fromSignals(HtmlSignals::inspect($f['html'],$f['url']))['factors'];$missing=FactorEvidence::fromSignals(['source'=>'HTML_ONLY'])['factors'];
+foreach($f['expected'] as $id=>$fields){
+ foreach($fields as $key=>$value)oracleOk(sameNumber($actual[$id]['evidence'][$key]??null,$value),$id.'.'.$key.' independent count');
+ oracleOk($missing[$id]['status']==='NOT_MEASURED',$id.' missing is unknown');oracleOk($actual[$id]['limitation']!=='',$id.' explicit limit');recordOracle($id,'HTML_ONLY',implode(', ',array_keys($fields)));
+}
+// New independent counterexample: a duplicate title must not be silently selected.
+$bad=str_replace('<title>North</title>','<title>North</title><title>South</title>',$f['html']);$b=FactorEvidence::fromSignals(HtmlSignals::inspect($bad,$f['url']))['factors'];oracleOk($b['B01']['status']==='NEEDS_REVIEW'&&$b['B01']['evidence']['title_count']===2,'duplicate titles are review, not single title');
+$bad=str_replace('alt="Forest"','',$f['html']);$b=FactorEvidence::fromSignals(HtmlSignals::inspect($bad,$f['url']))['factors'];oracleOk($b['B14']['evidence']['missing_alt_attribute']===1&&$b['B14']['status']==='NEEDS_REVIEW','empty alt differs from absent alt');
+$g=['start'=>'2026-10-01','end'=>'2026-10-31','rows'=>[['date'=>'2026-10-20','query'=>'solar','url'=>'https://example.org/a','device'=>'mobile','country'=>'ukr','clicks'=>1,'impressions'=>20,'position'=>2],['date'=>'2026-10-20','query'=>'solar','url'=>'https://example.org/b','device'=>'desktop','country'=>'pol','clicks'=>3,'impressions'=>60,'position'=>6]]];
+$a=D::build('gsc',$g)['factors'];$empty=$g;$empty['rows']=[];$unknown=D::build('gsc',$empty)['factors'];
+foreach(['K01'=>['impressions',80],'K02'=>['clicks',4],'K03'=>['ctr',.05],'K04'=>['position',5]] as $id=>[$key,$value]){oracleOk(sameNumber($a[$id]['evidence'][$key],$value),$id.' independent weighted arithmetic');oracleOk($unknown[$id]['status']==='NOT_MEASURED',$id.' empty not zero');recordOracle($id,'USER_IMPORTED_DATA',$key);}
+foreach(['K05'=>'query','K06'=>'url','K07'=>'device','K08'=>'country'] as $id=>$dim){oracleOk($a[$id]['evidence']['dimension']===$dim&&$unknown[$id]['status']==='NOT_MEASURED',$id.' dimension and empty');recordOracle($id,'USER_IMPORTED_DATA','group by '.$dim);}
+$groups=$a['K05']['evidence']['groups']['solar'];oracleOk($groups['clicks']===4&&$groups['impressions']===80&&sameNumber($groups['position'],5),'query group expected totals');oracleOk(count($a['K06']['evidence']['groups'])===2,'two distinct URLs');oracleOk($a['K07']['evidence']['groups']['mobile']['clicks']===1,'mobile clicks');oracleOk($a['K08']['evidence']['groups']['pol']['impressions']===60,'country impressions');
+$g['rows'][0]['device']='all';oracleOk(D::build('gsc',$g)['factors']['K07']['status']==='NOT_MEASURED','partial device cannot masquerade as full breakdown');
+$g['rows'][]=$g['rows'][0];try{D::build('gsc',$g);throw new LogicException('duplicate accepted');}catch(InvalidArgumentException $e){oracleOk($e->getMessage()==='DUPLICATE_GSC_ROW','duplicate rejected');}
+$at='2026-10-20T00:00:00Z';$p=['observed_at'=>$at,'kind'=>'field_samples','lcp_ms'=>[900,100,500,300],'inp_ms'=>[160,40,120,80],'cls'=>[.4,.1,.3,.2],'ttfb_ms'=>[800,200,600,400],'fcp_ms'=>[1000,250,750,500]];$a=D::build('pagespeed',$p)['factors'];$lab=D::build('pagespeed',['observed_at'=>$at,'kind'=>'lab','lighthouse_performance'=>.87])['factors'];
+foreach(['C01'=>['lcp_ms',500],'C02'=>['inp_ms',120],'C03'=>['cls',.3],'C04'=>['ttfb_ms',600],'C05'=>['fcp_ms',750]] as $id=>[$key,$value]){oracleOk(sameNumber($a[$id]['evidence'][$key],$value),$id.' sorted nearest-rank p75');oracleOk($lab[$id]['status']==='NOT_MEASURED',$id.' lab does not imply field');recordOracle($id,'USER_IMPORTED_DATA',$key.' p75');}
+oracleOk($a['C06']['status']==='NOT_MEASURED'&&$lab['C06']['evidence']['lighthouse_performance']===.87,'separate field and lab');recordOracle('C06','USER_IMPORTED_DATA','lighthouse_performance');
+$capture=['source'=>'HTTP_CAPTURE','responses'=>[['url'=>'https://example.org/a','status'=>302,'headers'=>['Location'=>'/b']],['url'=>'https://example.org/b','status'=>307,'headers'=>['Location'=>'/c']],['url'=>'https://example.org/c','status'=>200,'headers'=>['x-robots-tag'=>'index, follow'],'ttfb_ms'=>0,'duration_ms'=>12]]];$a=H::fromCapture($capture)['factors'];
+foreach(['A01'=>['final_status',200],'A26'=>['error_response_count',0],'A08'=>['redirect_hops',2],'A09'=>['repeated_url_in_capture',false],'A04'=>['potential_restrictions',[]],'C04'=>['captured_ttfb_ms',0],'C22'=>['captured_response_duration_ms',12]] as $id=>[$key,$value]){oracleOk($a[$id]['status']==='OBSERVED'&&sameNumber($a[$id]['evidence'][$key],$value),$id.' independently authored HTTP observation');recordOracle($id,'HTTP_CAPTURE',$key);}
+$b=$capture;unset($b['responses'][2]['ttfb_ms'],$b['responses'][2]['duration_ms']);$a=H::fromCapture($b)['factors'];oracleOk($a['C04']['status']==='NOT_MEASURED'&&$a['C22']['status']==='NOT_MEASURED','zero time is measured, absent is unknown');
+$b=$capture;$b['responses'][0]['headers']['Location']='/wrong';oracleOk(H::fromCapture($b)['factors']['A08']['status']==='NEEDS_REVIEW','wrong location chain not accepted');
+$b=$capture;$b['responses'][2]['headers']['x-robots-tag']='none';oracleOk(H::fromCapture($b)['factors']['A04']['status']==='NEEDS_REVIEW','restrictive directive counterexample');
+$b=$capture;$b['responses'][2]['status']=503;$a=H::fromCapture($b)['factors'];oracleOk($a['A01']['status']==='NEEDS_REVIEW'&&$a['A26']['evidence']['error_response_count']===1,'error final status counted');
+oracleOk(count($ledger)===58,'exact 58 unique bounded factors');ksort($ledger);$dir=getenv('AIVISIORY_FACTOR_ORACLE_OUT')?:'';
+if($dir!==''){if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$dir)||str_contains($dir,'..'))throw new RuntimeException('INVALID_OUTPUT');$dest=dirname(__DIR__).'/'.$dir;if(!is_dir($dest))mkdir($dest,0775,true);file_put_contents($dest.'/factor-oracles.json',json_encode(['checks'=>$checks,'bounded_factors'=>58,'fully_accepted'=>0,'coverage'=>'New independently authored HTML/dataset/HTTP observations; no full source or recommendation/UI/PDF/recheck acceptance','factors'=>$ledger],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE));}
+echo "PASS $checks new independent assertions across58 bounded factors;0 certified\n";

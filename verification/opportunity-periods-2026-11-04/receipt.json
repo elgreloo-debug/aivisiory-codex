@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "scope": "CTR/ranking supplied periods, dated-row validation, threshold boundaries and localized typed summary",
+  "analyzer_version": "service-workbench-20261104-opps",
+  "method_version": "local-data-methods-20261104",
+  "targeted_assertions": 241,
+  "existing_tests_pass": [
+    "tests/data_and_pricing_v514.php (assertions enabled)",
+    "tests/consolidated_edge_v247.php",
+    "tests/test_service_pipeline_v422.php"
+  ],
+  "pdf_text_files": 6,
+  "full_suite_rerun": false,
+  "source_sha256": {
+    "src/Services/LocalDataProcessors.php": "7eb851a1b96d8b8be714c579a8ac40fec8aac8b6b5ab5ce452e177822f7a99a8",
+    "src/ServiceWorkbench/Executor.php": "1c7d6d42cfe4ce4e6654c3ff3e1b30f6304d03aabed2bc053d09074d0dffe5ef",
+    "src/ServiceWorkbench/MetricText.php": "c75490ea1cd908eeeff81976b98509c019d7c3f419d5ffbe5b26e1c9b77daf70",
+    "tests/opportunity_periods_20261104.php": "a410f35c7255976ec3faed5cb80fbd77c8aad4c92f3d7fc6d354a5ff875c84ae",
+    "tests/check_opportunity_period_pdfs.py": "db75e0fb8db5d0e5d2e8e86f3ef1dde3ab569077bf5b4cba42ebbf3ae8136b3a"
+  },
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271,
+  "not_verified": [
+    "Persistence/ACL for new summary",
+    "Browser interaction",
+    "Sampled/incomplete quality gate for CTR/ranking",
+    "Visual PDF, reading order, PDF/UA",
+    "Real sources"
+  ]
+}

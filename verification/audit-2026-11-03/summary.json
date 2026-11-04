@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-03",
+  "timezone": "Europe/Kyiv",
+  "report": "docs/FULL_AUDIT_2026_11_03_RU.md",
+  "report_sha256": "c98620fa4d2c74e67c9a90383f362b4b86ad5cf577523185563e181316b1ff24",
+  "root_php_suites": 417,
+  "php_lint_files": 821,
+  "js_syntax_files": 21,
+  "full_service_acceptance": 0,
+  "full_factor_acceptance": 0,
+  "production": "NO-GO",
+  "current_changes_in_reconstructed_v523_archive": false,
+  "limitations": [
+    "No live API/OAuth/PayPal",
+    "No current browser visual/Firefox/Safari/PDF-UA acceptance",
+    "No new long soak/fault-injection",
+    "HTTP tests use dev router, not Apache rewrite execution"
+  ]
+}

@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto');require('../public/assets/js/batch-import-reader.js');
+const pad=' '.repeat(17*1024*1024),period={start:'2026-10-01',end:'2026-10-31'};
+function file(text){const blob=new Blob([text]);let cancelled=0;return {name:'google.json',size:blob.size,get cancelled(){return cancelled;},arrayBuffer(){throw Error('FULL_READ_FORBIDDEN');},stream(){let offset=0;return new ReadableStream({async pull(c){if(offset===blob.size){c.close();return;}const end=Math.min(offset+65537,blob.size);c.enqueue(new Uint8Array(await blob.slice(offset,end).arrayBuffer()));offset=end;},cancel(){cancelled++;}});}};}
+function envelope(provider,rows){const context=provider==='google_gsc'?{property:'sc-domain:example.org',dimensions:['date','query','page'],timezone:'UTC',complete:true,sampled:false}:{property:'properties/1',timezone:'UTC',currency:'USD',complete:true,sampled:false};return {response:{rows,rowCount:rows.length+100,metadata:{timeZone:'UTC',subjectToThresholding:false}},request_context:context,period,provider};}
+async function digest(f,info){const hash=crypto.createHash('sha256');let count=0,chunks=0,first,last;for await(const c of BatchImportReader.chunks(f,{_native:{provider:info.native.header.provider,expected_rows:info.native.rows}})){assert.ok(c.rows<=500);assert.ok(Buffer.byteLength(JSON.stringify(c.payload))<200000);assert.equal(c.payload.native.file_rows,info.native.rows);assert.equal(c.payload.native.header.response.rowCount,info.native.rows+100);for(const row of c.payload.native.rows){first??=row;last=row;hash.update(JSON.stringify(row));count++;}chunks++;}return {count,chunks,first,last,sha:hash.digest('hex')};}
+(async()=>{
+ for(const provider of ['google_gsc','google_ga4']){
+  const rows=Array.from({length:19000},(_,i)=>provider==='google_gsc'?{keys:['2026-10-20','я'.repeat(220)+i,'https://example.org/'+'a'.repeat(480)+i],clicks:1,impressions:2,position:3}:{dimensionValues:[{value:'20261020'},{value:'https://example.org/'+'a'.repeat(850)+i},{value:'organic'}],metricValues:[{value:'2'},{value:'1'},{value:'1.25'}]});
+  const text=JSON.stringify(envelope(provider,rows));assert.ok(Buffer.byteLength(text)>16*1024*1024);const f=file(text),info=await BatchImportReader.nativeInfo(f);assert.equal(info.service,provider==='google_gsc'?'gsc':'ga4');assert.equal(info.native.rows,19000);assert.deepEqual(info.native.header.response.rows,[]);
+  const actual=await digest(f,info);assert.equal(actual.count,19000);assert.deepEqual(actual.first,rows[0]);assert.deepEqual(actual.last,rows.at(-1));assert.deepEqual(await digest(f,info),actual);
+  await assert.rejects(async()=>{for await(const c of BatchImportReader.chunks(f,{_native:{provider,expected_rows:18999}})){}},/MANIFEST/);
+  for await(const c of BatchImportReader.chunks(f,{_native:{provider,expected_rows:19000}})){assert.ok(c.rows>0);break;}assert.ok(f.cancelled>0);
+ }
+ const valid='{'+pad+JSON.stringify(envelope('google_gsc',[{keys:['2026-10-20','я\\"[]','https://example.org/'],clicks:1,impressions:2,position:3}])).slice(1);
+ for(const tail of [' garbage',',',']']){let uploaded=0;await assert.rejects(async()=>{for await(const c of BatchImportReader.chunks(file(valid+tail),{_native:{provider:'google_gsc',expected_rows:1}}))uploaded+=c.rows;},/CANONICAL/);assert.equal(uploaded,0);}
+ for(const body of ['"response":{"rows":[1],"rows":[2]},"provider":"google_gsc"','"response":{"rows":[1,]},"provider":"google_gsc"','"rows":[1],"response":{"rows":[2]},"provider":"google_gsc"'])await assert.rejects(()=>BatchImportReader.nativeInfo(file('{'+pad+body+'}')),/CANONICAL/);
+ const huge=envelope('google_gsc',[{}]);huge.response.extra='x'.repeat(65537);await assert.rejects(()=>BatchImportReader.nativeInfo(file('{'+pad+JSON.stringify(huge).slice(1))),/MANIFEST/);
+ const unknown=envelope('unknown',[{}]);await assert.rejects(()=>BatchImportReader.nativeInfo(file('{'+pad+JSON.stringify(unknown).slice(1))),/PROVIDER/);
+ console.log('PASS GSC/GA4 >16MiB,19000 exact rows each,replay,byte budgets,global rowCount,late provider,reader cancellation,malformed tails before upload,duplicate rows keys,header/provider limits');
+})().catch(e=>{console.error(e);process.exit(1);});

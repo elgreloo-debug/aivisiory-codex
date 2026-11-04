@@ -1,0 +1,567 @@
+{
+    "checks": 748,
+    "services": {
+        "page_seo": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.118,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "technical_seo": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.107,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "metadata": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.109,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "content": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.106,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "geo_readiness": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.106,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "schema": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.112,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "images": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.11,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "internal_links": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.107,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "indexability": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.107,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "robots_sitemap": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.108,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "fix_verification": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.116,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "broken_links": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.108,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "gsc": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.109,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "gsc_queries": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.109,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "ga4": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.109,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "keyword_recommendations": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.114,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "rank_tracking": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.115,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "competitor_analysis": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.101,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "content_gaps": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.105,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "search_intent": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.102,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "ai_page_analysis": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.103,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "ai_mentions": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.108,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "pagespeed": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.108,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "mobile": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.108,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "backlinks": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.11,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "ctr_opportunities": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.11,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "ranking_opportunities": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.108,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "conversion_opportunities": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.102,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "decline_detection": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.103,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "growth_opportunities": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.1,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "action_plan": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.105,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "post_fix_impact": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.1,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "history": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.099,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "monitoring": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.105,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        },
+        "reports": {
+            "independent_expectations": "PASS",
+            "counterexample": "PASS",
+            "empty": "PASS",
+            "repeat": "PASS",
+            "secret_rejection": "PASS",
+            "size_limit": "PASS",
+            "html_pdf_locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "elapsed_seconds": 0.113,
+            "fully_accepted": false,
+            "remaining": "Complete branch-specific limits, HTTP\/UI visual\/a11y\/PDF acceptance and real sources where required"
+        }
+    },
+    "fully_accepted": 0,
+    "scope": "Independent bounded supplied-data contracts; not complete35 service certification"
+}

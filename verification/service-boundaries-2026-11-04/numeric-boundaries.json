@@ -1,0 +1,309 @@
+{
+    "checks": 871,
+    "cases": {
+        "lcp_ms_good": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lcp_ms": 2500,
+                "detail.assessments.lcp_ms.band": "good"
+            }
+        },
+        "lcp_ms_needs_improvement": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lcp_ms": 4000,
+                "detail.assessments.lcp_ms.band": "needs_improvement"
+            }
+        },
+        "lcp_ms_poor": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lcp_ms": 4001,
+                "detail.assessments.lcp_ms.band": "poor"
+            }
+        },
+        "inp_ms_good": {
+            "status": "PASS",
+            "expected": {
+                "metrics.inp_ms": 200,
+                "detail.assessments.inp_ms.band": "good"
+            }
+        },
+        "inp_ms_needs_improvement": {
+            "status": "PASS",
+            "expected": {
+                "metrics.inp_ms": 500,
+                "detail.assessments.inp_ms.band": "needs_improvement"
+            }
+        },
+        "inp_ms_poor": {
+            "status": "PASS",
+            "expected": {
+                "metrics.inp_ms": 501,
+                "detail.assessments.inp_ms.band": "poor"
+            }
+        },
+        "cls_good": {
+            "status": "PASS",
+            "expected": {
+                "metrics.cls": 0.1,
+                "detail.assessments.cls.band": "good"
+            }
+        },
+        "cls_needs_improvement": {
+            "status": "PASS",
+            "expected": {
+                "metrics.cls": 0.25,
+                "detail.assessments.cls.band": "needs_improvement"
+            }
+        },
+        "cls_poor": {
+            "status": "PASS",
+            "expected": {
+                "metrics.cls": 0.2501,
+                "detail.assessments.cls.band": "poor"
+            }
+        },
+        "ttfb_ms_good": {
+            "status": "PASS",
+            "expected": {
+                "metrics.ttfb_ms": 800,
+                "detail.assessments.ttfb_ms.band": "good"
+            }
+        },
+        "ttfb_ms_needs_improvement": {
+            "status": "PASS",
+            "expected": {
+                "metrics.ttfb_ms": 1800,
+                "detail.assessments.ttfb_ms.band": "needs_improvement"
+            }
+        },
+        "ttfb_ms_poor": {
+            "status": "PASS",
+            "expected": {
+                "metrics.ttfb_ms": 1801,
+                "detail.assessments.ttfb_ms.band": "poor"
+            }
+        },
+        "fcp_ms_good": {
+            "status": "PASS",
+            "expected": {
+                "metrics.fcp_ms": 1800,
+                "detail.assessments.fcp_ms.band": "good"
+            }
+        },
+        "fcp_ms_needs_improvement": {
+            "status": "PASS",
+            "expected": {
+                "metrics.fcp_ms": 3000,
+                "detail.assessments.fcp_ms.band": "needs_improvement"
+            }
+        },
+        "fcp_ms_poor": {
+            "status": "PASS",
+            "expected": {
+                "metrics.fcp_ms": 3001,
+                "detail.assessments.fcp_ms.band": "poor"
+            }
+        },
+        "p75_two": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lcp_ms": 200
+            }
+        },
+        "p75_three": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lcp_ms": 9
+            }
+        },
+        "p75_four": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lcp_ms": 500
+            }
+        },
+        "p75_thousand": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lcp_ms": 749
+            }
+        },
+        "lab_zero": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lighthouse_performance": 0,
+                "detail.assessments.lighthouse_performance.band": "poor"
+            }
+        },
+        "lab_half": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lighthouse_performance": 0.5,
+                "detail.assessments.lighthouse_performance.band": "needs_improvement"
+            }
+        },
+        "lab_ninety": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lighthouse_performance": 0.9,
+                "detail.assessments.lighthouse_performance.band": "good"
+            }
+        },
+        "lab_one": {
+            "status": "PASS",
+            "expected": {
+                "metrics.lighthouse_performance": 1,
+                "detail.assessments.lighthouse_performance.band": "good"
+            }
+        },
+        "lab_over": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "empty_samples": {
+            "status": "PASS",
+            "expected_error": "INVALID_SAMPLES"
+        },
+        "over_samples": {
+            "status": "PASS",
+            "expected_error": "INVALID_SAMPLES"
+        },
+        "missing_samples": {
+            "status": "PASS",
+            "expected_error": "NO_PERFORMANCE_SAMPLES"
+        },
+        "negative_sample": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "string_sample": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "unknown_kind": {
+            "status": "PASS",
+            "expected_error": "PERFORMANCE_KIND_REQUIRED"
+        },
+        "equal_width": {
+            "status": "PASS",
+            "expected": {
+                "metrics.horizontal_overflow": false
+            }
+        },
+        "fractional_overflow": {
+            "status": "PASS",
+            "expected": {
+                "metrics.horizontal_overflow": true
+            }
+        },
+        "no_overflow": {
+            "status": "PASS",
+            "expected": {
+                "metrics.horizontal_overflow": false
+            }
+        },
+        "one_pixel_viewport": {
+            "status": "PASS",
+            "expected": {
+                "metrics.horizontal_overflow": true
+            }
+        },
+        "maximum_widths": {
+            "status": "PASS",
+            "expected": {
+                "metrics.horizontal_overflow": true
+            }
+        },
+        "empty_content_width": {
+            "status": "PASS",
+            "expected": {
+                "metrics.horizontal_overflow": false
+            }
+        },
+        "zero_viewport": {
+            "status": "PASS",
+            "expected_error": "INVALID_VIEWPORT"
+        },
+        "negative_width": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "over_viewport": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "over_content": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "string_viewport": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "rank_distinct": {
+            "status": "PASS",
+            "expected": {
+                "metrics.observations": 2,
+                "metrics.ranked_urls": 2,
+                "detail.observations.0.position": 1
+            }
+        },
+        "rank_same_url_twice": {
+            "status": "PASS",
+            "expected": {
+                "metrics.observations": 2,
+                "metrics.ranked_urls": 1
+            }
+        },
+        "rank_same_position": {
+            "status": "PASS",
+            "expected": {
+                "metrics.observations": 2,
+                "metrics.ranked_urls": 2
+            }
+        },
+        "rank_empty": {
+            "status": "PASS",
+            "expected": {
+                "status": "NEEDS_DATA",
+                "metrics.observations": null,
+                "metrics.ranked_urls": null
+            }
+        },
+        "rank_thousand": {
+            "status": "PASS",
+            "expected": {
+                "metrics.observations": 1000,
+                "metrics.ranked_urls": 1
+            }
+        },
+        "rank_zero": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "rank_over": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "rank_fractional": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "rank_duplicate": {
+            "status": "PASS",
+            "expected_error": "DUPLICATE_RANK"
+        },
+        "rank_normalized_duplicate": {
+            "status": "PASS",
+            "expected_error": "DUPLICATE_RANK"
+        },
+        "rank_over_rows": {
+            "status": "PASS",
+            "expected_error": "INVALID_ROWS"
+        }
+    },
+    "fully_accepted": false,
+    "scope": "Supplied PageSpeed\/mobile\/rank snapshot boundaries only; no real provider\/browser collection"
+}

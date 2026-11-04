@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Audit;
-require_once __DIR__.'/../Seo/RobotsMetaPolicy.php';
+require_once __DIR__.'/../Seo/RobotsMetaPolicy.php';require_once __DIR__.'/../Seo/OnPageMetadata.php';
 require_once __DIR__.'/SchemaAudit.php';
 /** Bounded single-page observations. No network, JS rendering, ranking or index verification. */
 final class HtmlAudit {
@@ -22,11 +22,10 @@ final class HtmlAudit {
   $robots=\AIVisiory\Seo\RobotsMetaPolicy::inspect(\AIVisiory\Seo\RobotsMetaPolicy::fromDom($xp));
   $conflict=count(array_intersect($robots['directives'],['index','all']))>0&&$robots['noindex'];
   $add('ROBOTS_CONFLICT',['A03','A35'],$conflict?'ISSUE':'PASS',['directives'=>implode(',',$robots['directives']),'scope'=>'HTML_meta_only'],'high');
-  $title=$headValues('//title');$description=$headValues('//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="description"]','content');
+  $metadata=\AIVisiory\Seo\OnPageMetadata::fromDom($xp);$title=$metadata['title_texts'];$description=$metadata['description_texts'];
   $add('DUPLICATE_TITLE',['B01'],count($title)>1?'ISSUE':'PASS',['elements'=>count($title)]);
   $add('DUPLICATE_DESCRIPTION',['B02'],count($description)>1?'ISSUE':'PASS',['elements'=>count($description)]);
-  $skips=0;$emptyHeadings=0;$previous=0;$headings=0;
-  foreach($xp->query('//h1|//h2|//h3|//h4|//h5|//h6') as $n){$level=(int)substr($n->nodeName,1);$headings++;if($previous&&$level>$previous+1)$skips++;if(trim($n->textContent)==='')$emptyHeadings++;$previous=$level;}
+  $skips=count($metadata['heading_level_jumps']);$emptyHeadings=$metadata['empty_headings'];$headings=count($metadata['heading_sequence']);
   $add('HEADING_STRUCTURE',['B04','B18'],($skips||$emptyHeadings)?'ISSUE':($headings?'PASS':'NOT_MEASURED'),['headings'=>$headings,'skipped_levels'=>$skips,'empty'=>$emptyHeadings],'low');
   $language=trim($doc->documentElement?->getAttribute('lang')??'');
   $add('HTML_LANGUAGE',['N11'],preg_match('/^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/D',$language)?'PASS':'ISSUE',['lang'=>$clip($language)]);

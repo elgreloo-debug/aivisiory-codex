@@ -1,0 +1,905 @@
+{
+  "scope": "Independent pypdf/Poppler extraction of87 case PDFs, not PDF/UA or full visual acceptance",
+  "results": [
+    {
+      "file": "content-empty_h1_unicode-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-empty_h1_unicode-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-empty_h1_unicode-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-empty_h2_unicode-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-empty_h2_unicode-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-empty_h2_unicode-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-multiple_meaningful_h1-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-multiple_meaningful_h1-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-multiple_meaningful_h1-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-no_headings-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-no_headings-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-no_headings-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-skipped_level-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-skipped_level-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "content-skipped_level-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-body_description_not_head-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-body_description_not_head-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-body_description_not_head-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-body_title_not_head-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-body_title_not_head-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-body_title_not_head-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-descending_levels-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-descending_levels-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-descending_levels-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-description_name_case_only-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-description_name_case_only-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-description_name_case_only-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-description_name_case_space-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-description_name_case_space-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-description_name_case_space-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_description-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_description-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_description-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_empty_title-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_empty_title-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_empty_title-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_equal_title-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_equal_title-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-duplicate_equal_title-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_description_unicode-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_description_unicode-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_description_unicode-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_h1_unicode-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_h1_unicode-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_h1_unicode-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_h2_unicode-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_h2_unicode-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_h2_unicode-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_title-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_title-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-empty_title-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-escaped_markup_title-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-escaped_markup_title-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-escaped_markup_title-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_content_attribute-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_content_attribute-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_content_attribute-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_description-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_description-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_description-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_h1-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_h1-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_h1-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_title-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_title-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-missing_title-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-multiple_meaningful_h1-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-multiple_meaningful_h1-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-multiple_meaningful_h1-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-no_headings-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-no_headings-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-no_headings-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-skipped_level-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-skipped_level-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-skipped_level-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-template_only_headings-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-template_only_headings-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-template_only_headings-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-unicode_empty_title-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-unicode_empty_title-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-unicode_empty_title-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-unicode_multilingual-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-unicode_multilingual-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-unicode_multilingual-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-valid-en.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-valid-ru.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    },
+    {
+      "file": "metadata-valid-uk.pdf",
+      "factor_ids": [
+        "B01",
+        "B02"
+      ],
+      "states_and_counts": "PASS",
+      "page_bounds": "PASS",
+      "pages": 2
+    }
+  ]
+}

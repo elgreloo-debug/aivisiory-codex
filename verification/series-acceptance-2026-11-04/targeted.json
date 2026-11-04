@@ -1,0 +1,28 @@
+{
+    "status": "PASS",
+    "assertions": 333,
+    "cases": {
+        "decline_boundary": "PASS",
+        "decline_below_threshold": "PASS",
+        "growth_normalized": "PASS",
+        "growth_zero_baseline": "PASS",
+        "growth_unicode_blank": "PASS",
+        "growth_overflow": "PASS",
+        "decline_detection_duplicate_date": "PASS",
+        "decline_detection_reversed": "PASS",
+        "decline_detection_single": "PASS",
+        "growth_opportunities_duplicate_date": "PASS",
+        "growth_opportunities_reversed": "PASS",
+        "growth_opportunities_single": "PASS",
+        "action_priority": "PASS",
+        "action_empty": "PASS",
+        "action_invalid_severity": "PASS",
+        "postfix_fractional": "PASS",
+        "postfix_zero_denominator": "PASS",
+        "postfix_missing_period": "PASS",
+        "postfix_overlap": "PASS",
+        "postfix_inconsistent": "PASS",
+        "postfix_event_precision": "PASS"
+    },
+    "full_acceptance": false
+}

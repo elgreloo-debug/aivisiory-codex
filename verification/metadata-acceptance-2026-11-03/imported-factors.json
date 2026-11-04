@@ -1,0 +1,25 @@
+{
+    "checks": 184,
+    "additional_factor_observation_ids": [
+        "H25",
+        "H27",
+        "H31",
+        "O13",
+        "O11",
+        "F01",
+        "F02",
+        "F05",
+        "J15",
+        "J18",
+        "G20",
+        "G21",
+        "B26",
+        "E12",
+        "P07",
+        "P01",
+        "P02",
+        "I01"
+    ],
+    "fully_accepted": 0,
+    "scope": "Independent numerical\/counterexample\/UI\/PDF contracts for supplied data; no provider or complete semantic certification"
+}

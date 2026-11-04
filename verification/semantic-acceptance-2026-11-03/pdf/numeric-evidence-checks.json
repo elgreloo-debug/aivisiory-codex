@@ -1,0 +1,329 @@
+{
+  "scope": "Independent pypdf text extraction of24 supplied-data factor PDFs, not visual or PDF/UA certification",
+  "results": [
+    {
+      "file": "ga4-en.pdf",
+      "factor_ids": [
+        "H25",
+        "H27",
+        "H31",
+        "O11",
+        "O13"
+      ],
+      "independent_values": [
+        "[\"conversions\"]: 1.375",
+        "[\"revenue_cents\"]: 875",
+        "[\"session_conversion_rate\"]: 0.1",
+        "17.5",
+        "landingPagePlusQueryString"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ga4-ru.pdf",
+      "factor_ids": [
+        "H25",
+        "H27",
+        "H31",
+        "O11",
+        "O13"
+      ],
+      "independent_values": [
+        "[\"conversions\"]: 1.375",
+        "[\"revenue_cents\"]: 875",
+        "[\"session_conversion_rate\"]: 0.1",
+        "17.5",
+        "landingPagePlusQueryString"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ga4-uk.pdf",
+      "factor_ids": [
+        "H25",
+        "H27",
+        "H31",
+        "O11",
+        "O13"
+      ],
+      "independent_values": [
+        "[\"conversions\"]: 1.375",
+        "[\"revenue_cents\"]: 875",
+        "[\"session_conversion_rate\"]: 0.1",
+        "17.5",
+        "landingPagePlusQueryString"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "backlinks-en.pdf",
+      "factor_ids": [
+        "F01",
+        "F02",
+        "F05"
+      ],
+      "independent_values": [
+        "links.example",
+        "sub.links.example",
+        "shop",
+        "anchor counts[\"\"]: 1"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "backlinks-ru.pdf",
+      "factor_ids": [
+        "F01",
+        "F02",
+        "F05"
+      ],
+      "independent_values": [
+        "links.example",
+        "sub.links.example",
+        "shop",
+        "anchor counts[\"\"]: 1"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "backlinks-uk.pdf",
+      "factor_ids": [
+        "F01",
+        "F02",
+        "F05"
+      ],
+      "independent_values": [
+        "links.example",
+        "sub.links.example",
+        "shop",
+        "anchor counts[\"\"]: 1"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-en.pdf",
+      "factor_ids": [
+        "J15",
+        "J18"
+      ],
+      "independent_values": [
+        "keyword volumes[\"unknown\"]",
+        "keyword volumes[\"zero\"]: 0",
+        "keyword difficulties[\"full\"]: 100"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-ru.pdf",
+      "factor_ids": [
+        "J15",
+        "J18"
+      ],
+      "independent_values": [
+        "keyword volumes[\"unknown\"]",
+        "keyword volumes[\"zero\"]: 0",
+        "keyword difficulties[\"full\"]: 100"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-uk.pdf",
+      "factor_ids": [
+        "J15",
+        "J18"
+      ],
+      "independent_values": [
+        "keyword volumes[\"unknown\"]",
+        "keyword volumes[\"zero\"]: 0",
+        "keyword difficulties[\"full\"]: 100"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ai_mentions-en.pdf",
+      "factor_ids": [
+        "G20",
+        "G21"
+      ],
+      "independent_values": [
+        "50",
+        "3",
+        "2"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ai_mentions-ru.pdf",
+      "factor_ids": [
+        "G20",
+        "G21"
+      ],
+      "independent_values": [
+        "50",
+        "3",
+        "2"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ai_mentions-uk.pdf",
+      "factor_ids": [
+        "G20",
+        "G21"
+      ],
+      "independent_values": [
+        "50",
+        "3",
+        "2"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "cannibalization-en.pdf",
+      "factor_ids": [
+        "B26",
+        "E12",
+        "P07"
+      ],
+      "independent_values": [
+        "https://example.org/a",
+        "https://example.org/b",
+        "[\"device\"]: mobile",
+        "[\"country\"]: ukr"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "cannibalization-ru.pdf",
+      "factor_ids": [
+        "B26",
+        "E12",
+        "P07"
+      ],
+      "independent_values": [
+        "https://example.org/a",
+        "https://example.org/b",
+        "[\"device\"]: mobile",
+        "[\"country\"]: ukr"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "cannibalization-uk.pdf",
+      "factor_ids": [
+        "B26",
+        "E12",
+        "P07"
+      ],
+      "independent_values": [
+        "https://example.org/a",
+        "https://example.org/b",
+        "[\"device\"]: mobile",
+        "[\"country\"]: ukr"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-en.pdf",
+      "factor_ids": [
+        "P01"
+      ],
+      "independent_values": [
+        "[\"query\"]: below",
+        "[\"impressions\"]: 100"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-ru.pdf",
+      "factor_ids": [
+        "P01"
+      ],
+      "independent_values": [
+        "[\"query\"]: below",
+        "[\"impressions\"]: 100"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-uk.pdf",
+      "factor_ids": [
+        "P01"
+      ],
+      "independent_values": [
+        "[\"query\"]: below",
+        "[\"impressions\"]: 100"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-en.pdf",
+      "factor_ids": [
+        "P02"
+      ],
+      "independent_values": [
+        "[\"query\"]: four",
+        "[\"query\"]: twenty",
+        "[\"position\"]: 20"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-ru.pdf",
+      "factor_ids": [
+        "P02"
+      ],
+      "independent_values": [
+        "[\"query\"]: four",
+        "[\"query\"]: twenty",
+        "[\"position\"]: 20"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-uk.pdf",
+      "factor_ids": [
+        "P02"
+      ],
+      "independent_values": [
+        "[\"query\"]: four",
+        "[\"query\"]: twenty",
+        "[\"position\"]: 20"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "mobile-en.pdf",
+      "factor_ids": [
+        "I01"
+      ],
+      "independent_values": [
+        "390",
+        "391"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "mobile-ru.pdf",
+      "factor_ids": [
+        "I01"
+      ],
+      "independent_values": [
+        "390",
+        "391"
+      ],
+      "unicode_and_values": "PASS"
+    },
+    {
+      "file": "mobile-uk.pdf",
+      "factor_ids": [
+        "I01"
+      ],
+      "independent_values": [
+        "390",
+        "391"
+      ],
+      "unicode_and_values": "PASS"
+    }
+  ]
+}

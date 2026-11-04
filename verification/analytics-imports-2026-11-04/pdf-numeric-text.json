@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "gsc_native-en.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_native-ru.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_native-uk.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_csv-en.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_csv-ru.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_csv-uk.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_native-en.pdf",
+      "pages": 2,
+      "assertions": 7,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_native-ru.pdf",
+      "pages": 3,
+      "assertions": 7,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_native-uk.pdf",
+      "pages": 2,
+      "assertions": 7,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_csv-en.pdf",
+      "pages": 2,
+      "assertions": 7,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_csv-ru.pdf",
+      "pages": 3,
+      "assertions": 7,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_csv-uk.pdf",
+      "pages": 2,
+      "assertions": 7,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Extracted numerical/locale/period evidence only; not visual, reading-order or PDF-UA certification"
+}

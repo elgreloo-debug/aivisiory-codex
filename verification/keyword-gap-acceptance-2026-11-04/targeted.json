@@ -1,0 +1,12 @@
+{
+    "status": "PASS",
+    "assertions": 106,
+    "services": {
+        "keyword_research": "PASS",
+        "keyword_recommendations": "PASS",
+        "competitor_analysis": "PASS",
+        "content_gaps": "PASS"
+    },
+    "fully_accepted": false,
+    "scope": "Independent lexical set\/graph boundary expectations only; no search volume or search intent verification"
+}

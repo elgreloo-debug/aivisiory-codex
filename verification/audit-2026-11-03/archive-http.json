@@ -1,0 +1,82 @@
+[
+  {
+    "name": "guest archive list denied",
+    "status": "PASS"
+  },
+  {
+    "name": "owner login",
+    "status": "PASS"
+  },
+  {
+    "name": "member login",
+    "status": "PASS"
+  },
+  {
+    "name": "CSP and external confirmation",
+    "status": "PASS"
+  },
+  {
+    "name": "GET archive cannot mutate",
+    "status": "PASS"
+  },
+  {
+    "name": "CSRF archive rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "member archive rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "member list rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "owner archives with locale redirect",
+    "status": "PASS"
+  },
+  {
+    "name": "localized archive en",
+    "status": "PASS"
+  },
+  {
+    "name": "localized archive ru",
+    "status": "PASS"
+  },
+  {
+    "name": "localized archive uk",
+    "status": "PASS"
+  },
+  {
+    "name": "owner restores with locale redirect",
+    "status": "PASS"
+  },
+  {
+    "name": "empty archive after restore",
+    "status": "PASS"
+  },
+  {
+    "name": "GET restore cannot mutate",
+    "status": "PASS"
+  },
+  {
+    "name": "manager lifecycle history visible",
+    "status": "PASS"
+  },
+  {
+    "name": "member history forbidden",
+    "status": "PASS"
+  },
+  {
+    "name": "guest history denied",
+    "status": "PASS"
+  },
+  {
+    "name": "history invalid cursor rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "history mutation method denied",
+    "status": "PASS"
+  }
+]

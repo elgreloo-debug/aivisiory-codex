@@ -1,0 +1,95 @@
+[
+  {
+    "check": "PHP lint",
+    "exit_code": 0,
+    "files": 847
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 0,
+    "seconds": 15.107
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/data_lifecycle.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.747
+  },
+  {
+    "command": [
+      "python3",
+      "tests/integration/data_lifecycle_http.py"
+    ],
+    "exit_code": 0,
+    "seconds": 1.385
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/generated_backup.php"
+    ],
+    "exit_code": 0,
+    "seconds": 5.012
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/batch_import_v520.php"
+    ],
+    "exit_code": 0,
+    "seconds": 13.615
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/import_retention_v521.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.099
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/project_lifecycle_events.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.073
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/operations_v517.php"
+    ],
+    "exit_code": 0,
+    "seconds": 1.628
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/schema_audit_v513.php"
+    ],
+    "exit_code": 0,
+    "seconds": 1.768
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/service_acceptance_v515.php"
+    ],
+    "exit_code": 0,
+    "seconds": 4.362
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/paid_workflow_v516.php"
+    ],
+    "exit_code": 0,
+    "seconds": 6.134
+  }
+]

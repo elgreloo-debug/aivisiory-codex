@@ -1,0 +1,71 @@
+[
+  {
+    "check": "PHP lint",
+    "exit_code": 0,
+    "files": 853
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 0,
+    "seconds": 20.967
+  },
+  {
+    "command": [
+      "php",
+      "tests/factor_oracles_20261103.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.026
+  },
+  {
+    "command": [
+      "php",
+      "tests/imported_factor_measurements.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.89
+  },
+  {
+    "command": [
+      "php",
+      "tests/service_semantic_matrix.php"
+    ],
+    "exit_code": 0,
+    "seconds": 3.79
+  },
+  {
+    "command": [
+      "php",
+      "tests/factor_unknown_contracts.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.019
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/service_semantic_persistence.php"
+    ],
+    "exit_code": 0,
+    "seconds": 1.132
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/service_acceptance_v515.php"
+    ],
+    "exit_code": 0,
+    "seconds": 4.567
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/paid_workflow_v516.php"
+    ],
+    "exit_code": 0,
+    "seconds": 6.29
+  }
+]

@@ -1,0 +1,1721 @@
+{
+  "scope": "Chromium/PHPdevrouter,35 saved supplied-data reports,3 locales,390/1280 widths and GA4 real JS submit; no full visual/a11y/Firefox/Safari acceptance",
+  "checks": [
+    {
+      "name": "page_seo SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "content SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "content limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "content width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "content width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "schema SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "schema limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "schema width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "schema width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "images SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "images limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "images width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "images width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "history SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "history limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "history width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "history width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "reports SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "reports limitations en",
+      "status": "PASS"
+    },
+    {
+      "name": "reports width en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "reports width en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic limits en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic evidence en",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic translated scope en",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "content SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "content width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "schema SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "schema limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "schema width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "schema width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "images SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "images limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "images width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "images width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "history SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "history limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "history width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "history width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "reports SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "reports limitations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "reports width ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "reports width ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic limits ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic evidence ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic translated scope ru",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "page_seo width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "content SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "content width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "geo_readiness width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "schema SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "schema limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "schema width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "schema width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "images SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "images limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "images width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "images width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "internal_links width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "indexability width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "robots_sitemap width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "broken_links width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "gsc_queries width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "rank_tracking width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "competitor_analysis width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "content_gaps width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "search_intent width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_page_analysis width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_mentions width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "pagespeed width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "backlinks width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ctr_opportunities width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "ranking_opportunities width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "conversion_opportunities width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_detection width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_opportunities width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "action_plan width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "post_fix_impact width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "history SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "history limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "history width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "history width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "monitoring width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "reports SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "reports limitations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "reports width uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "reports width uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic limits uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic evidence uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ga4 dynamic translated scope uk",
+      "status": "PASS"
+    }
+  ]
+}

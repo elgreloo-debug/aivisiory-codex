@@ -1,0 +1,438 @@
+{
+  "completed": true,
+  "scope": "Chromium real monitoring JSON uploads and persistence,missing readings warnings,3 locales,390/1280 widths; no real sources",
+  "checks": [
+    {
+      "name": "triggered ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.rules_configured en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.rules_evaluated en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.alerts en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected status en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.rules_configured en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.rules_evaluated en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.alerts en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected detail.not_measured_rules.0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial localized limitation in result en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial warning visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "partial responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected status en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected metrics.rules_evaluated en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected metrics.alerts en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings localized limitation in result en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings warning visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.rules_configured ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.rules_evaluated ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.alerts ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected status ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.rules_configured ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.rules_evaluated ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.alerts ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected detail.not_measured_rules.0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial localized limitation in result ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial warning visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "partial responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected status ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected metrics.rules_evaluated ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected metrics.alerts ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings localized limitation in result ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings warning visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.rules_configured uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.rules_evaluated uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected metrics.alerts uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered expected status uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "triggered responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.rules_configured uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.rules_evaluated uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected metrics.alerts uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial expected detail.not_measured_rules.0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial localized limitation in result uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial warning visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "partial responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected status uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected metrics.rules_evaluated uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings expected metrics.alerts uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings localized limitation in result uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings warning visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_readings responsive 1280 uk",
+      "status": "PASS"
+    }
+  ]
+}

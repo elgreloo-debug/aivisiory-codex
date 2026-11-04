@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "ctr_opportunities-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Extracted localized summary counts and source period only"
+}

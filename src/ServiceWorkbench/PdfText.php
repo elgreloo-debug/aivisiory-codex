@@ -18,14 +18,33 @@ final class PdfText {
   $states=match($lang){'ru'=>['OBSERVED'=>'Наблюдение','NOT_MEASURED'=>'Не измерено','NEEDS_REVIEW'=>'Требует проверки','low'=>'низкая','medium'=>'средняя','high'=>'высокая','critical'=>'критическая'],'uk','ua'=>['OBSERVED'=>'Спостереження','NOT_MEASURED'=>'Не виміряно','NEEDS_REVIEW'=>'Потребує перевірки','low'=>'низька','medium'=>'середня','high'=>'висока','critical'=>'критична'],default=>['OBSERVED'=>'Observed','NOT_MEASURED'=>'Not measured','NEEDS_REVIEW'=>'Needs review']};return $states[$value]??$value;
  }
  public static function evidence(array $e,string $lang):array {
-  $t=MetricText::labels($lang);$out=[];
+  $t=MetricText::labels($lang);$out=[];$remaining=100;$omitted=false;
   foreach($e as $key=>$value){
    if($key==='period'&&is_array($value)){$out[]=($value['start']??'').' — '.($value['end']??'');continue;}
    if($key==='groups'&&is_array($value)){foreach(array_slice($value,0,25,true) as $name=>$group){$parts=[];foreach($group as $metric=>$v){$m=['value'=>$v,'unit'=>in_array($metric,['ctr','position'],true)?'ratio':'count'];$parts[]=($metric==='ctr'?'CTR':($t[$metric]??$metric)).': '.self::metric($metric,$m,$lang);}$out[]=$name.' — '.implode('; ',$parts);}if(count($value)>25)$out[]=match($lang){'ru'=>'Показаны25 групп из'.count($value).'; полный набор доступен в исходном отчёте.','uk','ua'=>'Показано25 груп із'.count($value).'; повний набір доступний у вихідному звіті.',default=>'Showing25 of'.count($value).' groups; full evidence is available in the original report.'};continue;}
-   if($key==='assessment'&&is_array($value)){if(isset($value['sample_count']))$out[]=(match($lang){'ru'=>'Наблюдений','uk','ua'=>'Спостережень',default=>'Samples'}).': '.$value['sample_count'];continue;}
-   if(is_array($value)){$flat=implode(', ',array_map(static fn($v)=>is_scalar($v)?(string)$v:'…',$value));$out[]=str_replace('_',' ',$key).': '.$flat;continue;}
-   $label=$key==='ctr'?'CTR':($t[$key]??str_replace('_',' ',$key));$formatted=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
+   if(is_array($value)){self::nestedEvidence($value,str_replace('_',' ',$key),$lang,$out,$remaining,$omitted);continue;}
+   $label=$key==='ctr'?'CTR':($key==='revenue_cents'?match($lang){'ru'=>'Выручка (в минимальных денежных единицах)','uk','ua'=>'Дохід (у мінімальних грошових одиницях)',default=>'Revenue (minor units)'}:($t[$key]??str_replace('_',' ',$key)));$formatted=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
    if($key==='ctr'&&is_numeric($value))$formatted=self::number($value*100).'%';if($key==='position'&&is_numeric($value))$formatted=self::number($value);$out[]=$label.': '.$formatted;
-  }return $out;
+  }
+  if($omitted)$out[]=self::omission($lang);
+  return $out;
+ }
+ private static function omission(string $lang):string {
+  return match($lang){'ru'=>'Часть вложенных данных сокращена из-за лимита PDF; полные данные сохранены в исходном отчёте.','uk','ua'=>'Частину вкладених даних скорочено через ліміт PDF; повні дані збережено у вихідному звіті.',default=>'Some nested evidence is omitted by the PDF limit; complete data remains in the original report.'};
+ }
+ private static function nestedEvidence(array $values,string $path,string $lang,array &$out,int &$remaining,bool &$omitted,int $depth=0):void {
+  if($depth>6||$remaining<=0){$omitted=true;return;}
+  if($values===[]){$out[]=$path.': []';$remaining--;return;}
+  $t=MetricText::labels($lang);
+  if(count($values)>25)$omitted=true;
+  foreach(array_slice($values,0,25,true) as $key=>$value){
+   if($remaining<=0){$omitted=true;break;}
+   $label=$path.'['.json_encode((string)$key,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).']';
+   if(mb_strlen($label)>512){$label=mb_substr($label,0,512);$omitted=true;}
+   if(is_array($value)){self::nestedEvidence($value,$label,$lang,$out,$remaining,$omitted,$depth+1);continue;}
+   $text=$value===null?$t['missing']:(is_bool($value)?$t[$value?'true':'false']:(string)$value);
+   if(mb_strlen($text)>2000){$text=mb_substr($text,0,2000);$omitted=true;}
+   $out[]=$label.': '.$text;$remaining--;
+  }
  }
 }

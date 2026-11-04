@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "version": "service-workbench-20261104-attribution",
+  "scope": "Supplied revenue allocation and literal Unicode entity matches; local only",
+  "fixture_cases": 22,
+  "new_assertions": 227,
+  "limit_assertions": 15,
+  "mysql_assertions": 61,
+  "mysql_cases": 4,
+  "browser_assertions": 135,
+  "focused_css_browser_assertions": 13,
+  "pdf_text_files": 12,
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "existing_pass": {
+    "imported_factor_measurements": 184,
+    "test_service_pipeline_v422": "35 positive / 35 negative / 35 oversize"
+  },
+  "lint": "7 PHP files plus 2 added PHP limit/integration files; node --check JS and Python compile PASS",
+  "full_suite_rerun": false,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271,
+  "real_providers": false,
+  "sha256": {
+    "src/ServiceWorkbench/Analytics.php": "9a50a8ce31da304db2193a2b07cf1d4fd47fb480ba0dd4b766ecc7b33be80083",
+    "src/ServiceWorkbench/Analyses.php": "64aeaf2682a55dd1894c6b5892336a2dcabac5b8bf574289d56621853e8783b2",
+    "src/ServiceWorkbench/Executor.php": "def15144bf92b02e9eaf2cebb4dee8e2dfc12122af53b5a173c7e788387ca55d",
+    "src/ServiceWorkbench/View.php": "0379e8a61bff46fa5d8a19b67ac4ea1b3ebf1d582c5e953a9ac7c2fd8c2a9daa",
+    "src/ServiceWorkbench/Pdf.php": "fc7fed8d789f1cc10e0312ddf147ea520df4feca108adccada3101a4ef312133",
+    "src/ServiceWorkbench/MetricText.php": "525e007e9a3839558578c07ae497d0419f5c0bdd3e434307e3f1dd695829f4f4",
+    "public/assets/js/service-workbench.js": "86499d4c42a732e21533d02ba176c174ec2ff09582ed1672c8f2df867a9baf38",
+    "public/assets/css/analysis-workspace.css": "2266784c8c1678a3391cf33dc3a426d87f789709a718f8c03055991151257707",
+    "tests/fixtures/attribution_mentions_20261104/cases.json": "975b1cdbb9811475592116488e8b9d3b7c87e624d80727fc44a575f55c82797e",
+    "tests/attribution_mentions_20261104.php": "8e3ea8b148d0f521d381130e269838ff311f2715d544ec9f7b9961f92896297e",
+    "tests/attribution_mentions_limits_20261104.php": "11ff59460782bafbda6a98e85993e6236879e96bff2f2d2d4e1592c243dd8e36",
+    "tests/integration/attribution_mentions_persistence.php": "717628fa4384409901bb395cd136b053e2bf6af7dd8dbf18523ac94d1375b0b3",
+    "tests/browser_attribution_mentions.py": "f376a3da2134ea914de2f42d40f8738a29b721ec2a4284360d826d8ac1162104",
+    "tests/check_attribution_mentions_pdfs.py": "cad937134bef846d365b7b445fcd5e05a0cbf0a81a34197e7ce27567b6747494",
+    "scripts/verify_allocation_style_20261104.py": "bd407759402793a92c09c1c4e95c7a6baf7baac02dc619140420b8c7a355817a"
+  },
+  "not_verified": [
+    "Runtime budget and long-duration loads",
+    "Visual PDF, reading order and PDF/UA",
+    "Refund/negative-order attribution policy",
+    "External data authenticity",
+    "Unicode normalization/entity resolution beyond literal boundaries"
+  ]
+}

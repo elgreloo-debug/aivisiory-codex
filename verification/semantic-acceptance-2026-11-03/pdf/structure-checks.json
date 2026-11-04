@@ -1,0 +1,175 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 24,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "ai_mentions-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 47,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_mentions-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 50,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_mentions-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 48,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "backlinks-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 57,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "backlinks-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 61,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "backlinks-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 58,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "cannibalization-en.pdf",
+      "pages": 5,
+      "marked_text_spans": 214,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "cannibalization-ru.pdf",
+      "pages": 5,
+      "marked_text_spans": 228,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "cannibalization-uk.pdf",
+      "pages": 5,
+      "marked_text_spans": 214,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 65,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 70,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 66,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 79,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 85,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 80,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 38,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-ru.pdf",
+      "pages": 1,
+      "marked_text_spans": 41,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-uk.pdf",
+      "pages": 1,
+      "marked_text_spans": 39,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "mobile-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 54,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "mobile-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 59,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "mobile-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-en.pdf",
+      "pages": 3,
+      "marked_text_spans": 109,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-ru.pdf",
+      "pages": 3,
+      "marked_text_spans": 117,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-uk.pdf",
+      "pages": 3,
+      "marked_text_spans": 110,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    }
+  ]
+}

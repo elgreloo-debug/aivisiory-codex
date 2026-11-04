@@ -1,0 +1,66 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/run_php_unit_with_environment_report.py"
+    ],
+    "exit_code": 1,
+    "seconds": 14.194
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/service_acceptance_v515.php"
+    ],
+    "exit_code": 0,
+    "seconds": 4.257
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/batch_import_v520.php"
+    ],
+    "exit_code": 0,
+    "seconds": 13.215
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/import_retention_v521.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.117
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/project_lifecycle_v523.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.092
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/operations_v517.php"
+    ],
+    "exit_code": 0,
+    "seconds": 1.414
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/operator_query_v518.php"
+    ],
+    "exit_code": 0,
+    "seconds": 0.308
+  },
+  {
+    "command": [
+      "php",
+      "tests/integration/paid_workflow_v516.php"
+    ],
+    "exit_code": 0,
+    "seconds": 6.166
+  }
+]

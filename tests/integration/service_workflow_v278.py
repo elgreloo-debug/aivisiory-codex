@@ -86,7 +86,7 @@ try:
  status,body,_=request(a,'/api/local-reports',payload,True);data=json.loads(body);check('analysis persisted via real HTTP',status==201 and data['saved']['result']['metrics']['title']=='Real supplied page');rid=int(data['report_id'])
  result=data['saved']['result'];diag=result['diagnostics']
  fields={'recommendation_id','project_id','url','service','category','factor','problem','evidence','data_source','severity','priority','business_impact','recommended_fix','implementation_steps','suggested_code_or_content','estimated_effort','expected_outcome','confidence','verification_method','current_status','created_at','updated_at','analysis_version'}
- check('39 explicit checks persisted and returned',len(diag['checks'])==39 and diag['version']=='diagnostic-report-v272')
+ check('39 explicit checks persisted and returned',len(diag['checks'])==39 and diag['version']=='diagnostic-report-20261103-metadata')
  check('23 recommendation fields persisted with real project scope',all(fields<=set(x) and x['project_id']==pid and x['url']==url for x in result['recommendations']))
  check('recommendation summary and stored issue filter agree',result['summary']['findings']==len(result['findings'])==len(result['recommendations'])==diag['summary']['issues'])
  check('no fabricated business impact or diagnostic score',all(x['score'] is None for x in diag['dimensions']) and all(x['business_impact']['revenue'] is None for x in result['recommendations']))
@@ -100,7 +100,7 @@ try:
  fr=fixed_result['saved']['result'];delta=fr['diagnostics']['comparison'];check('baseline points to actual previous snapshot',delta['status']=='COMPARABLE' and delta['baseline_report_id']==rid)
  check('actual resolved issues recorded',{'HTML_LANGUAGE','MISSING_DESCRIPTION','MISSING_VIEWPORT','MISSING_ALT_ATTRIBUTE','IMAGE_DIMENSIONS'}<=set(delta['resolved_issues']) and len(delta['new_issues'])==0)
  check('decorative alt is not incorrectly flagged',fr['summary']['findings']==0 and fr['metrics']['images_missing_alt']==0)
- check('UA alias normalized without losing schema version',fr['diagnostics']['language']=='uk' and fr['diagnostics']['version']=='diagnostic-report-v272')
+ check('UA alias normalized without losing schema version',fr['diagnostics']['language']=='uk' and fr['diagnostics']['version']=='diagnostic-report-20261103-metadata')
  malicious=clean.replace('</head>','<link rel="canonical" href="https://a.invalid/"><link rel="canonical" href="https://b.invalid/"><meta name="robots" content="index"><meta name="googlebot" content="noindex"></head>').replace('lang="en"','lang="&lt;script&gt;alert(1)&lt;/script&gt;"')
  status,body,_=request(a,'/api/local-reports',dict(payload,html=malicious,request_key=secrets.token_hex(16)),True);bad=json.loads(body);br=bad['saved']['result'];check('canonical and restrictive robots findings survive persistence',{'CANONICAL_CONFLICT','ROBOTS_CONFLICT','NOINDEX_META'}<=set(x['code'] for x in br['findings']))
  check('index restrictions outrank cosmetic findings',br['recommendations'][0]['priority']=='P0')
@@ -128,7 +128,7 @@ try:
  if os.getenv('AIV_TEST_JSDOM')=='YES':
   cookie='; '.join(cookie.name+'='+cookie.value for handler in a.handlers if isinstance(handler,urllib.request.HTTPCookieProcessor) for cookie in handler.cookiejar)
   node=subprocess.run(['node','tests/integration/workspace_dom_v273.cjs'],cwd=ROOT,input=json.dumps({'html':ui_html,'url':base+ui_path,'cookie':cookie,'source':str(ROOT/'public/assets/js/analysis-workspace.js')}),text=True,capture_output=True,timeout=40)
-  parsed=json.loads(node.stdout);(ROOT/'audit/v278/diagnostic_dom.json').write_text(json.dumps(parsed,indent=2))
+  parsed=json.loads(node.stdout);(OUT/'diagnostic_dom.json').write_text(json.dumps(parsed,indent=2))
   check('new frontend branches execute against real HTTP and MySQL',node.returncode==0 and all(x['status']=='PASS' for x in parsed['cases']))
   foreign_id=php('echo json_encode((int)$db->query("SELECT id FROM project_urls WHERE project_id='+str(ui_config['project'])+' ORDER BY id LIMIT 1")->fetchColumn());')
   status,_,_=request(a,'/api/local-reports',dict(payload,url_id=foreign_id,request_key=secrets.token_hex(16)),True);check('same owner cannot save another project URL under current project',status==403)
@@ -136,7 +136,7 @@ try:
  # Supplemental crawl captures travel through actual authenticated HTTP and MySQL.
  crawl={'robots':{'status':200,'observed_at':'2026-10-23T12:00:00Z','body':'# crawl-secret-marker\nUser-agent: *\nDisallow: /'},'sitemap':{'status':200,'observed_at':'2026-10-23T12:00:00Z','body':'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+url+'</loc></url></urlset>'},'redirects':{'observed_at':'2026-10-23T12:00:00Z','hops':[{'url':url,'status':302,'location':url}]}}
  cp=dict(fixed,request_key=secrets.token_hex(16),crawl_evidence=crawl)
- status,body,_=request(a,'/api/local-reports',cp,True);saved_crawl=json.loads(body);check('crawl capture saved with v273 and 46 checks',status==201 and saved_crawl['saved']['result']['diagnostics']['version']=='diagnostic-report-v273' and len(saved_crawl['saved']['result']['diagnostics']['checks'])==46)
+ status,body,_=request(a,'/api/local-reports',cp,True);saved_crawl=json.loads(body);check('crawl capture saved with current metadata/crawl method and46 checks',status==201 and saved_crawl['saved']['result']['diagnostics']['version']=='diagnostic-report-20261103-metadata-crawl' and len(saved_crawl['saved']['result']['diagnostics']['checks'])==46)
  crawl_rid=int(saved_crawl['report_id']);recs=saved_crawl['saved']['result']['recommendations']
  check('blocking robots and redirect loop yield P0 recommendations',{'ROBOTS_ACCESS','REDIRECT_LOOP'}<=set(x['evidence']['rule'] for x in recs if x['priority']=='P0'))
  check('new recommendations preserve required fields and supplied source',all(fields<=set(x) for x in recs) and all(x['data_source']=='USER_SUPPLIED_CRAWL_CAPTURE' for x in recs if x['evidence']['rule'] in ['ROBOTS_ACCESS','REDIRECT_LOOP']))
@@ -162,7 +162,7 @@ try:
   code='require "src/NetworkAnalysis/NetworkReportStore.php";require "tests/support/loopback_transport_v273.php";echo json_encode(\\AIVisiory\\NetworkAnalysis\\NetworkReportStore::run($db,'+str(created[0]['tenant'])+','+str(created[0]['user'])+','+str(project_id or pid)+','+str(url_id)+',"'+(key or secrets.token_hex(16))+'","ru",new LoopbackTransport273((int)getenv("AIV_CAPTURE_TEST_PORT"),getenv("AIV_CAPTURE_TEST_HOST"))));'
   return php(code)
  network_key=secrets.token_hex(16);nr=network_run(uid,network_key);check('network capture actually completed',nr['state']=='COMPLETE');nid=nr['run_id']
- status,body,_=request(a,f'/api/local-reports?project_id={pid}&report_kind=network&report_id={nid}');net=json.loads(body);check('separate network report readable through authenticated HTTP',status==200 and net['result']['source']=='CONTROLLED_HTTP_TEST' and net['result']['diagnostics']['version']=='controlled-diagnostics-v274')
+ status,body,_=request(a,f'/api/local-reports?project_id={pid}&report_kind=network&report_id={nid}');net=json.loads(body);check('separate network report readable through authenticated HTTP',status==200 and net['result']['source']=='CONTROLLED_HTTP_TEST' and net['result']['diagnostics']['version']=='controlled-diag-20261103-meta')
  check('capture is not mislabeled as user HTML or live public site','USER_SUPPLIED_HTML' not in body and 'NETWORK_HTTP' not in body)
  check('captured robots actually produces P0',any(x['evidence']['rule']=='ROBOTS_ACCESS' and x['priority']=='P0' for x in net['result']['recommendations']))
  count_before=len(CaptureHandler274.calls);replay=network_run(uid,network_key);check('replay performs no additional HTTP requests',replay['replayed'] and replay['run_id']==nid and len(CaptureHandler274.calls)==count_before)
@@ -187,7 +187,7 @@ try:
  if os.getenv('AIV_TEST_JSDOM')=='YES':
   status,network_html,_=request(a,f'/analysis-workspace?project_id={pid}&lang=en');cookie='; '.join(cookie.name+'='+cookie.value for handler in a.handlers if isinstance(handler,urllib.request.HTTPCookieProcessor) for cookie in handler.cookiejar)
   node=subprocess.run(['node','tests/integration/network_history_dom_v274.cjs'],cwd=ROOT,input=json.dumps({'html':network_html,'url':base+f'/analysis-workspace?project_id={pid}&lang=en','cookie':cookie,'source':str(ROOT/'public/assets/js/network-history.js'),'project':pid,'total':np['total']}),text=True,capture_output=True,timeout=40)
-  dom_result=json.loads(node.stdout);(ROOT/'audit/v278/network_history_dom.json').write_text(json.dumps(dom_result,indent=2));check('network history JS executes real paged HTTP requests',node.returncode==0 and all(x['status']=='PASS' for x in dom_result['cases']))
+  dom_result=json.loads(node.stdout);(OUT/'network_history_dom.json').write_text(json.dumps(dom_result,indent=2));check('network history JS executes real paged HTTP requests',node.returncode==0 and all(x['status']=='PASS' for x in dom_result['cases']))
 
 
 
@@ -249,7 +249,7 @@ try:
   status,_,headers=request(a,'/project-create',{'csrf':csrf,'hostname':'set-ui-'+host,'return_to':'analysis-workspace','lang':'en'});assert status==303
   set_path=headers['Location'].removeprefix('/aivisiory');set_config,set_markup=cfg(a,set_path);cookie='; '.join(cookie.name+'='+cookie.value for handler in a.handlers if isinstance(handler,urllib.request.HTTPCookieProcessor) for cookie in handler.cookiejar)
   node=subprocess.run(['node','tests/integration/page_set_dom_v275.cjs'],cwd=ROOT,input=json.dumps({'html':set_markup,'url':base+set_path,'cookie':cookie,'source':str(ROOT/'public/assets/js/analysis-workspace.js')}),text=True,capture_output=True,timeout=50)
-  dom_set=json.loads(node.stdout);(ROOT/'audit/v278/page_set_dom.json').write_text(json.dumps(dom_set,indent=2));check('page-set UI executes real saves and comparisons',node.returncode==0 and all(x['status']=='PASS' for x in dom_set['cases']))
+  dom_set=json.loads(node.stdout);(OUT/'page_set_dom.json').write_text(json.dumps(dom_set,indent=2));check('page-set UI executes real saves and comparisons',node.returncode==0 and all(x['status']=='PASS' for x in dom_set['cases']))
 
  # Explicit history fixtures copied from one real supplied-input report for pagination coverage.
  php('$s=$db->prepare("INSERT INTO page_set_reports(tenant_id,project_id,user_id,request_key,input_sha256,scope_sha256,source,analyzer_version,issues,report_json,created_at) SELECT tenant_id,project_id,user_id,?,input_sha256,scope_sha256,source,analyzer_version,issues,report_json,UTC_TIMESTAMP() FROM page_set_reports WHERE id=?");for($i=0;$i<21;$i++)$s->execute([bin2hex(random_bytes(16)),'+str(sid)+']);echo "null";')
@@ -259,7 +259,7 @@ try:
  status,body,_=request(a,'/api/local-reports',sp,True);check('existing page-set retry still works at limit',status==200 and json.loads(body)['replayed'])
  if os.getenv('AIV_TEST_JSDOM')=='YES':
   status,hist_html,_=request(a,f'/analysis-workspace?project_id={pid}&lang=en');cookie='; '.join(cookie.name+'='+cookie.value for handler in a.handlers if isinstance(handler,urllib.request.HTTPCookieProcessor) for cookie in handler.cookiejar)
-  node=subprocess.run(['node','tests/integration/page_set_history_dom_v275.cjs'],cwd=ROOT,input=json.dumps({'html':hist_html,'url':base+f'/analysis-workspace?project_id={pid}&lang=en','cookie':cookie,'source':str(ROOT/'public/assets/js/analysis-workspace.js'),'total':set_page['total']}),text=True,capture_output=True,timeout=40);hist_result=json.loads(node.stdout);(ROOT/'audit/v278/page_set_history_dom.json').write_text(json.dumps(hist_result,indent=2));check('page-set history JS executes against real HTTP',node.returncode==0 and all(x['status']=='PASS' for x in hist_result['cases']))
+  node=subprocess.run(['node','tests/integration/page_set_history_dom_v275.cjs'],cwd=ROOT,input=json.dumps({'html':hist_html,'url':base+f'/analysis-workspace?project_id={pid}&lang=en','cookie':cookie,'source':str(ROOT/'public/assets/js/analysis-workspace.js'),'total':set_page['total']}),text=True,capture_output=True,timeout=40);hist_result=json.loads(node.stdout);(OUT/'page_set_history_dom.json').write_text(json.dumps(hist_result,indent=2));check('page-set history JS executes against real HTTP',node.returncode==0 and all(x['status']=='PASS' for x in hist_result['cases']))
 
  # Every core registry service and all4 feature modes: actual HTTP/PDO save/read, imported input algorithms.
  service_fixture=json.loads((ROOT/'tests/fixtures/service_inputs_v276.json').read_text());service_inputs=json.loads(json.dumps(service_fixture['inputs']).replace(service_fixture['url'],url).replace('https://example.org/', 'https://'+host+'/'))
@@ -291,11 +291,11 @@ try:
  if os.getenv('AIV_TEST_JSDOM')=='YES':
   status,service_html,_=request(a,f'/analysis-workspace?project_id={pid}&lang=en');cookie='; '.join(cookie.name+'='+cookie.value for handler in a.handlers if isinstance(handler,urllib.request.HTTPCookieProcessor) for cookie in handler.cookiejar)
   node=subprocess.run(['node','tests/integration/service_dom_v276.cjs'],cwd=ROOT,input=json.dumps({'html':service_html,'url':base+f'/analysis-workspace?project_id={pid}&lang=en','cookie':cookie,'source':str(ROOT/'public/assets/js/service-workbench.js'),'total':s1['total']}),text=True,capture_output=True,timeout=40)
-  dom_service=json.loads(node.stdout);(ROOT/'audit/v278/service_dom.json').write_text(json.dumps(dom_service,indent=2));check('new service JavaScript operates real HTTP and SQL',node.returncode==0 and all(x['status']=='PASS' for x in dom_service['cases']))
+  dom_service=json.loads(node.stdout);(OUT/'service_dom.json').write_text(json.dumps(dom_service,indent=2));check('new service JavaScript operates real HTTP and SQL',node.returncode==0 and all(x['status']=='PASS' for x in dom_service['cases']))
  # PDF endpoint bytes are validated without decoding as UTF-8.
  pdf_url=base+f'/api/local-reports?project_id={pid}&report_kind=service&report_id={runs["page_seo"]}&format=pdf&lang=ru'
  pdf_response=a.open(pdf_url);pdf_bytes=pdf_response.read();check('authenticated PHP PDF endpoint returns real document',pdf_response.status==200 and pdf_response.headers.get_content_type()=='application/pdf' and pdf_bytes.startswith(b'%PDF-1.4') and pdf_bytes.endswith(b'%%EOF\n'))
- (ROOT/'audit/v278/service_export_test.pdf').write_bytes(pdf_bytes)
+ (OUT/'service_export_test.pdf').write_bytes(pdf_bytes)
  duplicate_alert={'csrf':csrf,'project_id':pid,'report_kind':'service','service':'monitoring','url_id':uid,'request_key':secrets.token_hex(16),'data':service_inputs['monitoring']};status,body,_=request(a,'/api/local-reports',duplicate_alert,True);check('monitor alert persisted with deduplication',status==201 and php('echo json_encode((int)$db->query("SELECT COUNT(*) FROM service_alerts WHERE project_id='+str(pid)+'")->fetchColumn());')==1)
  scheduled={'csrf':csrf,'project_id':pid,'report_kind':'service','service':'monitoring','url_id':uid,'request_key':secrets.token_hex(16),'data':{'schedule':{'rule_key':'gsc-low','source_service':'gsc','interval_seconds':60},'rules':[{'id':'low','metric':'clicks','operator':'lt','threshold':1000}]}}
  status,body,_=request(a,'/api/local-reports',scheduled,True);check('monitor schedule persisted',status==201)
@@ -321,7 +321,7 @@ try:
  if os.getenv('AIV_TEST_JSDOM')=='YES':
   status,monitor_html,_=request(a,f'/analysis-workspace?project_id={pid}&lang=en');cookie='; '.join(cookie.name+'='+cookie.value for handler in a.handlers if isinstance(handler,urllib.request.HTTPCookieProcessor) for cookie in handler.cookiejar)
   node=subprocess.run(['node','tests/integration/monitoring_dom_v278.cjs'],cwd=ROOT,input=json.dumps({'html':monitor_html,'url':base+f'/analysis-workspace?project_id={pid}&lang=en','cookie':cookie,'source':str(ROOT/'public/assets/js/monitoring.js')}),text=True,capture_output=True,timeout=40)
-  dom_monitor=json.loads(node.stdout);(ROOT/'audit/v278/monitoring_dom.json').write_text(json.dumps(dom_monitor,indent=2));check('monitoring UI real HTTP save retry pause resume and alerts',node.returncode==0 and all(x['status']=='PASS' for x in dom_monitor['cases']))
+  dom_monitor=json.loads(node.stdout);(OUT/'monitoring_dom.json').write_text(json.dumps(dom_monitor,indent=2));check('monitoring UI real HTTP save retry pause resume and alerts',node.returncode==0 and all(x['status']=='PASS' for x in dom_monitor['cases']))
  check('service operations do not mutate wallets',php('echo json_encode((int)$db->query("SELECT available_cents FROM wallet_accounts WHERE user_id='+str(created[0]['user'])+'")->fetchColumn());')==1000)
 
 finally:

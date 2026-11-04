@@ -1,0 +1,31 @@
+{
+  "scope": "Two bounded supplied-data branches only; not full acceptance",
+  "services": {
+    "revenue_attribution": {
+      "independent_cases": "PASS",
+      "limits": "PASS bounded row/text cases",
+      "repeatability": "PASS",
+      "persistence_and_access": "PASS disposable MySQL",
+      "server_html_and_browser": "PASS Chromium EN/RU/UA",
+      "pdf_text": "PASS EN/RU/UA",
+      "runtime_and_load": "OPEN",
+      "visual_pdf_and_pdfua": "OPEN",
+      "real_source_verification": "DEFERRED",
+      "fully_accepted": false
+    },
+    "ai_mentions": {
+      "independent_cases": "PASS",
+      "limits": "PASS bounded row/text cases",
+      "repeatability": "PASS",
+      "persistence_and_access": "PASS disposable MySQL",
+      "server_html_and_browser": "PASS Chromium EN/RU/UA",
+      "pdf_text": "PASS EN/RU/UA",
+      "runtime_and_load": "OPEN",
+      "visual_pdf_and_pdfua": "OPEN",
+      "real_source_verification": "DEFERRED",
+      "fully_accepted": false
+    }
+  },
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0
+}

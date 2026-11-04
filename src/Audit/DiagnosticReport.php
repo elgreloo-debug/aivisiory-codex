@@ -4,7 +4,10 @@ namespace AIVisiory\Audit;
 require_once __DIR__.'/CrawlEvidence.php';require_once __DIR__.'/HttpEvidence.php';require_once __DIR__.'/HtmlAudit.php';require_once __DIR__.'/RuleBook.php';require_once __DIR__.'/../Services/LocalPageAnalyzer.php';
 /** Append-only versioned report contract; legacy reports remain readable. */
 final class DiagnosticReport {
- public const VERSION='diagnostic-report-v272';
+ public const VERSION='diagnostic-report-20261103-metadata';
+ public const CRAWL_VERSION='diagnostic-report-20261103-metadata-crawl';
+ public const NETWORK_VERSION='network-diag-20261103-meta';
+ public const CONTROLLED_VERSION='controlled-diag-20261103-meta';
  public const FIELDS=['recommendation_id','project_id','url','service','category','factor','problem','evidence','data_source','severity','priority','business_impact','recommended_fix','implementation_steps','suggested_code_or_content','estimated_effort','expected_outcome','confidence','verification_method','current_status','created_at','updated_at','analysis_version'];
  public static function build(?string $html,string $url,int $project=0,string $lang='en',array $httpEvidence=[],array $crawlEvidence=[],?string $captureUrl=null):array {
   if($project<0)throw new \InvalidArgumentException('INVALID_PROJECT');
@@ -12,10 +15,10 @@ final class DiagnosticReport {
   if($html!==null){
   $audit=HtmlAudit::run($html,$url);
   $legacy=\AIVisiory\Services\LocalPageAnalyzer::run('page_seo',['url'=>$url,'html'=>$html,'decorative_alt_allowed'=>true]);$issues=array_column($legacy['findings'],'code');
-  foreach(['MISSING_TITLE'=>['B01','title'],'MISSING_DESCRIPTION'=>['B02','description'],'H1_COUNT'=>['B03','h1_count'],'MISSING_VIEWPORT'=>['I01','viewport_present'],'NOINDEX_META'=>['A03','robots_meta']] as $code=>[$factor,$metric])$audit['checks'][]=['code'=>$code,'factors'=>[$factor],'status'=>in_array($code,$issues,true)?'ISSUE':'PASS','evidence'=>[$metric=>is_string($legacy['metrics'][$metric])?mb_substr($legacy['metrics'][$metric],0,300,'UTF-8'):$legacy['metrics'][$metric]],'severity'=>$code==='NOINDEX_META'?'high':'medium','source'=>'USER_SUPPLIED_HTML'];
+  foreach(['MISSING_TITLE'=>['B01','title'],'MISSING_DESCRIPTION'=>['B02','description'],'H1_COUNT'=>['B03','h1_count'],'MISSING_VIEWPORT'=>['I01','viewport_present'],'NOINDEX_META'=>['A03','robots_meta']] as $code=>[$factor,$metric])$audit['checks'][]=['code'=>$code,'factors'=>[$factor],'status'=>$code==='H1_COUNT'&&$legacy['metrics']['h1_count']>1?'REVIEW':(in_array($code,$issues,true)?'ISSUE':'PASS'),'evidence'=>[$metric=>is_string($legacy['metrics'][$metric])?mb_substr($legacy['metrics'][$metric],0,300,'UTF-8'):$legacy['metrics'][$metric]],'severity'=>$code==='NOINDEX_META'?'high':'medium','source'=>'USER_SUPPLIED_HTML'];
   }
   $httpEvidence=HttpEvidence::normalize($httpEvidence);$audit['checks']=array_merge($audit['checks'],HttpEvidence::checks($httpEvidence,$audit['checks']));
-  $crawlEvidence=CrawlEvidence::normalize($crawlEvidence,$captureUrl??$url);$technical=CrawlEvidence::analyze($crawlEvidence,$captureUrl??$url);$audit['checks']=array_merge($audit['checks'],$technical['checks']);$version=$crawlEvidence?'diagnostic-report-v273':self::VERSION;
+  $crawlEvidence=CrawlEvidence::normalize($crawlEvidence,$captureUrl??$url);$technical=CrawlEvidence::analyze($crawlEvidence,$captureUrl??$url);$audit['checks']=array_merge($audit['checks'],$technical['checks']);$version=$crawlEvidence?self::CRAWL_VERSION:self::VERSION;
   $now=gmdate('c');$digest=hash('sha256',($html??'').($crawlEvidence?json_encode([$httpEvidence,$crawlEvidence],JSON_THROW_ON_ERROR):''));
   $recommendations=self::recommendationsForChecks($audit['checks'],$url,$project,$lang,$version,$digest,$now,$audit['draft_sources'],$httpEvidence);
   $dimensions=[];
@@ -74,7 +77,7 @@ final class DiagnosticReport {
  }
  public static function compare(?array $before,array $after):array {
   if(!$before)return ['status'=>'NO_BASELINE'];
-  if(!in_array($before['version']??null,[self::VERSION,'diagnostic-report-v273','network-diagnostics-v274','controlled-diagnostics-v274'],true)||($before['version']??null)!==($after['version']??null))return ['status'=>'NOT_COMPARABLE','reason'=>'DIFFERENT_ANALYSIS_VERSION'];
+  if(!in_array($before['version']??null,[self::VERSION,self::CRAWL_VERSION,self::NETWORK_VERSION,self::CONTROLLED_VERSION,'diagnostic-report-v272','diagnostic-report-v273','network-diagnostics-v274','controlled-diagnostics-v274'],true)||($before['version']??null)!==($after['version']??null))return ['status'=>'NOT_COMPARABLE','reason'=>'DIFFERENT_ANALYSIS_VERSION'];
   if(($before['source']??null)!==($after['source']??null))return ['status'=>'NOT_COMPARABLE','reason'=>'DIFFERENT_SOURCE'];
   $a=array_column($before['checks'],'status','code');$b=array_column($after['checks'],'status','code');
   $delta=['status'=>'COMPARABLE','new_issues'=>[],'resolved_issues'=>[],'persistent_issues'=>[],'newly_measured'=>[],'not_measured_now'=>[],'no_longer_applicable'=>[],'scope'=>'SUPPLIED_EVIDENCE_CHANGE_NOT_LIVE_FIX_VERIFICATION'];

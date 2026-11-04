@@ -1,3 +1,19 @@
+# Текущее состояние — 4 ноября 2026
+
+Текущая поставка r8 (4 ноября 2026): [состав, проверки и незакрытые задачи](docs/DELIVERY_R8_2026_11_04_RU.md). Это разработка, полная приёмка 0/35 и 0/349, production NO-GO.
+
+Актуальный отчёт: [docs/CURRENT_STATUS_RU.md](docs/CURRENT_STATUS_RU.md). Очередь: [docs/EXECUTION_QUEUE_RU.md](docs/EXECUTION_QUEUE_RU.md).
+
+45 миграций.438 PHP-наборов PASS. Ограниченные проверки35 сервисов и78 факторов; полная приёмка0/35 и0/349, production NO-GO. Последний этап метаданных не добавляет новых факторных ID.
+
+## Историческое описание
+
+Следующий текст сохранён как снимок прежних этапов; его версии и числа не являются текущими.
+
+> Новое локальное продолжение: [LOCAL_DEVELOPMENT_2026_11_03_RU.md](docs/LOCAL_DEVELOPMENT_2026_11_03_RU.md).44 миграции; streaming Google JSON, lifecycle history,195 factor assertions, базовая tagged PDF structure и GA4 adjustments. Полная приёмка и production остаются открытыми.
+
+> Актуальное состояние на 3 ноября 2026: [docs/FULL_AUDIT_2026_11_03_RU.md](docs/FULL_AUDIT_2026_11_03_RU.md). Ниже сохранено предыдущее описание v520. Текущая схема: 43 миграции; production NO-GO, приёмка 0/35 и 0/349.
+
 # AIVisiory — локальная поставка v520
 
 **Клиентский production: NO-GO.** Полный отчёт: [AUDIT_v520_RU.md](docs/AUDIT_v520_RU.md). Эксплуатация: [OPERATIONS_v520_RU.md](docs/OPERATIONS_v520_RU.md). Предыдущее состояние сохранено в `docs/history/v519-before-v520/`.

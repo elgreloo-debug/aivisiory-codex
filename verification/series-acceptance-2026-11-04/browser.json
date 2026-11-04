@@ -1,0 +1,546 @@
+{
+  "completed": true,
+  "scope": "Chromium real JSON uploads and persistence,series/action/post-fix,3 locales,390/1280 widths; no real sources",
+  "checks": [
+    {
+      "name": "decline_boundary ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected metrics.alerts en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected metrics.points_checked en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected detail.alerts.0.change_percent en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected detail.period.start en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected metrics.keyword_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected detail.trend.percent_change en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected detail.opportunity en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected metrics.findings_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected metrics.actions_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.0.finding_code en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.1.finding_code en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.2.finding_code en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.ga4.conversions.absolute_change en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.ga4.conversions.percent_change en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.gsc.clicks.percent_change en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected detail.attribution en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected /metric_provenance/ga4.conversions.before/period/start en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected metrics.alerts ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected metrics.points_checked ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected detail.alerts.0.change_percent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected detail.period.start ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected metrics.keyword_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected detail.trend.percent_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected detail.opportunity ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected metrics.findings_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected metrics.actions_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.0.finding_code ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.1.finding_code ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.2.finding_code ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.ga4.conversions.absolute_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.ga4.conversions.percent_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.gsc.clicks.percent_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected detail.attribution ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected /metric_provenance/ga4.conversions.before/period/start ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected metrics.alerts uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected metrics.points_checked uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected detail.alerts.0.change_percent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary expected detail.period.start uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "decline_boundary responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected metrics.keyword_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected detail.trend.percent_change uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized expected detail.opportunity uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_normalized responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected metrics.findings_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected metrics.actions_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.0.finding_code uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.1.finding_code uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority expected detail.actions.2.finding_code uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action_priority responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.ga4.conversions.absolute_change uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.ga4.conversions.percent_change uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected metrics.gsc.clicks.percent_change uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected detail.attribution uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional expected /metric_provenance/ga4.conversions.before/period/start uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "postfix_fractional responsive 1280 uk",
+      "status": "PASS"
+    }
+  ]
+}

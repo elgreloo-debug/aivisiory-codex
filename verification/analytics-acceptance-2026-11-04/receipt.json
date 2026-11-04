@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "scope": "Independent supplied GSC, GSC queries and GA4 numerical/error/limit matrix; persistence, permissions and extracted PDF text",
+  "version": "service-workbench-20261104-ga",
+  "fixture_cases": 56,
+  "matrix_assertions": 1382,
+  "matrix_locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "mysql_cases": 10,
+  "mysql_assertions": 183,
+  "negative_persistence_cases": 4,
+  "pdf_files_checked": 12,
+  "existing_tests_pass": {
+    "imported_factor_measurements": 184,
+    "test_service_pipeline_v422": "35 positive / 35 negative / 35 oversize PASS"
+  },
+  "lint_pass": [
+    "src/ServiceWorkbench/Analytics.php",
+    "src/ServiceWorkbench/Executor.php",
+    "tests/analytics_acceptance_20261104.php",
+    "tests/integration/analytics_acceptance_persistence.php"
+  ],
+  "initial_failure": {
+    "case": "ga4_currency_null",
+    "before": "Explicit row currency null silently inherited the dataset currency",
+    "fix": "Missing row currency inherits dataset currency; present row currency must exactly match declared currency"
+  },
+  "full_test_suite_rerun": false,
+  "real_provider_calls": false,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271,
+  "source_sha256": {
+    "src/ServiceWorkbench/Analytics.php": "bb17b1714ed3bccebe3d47c2c6e4059e8292e9fb096763cc91797195c5cc1021",
+    "src/ServiceWorkbench/Executor.php": "9f335f46b54663ecb16d5b96584c0dea51fb125fea1f27ec115a71e0948e8248",
+    "tests/analytics_acceptance_20261104.php": "b9824951787d596ce8584e5c55a180cb746e70d4ff4742cc8cdc4ba59a43cb01",
+    "tests/integration/analytics_acceptance_persistence.php": "0ec606f0f2f4c2429892c86da95cf6b90a901779f1deac13b8bc4a5b6d1c030a",
+    "tests/check_analytics_acceptance_pdfs.py": "3a5365760b0a6ffafef54adfdfc97f851c959bac17bfd7be418d64fe578f0740",
+    "tests/fixtures/analytics_acceptance_20261104/cases.json": "b99abadb8d70b2ea5c45dcc64517edde53ae2a3712075b92fa68f99b499f0628"
+  },
+  "remaining": [
+    "Real browser interactions for these inputs",
+    "CSV/native provider mapping coverage for this matrix",
+    "Visual PDF/reading order/PDF-UA",
+    "Actual source authenticity and freshness; real integrations deferred"
+  ]
+}

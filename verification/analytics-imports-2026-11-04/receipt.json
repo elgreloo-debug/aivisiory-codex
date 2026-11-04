@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "version": "service-workbench-20261104-import",
+  "scope": "Supplied CSV and native GSC/GA4 JSON mapping, exact minor units, metadata, count bounds and batch compatibility",
+  "new_assertions": 103,
+  "native_batch_assertions": 26,
+  "pdf_numeric_text_files": 12,
+  "existing_tests_pass": [
+    "tests/native_import_v516.php",
+    "tests/csv_formats_v517.php",
+    "tests/test_service_pipeline_v422.php (35 positive/negative/oversize)"
+  ],
+  "lint_pass": [
+    "src/ServiceWorkbench/NativeImport.php",
+    "src/ServiceWorkbench/Executor.php",
+    "tests/analytics_imports_20261104.php"
+  ],
+  "fixes": [
+    "Reject response.rowCount smaller than actual supplied rows",
+    "Validate native GSC counter range before integer cast to prevent overflow/wrap"
+  ],
+  "full_suite_rerun": false,
+  "new_database_browser_tests": false,
+  "real_provider_calls": false,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271,
+  "sha256": {
+    "src/ServiceWorkbench/NativeImport.php": "c8d5c777852b43776fa7f2f8285b9b2ad0c30d5fb60964067587f580e13aed0c",
+    "src/ServiceWorkbench/Executor.php": "e0695d27efbdd19852e0bc3210888f21d01046aa3846ce12428fd16e55a9614d",
+    "tests/analytics_imports_20261104.php": "8ad68f59e81409fcf85efc2520afc1e8249c15ee3dbc8a961e0be5d52647ab6c",
+    "tests/check_analytics_import_pdfs.py": "8a1271437275ffd3563855747b3a0342e9ec3dca74479323f8a30da373150a19",
+    "scripts/verify_native_batch_mapping_20261104.py": "ab2a3ca26126f58fcf6eef10466ec7d2f143fb28a4fd8dec28eda172c33baf22"
+  }
+}

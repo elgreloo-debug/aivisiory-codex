@@ -95,6 +95,13 @@ RewriteRule ^verify\-email/?$ verify_email.php [END,NC]
 RewriteRule ^admin/refunds/?$ platform-admin/refunds.php [END,NC]
 RewriteRule ^api/batch\-imports/?$ api/batch_imports.php [END,NC]
 RewriteRule ^batch\-imports/?$ batch_imports.php [END,NC]
+RewriteRule ^project\-archive/?$ project_archive.php [END,NC]
+RewriteRule ^project\-archives/?$ project_archives.php [END,NC]
+RewriteRule ^project\-restore/?$ project_restore.php [END,NC]
+RewriteRule ^project\-history/?$ project_history.php [END,NC]
+RewriteRule ^project\-delete/?$ project_delete.php [END,NC]
+RewriteRule ^account\-delete/?$ account_delete.php [END,NC]
+RewriteRule ^admin/data\-holds/?$ platform-admin/data_holds.php [END,NC]
 RewriteRule \.php$ - [F,END,NC]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

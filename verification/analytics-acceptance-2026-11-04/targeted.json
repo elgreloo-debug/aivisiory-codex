@@ -1,0 +1,332 @@
+{
+    "status": "PASS",
+    "assertions": 1382,
+    "cases": {
+        "gsc_weighted": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": 8,
+                "metrics.impressions": 80,
+                "metrics.ctr": 0.1,
+                "metrics.position": 4.25,
+                "status": "PARTIAL"
+            }
+        },
+        "gsc_empty": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": null,
+                "metrics.impressions": null,
+                "metrics.ctr": null,
+                "metrics.position": null,
+                "status": "NEEDS_DATA"
+            }
+        },
+        "gsc_zero": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": 0,
+                "metrics.impressions": 0,
+                "metrics.ctr": null,
+                "metrics.position": null,
+                "status": "PARTIAL"
+            }
+        },
+        "gsc_fractional_clicks": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "gsc_clicks_gt_impressions": {
+            "status": "PASS",
+            "expected_error": "INCONSISTENT_GSC"
+        },
+        "gsc_position_zero": {
+            "status": "PASS",
+            "expected_error": "INVALID_POSITION"
+        },
+        "gsc_position_gt_limit": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "gsc_position_missing": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "gsc_position_without_impressions": {
+            "status": "PASS",
+            "expected_error": "POSITION_WITHOUT_IMPRESSIONS"
+        },
+        "gsc_date_before": {
+            "status": "PASS",
+            "expected_error": "ROW_OUTSIDE_PERIOD"
+        },
+        "gsc_date_after": {
+            "status": "PASS",
+            "expected_error": "ROW_OUTSIDE_PERIOD"
+        },
+        "gsc_date_invalid": {
+            "status": "PASS",
+            "expected_error": "INVALID_DATE"
+        },
+        "gsc_blank_query": {
+            "status": "PASS",
+            "expected_error": "INVALID_TEXT"
+        },
+        "gsc_duplicate": {
+            "status": "PASS",
+            "expected_error": "DUPLICATE_GSC_ROW"
+        },
+        "gsc_device_partition": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": 4,
+                "metrics.impressions": 40,
+                "metrics.ctr": 0.1,
+                "metrics.position": 2
+            }
+        },
+        "gsc_1000": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": 2000,
+                "metrics.impressions": 20000,
+                "metrics.ctr": 0.1,
+                "metrics.position": 2
+            }
+        },
+        "gsc_1001": {
+            "status": "PASS",
+            "expected_error": "INVALID_ROWS"
+        },
+        "gsc_queries_weighted": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": 8,
+                "metrics.impressions": 80,
+                "metrics.ctr": 0.1,
+                "metrics.position": 4.25,
+                "status": "PARTIAL"
+            }
+        },
+        "gsc_queries_empty": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": null,
+                "metrics.impressions": null,
+                "metrics.ctr": null,
+                "metrics.position": null,
+                "status": "NEEDS_DATA"
+            }
+        },
+        "gsc_queries_zero": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": 0,
+                "metrics.impressions": 0,
+                "metrics.ctr": null,
+                "metrics.position": null,
+                "status": "PARTIAL"
+            }
+        },
+        "gsc_queries_fractional_clicks": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "gsc_queries_clicks_gt_impressions": {
+            "status": "PASS",
+            "expected_error": "INCONSISTENT_GSC"
+        },
+        "gsc_queries_position_zero": {
+            "status": "PASS",
+            "expected_error": "INVALID_POSITION"
+        },
+        "gsc_queries_position_gt_limit": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "gsc_queries_position_missing": {
+            "status": "PASS",
+            "expected_error": "INVALID_METRIC"
+        },
+        "gsc_queries_position_without_impressions": {
+            "status": "PASS",
+            "expected_error": "POSITION_WITHOUT_IMPRESSIONS"
+        },
+        "gsc_queries_date_before": {
+            "status": "PASS",
+            "expected_error": "ROW_OUTSIDE_PERIOD"
+        },
+        "gsc_queries_date_after": {
+            "status": "PASS",
+            "expected_error": "ROW_OUTSIDE_PERIOD"
+        },
+        "gsc_queries_date_invalid": {
+            "status": "PASS",
+            "expected_error": "INVALID_DATE"
+        },
+        "gsc_queries_blank_query": {
+            "status": "PASS",
+            "expected_error": "INVALID_TEXT"
+        },
+        "gsc_queries_duplicate": {
+            "status": "PASS",
+            "expected_error": "DUPLICATE_GSC_ROW"
+        },
+        "gsc_queries_device_partition": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": 4,
+                "metrics.impressions": 40,
+                "metrics.ctr": 0.1,
+                "metrics.position": 2
+            }
+        },
+        "gsc_queries_1000": {
+            "status": "PASS",
+            "expected": {
+                "metrics.clicks": 2000,
+                "metrics.impressions": 20000,
+                "metrics.ctr": 0.1,
+                "metrics.position": 2
+            }
+        },
+        "gsc_queries_1001": {
+            "status": "PASS",
+            "expected_error": "INVALID_ROWS"
+        },
+        "ga4_fractional_signed": {
+            "status": "PASS",
+            "expected": {
+                "metrics.sessions": 50,
+                "metrics.converted_sessions": 5,
+                "metrics.conversions": 1.375,
+                "metrics.conversion_rate": 0.1,
+                "metrics.revenue_cents": 875
+            }
+        },
+        "ga4_missing_coverage_0": {
+            "status": "PASS",
+            "expected": {
+                "metrics.sessions": 50,
+                "metrics.converted_sessions": null,
+                "metrics.conversion_rate": null,
+                "metrics.conversions": 1.375,
+                "metrics.revenue_cents": 875
+            }
+        },
+        "ga4_missing_coverage_1": {
+            "status": "PASS",
+            "expected": {
+                "metrics.sessions": 50,
+                "metrics.converted_sessions": null,
+                "metrics.conversion_rate": null,
+                "metrics.conversions": 1.375,
+                "metrics.revenue_cents": 875
+            }
+        },
+        "ga4_zero_sessions": {
+            "status": "PASS",
+            "expected": {
+                "metrics.sessions": 0,
+                "metrics.converted_sessions": 0,
+                "metrics.conversion_rate": null,
+                "metrics.conversions": 1.25,
+                "metrics.revenue_cents": -100
+            }
+        },
+        "ga4_events_not_sessions": {
+            "status": "PASS",
+            "expected": {
+                "metrics.converted_sessions": 8,
+                "metrics.conversion_rate": 0.08,
+                "metrics.conversions": 150
+            }
+        },
+        "ga4_empty": {
+            "status": "PASS",
+            "expected": {
+                "status": "NEEDS_DATA",
+                "metrics.sessions": null,
+                "metrics.converted_sessions": null,
+                "metrics.conversions": null,
+                "metrics.conversion_rate": null,
+                "metrics.revenue_cents": null
+            }
+        },
+        "ga4_fractional_sessions": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "ga4_converted_gt_sessions": {
+            "status": "PASS",
+            "expected_error": "INCONSISTENT_GA4"
+        },
+        "ga4_fractional_converted": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "ga4_negative_events": {
+            "status": "PASS",
+            "expected_error": "INVALID_ATTRIBUTED_COUNT"
+        },
+        "ga4_precision_loss": {
+            "status": "PASS",
+            "expected_error": "ATTRIBUTION_PRECISION_LOSS"
+        },
+        "ga4_fractional_money": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "ga4_money_under_limit": {
+            "status": "PASS",
+            "expected_error": "INVALID_INTEGER"
+        },
+        "ga4_mixed_currency": {
+            "status": "PASS",
+            "expected_error": "INCONSISTENT_GA4"
+        },
+        "ga4_date_outside": {
+            "status": "PASS",
+            "expected_error": "ROW_OUTSIDE_PERIOD"
+        },
+        "ga4_blank_channel": {
+            "status": "PASS",
+            "expected_error": "INVALID_TEXT"
+        },
+        "ga4_duplicate": {
+            "status": "PASS",
+            "expected_error": "DUPLICATE_GA4_ROW"
+        },
+        "ga4_lowercase_currency": {
+            "status": "PASS",
+            "expected_error": "INVALID_CURRENCY"
+        },
+        "ga4_currency_null": {
+            "status": "PASS",
+            "expected_error": "INCONSISTENT_GA4"
+        },
+        "ga4_signed_limits": {
+            "status": "PASS",
+            "expected": {
+                "metrics.revenue_cents": -1000000000000
+            }
+        },
+        "ga4_1000": {
+            "status": "PASS",
+            "expected": {
+                "metrics.sessions": 20000,
+                "metrics.converted_sessions": 2000,
+                "metrics.conversions": 250,
+                "metrics.conversion_rate": 0.1,
+                "metrics.revenue_cents": 1000000
+            }
+        },
+        "ga4_1001": {
+            "status": "PASS",
+            "expected_error": "INVALID_ROWS"
+        }
+    },
+    "fully_accepted_services": 0,
+    "fully_accepted_factors": 0,
+    "scope": "Independent supplied analytics matrix; no source authentication or full certification"
+}

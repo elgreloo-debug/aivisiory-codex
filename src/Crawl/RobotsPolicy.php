@@ -9,6 +9,8 @@ final class RobotsPolicy {
   if(!preg_match('/^[a-z_-]{1,64}$/iD',$agent)||$status<100||$status>599)throw new \InvalidArgumentException('INVALID_ROBOTS_INPUT');
   $url=UrlReference::absolute($url);$agent=strtolower($agent);
   $base=['agent'=>$agent,'http_status'=>$status,'decision'=>'NOT_MEASURED','sitemaps'=>[],'matched_rule'=>null,'matched_group'=>null,'warnings'=>0,'scope'=>'provided_robots_response_not_index_coverage'];
+  // Google treats429 as server unavailability, unlike other4xx robots responses.
+  if($status===429)return array_replace($base,['decision'=>'UNREACHABLE']);
   if($status>=400&&$status<500)return array_replace($base,['decision'=>'NO_RULES_HTTP_4XX']);
   if($status<200||$status>=300)return array_replace($base,['decision'=>$status>=500?'UNREACHABLE':'NOT_MEASURED']);
   $groups=[];$agents=[];$rules=[];$hasRules=false;$warnings=0;$maps=[];

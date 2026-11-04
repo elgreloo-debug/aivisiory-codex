@@ -1,0 +1,251 @@
+{
+  "oracle": "Independently chosen input: 1/200=0.5% CTR and position7 satisfy both documented heuristics. Explicit sampling/incompleteness withholds assessment, never asserts absence.",
+  "cases": {
+    "ctr_opportunities_incomplete": {
+      "service": "ctr_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {
+          "complete": false
+        }
+      },
+      "suppressed": true,
+      "factor": "P01",
+      "expected_candidate_count": 1
+    },
+    "ctr_opportunities_sampled": {
+      "service": "ctr_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {
+          "sampled": true
+        }
+      },
+      "suppressed": true,
+      "factor": "P01",
+      "expected_candidate_count": 1
+    },
+    "ctr_opportunities_both": {
+      "service": "ctr_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {
+          "complete": false,
+          "sampled": true
+        }
+      },
+      "suppressed": true,
+      "factor": "P01",
+      "expected_candidate_count": 1
+    },
+    "ctr_opportunities_declared_complete": {
+      "service": "ctr_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {
+          "complete": true,
+          "sampled": false
+        }
+      },
+      "suppressed": false,
+      "factor": "P01",
+      "expected_candidate_count": 1
+    },
+    "ctr_opportunities_empty": {
+      "service": "ctr_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {}
+      },
+      "suppressed": false,
+      "factor": "P01",
+      "expected_candidate_count": 1
+    },
+    "ctr_opportunities_absent": {
+      "service": "ctr_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ]
+      },
+      "suppressed": false,
+      "factor": "P01",
+      "expected_candidate_count": 1
+    },
+    "ranking_opportunities_incomplete": {
+      "service": "ranking_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {
+          "complete": false
+        }
+      },
+      "suppressed": true,
+      "factor": "P02",
+      "expected_candidate_count": 1
+    },
+    "ranking_opportunities_sampled": {
+      "service": "ranking_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {
+          "sampled": true
+        }
+      },
+      "suppressed": true,
+      "factor": "P02",
+      "expected_candidate_count": 1
+    },
+    "ranking_opportunities_both": {
+      "service": "ranking_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {
+          "complete": false,
+          "sampled": true
+        }
+      },
+      "suppressed": true,
+      "factor": "P02",
+      "expected_candidate_count": 1
+    },
+    "ranking_opportunities_declared_complete": {
+      "service": "ranking_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {
+          "complete": true,
+          "sampled": false
+        }
+      },
+      "suppressed": false,
+      "factor": "P02",
+      "expected_candidate_count": 1
+    },
+    "ranking_opportunities_empty": {
+      "service": "ranking_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ],
+        "_source_context": {}
+      },
+      "suppressed": false,
+      "factor": "P02",
+      "expected_candidate_count": 1
+    },
+    "ranking_opportunities_absent": {
+      "service": "ranking_opportunities",
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "audit",
+            "clicks": 1,
+            "impressions": 200,
+            "position": 7
+          }
+        ]
+      },
+      "suppressed": false,
+      "factor": "P02",
+      "expected_candidate_count": 1
+    }
+  }
+}

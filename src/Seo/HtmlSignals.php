@@ -2,7 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Seo;
 /** Offline, deterministic page-local signals. No remote link checking, indexing or ranking claims. */
-require_once __DIR__.'/RobotsMetaPolicy.php';
+require_once __DIR__.'/RobotsMetaPolicy.php';require_once __DIR__.'/OnPageMetadata.php';
 require_once __DIR__.'/StructuredDataDiagnostics.php';
 require_once __DIR__.'/ContentEvidence.php';
 require_once __DIR__.'/HtmlTextEvidence.php';
@@ -66,7 +66,7 @@ final class HtmlSignals {
   $robots=RobotsMetaPolicy::fromDom($xp);
   $robotsPolicy=RobotsMetaPolicy::inspect($robots);$noindex=$robotsPolicy['noindex'];
   // Expanded, page-local audit. These observations do not claim live SERP or indexing status.
-  $headings=[];foreach(range(1,6) as $level){$nodes=$xp->query('//h'.$level);$headings['h'.$level]=$nodes->length;}
+  $headings=[];foreach(range(1,6) as $level){$nodes=$xp->query('//h'.$level);$headings['h'.$level]=$nodes->length;}$headings['total']=array_sum($headings);
   $meta=[];foreach($xp->query('//meta[@property or @name]') as $node){$key=strtolower(trim($node->getAttribute('property')?:$node->getAttribute('name')));if(in_array($key,['og:title','og:description','og:image','og:url','twitter:card','twitter:title','twitter:description','twitter:image','description','viewport'],true))$meta[$key]=trim($node->getAttribute('content'));}
   $alternates=[];foreach($xp->query('//link[@hreflang]') as $node){$language=trim($node->getAttribute('hreflang'));$href=trim($node->getAttribute('href'));if($language!==''&&$href!=='')$alternates[]=['lang'=>$language,'href'=>$href];}
   $canonical=[];foreach($xp->query('//link[@rel]') as $node){if(preg_match('/(?:^|\s)canonical(?:$|\s)/i',$node->getAttribute('rel')))$canonical[]=trim($node->getAttribute('href'));}
@@ -74,18 +74,10 @@ final class HtmlSignals {
   foreach($xp->query('//img') as $img){$images['total']++;if(!$img->hasAttribute('alt'))$images['missing_alt_attribute']++;elseif(trim($img->getAttribute('alt'))==='')$images['empty_alt']++;if(strtolower($img->getAttribute('loading'))==='lazy')$images['lazy_loaded']++;if(!$img->hasAttribute('width')||!$img->hasAttribute('height'))$images['missing_dimensions']++;}
   $sharedText=HtmlTextEvidence::fromDocument($doc);$joined=$sharedText['text'];$wordCount=$sharedText['word_count'];
   // On-page diagnostics are observations, not universal ranking thresholds.
-  $titles=$xp->query('//head/title');$titleTexts=[];foreach($titles as $node)$titleTexts[]=trim($node->textContent);
-  $descriptions=[];foreach($xp->query('//meta[@name]') as $node){if(strtolower(trim($node->getAttribute('name')))==='description')$descriptions[]=trim($node->getAttribute('content'));}
-  $h1Texts=[];foreach($xp->query('//h1') as $node)$h1Texts[]=trim($node->textContent);
+  $metadataEvidence=OnPageMetadata::fromDom($xp);$headings=array_fill_keys(['h1','h2','h3','h4','h5','h6'],0);foreach($metadataEvidence['heading_sequence'] as $heading)$headings['h'.$heading['level']]++;$headings['total']=count($metadataEvidence['heading_sequence']);$titleTexts=$metadataEvidence['title_texts'];$descriptions=$metadataEvidence['description_texts'];$h1Texts=$metadataEvidence['h1_texts'];
   $onpage=['title_count'=>count($titleTexts),'title_text'=>$titleTexts[0]??null,'empty_title_count'=>count(array_filter($titleTexts,static fn($v)=>$v==='')),'meta_description_count'=>count($descriptions),'meta_description_text'=>$descriptions[0]??null,'empty_meta_description_count'=>count(array_filter($descriptions,static fn($v)=>$v==='')),'h1_count'=>count($h1Texts),'h1_texts'=>$h1Texts,'empty_h1_count'=>count(array_filter($h1Texts,static fn($v)=>$v==='')),'status'=>'HTML_ONLY_NOT_RANKING_VERIFIED'];
   // Deterministic content-structure diagnostics. These are observations, not ranking verdicts.
-  $headingSequence=[];$headingSkips=[];$previousLevel=0;
-  foreach($xp->query('//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6]') as $node){
-   $level=(int)substr(strtolower($node->nodeName),1);
-   $headingSequence[]=['level'=>$level,'text'=>trim($node->textContent)];
-   if($previousLevel>0&&$level>$previousLevel+1)$headingSkips[]=['from'=>$previousLevel,'to'=>$level];
-   $previousLevel=$level;
-  }
+  $headingSequence=$metadataEvidence['heading_sequence'];$headingSkips=$metadataEvidence['heading_level_jumps'];
   $anchorSignals=['total'=>0,'empty_text'=>0,'image_only'=>0,'generic_text'=>0];
   $genericLabels=['click here','read more','learn more','here','more','подробнее','детальніше','читати далі'];
   foreach($xp->query('//a[@href]') as $node){
@@ -96,7 +88,7 @@ final class HtmlSignals {
     else $anchorSignals['empty_text']++;
    }elseif(in_array(function_exists('mb_strtolower')?mb_strtolower($label,'UTF-8'):strtolower($label),$genericLabels,true))$anchorSignals['generic_text']++;
   }
-  $contentStructure=['heading_sequence'=>$headingSequence,'heading_level_jumps'=>$headingSkips,'anchors'=>$anchorSignals,'status'=>'HTML_ONLY_OBSERVATION'];
+  $contentStructure=['empty_secondary_headings'=>$metadataEvidence['empty_secondary_headings'],'heading_sequence'=>$headingSequence,'heading_level_jumps'=>$headingSkips,'anchors'=>$anchorSignals,'status'=>'HTML_ONLY_OBSERVATION'];
   $technical=['html_lang'=>trim($doc->documentElement?->getAttribute('lang')??''),'charset_meta_detected'=>$xp->query('//meta[@charset]')->length>0,'favicon_detected'=>$xp->query('//link[contains(translate(@rel,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"icon")]')->length>0,'forms'=>$xp->query('//form')->length,'iframes'=>$xp->query('//iframe')->length];
   // Explicit HTML content formatting evidence (not the document language).
   $formatting=['paragraphs'=>$xp->query('//main//p | //body//p[not(ancestor::main)]')->length,

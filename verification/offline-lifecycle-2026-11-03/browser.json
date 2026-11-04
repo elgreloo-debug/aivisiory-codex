@@ -1,0 +1,173 @@
+{
+  "scope": "Chromium, PHP dev router, disposable fixtures; no Safari/Firefox/screen-reader acceptance",
+  "checks": [
+    {
+      "name": "customer login in Chromium",
+      "status": "PASS"
+    },
+    {
+      "name": "archive confirmation displayed",
+      "status": "PASS"
+    },
+    {
+      "name": "dismiss retains working project",
+      "status": "PASS"
+    },
+    {
+      "name": "archive confirmed",
+      "status": "PASS"
+    },
+    {
+      "name": "en/390 localized preview",
+      "status": "PASS"
+    },
+    {
+      "name": "en/390 no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/390 confirmation initially invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "en/390 field accessible label",
+      "status": "PASS"
+    },
+    {
+      "name": "en/390 hostname keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "en/1280 localized preview",
+      "status": "PASS"
+    },
+    {
+      "name": "en/1280 no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en/1280 confirmation initially invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "en/1280 field accessible label",
+      "status": "PASS"
+    },
+    {
+      "name": "en/1280 hostname keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/390 localized preview",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/390 no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/390 confirmation initially invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/390 field accessible label",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/390 hostname keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/1280 localized preview",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/1280 no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/1280 confirmation initially invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/1280 field accessible label",
+      "status": "PASS"
+    },
+    {
+      "name": "ru/1280 hostname keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/390 localized preview",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/390 no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/390 confirmation initially invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/390 field accessible label",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/390 hostname keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/1280 localized preview",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/1280 no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/1280 confirmation initially invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/1280 field accessible label",
+      "status": "PASS"
+    },
+    {
+      "name": "uk/1280 hostname keyboard reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid hostname keeps recoverable form",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed purge through UI",
+      "status": "PASS"
+    },
+    {
+      "name": "en account disclosure and password",
+      "status": "PASS"
+    },
+    {
+      "name": "ru account disclosure and password",
+      "status": "PASS"
+    },
+    {
+      "name": "uk account disclosure and password",
+      "status": "PASS"
+    },
+    {
+      "name": "password error keeps recovery form",
+      "status": "PASS"
+    },
+    {
+      "name": "account closure through UI",
+      "status": "PASS"
+    },
+    {
+      "name": "closed session redirects to login",
+      "status": "PASS"
+    }
+  ]
+}

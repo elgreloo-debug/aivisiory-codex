@@ -1,0 +1,91 @@
+{
+  "limitations": {
+    "B01": {
+      "en": "Only title declarations in the parsed head are counted. Unicode whitespace is normalized. Uniqueness, intent, rendering and search performance are not verified.",
+      "ru": "Посчитаны только title в разобранном head с нормализацией пробелов Unicode. Уникальность, намерение, отображение и эффективность в поиске не проверены.",
+      "uk": "Пораховано лише title у розібраному head із нормалізацією пробілів Unicode. Унікальність, намір, відображення й ефективність у пошуку не перевірено."
+    },
+    "B02": {
+      "en": "Only supplied head declarations with the exact description name, ignoring ASCII case, are counted. Surrounding whitespace changes the metadata name. Search-engine snippet selection is unverified.",
+      "ru": "Посчитаны объявления в head с точным именем description без учёта ASCII-регистра. Пробелы вокруг значения меняют имя метаданных. Выбор сниппета поисковой системой не проверен.",
+      "uk": "Пораховано оголошення в head з точним ім’ям description без урахування ASCII-регістру. Пробіли навколо значення змінюють ім’я метаданих. Вибір сніпета пошуковою системою не перевірено."
+    },
+    "B03": {
+      "en": "Parsed H1 declarations outside inert templates and empty text only; multiple meaningful H1s alone are not an SEO error. CSS visibility and content quality are unverified.",
+      "ru": "Проверены объявления H1 вне инертных template и пустой текст. Несколько содержательных H1 сами по себе не являются SEO-ошибкой. Видимость по CSS и качество содержания не проверены.",
+      "uk": "Перевірено оголошення H1 поза інертними template і порожній текст. Кілька змістовних H1 самі по собі не є SEO-помилкою. Видимість за CSS і якість змісту не перевірено."
+    },
+    "B04": {
+      "en": "Only parsed heading order and empty H2–H6 text are inspected. Missing optional headings are not errors; hierarchy review does not establish ranking impact.",
+      "ru": "Проверены порядок заголовков и пустой текст H2–H6. Отсутствие необязательных заголовков не является ошибкой; проверка иерархии не доказывает влияние на позиции.",
+      "uk": "Перевірено порядок заголовків і порожній текст H2–H6. Відсутність необов’язкових заголовків не є помилкою; перевірка ієрархії не доводить впливу на позиції."
+    }
+  },
+  "recommendations": {
+    "collect": {
+      "en": "Confirm applicability and source sufficiency; repeat a comparable analysis when relevant evidence is available.",
+      "ru": "Проверьте применимость фактора и достаточность исходных данных; повторите сопоставимый анализ при наличии нужных наблюдений.",
+      "uk": "Перевірте застосовність фактора й достатність вихідних даних; повторіть порівнюваний аналіз за наявності потрібних спостережень."
+    },
+    "verify": {
+      "en": "Verify relevance and context; a present declaration alone does not establish quality.",
+      "ru": "Проверьте уместность и контекст: наличие объявления само по себе не доказывает качество.",
+      "uk": "Перевірте доречність і контекст: наявність оголошення сама по собі не доводить якості."
+    },
+    "review": {
+      "en": "Review the supplied evidence before changing the page; repeat the same checks after a confirmed fix.",
+      "ru": "Проверьте предоставленные наблюдения перед изменением страницы; после подтверждённого исправления повторите те же проверки.",
+      "uk": "Перевірте надані спостереження перед зміною сторінки; після підтвердженого виправлення повторіть ті самі перевірки."
+    },
+    "title_missing": {
+      "en": "Add a descriptive title appropriate to the page; do not invent claims.",
+      "ru": "Добавьте описательный title по содержанию страницы, без выдуманных утверждений.",
+      "uk": "Додайте описовий title за змістом сторінки, без вигаданих тверджень."
+    },
+    "title_empty": {
+      "en": "Review empty title elements and provide a meaningful page title.",
+      "ru": "Проверьте пустые title и задайте содержательное название страницы.",
+      "uk": "Перевірте порожні title й задайте змістовну назву сторінки."
+    },
+    "title_duplicate": {
+      "en": "Review multiple title declarations and retain one appropriate title.",
+      "ru": "Проверьте несколько объявлений title и оставьте одно подходящее название.",
+      "uk": "Перевірте кілька оголошень title й залиште одну відповідну назву."
+    },
+    "description_missing": {
+      "en": "Consider adding an accurate summary where appropriate; a search snippet is not guaranteed.",
+      "ru": "При необходимости добавьте точное описание страницы; его показ в сниппете не гарантирован.",
+      "uk": "За потреби додайте точний опис сторінки; його показ у сніпеті не гарантовано."
+    },
+    "description_empty": {
+      "en": "Review empty descriptions and supply a useful, accurate summary.",
+      "ru": "Проверьте пустые description и подготовьте полезное, точное описание.",
+      "uk": "Перевірте порожні description й підготуйте корисний, точний опис."
+    },
+    "description_duplicate": {
+      "en": "Review duplicate description declarations and retain one appropriate summary.",
+      "ru": "Проверьте повторяющиеся description и оставьте одно подходящее описание.",
+      "uk": "Перевірте повторювані description й залиште один відповідний опис."
+    },
+    "h1_missing": {
+      "en": "Add a meaningful primary heading if applicable to this page.",
+      "ru": "Добавьте содержательный основной заголовок, если он применим к этой странице.",
+      "uk": "Додайте змістовний основний заголовок, якщо він застосовний до цієї сторінки."
+    },
+    "h1_empty": {
+      "en": "Review empty H1 elements and supply meaningful text where needed.",
+      "ru": "Проверьте пустые H1 и добавьте содержательный текст там, где он нужен.",
+      "uk": "Перевірте порожні H1 й додайте змістовний текст там, де він потрібен."
+    },
+    "headings_empty": {
+      "en": "Review empty H2–H6 elements and supply meaningful section labels where applicable.",
+      "ru": "Проверьте пустые H2–H6 и задайте содержательные названия разделов там, где это уместно.",
+      "uk": "Перевірте порожні H2–H6 й задайте змістовні назви розділів там, де це доречно."
+    },
+    "headings_jump": {
+      "en": "Review skipped heading levels for document structure and accessibility.",
+      "ru": "Проверьте пропуски уровней заголовков с точки зрения структуры и доступности.",
+      "uk": "Перевірте пропуски рівнів заголовків з погляду структури й доступності."
+    }
+  }
+}

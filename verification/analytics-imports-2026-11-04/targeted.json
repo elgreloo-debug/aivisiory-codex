@@ -1,0 +1,11 @@
+{
+    "status": "PASS",
+    "assertions": 103,
+    "cases": {
+        "gsc_native": "PASS",
+        "gsc_csv": "PASS",
+        "ga4_native": "PASS",
+        "ga4_csv": "PASS"
+    },
+    "scope": "Supplied CSV\/native JSON mapping only; no provider authentication or full acceptance"
+}

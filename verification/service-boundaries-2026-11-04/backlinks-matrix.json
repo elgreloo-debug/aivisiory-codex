@@ -1,0 +1,195 @@
+{
+    "checks": 448,
+    "cases": {
+        "explicit_follow": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 1,
+                "referring_domains": 1,
+                "follow_links": 1,
+                "nofollow_links": 0,
+                "unknown_relation_links": 0,
+                "empty_anchor_links": 0,
+                "unknown_anchor_links": 0
+            },
+            "elapsed_seconds": 0.007
+        },
+        "explicit_nofollow": {
+            "status": "PASS",
+            "expected": {
+                "follow_links": 0,
+                "nofollow_links": 1,
+                "unknown_relation_links": 0
+            },
+            "elapsed_seconds": 0.006
+        },
+        "missing_relation": {
+            "status": "PASS",
+            "expected": {
+                "follow_links": 0,
+                "nofollow_links": 0,
+                "unknown_relation_links": 1
+            },
+            "elapsed_seconds": 0.005
+        },
+        "null_relation": {
+            "status": "PASS",
+            "expected": {
+                "follow_links": 0,
+                "nofollow_links": 0,
+                "unknown_relation_links": 1
+            },
+            "elapsed_seconds": 0.006
+        },
+        "mixed_relations": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 4,
+                "follow_links": 1,
+                "nofollow_links": 1,
+                "unknown_relation_links": 2
+            },
+            "elapsed_seconds": 0.107
+        },
+        "missing_anchor": {
+            "status": "PASS",
+            "expected": {
+                "empty_anchor_links": 0,
+                "unknown_anchor_links": 1
+            },
+            "elapsed_seconds": 0.108
+        },
+        "null_anchor": {
+            "status": "PASS",
+            "expected": {
+                "empty_anchor_links": 0,
+                "unknown_anchor_links": 1
+            },
+            "elapsed_seconds": 0.005
+        },
+        "empty_anchor": {
+            "status": "PASS",
+            "expected": {
+                "empty_anchor_links": 1,
+                "unknown_anchor_links": 0
+            },
+            "elapsed_seconds": 0.005
+        },
+        "unicode_whitespace_anchor": {
+            "status": "PASS",
+            "expected": {
+                "empty_anchor_links": 1,
+                "unknown_anchor_links": 0
+            },
+            "elapsed_seconds": 0.105
+        },
+        "mixed_anchors": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 5,
+                "empty_anchor_links": 1,
+                "unknown_anchor_links": 2
+            },
+            "elapsed_seconds": 0.106
+        },
+        "distinct_hosts": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 2,
+                "referring_domains": 2
+            },
+            "elapsed_seconds": 0.006
+        },
+        "empty_rows": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": null,
+                "follow_links": null,
+                "unknown_relation_links": null
+            },
+            "elapsed_seconds": 0.1
+        },
+        "maximum_rows": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 1000,
+                "follow_links": 1000,
+                "unknown_relation_links": 0
+            },
+            "elapsed_seconds": 0.085
+        },
+        "over_rows": {
+            "status": "PASS",
+            "expected_error": "INVALID_ROWS"
+        },
+        "anchor_500_bytes": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 1,
+                "empty_anchor_links": 0
+            },
+            "elapsed_seconds": 0.006
+        },
+        "anchor_501_bytes": {
+            "status": "PASS",
+            "expected_error": "INVALID_TEXT"
+        },
+        "unicode_anchor_500_bytes": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 1
+            },
+            "elapsed_seconds": 0.006
+        },
+        "unicode_anchor_502_bytes": {
+            "status": "PASS",
+            "expected_error": "INVALID_TEXT"
+        },
+        "wrong_target": {
+            "status": "PASS",
+            "expected_error": "BACKLINK_TARGET_MISMATCH"
+        },
+        "duplicate_pair": {
+            "status": "PASS",
+            "expected_error": "DUPLICATE_BACKLINK"
+        },
+        "normalized_duplicate": {
+            "status": "PASS",
+            "expected_error": "DUPLICATE_BACKLINK"
+        },
+        "string_relation": {
+            "status": "PASS",
+            "expected_error": "INVALID_NOFOLLOW"
+        },
+        "integer_relation": {
+            "status": "PASS",
+            "expected_error": "INVALID_NOFOLLOW"
+        },
+        "invalid_anchor_type": {
+            "status": "PASS",
+            "expected_error": "INVALID_TEXT"
+        },
+        "unsafe_source_scheme": {
+            "status": "PASS",
+            "expected_error": "INVALID_REFERENCE"
+        },
+        "escaped_anchor": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 1,
+                "unknown_anchor_links": 0
+            },
+            "elapsed_seconds": 0.005
+        },
+        "formula_anchor": {
+            "status": "PASS",
+            "expected": {
+                "backlinks": 1,
+                "follow_links": 1
+            },
+            "elapsed_seconds": 0.005
+        }
+    },
+    "scope": "Independent supplied-data backlink contracts; no provider\/authority\/toxicity certification",
+    "fully_accepted": false
+}

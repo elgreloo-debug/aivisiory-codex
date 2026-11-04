@@ -29,7 +29,9 @@ try{
 $role=(string)$identity['role'];
 $roleLabel=$t[$role]??$role;
 $isOwner=$role==='owner';
+$t['menu']['data-holds']=['en'=>'Retention holds','ru'=>'Запреты удаления данных','uk'=>'Заборони видалення даних'][$lang];
 $access=[
+ 'data-holds'=>['owner','operator','auditor'],
  'readiness'=>['owner','operator','auditor'],'users'=>['owner'],'projects'=>['owner','operator','auditor'],
  'services'=>['owner','operator','auditor'],'costs'=>['owner','auditor'],'billing'=>['owner','auditor'],
  'paypal'=>['owner','auditor'],'jobs'=>['owner','operator','auditor'],'security'=>['owner','auditor'],'audit'=>['owner','auditor'],

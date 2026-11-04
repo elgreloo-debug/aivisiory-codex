@@ -1,0 +1,678 @@
+{
+  "base": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+  "url": "https://example.org/parts",
+  "cases": {
+    "valid": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "One nonempty title,description,H1,H2; consecutive hierarchy; entity decoded."
+    },
+    "missing_title": {
+      "html": "<html lang=\"en\"><head><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "NEEDS_REVIEW",
+          "title_count": 0,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "",
+      "description": "Reliable parts",
+      "reason": "No title declaration."
+    },
+    "empty_title": {
+      "html": "<html lang=\"en\"><head><title> \n </title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "NEEDS_REVIEW",
+          "title_count": 1,
+          "empty_title_count": 1
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "",
+      "description": "Reliable parts",
+      "reason": "ASCII whitespace is empty."
+    },
+    "unicode_empty_title": {
+      "html": "<html lang=\"en\"><head><title>&nbsp;&#x2003;</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "NEEDS_REVIEW",
+          "title_count": 1,
+          "empty_title_count": 1
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "",
+      "description": "Reliable parts",
+      "reason": "NBSP and em space are whitespace, not a title."
+    },
+    "duplicate_equal_title": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"><title>Atlas &amp; Parts</title></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "NEEDS_REVIEW",
+          "title_count": 2,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "Even identical duplicate declarations require review."
+    },
+    "duplicate_empty_title": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"><title>&nbsp;</title></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "NEEDS_REVIEW",
+          "title_count": 2,
+          "empty_title_count": 1
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "Nonempty first title does not hide empty duplicate."
+    },
+    "body_title_not_head": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2><title>Body text</title></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "Body title is not a head title."
+    },
+    "missing_description": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "NEEDS_REVIEW",
+          "description_count": 0,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "",
+      "reason": "No description declaration."
+    },
+    "description_name_case_space": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"  DeScRiPtIoN  \" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "NEEDS_REVIEW",
+          "description_count": 0,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "",
+      "reason": "Metadata names match the exact keyword ignoring ASCII case; surrounding whitespace makes a different name and is not silently repaired."
+    },
+    "empty_description_unicode": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"&nbsp;&#x2003;\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "NEEDS_REVIEW",
+          "description_count": 1,
+          "empty_description_count": 1
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "",
+      "reason": "Unicode whitespace description is empty."
+    },
+    "missing_content_attribute": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "NEEDS_REVIEW",
+          "description_count": 1,
+          "empty_description_count": 1
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "",
+      "reason": "Missing content attribute is an empty declaration."
+    },
+    "duplicate_description": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"><meta name=\"description\" content=\"Other\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "NEEDS_REVIEW",
+          "description_count": 2,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "Both descriptions are counted."
+    },
+    "missing_h1": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "NEEDS_REVIEW",
+          "h1_count": 0,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "No H1; a first H2 is not itself a skipped-level transition."
+    },
+    "empty_h1_unicode": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>&nbsp;&#x2003;</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "NEEDS_REVIEW",
+          "h1_count": 1,
+          "empty_h1_count": 1
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "H1 count alone does not prove meaningful heading text."
+    },
+    "multiple_meaningful_h1": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h1>Availability</h1></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 2,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "Two meaningful H1s are an observation, not automatic SEO failure."
+    },
+    "empty_h2_unicode": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>&nbsp;&#x2003;</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NEEDS_REVIEW",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 1
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "Empty H2 requires review even without a level jump."
+    },
+    "skipped_level": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h3>Availability</h3></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NEEDS_REVIEW",
+          "heading_level_jumps": 1,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "H1 to H3 skips one level."
+    },
+    "descending_levels": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h3>Stock</h3><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NEEDS_REVIEW",
+          "heading_level_jumps": 1,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "H1 to H3 jumps once; H3 to H2 does not add a jump."
+    },
+    "no_headings": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "NEEDS_REVIEW",
+          "h1_count": 0,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NOT_MEASURED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "No observed heading hierarchy is unknown, not a perfect outline."
+    },
+    "unicode_multilingual": {
+      "html": "<html lang=\"en\"><head><title>  Деталі&nbsp;для\n авто  </title><meta name=\"description\" content=\"  Надійні&#x2003;деталі  \"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Деталі для авто",
+      "description": "Надійні деталі",
+      "reason": "Unicode whitespace is collapsed without losing Cyrillic text."
+    },
+    "escaped_markup_title": {
+      "html": "<html lang=\"en\"><head><title>&lt;script&gt;alert(1)&lt;/script&gt;</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "<script>alert(1)</script>",
+      "description": "Reliable parts",
+      "reason": "Encoded text remains data in reports, not executable markup."
+    },
+    "description_name_case_only": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"DeScRiPtIoN\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "Exact metadata keyword matching is ASCII case-insensitive."
+    },
+    "body_description_not_head": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"viewport\" content=\"width=device-width\"></head><body><h1>Products</h1><h2>Availability</h2><meta name=\"description\" content=\"Body declaration\"></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "NEEDS_REVIEW",
+          "description_count": 0,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "",
+      "reason": "Body metadata is not a description declaration in the parsed head."
+    },
+    "template_only_headings": {
+      "html": "<html lang=\"en\"><head><title>Atlas &amp; Parts</title><meta name=\"description\" content=\"Reliable parts\"><meta name=\"viewport\" content=\"width=device-width\"></head><body><template><h1>Prototype heading</h1><h2>Prototype section</h2></template></body></html>",
+      "expected": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "NEEDS_REVIEW",
+          "h1_count": 0,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NOT_MEASURED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "title": "Atlas & Parts",
+      "description": "Reliable parts",
+      "reason": "Headings in an inert template do not establish a document outline."
+    }
+  }
+}

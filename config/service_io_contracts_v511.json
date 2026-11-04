@@ -15895,11 +15895,20 @@
                 "maxLength": 2048
               },
               "anchor": {
-                "type": "string",
-                "maxLength": 500
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 500,
+                "x-maxUtf8Bytes": 500,
+                "description": "Known anchor text, max500 UTF-8 bytes. Missing/null is unknown; explicit whitespace-only text is empty."
               },
               "nofollow": {
-                "type": "boolean"
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Only explicit true/false classifies the supplied relation; missing/null is unknown, not follow."
               }
             },
             "required": [

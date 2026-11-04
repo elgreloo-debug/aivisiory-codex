@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "scope": "CTR/ranking declared-quality suppression, P01/P02 status, persistence and access boundaries; conversion compatibility",
+  "analyzer_version": "service-workbench-20261104-qgate",
+  "method_version": "local-data-quality-20261104",
+  "new_assertions": 441,
+  "mysql_assertions": 232,
+  "mysql_cases": 12,
+  "pdf_text_files": 6,
+  "existing_pass": {
+    "conversion_boundaries_20261104": 26,
+    "test_conversion_metrics_v284": "PASS",
+    "data_and_pricing_v514": "PASS assertions enabled",
+    "test_service_pipeline_v422": "35 positive / 35 negative / 35 oversize PASS",
+    "imported_factor_measurements": 184,
+    "factor_unknown_contracts": 2443,
+    "pdf_nested_factor_evidence": 36
+  },
+  "full_suite_rerun": false,
+  "real_provider_calls": false,
+  "sha256": {
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/Services/LocalDataProcessors.php": "5fe39e3a9713fca017700040afc56f48a7c2eb1156864549bd91196531becac9",
+    "src/Services/LocalAdditionalProcessors.php": "406adf3805865567e0fca3941687812e24da4c31a91152cf73d087473ec82aac",
+    "src/ServiceWorkbench/Executor.php": "0125d0e5da6505e64f43c86e59489f0c4969a0abc08fa3f4151aed6e9c027eba",
+    "src/Seo/ImportedFactorMeasurements.php": "15c0d450e010a189d8e442e5a37b43277527f660925f2d7313a7581beb2af848",
+    "tests/opportunity_quality_20261104.php": "2edf997985c0c5523db701a6ff043f00458bc557596dde9492b94ef279584eb3",
+    "tests/integration/opportunity_quality_persistence.php": "d57b36fff7a310cc4c8beab1332d1aae2bb15726a7b738f364d6b5a4fb277d71",
+    "tests/check_opportunity_quality_pdfs.py": "0efc0f43b2102722e8e66ed82f6602a88a4bbcf14acfe3a8795bb8d5b509b503",
+    "tests/fixtures/opportunity_quality_20261104/cases.json": "70fad4d136848b6bcb7fdb164f6f6f550391fe651802576a77937a60f0b0cbc8"
+  },
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 78,
+  "unproven_factors": 271,
+  "not_verified": [
+    "Real browser for changed behavior",
+    "Visual PDF/reading order/PDF-UA",
+    "GSC/GA4 independent full matrix",
+    "Real-source acceptance"
+  ]
+}

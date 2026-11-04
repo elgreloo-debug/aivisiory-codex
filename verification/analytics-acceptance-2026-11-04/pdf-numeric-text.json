@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "gsc_weighted-en.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_weighted-ru.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_weighted-uk.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_queries_weighted-en.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_queries_weighted-ru.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc_queries_weighted-uk.pdf",
+      "pages": 3,
+      "assertions": 5,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_fractional_signed-en.pdf",
+      "pages": 2,
+      "assertions": 7,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_fractional_signed-ru.pdf",
+      "pages": 3,
+      "assertions": 7,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_fractional_signed-uk.pdf",
+      "pages": 2,
+      "assertions": 7,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_zero_sessions-en.pdf",
+      "pages": 2,
+      "assertions": 6,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_zero_sessions-ru.pdf",
+      "pages": 3,
+      "assertions": 6,
+      "status": "PASS"
+    },
+    {
+      "file": "ga4_zero_sessions-uk.pdf",
+      "pages": 2,
+      "assertions": 6,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Extracted numerical/locale/period evidence only; not visual, reading-order or PDF-UA certification"
+}

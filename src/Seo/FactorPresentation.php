@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Seo;
+require_once __DIR__.'/MetadataFactorPresentation.php';
+/** Translate the rendered explanation; keep stored evidence and technical limits intact. */
+final class FactorPresentation {
+ public static function dictionary(string $lang):array {
+  $lang=$lang==='ua'?'uk':$lang;if(!in_array($lang,['en','ru','uk'],true))$lang='en';
+  static $data=null;$data??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/factor_display_20261103.json'),true,512,JSON_THROW_ON_ERROR);
+  $limits=[];foreach($data['limitations'] as $id=>$translations)$limits[$id]=$translations[$lang];
+  $recommendations=match($lang){
+   'ru'=>['NOT_MEASURED'=>'Соберите и проверьте недостающие данные. Повторите анализ в сопоставимом охвате и с той же версией методики.','NEEDS_REVIEW'=>'Проверьте наблюдение и его применимость, прежде чем менять страницу. После подтверждённого исправления повторите сопоставимый анализ.','OBSERVED'=>'Проверьте контекст и достаточность предоставленных данных. Одного наблюдения недостаточно для вывода о качестве или результате.'],
+   'uk'=>['NOT_MEASURED'=>'Зберіть і перевірте відсутні дані. Повторіть аналіз у порівнюваному охопленні та з тією самою версією методики.','NEEDS_REVIEW'=>'Перевірте спостереження та його застосовність, перш ніж змінювати сторінку. Після підтвердженого виправлення повторіть порівнюваний аналіз.','OBSERVED'=>'Перевірте контекст і достатність наданих даних. Одного спостереження недостатньо для висновку про якість або результат.'],
+   default=>['NOT_MEASURED'=>'Collect and validate missing evidence. Reanalyze with comparable scope and the same method version.','NEEDS_REVIEW'=>'Review the observation and its applicability before changing the page. After a confirmed fix, repeat a comparable analysis.','OBSERVED'=>'Review context and sufficiency of the supplied evidence. One observation does not establish quality or an outcome.']};
+  $states=match($lang){'ru'=>['OBSERVED'=>'Наблюдение','NEEDS_REVIEW'=>'Нужна проверка','NOT_MEASURED'=>'Не измерено'],'uk'=>['OBSERVED'=>'Спостереження','NEEDS_REVIEW'=>'Потрібна перевірка','NOT_MEASURED'=>'Не виміряно'],default=>['OBSERVED'=>'Observed','NEEDS_REVIEW'=>'Needs review','NOT_MEASURED'=>'Not measured']};
+  return ['limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+ }
+ public static function check(array $check,string $lang):array {
+  if(($check['source']??null)==='HTML_ONLY'&&in_array($check['code']??'', ['B01','B02','B03','B04'],true)&&in_array($check['status']??'', ['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
+   $dictionary=self::dictionary($lang);$key=MetadataFactorPresentation::key($check['code'],$check['status'],$check['evidence']??[]);$check['limitation']=$dictionary['html_metadata']['limitations'][$check['code']];$check['recommendation']=$dictionary['html_metadata']['recommendations'][$key];$check['display_status']=$dictionary['states'][$check['status']];return $check;
+  }
+  if(($check['source']??null)!=='USER_IMPORTED_DATA')return $check;
+  $dictionary=self::dictionary($lang);$id=$check['code']??'';$status=$check['status']??'';
+  if(!isset($dictionary['limitations'][$id],$dictionary['states'][$status]))return $check;
+  $check['limitation']=$dictionary['limitations'][$id];$check['recommendation']=$dictionary['recommendations'][$status];$check['display_status']=$dictionary['states'][$status];
+  return $check;
+ }
+}

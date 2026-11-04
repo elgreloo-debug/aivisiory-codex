@@ -13,7 +13,7 @@ require_once __DIR__.'/PageReportContract.php';
 require_once __DIR__.'/HtmlEvidenceInput.php';
 /** One deterministic report for synchronous and queued page checks. */
 final class PageReportPipeline {
- public const VERSION='page-report-v518';
+ public const VERSION='page-report-20261103-metadata';
  /** Explicit runtime readiness for real HTML parsing; fixtures are not a substitute. */
  public static function runtimeRequirements():array {
   $extensions=['dom'=>class_exists('DOMDocument'),'mbstring'=>function_exists('mb_strlen'),'libxml'=>function_exists('libxml_use_internal_errors')];

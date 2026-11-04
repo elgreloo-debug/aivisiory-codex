@@ -1,0 +1,223 @@
+[
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/ai-demo.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/analysis-workspace.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/approved-home.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/batch-import-reader.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/batch-imports.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/blog-more.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/google-dashboard.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/growth-actions.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/growth-opportunities.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/job-history.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/monitoring.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/network-history.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/offline-billing.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/offline-job-status.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/operator-refunds.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/page-set.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/project-comparison.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/project-lifecycle.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/seo-preview.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/server-tables.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "public/assets/js/service-workbench.js"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "node",
+      "tests/comparison_top_level_reasons.js"
+    ],
+    "exit_code": 0,
+    "output": "PASS 24 dynamic comparison reason/immutability checks\n"
+  },
+  {
+    "command": [
+      "node",
+      "tests/attributed_counts.js"
+    ],
+    "exit_code": 0,
+    "output": "PASS 12 client attributed count checks\n"
+  },
+  {
+    "command": [
+      "node",
+      "tests/signed_revenue.js"
+    ],
+    "exit_code": 0,
+    "output": "PASS 13 client signed CSV/native revenue checks\n"
+  },
+  {
+    "command": [
+      "node",
+      "tests/project_lifecycle_confirmation.js"
+    ],
+    "exit_code": 0,
+    "output": "PASS cancel, confirm and unrelated forms\n"
+  }
+]

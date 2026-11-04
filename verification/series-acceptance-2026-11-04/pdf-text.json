@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "decline_boundary-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "decline_boundary-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "decline_boundary-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "growth_normalized-en.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "growth_normalized-ru.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "growth_normalized-uk.pdf",
+      "pages": 1,
+      "status": "PASS"
+    },
+    {
+      "file": "action_priority-en.pdf",
+      "pages": 3,
+      "status": "PASS"
+    },
+    {
+      "file": "action_priority-ru.pdf",
+      "pages": 4,
+      "status": "PASS"
+    },
+    {
+      "file": "action_priority-uk.pdf",
+      "pages": 3,
+      "status": "PASS"
+    },
+    {
+      "file": "postfix_fractional-en.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "postfix_fractional-ru.pdf",
+      "pages": 2,
+      "status": "PASS"
+    },
+    {
+      "file": "postfix_fractional-uk.pdf",
+      "pages": 2,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Text values,locales and fractional delta periods; not full recommendation/visual/PDF-UA acceptance"
+}
