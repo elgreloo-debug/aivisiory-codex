@@ -1,0 +1,1301 @@
+{
+  "completed": false,
+  "scope": "Automated axe WCAG A/AA rules only; not screen-reader/full WCAG certification",
+  "audits": [
+    {
+      "state": "en:empty-form:page_seo",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:technical_seo",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:metadata",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:content",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:keyword_recommendations",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:gsc_queries",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:rank_tracking",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:competitor_analysis",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:content_gaps",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:search_intent",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:ai_page_analysis",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:geo_readiness",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:ai_mentions",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:pagespeed",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:mobile",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:schema",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:images",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:internal_links",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:broken_links",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:indexability",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:robots_sitemap",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:backlinks",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:gsc",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:ga4",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:ctr_opportunities",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:ranking_opportunities",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:conversion_opportunities",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:decline_detection",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:growth_opportunities",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:action_plan",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:fix_verification",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:post_fix_impact",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:history",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:monitoring",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "state": "en:empty-form:reports",
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": [
+            {
+              "target": [
+                "textarea[name=\"urls\"]"
+              ]
+            },
+            {
+              "target": [
+                "#analysis-html"
+              ]
+            }
+          ]
+        }
+      ],
+      "passed": 26,
+      "version": "4.10.3",
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.79 (foreground color: #009fe3, background color: #f3f9fd, font size: 18.8pt (25px), font weight: bold). Expected contrast ratio of 3:1",
+              "target": [
+                ".brand > span"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

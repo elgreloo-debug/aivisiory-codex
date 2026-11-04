@@ -13,3 +13,9 @@
 
 /* Keep metric provenance on its own line in both saved and dynamic reports. */
 #service-content .metrics small { display: block; margin-top: .35rem; color: #536c82; overflow-wrap: anywhere; }
+
+/* Supplied labels and citation URLs must not widen evidence beyond the viewport. */
+.supplemental-evidence p { overflow-wrap: anywhere; }
+
+/* WCAG large-text contrast on the workspace background. */
+header .brand > span { color: #0078a9; }

@@ -1,0 +1,42 @@
+{
+  "completed": false,
+  "scope": "Chromium axe automated WCAG forms and report/loading/validation/offline states; no real provider calls",
+  "checks": [
+    {
+      "name": "service form is visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "all35 service forms available en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard reaches next form control en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:loading",
+      "status": "PASS"
+    },
+    {
+      "name": "en:report",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON error is associated and focused en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:invalid-json",
+      "status": "PASS"
+    },
+    {
+      "name": "edited JSON error is cleared en",
+      "status": "FAIL"
+    }
+  ]
+}

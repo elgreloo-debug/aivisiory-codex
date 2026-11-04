@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "scope": "Changed branch values,source identity,citations,omission and text geometry; not full visual acceptance",
+  "results": [
+    {
+      "file": "ai_escape-en.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_escape-ru.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_escape-uk.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_literal-en.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_literal-ru.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_literal-uk.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_many-en.pdf",
+      "pages": 3,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_many-ru.pdf",
+      "pages": 3,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_many-uk.pdf",
+      "pages": 3,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_nonmatch-en.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_nonmatch-ru.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "ai_nonmatch-uk.pdf",
+      "pages": 2,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "growth-en.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "growth-ru.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "growth-uk.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "growth_zero-en.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "growth_zero-ru.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "growth_zero-uk.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "rank-en.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "rank-ru.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    },
+    {
+      "file": "rank-uk.pdf",
+      "pages": 1,
+      "text_and_bounds": "PASS"
+    }
+  ]
+}

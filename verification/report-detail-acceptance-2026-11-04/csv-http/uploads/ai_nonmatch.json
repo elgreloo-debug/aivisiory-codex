@@ -1,0 +1,1 @@
+{"entity": "Acme", "responses": [{"provider": "supplied-example", "model": "supplied-model", "observed_at": "2026-10-01T00:00:00Z", "prompt": "What is mentioned?", "answer": "AcmePlus", "citations": ["https://example.org/a", "https://example.org/a", "https://other.example/x"]}]}

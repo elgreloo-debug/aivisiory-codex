@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "scope": "Chromium authenticated local HTTP save/export of maximum100x50 supplied AI evidence; no real provider calls",
+  "checks": [
+    {
+      "name": "maximum report actually persisted",
+      "status": "PASS"
+    },
+    {
+      "name": "independent counts100/5000",
+      "status": "PASS"
+    },
+    {
+      "name": "authorized CSV download succeeds",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV attachment header",
+      "status": "PASS"
+    },
+    {
+      "name": "last citation is present",
+      "status": "PASS"
+    },
+    {
+      "name": "existing byte bound maintained",
+      "status": "PASS"
+    }
+  ]
+}

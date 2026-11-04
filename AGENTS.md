@@ -33,7 +33,7 @@
 
 ## Актуальный рабочий контекст
 
-Состояние: `docs/CURRENT_STATUS_RU.md`. Очередь: `docs/EXECUTION_QUEUE_RU.md`. Снимок контроля: `verification/acceptance-control-2026-11-04-r8/ledger.json`. Последний этап: `docs/DELIVERY_R8_2026_11_04_RU.md`, receipts `verification/monitoring-acceptance-2026-11-04/`. Далее оставшиеся полные локальные критерии сервисов, PDF/доступность/нагрузки и факторные спецификации. Workbench: `service-workbench-20261104-monitor`. Приёмка 0/35 и 0/349; ограниченные доказательства 78/349. Внешние проверки отдельно. Снимки реестра не перезаписывать: генерировать с новым --out. Предыдущие результаты связаны из CURRENT_STATUS; не перечитывай весь handoff.
+Состояние: `docs/CURRENT_STATUS_RU.md`. Очередь: `docs/EXECUTION_QUEUE_RU.md`. Снимок контроля: `verification/acceptance-control-2026-11-04-r9/ledger.json`. Последний этап: `docs/LOCAL_PDF_ACCESSIBILITY_2026_11_04_RU.md`, receipts `verification/report-detail-acceptance-2026-11-04/` и `verification/accessibility-forms-2026-11-04/`. Далее оставшиеся полные локальные критерии сервисов, PDF/доступность/нагрузки и факторные спецификации. Workbench: `service-workbench-20261104-details`. Приёмка 0/35 и 0/349; ограниченные доказательства 78/349. Внешние проверки отдельно. Снимки реестра не перезаписывать: генерировать с новым --out. Предыдущие результаты связаны из CURRENT_STATUS; не перечитывай весь handoff.
 
 ## Сохранённые действующие ограничения и история передачи
 

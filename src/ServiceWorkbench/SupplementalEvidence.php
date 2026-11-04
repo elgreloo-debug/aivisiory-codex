@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/MetricText.php';
+/** Presentation of persisted evidence only; never promotes source trust or changes results. */
+final class SupplementalEvidence {
+ public const MAX_OBSERVATIONS=5;
+ public const MAX_CITATIONS=10;
+ public static function sections(string $service,array $detail,string $lang):array {
+  $t=MetricText::labels($lang);$sections=[];
+  if($service==='ai_mentions'&&!empty($detail['observations'])&&is_array($detail['observations'])){
+   $lines=[$t['entity'].': '.($detail['entity']??$t['missing'])];$omitted=count($detail['observations'])>self::MAX_OBSERVATIONS;
+   foreach(array_slice($detail['observations'],0,self::MAX_OBSERVATIONS) as $i=>$row){
+    if(!is_array($row))continue;
+    $lines[]='#'.($i+1).' · '.$t['provider'].': '.($row['provider']??'').' · '.$t['model'].': '.($row['model']??'');
+    $lines[]=$t['observed_at'].': '.($row['observed_at']??'');
+    $match=$row['entity_text_match']??null;$lines[]=$t['literal_match'].': '.($match===null?$t['missing']:$t[$match?'true':'false']);
+    $citations=is_array($row['citations']??null)?$row['citations']:[];
+    $lines[]=$t['supplied_citations'].': '.count($citations);
+    foreach(array_slice($citations,0,self::MAX_CITATIONS) as $url)$lines[]=(string)$url;
+    if(count($citations)>self::MAX_CITATIONS)$omitted=true;
+   }
+   if($omitted)$lines[]=$t['partial_evidence'];
+   $sections[]=['title'=>$t['ai_observations'],'lines'=>$lines];
+  }
+  if($service==='growth_opportunities'&&is_array($detail['trend']??null)){
+   $lines=[];foreach(['first'=>'first_observation_value','last'=>'last_observation_value','absolute_change'=>'absolute_change','percent_change'=>'percent_change'] as $key=>$label){
+    $value=$detail['trend'][$key]??null;$lines[]=$t[$label].': '.($value===null?$t['missing']:(string)$value).($key==='percent_change'&&$value!==null?' %':'');
+   }
+   $sections[]=['title'=>$t['trend_summary'],'lines'=>$lines];
+  }
+  return $sections;
+ }
+}

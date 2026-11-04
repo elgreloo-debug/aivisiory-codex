@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "scope": "Automated visible35-service forms in3 locales and focused accessible validation; incomplete axe findings retained and bounded numerical follow-up",
+  "bounded_gates": {
+    "axe_visible_forms_and_states_117": "BOUNDED_PASS",
+    "accessible_validation_states_21": "BOUNDED_PASS",
+    "native_control_contrast_followup_918": "BOUNDED_PASS"
+  },
+  "checks": {
+    "matrix_states": 117,
+    "focused_states": 21,
+    "violations": 0,
+    "contrast_nodes": 918,
+    "minimum_contrast": 4.608,
+    "axe": "4.10.3",
+    "axe_sha256": "880970c081707360e64f34cea25ff91892f5bc95675b0776925b9709dd8a68bb"
+  },
+  "sha256": {
+    "public/analysis_workspace.php": "adad1cc6f1b46918bd458d0367bd8879ad3671ddba402756e0e52875f25989f5",
+    "public/assets/css/analysis-workspace.css": "fc4a7b94f8409b4f562b54e920082ba0f3da5c3998320d75e9b3d8ba47a21cc2",
+    "public/assets/js/service-workbench.js": "087db3e6b845fefba23f092202aaf00927bb59ccc44f2cfaaf4a9aae036af9f2",
+    "tests/browser_accessibility_forms.py": "e1559eab77571df52ffbb7f083bf1d9a55bcf50c6d9d71cc869acbc2d1bd1fa6",
+    "tests/check_accessibility_contrast_followup_20261104.py": "9dc42a46d2ab44ebc14cc63a4cce0bd90da2a0a99d772d08025fe76fddb39176",
+    "verification/accessibility-forms-2026-11-04/browser-first-run.json": "a289dac8dae3b95d4396cd63d0ee1b8e0e71967d2c034c9cb5fffb763a8ce40b",
+    "verification/accessibility-forms-2026-11-04/contrast-followup.json": "cbb8a8a6035d28c436befd34c3ee430adbe096c81598b273e1058dab9d4a13c6",
+    "verification/accessibility-forms-2026-11-04/axe-initial-hidden.json": "7a5818fdd7ac1662c8e670c34fd7028e73291e62187efe2787e3b6eb4661ebbd",
+    "verification/accessibility-forms-2026-11-04/browser.json": "0759987ec2d0692902a9e7e2ccab0e0c1d7db1e587a2a49a3ad1a3a8cb9cf187",
+    "verification/accessibility-forms-2026-11-04/axe-before-fixes.json": "a58f5adc303093a3954357e2ad46aed07ae15fd116c0c93e9eb94260aecffa43",
+    "verification/accessibility-forms-2026-11-04/axe-report.json": "51a7bc6c16aa906ccdbb6a42045a38030aeb0cef1e70c4af88683919a803cef3",
+    "verification/accessibility-forms-2026-11-04/axe-after-label-list-fixes.json": "0b59bd6b4feb646c3b6804bf60ca443b2ece833097760e5d976daf7ad5be38fa",
+    "verification/accessibility-forms-2026-11-04/validation-focus/browser-first-run.json": "e23205c74484565de38a7d0543444b12588f277d3b6f369865656f9bbc90f407",
+    "verification/accessibility-forms-2026-11-04/validation-focus/contrast-followup.json": "a13feee5b9bef5a15519f7f7d68a3749c352f25c58f38b46552a9e7bc90bc811",
+    "verification/accessibility-forms-2026-11-04/validation-focus/browser.json": "c6937c8884c543126be244da553a2dc23700b5d893cfb16d7cc941bd2f94d5bc",
+    "verification/accessibility-forms-2026-11-04/validation-focus/axe-report.json": "1c3314c820d7f034432c9ccb129d0b3545bc01134e6354f531bc0805595bbbbf",
+    "verification/accessibility-forms-2026-11-04/validation-focus/uploads/good.json": "61d968ab05587d741f6156b048d8d19528cf7def9065f3ceb110460c517b5d39",
+    "verification/accessibility-forms-2026-11-04/validation-focus/uploads/bad.json": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+  },
+  "limitations": [
+    "No full service/factor acceptance",
+    "No real external provider calls",
+    "No full visual, screen-reader, Firefox or Safari acceptance"
+  ]
+}

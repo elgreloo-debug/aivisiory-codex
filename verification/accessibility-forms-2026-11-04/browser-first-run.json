@@ -1,0 +1,150 @@
+{
+  "completed": false,
+  "scope": "Chromium axe automated WCAG forms and report/loading/validation/offline states; no real provider calls",
+  "checks": [
+    {
+      "name": "all35 service forms available en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:page_seo",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:technical_seo",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:metadata",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:content",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:keyword_recommendations",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:gsc_queries",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:rank_tracking",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:competitor_analysis",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:content_gaps",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:search_intent",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:ai_page_analysis",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:geo_readiness",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:ai_mentions",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:pagespeed",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:mobile",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:schema",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:images",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:internal_links",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:broken_links",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:indexability",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:robots_sitemap",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:backlinks",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:gsc",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:ga4",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:ctr_opportunities",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:ranking_opportunities",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:conversion_opportunities",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:decline_detection",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:growth_opportunities",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:action_plan",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:fix_verification",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:post_fix_impact",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:history",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:monitoring",
+      "status": "FAIL"
+    },
+    {
+      "name": "en:empty-form:reports",
+      "status": "FAIL"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 21,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "ai_escape-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 49,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_escape-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 54,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_escape-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 52,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_literal-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 49,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_literal-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 54,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_literal-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 52,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_many-en.pdf",
+      "pages": 3,
+      "marked_text_spans": 114,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_many-ru.pdf",
+      "pages": 3,
+      "marked_text_spans": 119,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_many-uk.pdf",
+      "pages": 3,
+      "marked_text_spans": 117,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_nonmatch-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 49,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_nonmatch-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 54,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "ai_nonmatch-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 52,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "growth-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 22,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "growth-ru.pdf",
+      "pages": 1,
+      "marked_text_spans": 23,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "growth-uk.pdf",
+      "pages": 1,
+      "marked_text_spans": 23,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "growth_zero-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 22,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "growth_zero-ru.pdf",
+      "pages": 1,
+      "marked_text_spans": 23,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "growth_zero-uk.pdf",
+      "pages": 1,
+      "marked_text_spans": 23,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "rank-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 24,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "rank-ru.pdf",
+      "pages": 1,
+      "marked_text_spans": 25,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "rank-uk.pdf",
+      "pages": 1,
+      "marked_text_spans": 25,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    }
+  ]
+}

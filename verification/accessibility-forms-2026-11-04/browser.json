@@ -1,0 +1,510 @@
+{
+  "completed": true,
+  "scope": "Chromium axe automated WCAG forms and report/loading/validation/offline states; no real provider calls",
+  "checks": [
+    {
+      "name": "service form is visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "all35 service forms available en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:page_seo",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:technical_seo",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:content",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:keyword_recommendations",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:gsc_queries",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:rank_tracking",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:competitor_analysis",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:content_gaps",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:search_intent",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:ai_page_analysis",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:geo_readiness",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:ai_mentions",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:pagespeed",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:schema",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:images",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:internal_links",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:broken_links",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:indexability",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:robots_sitemap",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:backlinks",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:ga4",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:ctr_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:ranking_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:conversion_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:decline_detection",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:growth_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:action_plan",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:fix_verification",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:post_fix_impact",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:history",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:monitoring",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:reports",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard reaches next form control en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:loading",
+      "status": "PASS"
+    },
+    {
+      "name": "en:report",
+      "status": "PASS"
+    },
+    {
+      "name": "en:invalid-json",
+      "status": "PASS"
+    },
+    {
+      "name": "en:offline-error",
+      "status": "PASS"
+    },
+    {
+      "name": "service form is visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all35 service forms available ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:page_seo",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:technical_seo",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:content",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:keyword_recommendations",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:gsc_queries",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:rank_tracking",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:competitor_analysis",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:content_gaps",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:search_intent",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:ai_page_analysis",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:geo_readiness",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:ai_mentions",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:pagespeed",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:schema",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:images",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:internal_links",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:broken_links",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:indexability",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:robots_sitemap",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:backlinks",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:ga4",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:ctr_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:ranking_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:conversion_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:decline_detection",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:growth_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:action_plan",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:fix_verification",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:post_fix_impact",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:history",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:monitoring",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:reports",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard reaches next form control ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:loading",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:report",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:invalid-json",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:offline-error",
+      "status": "PASS"
+    },
+    {
+      "name": "service form is visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all35 service forms available uk",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:page_seo",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:technical_seo",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:content",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:keyword_recommendations",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:gsc_queries",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:rank_tracking",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:competitor_analysis",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:content_gaps",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:search_intent",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:ai_page_analysis",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:geo_readiness",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:ai_mentions",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:pagespeed",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:mobile",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:schema",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:images",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:internal_links",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:broken_links",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:indexability",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:robots_sitemap",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:backlinks",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:ga4",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:ctr_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:ranking_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:conversion_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:decline_detection",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:growth_opportunities",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:action_plan",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:fix_verification",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:post_fix_impact",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:history",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:monitoring",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:reports",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard reaches next form control uk",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:loading",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:report",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:invalid-json",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:offline-error",
+      "status": "PASS"
+    }
+  ]
+}

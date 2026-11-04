@@ -11,7 +11,7 @@ final class MetricContract {
    if($times){sort($times,SORT_STRING);$period=['start'=>$times[0],'end'=>$times[array_key_last($times)],'kind'=>'SUPPLIED_OBSERVATION_RANGE'];}
   }
   $period??=['start'=>$detail['observed_at']??$analyzedAt,'end'=>$detail['observed_at']??$analyzedAt,'kind'=>isset($detail['observed_at'])?'SUPPLIED_OBSERVATION_SNAPSHOT':'ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'];
-  $scope=[];if(isset($input['_source_context']))$scope['source_context']=NativeImport::context($input['_source_context']);
+  $scope=[];if(isset($detail['entity'])&&is_string($detail['entity']))$scope['entity']=[mb_strtolower($detail['entity'],'UTF-8')];if(isset($input['_source_context']))$scope['source_context']=NativeImport::context($input['_source_context']);
   foreach(['url','country','device','channel','search_type','metric_definition'] as $dimension){
    $values=[];if(isset($input[$dimension])&&is_scalar($input[$dimension]))$values[]=(string)$input[$dimension];
    foreach($input['rows']??[] as $row)if(is_array($row)&&isset($row[$dimension])&&is_scalar($row[$dimension]))$values[]=(string)$row[$dimension];

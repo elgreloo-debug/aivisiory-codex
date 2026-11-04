@@ -1,0 +1,1350 @@
+{
+  "completed": true,
+  "scope": "Chromium persisted/dynamic AI/growth/rank evidence and XSS isolation,3 locales,390/1280 widths; no real provider calls",
+  "checks": [
+    {
+      "name": "ai_literal ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.entity_matches en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.listed_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.responses_with_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.entity_match_rate_percent en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal correct result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal actual detail visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal citation visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal persisted result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.entity_matches en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.listed_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.responses_with_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.entity_match_rate_percent en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch correct result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch actual detail visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch persisted result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected metrics.keyword_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected detail.trend.percent_change en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected detail.opportunity en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth correct result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth actual detail visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth persisted result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero expected detail.trend.percent_change en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero expected detail.trend.absolute_change en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero correct result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero actual detail visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero persisted result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank expected metrics.observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank expected metrics.ranked_urls en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank correct result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank persisted result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "rank responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.entity_matches en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.listed_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.responses_with_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.entity_match_rate_percent en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape correct result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape actual detail visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape provider is text not image en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape persisted result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.listed_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.entity_matches en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many correct result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many actual detail visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many bounded with notice en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many persisted result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.entity_matches en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.listed_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.responses_with_citations en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.entity_match_rate_percent en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long correct result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long actual detail visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long persisted result kind en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.observations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.entity_matches ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.listed_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.responses_with_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.entity_match_rate_percent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal correct result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal actual detail visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal citation visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal persisted result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.observations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.entity_matches ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.listed_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.responses_with_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.entity_match_rate_percent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch correct result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch actual detail visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch persisted result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected metrics.keyword_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected detail.trend.percent_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected detail.opportunity ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth correct result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth actual detail visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth persisted result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero expected detail.trend.percent_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero expected detail.trend.absolute_change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero correct result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero actual detail visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero persisted result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank expected metrics.observations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank expected metrics.ranked_urls ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank correct result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank persisted result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "rank responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.observations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.entity_matches ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.listed_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.responses_with_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.entity_match_rate_percent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape correct result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape actual detail visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape provider is text not image ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape persisted result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.observations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.listed_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.entity_matches ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many correct result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many actual detail visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many bounded with notice ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many persisted result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.observations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.entity_matches ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.listed_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.responses_with_citations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.entity_match_rate_percent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long correct result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long actual detail visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long persisted result kind ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.observations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.entity_matches uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.listed_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.responses_with_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal expected metrics.entity_match_rate_percent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal correct result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal actual detail visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal citation visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal persisted result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_literal responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.observations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.entity_matches uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.listed_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.responses_with_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch expected metrics.entity_match_rate_percent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch correct result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch actual detail visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch persisted result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_nonmatch responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected metrics.keyword_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected detail.trend.percent_change uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth expected detail.opportunity uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth correct result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth actual detail visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth persisted result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero expected detail.trend.percent_change uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero expected detail.trend.absolute_change uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero correct result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero actual detail visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero persisted result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "growth_zero responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank expected metrics.observations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank expected metrics.ranked_urls uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank correct result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank persisted result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "rank responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.observations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.entity_matches uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.listed_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.responses_with_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape expected metrics.entity_match_rate_percent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape correct result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape actual detail visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape provider is text not image uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape persisted result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_escape responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.observations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.listed_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many expected metrics.entity_matches uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many correct result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many actual detail visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many bounded with notice uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many persisted result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_many responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.observations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.entity_matches uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.listed_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.responses_with_citations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long expected metrics.entity_match_rate_percent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long correct result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long actual detail visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long persisted result kind uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "ai_long responsive 1280 uk",
+      "status": "PASS"
+    }
+  ]
+}

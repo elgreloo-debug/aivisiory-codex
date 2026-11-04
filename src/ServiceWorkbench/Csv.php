@@ -8,13 +8,15 @@ final class Csv {
  public static function render(array $record):string {
   $json=json_encode($record,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
   if(strlen($json)>1048576)throw new \InvalidArgumentException('REPORT_TOO_LARGE');
+  // 100 accepted AI observations may contain 5000 citations and 5000 host labels.
+  $maxScalars=($record['result']['service']??$record['service']??null)==='ai_mentions'?12000:10000;
   $stream=fopen('php://temp/maxmemory:1048576','w+');
   if($stream===false)throw new \RuntimeException('CSV_STREAM_UNAVAILABLE');
   try {
    $bytes=fputcsv($stream,['field','value'],',','"','');
    if($bytes===false)throw new \RuntimeException('CSV_WRITE_FAILED');
    $count=0;
-   $walk=static function(mixed $value,string $path,int $depth)use(&$walk,&$count,&$bytes,$stream):void {
+   $walk=static function(mixed $value,string $path,int $depth)use(&$walk,&$count,&$bytes,$stream,$maxScalars):void {
     if($depth>12)throw new \InvalidArgumentException('REPORT_TOO_COMPLEX');
     if(is_array($value)){
      foreach($value as $key=>$child){
@@ -26,7 +28,7 @@ final class Csv {
      }
      return;
     }
-    if($count>=10000)throw new \InvalidArgumentException('REPORT_TOO_COMPLEX');
+    if($count>=$maxScalars)throw new \InvalidArgumentException('REPORT_TOO_COMPLEX');
     if(!is_scalar($value)&&$value!==null)throw new \InvalidArgumentException('INVALID_REPORT_VALUE');
     $cell=$value===null?'':(is_bool($value)?($value?'true':'false'):(is_float($value)?json_encode($value,JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION):(string)$value));
     $safe=static function(string $value):string {

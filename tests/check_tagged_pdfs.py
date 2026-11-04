@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Independent pypdf structure-tree and reading-order checks, not PDF/UA certification."""
 from pathlib import Path
-import json,argparse
+import json,argparse,xml.etree.ElementTree as ET
 from pypdf import PdfReader
 from pypdf.generic import ContentStream
-root=Path(__file__).resolve().parents[1];parser=argparse.ArgumentParser();parser.add_argument('--folder',default='verification/tagged-pdf-2026-11-03');parser.add_argument('--expected',type=int,default=109);args=parser.parse_args();folder=(root/args.folder).resolve();assert (root/'verification').resolve() in folder.parents;results=[]
+root=Path(__file__).resolve().parents[1];parser=argparse.ArgumentParser();parser.add_argument('--folder',default='verification/tagged-pdf-2026-11-03');parser.add_argument('--expected',type=int,default=109);parser.add_argument('--require-ua-metadata',action='store_true');args=parser.parse_args();folder=(root/args.folder).resolve();assert (root/'verification').resolve() in folder.parents;results=[]
 for path in sorted(folder.glob('*.pdf')):
  reader=PdfReader(path,strict=True);catalog=reader.trailer['/Root'];tree=catalog['/StructTreeRoot'];doc=tree['/K'][0].get_object();assert catalog['/MarkInfo']['/Marked'];assert catalog['/Lang'] in ['en','ru','uk'];assert reader.metadata.title
  assert doc['/S']=='/Document';assert doc['/K'][0].get_object()['/S']=='/H1';assert doc.raw_get('/P').idnum==tree.indirect_reference.idnum
@@ -22,10 +22,15 @@ for path in sorted(folder.glob('*.pdf')):
   assert page.extract_text().strip(),'no extractable Unicode text'
  referenced=set();spanning=False
  for element_ref in doc['/K']:
-  element=element_ref.get_object();assert element.raw_get('/P').idnum==doc.indirect_reference.idnum;assert element['/S'] in ['/H1','/P'];pages=set()
+  element=element_ref.get_object();assert element.raw_get('/P').idnum==doc.indirect_reference.idnum;assert element['/S'] in ['/H1','/H2','/P'];pages=set()
   for mcr in element['/K']:
    assert mcr['/Type']=='/MCR';i=page_ids[mcr.raw_get('/Pg').idnum];cid=int(mcr['/MCID']);assert cid in mcids[i];assert parents[i][cid].idnum==element_ref.idnum;assert (i,cid) not in referenced;referenced.add((i,cid));pages.add(i)
   spanning|=len(pages)>1
+ if args.require_ua_metadata:
+  roles=[ref.get_object()['/S'] for ref in doc['/K']];assert roles.count('/H1')==1 and '/H2' in roles
+  metadata=catalog['/Metadata'].get_object();assert metadata['/Type']=='/Metadata' and metadata['/Subtype']=='/XML'
+  xmp=ET.fromstring(metadata.get_data());assert xmp.find('.//{http://www.aiim.org/pdfua/ns/id/}part').text=='1'
+  assert xmp.find('.//{http://purl.org/dc/elements/1.1/}title/{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt/{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li').text==reader.metadata.title
  assert len(referenced)==sum(map(len,mcids.values()));assert artifact_text>=2*len(reader.pages)
  if path.name.startswith('wrapped-'):assert spanning and len(reader.pages)>1
  results.append({'file':path.name,'pages':len(reader.pages),'marked_text_spans':len(referenced),'paragraph_crosses_pages':spanning,'status':'PASS'})

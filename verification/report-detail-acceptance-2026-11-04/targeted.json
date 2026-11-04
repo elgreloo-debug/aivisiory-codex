@@ -1,0 +1,35 @@
+{
+    "status": "PASS",
+    "assertions": 182,
+    "cases": {
+        "ai_literal": {
+            "service": "ai_mentions",
+            "status": "PASS"
+        },
+        "ai_nonmatch": {
+            "service": "ai_mentions",
+            "status": "PASS"
+        },
+        "growth": {
+            "service": "growth_opportunities",
+            "status": "PASS"
+        },
+        "growth_zero": {
+            "service": "growth_opportunities",
+            "status": "PASS"
+        },
+        "rank": {
+            "service": "rank_tracking",
+            "status": "PASS"
+        },
+        "ai_many": {
+            "service": "ai_mentions",
+            "status": "PASS"
+        },
+        "ai_escape": {
+            "service": "ai_mentions",
+            "status": "PASS"
+        }
+    },
+    "full_acceptance": false
+}

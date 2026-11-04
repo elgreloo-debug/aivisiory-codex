@@ -1,0 +1,198 @@
+{
+  "completed": true,
+  "scope": "Chromium axe automated WCAG forms and report/loading/validation/offline states; no real provider calls",
+  "checks": [
+    {
+      "name": "service form is visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "all35 service forms available en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:empty-form:gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard reaches next form control en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:loading",
+      "status": "PASS"
+    },
+    {
+      "name": "en:report",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON error is associated and focused en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:invalid-json",
+      "status": "PASS"
+    },
+    {
+      "name": "edited JSON error is cleared en",
+      "status": "PASS"
+    },
+    {
+      "name": "profile JSON error is focused en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:profile-json-error",
+      "status": "PASS"
+    },
+    {
+      "name": "profile error corrected through JSON is cleared en",
+      "status": "PASS"
+    },
+    {
+      "name": "file parse error is focused en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:file-json-error",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears error en",
+      "status": "PASS"
+    },
+    {
+      "name": "en:offline-error",
+      "status": "PASS"
+    },
+    {
+      "name": "service form is visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all35 service forms available ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:empty-form:gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard reaches next form control ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:loading",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:report",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON error is associated and focused ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:invalid-json",
+      "status": "PASS"
+    },
+    {
+      "name": "edited JSON error is cleared ru",
+      "status": "PASS"
+    },
+    {
+      "name": "profile JSON error is focused ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:profile-json-error",
+      "status": "PASS"
+    },
+    {
+      "name": "profile error corrected through JSON is cleared ru",
+      "status": "PASS"
+    },
+    {
+      "name": "file parse error is focused ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:file-json-error",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "ru:offline-error",
+      "status": "PASS"
+    },
+    {
+      "name": "service form is visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all35 service forms available uk",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:empty-form:gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard reaches next form control uk",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:loading",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:report",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON error is associated and focused uk",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:invalid-json",
+      "status": "PASS"
+    },
+    {
+      "name": "edited JSON error is cleared uk",
+      "status": "PASS"
+    },
+    {
+      "name": "profile JSON error is focused uk",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:profile-json-error",
+      "status": "PASS"
+    },
+    {
+      "name": "profile error corrected through JSON is cleared uk",
+      "status": "PASS"
+    },
+    {
+      "name": "file parse error is focused uk",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:file-json-error",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "uk:offline-error",
+      "status": "PASS"
+    }
+  ]
+}

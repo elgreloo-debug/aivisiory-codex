@@ -1,0 +1,1898 @@
+{
+  "scope": "Computed flat native-control foreground/background contrast >=4.5 plus5 unobstructed hit samples after scrolling; not pixel-perfect/full WCAG/screen-reader certification",
+  "checked_nodes": 126,
+  "unresolved": [],
+  "minimum_contrast": 4.608,
+  "results": [
+    {
+      "state": "en:empty-form:gsc",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:empty-form:gsc",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:empty-form:gsc",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:empty-form:gsc",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:empty-form:gsc",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:empty-form:gsc",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:loading",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:loading",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:loading",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:loading",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:loading",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:loading",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:report",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:report",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:report",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:report",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:report",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:report",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:invalid-json",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:invalid-json",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:invalid-json",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:invalid-json",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:invalid-json",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:invalid-json",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:profile-json-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:profile-json-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:profile-json-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:profile-json-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:profile-json-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:profile-json-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:file-json-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:file-json-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:file-json-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:file-json-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:file-json-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:file-json-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:offline-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:offline-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:offline-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:offline-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:offline-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "en:offline-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:empty-form:gsc",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:empty-form:gsc",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:empty-form:gsc",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:empty-form:gsc",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:empty-form:gsc",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:empty-form:gsc",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:loading",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:loading",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:loading",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:loading",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:loading",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:loading",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:report",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:report",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:report",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:report",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:report",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:report",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:invalid-json",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:invalid-json",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:invalid-json",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:invalid-json",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:invalid-json",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:invalid-json",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:profile-json-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:profile-json-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:profile-json-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:profile-json-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:profile-json-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:profile-json-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:file-json-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:file-json-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:file-json-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:file-json-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:file-json-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:file-json-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:offline-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:offline-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:offline-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:offline-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:offline-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "ru:offline-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:empty-form:gsc",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:empty-form:gsc",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:empty-form:gsc",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:empty-form:gsc",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:empty-form:gsc",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:empty-form:gsc",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:loading",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:loading",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:loading",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:loading",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:loading",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:loading",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:report",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:report",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:report",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:report",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:report",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:report",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:invalid-json",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:invalid-json",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:invalid-json",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:invalid-json",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:invalid-json",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:invalid-json",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:profile-json-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:profile-json-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:profile-json-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:profile-json-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:profile-json-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:profile-json-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:file-json-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:file-json-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:file-json-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:file-json-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:file-json-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:file-json-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:offline-error",
+      "target": [
+        "textarea[name=\"urls\"]"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:offline-error",
+      "target": [
+        "#analysis-html"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:offline-error",
+      "target": [
+        "#http-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:offline-error",
+      "target": [
+        "#crawl-evidence"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:offline-error",
+      "target": [
+        "#service-field-rows"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        },
+        {
+          "kind": "placeholder",
+          "contrast": 4.608
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    },
+    {
+      "state": "uk:offline-error",
+      "target": [
+        "#service-data"
+      ],
+      "colors": [
+        {
+          "kind": "text",
+          "contrast": 21.0
+        }
+      ],
+      "visibility": "5 hit samples clear"
+    }
+  ]
+}

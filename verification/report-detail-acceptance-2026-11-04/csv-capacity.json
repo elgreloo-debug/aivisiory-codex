@@ -1,0 +1,8 @@
+{
+    "status": "PASS",
+    "observations": 100,
+    "citations": 5000,
+    "result_json_bytes": 250470,
+    "csv_bytes": 687194,
+    "scope": "Maximum supported AI observation\/citation count; original generic CSV limits remain tested separately"
+}

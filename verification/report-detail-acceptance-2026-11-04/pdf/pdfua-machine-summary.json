@@ -1,0 +1,197 @@
+{
+  "validator_build": {
+    "releaseDetails": [
+      {
+        "id": "core",
+        "version": "1.30.3",
+        "buildDate": 1791367320000
+      },
+      {
+        "id": "validation-model",
+        "version": "1.30.3",
+        "buildDate": 1791380640000
+      },
+      {
+        "id": "apps",
+        "version": "1.30.3",
+        "buildDate": 1791381120000
+      }
+    ]
+  },
+  "scope": "Independent PDF/UA-1 machine profile only; not visual/semantic/screen-reader or full service acceptance",
+  "files": [
+    {
+      "file": "ai_nonmatch-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_many-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_nonmatch-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_many-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_literal-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_nonmatch-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_escape-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "rank-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_many-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "rank-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth_zero-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_literal-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth_zero-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_literal-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_escape-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_escape-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth_zero-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "rank-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    }
+  ],
+  "sha256": {
+    "ai_escape-en.pdf": "2983152f0279b80166842f989fdf94949c516bc11d78eacd4851012a4ef405b3",
+    "ai_escape-ru.pdf": "fe578699f105541d28cd74fa6b467b832ebdac6bfb571cb4b43eb78e0d431e4a",
+    "ai_escape-uk.pdf": "30940f0e8c0b55017c9113a8dda2547976414621d975a6deaccd9d2f654dc850",
+    "ai_literal-en.pdf": "a8395a8822c66cec17ab858a97ed06c0c72549b4698463f5aa150aaf22f70988",
+    "ai_literal-ru.pdf": "640fa68a0998380a002c2390164ab579ff83c5e5a89b65aad6bdaa9c997b90d7",
+    "ai_literal-uk.pdf": "82173c136b9a426792b8714630a50087c3f1e80cd42c4be35aafd5aed97d4da6",
+    "ai_many-en.pdf": "d91df706f2813c5aa9e397374b71b6fe4b69ba6f72ba77e048d235750cfe9fa2",
+    "ai_many-ru.pdf": "3115c16fbc5f6b4f9ecbc03c12130e198bbb8811d73d3d3bd0c525e6cb85f790",
+    "ai_many-uk.pdf": "d06aeac37cb4ccd13101fdd2e746948b4e6a92cfdf8f324215135513df50e456",
+    "ai_nonmatch-en.pdf": "4d4bc00c96474c3e97b8d2d8f41958feb9114d0fd3fd2098df86713c26f8f253",
+    "ai_nonmatch-ru.pdf": "8955ffcecb2b4d01d418ad999a9bae81aac2aa728cf2feb3407ce1092846651b",
+    "ai_nonmatch-uk.pdf": "30767451306ec61d432cc015b2710b4b57795b835237ec35ed40573b0cff4ccf",
+    "growth-en.pdf": "81615af5b96dca07004f3d78d12e1b873cb9476b09546962bb961d0adae40a3e",
+    "growth-ru.pdf": "235510dfb56007a17d35b6b2836264b17d2034bc04a8e661cd04c1287d2e4dc9",
+    "growth-uk.pdf": "87a7a519e8f5c4ad1770638d1cf5ec5de09d741b360ecb011063d49ac11cbdeb",
+    "growth_zero-en.pdf": "9e7b9b73a702fb8468ba388e5138ef67505cc3add33054147e1527418b07b424",
+    "growth_zero-ru.pdf": "ff435e70dcf1724197c5cbe738f4a58e307f0e898aa14e8ea0c6faacd4a6f8d7",
+    "growth_zero-uk.pdf": "e514fa8367e73e8ec4d6670e9e06b0ebde193ec438957af5a152ed752574a542",
+    "rank-en.pdf": "fd176d0a25e8c8b8757da512a529bfae8345fdc87826d63d6691372f6601ce73",
+    "rank-ru.pdf": "3570c281545e174382bca5331baaacd795c06683f8e38ac190f8c12c6809c12f",
+    "rank-uk.pdf": "93fc9d27ec7778bb1b60be71c1665f8ae8330a1f05f2384ff832ebf3eb22b8b2"
+  },
+  "passed": 21,
+  "failed": 0,
+  "exit_code": 0
+}
