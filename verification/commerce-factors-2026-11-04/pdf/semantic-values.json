@@ -1,0 +1,50 @@
+{
+  "scope": "All34 factor IDs and authored counts in9 PDFs; not full visual/semantic certification",
+  "files": [
+    {
+      "file": "full-en.pdf",
+      "checks": 96,
+      "status": "PASS"
+    },
+    {
+      "file": "full-ru.pdf",
+      "checks": 96,
+      "status": "PASS"
+    },
+    {
+      "file": "full-uk.pdf",
+      "checks": 96,
+      "status": "PASS"
+    },
+    {
+      "file": "invalid-en.pdf",
+      "checks": 34,
+      "status": "PASS"
+    },
+    {
+      "file": "invalid-ru.pdf",
+      "checks": 34,
+      "status": "PASS"
+    },
+    {
+      "file": "invalid-uk.pdf",
+      "checks": 34,
+      "status": "PASS"
+    },
+    {
+      "file": "optional-en.pdf",
+      "checks": 34,
+      "status": "PASS"
+    },
+    {
+      "file": "optional-ru.pdf",
+      "checks": 34,
+      "status": "PASS"
+    },
+    {
+      "file": "optional-uk.pdf",
+      "checks": 34,
+      "status": "PASS"
+    }
+  ]
+}

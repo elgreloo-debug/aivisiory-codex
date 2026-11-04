@@ -1,0 +1,1098 @@
+{
+  "factors": [
+    {
+      "factor_id": "L01",
+      "name": "Organization",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Organization declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "Organization"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L02",
+      "name": "LocalBusiness",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "LocalBusiness declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "LocalBusiness"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L03",
+      "name": "Product",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Product declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "Product"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L04",
+      "name": "Offer",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Offer declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "Offer"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L05",
+      "name": "AggregateRating",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "AggregateRating declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "AggregateRating"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L06",
+      "name": "BreadcrumbList",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "BreadcrumbList declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "BreadcrumbList"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L07",
+      "name": "Article",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Article declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "Article"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L08",
+      "name": "BlogPosting",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "BlogPosting declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "BlogPosting"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L09",
+      "name": "VideoObject",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "VideoObject declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "VideoObject"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L10",
+      "name": "Recipe",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Recipe declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "Recipe"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L11",
+      "name": "Event",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Event declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "Event"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L12",
+      "name": "JobPosting",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "JobPosting declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "JobPosting"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L13",
+      "name": "SoftwareApplication",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "SoftwareApplication declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "SoftwareApplication"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L14",
+      "name": "FAQPage, где применимо",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "FAQPage declaration",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "declared_schema_types": [
+          "FAQPage"
+        ],
+        "jsonld_blocks": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "L15",
+      "name": "Другие подходящие типы Schema.org",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Other declared types",
+      "algorithm": "Count declared normalized types from syntactically valid JSON-LD, not eligibility",
+      "oracle_evidence": {
+        "other_declared_types": [
+          "DefinedTerm",
+          "ProductGroup"
+        ],
+        "other_type_count": 2
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M01",
+      "name": "Product SEO",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Product name",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "product_name_declarations": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M02",
+      "name": "Product descriptions",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Product description",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "product_description_declarations": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M03",
+      "name": "Product specifications",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Product identifier/specification",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "product_specification_property_declarations": 2
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M04",
+      "name": "Availability",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Availability declaration",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "offer_entities": 1,
+        "availability_declarations": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M05",
+      "name": "Pricing",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Price and currency declarations",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "offer_entities": 1,
+        "price_declarations": 1,
+        "currency_declarations": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M06",
+      "name": "Product images",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Product image declaration",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_image_property_declarations": 1,
+        "page_images": 0
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M07",
+      "name": "Reviews",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Review/rating declarations",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "review_or_rating_declarations": 2
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M10",
+      "name": "Product variants",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Variant relationships",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "product_group_entities": 1,
+        "product_variant_property_declarations": 2
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M16",
+      "name": "Returns and guarantees",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Return/warranty declarations",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "offer_entities": 1,
+        "return_or_warranty_property_declarations": 3
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M18",
+      "name": "Stock information",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Stock declaration",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "offer_entities": 1,
+        "availability_declarations": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M19",
+      "name": "Product compatibility",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Compatibility declarations",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "compatibility_property_declarations": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M20",
+      "name": "Catalog navigation",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Navigation markup",
+      "algorithm": "Count navigation/breadcrumb markup candidates",
+      "oracle_evidence": {
+        "navigation_elements": 0,
+        "breadcrumb_markup_candidates": 1,
+        "product_schema_entities": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "M21",
+      "name": "Transactional intent",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Product/Offer relationship",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "offers_property_declarations": 1,
+        "offer_entities": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "H13",
+      "name": "Product Information",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Declared product information",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "product_entities": 1,
+        "product_name_declarations": 1,
+        "product_description_declarations": 1,
+        "product_image_declarations": 1,
+        "product_specification_property_declarations": 2
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "N04",
+      "name": "Address",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Address declarations",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "business_entities": 2,
+        "address_property_declarations": 2
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "N05",
+      "name": "Opening hours",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Opening hours declarations",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "local_business_entities": 1,
+        "opening_hours_property_declarations": 2
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "N06",
+      "name": "Business categories",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Business category declaration",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "local_business_entities": 1,
+        "category_property_declarations": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "N12",
+      "name": "Currency localization",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Currency declaration",
+      "algorithm": "Count whitelisted nonempty properties on relevant declared entities; repeated aliases count once per normalized type",
+      "oracle_evidence": {
+        "offer_entities": 1,
+        "offer_currency_property_declarations": 1
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    },
+    {
+      "factor_id": "G30",
+      "name": "Structured Information Quality",
+      "accepted_source": "Supplied HTML / HTML_ONLY extracted locally; no fetch",
+      "meaning": "Local JSON-LD structure",
+      "algorithm": "Count local structural diagnostics",
+      "oracle_evidence": {
+        "jsonld_blocks": 1,
+        "typed_entities": 16,
+        "structural_issue_count": 0
+      },
+      "counterexamples": [
+        "No JSON-LD",
+        "Invalid JSON-LD",
+        "Absent optional declarations",
+        "Null/empty properties",
+        "Repeated normalized types",
+        "Foreign namespace"
+      ],
+      "claim_limit": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.",
+      "independent_fixture": "tests/fixtures/commerce_factors_20261104/cases.json",
+      "independent_tests": [
+        "tests/commerce_factor_oracles_20261104.php",
+        "tests/commerce_factor_chain_20261104.php"
+      ],
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "all factor-specific branches and size/time limits",
+        "semantic applicability/accuracy of real source",
+        "complete visual/UI/PDF/screen-reader acceptance"
+      ]
+    }
+  ]
+}

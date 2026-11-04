@@ -1,0 +1,381 @@
+{
+  "url": "https://example.org/product",
+  "graph": [
+    {
+      "@type": "Product",
+      "name": "Товар North",
+      "description": "Опис товару",
+      "image": "https://example.org/p.png",
+      "sku": "N-1",
+      "additionalProperty": {
+        "name": "Width",
+        "value": "20"
+      },
+      "review": {
+        "text": "Supplied declaration"
+      },
+      "hasVariant": {
+        "@id": "#variant"
+      },
+      "warranty": {
+        "@id": "#warranty"
+      },
+      "isAccessoryOrSparePartFor": {
+        "@id": "#parent"
+      },
+      "offers": {
+        "@id": "#offer"
+      }
+    },
+    {
+      "@type": "ProductGroup",
+      "hasVariant": {
+        "@id": "#variant"
+      }
+    },
+    {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "UAH",
+      "availability": "https://schema.org/InStock",
+      "hasMerchantReturnPolicy": {
+        "@id": "#returns"
+      },
+      "warranty": {
+        "@id": "#warranty"
+      }
+    },
+    {
+      "@type": "AggregateRating",
+      "ratingValue": 4
+    },
+    {
+      "@type": "Organization",
+      "address": {
+        "streetAddress": "Example"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "address": {
+        "streetAddress": "Example"
+      },
+      "openingHours": "Mo-Fr 09:00-17:00",
+      "openingHoursSpecification": {
+        "dayOfWeek": "Monday"
+      },
+      "additionalType": "https://example.org/category"
+    },
+    {
+      "@type": "BreadcrumbList"
+    },
+    {
+      "@type": "Article"
+    },
+    {
+      "@type": "BlogPosting"
+    },
+    {
+      "@type": "VideoObject"
+    },
+    {
+      "@type": "Recipe"
+    },
+    {
+      "@type": "Event"
+    },
+    {
+      "@type": "JobPosting"
+    },
+    {
+      "@type": "SoftwareApplication"
+    },
+    {
+      "@type": "FAQPage"
+    },
+    {
+      "@type": "DefinedTerm"
+    }
+  ],
+  "expected": {
+    "L01": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "Organization"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L02": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "LocalBusiness"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L03": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "Product"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L04": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "Offer"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L05": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "AggregateRating"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L06": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "BreadcrumbList"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L07": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "Article"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L08": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "BlogPosting"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L09": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "VideoObject"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L10": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "Recipe"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L11": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "Event"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L12": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "JobPosting"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L13": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "SoftwareApplication"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L14": {
+      "status": "OBSERVED",
+      "evidence": {
+        "declared_schema_types": [
+          "FAQPage"
+        ],
+        "jsonld_blocks": 1
+      }
+    },
+    "L15": {
+      "status": "OBSERVED",
+      "evidence": {
+        "other_declared_types": [
+          "DefinedTerm",
+          "ProductGroup"
+        ],
+        "other_type_count": 2
+      }
+    },
+    "M01": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "product_name_declarations": 1
+      }
+    },
+    "M02": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "product_description_declarations": 1
+      }
+    },
+    "M03": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "product_specification_property_declarations": 2
+      }
+    },
+    "M04": {
+      "status": "OBSERVED",
+      "evidence": {
+        "offer_entities": 1,
+        "availability_declarations": 1
+      }
+    },
+    "M05": {
+      "status": "OBSERVED",
+      "evidence": {
+        "offer_entities": 1,
+        "price_declarations": 1,
+        "currency_declarations": 1
+      }
+    },
+    "M06": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_image_property_declarations": 1,
+        "page_images": 0
+      }
+    },
+    "M07": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "review_or_rating_declarations": 2
+      }
+    },
+    "M10": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "product_group_entities": 1,
+        "product_variant_property_declarations": 2
+      }
+    },
+    "M16": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "offer_entities": 1,
+        "return_or_warranty_property_declarations": 3
+      }
+    },
+    "M18": {
+      "status": "OBSERVED",
+      "evidence": {
+        "offer_entities": 1,
+        "availability_declarations": 1
+      }
+    },
+    "M19": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "compatibility_property_declarations": 1
+      }
+    },
+    "M20": {
+      "status": "OBSERVED",
+      "evidence": {
+        "navigation_elements": 0,
+        "breadcrumb_markup_candidates": 1,
+        "product_schema_entities": 1
+      }
+    },
+    "M21": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "offers_property_declarations": 1,
+        "offer_entities": 1
+      }
+    },
+    "H13": {
+      "status": "OBSERVED",
+      "evidence": {
+        "product_entities": 1,
+        "product_name_declarations": 1,
+        "product_description_declarations": 1,
+        "product_image_declarations": 1,
+        "product_specification_property_declarations": 2
+      }
+    },
+    "N04": {
+      "status": "OBSERVED",
+      "evidence": {
+        "business_entities": 2,
+        "address_property_declarations": 2
+      }
+    },
+    "N05": {
+      "status": "OBSERVED",
+      "evidence": {
+        "local_business_entities": 1,
+        "opening_hours_property_declarations": 2
+      }
+    },
+    "N06": {
+      "status": "OBSERVED",
+      "evidence": {
+        "local_business_entities": 1,
+        "category_property_declarations": 1
+      }
+    },
+    "N12": {
+      "status": "OBSERVED",
+      "evidence": {
+        "offer_entities": 1,
+        "offer_currency_property_declarations": 1
+      }
+    },
+    "G30": {
+      "status": "OBSERVED",
+      "evidence": {
+        "jsonld_blocks": 1,
+        "typed_entities": 16,
+        "structural_issue_count": 0
+      }
+    }
+  },
+  "contract": "Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims."
+}

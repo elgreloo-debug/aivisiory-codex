@@ -1,0 +1,42 @@
+{
+    "checks": 110,
+    "services": {
+        "full": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "optional": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        },
+        "invalid": {
+            "persistence": "PASS",
+            "idempotency_and_conflict": "PASS",
+            "other_user_same_project": "DENIED",
+            "other_project_same_tenant": "DENIED",
+            "other_tenant": "DENIED",
+            "foreign_saved_url": "DENIED",
+            "revoked_read_and_write": "DENIED",
+            "repeat_analysis": "PASS",
+            "fully_accepted": false,
+            "shared_request_rate_limit": "PASS"
+        }
+    },
+    "scope": "Disposable local MySQL only; no real user data or provider calls"
+}

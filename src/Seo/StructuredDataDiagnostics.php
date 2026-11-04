@@ -24,10 +24,12 @@ final class StructuredDataDiagnostics {
   if(array_key_exists('@type',$node)){
    $out['entities']++;
    $types=is_array($node['@type'])?$node['@type']:[$node['@type']];
+   $seenTypes=[];
    foreach($types as $type){
     if(!is_string($type)||trim($type)===''||strlen($type)>160){$out['issues'][]=['block'=>$block,'code'=>'INVALID_TYPE'];continue;}
     $out['types'][]=$type;$name=self::typeName($type);
-    if($name==='')continue;
+    if($name===''||isset($seenTypes[$name]))continue;
+    $seenTypes[$name]=true;
     $out['entity_counts_by_type'][$name]=($out['entity_counts_by_type'][$name]??0)+1;
     foreach(self::declaredProperties($name) as $property){
      if(!array_key_exists($property,$node)||!self::hasDeclaredValue($node[$property]))continue;

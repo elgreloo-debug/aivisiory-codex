@@ -1,0 +1,12 @@
+{
+    "status": "PASS",
+    "assertions": 1512,
+    "cases": 3,
+    "locales": [
+        "en",
+        "ru",
+        "uk"
+    ],
+    "pdfs": 9,
+    "scope": "Supplied HTML declaration chain only; no full factor\/service acceptance"
+}

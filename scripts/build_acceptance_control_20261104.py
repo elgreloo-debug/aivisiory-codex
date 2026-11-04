@@ -25,6 +25,7 @@ stages={
  'monitoring-acceptance':['monitoring'],
  'report-detail-acceptance':['ai_mentions','growth_opportunities','rank_tracking'],
  'accessibility-forms':list(base['services']),
+ 'commerce-factors':['schema'],
 }
 receipts={}
 for stage,services in stages.items():
@@ -40,7 +41,7 @@ for stage,services in stages.items():
  receipts[stage]={'path':str(path.relative_to(root)),'services':services,'recorded_status':'PASS','hashed_files':len(hashes),'changed_since_run':changed,'missing_since_run':missing,'snapshot_matches':not changed and not missing if hashes else None}
 local_gates=['complete_specification','all_branch_oracles','invalid_empty_boundary','row_size_time_limits','repeat_cancel_retry','recommendation_chain','persistence_and_access','browser_all_locales','visual_pdf_and_reading_order','accessibility_and_pdfua']
 shared_gates={}
-for stage in ['report-detail-acceptance','accessibility-forms']:
+for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors']:
  path=root/f'verification/{stage}-2026-11-04/receipt.json'
  if path.exists():
   data=json.loads(path.read_text())
@@ -51,13 +52,29 @@ services=[]
 for service,old in base['services'].items():
  linked=[v['path'] for v in receipts.values() if service in v['services']]
  services.append({'service_id':service,'local_accepted':False,'full_accepted':False,'bounded_claims_from_previous_ledger':{k:v for k,v in old.items() if k in ['independent_expectations','counterexample','empty','repeat','secret_rejection','size_limit','html_pdf_locales']},'local_gates':{gate:'NOT_FULLY_ACCEPTED' for gate in local_gates},'external_gate':'DEFERRED_IF_REQUIRED_NOT_A_LOCAL_BLOCKER','bounded_independent_expectations':old.get('independent_expectations','NOT_PROVEN'),'bounded_counterexamples':old.get('counterexample','NOT_PROVEN'),'latest_receipts':'; '.join(linked),'open_local_gates':'; '.join(local_gates),'evidence':[str(base_path.relative_to(root))+'#services.'+service]+linked,'next_action':'Finish and independently review the full local gate matrix; external checks are not the reason local gates remain open.'})
+additional_proofs={}
+commerce=root/'verification/commerce-factors-2026-11-04/receipt.json'
+if commerce.exists():
+ proof=json.loads(commerce.read_text());assert proof['status']=='PASS'
+ assert receipts['commerce-factors']['snapshot_matches'], 'New bounded proofs require current hashes'
+ for id in proof['bounded_factor_ids']:
+  assert id in ids and id not in additional_proofs
+  additional_proofs[id]=proof['independent_test_paths']
 factors=[]
 for old in base['factors']:
- paths=old['independent_test_paths'];assert all((root/p).is_file() for p in paths),(old['factor_id'],'missing independent test')
- bounded=old['independent_bounded_calculation']=='PASS'
+ paths=list(dict.fromkeys(old['independent_test_paths']+additional_proofs.get(old['factor_id'],[])));assert all((root/p).is_file() for p in paths),(old['factor_id'],'missing independent test')
+ bounded=old['independent_bounded_calculation']=='PASS' or old['factor_id'] in additional_proofs
  factors.append({'factor_id':old['factor_id'],'name':old['name'],'category':old['category'],'local_accepted':False,'full_accepted':False,'independent_bounded_calculation':'BOUNDED_PASS' if bounded else 'NOT_PROVEN','specification':'NOT_FULLY_ACCEPTED','source_contract':'NOT_FULLY_ACCEPTED','algorithm_and_counterexamples':'BOUNDED_EVIDENCE_ONLY' if bounded else 'NOT_PROVEN','recommendation_ui_pdf_reanalysis':'NOT_FULLY_ACCEPTED','real_source_authenticity':'DEFERRED_OR_NOT_APPLICABLE_PENDING_SOURCE_CONTRACT','independent_test_paths':paths,'evidence_paths':'; '.join(paths),'additional_algorithm_contract':old.get('additional_algorithm_contract'),'next_action':'Complete specification/source contract and end-to-end proof' if bounded else 'Define meaning, admissible supplied source and algorithm; create independent fixtures/counterexamples; implement and prove chain'})
-summary={'date':'2026-11-04','services':35,'factors':349,'local_accepted_services':0,'local_accepted_factors':0,'fully_accepted_services':0,'fully_accepted_factors':0,'bounded_factors':sum(f['independent_bounded_calculation']=='BOUNDED_PASS' for f in factors),'unproven_factors':sum(f['independent_bounded_calculation']=='NOT_PROVEN' for f in factors),'external_calls_authorized':False,'note':'An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest.'}
-assert summary['bounded_factors']==78 and summary['unproven_factors']==271
+# Derive totals from the actual gate states, never from a fixed claimed counter.
+for row in services:
+ row['local_accepted']=all(value=='PASS' for value in row['local_gates'].values())
+ row['full_accepted']=row['local_accepted'] and row['external_gate'] in ['PASS','NOT_REQUIRED']
+for row in factors:
+ row['local_accepted']=all(row[key]=='PASS' for key in ['specification','source_contract','algorithm_and_counterexamples','recommendation_ui_pdf_reanalysis'])
+ row['full_accepted']=row['local_accepted'] and row['real_source_authenticity'] in ['PASS','NOT_REQUIRED']
+summary={'date':'2026-11-04','services':35,'factors':349,'local_accepted_services':sum(r['local_accepted'] for r in services),'local_accepted_factors':sum(r['local_accepted'] for r in factors),'fully_accepted_services':sum(r['full_accepted'] for r in services),'fully_accepted_factors':sum(r['full_accepted'] for r in factors),'bounded_factors':sum(f['independent_bounded_calculation']=='BOUNDED_PASS' for f in factors),'unproven_factors':sum(f['independent_bounded_calculation']=='NOT_PROVEN' for f in factors),'external_calls_authorized':False,'note':'An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest.'}
+assert summary['bounded_factors']+summary['unproven_factors']==349
+assert summary['bounded_factors']==sum(f['independent_bounded_calculation']=='PASS' or f['factor_id'] in additional_proofs for f in base['factors'])
 ledger={'shared_bounded_gates':shared_gates,'summary':summary,'base_ledger_sha256':hashlib.sha256(base_path.read_bytes()).hexdigest(),'receipt_snapshots':receipts,'services':services,'factors':factors}
 (out/'ledger.json').write_text(json.dumps(ledger,ensure_ascii=False,indent=2)+'\n')
 for name,rows,fields in [('services-35.csv',services,['service_id','local_accepted','full_accepted','bounded_independent_expectations','bounded_counterexamples','open_local_gates','latest_receipts','external_gate','next_action']),('factors-349.csv',factors,['factor_id','name','category','local_accepted','full_accepted','independent_bounded_calculation','specification','source_contract','algorithm_and_counterexamples','recommendation_ui_pdf_reanalysis','real_source_authenticity','evidence_paths','next_action'])]:

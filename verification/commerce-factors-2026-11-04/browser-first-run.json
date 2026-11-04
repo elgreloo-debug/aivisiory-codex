@@ -1,0 +1,10 @@
+{
+  "completed": false,
+  "scope": "Chromium persisted/dynamic34 schema declaration factors,3 locales,390/1280 widths; no real provider calls",
+  "checks": [
+    {
+      "name": "full ordinary JSON fields editable en",
+      "status": "PASS"
+    }
+  ]
+}

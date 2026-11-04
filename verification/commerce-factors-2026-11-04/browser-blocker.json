@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED",
+  "reason": "Docker VFS filesystem full; runner creation and temporary MySQL writes failed; later project filesystem refused new files too",
+  "browser_all_locales": "NOT_ACCEPTED",
+  "ordinary_sandbox_start": "BLOCKED_ENOSPC",
+  "preserved": [
+    "source trees",
+    "test DB named volumes",
+    "historical proofs"
+  ],
+  "cleanup": "Own interrupted fixture155/191/179 identity verified before cleanup; no new runner created in last attempt; MySQL stopped retaining volume",
+  "cache_backup": "/tmp/aivisiory-phpmyadmin-cache.tar",
+  "review_copy": "/tmp/aivisiory-recovery-review",
+  "next_action": "Restore Docker filesystem capacity; then run only the blocked browser matrix, without repeating passed calculation/PDF suites"
+}

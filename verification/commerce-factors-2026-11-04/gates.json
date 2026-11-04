@@ -1,0 +1,90 @@
+[
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/Seo/StructuredDataDiagnostics.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/Seo/MarkupFactorEvidence.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/Seo/FactorPresentation.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/ServiceWorkbench/Executor.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/commerce_factor_oracles_20261104.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_structured_data_diagnostics_v359.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_markup_factor_evidence_v472.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_entity_evidence_v369.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/factor_presentation.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/imported_factor_measurements.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/service_semantic_matrix.php"
+    ],
+    "exit": 0
+  }
+]
