@@ -1,0 +1,9 @@
+{
+  "path": "/workspace/deliverables/AIVisiory_current_v523.zip",
+  "bytes": 32428119,
+  "sha256": "1105e8717dc8cee1545da03e985bc9dcceb0ebe9886d64f382b8f0f294c9c876",
+  "executor_version": "service-workbench-v520",
+  "reason": "Reconstructed older source from preserved Git commit7b39097, not the missing original uploaded archive",
+  "recoverable_from_git": "7b39097",
+  "deletion_completed": true
+}

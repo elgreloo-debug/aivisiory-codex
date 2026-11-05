@@ -1,0 +1,3678 @@
+{
+  "completed": true,
+  "scope": "Chromium persisted/dynamic34 schema declaration factors,3 locales,390/1280 widths; no real provider calls",
+  "checks": [
+    {
+      "name": "full HTML file populated required field en",
+      "status": "PASS"
+    },
+    {
+      "name": "full ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "full saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L01.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L01.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L02.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L02.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L03.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L03.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L04.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L04.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L05.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L05.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L06.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L06.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L07.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L07.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L08.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L08.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L09.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L09.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L10.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L10.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L11.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L11.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L12.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L12.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L13.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L13.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L14.evidence.declared_schema_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L14.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L15.evidence.other_declared_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L15.evidence.other_type_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M01.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M01.evidence.product_name_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M02.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M02.evidence.product_description_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M03.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M03.evidence.product_specification_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M04.evidence.offer_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M04.evidence.availability_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.offer_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.price_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.currency_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M06.evidence.product_image_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M06.evidence.page_images en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M07.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M07.evidence.review_or_rating_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_group_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_variant_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.offer_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.return_or_warranty_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M18.evidence.offer_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M18.evidence.availability_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M19.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M19.evidence.compatibility_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.navigation_elements en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.breadcrumb_markup_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.product_schema_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.offers_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.offer_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_name_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_description_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_image_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_specification_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N04.evidence.business_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N04.evidence.address_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N05.evidence.local_business_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N05.evidence.opening_hours_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N06.evidence.local_business_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N06.evidence.category_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N12.evidence.offer_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N12.evidence.offer_currency_property_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.jsonld_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.typed_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.structural_issue_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L11 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M20 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M21 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G30 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L11 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M20 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M21 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G30 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional HTML file populated required field en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L11 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M20 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M21 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor H13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor G30 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional localized applicability en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L11 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M20 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M21 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor H13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor G30 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "optional responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid HTML file populated required field en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L11 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M20 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M21 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor H13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor G30 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L11 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M01 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M20 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M21 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor H13 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N12 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor G30 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full HTML file populated required field ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L01.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L01.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L02.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L02.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L03.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L03.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L04.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L04.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L05.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L05.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L06.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L06.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L07.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L07.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L08.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L08.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L09.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L09.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L10.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L10.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L11.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L11.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L12.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L12.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L13.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L13.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L14.evidence.declared_schema_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L14.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L15.evidence.other_declared_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L15.evidence.other_type_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M01.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M01.evidence.product_name_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M02.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M02.evidence.product_description_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M03.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M03.evidence.product_specification_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M04.evidence.offer_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M04.evidence.availability_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.offer_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.price_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.currency_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M06.evidence.product_image_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M06.evidence.page_images ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M07.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M07.evidence.review_or_rating_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_group_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_variant_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.offer_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.return_or_warranty_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M18.evidence.offer_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M18.evidence.availability_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M19.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M19.evidence.compatibility_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.navigation_elements ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.breadcrumb_markup_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.product_schema_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.offers_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.offer_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_name_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_description_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_image_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_specification_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N04.evidence.business_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N04.evidence.address_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N05.evidence.local_business_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N05.evidence.opening_hours_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N06.evidence.local_business_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N06.evidence.category_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N12.evidence.offer_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N12.evidence.offer_currency_property_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.jsonld_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.typed_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.structural_issue_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L11 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M20 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M21 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G30 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L11 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M20 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M21 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G30 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional HTML file populated required field ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L11 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M20 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M21 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor H13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor G30 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional localized applicability ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L11 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M20 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M21 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor H13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor G30 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "optional responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid HTML file populated required field ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L11 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M20 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M21 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor H13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor G30 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L11 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M01 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M20 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M21 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor H13 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N12 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor G30 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full HTML file populated required field uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L01.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L01.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L02.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L02.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L03.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L03.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L04.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L04.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L05.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L05.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L06.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L06.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L07.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L07.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L08.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L08.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L09.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L09.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L10.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L10.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L11.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L11.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L12.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L12.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L13.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L13.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L14.evidence.declared_schema_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L14.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L15.evidence.other_declared_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.L15.evidence.other_type_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M01.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M01.evidence.product_name_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M02.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M02.evidence.product_description_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M03.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M03.evidence.product_specification_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M04.evidence.offer_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M04.evidence.availability_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.offer_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.price_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M05.evidence.currency_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M06.evidence.product_image_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M06.evidence.page_images uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M07.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M07.evidence.review_or_rating_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_group_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M10.evidence.product_variant_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.offer_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M16.evidence.return_or_warranty_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M18.evidence.offer_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M18.evidence.availability_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M19.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M19.evidence.compatibility_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.navigation_elements uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.breadcrumb_markup_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M20.evidence.product_schema_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.offers_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.M21.evidence.offer_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_name_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_description_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_image_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.H13.evidence.product_specification_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N04.evidence.business_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N04.evidence.address_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N05.evidence.local_business_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N05.evidence.opening_hours_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N06.evidence.local_business_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N06.evidence.category_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N12.evidence.offer_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.N12.evidence.offer_currency_property_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.jsonld_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.typed_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.schema_factor_observations.G30.evidence.structural_issue_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L11 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor L15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M20 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor M21 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G30 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L11 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor L15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M20 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor M21 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G30 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional HTML file populated required field uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L11 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor L15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M20 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor M21 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor H13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor N12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic factor G30 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional localized applicability uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L11 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor L15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M20 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor M21 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor H13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor N12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional SSR factor G30 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "optional responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid HTML file populated required field uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L11 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor L15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M20 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor M21 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor H13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor N12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic factor G30 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L11 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor L15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M01 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M20 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor M21 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor H13 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor N12 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid SSR factor G30 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid responsive 1280 uk",
+      "status": "PASS"
+    }
+  ]
+}

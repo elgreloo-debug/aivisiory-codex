@@ -1,0 +1,18 @@
+{
+  "ids": [
+    "541227ed9f2aa2d9496fd39c530964abbbaa12616a2ff1eeffd596f768ec05a9-init",
+    "541227ed9f2aa2d9496fd39c530964abbbaa12616a2ff1eeffd596f768ec05a9",
+    "1d696a5b895744906698daa0051d4b960d3749dcace0c4e6d6f113987d7733b8-init",
+    "07d94583697c001a2eee2cf78736d9989a85ff461d8866dfcaaf9a27d2a6037b-init"
+  ],
+  "exit": 2,
+  "stdout": "",
+  "stderr": "sh: 10: cannot open /proc/631/mountinfo: Invalid argument\n",
+  "guards": [
+    "not registered",
+    "not symlink",
+    "no live mount references",
+    "volumes not mounted",
+    "one-file-system"
+  ]
+}

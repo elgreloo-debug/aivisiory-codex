@@ -1,0 +1,134 @@
+{
+  "duplicates": [
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_acceptance-ledger.json",
+      "retained_tracked_copy": "verification/semantic-acceptance-2026-11-03/acceptance-ledger.json",
+      "git_blob": "5f4902685d5515299431f469f8d464f4eba89005",
+      "bytes": 253852,
+      "sha256": "3477f3ada787f94f10bac5bb5ab6ff54a7fab0d180e3140f2985be0d27b605bd"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_acceptance_2026-11-03_RU.md",
+      "retained_tracked_copy": "docs/SEMANTIC_ACCEPTANCE_2026_11_03_RU.md",
+      "git_blob": "0c48abff4b75f5f834e0bf78c99d29f73904c4f6",
+      "bytes": 10044,
+      "sha256": "11faa71a073d201c1f7f45803ac97e9e90213f8e67df4eef774ecf84824d14e8"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_checks.json",
+      "retained_tracked_copy": "verification/native-stream-factors-2026-11-03/delivery-summary.json",
+      "git_blob": "ec7bd991dd1522b96c8ceca4d88b555be0335ba3",
+      "bytes": 599,
+      "sha256": "d4249bb18147f9f49df52659cdc265529013f2037e4aa401051c537819fe272e"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_crawl_acceptance-ledger.json",
+      "retained_tracked_copy": "verification/crawl-locales-2026-11-03/acceptance-ledger.json",
+      "git_blob": "2d985ffe4690277b885dda6db860d96603d05145",
+      "bytes": 280872,
+      "sha256": "c7f243e59989fe513a3fdbb711f57541b9045992cde159ff0ff873a36e0b122d"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_crawl_factors-349-current.csv",
+      "retained_tracked_copy": "verification/crawl-locales-2026-11-03/factors-349-current.csv",
+      "git_blob": "eb64d4079ed702b76d363fb8c18823fff2b304b9",
+      "bytes": 87125,
+      "sha256": "5a6f950e911ece3431e3324dc7278017dc4956fdba026e33a9715c4776dfaa2b"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_crawl_locales_2026-11-03_RU.md",
+      "retained_tracked_copy": "docs/CRAWL_LOCALES_ACCEPTANCE_2026_11_03_RU.md",
+      "git_blob": "f922b029de1a7009a27d0a387b48d122649ade5a",
+      "bytes": 8492,
+      "sha256": "960d8ecbc5c8fb9c63291975d1b0157702760c6db6d3586cd8fd76e3f31000fd"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_development_report_RU.md",
+      "retained_tracked_copy": "docs/LOCAL_DEVELOPMENT_2026_11_03_RU.md",
+      "git_blob": "55deb600e59c31bfad86afd973143eaa643be890",
+      "bytes": 11713,
+      "sha256": "3d9ce794691c67d0961843a4ecb4dffa5653bc71110c9d3bca86951c18b75d7b"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_execution_2026-11-04_RU.md",
+      "retained_tracked_copy": "docs/SERVICE_BOUNDARIES_2026_11_04_RU.md",
+      "git_blob": "3441a42e833511c35fb61d830238355a19cf16ed",
+      "bytes": 7563,
+      "sha256": "2445bd142a36aad666b1c62c7f33158456cd8b86c0b2665dcc2bb3b162e224ce"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_factors-349-current.csv",
+      "retained_tracked_copy": "verification/semantic-acceptance-2026-11-03/factors-349-current.csv",
+      "git_blob": "dc99a81d798238a29350e4dad3a2f57966789b58",
+      "bytes": 81301,
+      "sha256": "8c9dd0073315ccf647744d8a0885ef38fabe38ca4739784712283399e7740f19"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_factors_349_backlog.csv",
+      "retained_tracked_copy": "verification/audit-2026-11-03/factors-349-backlog.csv",
+      "git_blob": "2b05999353e476da2529ab60176cfabbc6ba959f",
+      "bytes": 101361,
+      "sha256": "48c313f4341f0fec34c8069d2321db007a379784d5984722a074cb1b5f431da9"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_offline_2026-11-03_RU.md",
+      "retained_tracked_copy": "docs/OFFLINE_LIFECYCLE_2026_11_03_RU.md",
+      "git_blob": "16ce9a453f195a19ba1ae96c7c72aa163a544545",
+      "bytes": 6426,
+      "sha256": "b8f0781370a23407990a5d9b5580c8cfe14408e1e561053ca63a90f5ca605ebe"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_progress_2026-11-04_r7_RU.md",
+      "retained_tracked_copy": "docs/BROWSER_KEYWORDS_2026_11_04_RU.md",
+      "git_blob": "8d0f83b4f4d9d94a8538e31d9855697041648de0",
+      "bytes": 6532,
+      "sha256": "ca03c04847ff81c571163a1b4ab9e7b531eafbc07a96f4ac0c3f13f1e51d7ba3"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_r8_source.zip",
+      "retained_tracked_copy": "downloads/AIVisiory_r8_source.zip",
+      "git_blob": "83d9942e85dc31e2ba95555e66fde8df97c1e4de",
+      "bytes": 5064448,
+      "sha256": "e04e0897d7d0b3570b00b9fce67fa29c4d455e64c97ff45ca1ccbd4b70312383",
+      "subsequent_retirement": "Obsolete r8 package subsequently removed from current branch; original bytes remain in immutable Git tag aivisiory-r8-2026-11-04"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_r8_source.zip.sha256",
+      "retained_tracked_copy": "downloads/AIVisiory_r8_source.zip.sha256",
+      "git_blob": "5aec1f9e4fed80531b8169fd15d0cea60bc76e35",
+      "bytes": 90,
+      "sha256": "58ec61ff2d4050a0cc526a332243a83043a15009638f6d00550e71ae7c262812",
+      "subsequent_retirement": "Obsolete r8 package subsequently removed from current branch; original bytes remain in immutable Git tag aivisiory-r8-2026-11-04"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_service_boundaries_acceptance-ledger.json",
+      "retained_tracked_copy": "verification/service-boundaries-2026-11-04/acceptance-ledger.json",
+      "git_blob": "e3875f3b935ae4966de338ef56c688488891c317",
+      "bytes": 286403,
+      "sha256": "2734ae51e5daddb2443ab2745ed762a92a3ce413626e03edc1735e9f1ef344c0"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_service_boundaries_factors-349-current.csv",
+      "retained_tracked_copy": "verification/metadata-acceptance-2026-11-03/factors-349-current.csv",
+      "git_blob": "560d69520be673af937d2042a152d745af344e7f",
+      "bytes": 76563,
+      "sha256": "b6635fceead4df19a5c7f62330a57c148572fb8ff6bbfb0c9a0c3bf84d668b84"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_services-35-current.csv",
+      "retained_tracked_copy": "verification/semantic-acceptance-2026-11-03/services-35-current.csv",
+      "git_blob": "f22c1cbb0c06b126a9805c7580a643001f883dc1",
+      "bytes": 5922,
+      "sha256": "87a976b39f93a161186cb7fb6806c28f303132182ac75e0ab707c40ec26240f2"
+    },
+    {
+      "duplicate": "/codex/browser/projectless/0001-thread/output/AIVisiory_services_35_backlog.csv",
+      "retained_tracked_copy": "verification/audit-2026-11-03/services-35-backlog.csv",
+      "git_blob": "642f86339d218dec2aee9b7b5d4e8af06c531f61",
+      "bytes": 11440,
+      "sha256": "0109038788105241a1ce676d7c91e3ad226cec8398d2e268e912cfab97def4d3"
+    }
+  ],
+  "deletion_completed": true,
+  "deleted_bytes": 6300746
+}

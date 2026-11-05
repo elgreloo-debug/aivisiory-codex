@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-05",
+  "status": "PASS",
+  "scope": "Local disk/Docker cleanup and recovery only; no external product integrations or production deployment",
+  "bounded_gates": {
+    "docker_disk_recovered": "PASS",
+    "current_database_integrity_and_recreate": "PASS",
+    "apache_locales_and_private_path_denial": "PASS",
+    "commerce_browser_all_locales": "BOUNDED_PASS",
+    "runtime_permissions": "PASS"
+  },
+  "checks": {
+    "browser": 918,
+    "database_tables": 73,
+    "http_public": 4,
+    "http_private_denied": 4,
+    "git_integrity": "PASS",
+    "vfs_orphans": 0,
+    "temporary_containers": 0
+  },
+  "free_bytes_after_cleanup": 6708543488,
+  "df_use_percent_after": 16,
+  "protected": [
+    "current project",
+    "Git history",
+    "aivisiory-audit-20261103_db",
+    "private settings",
+    "canonical historical proofs"
+  ],
+  "sha256": {
+    "infra/compose.browser-runner.yml": "522def2eb8c90a9d3678cf8438529f9f9d482c2da381dc6799656a41c9a8e4b1",
+    "scripts/check_docker_headroom.py": "8cb8376a64e1f018a57ff77a4f9cf905495b0a17f9f8da2ab273ccf951ef9097",
+    "scripts/check_runtime_permissions.py": "f120b3eb3e3e5f6b60f581e4ef330b4801ba54a2d4a1fa3736f70016f8f62038",
+    "scripts/verify_disk_recovery_20261105.py": "c71e8b8bd3bd345f999b4f8db5dcf534180fd5b7743ad870b725e13558c648b5",
+    "scripts/build_acceptance_control_20261104.py": "90667805e5c16d34cba3668728c23e914a113cd6746d053adc4fefa4cd2e4fe2",
+    "tests/browser_commerce_factors_20261104.py": "e61baef1e7363ab61fb3c80a7c67998463691de58e5f788407b1cd60cd305355",
+    "verification/disk-cleanup-2026-11-05/browser/browser.json": "a1bea73a53a8f8ce262e0a5eff1128da125892c39dc966f69f36cf19c53e8fec",
+    "verification/disk-cleanup-2026-11-05/browser/run-scope.json": "1e63c32c99e62a270e492265ed083106a5776f926d53fcca7a962ed033d4119a",
+    "verification/disk-cleanup-2026-11-05/mysql-health.json": "9eee34b0638e4ec76d6bd43760921dc59614aa8980bd7a3e9e1615905d9d94c4",
+    "verification/disk-cleanup-2026-11-05/mysql-recreate.json": "9bcbf8700c270a3f66f78c9235cd50999d0524189630f6b2919bbe6a30be8b83",
+    "verification/disk-cleanup-2026-11-05/apache-http.json": "2e5b805f80dfecb8c24ee45f2cce0aaa3e1641b6210612f7bc032c3ce2a1ea4d",
+    "verification/disk-cleanup-2026-11-05/runtime-permissions.json": "ee03903a9692be3582d414f3de5ce0234540629ab8effb6a2b21ebc7d20fc0ba",
+    "verification/disk-cleanup-2026-11-05/runtime-permissions-check.json": "3a32bf3786866ba36def13dc22a73d2f9d5b62a1c597e5e5b3ef873b394674ff",
+    "verification/disk-cleanup-2026-11-05/docker-final.json": "6686be8999145ba8ce422df0842b6f8216fa645f4f17cea0877874ba849f437d",
+    "verification/disk-cleanup-2026-11-05/disk-final.json": "13102530806c385adf458d4fa5921f046db027c82d7d112019742b46e4a8a88a",
+    "verification/disk-cleanup-2026-11-05/headroom-final.json": "6c6b0f3dce31e7f56c6c99169e17d09acb7e76297f18d6e618b0b744cf6e5647",
+    "verification/disk-cleanup-2026-11-05/headroom-low-disk-simulation.json": "5c7f421f07b83d320282661d2d0774f7e315ed0ff824a8786734034fe932f6c1",
+    "verification/disk-cleanup-2026-11-05/retired-dev-db.json": "54bbdfc36b3da1cc60bea129671deb73b8e60397a88b5e9109af8ac78446676e",
+    "verification/disk-cleanup-2026-11-05/retired-dev-source.json": "f5befedcc16982414a230b5ad134ea07c8011dfd5de406dca264711e2dc8fd8b",
+    "verification/disk-cleanup-2026-11-05/confirmed-obsolete-zips.json": "323ff6dcec7c28f71dae4cf289665d1cd1a57f3a04fdc7e28863b0590b0bee74",
+    "verification/disk-cleanup-2026-11-05/confirmed-duplicate-exports.json": "c6ae0e6c2e9f67b0ce72cb223b5dfdd7bdf4a9fce288caf1ba4390f2a4555383",
+    "verification/disk-cleanup-2026-11-05/git-after-gc.txt": "b4635caf3a68744f9fd2dfa46008bd593db9df4a3631e413ea69177694899921"
+  },
+  "full_service_or_factor_acceptance": false
+}

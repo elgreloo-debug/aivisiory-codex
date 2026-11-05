@@ -1,0 +1,10 @@
+{
+  "removed": "/workspace/aivisiory-dev/AIVisiory",
+  "file_count": 3431,
+  "logical_bytes": 87153098,
+  "backup": "/workspace/aivisiory-backups/retired-dev-source-20261105.tar.gz",
+  "backup_bytes": 24045060,
+  "backup_sha256": "18723169fd7a85e620644f5b3872290f8929fbbb5a372f84600c04a08e6933db",
+  "file_hash_verification": "Full archive matched original before initial removal; remaining files matched again before completion",
+  "backup_mode": "0600"
+}

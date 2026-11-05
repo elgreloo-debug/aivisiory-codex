@@ -1,0 +1,6 @@
+{
+  "original_test": "tests/browser_commerce_factors_20261104.py",
+  "test_sha256": "e61baef1e7363ab61fb3c80a7c67998463691de58e5f788407b1cd60cd305355",
+  "fixture_sha256": "0cb2c433c27ef7d6076f6bc387f0bb3b40b6534ac0c75c9e86e9639124508a41",
+  "change": "Only output directory redirected; historical artifacts preserved"
+}

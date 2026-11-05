@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "http": [
+    {
+      "path": "/aivisiory/en/",
+      "status": 200,
+      "bytes": 57198
+    },
+    {
+      "path": "/aivisiory/ru/",
+      "status": 200,
+      "bytes": 74055
+    },
+    {
+      "path": "/aivisiory/ua/",
+      "status": 200,
+      "bytes": 73013
+    },
+    {
+      "path": "/aivisiory/assets/js/service-workbench.js",
+      "status": 200,
+      "bytes": 58237
+    },
+    {
+      "path": "/aivisiory/.local/audit-2026-11-03.env",
+      "status": 403,
+      "private_route": "BLOCKED"
+    },
+    {
+      "path": "/aivisiory/.git/HEAD",
+      "status": 403,
+      "private_route": "BLOCKED"
+    },
+    {
+      "path": "/aivisiory/config/factors.json",
+      "status": 403,
+      "private_route": "BLOCKED"
+    },
+    {
+      "path": "/aivisiory/src/Db.php",
+      "status": 403,
+      "private_route": "BLOCKED"
+    }
+  ],
+  "web_db_connection": "PASS"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "unregistered_vfs_directories": [],
+  "registered_vfs_directories_checked": 35,
+  "temporary_containers_left": 0,
+  "current_database_volumes": [
+    "aivisiory-audit-20261103_db"
+  ],
+  "removed_old_networks": [
+    "aivisiory-dev_local"
+  ],
+  "temporary_maintenance_image_removed": true,
+  "retained_runtime_images": [
+    "aivisiory-browser:v513",
+    "aivisiory-dev:php83",
+    "mysql:8.4"
+  ]
+}

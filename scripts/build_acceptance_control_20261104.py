@@ -2,7 +2,8 @@
 from pathlib import Path
 import csv,hashlib,json,argparse,re
 root=Path(__file__).resolve().parents[1]
-parser=argparse.ArgumentParser();parser.add_argument('--out',default='verification/acceptance-control-2026-11-04');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--out',default='verification/acceptance-control-2026-11-04');parser.add_argument('--date',default='2026-11-04');args=parser.parse_args()
+assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',args.date), 'INVALID_SNAPSHOT_DATE'
 if not re.fullmatch(r'verification/[a-zA-Z0-9_-]+',args.out):raise SystemExit('INVALID_OUTPUT_PATH')
 out=root/args.out
 if (out/'ledger.json').exists():raise SystemExit('REFUSE_EXISTING_ACCEPTANCE_SNAPSHOT')
@@ -26,10 +27,11 @@ stages={
  'report-detail-acceptance':['ai_mentions','growth_opportunities','rank_tracking'],
  'accessibility-forms':list(base['services']),
  'commerce-factors':['schema'],
+ 'disk-cleanup':['schema'],
 }
 receipts={}
 for stage,services in stages.items():
- path=root/f'verification/{stage}-2026-11-04/receipt.json'
+ path=root/('verification/disk-cleanup-2026-11-05/receipt.json' if stage=='disk-cleanup' else f'verification/{stage}-2026-11-04/receipt.json')
  if not path.exists():continue
  data=json.loads(path.read_text());assert data.get('status')=='PASS',(stage,'failed receipt')
  hashes=next((data[k] for k in ['sha256','source_sha256','evidence_hashes'] if isinstance(data.get(k),dict)),{})
@@ -41,8 +43,8 @@ for stage,services in stages.items():
  receipts[stage]={'path':str(path.relative_to(root)),'services':services,'recorded_status':'PASS','hashed_files':len(hashes),'changed_since_run':changed,'missing_since_run':missing,'snapshot_matches':not changed and not missing if hashes else None}
 local_gates=['complete_specification','all_branch_oracles','invalid_empty_boundary','row_size_time_limits','repeat_cancel_retry','recommendation_chain','persistence_and_access','browser_all_locales','visual_pdf_and_reading_order','accessibility_and_pdfua']
 shared_gates={}
-for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors']:
- path=root/f'verification/{stage}-2026-11-04/receipt.json'
+for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup']:
+ path=root/('verification/disk-cleanup-2026-11-05/receipt.json' if stage=='disk-cleanup' else f'verification/{stage}-2026-11-04/receipt.json')
  if path.exists():
   data=json.loads(path.read_text())
   assert data['status']=='PASS'
@@ -72,7 +74,7 @@ for row in services:
 for row in factors:
  row['local_accepted']=all(row[key]=='PASS' for key in ['specification','source_contract','algorithm_and_counterexamples','recommendation_ui_pdf_reanalysis'])
  row['full_accepted']=row['local_accepted'] and row['real_source_authenticity'] in ['PASS','NOT_REQUIRED']
-summary={'date':'2026-11-04','services':35,'factors':349,'local_accepted_services':sum(r['local_accepted'] for r in services),'local_accepted_factors':sum(r['local_accepted'] for r in factors),'fully_accepted_services':sum(r['full_accepted'] for r in services),'fully_accepted_factors':sum(r['full_accepted'] for r in factors),'bounded_factors':sum(f['independent_bounded_calculation']=='BOUNDED_PASS' for f in factors),'unproven_factors':sum(f['independent_bounded_calculation']=='NOT_PROVEN' for f in factors),'external_calls_authorized':False,'note':'An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest.'}
+summary={'date':args.date,'services':35,'factors':349,'local_accepted_services':sum(r['local_accepted'] for r in services),'local_accepted_factors':sum(r['local_accepted'] for r in factors),'fully_accepted_services':sum(r['full_accepted'] for r in services),'fully_accepted_factors':sum(r['full_accepted'] for r in factors),'bounded_factors':sum(f['independent_bounded_calculation']=='BOUNDED_PASS' for f in factors),'unproven_factors':sum(f['independent_bounded_calculation']=='NOT_PROVEN' for f in factors),'external_calls_authorized':False,'note':'An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest.'}
 assert summary['bounded_factors']+summary['unproven_factors']==349
 assert summary['bounded_factors']==sum(f['independent_bounded_calculation']=='PASS' or f['factor_id'] in additional_proofs for f in base['factors'])
 ledger={'shared_bounded_gates':shared_gates,'summary':summary,'base_ledger_sha256':hashlib.sha256(base_path.read_bytes()).hexdigest(),'receipt_snapshots':receipts,'services':services,'factors':factors}

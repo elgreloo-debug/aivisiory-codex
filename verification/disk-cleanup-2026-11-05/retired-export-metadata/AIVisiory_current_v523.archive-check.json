@@ -1,0 +1,15 @@
+{
+  "archive": "/workspace/deliverables/AIVisiory_current_v523.zip",
+  "source_commit": "7b390975b52b1d19ab26f3da3cf8a9f5be3cfc22",
+  "recovery": "reconstructed_from_committed_source_not_retrieved_original",
+  "original_archive_hash_available": false,
+  "byte_identity_to_original": "UNVERIFIED",
+  "sha256": "1105e8717dc8cee1545da03e985bc9dcceb0ebe9886d64f382b8f0f294c9c876",
+  "bytes": 32428119,
+  "files": 3438,
+  "zip_crc": "PASS",
+  "all_file_hashes_match_committed_blobs": "PASS",
+  "current_working_tree_preserved": true,
+  "runtime_acceptance": "NOT_RUN",
+  "production": "NO-GO"
+}

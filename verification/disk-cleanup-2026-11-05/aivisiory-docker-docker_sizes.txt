@@ -1,0 +1,12 @@
+3028	/audit/buildkit
+364	/audit/containerd
+152	/audit/containers
+4140	/audit/image
+144	/audit/network
+8	/audit/plugins
+4	/audit/runtimes
+4	/audit/swarm
+8	/audit/tmp
+19063584	/audit/vfs
+1533428	/audit/volumes
+20604876	/audit

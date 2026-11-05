@@ -1,0 +1,11 @@
+{
+  "restored_commit": "3ba11c2b6e36288dfe6b77cc9d9072f1c9c2e52b",
+  "backup": ".local/pre-reconcile-20261105.tar.gz",
+  "git_connectivity": "PASS",
+  "prior_cleanup": {
+    "files": 185,
+    "logical_bytes": 198083880,
+    "scope": "Obsolete deliverables v513-v520 and ignored test intermediates",
+    "full_prior_manifest": "RAM-only manifest unavailable after environment refresh; not reconstructed"
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "path": "AIVisiory_Codex_Handoff_v512_2026-10-29.zip",
+    "bytes": 7398248,
+    "sha256": "93a4000b1ae3e37919f175c21576a8f119462d4c5929f60ce675b46009851bd1",
+    "retained_in_git": "3ba11c2b6e36288dfe6b77cc9d9072f1c9c2e52b",
+    "reason": "Obsolete nested source distribution or obsolete download instructions; no runtime/test references"
+  },
+  {
+    "path": "DOWNLOAD_R8_RU.md",
+    "bytes": 2162,
+    "sha256": "d0a00ac56f55e895abe02ab3d38eafdb68e3d2729e246a94f0296787eee79c03",
+    "retained_in_git": "3ba11c2b6e36288dfe6b77cc9d9072f1c9c2e52b",
+    "reason": "Obsolete nested source distribution or obsolete download instructions; no runtime/test references"
+  },
+  {
+    "path": "downloads/AIVisiory_r8_source.zip",
+    "bytes": 5064448,
+    "sha256": "e04e0897d7d0b3570b00b9fce67fa29c4d455e64c97ff45ca1ccbd4b70312383",
+    "retained_in_git": "3ba11c2b6e36288dfe6b77cc9d9072f1c9c2e52b",
+    "reason": "Obsolete nested source distribution or obsolete download instructions; no runtime/test references"
+  },
+  {
+    "path": "downloads/AIVisiory_r8_source.zip.sha256",
+    "bytes": 90,
+    "sha256": "58ec61ff2d4050a0cc526a332243a83043a15009638f6d00550e71ae7c262812",
+    "retained_in_git": "3ba11c2b6e36288dfe6b77cc9d9072f1c9c2e52b",
+    "reason": "Obsolete nested source distribution or obsolete download instructions; no runtime/test references"
+  }
+]

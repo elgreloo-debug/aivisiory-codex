@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "fresh_container_health": "healthy",
+  "retained_table_count": 73,
+  "credentials_from_preserved_env": "PASS",
+  "database_volume": "aivisiory-audit-20261103_db"
+}

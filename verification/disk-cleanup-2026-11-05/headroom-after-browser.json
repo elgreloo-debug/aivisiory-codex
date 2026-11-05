@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "driver": "vfs",
+  "image": "aivisiory-browser:v513",
+  "available_bytes": 4668829696,
+  "required_bytes": 3193825918,
+  "reserve_mib": 512,
+  "scope": "One additional runner only; serialize runners and account separately for additional services"
+}

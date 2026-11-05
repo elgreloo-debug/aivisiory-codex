@@ -1,0 +1,17 @@
+{
+  "retired_unused_volume": "aivisiory-dev_db",
+  "contained_databases": [
+    "aivisiory_integration_test",
+    "mysql",
+    "performance_schema",
+    "sys"
+  ],
+  "archive": "/workspace/aivisiory-backups/retired-dev-db-20261105.tar.gz",
+  "archive_bytes": 166477156,
+  "archive_sha256": "505af644bc15d136ae868de3b63c959581a2f69a1a92d29eca3cdd09f1f34bc8",
+  "verified_files": 252,
+  "all_file_hashes_match": true,
+  "backup_mode": "0600",
+  "current_audit_database_volume": "preserved",
+  "limitation": "Cold physical snapshot byte-integrity verified; not a logical production restore drill"
+}

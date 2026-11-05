@@ -1,0 +1,20 @@
+[
+  {
+    "path": ".local/retire_unused_db.py",
+    "bytes": 2834,
+    "sha256": "1e35f1c356e836c6589763b49479bccd1bcd67156dfa760a3529e7485847bda0",
+    "reason": "One-off completed cleanup command or superseded browser tmpfs override"
+  },
+  {
+    "path": ".local/cleanup_commerce_fixture.php",
+    "bytes": 1289,
+    "sha256": "ac100cdf80c6567765fd532e9c3e3cb8382ae207e1668882d62d7d31bc45f8d3",
+    "reason": "One-off completed cleanup command or superseded browser tmpfs override"
+  },
+  {
+    "path": ".local/compose.browser-tmpfs.yml",
+    "bytes": 69,
+    "sha256": "ebdce6608b1681f7af86b9352902a70c1a97832986a1e70e4efd83902eb1a6b0",
+    "reason": "One-off completed cleanup command or superseded browser tmpfs override"
+  }
+]

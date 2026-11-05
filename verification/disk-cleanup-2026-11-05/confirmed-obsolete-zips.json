@@ -1,0 +1,71 @@
+{
+  "confirmed_obsolete_zips": [
+    {
+      "path": "/codex/browser/projectless/0001-thread/output/AIVisiory_local_2026-11-03.zip",
+      "bytes": 71826118,
+      "sha256": "c6914c8406a65c86f516f99620eee83b5726f52783a67b802e3f34ce2f8f60ca",
+      "executor_version": "service-workbench-v520",
+      "current_executor_version": "service-workbench-20261104-schema",
+      "lacks_latest_commerce_factor_tests": true
+    },
+    {
+      "path": "/codex/browser/projectless/0001-thread/output/AIVisiory_offline_2026-11-03_r2.zip",
+      "bytes": 73602315,
+      "sha256": "3dba4904185d9052b2d84cbf2ebd3084cf644f89102f4fada1876190f6bb2660",
+      "executor_version": "service-workbench-v520",
+      "current_executor_version": "service-workbench-20261104-schema",
+      "lacks_latest_commerce_factor_tests": true
+    },
+    {
+      "path": "/codex/browser/projectless/0001-thread/output/AIVisiory_acceptance_2026-11-03_r3.zip",
+      "bytes": 124038679,
+      "sha256": "19d11e342a4e9ba9dd9f3c01d3580c4eeeec45d2fbfbe53e7380b8c4f6d1a91a",
+      "executor_version": "service-workbench-20261103-factors",
+      "current_executor_version": "service-workbench-20261104-schema",
+      "lacks_latest_commerce_factor_tests": true
+    },
+    {
+      "path": "/codex/browser/projectless/0001-thread/output/AIVisiory_crawl_locales_2026-11-03_r4.zip",
+      "bytes": 180242716,
+      "sha256": "267dfcfc08357e40a9fc326957f9ca74b7d5b37cf1e35024aec1f40fdff3cda5",
+      "executor_version": "service-workbench-20261103-crawl",
+      "current_executor_version": "service-workbench-20261104-schema",
+      "lacks_latest_commerce_factor_tests": true
+    },
+    {
+      "path": "/codex/browser/projectless/0001-thread/output/AIVisiory_metadata_2026-11-04_r5.zip",
+      "bytes": 270021606,
+      "sha256": "1472b8b016f789d977798788e2246df5ff16f93c7527ac25711eb7147633bc10",
+      "executor_version": "service-workbench-20261103-metadata",
+      "current_executor_version": "service-workbench-20261104-schema",
+      "lacks_latest_commerce_factor_tests": true
+    },
+    {
+      "path": "/codex/browser/projectless/0001-thread/output/AIVisiory_service_boundaries_2026-11-04_r6.zip",
+      "bytes": 281666242,
+      "sha256": "53f2e7c4d34c4ebad5985c49024febdad5066843119f8f224a8e79027b92d64e",
+      "executor_version": "service-workbench-20261104-data",
+      "current_executor_version": "service-workbench-20261104-schema",
+      "lacks_latest_commerce_factor_tests": true
+    },
+    {
+      "path": "/codex/browser/projectless/0001-thread/output/AIVisiory_analytics_keywords_2026-11-04_r7.zip",
+      "bytes": 301470711,
+      "sha256": "ac5c52de6f3e4570e97fc95bafaf8173aeab0eae72b36780a4faeca694e863fb",
+      "executor_version": "service-workbench-20261104-import",
+      "current_executor_version": "service-workbench-20261104-schema",
+      "lacks_latest_commerce_factor_tests": true
+    },
+    {
+      "path": "/codex/browser/projectless/0001-thread/output/AIVisiory_current_2026-11-04_r8.zip",
+      "bytes": 315044376,
+      "sha256": "4154d8915535ad23cc11b410a1b12007387540f02c3855953d5dc9c658f3d2ac",
+      "executor_version": "service-workbench-20261104-monitor",
+      "current_executor_version": "service-workbench-20261104-schema",
+      "lacks_latest_commerce_factor_tests": true
+    }
+  ],
+  "ledgers_reports_and_source_zip": "not selected",
+  "deletion_completed": true,
+  "deleted_bytes": 1617912763
+}

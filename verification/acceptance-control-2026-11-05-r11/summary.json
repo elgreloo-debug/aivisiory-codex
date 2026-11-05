@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-05",
+  "services": 35,
+  "factors": 349,
+  "local_accepted_services": 0,
+  "local_accepted_factors": 0,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "bounded_factors": 112,
+  "unproven_factors": 237,
+  "external_calls_authorized": false,
+  "note": "An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest."
+}

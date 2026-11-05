@@ -1,0 +1,22 @@
+[
+  {
+    "path": "verification/disk-cleanup-2026-11-05/browser/uploads/invalid.json",
+    "sha256": "d06419a188a40440368580e83e5c43077fa0b447541a1099eb7d5ca868e25e81",
+    "reason": "Temporary upload duplicate of retained browser fixture input"
+  },
+  {
+    "path": "verification/disk-cleanup-2026-11-05/browser/uploads/full.json",
+    "sha256": "470cfd2d306672ed0d035561e8e3a1c0f93f09cca421c47fdcfe36e23a9a03d5",
+    "reason": "Temporary upload duplicate of retained browser fixture input"
+  },
+  {
+    "path": "verification/disk-cleanup-2026-11-05/browser/uploads/optional.json",
+    "sha256": "8c1204e4e82f2a0c5eca18630cda5da6e7fe05b8c040c1b0d1a9bc626ceb3490",
+    "reason": "Temporary upload duplicate of retained browser fixture input"
+  },
+  {
+    "path": "verification/disk-cleanup-2026-11-05/browser/fixture-ids.json",
+    "sha256": "8cf2600220d2ea60a63096e05be64d1a0cbdddf76c14036162196e72a3e43658",
+    "reason": "Expired synthetic fixture identifiers after successful fixture cleanup"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_local_2026-11-03.zip.sha256",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_local_2026-11-03.zip.sha256",
+    "sha256": "fa5c0b242f2ef6aeb9d3bb1dfda288930351820953d35ed955a614aa8e3b470a"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_local_2026-11-03.archive-check.json",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_local_2026-11-03.archive-check.json",
+    "sha256": "f1fdc5e7b65f3ea603cafe1c4003aeb5d42d81468db5de29adb869b8f915d88f"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_offline_2026-11-03_r2.zip.sha256",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_offline_2026-11-03_r2.zip.sha256",
+    "sha256": "98a936f7150a35bbccb57e1b5687988b4a8941fa4c03251d4425b03374fa1331"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_offline_2026-11-03_r2.archive-check.json",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_offline_2026-11-03_r2.archive-check.json",
+    "sha256": "a24191a48f4f9d8a4a41120d14e987ec5988ef20328ef190e24f2b3a3c9346cc"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_acceptance_2026-11-03_r3.zip.sha256",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_acceptance_2026-11-03_r3.zip.sha256",
+    "sha256": "4797e9a29175abcdd3261cd34307d4ded8176c3cae86dc2653fae6b09b43e847"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_acceptance_2026-11-03_r3.archive-check.json",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_acceptance_2026-11-03_r3.archive-check.json",
+    "sha256": "8087139a399be1469d19385169c5656ea021564f7508a337c0735f5a9ed76ec9"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_crawl_locales_2026-11-03_r4.zip.sha256",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_crawl_locales_2026-11-03_r4.zip.sha256",
+    "sha256": "3cfe1c2f22f791f9038b07811367c3040b247ea40605a5d9b64ac297736080f5"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_crawl_locales_2026-11-03_r4.archive-check.json",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_crawl_locales_2026-11-03_r4.archive-check.json",
+    "sha256": "cd43a6c8e9ff9b70d014d69a0fe20e4d11e305455ca88fe7c6f519f96c584c16"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_metadata_2026-11-04_r5.zip.sha256",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_metadata_2026-11-04_r5.zip.sha256",
+    "sha256": "d469d34d44fc8ad595d3d4bab066e347e6620c3c0277ddffef1ce2863ef87855"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_metadata_2026-11-04_r5.archive-check.json",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_metadata_2026-11-04_r5.archive-check.json",
+    "sha256": "c306f8c696edfcb33adc0f1e01e5ef16f64602130d3450d164c1ad4a2a6d2a60"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_service_boundaries_2026-11-04_r6.zip.sha256",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_service_boundaries_2026-11-04_r6.zip.sha256",
+    "sha256": "8c1dbbda58994afd079cec50a0460797046f088a6ae8e9dc8aca71ac7a5b5811"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_service_boundaries_2026-11-04_r6.archive-check.json",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_service_boundaries_2026-11-04_r6.archive-check.json",
+    "sha256": "04d477f9a4c8261e416f33fbf7794d3d27f8ca66e7bd9f09713f3793fdfd1116"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_analytics_keywords_2026-11-04_r7.zip.sha256",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_analytics_keywords_2026-11-04_r7.zip.sha256",
+    "sha256": "5666311e65d6c31bba3cdf37c6915bcab6d57e20c58077a69bc67262e7cf33d4"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_analytics_keywords_2026-11-04_r7.archive-check.json",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_analytics_keywords_2026-11-04_r7.archive-check.json",
+    "sha256": "fa7bb3d1dc386fdd6f1e0741e3159807198562b49b08ef0db0035e5237235ae5"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_current_2026-11-04_r8.zip.sha256",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_current_2026-11-04_r8.zip.sha256",
+    "sha256": "020b0fe10cbcaed66fed25cb95393768f6c7e61de89b114683594000737aeb2d"
+  },
+  {
+    "old": "/codex/browser/projectless/0001-thread/output/AIVisiory_current_2026-11-04_r8.archive-check.json",
+    "retained": "verification/disk-cleanup-2026-11-05/retired-export-metadata/AIVisiory_current_2026-11-04_r8.archive-check.json",
+    "sha256": "3b1299a1f0bff5eaf6a670ba8035558f080be8d66d8a27d3f3e596f90860cd6e"
+  }
+]

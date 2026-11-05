@@ -1,3 +1,5 @@
 services:
   runner:
     image: aivisiory-browser:v513
+    tmpfs:
+      - /tmp:size=268435456,mode=1777

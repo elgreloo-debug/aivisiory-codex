@@ -1,0 +1,13 @@
+{
+  "total_bytes": 8417406976,
+  "used_bytes": 1262592000,
+  "available_bytes": 6708543488,
+  "use_percent": 15.0,
+  "initial_available_bytes": 0,
+  "initial_use_percent": 100,
+  "private_backups": [
+    "/workspace/aivisiory-backups/retired-dev-source-20261105.tar.gz",
+    "/workspace/aivisiory-backups/retired-dev-db-20261105.tar.gz"
+  ],
+  "df_use_percent": 16
+}
