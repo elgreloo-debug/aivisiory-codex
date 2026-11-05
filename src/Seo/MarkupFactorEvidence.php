@@ -8,7 +8,7 @@ namespace AIVisiory\Seo;
  * visibility, user outcomes, third-party availability or legal/security status.
  */
 final class MarkupFactorEvidence {
- public const VERSION='markup-factor-evidence-20261104';
+ public const VERSION='markup-factor-evidence-20261105';
  public const WORKBENCH_SCHEMA_FACTORS=['L01','L02','L03','L04','L05','L06','L07','L08','L09','L10','L11','L12','L13','L14','L15','M01','M02','M03','M04','M05','M06','M07','M10','M16','M18','M19','M20','M21','H13','N04','N05','N06','N12','G30'];
  public static function fromSignals(array $signals):array {
   if(($signals['source']??null)!=='HTML_ONLY')throw new \InvalidArgumentException('HTML_EVIDENCE_REQUIRED');
@@ -227,8 +227,9 @@ final class MarkupFactorEvidence {
    'additionalType property presence only; Google Business Profile category and local ranking were not checked.');
   $hreflangEvidence=self::object($signals,'international_seo_evidence');
   $hreflangCount=$n($hreflangEvidence,'hreflang_count');$hreflangIssues=is_array($hreflangEvidence['issues']??null)?count($hreflangEvidence['issues']):null;
-  $add('N10',$hreflangCount===null||$hreflangIssues===null?'NOT_MEASURED':($hreflangCount===0?'NOT_MEASURED':($hreflangIssues>0?'NEEDS_REVIEW':'OBSERVED')),
-   ['declared_hreflang_links'=>$hreflangCount,'declaration_issues'=>$hreflangIssues],
+  $hreflangOnlyIssues=$hreflangIssues===null?null:count(array_intersect($hreflangEvidence['issues'],['INVALID_HREFLANG_ENTRY','INVALID_LANGUAGE_TAG','INVALID_HREFLANG_URL','DUPLICATE_HREFLANG_LANGUAGE']));
+  $add('N10',$hreflangCount===null||$hreflangOnlyIssues===null?'NOT_MEASURED':($hreflangCount===0?'NOT_MEASURED':($hreflangOnlyIssues>0?'NEEDS_REVIEW':'OBSERVED')),
+   ['declared_hreflang_links'=>$hreflangCount,'declaration_issues'=>$hreflangOnlyIssues],
    'Only this page’s hreflang/canonical declarations; reciprocal links, language content and target responses were not fetched.');
   $htmlLanguage=trim((string)(self::object($signals,'technical')['html_lang']??''));
   $add('N11',!$markupAvailable?'NOT_MEASURED':($htmlLanguage===''?'NEEDS_REVIEW':(preg_match('/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i',$htmlLanguage)?'OBSERVED':'NEEDS_REVIEW')),

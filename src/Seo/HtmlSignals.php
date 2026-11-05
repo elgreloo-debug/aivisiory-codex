@@ -172,7 +172,13 @@ final class HtmlSignals {
   $markup['breadcrumb_markup_count']+=count(array_filter($schema['types'],static fn(string $type):bool=>strcasecmp($type,'BreadcrumbList')===0));
   foreach($xp->query('//a[@href]') as $node){
    $href=strtolower(trim($node->getAttribute('href')));$label=function_exists('mb_strtolower')?mb_strtolower(trim($node->textContent),'UTF-8'):strtolower(trim($node->textContent));
-   if(str_starts_with($href,'mailto:')||str_starts_with($href,'tel:')||preg_match('~(?:^|/)contacts?(?:/|$|[?#])~',$href)||str_contains($label,'contact')||str_contains($label,'контакт'))$markup['contact_link_count']++;
+   if($href===''||$href==='#'||strlen($href)>2048||preg_match('/[\x00-\x20\x7f]/',$href)||str_contains($href,'\\'))continue;
+   $linkParts=parse_url($href);if($linkParts===false||isset($linkParts['user'])||isset($linkParts['pass']))continue;
+   $scheme=$linkParts['scheme']??'';
+   if(in_array($scheme,['mailto','tel'],true)){if(trim($linkParts['path']??'')!=='')$markup['contact_link_count']++;continue;}
+   if($scheme!==''&&!in_array($scheme,['http','https'],true))continue;
+   if(($scheme!==''||str_starts_with($href,'//'))&&empty($linkParts['host']))continue;
+   if(preg_match('~(?:^|/)contacts?(?:/|$|[?#])~',$href)||str_contains($label,'contact')||str_contains($label,'контакт'))$markup['contact_link_count']++;
    if(str_contains($href,'privacy')||str_contains($label,'privacy')||str_contains($label,'конфиденциаль')||str_contains($label,'конфіденц'))$markup['privacy_link_count']++;
    if(str_contains($href,'terms')||str_contains($label,'terms')||str_contains($label,'условия')||str_contains($label,'умови'))$markup['terms_link_count']++;
   }

@@ -1,0 +1,9 @@
+[
+  {
+    "command": [
+      "php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "exit": 0
+  }
+]

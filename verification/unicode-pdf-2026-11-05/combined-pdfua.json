@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "pdfs": 147,
+  "groups": [
+    {
+      "folder": "verification/unicode-pdf-2026-11-05/pdf",
+      "files": 9,
+      "status": "PASS"
+    },
+    {
+      "folder": "verification/unicode-pdf-2026-11-05/service-suite",
+      "files": 117,
+      "status": "PASS"
+    },
+    {
+      "folder": "verification/html-factors-2026-11-05/pdf",
+      "files": 12,
+      "status": "PASS"
+    },
+    {
+      "folder": "verification/html-factors-2026-11-05/commerce-revalidated/pdf",
+      "files": 9,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Machine PDF/UA-1; not full manual visual/semantic certification"
+}

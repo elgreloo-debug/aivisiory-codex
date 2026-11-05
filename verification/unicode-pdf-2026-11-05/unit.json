@@ -1,0 +1,80 @@
+{
+    "status": "PASS",
+    "assertions": 31,
+    "files": [
+        {
+            "file": "supported-en.pdf",
+            "provider": "Local 😀 𝔸 Україна Ж",
+            "missing": [],
+            "locale": "en",
+            "sha256": "f4f8de36ddb1c56453ab25c9fbb3732443e028a9f73d64000d4f42c9de12575d"
+        },
+        {
+            "file": "supported-ru.pdf",
+            "provider": "Local 😀 𝔸 Україна Ж",
+            "missing": [],
+            "locale": "ru",
+            "sha256": "1b38caeb5fe1a922af54a6bc64036f2188d4d1c66edca167725a6e8ce9b03bec"
+        },
+        {
+            "file": "supported-uk.pdf",
+            "provider": "Local 😀 𝔸 Україна Ж",
+            "missing": [],
+            "locale": "uk",
+            "sha256": "98829e03d24c14d3aa9560d4c2e98ec66fcde8f065580d0a65ebacc740d994b4"
+        },
+        {
+            "file": "unsupported-en.pdf",
+            "provider": "Local 🚀 中",
+            "missing": [
+                128640,
+                20013
+            ],
+            "locale": "en",
+            "sha256": "514f19c497843cce6572212e1e14e9e74064d99c3c001cf732ad54bef71af346"
+        },
+        {
+            "file": "unsupported-ru.pdf",
+            "provider": "Local 🚀 中",
+            "missing": [
+                128640,
+                20013
+            ],
+            "locale": "ru",
+            "sha256": "0daf03ecd393cd073dca75ef3bba3b56082a6c76b8722c2aeee0add4247f70a5"
+        },
+        {
+            "file": "unsupported-uk.pdf",
+            "provider": "Local 🚀 中",
+            "missing": [
+                128640,
+                20013
+            ],
+            "locale": "uk",
+            "sha256": "a2587baf948bfaf25dfe35dbaaea58971080738dbe4123687840b5653a889e8f"
+        },
+        {
+            "file": "wrapped-en.pdf",
+            "provider": "Local 😀𝔸",
+            "missing": [],
+            "locale": "en",
+            "sha256": "4c307d8f96efcfaf2ff9996882d81f4239887b73b16198935db79c67813d596b"
+        },
+        {
+            "file": "wrapped-ru.pdf",
+            "provider": "Local 😀𝔸",
+            "missing": [],
+            "locale": "ru",
+            "sha256": "bc72e8bea460af830656b93304ab7def002a0064cfed4f6e5de40ae851ee0d12"
+        },
+        {
+            "file": "wrapped-uk.pdf",
+            "provider": "Local 😀𝔸",
+            "missing": [],
+            "locale": "uk",
+            "sha256": "b5abc95f8c82bd4ae17e94ca3ede9006f646466ea241f94b86a8c581aee85f5f"
+        }
+    ],
+    "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "scope": "Supplementary cmap12 glyphs and honest unsupported-glyph fallback with lossless Unicode extraction; not all-script shaping or full visual certification"
+}

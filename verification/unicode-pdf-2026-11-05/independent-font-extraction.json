@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "supported-en.pdf",
+      "glyphs_and_widths_verified": 71,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    },
+    {
+      "file": "supported-ru.pdf",
+      "glyphs_and_widths_verified": 99,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    },
+    {
+      "file": "supported-uk.pdf",
+      "glyphs_and_widths_verified": 101,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-en.pdf",
+      "glyphs_and_widths_verified": 67,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-ru.pdf",
+      "glyphs_and_widths_verified": 100,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-uk.pdf",
+      "glyphs_and_widths_verified": 103,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-en.pdf",
+      "glyphs_and_widths_verified": 64,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-ru.pdf",
+      "glyphs_and_widths_verified": 96,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-uk.pdf",
+      "glyphs_and_widths_verified": 99,
+      "unicode_provider_retained": true,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Every declared CID checked against bundled font via independent fontTools, supplementary characters and unsupported originals retained in extracted text"
+}

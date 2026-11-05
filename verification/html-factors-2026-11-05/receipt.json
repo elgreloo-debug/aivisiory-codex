@@ -1,0 +1,406 @@
+{
+  "date": "2026-11-05",
+  "status": "PASS",
+  "scope": "21 new bounded HTML observations and34 scoped revalidations, not full factor semantics or provider authenticity",
+  "bounded_factor_ids": [
+    "A22",
+    "B19",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "E03",
+    "E04",
+    "E17",
+    "G09",
+    "G14",
+    "G15",
+    "G16",
+    "G18",
+    "G30",
+    "H02",
+    "H05",
+    "H10",
+    "H13",
+    "H18",
+    "I06",
+    "I07",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M10",
+    "M16",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "N04",
+    "N05",
+    "N06",
+    "N10",
+    "N12"
+  ],
+  "new_bounded_factor_ids": [
+    "A22",
+    "B19",
+    "D06",
+    "G09",
+    "G14",
+    "G15",
+    "G16",
+    "G18",
+    "D07",
+    "H10",
+    "D08",
+    "D09",
+    "E03",
+    "E04",
+    "E17",
+    "H02",
+    "H05",
+    "H18",
+    "I06",
+    "I07",
+    "N10"
+  ],
+  "revalidated_factor_ids": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M10",
+    "M16",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "H13",
+    "N04",
+    "N05",
+    "N06",
+    "N12",
+    "G30"
+  ],
+  "test_paths_by_factor": {
+    "A22": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "B19": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "D06": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "G09": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "G14": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "G15": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "G16": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "G18": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "D07": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "H10": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "D08": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "D09": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "E03": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "E04": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "E17": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "H02": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "H05": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "H18": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "I06": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "I07": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "N10": [
+      "tests/html_factor_oracles_20261105.php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "L01": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L02": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L03": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L04": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L05": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L06": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L07": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L08": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L09": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L10": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L11": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L12": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L13": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L14": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "L15": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M01": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M02": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M03": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M04": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M05": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M06": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M07": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M10": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M16": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M18": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M19": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M20": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "M21": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "H13": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "N04": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "N05": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "N06": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "N12": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "G30": [
+      "tests/commerce_factor_oracles_20261104.php",
+      "tests/commerce_factor_chain_20261104.php"
+    ]
+  },
+  "bounded_gates": {
+    "html21_independent_oracles": "BOUNDED_PASS",
+    "html21_source_recommendation_ui_csv_pdf_reanalysis": "BOUNDED_PASS",
+    "html_persistence_acl": "BOUNDED_PASS",
+    "html_browser_locales": "BOUNDED_PASS",
+    "client_cache_busting": "PASS",
+    "proof_output_no_write_and_frozen_snapshot_guard": "PASS"
+  },
+  "checks": {
+    "html_oracles": 143,
+    "html_chain": 1291,
+    "commerce_oracles": 277,
+    "commerce_chain": 1521,
+    "base58_oracles": 195,
+    "services35_semantic": 748,
+    "mysql": 93,
+    "browser": 771,
+    "cache_smoke": 99,
+    "pdf_text": 366
+  },
+  "sha256": {
+    "src/Seo/FactorEvidence.php": "7da260bfa09acaee7893f6b90ead1511e11a6e89e1458d0aee5d55fe424cc319",
+    "src/Seo/MarkupFactorEvidence.php": "07b18a236f4cdbb99c4bfdd5fef67d03fe0d9c46c86ad25c94044973624c323d",
+    "src/Seo/HtmlSignals.php": "0520621e76a66bf8e641fe0f5369f331894d49d5de1564e70ea7efd158022f8a",
+    "src/Seo/InternationalSeoEvidence.php": "5d4e22eca22aa4bbe0a4879c5f1e4448a8c427846d1e1d017006bc9999fc84a8",
+    "src/Seo/AnswerStructureEvidence.php": "002c9bd30deb025ec231f06af102c33473e7dac4d394e88f60e3081acd224aae",
+    "src/Seo/BrandConsistencyEvidence.php": "3b661b276b58319c79f0c9a1528940556f08c65fae2c6064174faff2feb85933",
+    "src/Seo/TrustProvenanceEvidence.php": "5b2c3430eae269e37cfa22a10749487fa5be785ce2c3005c40134bfbbd760eb4",
+    "src/Seo/FactorPresentation.php": "b7e5eaa7be563b858e21b6abb3430c98b19120b49438dd9bc630b34511ccecd5",
+    "src/ServiceWorkbench/Executor.php": "9b5389b7588b8cb8938ad12b9458aa89b3a8520ae700dff679d8770eed64ce9e",
+    "src/ServiceWorkbench/Text.php": "dade8ade4c9562589b69731ac7510ec9e050f09ec5c0c1d9baf75b3f2f03e173",
+    "src/ServiceWorkbench/Pdf.php": "f07abfaa9948dd0b5add74c8644070e56dad6a16ed73ed1e01ab7d287a848795",
+    "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
+    "public/analysis_workspace.php": "138df0f2eb4c32d20522e9a32c4de964673fb37f23d3f9c284301acb6c48d357",
+    "public/assets/js/service-workbench.js": "9af6fe5a726a11186bfbf6a6381bda62262328eddf758291ca120a18a47b25fe",
+    "config/service_io_contracts_v511.json": "5d2d6ec0b1693ad35e4807696aa072cbfece076dd7be9d946603e381f33fcc36",
+    "config/html_factor_display_20261105.json": "60452f5d48665efdeb45534b0be4e4043fd718de3cec516c358fb58d32eeb713",
+    "tests/fixtures/html_factors_20261105/cases.json": "597a673947167f97fa926aa6ee220989a417986787a9c8095ca96dabe93b92e3",
+    "tests/html_factor_oracles_20261105.php": "e9d3b08207b4d39b6c98ac556700d0cf36f5c3d320a0a29af818fdba2e1ada42",
+    "tests/html_factor_chain_20261105.php": "1dd5e08d3f795231002fc0bb02ea58f34d195641c8150389353dff6cbeff46eb",
+    "tests/commerce_factor_oracles_20261104.php": "d38bd5758bdfb7af8d36b9773b40a0748d4713d856c3f71682e1b219e5024941",
+    "tests/commerce_factor_chain_20261104.php": "cf1bb3a226706c221a0a1d7aac9225604633b0e828f8e6f70587e29df0d1a501",
+    "tests/browser_html_factors_20261105.py": "6418beb67f0c8a868f05f6b7eadcb003043da61497c92083ecf756d80188aec5",
+    "tests/integration/html_factor_persistence_20261105.php": "d467666808f2e94c7b54404f51d6fc8116d7c226c22c91a2bcb85870729eed98",
+    "scripts/verify_html_factors_20261105.py": "a3acf4cdf63f1fedd8fbae34ab7591cdb00796d657346ed3e9f15f3c4c9d28c5",
+    "scripts/verify_proof_output_safety_20261105.py": "181d2717645f6c0927b60655d0b9f7bdb8c3b1a899decee67dbb4abbf424d9cf",
+    "scripts/verify_html_cache_smoke_20261105.py": "85600c52e4e89dda959bcba9627f58c64d6db86993a20ae53b573eba11aef886",
+    "verification/html-factors-2026-11-05/oracles.json": "6a18f396267762bb2944bf6b7f5bdbfe5f6ecce5833695fb6d9cec2adc657943",
+    "verification/html-factors-2026-11-05/chain.json": "53b3ce6d206a154349a8a3b48fd7bc2651744c90c8de27531db198093f1ef94c",
+    "verification/html-factors-2026-11-05/factor-contracts.json": "bb72b3e4050c3cff78d90d22019ac09ef3f1024f0099d716acb762e30570b5ce",
+    "verification/html-factors-2026-11-05/effective-gates.json": "71fcfb68a690c745106ce10be1841ae15b4f4ab892e28ff69bbc51cf19a970cf",
+    "verification/html-factors-2026-11-05/persistence.json": "0b1d1c863b2b5af154efe7e5f7f9e1eaf9a120298bed0066626f200076330775",
+    "verification/html-factors-2026-11-05/browser.json": "19e30bb2093052353be6d53d03b2e2d727b12c0dce292d199efac9504c87a15d",
+    "verification/html-factors-2026-11-05/cache-smoke/browser.json": "380ea573e4e1ec4c1a2f5d3b6a84beac8db88590a52d0015c337dcbd97e7b7f8",
+    "verification/html-factors-2026-11-05/commerce-revalidated/oracles.json": "87e30cad0ef93c313ca5c44fc9747a9a30f03581c334e8ce649acb73c752466e",
+    "verification/html-factors-2026-11-05/commerce-revalidated/chain.json": "cd386f22cdd779f2c2ab5bc0ef4afdd4f6a1687f324bd47de7273c4f5c5e91c1",
+    "verification/html-factors-2026-11-05/proof-output-safety.json": "feb42bac97784742de9f296e8940dafb509b6ec5f806b7ffec1c7885ef4bcd0c",
+    "verification/html-factors-2026-11-05/apache-http.json": "fe6069b99c2a8e4e810978d82ade9b3115653e8653c2d28880ac2a3802765e0c",
+    "verification/html-factors-2026-11-05/runtime-permissions.json": "61ce787f50ac989a00b742c04f331731de9056c7afa89718b9f0c20be18673b0",
+    "verification/html-factors-2026-11-05/pdf/semantic-values.json": "f0e94f4aba239e90a1e8500ede913ced431b6bc6fa7f6a5398bf5a435bec609e",
+    "verification/html-factors-2026-11-05/pdf/pdfua-machine-summary.json": "de43beb68cedbb4cac1d823835424342f43e248879fa410e201555b38fc5ad2f"
+  },
+  "fully_accepted": false
+}

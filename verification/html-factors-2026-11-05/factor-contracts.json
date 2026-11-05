@@ -1,0 +1,496 @@
+{
+  "factors": [
+    {
+      "factor_id": "A22",
+      "name": "Hreflang",
+      "bounded_meaning": "Hreflang declarations. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "hreflang_entries": 3,
+          "declaration_issues": []
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "B19",
+      "name": "FAQ Content",
+      "bounded_meaning": "Question/nearby-answer structure. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "NEEDS_REVIEW",
+        "evidence": {
+          "question_form_headings": 3,
+          "question_headings": 3,
+          "nearby_answer_candidates": 2,
+          "missing_nearby_answer_candidates": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "D06",
+      "name": "Company information",
+      "bounded_meaning": "Organization-type declarations. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "organization_type_declared": true,
+          "declared_types": [
+            "Organization"
+          ]
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "G09",
+      "name": "Entity Clarity",
+      "bounded_meaning": "Names of declared JSON-LD entities. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "declared_typed_entities": 1,
+          "declared_named_entities": 1,
+          "declared_unnamed_entities": 0,
+          "jsonld_valid_blocks": 1,
+          "declared_types": [
+            "Organization"
+          ]
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "G14",
+      "name": "Content Structure",
+      "bounded_meaning": "Repeated and empty headings. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "NEEDS_REVIEW",
+        "evidence": {
+          "duplicate_heading_texts": 1,
+          "empty_headings": 0,
+          "question_form_headings": 3
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "G15",
+      "name": "Brand Consistency",
+      "bounded_meaning": "Literal brand-label comparison. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "NEEDS_REVIEW",
+        "evidence": {
+          "brand_reference_supplied": true,
+          "checked_title_declarations": 3,
+          "matching_title_declarations": 2,
+          "nonmatching_title_fields": [
+            "twitter_title"
+          ],
+          "brand_reference": "North"
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "G16",
+      "name": "Citation Potential",
+      "bounded_meaning": "Reference markup. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "citation_markup_count": 2,
+          "explicit_reference_links": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "G18",
+      "name": "Information Freshness",
+      "bounded_meaning": "Date declarations. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "publication_date_declarations": 1,
+          "modification_date_declarations": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "D07",
+      "name": "Contact information",
+      "bounded_meaning": "Contact link candidates. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "contact_link_candidates": 3
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "H10",
+      "name": "Contact Accessibility",
+      "bounded_meaning": "Contact link candidates. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "contact_link_candidates": 3
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "D08",
+      "name": "Privacy Policy",
+      "bounded_meaning": "Privacy-policy link candidates. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "privacy_link_count": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "D09",
+      "name": "Terms of Service",
+      "bounded_meaning": "Terms link candidates. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "terms_link_count": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "E03",
+      "name": "Breadcrumbs",
+      "bounded_meaning": "Breadcrumb markup candidates. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "breadcrumb_markup_candidates": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "E04",
+      "name": "Navigation hierarchy",
+      "bounded_meaning": "Navigation elements. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "navigation_elements": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "E17",
+      "name": "Pagination links",
+      "bounded_meaning": "Previous/next declarations. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "rel_prev_count": 1,
+          "rel_next_count": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "H02",
+      "name": "CTA Visibility",
+      "bounded_meaning": "CTA label candidates. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "cta_label_candidates": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "H05",
+      "name": "Form Friction",
+      "bounded_meaning": "Form/control counts. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "form_count": 1,
+          "visible_control_count": 3,
+          "required_control_count": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "H18",
+      "name": "Lead Generation",
+      "bounded_meaning": "Form declarations. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "form_count": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "I06",
+      "name": "Form usability",
+      "bounded_meaning": "Static form labels. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "form_count": 1,
+          "form_control_count": 3,
+          "unlabelled_form_controls": 0
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "I07",
+      "name": "Search and filters",
+      "bounded_meaning": "Search/filter control candidates. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "search_control_candidates": 1,
+          "filter_control_candidates": 1
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    },
+    {
+      "factor_id": "N10",
+      "name": "Hreflang",
+      "bounded_meaning": "Hreflang declaration findings. Only supplied static HTML hints. Real identity, legal/factual accuracy, freshness, rendered visibility and usability, search/AI eligibility and outcomes are not verified.",
+      "source": "Parsed supplied HTML; optional literal brand target; no external verification",
+      "expected": {
+        "status": "OBSERVED",
+        "evidence": {
+          "declared_hreflang_links": 3,
+          "declaration_issues": 0
+        }
+      },
+      "positive_and_empty_counterexample_fixture": "tests/fixtures/html_factors_20261105/cases.json",
+      "oracles": "tests/html_factor_oracles_20261105.php",
+      "chain": "tests/html_factor_chain_20261105.php",
+      "status": "BOUNDED_PROVEN_NOT_FULLY_ACCEPTED",
+      "remaining": [
+        "Full semantic factor definition and applicability",
+        "All branches and limits",
+        "Full manual UI/PDF/screen-reader review",
+        "Real source accuracy where required"
+      ]
+    }
+  ]
+}

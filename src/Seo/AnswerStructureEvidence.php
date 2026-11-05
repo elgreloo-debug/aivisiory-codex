@@ -5,7 +5,7 @@ namespace AIVisiory\Seo;
 final class AnswerStructureEvidence {
  public static function inspect(\DOMXPath $xp):array {
   $questions=0;$answered=0;$unanswered=0;$samples=[];
-  foreach($xp->query('//main//*[self::h2 or self::h3 or self::h4] | //body//*[self::h2 or self::h3 or self::h4][not(ancestor::main)]') as $heading){
+  foreach($xp->query('//main//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6] | //body//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6][not(ancestor::main)]') as $heading){
    $label=trim(preg_replace('/\s+/u',' ',$heading->textContent)??'');
    if($label===''||strlen($label)>300||!preg_match('/[?？]$/u',$label))continue;
    $questions++;

@@ -1,0 +1,70 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 9,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "supported-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 48,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "supported-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 53,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "supported-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 51,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 51,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 56,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 54,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-en.pdf",
+      "pages": 3,
+      "marked_text_spans": 121,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-ru.pdf",
+      "pages": 3,
+      "marked_text_spans": 126,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-uk.pdf",
+      "pages": 3,
+      "marked_text_spans": 124,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    }
+  ]
+}

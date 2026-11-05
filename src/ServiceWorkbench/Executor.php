@@ -5,7 +5,7 @@ require_once __DIR__.'/NativeImport.php';require_once __DIR__.'/../Seo/MetadataF
 require_once __DIR__.'/Catalog.php';require_once __DIR__.'/MetricContract.php';require_once __DIR__.'/RecommendationPolicy.php';require_once __DIR__.'/ReportComparison.php';require_once __DIR__.'/BillingPolicy.php';require_once __DIR__.'/../Services/LocalOperationalProcessors.php';require_once __DIR__.'/Analyses.php';require_once __DIR__.'/../Services/LocalPageBundle.php';require_once __DIR__.'/../PageSet/PageSetReport.php';
 /** Full registry dispatch of bounded supplied-data processing. Capability gaps never become fabricated success. */
 final class Executor {
- public const VERSION='service-workbench-20261104-schema';
+ public const VERSION='service-workbench-20261105-html';
  public static function run(string $service,array $data,int $project,string $lang='en',array $context=[]):array {
   $data=NativeImport::normalize($service,$data);$definition=Catalog::get($service);if($project<1)throw new \InvalidArgumentException('INVALID_PROJECT');Input::clean($data);if(strlen(json_encode($data,JSON_THROW_ON_ERROR))>1048576)throw new \InvalidArgumentException('INPUT_TOO_LARGE');$inputOrigin=$data['_input_origin']??null;if($inputOrigin!==null&&!in_array($inputOrigin,['USER_IMPORTED'],true))throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');unset($data['_input_origin']);$analyzedAt=gmdate('Y-m-d\TH:i:s\Z');$now=$analyzedAt;$source=$inputOrigin==='USER_IMPORTED'?'USER_IMPORTED':'USER_SUPPLIED_DATA';$metrics=[];$recommendations=[];$checks=[];$status='PARTIAL';$detail=[];
   if($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}
@@ -16,8 +16,10 @@ final class Executor {
    $checks=array_values(array_filter($all,static fn($c)=>in_array($c['code'],$codes,true)));$recommendations=array_values(array_filter($bundle['recommendations'],static fn($r)=>in_array($r['evidence']['rule'],$codes,true)));$metrics=['checks'=>count($checks),'issues'=>count($recommendations)];$detail=['diagnostics'=>array_replace($bundle['diagnostics'],['checks'=>$checks]),'limits'=>$bundle['limits']];
    $metadataIds=match($service){'metadata'=>['B01','B02'],'content','page_seo','fix_verification'=>['B01','B02','B03','B04'],'geo_readiness'=>['B03','B04'],default=>[]};
    $schemaIds=$service==='schema'?\AIVisiory\Seo\MarkupFactorEvidence::WORKBENCH_SCHEMA_FACTORS:[];
-   if($metadataIds||$schemaIds){
-    $signals=\AIVisiory\Seo\HtmlSignals::inspect($data['html'],$url);$observations=\AIVisiory\Seo\FactorEvidence::fromSignals($signals);
+   $htmlIds=$service==='page_seo'?\AIVisiory\Seo\FactorEvidence::WORKBENCH_PAGE_FACTORS:[];
+   if($metadataIds||$schemaIds||$htmlIds){
+    $brandReference=$service==='page_seo'&&isset($data['brand_reference'])?Input::text($data['brand_reference'],200):null;
+    $signals=\AIVisiory\Seo\HtmlSignals::inspect($data['html'],$url,$brandReference);$observations=\AIVisiory\Seo\FactorEvidence::fromSignals($signals);
     $registry=\AIVisiory\Seo\CanonicalFactorCatalog::load(dirname(__DIR__,2).'/config/factors.json');$canonical=\AIVisiory\Seo\CanonicalFactorCatalog::report($registry,$observations);
     $detail['metadata_factor_observations']=array_intersect_key($canonical['factors'],array_flip($metadataIds));$detail['metadata_factor_version']=\AIVisiory\Seo\OnPageMetadata::VERSION;$detail['metadata_input_sha256']=hash('sha256',$data['html']);
     foreach($detail['metadata_factor_observations'] as $factor)$checks[]=['presentation_key'=>\AIVisiory\Seo\MetadataFactorPresentation::key($factor['factor_id'],$factor['status'],$factor['evidence']),'code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
@@ -26,6 +28,13 @@ final class Executor {
      $detail['schema_factor_version']=\AIVisiory\Seo\MarkupFactorEvidence::VERSION;
      $detail['schema_input_sha256']=hash('sha256',$data['html']);
      foreach($detail['schema_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation_type'=>$factor['recommendation']['type'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
+    }
+    if($htmlIds){
+     $detail['html_factor_observations']=array_intersect_key($canonical['factors'],array_flip($htmlIds));
+     $detail['html_factor_version']=\AIVisiory\Seo\FactorEvidence::VERSION;
+     $detail['html_brand_reference']=$brandReference;
+     $detail['html_factor_input_sha256']=hash('sha256',json_encode(['html'=>$data['html'],'brand_reference'=>$brandReference,'url'=>$url],JSON_THROW_ON_ERROR));
+     foreach($detail['html_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation_type'=>$factor['recommendation']['type'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
     }
     $metrics['checks']=count($checks);
    }

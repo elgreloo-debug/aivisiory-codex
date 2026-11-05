@@ -1,0 +1,9 @@
+[
+  {
+    "command": [
+      "php",
+      "tests/factor_oracles_20261103.php"
+    ],
+    "exit": 0
+  }
+]

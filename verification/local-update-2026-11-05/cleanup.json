@@ -1,0 +1,103 @@
+{
+  "deleted": [
+    {
+      "path": ".local/test-tools/verapdf-installer.zip",
+      "bytes": 32971125,
+      "sha256": "b512bf24945503a33fc10738ecffc1f2dccaaf8593a448e94ee9ac86a9559a59",
+      "reason": "Completed installer/download or one-off authoring/diagnostic helper"
+    },
+    {
+      "path": ".local/test-tools/verapdf-installer/installer.jar",
+      "bytes": 33217113,
+      "sha256": "fcba8d703b82295a87c18738b3e035c66e3309b42c9e9c361557be7c76b4a163",
+      "reason": "Completed installer/download or one-off authoring/diagnostic helper"
+    },
+    {
+      "path": ".local/add_html_binding_20261105.py",
+      "bytes": 10242,
+      "sha256": "a5c7ca71e8cc3606fc85ef6fa73ec591905923b5780c3e02dad7fd2c191c84c0",
+      "reason": "Completed installer/download or one-off authoring/diagnostic helper"
+    },
+    {
+      "path": ".local/make_html_followup_tests.py",
+      "bytes": 1948,
+      "sha256": "27a700516cc13d26535ea48131afef8712a783a59f9de4e424a27f863b403d96",
+      "reason": "Completed installer/download or one-off authoring/diagnostic helper"
+    },
+    {
+      "path": ".local/diagnose_schema_repeat.php",
+      "bytes": 720,
+      "sha256": "5b1386a093b4cbf8da64864aa3f08db517ee4707e345cd92a8a036b3784f68a2",
+      "reason": "Completed installer/download or one-off authoring/diagnostic helper"
+    },
+    {
+      "path": ".local/safe_proof_outputs_20261105.py",
+      "bytes": 2009,
+      "sha256": "5064baf0902b1f6bdc55a0472206a791c723aab7506e68d0266276e6f750bb4f",
+      "reason": "Completed installer/download or one-off authoring/diagnostic helper"
+    },
+    {
+      "path": "/tmp/make_html_factor_fixture.py",
+      "bytes": 3546,
+      "sha256": "7ea3e8fe0d83f62663af1185cb7eb9816f44fe3b93a0e27efa37078e4debdf3f",
+      "reason": "Completed installer/download or one-off authoring/diagnostic helper"
+    },
+    {
+      "path": ".local/pdf-visual-20261105/supported-ru.png",
+      "bytes": 226274,
+      "sha256": "5a150d4dcbf0d87944bb4654981bceb01c3ab4ebf23370d26319edc56c536a4f",
+      "reason": "Temporary visual render, identical retained proof"
+    },
+    {
+      "path": ".local/pdf-visual-20261105/unsupported-notice-ru.png",
+      "bytes": 85653,
+      "sha256": "08b62d4239a3f937a05ab6d0c8c3e41b0bc1d7cc6747fa89aec8ab022d9a10b3",
+      "reason": "Temporary visual render, identical retained proof"
+    },
+    {
+      "path": "verification/html-factors-2026-11-05/uploads/full.json",
+      "bytes": 1891,
+      "sha256": "74b2f3a440d1fc2186c064d13e358ec3ea5abb0f038ab4d1b7499cd2ef4a32fc",
+      "reason": "Completed synthetic upload duplicate; canonical input retained"
+    },
+    {
+      "path": "verification/html-factors-2026-11-05/uploads/repaired.json",
+      "bytes": 1945,
+      "sha256": "38ae76f46f2badb22f6aafce7916e80b89637990e1e0b30f3c4f322f2d2855da",
+      "reason": "Completed synthetic upload duplicate; canonical input retained"
+    },
+    {
+      "path": "verification/html-factors-2026-11-05/uploads/unsafe_links.json",
+      "bytes": 1936,
+      "sha256": "757b07e8bc05ea0c88e0828b017e312efe51ec8221458d444142c28a7a9e0937",
+      "reason": "Completed synthetic upload duplicate; canonical input retained"
+    },
+    {
+      "path": "verification/html-factors-2026-11-05/uploads/no_brand.json",
+      "bytes": 1863,
+      "sha256": "ceed40930e449036d214b4372ce9a44ade46fa516607d43337a697d07ab374b2",
+      "reason": "Completed synthetic upload duplicate; canonical input retained"
+    },
+    {
+      "path": "verification/html-factors-2026-11-05/fixture-ids.json",
+      "bytes": 89,
+      "sha256": "f81d751fb4c4a7349b4b36c6aa7b352e5897f072ade330a1464ccbc3cc76f41b",
+      "reason": "Expired synthetic fixture identifiers after successful cleanup"
+    },
+    {
+      "path": "verification/html-factors-2026-11-05/cache-smoke/uploads/full.json",
+      "bytes": 1891,
+      "sha256": "74b2f3a440d1fc2186c064d13e358ec3ea5abb0f038ab4d1b7499cd2ef4a32fc",
+      "reason": "Completed synthetic upload duplicate; canonical input retained"
+    },
+    {
+      "path": "verification/html-factors-2026-11-05/cache-smoke/fixture-ids.json",
+      "bytes": 89,
+      "sha256": "ab300180ac4ed2d4d97d83ee41427690d2d534e64fcb29731030d809813f4c48",
+      "reason": "Expired synthetic fixture identifiers after successful cleanup"
+    }
+  ],
+  "canonical_proofs": "preserved",
+  "private_settings": "preserved",
+  "current_pdf_validator_cache": "retained for reuse"
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "http": [
+    {
+      "path": "/aivisiory/en/",
+      "status": 200
+    },
+    {
+      "path": "/aivisiory/ru/",
+      "status": 200
+    },
+    {
+      "path": "/aivisiory/ua/",
+      "status": 200
+    },
+    {
+      "path": "/aivisiory/assets/js/service-workbench.js",
+      "status": 200
+    },
+    {
+      "path": "/aivisiory/.local/audit-2026-11-03.env",
+      "status": 403
+    },
+    {
+      "path": "/aivisiory/.git/HEAD",
+      "status": 403
+    },
+    {
+      "path": "/aivisiory/config/html_factor_display_20261105.json",
+      "status": 403
+    },
+    {
+      "path": "/aivisiory/src/ServiceWorkbench/PdfUnicodeFont.php",
+      "status": 403
+    }
+  ],
+  "web_db": "PASS"
+}

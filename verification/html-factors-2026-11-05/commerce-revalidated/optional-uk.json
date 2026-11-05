@@ -1,0 +1,3654 @@
+{
+    "id": 123,
+    "created_at": "2026-11-04 12:00:00",
+    "result": {
+        "version": "service-workbench-20261105-html",
+        "service": "schema",
+        "parent_service": "schema",
+        "project_id": 71,
+        "url": null,
+        "scope": "SELECTED_SUPPLIED_PAGE",
+        "source": "USER_SUPPLIED_HTML",
+        "input_provenance": {
+            "origin": "USER_SUPPLIED_HTML",
+            "independently_verified": false,
+            "fixture_is_demo": false
+        },
+        "status": "PARTIAL",
+        "observed_at": "2026-11-05T07:56:37Z",
+        "analyzed_at": "2026-11-05T07:56:37Z",
+        "metric_provenance": {
+            "checks": {
+                "sample_scope": {
+                    "url": [
+                        "https:\/\/example.org\/product"
+                    ]
+                },
+                "value": 49,
+                "unit": "count",
+                "currency": null,
+                "source": "USER_SUPPLIED_HTML",
+                "period": {
+                    "start": "2026-11-05T07:56:37Z",
+                    "end": "2026-11-05T07:56:37Z",
+                    "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                },
+                "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                "analyzed_at": "2026-11-05T07:56:37Z"
+            },
+            "issues": {
+                "sample_scope": {
+                    "url": [
+                        "https:\/\/example.org\/product"
+                    ]
+                },
+                "value": 3,
+                "unit": "count",
+                "currency": null,
+                "source": "USER_SUPPLIED_HTML",
+                "period": {
+                    "start": "2026-11-05T07:56:37Z",
+                    "end": "2026-11-05T07:56:37Z",
+                    "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                },
+                "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                "analyzed_at": "2026-11-05T07:56:37Z"
+            }
+        },
+        "metrics": {
+            "checks": 49,
+            "issues": 3
+        },
+        "checks": [
+            {
+                "code": "SCHEMA_SYNTAX",
+                "factors": [
+                    "A24",
+                    "L15"
+                ],
+                "status": "PASS",
+                "evidence": {
+                    "blocks": 1,
+                    "invalid_blocks": 0,
+                    "invalid_type_values": 0,
+                    "bounded_limit_reached": false
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_ORGANIZATION",
+                "factors": [
+                    "L01"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "Organization",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_LOCALBUSINESS",
+                "factors": [
+                    "L02"
+                ],
+                "status": "ISSUE",
+                "evidence": {
+                    "type": "LocalBusiness",
+                    "nodes": 1,
+                    "missing_advisory_fields": "name, address",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_PRODUCT",
+                "factors": [
+                    "L03"
+                ],
+                "status": "ISSUE",
+                "evidence": {
+                    "type": "Product",
+                    "nodes": 1,
+                    "missing_advisory_fields": "name, image",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_OFFER",
+                "factors": [
+                    "L04"
+                ],
+                "status": "ISSUE",
+                "evidence": {
+                    "type": "Offer",
+                    "nodes": 1,
+                    "missing_advisory_fields": "price, priceCurrency",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_AGGREGATERATING",
+                "factors": [
+                    "L05"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "AggregateRating",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_BREADCRUMBLIST",
+                "factors": [
+                    "L06"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "BreadcrumbList",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_ARTICLE",
+                "factors": [
+                    "L07"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "Article",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_BLOGPOSTING",
+                "factors": [
+                    "L08"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "BlogPosting",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_VIDEOOBJECT",
+                "factors": [
+                    "L09"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "VideoObject",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_RECIPE",
+                "factors": [
+                    "L10"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "Recipe",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_EVENT",
+                "factors": [
+                    "L11"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "Event",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_JOBPOSTING",
+                "factors": [
+                    "L12"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "JobPosting",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_SOFTWAREAPPLICATION",
+                "factors": [
+                    "L13"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "SoftwareApplication",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "SCHEMA_FAQPAGE",
+                "factors": [
+                    "L14"
+                ],
+                "status": "NOT_APPLICABLE",
+                "evidence": {
+                    "type": "FAQPage",
+                    "nodes": 0,
+                    "missing_advisory_fields": "",
+                    "invalid_values": 0,
+                    "scope": "local_advisory_profile_not_google_eligibility"
+                },
+                "severity": "medium",
+                "source": "USER_SUPPLIED_HTML"
+            },
+            {
+                "code": "G30",
+                "status": "OBSERVED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "jsonld_blocks": 1,
+                    "typed_entities": 4,
+                    "structural_issue_count": 0
+                },
+                "limitation": "Local JSON-LD structure signals only; semantic validity, factual accuracy and search or AI eligibility are not established.",
+                "recommendation_type": "VERIFY_CONTEXT",
+                "recommendation": "Check whether the observed signal is sufficient for: Structured Information Quality.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "H13",
+                "status": "NEEDS_REVIEW",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "product_name_declarations": 0,
+                    "product_description_declarations": 0,
+                    "product_image_declarations": 0,
+                    "product_specification_property_declarations": 0
+                },
+                "limitation": "Declared product fields only; visible accuracy, completeness, variants, availability and user comprehension were not verified.",
+                "recommendation_type": "EVIDENCE_BASED_REVIEW",
+                "recommendation": "Review whether the Product declaration can include accurate name, description and image properties that match visible page content.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L01",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: Organization.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L02",
+                "status": "OBSERVED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [
+                        "LocalBusiness"
+                    ],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "VERIFY_CONTEXT",
+                "recommendation": "Check whether the observed signal is sufficient for: LocalBusiness.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L03",
+                "status": "OBSERVED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [
+                        "Product"
+                    ],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "VERIFY_CONTEXT",
+                "recommendation": "Check whether the observed signal is sufficient for: Product.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L04",
+                "status": "OBSERVED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [
+                        "Offer"
+                    ],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "VERIFY_CONTEXT",
+                "recommendation": "Check whether the observed signal is sufficient for: Offer.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L05",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: AggregateRating.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L06",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: BreadcrumbList.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L07",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: Article.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L08",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: BlogPosting.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L09",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: VideoObject.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L10",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: Recipe.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L11",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: Event.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L12",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: JobPosting.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L13",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: SoftwareApplication.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L14",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "declared_schema_types": [],
+                    "jsonld_blocks": 1
+                },
+                "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: FAQPage, где применимо.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "L15",
+                "status": "OBSERVED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "other_declared_types": [
+                        "ProductGroup"
+                    ],
+                    "other_type_count": 1
+                },
+                "limitation": "Other declared types only; whether any type is appropriate or complete for this page is not assessed.",
+                "recommendation_type": "VERIFY_CONTEXT",
+                "recommendation": "Check whether the observed signal is sufficient for: Другие подходящие типы Schema.org.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M01",
+                "status": "NEEDS_REVIEW",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "product_name_declarations": 0
+                },
+                "limitation": "Product JSON-LD declaration only; product-page suitability, visible content and merchant feed consistency were not checked.",
+                "recommendation_type": "EVIDENCE_BASED_REVIEW",
+                "recommendation": "Add a meaningful name to each relevant Product declaration, then compare it with the visible product title.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M02",
+                "status": "NEEDS_REVIEW",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "product_description_declarations": 0
+                },
+                "limitation": "Product description property presence only; uniqueness, factual accuracy, usefulness and page visibility were not verified.",
+                "recommendation_type": "EVIDENCE_BASED_REVIEW",
+                "recommendation": "Add a useful description to each relevant Product declaration and verify it matches visible product content.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M03",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "product_specification_property_declarations": 0
+                },
+                "limitation": "Identifier\/specification property candidates only; specification completeness and compatibility truth were not assessed.",
+                "recommendation_type": "REVIEW_APPLICABILITY",
+                "recommendation": "Confirm whether this product type has useful identifiers or specifications to publish; only add values supported by the catalog.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M04",
+                "status": "NEEDS_REVIEW",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "offer_entities": 1,
+                    "availability_declarations": 0
+                },
+                "limitation": "Availability property presence only; live stock, fulfillment and Merchant Center consistency were not verified.",
+                "recommendation_type": "EVIDENCE_BASED_REVIEW",
+                "recommendation": "Declare availability for each relevant Offer only when it reflects the actual inventory source; verify freshness separately.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M05",
+                "status": "NEEDS_REVIEW",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "offer_entities": 1,
+                    "price_declarations": 0,
+                    "currency_declarations": 0
+                },
+                "limitation": "Offer price\/currency declarations only; visible price agreement, currency conversion, taxes and checkout totals were not checked.",
+                "recommendation_type": "EVIDENCE_BASED_REVIEW",
+                "recommendation": "Review Offer price and priceCurrency declarations against the visible market price and checkout totals.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M06",
+                "status": "NEEDS_REVIEW",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_image_property_declarations": 0,
+                    "page_images": 0
+                },
+                "limitation": "Product image declaration and page image counts only; image quality, relevance, accessibility and fetching were not assessed.",
+                "recommendation_type": "MANUAL_REVIEW",
+                "recommendation": "Review the observed evidence for: Product images. Verify relevance and correct confirmed issues.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M07",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "review_or_rating_declarations": 0
+                },
+                "limitation": "Review markup declaration only; review authenticity, policy compliance and customer sentiment were not verified.",
+                "recommendation_type": "REVIEW_APPLICABILITY",
+                "recommendation": "No review markup was observed. Confirm whether genuine, policy-compliant review data exists before considering a declaration.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M10",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "product_group_entities": 1,
+                    "product_variant_property_declarations": 0
+                },
+                "limitation": "Variant property presence only; catalog variant relationships and canonical URL behavior were not checked.",
+                "recommendation_type": "REVIEW_APPLICABILITY",
+                "recommendation": "No variant relationship was observed. Confirm that this catalog has variants before adding variant markup.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M16",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "offer_entities": 1,
+                    "return_or_warranty_property_declarations": 0
+                },
+                "limitation": "Return\/warranty markup candidates only; policy text, legal validity and actual fulfillment were not reviewed.",
+                "recommendation_type": "REVIEW_APPLICABILITY",
+                "recommendation": "No return or warranty declaration was observed. Confirm the published policy and whether offer markup applies before adding it.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M18",
+                "status": "NEEDS_REVIEW",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "offer_entities": 1,
+                    "availability_declarations": 0
+                },
+                "limitation": "Availability property presence only; inventory freshness and live stock correctness require a connected source.",
+                "recommendation_type": "EVIDENCE_BASED_REVIEW",
+                "recommendation": "Review missing Offer availability declarations against the authoritative inventory source.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M19",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "compatibility_property_declarations": 0
+                },
+                "limitation": "Compatibility-related property presence only; fitment accuracy and supported vehicle\/product coverage were not validated.",
+                "recommendation_type": "REVIEW_APPLICABILITY",
+                "recommendation": "No compatibility declaration was observed. Confirm whether verified fitment data applies to these products.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M20",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "navigation_elements": 0,
+                    "breadcrumb_markup_candidates": 0,
+                    "product_schema_entities": 1
+                },
+                "limitation": "Page navigation and breadcrumb declarations only; complete catalog hierarchy and category coverage were not crawled.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: Catalog navigation.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "M21",
+                "status": "OBSERVED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "product_entities": 1,
+                    "offers_property_declarations": 0,
+                    "offer_entities": 1
+                },
+                "limitation": "Product\/Offer markup hints only; transactional intent, visible purchase controls and actual checkout were not tested.",
+                "recommendation_type": "VERIFY_CONTEXT",
+                "recommendation": "Check whether the observed signal is sufficient for: Transactional intent.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "N04",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "business_entities": 1,
+                    "address_property_declarations": 0
+                },
+                "limitation": "Address property presence only; real-world location, consistency, privacy and service-area validity were not verified.",
+                "recommendation_type": "REVIEW_APPLICABILITY",
+                "recommendation": "No address declaration was observed. Confirm whether a verified business address should be published for this entity.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "N05",
+                "status": "NEEDS_REVIEW",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "local_business_entities": 1,
+                    "opening_hours_property_declarations": 0
+                },
+                "limitation": "Declared business hours only; timezone, holiday schedules and actual opening status were not checked.",
+                "recommendation_type": "EVIDENCE_BASED_REVIEW",
+                "recommendation": "Add accurate opening hours to relevant LocalBusiness declarations, including the correct timezone and holiday handling.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "N06",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "local_business_entities": 1,
+                    "category_property_declarations": 0
+                },
+                "limitation": "additionalType property presence only; Google Business Profile category and local ranking were not checked.",
+                "recommendation_type": "COLLECT_EVIDENCE",
+                "recommendation": "Collect and validate a reliable source for: Business categories.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            },
+            {
+                "code": "N12",
+                "status": "NOT_MEASURED",
+                "severity": "low",
+                "source": "HTML_ONLY",
+                "evidence": {
+                    "offer_entities": 1,
+                    "offer_currency_property_declarations": 0
+                },
+                "limitation": "Currency property presence only; market-specific currency suitability and localized prices were not verified.",
+                "recommendation_type": "REVIEW_APPLICABILITY",
+                "recommendation": "No price currency declaration was observed. Confirm whether a currency applies to this offer and use the currency shown to customers.",
+                "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION"
+            }
+        ],
+        "recommendations": [
+            {
+                "recommendation_id": "9e6a9839ce2c2b44266b7bcceaa56dd5",
+                "project_id": 71,
+                "url": "https:\/\/example.org\/product",
+                "service": "schema",
+                "category": "STRUCTURED_DATA",
+                "factor": [
+                    "L04"
+                ],
+                "problem": "Структуровані дані: OFFER",
+                "evidence": {
+                    "rule": "SCHEMA_OFFER",
+                    "observations": {
+                        "type": "Offer",
+                        "nodes": 1,
+                        "missing_advisory_fields": "price, priceCurrency",
+                        "invalid_values": 0,
+                        "scope": "local_advisory_profile_not_google_eligibility"
+                    },
+                    "observed_at": "2026-11-05T07:56:37+00:00",
+                    "type": "SUPPLIED_MARKUP_OBSERVATION"
+                },
+                "data_source": "USER_SUPPLIED_HTML",
+                "severity": "medium",
+                "priority": "P1",
+                "business_impact": {
+                    "traffic": null,
+                    "conversion": null,
+                    "revenue": null,
+                    "status": "NOT_ESTIMATED"
+                },
+                "recommended_fix": "Виправте JSON-LD або перевірте відсутні поля за видимим вмістом; не вигадуйте оцінки та бізнес-дані.",
+                "implementation_steps": [
+                    "Знайдіть зазначені елементи в шаблоні сторінки.",
+                    "Внесіть виправлення в тестовій копії, зберігши робочі функції.",
+                    "Повторіть аналіз оновленого HTML і перевірте сторінку в браузері."
+                ],
+                "suggested_code_or_content": null,
+                "estimated_effort": {
+                    "level": "REQUIRES_REVIEW",
+                    "cost": null
+                },
+                "expected_outcome": {
+                    "type": "QUALITATIVE_NOT_GUARANTEED",
+                    "text": "Виправлення стосується зазначеного стану HTML\/HTTP. Вплив на трафік, конверсії та AI-відповіді не виміряно й не гарантується.",
+                    "measured_uplift": null
+                },
+                "confidence": {
+                    "level": "MARKUP_OBSERVATION_ONLY",
+                    "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                },
+                "verification_method": "Повторіть аналіз оновленого HTML і перевірте сторінку в браузері.",
+                "current_status": "OPEN",
+                "created_at": "2026-11-05T07:56:37+00:00",
+                "updated_at": "2026-11-05T07:56:37+00:00",
+                "analysis_version": "diagnostic-report-20261103-metadata",
+                "priority_inputs": {
+                    "severity": "medium",
+                    "seo_impact": null,
+                    "traffic_impact": null,
+                    "conversion_impact": null,
+                    "revenue_impact": null,
+                    "ai_visibility_opportunity": null,
+                    "effort": "REQUIRES_REVIEW",
+                    "confidence": "MARKUP_ONLY",
+                    "data_quality": "USER_SUPPLIED",
+                    "dependencies": {
+                        "status": "NOT_ASSESSED",
+                        "items": []
+                    },
+                    "estimated_cost": null,
+                    "dependencies_status": "NOT_ASSESSED",
+                    "estimated_cost_status": "NOT_ASSESSED"
+                },
+                "confidence_status": "OBSERVATION_ONLY_NOT_INDEPENDENTLY_VERIFIED",
+                "evidence_source": {
+                    "source": "USER_SUPPLIED_HTML",
+                    "observed_at": "2026-11-05T07:56:37+00:00",
+                    "scope": "DIAGNOSTIC_CHECK"
+                },
+                "cost_basis": {
+                    "status": "UNKNOWN_NOT_ZERO",
+                    "currency": null,
+                    "amount": null,
+                    "source": null
+                },
+                "recommendation_contract_version": "recommendation-contract-v505-static",
+                "group": "LONG_TERM_IMPROVEMENTS"
+            },
+            {
+                "recommendation_id": "a4be4e89a0ebcce9c3d9d965448f22ab",
+                "project_id": 71,
+                "url": "https:\/\/example.org\/product",
+                "service": "schema",
+                "category": "STRUCTURED_DATA",
+                "factor": [
+                    "L03"
+                ],
+                "problem": "Структуровані дані: PRODUCT",
+                "evidence": {
+                    "rule": "SCHEMA_PRODUCT",
+                    "observations": {
+                        "type": "Product",
+                        "nodes": 1,
+                        "missing_advisory_fields": "name, image",
+                        "invalid_values": 0,
+                        "scope": "local_advisory_profile_not_google_eligibility"
+                    },
+                    "observed_at": "2026-11-05T07:56:37+00:00",
+                    "type": "SUPPLIED_MARKUP_OBSERVATION"
+                },
+                "data_source": "USER_SUPPLIED_HTML",
+                "severity": "medium",
+                "priority": "P1",
+                "business_impact": {
+                    "traffic": null,
+                    "conversion": null,
+                    "revenue": null,
+                    "status": "NOT_ESTIMATED"
+                },
+                "recommended_fix": "Виправте JSON-LD або перевірте відсутні поля за видимим вмістом; не вигадуйте оцінки та бізнес-дані.",
+                "implementation_steps": [
+                    "Знайдіть зазначені елементи в шаблоні сторінки.",
+                    "Внесіть виправлення в тестовій копії, зберігши робочі функції.",
+                    "Повторіть аналіз оновленого HTML і перевірте сторінку в браузері."
+                ],
+                "suggested_code_or_content": null,
+                "estimated_effort": {
+                    "level": "REQUIRES_REVIEW",
+                    "cost": null
+                },
+                "expected_outcome": {
+                    "type": "QUALITATIVE_NOT_GUARANTEED",
+                    "text": "Виправлення стосується зазначеного стану HTML\/HTTP. Вплив на трафік, конверсії та AI-відповіді не виміряно й не гарантується.",
+                    "measured_uplift": null
+                },
+                "confidence": {
+                    "level": "MARKUP_OBSERVATION_ONLY",
+                    "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                },
+                "verification_method": "Повторіть аналіз оновленого HTML і перевірте сторінку в браузері.",
+                "current_status": "OPEN",
+                "created_at": "2026-11-05T07:56:37+00:00",
+                "updated_at": "2026-11-05T07:56:37+00:00",
+                "analysis_version": "diagnostic-report-20261103-metadata",
+                "priority_inputs": {
+                    "severity": "medium",
+                    "seo_impact": null,
+                    "traffic_impact": null,
+                    "conversion_impact": null,
+                    "revenue_impact": null,
+                    "ai_visibility_opportunity": null,
+                    "effort": "REQUIRES_REVIEW",
+                    "confidence": "MARKUP_ONLY",
+                    "data_quality": "USER_SUPPLIED",
+                    "dependencies": {
+                        "status": "NOT_ASSESSED",
+                        "items": []
+                    },
+                    "estimated_cost": null,
+                    "dependencies_status": "NOT_ASSESSED",
+                    "estimated_cost_status": "NOT_ASSESSED"
+                },
+                "confidence_status": "OBSERVATION_ONLY_NOT_INDEPENDENTLY_VERIFIED",
+                "evidence_source": {
+                    "source": "USER_SUPPLIED_HTML",
+                    "observed_at": "2026-11-05T07:56:37+00:00",
+                    "scope": "DIAGNOSTIC_CHECK"
+                },
+                "cost_basis": {
+                    "status": "UNKNOWN_NOT_ZERO",
+                    "currency": null,
+                    "amount": null,
+                    "source": null
+                },
+                "recommendation_contract_version": "recommendation-contract-v505-static",
+                "group": "LONG_TERM_IMPROVEMENTS"
+            },
+            {
+                "recommendation_id": "ee4349db2c8ed796bc5a75049826ac85",
+                "project_id": 71,
+                "url": "https:\/\/example.org\/product",
+                "service": "schema",
+                "category": "STRUCTURED_DATA",
+                "factor": [
+                    "L02"
+                ],
+                "problem": "Структуровані дані: LOCALBUSINESS",
+                "evidence": {
+                    "rule": "SCHEMA_LOCALBUSINESS",
+                    "observations": {
+                        "type": "LocalBusiness",
+                        "nodes": 1,
+                        "missing_advisory_fields": "name, address",
+                        "invalid_values": 0,
+                        "scope": "local_advisory_profile_not_google_eligibility"
+                    },
+                    "observed_at": "2026-11-05T07:56:37+00:00",
+                    "type": "SUPPLIED_MARKUP_OBSERVATION"
+                },
+                "data_source": "USER_SUPPLIED_HTML",
+                "severity": "medium",
+                "priority": "P1",
+                "business_impact": {
+                    "traffic": null,
+                    "conversion": null,
+                    "revenue": null,
+                    "status": "NOT_ESTIMATED"
+                },
+                "recommended_fix": "Виправте JSON-LD або перевірте відсутні поля за видимим вмістом; не вигадуйте оцінки та бізнес-дані.",
+                "implementation_steps": [
+                    "Знайдіть зазначені елементи в шаблоні сторінки.",
+                    "Внесіть виправлення в тестовій копії, зберігши робочі функції.",
+                    "Повторіть аналіз оновленого HTML і перевірте сторінку в браузері."
+                ],
+                "suggested_code_or_content": null,
+                "estimated_effort": {
+                    "level": "REQUIRES_REVIEW",
+                    "cost": null
+                },
+                "expected_outcome": {
+                    "type": "QUALITATIVE_NOT_GUARANTEED",
+                    "text": "Виправлення стосується зазначеного стану HTML\/HTTP. Вплив на трафік, конверсії та AI-відповіді не виміряно й не гарантується.",
+                    "measured_uplift": null
+                },
+                "confidence": {
+                    "level": "MARKUP_OBSERVATION_ONLY",
+                    "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                },
+                "verification_method": "Повторіть аналіз оновленого HTML і перевірте сторінку в браузері.",
+                "current_status": "OPEN",
+                "created_at": "2026-11-05T07:56:37+00:00",
+                "updated_at": "2026-11-05T07:56:37+00:00",
+                "analysis_version": "diagnostic-report-20261103-metadata",
+                "priority_inputs": {
+                    "severity": "medium",
+                    "seo_impact": null,
+                    "traffic_impact": null,
+                    "conversion_impact": null,
+                    "revenue_impact": null,
+                    "ai_visibility_opportunity": null,
+                    "effort": "REQUIRES_REVIEW",
+                    "confidence": "MARKUP_ONLY",
+                    "data_quality": "USER_SUPPLIED",
+                    "dependencies": {
+                        "status": "NOT_ASSESSED",
+                        "items": []
+                    },
+                    "estimated_cost": null,
+                    "dependencies_status": "NOT_ASSESSED",
+                    "estimated_cost_status": "NOT_ASSESSED"
+                },
+                "confidence_status": "OBSERVATION_ONLY_NOT_INDEPENDENTLY_VERIFIED",
+                "evidence_source": {
+                    "source": "USER_SUPPLIED_HTML",
+                    "observed_at": "2026-11-05T07:56:37+00:00",
+                    "scope": "DIAGNOSTIC_CHECK"
+                },
+                "cost_basis": {
+                    "status": "UNKNOWN_NOT_ZERO",
+                    "currency": null,
+                    "amount": null,
+                    "source": null
+                },
+                "recommendation_contract_version": "recommendation-contract-v505-static",
+                "group": "LONG_TERM_IMPROVEMENTS"
+            }
+        ],
+        "detail": {
+            "diagnostics": {
+                "http_metric_provenance": [],
+                "version": "diagnostic-report-20261103-metadata",
+                "technical_evidence": [],
+                "rule_version": "html-diagnostics-v272",
+                "source": "USER_SUPPLIED_HTML",
+                "captured_at": "2026-11-05T07:56:37+00:00",
+                "http_evidence": [],
+                "language": "uk",
+                "checks": [
+                    {
+                        "code": "SCHEMA_SYNTAX",
+                        "factors": [
+                            "A24",
+                            "L15"
+                        ],
+                        "status": "PASS",
+                        "evidence": {
+                            "blocks": 1,
+                            "invalid_blocks": 0,
+                            "invalid_type_values": 0,
+                            "bounded_limit_reached": false
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_ORGANIZATION",
+                        "factors": [
+                            "L01"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "Organization",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_LOCALBUSINESS",
+                        "factors": [
+                            "L02"
+                        ],
+                        "status": "ISSUE",
+                        "evidence": {
+                            "type": "LocalBusiness",
+                            "nodes": 1,
+                            "missing_advisory_fields": "name, address",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_PRODUCT",
+                        "factors": [
+                            "L03"
+                        ],
+                        "status": "ISSUE",
+                        "evidence": {
+                            "type": "Product",
+                            "nodes": 1,
+                            "missing_advisory_fields": "name, image",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_OFFER",
+                        "factors": [
+                            "L04"
+                        ],
+                        "status": "ISSUE",
+                        "evidence": {
+                            "type": "Offer",
+                            "nodes": 1,
+                            "missing_advisory_fields": "price, priceCurrency",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_AGGREGATERATING",
+                        "factors": [
+                            "L05"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "AggregateRating",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_BREADCRUMBLIST",
+                        "factors": [
+                            "L06"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "BreadcrumbList",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_ARTICLE",
+                        "factors": [
+                            "L07"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "Article",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_BLOGPOSTING",
+                        "factors": [
+                            "L08"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "BlogPosting",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_VIDEOOBJECT",
+                        "factors": [
+                            "L09"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "VideoObject",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_RECIPE",
+                        "factors": [
+                            "L10"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "Recipe",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_EVENT",
+                        "factors": [
+                            "L11"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "Event",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_JOBPOSTING",
+                        "factors": [
+                            "L12"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "JobPosting",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_SOFTWAREAPPLICATION",
+                        "factors": [
+                            "L13"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "SoftwareApplication",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    },
+                    {
+                        "code": "SCHEMA_FAQPAGE",
+                        "factors": [
+                            "L14"
+                        ],
+                        "status": "NOT_APPLICABLE",
+                        "evidence": {
+                            "type": "FAQPage",
+                            "nodes": 0,
+                            "missing_advisory_fields": "",
+                            "invalid_values": 0,
+                            "scope": "local_advisory_profile_not_google_eligibility"
+                        },
+                        "severity": "medium",
+                        "source": "USER_SUPPLIED_HTML"
+                    }
+                ],
+                "dimensions": [
+                    {
+                        "dimension": "TECHNICAL_HEALTH",
+                        "status": "PARTIAL_MARKUP_ONLY",
+                        "score": null,
+                        "checks": 4,
+                        "issues": 0
+                    },
+                    {
+                        "dimension": "ON_PAGE_SEO",
+                        "status": "PARTIAL_MARKUP_ONLY",
+                        "score": null,
+                        "checks": 6,
+                        "issues": 0
+                    },
+                    {
+                        "dimension": "CONTENT_QUALITY",
+                        "status": "NOT_MEASURED",
+                        "score": null,
+                        "checks": 0,
+                        "issues": 0
+                    },
+                    {
+                        "dimension": "PERFORMANCE",
+                        "status": "NOT_MEASURED",
+                        "score": null,
+                        "checks": 0,
+                        "issues": 0
+                    },
+                    {
+                        "dimension": "EEAT_READINESS",
+                        "status": "NOT_MEASURED",
+                        "score": null,
+                        "checks": 0,
+                        "issues": 0
+                    },
+                    {
+                        "dimension": "INTERNAL_LINKING",
+                        "status": "PARTIAL_MARKUP_ONLY",
+                        "score": null,
+                        "checks": 1,
+                        "issues": 0
+                    },
+                    {
+                        "dimension": "AI_VISIBILITY_READINESS",
+                        "status": "NOT_MEASURED",
+                        "score": null,
+                        "checks": 0,
+                        "issues": 0
+                    },
+                    {
+                        "dimension": "OBSERVED_AI_VISIBILITY",
+                        "status": "NOT_MEASURED",
+                        "score": null,
+                        "checks": 0,
+                        "issues": 0
+                    },
+                    {
+                        "dimension": "CONVERSION_READINESS",
+                        "status": "PARTIAL_MARKUP_ONLY",
+                        "score": null,
+                        "checks": 2,
+                        "issues": 1
+                    },
+                    {
+                        "dimension": "GROWTH_OPPORTUNITY",
+                        "status": "NOT_MEASURED",
+                        "score": null,
+                        "checks": 0,
+                        "issues": 0
+                    }
+                ],
+                "summary": {
+                    "checked": 17,
+                    "issues": 4,
+                    "review": 0,
+                    "not_applicable": 19,
+                    "not_measured": 3
+                },
+                "limits": [
+                    "Markup observations only, not rendered accessibility, remote indexing, actual conversion, ranking or measured performance.",
+                    "A passing local rule does not certify the complete factor. JSON-LD profiles are advisory, not Google rich-result eligibility."
+                ],
+                "score_method": "NO_GLOBAL_SCORE_FROM_INCOMPLETE_DATA",
+                "automatic_application": false,
+                "comparison": {
+                    "status": "NO_BASELINE"
+                }
+            },
+            "limits": [
+                "No remote fetch, no external search, no live rankings or verified broken-link HTTP status. JSON-LD check validates JSON syntax and nonempty structure only, not schema.org semantics. HTML-only heuristic; no performance or mobile usability measurement.",
+                "Search-intent output, when present, reports exact token overlap only: no stemming, synonyms, semantic model, intent classification, SERP, index, or ranking evidence."
+            ],
+            "metadata_factor_observations": [],
+            "metadata_factor_version": "on-page-metadata-20261103",
+            "metadata_input_sha256": "f8dd0b1a69d1e78e97ffe98d36ab3ed54f392273461ced753135fd779b059e4a",
+            "schema_factor_observations": {
+                "G30": {
+                    "factor_id": "G30",
+                    "category": "G AI Visibility \/ GEO \/ AEO",
+                    "name": "Structured Information Quality",
+                    "status": "OBSERVED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "jsonld_blocks": 1,
+                        "typed_entities": 4,
+                        "structural_issue_count": 0
+                    },
+                    "limitation": "Local JSON-LD structure signals only; semantic validity, factual accuracy and search or AI eligibility are not established.",
+                    "recommendation": {
+                        "type": "VERIFY_CONTEXT",
+                        "text": "Check whether the observed signal is sufficient for: Structured Information Quality.",
+                        "claim": "OBSERVATION_ONLY",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-G30",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "H13": {
+                    "factor_id": "H13",
+                    "category": "H Conversion Rate Optimization",
+                    "name": "Product Information",
+                    "status": "NEEDS_REVIEW",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "product_name_declarations": 0,
+                        "product_description_declarations": 0,
+                        "product_image_declarations": 0,
+                        "product_specification_property_declarations": 0
+                    },
+                    "limitation": "Declared product fields only; visible accuracy, completeness, variants, availability and user comprehension were not verified.",
+                    "recommendation": {
+                        "type": "EVIDENCE_BASED_REVIEW",
+                        "text": "Review whether the Product declaration can include accurate name, description and image properties that match visible page content.",
+                        "claim": "REVIEW_REQUIRED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "product_content_property_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-H13",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L01": {
+                    "factor_id": "L01",
+                    "category": "L Structured Data",
+                    "name": "Organization",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: Organization.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L01",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L02": {
+                    "factor_id": "L02",
+                    "category": "L Structured Data",
+                    "name": "LocalBusiness",
+                    "status": "OBSERVED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [
+                            "LocalBusiness"
+                        ],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "VERIFY_CONTEXT",
+                        "text": "Check whether the observed signal is sufficient for: LocalBusiness.",
+                        "claim": "OBSERVATION_ONLY",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L02",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L03": {
+                    "factor_id": "L03",
+                    "category": "L Structured Data",
+                    "name": "Product",
+                    "status": "OBSERVED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [
+                            "Product"
+                        ],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "VERIFY_CONTEXT",
+                        "text": "Check whether the observed signal is sufficient for: Product.",
+                        "claim": "OBSERVATION_ONLY",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L03",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L04": {
+                    "factor_id": "L04",
+                    "category": "L Structured Data",
+                    "name": "Offer",
+                    "status": "OBSERVED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [
+                            "Offer"
+                        ],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "VERIFY_CONTEXT",
+                        "text": "Check whether the observed signal is sufficient for: Offer.",
+                        "claim": "OBSERVATION_ONLY",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L04",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L05": {
+                    "factor_id": "L05",
+                    "category": "L Structured Data",
+                    "name": "AggregateRating",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: AggregateRating.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L05",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L06": {
+                    "factor_id": "L06",
+                    "category": "L Structured Data",
+                    "name": "BreadcrumbList",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: BreadcrumbList.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L06",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L07": {
+                    "factor_id": "L07",
+                    "category": "L Structured Data",
+                    "name": "Article",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: Article.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L07",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L08": {
+                    "factor_id": "L08",
+                    "category": "L Structured Data",
+                    "name": "BlogPosting",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: BlogPosting.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L08",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L09": {
+                    "factor_id": "L09",
+                    "category": "L Structured Data",
+                    "name": "VideoObject",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: VideoObject.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L09",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L10": {
+                    "factor_id": "L10",
+                    "category": "L Structured Data",
+                    "name": "Recipe",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: Recipe.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L10",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L11": {
+                    "factor_id": "L11",
+                    "category": "L Structured Data",
+                    "name": "Event",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: Event.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L11",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L12": {
+                    "factor_id": "L12",
+                    "category": "L Structured Data",
+                    "name": "JobPosting",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: JobPosting.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L12",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L13": {
+                    "factor_id": "L13",
+                    "category": "L Structured Data",
+                    "name": "SoftwareApplication",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: SoftwareApplication.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L13",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L14": {
+                    "factor_id": "L14",
+                    "category": "L Structured Data",
+                    "name": "FAQPage, где применимо",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "declared_schema_types": [],
+                        "jsonld_blocks": 1
+                    },
+                    "limitation": "Declared JSON-LD type only; applicability, property completeness, schema semantics and rich-result eligibility are not confirmed.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: FAQPage, где применимо.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L14",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "L15": {
+                    "factor_id": "L15",
+                    "category": "L Structured Data",
+                    "name": "Другие подходящие типы Schema.org",
+                    "status": "OBSERVED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "other_declared_types": [
+                            "ProductGroup"
+                        ],
+                        "other_type_count": 1
+                    },
+                    "limitation": "Other declared types only; whether any type is appropriate or complete for this page is not assessed.",
+                    "recommendation": {
+                        "type": "VERIFY_CONTEXT",
+                        "text": "Check whether the observed signal is sufficient for: Другие подходящие типы Schema.org.",
+                        "claim": "OBSERVATION_ONLY",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-L15",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M01": {
+                    "factor_id": "M01",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Product SEO",
+                    "status": "NEEDS_REVIEW",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "product_name_declarations": 0
+                    },
+                    "limitation": "Product JSON-LD declaration only; product-page suitability, visible content and merchant feed consistency were not checked.",
+                    "recommendation": {
+                        "type": "EVIDENCE_BASED_REVIEW",
+                        "text": "Add a meaningful name to each relevant Product declaration, then compare it with the visible product title.",
+                        "claim": "REVIEW_REQUIRED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "product_name_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M01",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M02": {
+                    "factor_id": "M02",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Product descriptions",
+                    "status": "NEEDS_REVIEW",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "product_description_declarations": 0
+                    },
+                    "limitation": "Product description property presence only; uniqueness, factual accuracy, usefulness and page visibility were not verified.",
+                    "recommendation": {
+                        "type": "EVIDENCE_BASED_REVIEW",
+                        "text": "Add a useful description to each relevant Product declaration and verify it matches visible product content.",
+                        "claim": "REVIEW_REQUIRED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "product_description_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M02",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M03": {
+                    "factor_id": "M03",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Product specifications",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "product_specification_property_declarations": 0
+                    },
+                    "limitation": "Identifier\/specification property candidates only; specification completeness and compatibility truth were not assessed.",
+                    "recommendation": {
+                        "type": "REVIEW_APPLICABILITY",
+                        "text": "Confirm whether this product type has useful identifiers or specifications to publish; only add values supported by the catalog.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "product_specification_property_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M03",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M04": {
+                    "factor_id": "M04",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Availability",
+                    "status": "NEEDS_REVIEW",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "offer_entities": 1,
+                        "availability_declarations": 0
+                    },
+                    "limitation": "Availability property presence only; live stock, fulfillment and Merchant Center consistency were not verified.",
+                    "recommendation": {
+                        "type": "EVIDENCE_BASED_REVIEW",
+                        "text": "Declare availability for each relevant Offer only when it reflects the actual inventory source; verify freshness separately.",
+                        "claim": "REVIEW_REQUIRED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "availability_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M04",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M05": {
+                    "factor_id": "M05",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Pricing",
+                    "status": "NEEDS_REVIEW",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "offer_entities": 1,
+                        "price_declarations": 0,
+                        "currency_declarations": 0
+                    },
+                    "limitation": "Offer price\/currency declarations only; visible price agreement, currency conversion, taxes and checkout totals were not checked.",
+                    "recommendation": {
+                        "type": "EVIDENCE_BASED_REVIEW",
+                        "text": "Review Offer price and priceCurrency declarations against the visible market price and checkout totals.",
+                        "claim": "REVIEW_REQUIRED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "price_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M05",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M06": {
+                    "factor_id": "M06",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Product images",
+                    "status": "NEEDS_REVIEW",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_image_property_declarations": 0,
+                        "page_images": 0
+                    },
+                    "limitation": "Product image declaration and page image counts only; image quality, relevance, accessibility and fetching were not assessed.",
+                    "recommendation": {
+                        "type": "MANUAL_REVIEW",
+                        "text": "Review the observed evidence for: Product images. Verify relevance and correct confirmed issues.",
+                        "claim": "REVIEW_REQUIRED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M06",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M07": {
+                    "factor_id": "M07",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Reviews",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "review_or_rating_declarations": 0
+                    },
+                    "limitation": "Review markup declaration only; review authenticity, policy compliance and customer sentiment were not verified.",
+                    "recommendation": {
+                        "type": "REVIEW_APPLICABILITY",
+                        "text": "No review markup was observed. Confirm whether genuine, policy-compliant review data exists before considering a declaration.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "review_or_rating_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M07",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M10": {
+                    "factor_id": "M10",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Product variants",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "product_group_entities": 1,
+                        "product_variant_property_declarations": 0
+                    },
+                    "limitation": "Variant property presence only; catalog variant relationships and canonical URL behavior were not checked.",
+                    "recommendation": {
+                        "type": "REVIEW_APPLICABILITY",
+                        "text": "No variant relationship was observed. Confirm that this catalog has variants before adding variant markup.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "product_variant_property_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M10",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M16": {
+                    "factor_id": "M16",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Returns and guarantees",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "offer_entities": 1,
+                        "return_or_warranty_property_declarations": 0
+                    },
+                    "limitation": "Return\/warranty markup candidates only; policy text, legal validity and actual fulfillment were not reviewed.",
+                    "recommendation": {
+                        "type": "REVIEW_APPLICABILITY",
+                        "text": "No return or warranty declaration was observed. Confirm the published policy and whether offer markup applies before adding it.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "return_or_warranty_property_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M16",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M18": {
+                    "factor_id": "M18",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Stock information",
+                    "status": "NEEDS_REVIEW",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "offer_entities": 1,
+                        "availability_declarations": 0
+                    },
+                    "limitation": "Availability property presence only; inventory freshness and live stock correctness require a connected source.",
+                    "recommendation": {
+                        "type": "EVIDENCE_BASED_REVIEW",
+                        "text": "Review missing Offer availability declarations against the authoritative inventory source.",
+                        "claim": "REVIEW_REQUIRED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "availability_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M18",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M19": {
+                    "factor_id": "M19",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Product compatibility",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "compatibility_property_declarations": 0
+                    },
+                    "limitation": "Compatibility-related property presence only; fitment accuracy and supported vehicle\/product coverage were not validated.",
+                    "recommendation": {
+                        "type": "REVIEW_APPLICABILITY",
+                        "text": "No compatibility declaration was observed. Confirm whether verified fitment data applies to these products.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "compatibility_property_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M19",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M20": {
+                    "factor_id": "M20",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Catalog navigation",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "navigation_elements": 0,
+                        "breadcrumb_markup_candidates": 0,
+                        "product_schema_entities": 1
+                    },
+                    "limitation": "Page navigation and breadcrumb declarations only; complete catalog hierarchy and category coverage were not crawled.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: Catalog navigation.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M20",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "M21": {
+                    "factor_id": "M21",
+                    "category": "M E-commerce и B2B SEO",
+                    "name": "Transactional intent",
+                    "status": "OBSERVED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "product_entities": 1,
+                        "offers_property_declarations": 0,
+                        "offer_entities": 1
+                    },
+                    "limitation": "Product\/Offer markup hints only; transactional intent, visible purchase controls and actual checkout were not tested.",
+                    "recommendation": {
+                        "type": "VERIFY_CONTEXT",
+                        "text": "Check whether the observed signal is sufficient for: Transactional intent.",
+                        "claim": "OBSERVATION_ONLY",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-M21",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "N04": {
+                    "factor_id": "N04",
+                    "category": "N Local и International SEO",
+                    "name": "Address",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "business_entities": 1,
+                        "address_property_declarations": 0
+                    },
+                    "limitation": "Address property presence only; real-world location, consistency, privacy and service-area validity were not verified.",
+                    "recommendation": {
+                        "type": "REVIEW_APPLICABILITY",
+                        "text": "No address declaration was observed. Confirm whether a verified business address should be published for this entity.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "address_property_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-N04",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "N05": {
+                    "factor_id": "N05",
+                    "category": "N Local и International SEO",
+                    "name": "Opening hours",
+                    "status": "NEEDS_REVIEW",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "local_business_entities": 1,
+                        "opening_hours_property_declarations": 0
+                    },
+                    "limitation": "Declared business hours only; timezone, holiday schedules and actual opening status were not checked.",
+                    "recommendation": {
+                        "type": "EVIDENCE_BASED_REVIEW",
+                        "text": "Add accurate opening hours to relevant LocalBusiness declarations, including the correct timezone and holiday handling.",
+                        "claim": "REVIEW_REQUIRED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "opening_hours_property_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-N05",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "N06": {
+                    "factor_id": "N06",
+                    "category": "N Local и International SEO",
+                    "name": "Business categories",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "local_business_entities": 1,
+                        "category_property_declarations": 0
+                    },
+                    "limitation": "additionalType property presence only; Google Business Profile category and local ranking were not checked.",
+                    "recommendation": {
+                        "type": "COLLECT_EVIDENCE",
+                        "text": "Collect and validate a reliable source for: Business categories.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-N06",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                },
+                "N12": {
+                    "factor_id": "N12",
+                    "category": "N Local и International SEO",
+                    "name": "Currency localization",
+                    "status": "NOT_MEASURED",
+                    "source": "HTML_ONLY",
+                    "evidence": {
+                        "offer_entities": 1,
+                        "offer_currency_property_declarations": 0
+                    },
+                    "limitation": "Currency property presence only; market-specific currency suitability and localized prices were not verified.",
+                    "recommendation": {
+                        "type": "REVIEW_APPLICABILITY",
+                        "text": "No price currency declaration was observed. Confirm whether a currency applies to this offer and use the currency shown to customers.",
+                        "claim": "UNVERIFIED",
+                        "priority": "UNASSESSED",
+                        "trigger": {
+                            "field": "offer_currency_property_declarations",
+                            "count": 0
+                        },
+                        "business_impact": {
+                            "traffic": null,
+                            "conversion": null,
+                            "revenue": null,
+                            "status": "NOT_ESTIMATED"
+                        },
+                        "estimated_effort": {
+                            "level": "NOT_ASSESSED",
+                            "cost": null
+                        },
+                        "confidence": {
+                            "value": null,
+                            "status": "NOT_ASSESSED"
+                        },
+                        "confidence_status": "NOT_ASSESSED",
+                        "priority_inputs": {
+                            "confidence": "NOT_ASSESSED",
+                            "dependencies": {
+                                "status": "NOT_ASSESSED",
+                                "items": []
+                            },
+                            "dependencies_status": "NOT_ASSESSED",
+                            "estimated_cost": null,
+                            "estimated_cost_status": "NOT_ASSESSED"
+                        },
+                        "cost_basis": {
+                            "status": "UNKNOWN_NOT_ZERO",
+                            "currency": null,
+                            "amount": null,
+                            "source": null
+                        },
+                        "recommendation_id": "factor-recommendation-N12",
+                        "current_status": "OPEN",
+                        "data_source": "HTML_ONLY",
+                        "evidence_source": {
+                            "source": "HTML_ONLY",
+                            "observed_at": null,
+                            "scope": "CANONICAL_FACTOR_OBSERVATION"
+                        },
+                        "created_at": null,
+                        "updated_at": null,
+                        "analysis_version": "canonical-factor-catalog-v313",
+                        "verification_method": "RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION",
+                        "recommendation_contract_version": "recommendation-contract-v505-static"
+                    },
+                    "certified": false
+                }
+            },
+            "schema_factor_version": "markup-factor-evidence-20261105",
+            "schema_input_sha256": "f8dd0b1a69d1e78e97ffe98d36ab3ed54f392273461ced753135fd779b059e4a"
+        },
+        "billing_status": "NOT_BILLABLE",
+        "billing": {
+            "state": "DISABLED_UNPRICED",
+            "billable": false,
+            "charged_cents": 0,
+            "quote": null,
+            "quote_endpoint": "\/aivisiory\/api\/job-billing",
+            "required_actions": [
+                "validate_provider_cost",
+                "approve_margin_and_price",
+                "add_verified_fixed_price",
+                "create_linked_job"
+            ],
+            "reason": "No verified fixed USD price is registered; no quote, paid dispatch or wallet debit is allowed."
+        },
+        "limits": [
+            "Перевірено надані дані; зовнішні API, модель і браузер не викликалися, зміни не застосовувалися автоматично.",
+            "Частковий результат стосується виміряної частини; повний аналіз, платний запуск та перевірка зовнішнього джерела ще не завершені."
+        ]
+    }
+}

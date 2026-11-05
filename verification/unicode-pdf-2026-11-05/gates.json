@@ -1,0 +1,53 @@
+[
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/ServiceWorkbench/PdfUnicodeFont.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "src/ServiceWorkbench/Pdf.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/pdf_unicode_20261105.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/service_semantics_v278.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/imported_factor_measurements.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/tagged_pdf_structure.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/export_service_pdfs_20261104.php"
+    ],
+    "exit": 0
+  }
+]

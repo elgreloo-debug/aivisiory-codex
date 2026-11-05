@@ -28,10 +28,12 @@ stages={
  'accessibility-forms':list(base['services']),
  'commerce-factors':['schema'],
  'disk-cleanup':['schema'],
+ 'unicode-pdf':list(base['services']),
+ 'html-factors':['page_seo','schema'],
 }
 receipts={}
 for stage,services in stages.items():
- path=root/('verification/disk-cleanup-2026-11-05/receipt.json' if stage=='disk-cleanup' else f'verification/{stage}-2026-11-04/receipt.json')
+ path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors'] else f'verification/{stage}-2026-11-04/receipt.json')
  if not path.exists():continue
  data=json.loads(path.read_text());assert data.get('status')=='PASS',(stage,'failed receipt')
  hashes=next((data[k] for k in ['sha256','source_sha256','evidence_hashes'] if isinstance(data.get(k),dict)),{})
@@ -43,8 +45,8 @@ for stage,services in stages.items():
  receipts[stage]={'path':str(path.relative_to(root)),'services':services,'recorded_status':'PASS','hashed_files':len(hashes),'changed_since_run':changed,'missing_since_run':missing,'snapshot_matches':not changed and not missing if hashes else None}
 local_gates=['complete_specification','all_branch_oracles','invalid_empty_boundary','row_size_time_limits','repeat_cancel_retry','recommendation_chain','persistence_and_access','browser_all_locales','visual_pdf_and_reading_order','accessibility_and_pdfua']
 shared_gates={}
-for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup']:
- path=root/('verification/disk-cleanup-2026-11-05/receipt.json' if stage=='disk-cleanup' else f'verification/{stage}-2026-11-04/receipt.json')
+for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup','unicode-pdf','html-factors']:
+ path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors'] else f'verification/{stage}-2026-11-04/receipt.json')
  if path.exists():
   data=json.loads(path.read_text())
   assert data['status']=='PASS'
@@ -54,14 +56,19 @@ services=[]
 for service,old in base['services'].items():
  linked=[v['path'] for v in receipts.values() if service in v['services']]
  services.append({'service_id':service,'local_accepted':False,'full_accepted':False,'bounded_claims_from_previous_ledger':{k:v for k,v in old.items() if k in ['independent_expectations','counterexample','empty','repeat','secret_rejection','size_limit','html_pdf_locales']},'local_gates':{gate:'NOT_FULLY_ACCEPTED' for gate in local_gates},'external_gate':'DEFERRED_IF_REQUIRED_NOT_A_LOCAL_BLOCKER','bounded_independent_expectations':old.get('independent_expectations','NOT_PROVEN'),'bounded_counterexamples':old.get('counterexample','NOT_PROVEN'),'latest_receipts':'; '.join(linked),'open_local_gates':'; '.join(local_gates),'evidence':[str(base_path.relative_to(root))+'#services.'+service]+linked,'next_action':'Finish and independently review the full local gate matrix; external checks are not the reason local gates remain open.'})
-additional_proofs={}
-commerce=root/'verification/commerce-factors-2026-11-04/receipt.json'
-if commerce.exists():
- proof=json.loads(commerce.read_text());assert proof['status']=='PASS'
- assert receipts['commerce-factors']['snapshot_matches'], 'New bounded proofs require current hashes'
- for id in proof['bounded_factor_ids']:
-  assert id in ids and id not in additional_proofs
-  additional_proofs[id]=proof['independent_test_paths']
+additional_proofs={};stale_proofs=[]
+for stage in ['commerce-factors','html-factors']:
+ info=receipts.get(stage)
+ if not info:continue
+ proof=json.loads((root/info['path']).read_text());assert proof['status']=='PASS'
+ proof_ids=proof.get('bounded_factor_ids',[]);assert len(proof_ids)==len(set(proof_ids)) and set(proof_ids)<=set(ids)
+ if not info['snapshot_matches']:
+  stale_proofs.append((stage,set(proof_ids)));continue
+ for id in proof_ids:
+  paths=proof.get('test_paths_by_factor',{}).get(id,proof.get('independent_test_paths',[]));assert paths,(stage,id,'missing oracle')
+  additional_proofs[id]=list(dict.fromkeys(additional_proofs.get(id,[])+paths))
+for stage,old_ids in stale_proofs:
+ assert old_ids<=set(additional_proofs),(stage,'Stale bounded proofs require scoped revalidation, never automatic promotion')
 factors=[]
 for old in base['factors']:
  paths=list(dict.fromkeys(old['independent_test_paths']+additional_proofs.get(old['factor_id'],[])));assert all((root/p).is_file() for p in paths),(old['factor_id'],'missing independent test')

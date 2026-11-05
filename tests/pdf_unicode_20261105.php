@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/ServiceWorkbench/PdfUnicodeFont.php';require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
+use AIVisiory\ServiceWorkbench\{PdfUnicodeFont,Executor,Pdf};
+$out=getenv('AIVISIORY_UNICODE_PDF_OUT')?:null;if($out!==null){if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$out)||str_contains($out,'..'))throw new RuntimeException('INVALID_OUTPUT');$out=dirname(__DIR__).'/'.$out;if(is_file($out.'/receipt.json'))throw new RuntimeException('REFUSE_FINALIZED_SNAPSHOT');if(!is_dir($out.'/pdf'))mkdir($out.'/pdf',0775,true);}
+
+$n=0;function uniCheck(bool $ok,string $name):void{global $n;if(!$ok)throw new RuntimeException($name);$n++;}
+function uniReject(callable $f,string $message):void{try{$f();throw new LogicException('accepted '.$message);}catch(InvalidArgumentException|LogicException $e){uniCheck($e->getMessage()===$message,$message);}}
+$bytes=file_get_contents(__DIR__.'/../resources/fonts/DejaVuSans.ttf');$font=new PdfUnicodeFont($bytes);$font->registerText('A😀𝔸🚀中');
+$map=unpack('n*',$font->cidMap());uniCheck(array_values($map)===[0,36,5857,5495,5372,5372],'independent bundled-font glyph IDs');uniCheck($font->missingCodepoints()===[0x4E2D,0x1F680],'unsupported distinct from supported supplementary-plane characters');uniCheck($font->encode('😀𝔸')==='00020003','two supplementary scalars are two CIDs');uniCheck(str_contains($font->toUnicode(),'<0002> <D83DDE00>')&&str_contains($font->toUnicode(),'<0003> <D835DD38>'),'surrogate pairs only in ToUnicode, not content CIDs');uniCheck(str_contains($font->toUnicode(),'<0004> <D83DDE80>')&&str_contains($font->toUnicode(),'<0005> <4E2D>'),'unsupported source Unicode retained');
+foreach([-1,0xD800,0xDFFF,0x110000] as $bad)uniReject(fn()=>$font->register($bad),'PDF_INVALID_CODEPOINT');
+uniReject(fn()=>$font->registerText("\xC0\xAF"),'PDF_INVALID_UTF8');uniReject(fn()=>$font->encode('unregistered'),'PDF_UNREGISTERED_CHARACTER');
+$limit=new PdfUnicodeFont($bytes);$added=0;for($cp=32;$added<65535;$cp++){if($cp>=0xD800&&$cp<=0xDFFF)continue;$limit->register($cp);$added++;}uniReject(fn()=>$limit->register(0x10FFFD),'PDF_TOO_MANY_CHARACTERS');uniCheck(strlen($limit->cidMap())===131072,'CID map bounded to16bits');unset($limit);
+$providers=['supported'=>'Local 😀 𝔸 Україна Ж','unsupported'=>'Local 🚀 中','wrapped'=>'Local 😀𝔸'];$rows=[];
+foreach($providers as $case=>$provider)foreach(['en','ru','uk'] as $lang){
+ $data=['entity'=>'North','responses'=>[['provider'=>$provider,'model'=>'Model','observed_at'=>'2026-11-05T00:00:00Z','prompt'=>'Where is North?','answer'=>'North is supplied in this fixture.','citations'=>['https://example.org/a']]]];
+ $r=Executor::run('ai_mentions',$data,71,$lang);if($case==='wrapped')$r['limits'][]=str_repeat('😀𝔸',2000);$saved=['id'=>501,'created_at'=>'2026-11-05 12:00:00','result'=>$r];$before=json_encode($saved,JSON_UNESCAPED_UNICODE);$pdf=Pdf::render($saved,$lang);uniCheck(json_encode($saved,JSON_UNESCAPED_UNICODE)===$before,'saved report immutable');uniCheck(str_contains($pdf,'/ToUnicode')&&str_contains($pdf,'/StructTreeRoot'),'tagged output');$file=$case.'-'.$lang.'.pdf';if($out!==null)file_put_contents($out.'/pdf/'.$file,$pdf);$rows[]=['file'=>$file,'provider'=>$provider,'missing'=>$case==='unsupported'?[0x1F680,0x4E2D]:[],'locale'=>$lang,'sha256'=>hash('sha256',$pdf)];
+}
+if($out!==null)file_put_contents($out.'/unit.json',json_encode(['status'=>'PASS','assertions'=>$n,'files'=>$rows,'font_sha256'=>hash('sha256',$bytes),'scope'=>'Supplementary cmap12 glyphs and honest unsupported-glyph fallback with lossless Unicode extraction; not all-script shaping or full visual certification'],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)."\n");echo "PASS $n Unicode font/render assertions\n";

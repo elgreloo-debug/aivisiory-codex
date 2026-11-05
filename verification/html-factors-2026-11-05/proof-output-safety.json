@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "unit_tests": [
+    {
+      "test": "pdf_unicode_20261105.php",
+      "default_no_write": "PASS"
+    },
+    {
+      "test": "html_factor_oracles_20261105.php",
+      "default_no_write": "PASS"
+    },
+    {
+      "test": "html_factor_chain_20261105.php",
+      "default_no_write": "PASS"
+    },
+    {
+      "test": "commerce_factor_oracles_20261104.php",
+      "default_no_write": "PASS"
+    },
+    {
+      "test": "commerce_factor_chain_20261104.php",
+      "default_no_write": "PASS"
+    }
+  ],
+  "historical_files_hash_checked": 287,
+  "explicit_export": "PASS",
+  "finalized_snapshot_rejected": "PASS",
+  "temporary_probe_removed": true
+}

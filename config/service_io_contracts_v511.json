@@ -282,6 +282,11 @@
           },
           "additionalProperties": true,
           "size_limit_bytes": 524288
+        },
+        "brand_reference": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional explicitly supplied literal brand label, max200 UTF-8 bytes; not externally verified"
         }
       },
       "required": [

@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';require_once __DIR__.'/../src/ServiceWorkbench/View.php';require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';require_once __DIR__.'/../src/ServiceWorkbench/Csv.php';require_once __DIR__.'/../src/Seo/FactorPresentation.php';require_once __DIR__.'/../src/ServiceWorkbench/FormSchemas.php';
+use AIVisiory\ServiceWorkbench\{Executor,View,Pdf,Csv,FormSchemas};use AIVisiory\Seo\FactorPresentation;
+$out=getenv('AIVISIORY_HTML_FACTOR_OUT')?:null;if($out!==null){if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$out)||str_contains($out,'..'))throw new RuntimeException('INVALID_OUTPUT');$out=dirname(__DIR__).'/'.$out;if(is_file($out.'/receipt.json'))throw new RuntimeException('REFUSE_FINALIZED_SNAPSHOT');if(!is_dir($out.'/pdf'))mkdir($out.'/pdf',0775,true);}
+
+$f=json_decode(file_get_contents(__DIR__.'/fixtures/html_factors_20261105/cases.json'),true,512,JSON_THROW_ON_ERROR);$n=0;$fixtures=[];
+function hcCheck(bool $ok,string $name):void{global $n;$n++;if(!$ok)throw new RuntimeException($name);}
+$repair=str_replace(['Other Guide','<h4>How does it work?</h4>'],['North Guide','<h4>When is it ready?</h4><p>This reply contains seven useful example words.</p>'],$f['html']);
+$cases=['full'=>['html'=>$f['html'],'brand_reference'=>'North'],'repaired'=>['html'=>$repair,'brand_reference'=>'North'],'no_brand'=>['html'=>$f['html']],'unsafe_links'=>['html'=>str_replace(['href="/privacy"','href="/terms"'],['href="javascript:alert(1)"','href="data:text/plain,x"'],$f['html']),'brand_reference'=>'<img src=x onerror=alert(1)>']];
+foreach($cases as $name=>$input){$input['url']=$f['url'];$expect=[];
+ foreach(['en','ru','uk'] as $lang){$r=Executor::run('page_seo',$input,71,$lang);hcCheck(count($r['detail']['html_factor_observations'])===21,'21 HTML factors');$normalized=$input['brand_reference']??null;hcCheck($r['detail']['html_brand_reference']===$normalized,'literal supplied target preserved');hcCheck($r['detail']['html_factor_input_sha256']===hash('sha256',json_encode(['html'=>$input['html'],'brand_reference'=>$normalized,'url'=>$f['url']],JSON_THROW_ON_ERROR)),'source and target bound');$saved=['id'=>505,'created_at'=>'2026-11-05 12:00:00','result'=>$r];$before=json_encode($saved);$html=View::render($saved,$lang);$csv=Csv::render($r);$texts=FactorPresentation::dictionary($lang)['html_local'];
+  foreach($f['expected'] as $id=>$oracle){$rows=array_values(array_filter($r['checks'],static fn($c)=>($c['code']??null)===$id));hcCheck(count($rows)===1,$id.' unique check');$row=$rows[0];hcCheck($row['evidence']===$r['detail']['html_factor_observations'][$id]['evidence'],$id.' evidence chain');hcCheck(str_contains($html,htmlspecialchars($texts['limitations'][$id],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')),$id.' localized scope');hcCheck(str_contains($csv,'html_factor_observations.'.$id.'.evidence'),$id.' CSV');
+   if($name==='full'){hcCheck($row['status']===$oracle['status'],$id.' expected status');foreach($oracle['evidence'] as $key=>$value){hcCheck(($row['evidence'][$key]??null)===$value,$id.' expected '.$key);$expect['detail.html_factor_observations.'.$id.'.evidence.'.$key]=$value;}}
+  }
+  if($name==='repaired')foreach(['B19','G14','G15'] as $id)hcCheck($r['detail']['html_factor_observations'][$id]['status']==='OBSERVED',$id.' repaired');
+  if($name==='no_brand')hcCheck($r['detail']['html_factor_observations']['G15']['status']==='NOT_MEASURED','no guessed brand');
+  if($name==='unsafe_links'){foreach(['D08','D09'] as $id)hcCheck($r['detail']['html_factor_observations'][$id]['status']==='NOT_MEASURED',$id.' invalid target');hcCheck(!str_contains($html,'<img src=x onerror=alert(1)>'),'brand evidence escaped');}
+  $pdf=Pdf::render($saved,$lang);if($out!==null)file_put_contents($out.'/pdf/'.$name.'-'.$lang.'.pdf',$pdf);hcCheck(json_encode($saved)===$before,'export immutability');$repeat=Executor::run('page_seo',$input,71,$lang);hcCheck($repeat['detail']['html_factor_observations']===$r['detail']['html_factor_observations'],'reanalysis');
+ }
+ $fixtures[$name]=['service'=>'page_seo','input'=>$input,'expected'=>$expect,'factor_ids'=>array_keys($f['expected'])];
+}
+$one=Executor::run('page_seo',$cases['full']+['url'=>$f['url']],71);$two=Executor::run('page_seo',$cases['full']+['url'=>'https://example.org:8443/other'],71);hcCheck($one['detail']['html_factor_input_sha256']!==$two['detail']['html_factor_input_sha256'],'source identity includes effective page URL');
+hcCheck(isset(FormSchemas::all()['page_seo']['branches'][0]['properties']['brand_reference']),'optional target in real form contract');
+foreach([201,1] as $bad){$input=$cases['full'];$input['url']=$f['url'];$input['brand_reference']=$bad===201?str_repeat('x',201):1;try{Executor::run('page_seo',$input,71);throw new LogicException('bad brand accepted');}catch(InvalidArgumentException $e){hcCheck($e->getMessage()==='INVALID_TEXT','invalid brand rejected');}}
+if($out!==null)file_put_contents($out.'/browser-fixtures.json',json_encode(['cases'=>$fixtures],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE));if($out!==null)file_put_contents($out.'/chain.json',json_encode(['status'=>'PASS','assertions'=>$n,'cases'=>4,'locales'=>['en','ru','uk'],'pdfs'=>12,'scope'=>$f['scope']],JSON_PRETTY_PRINT)."\n");echo "PASS $n HTML chain assertions\n";

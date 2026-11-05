@@ -1,0 +1,59 @@
+{
+  "scope": "Independent page bounds only; not full visual acceptance",
+  "results": [
+    {
+      "file": "supported-en.pdf",
+      "pages": 2,
+      "words": 266,
+      "status": "PASS"
+    },
+    {
+      "file": "supported-ru.pdf",
+      "pages": 2,
+      "words": 275,
+      "status": "PASS"
+    },
+    {
+      "file": "supported-uk.pdf",
+      "pages": 2,
+      "words": 273,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-en.pdf",
+      "pages": 2,
+      "words": 287,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-ru.pdf",
+      "pages": 2,
+      "words": 292,
+      "status": "PASS"
+    },
+    {
+      "file": "unsupported-uk.pdf",
+      "pages": 2,
+      "words": 291,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-en.pdf",
+      "pages": 3,
+      "words": 341,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-ru.pdf",
+      "pages": 3,
+      "words": 350,
+      "status": "PASS"
+    },
+    {
+      "file": "wrapped-uk.pdf",
+      "pages": 3,
+      "words": 348,
+      "status": "PASS"
+    }
+  ]
+}

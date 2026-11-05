@@ -14,14 +14,16 @@ final class FactorPresentation {
    default=>['NOT_MEASURED'=>'Collect and validate missing evidence. Reanalyze with comparable scope and the same method version.','NEEDS_REVIEW'=>'Review the observation and its applicability before changing the page. After a confirmed fix, repeat a comparable analysis.','OBSERVED'=>'Review context and sufficiency of the supplied evidence. One observation does not establish quality or an outcome.']};
   $states=match($lang){'ru'=>['OBSERVED'=>'Наблюдение','NEEDS_REVIEW'=>'Нужна проверка','NOT_MEASURED'=>'Не измерено'],'uk'=>['OBSERVED'=>'Спостереження','NEEDS_REVIEW'=>'Потрібна перевірка','NOT_MEASURED'=>'Не виміряно'],default=>['OBSERVED'=>'Observed','NEEDS_REVIEW'=>'Needs review','NOT_MEASURED'=>'Not measured']};
   static $schema=null;$schema??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/schema_factor_display_20261104.json'),true,512,JSON_THROW_ON_ERROR);
-  return ['html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+  static $html=null;$html??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/html_factor_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
+  return ['html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
   if(($check['source']??null)==='HTML_ONLY'&&in_array($check['code']??'', ['B01','B02','B03','B04'],true)&&in_array($check['status']??'', ['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
    $dictionary=self::dictionary($lang);$key=MetadataFactorPresentation::key($check['code'],$check['status'],$check['evidence']??[]);$check['limitation']=$dictionary['html_metadata']['limitations'][$check['code']];$check['recommendation']=$dictionary['html_metadata']['recommendations'][$key];$check['display_status']=$dictionary['states'][$check['status']];return $check;
   }
   if(($check['source']??null)==='HTML_ONLY'){
-   $dictionary=self::dictionary($lang);$texts=$dictionary['html_schema'];$id=$check['code']??'';$status=$check['status']??'';
+   $dictionary=self::dictionary($lang);$id=$check['code']??'';$status=$check['status']??'';
+   $texts=isset($dictionary['html_local']['limitations'][$id])?$dictionary['html_local']:$dictionary['html_schema'];
    if(isset($texts['limitations'][$id],$dictionary['states'][$status])){
     $key=($check['recommendation_type']??null)==='REVIEW_APPLICABILITY'?'REVIEW_APPLICABILITY':$status;
     $check['limitation']=$texts['limitations'][$id];$check['recommendation']=$texts['recommendations'][$key];$check['display_status']=$dictionary['states'][$status];

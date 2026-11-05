@@ -4,6 +4,8 @@ require_once __DIR__.'/../src/Seo/HtmlSignals.php';
 require_once __DIR__.'/../src/Seo/FactorEvidence.php';
 require_once __DIR__.'/../src/Seo/CanonicalFactorCatalog.php';
 use AIVisiory\Seo\{HtmlSignals,FactorEvidence,CanonicalFactorCatalog,StructuredDataDiagnostics};
+$out=getenv('AIVISIORY_COMMERCE_FACTOR_OUT')?:null;if($out!==null){if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$out)||str_contains($out,'..'))throw new RuntimeException('INVALID_OUTPUT');$out=dirname(__DIR__).'/'.$out;if(is_file($out.'/receipt.json'))throw new RuntimeException('REFUSE_FINALIZED_SNAPSHOT');if(!is_dir($out.'/pdf'))mkdir($out.'/pdf',0775,true);}
+
 $f=json_decode(file_get_contents(__DIR__.'/fixtures/commerce_factors_20261104/cases.json'),true,512,JSON_THROW_ON_ERROR);
 $n=0;$fail=[];
 function commerceCheck(bool $ok,string $name):void{global $n,$fail;$n++;if(!$ok)$fail[]=$name;}
@@ -37,5 +39,5 @@ commerceCheck(StructuredDataDiagnostics::inspect(array_fill(0,100,'{"@type":"Pro
 try{StructuredDataDiagnostics::inspect(array_fill(0,101,'{}'));commerceCheck(false,'101 blocks rejected');}catch(InvalidArgumentException $e){commerceCheck($e->getMessage()==='TOO_MANY_JSONLD_BLOCKS','101 blocks rejected');}
 commerceCheck(StructuredDataDiagnostics::inspect(['{}'.str_repeat(' ',262142)])['valid_json']===1,'262144 bytes accepted');
 try{StructuredDataDiagnostics::inspect(['{}'.str_repeat(' ',262143)]);commerceCheck(false,'262145 bytes rejected');}catch(InvalidArgumentException $e){commerceCheck($e->getMessage()==='JSONLD_BLOCK_TOO_LARGE','262145 bytes rejected');}
-$out=['status'=>$fail?'FAIL':'PASS','assertions'=>$n,'failures'=>$fail,'factor_ids'=>array_keys($f['expected']),'fully_accepted'=>false,'scope'=>$f['contract']];
-file_put_contents(__DIR__.'/../verification/commerce-factors-2026-11-04/oracles.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)."\n");echo json_encode($out,JSON_UNESCAPED_UNICODE)."\n";exit($fail?1:0);
+$result=['status'=>$fail?'FAIL':'PASS','assertions'=>$n,'failures'=>$fail,'factor_ids'=>array_keys($f['expected']),'fully_accepted'=>false,'scope'=>$f['contract']];
+if($out!==null)file_put_contents($out.'/oracles.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)."\n");echo json_encode($result,JSON_UNESCAPED_UNICODE)."\n";exit($fail?1:0);

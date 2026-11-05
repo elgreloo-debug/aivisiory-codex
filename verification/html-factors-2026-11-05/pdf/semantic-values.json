@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "file": "unsafe_links-ru.pdf",
+      "checks": 21,
+      "status": "PASS"
+    },
+    {
+      "file": "full-en.pdf",
+      "checks": 59,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-en.pdf",
+      "checks": 21,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-uk.pdf",
+      "checks": 21,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-en.pdf",
+      "checks": 21,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-ru.pdf",
+      "checks": 21,
+      "status": "PASS"
+    },
+    {
+      "file": "unsafe_links-en.pdf",
+      "checks": 21,
+      "status": "PASS"
+    },
+    {
+      "file": "full-ru.pdf",
+      "checks": 59,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-uk.pdf",
+      "checks": 21,
+      "status": "PASS"
+    },
+    {
+      "file": "unsafe_links-uk.pdf",
+      "checks": 21,
+      "status": "PASS"
+    },
+    {
+      "file": "full-uk.pdf",
+      "checks": 59,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-ru.pdf",
+      "checks": 21,
+      "status": "PASS"
+    }
+  ],
+  "scope": "All21 IDs and independent integer counters; not complete visual review"
+}

@@ -6,7 +6,8 @@ require_once __DIR__.'/MarkupFactorEvidence.php';
  * No Google ranking, uniqueness, page speed or live target claims.
  */
 final class FactorEvidence {
- public const VERSION='factor-evidence-20261103-metadata';
+ public const VERSION='factor-evidence-20261105-html';
+ public const WORKBENCH_PAGE_FACTORS=['A22','B19','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','I06','I07','N10'];
  public static function fromSignals(array $signals):array {
   if(($signals['source']??null)!=='HTML_ONLY')throw new \InvalidArgumentException('HTML_EVIDENCE_REQUIRED');
   $on=self::obj($signals,'on_page');$head=self::obj($signals,'headings');
@@ -192,7 +193,7 @@ final class FactorEvidence {
   $brandInvalid=$brandReference!==true||$brandChecked===null||$brandChecked===0||$brandMatched===null||$brandMatched>$brandChecked;
   if($brandInvalid)$brandStatus='NOT_MEASURED';
   elseif($brandMatched<$brandChecked&&$brandStatus==='OBSERVED')$brandStatus='NEEDS_REVIEW';
-  $add('G15',$brandStatus,['brand_reference_supplied'=>$brandEvidence['brand_reference_supplied']??false,
+  $add('G15',$brandStatus,['brand_reference'=>$brandEvidence['brand_reference']??null,'brand_reference_supplied'=>$brandEvidence['brand_reference_supplied']??false,
    'checked_title_declarations'=>self::number($brandEvidence,'checked_title_declarations'),
    'matching_title_declarations'=>self::number($brandEvidence,'matching_title_declarations'),
    'nonmatching_title_fields'=>$brandEvidence['nonmatching_title_fields']??[]],

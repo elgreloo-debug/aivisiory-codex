@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-05",
+  "status": "PASS",
+  "scope": "Unicode supplementary-plane rendering, honest missing-glyph fallback and shared PDF regression; not all-script shaping or full visual acceptance",
+  "bounded_gates": {
+    "supported_nonbmp_pdf_glyphs": "BOUNDED_PASS",
+    "unsupported_unicode_not_silently_lost": "BOUNDED_PASS",
+    "shared_pdfua_machine_147": "BOUNDED_PASS"
+  },
+  "checks": {
+    "unit": 31,
+    "independent_glyph_width": 800,
+    "pdfua_machine": 147,
+    "visual_samples_reviewed": 2
+  },
+  "sha256": {
+    "src/ServiceWorkbench/Pdf.php": "f07abfaa9948dd0b5add74c8644070e56dad6a16ed73ed1e01ab7d287a848795",
+    "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
+    "tests/pdf_unicode_20261105.php": "b20c8dc3d975a9ed94988663bad212066c3170b369d76adcd679d101698ee622",
+    "tests/check_pdf_unicode_20261105.py": "3d40c73a41af70c07d54532b399b64054158a6ce2b90ecff34c10592abd12fa5",
+    "scripts/verify_pdf_unicode_20261105.py": "005979e48909b55debe9c52fc63de47337ca226aab4f5653893a910977965d41",
+    "verification/unicode-pdf-2026-11-05/unit.json": "b330d666ad2af5feb401a51ece6b964ed72f103128568e2b60936b23e3693bb4",
+    "verification/unicode-pdf-2026-11-05/gates.json": "d3e1307952e26de2e3ca1f076a5b3cd448d36cab7d26c1e44a4dcb1e6f4b562b",
+    "verification/unicode-pdf-2026-11-05/independent-font-extraction.json": "c2009d7b4abc8a44f815699da8ea41e014b8d9e095db6ebb0f08c09857157473",
+    "verification/unicode-pdf-2026-11-05/combined-pdfua.json": "ceafc88f26b3ec1e380e85623b883d81a8767d5cd697e276cff92e54fc2aef3d",
+    "verification/unicode-pdf-2026-11-05/pdf/structure-checks.json": "ea19f5ef4f85acd1de4662e83faeae753a678ebbf9ab276f4483707ca29f69a6",
+    "verification/unicode-pdf-2026-11-05/pdf/geometry.json": "2a3d82094821b076bf48e97dcffb2a280d6fe58f4df36e372369e31d79ed62e7",
+    "verification/unicode-pdf-2026-11-05/service-suite/structure-checks.json": "7d33ba7b0fd4a1ffffa18c9df3bb00cf5336f7e7e561df3da17d7d0d7f977209",
+    "verification/unicode-pdf-2026-11-05/service-suite/geometry.json": "06ef6172fa6c98841225c7a0afae39289260b98e4b2ca64604af6df1de89303d",
+    "verification/unicode-pdf-2026-11-05/pdf/pdfua-machine-summary.json": "50eae8682dc4153608723c7eb4e6e168a434d5696f41427af5afe1c310a935d6",
+    "verification/unicode-pdf-2026-11-05/service-suite/pdfua-machine-summary.json": "c450dc2d3ff99384b9ac9f4e13f09e0cac52f18af8d632ebc60f1885b1aeeb12",
+    "verification/html-factors-2026-11-05/pdf/pdfua-machine-summary.json": "de43beb68cedbb4cac1d823835424342f43e248879fa410e201555b38fc5ad2f",
+    "verification/html-factors-2026-11-05/commerce-revalidated/pdf/pdfua-machine-summary.json": "09ba200b9a929717f4a408eca3fdf7aadb4a1e0a972e811a2ce56dd3aa14ff2e"
+  },
+  "remaining": [
+    "More font coverage and complex-script shaping",
+    "Complete visual review35 services/all locales",
+    "Full semantic and screen-reader acceptance"
+  ]
+}

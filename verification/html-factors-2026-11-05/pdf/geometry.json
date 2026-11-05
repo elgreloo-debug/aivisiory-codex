@@ -1,0 +1,77 @@
+{
+  "scope": "Independent page bounds only; not full visual acceptance",
+  "results": [
+    {
+      "file": "full-en.pdf",
+      "pages": 11,
+      "words": 2900,
+      "status": "PASS"
+    },
+    {
+      "file": "full-ru.pdf",
+      "pages": 12,
+      "words": 2876,
+      "status": "PASS"
+    },
+    {
+      "file": "full-uk.pdf",
+      "pages": 12,
+      "words": 2875,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-en.pdf",
+      "pages": 11,
+      "words": 2905,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-ru.pdf",
+      "pages": 12,
+      "words": 2880,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-uk.pdf",
+      "pages": 12,
+      "words": 2879,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-en.pdf",
+      "pages": 11,
+      "words": 2906,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-ru.pdf",
+      "pages": 12,
+      "words": 2873,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-uk.pdf",
+      "pages": 12,
+      "words": 2872,
+      "status": "PASS"
+    },
+    {
+      "file": "unsafe_links-en.pdf",
+      "pages": 11,
+      "words": 2912,
+      "status": "PASS"
+    },
+    {
+      "file": "unsafe_links-ru.pdf",
+      "pages": 12,
+      "words": 2892,
+      "status": "PASS"
+    },
+    {
+      "file": "unsafe_links-uk.pdf",
+      "pages": 12,
+      "words": 2891,
+      "status": "PASS"
+    }
+  ]
+}

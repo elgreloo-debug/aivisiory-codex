@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "cause": "Test-only variable name collision: commerce oracle result overwrote the output path; explicit export assertion caught the missing file",
+  "historical_proof_changed": false,
+  "temporary_probe_removed": true
+}

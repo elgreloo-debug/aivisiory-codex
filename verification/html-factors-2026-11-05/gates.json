@@ -1,0 +1,93 @@
+[
+  {
+    "command": [
+      "php",
+      "tests/html_factor_oracles_20261105.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/html_factor_chain_20261105.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_international_seo_evidence_v365.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_international_factor_integrity_v425.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_answer_structure_v371.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_brand_consistency_v377.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_brand_unicode_boundaries_v381.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_trust_provenance_v370.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/test_markup_factor_evidence_v472.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/factor_presentation.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/service_semantic_matrix.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/commerce_factor_oracles_20261104.php"
+    ],
+    "exit": 0
+  },
+  {
+    "command": [
+      "php",
+      "tests/commerce_factor_chain_20261104.php"
+    ],
+    "exit": 255
+  }
+]

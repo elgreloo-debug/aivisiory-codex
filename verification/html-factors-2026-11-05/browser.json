@@ -1,0 +1,3090 @@
+{
+  "completed": true,
+  "scope": "Chromium persisted/dynamic21 HTML declaration factors,3 locales,390/1280 widths; no real provider calls",
+  "checks": [
+    {
+      "name": "full HTML file populated required field en",
+      "status": "PASS"
+    },
+    {
+      "name": "full optional brand populated en",
+      "status": "PASS"
+    },
+    {
+      "name": "full ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "full saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.A22.evidence.hreflang_entries en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.A22.evidence.declaration_issues en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.question_form_headings en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.question_headings en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.nearby_answer_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.missing_nearby_answer_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D06.evidence.organization_type_declared en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D06.evidence.declared_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_typed_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_named_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_unnamed_entities en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.jsonld_valid_blocks en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_types en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.duplicate_heading_texts en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.empty_headings en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.question_form_headings en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.brand_reference_supplied en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.checked_title_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.matching_title_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.nonmatching_title_fields en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.brand_reference en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G16.evidence.citation_markup_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G16.evidence.explicit_reference_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G18.evidence.publication_date_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G18.evidence.modification_date_declarations en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D07.evidence.contact_link_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H10.evidence.contact_link_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D08.evidence.privacy_link_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D09.evidence.terms_link_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E03.evidence.breadcrumb_markup_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E04.evidence.navigation_elements en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E17.evidence.rel_prev_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E17.evidence.rel_next_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H02.evidence.cta_label_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.form_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.visible_control_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.required_control_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H18.evidence.form_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.form_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.form_control_count en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.unlabelled_form_controls en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I07.evidence.search_control_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I07.evidence.filter_control_candidates en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.N10.evidence.declared_hreflang_links en",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.N10.evidence.declaration_issues en",
+      "status": "PASS"
+    },
+    {
+      "name": "full imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full brand target in response en",
+      "status": "PASS"
+    },
+    {
+      "name": "full no brand HTML execution en",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired HTML file populated required field en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired optional brand populated en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired brand target in response en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired no brand HTML execution en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand HTML file populated required field en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand optional brand populated en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand brand target in response en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand no brand HTML execution en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links HTML file populated required field en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links optional brand populated en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links brand target in response en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links no brand HTML execution en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "full HTML file populated required field ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full optional brand populated ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.A22.evidence.hreflang_entries ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.A22.evidence.declaration_issues ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.question_form_headings ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.question_headings ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.nearby_answer_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.missing_nearby_answer_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D06.evidence.organization_type_declared ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D06.evidence.declared_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_typed_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_named_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_unnamed_entities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.jsonld_valid_blocks ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_types ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.duplicate_heading_texts ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.empty_headings ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.question_form_headings ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.brand_reference_supplied ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.checked_title_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.matching_title_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.nonmatching_title_fields ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.brand_reference ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G16.evidence.citation_markup_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G16.evidence.explicit_reference_links ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G18.evidence.publication_date_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G18.evidence.modification_date_declarations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D07.evidence.contact_link_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H10.evidence.contact_link_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D08.evidence.privacy_link_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D09.evidence.terms_link_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E03.evidence.breadcrumb_markup_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E04.evidence.navigation_elements ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E17.evidence.rel_prev_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E17.evidence.rel_next_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H02.evidence.cta_label_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.form_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.visible_control_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.required_control_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H18.evidence.form_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.form_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.form_control_count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.unlabelled_form_controls ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I07.evidence.search_control_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I07.evidence.filter_control_candidates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.N10.evidence.declared_hreflang_links ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.N10.evidence.declaration_issues ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full brand target in response ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full no brand HTML execution ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired HTML file populated required field ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired optional brand populated ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired brand target in response ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired no brand HTML execution ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand HTML file populated required field ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand optional brand populated ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand brand target in response ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand no brand HTML execution ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links HTML file populated required field ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links optional brand populated ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links brand target in response ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links no brand HTML execution ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "full HTML file populated required field uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full optional brand populated uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.A22.evidence.hreflang_entries uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.A22.evidence.declaration_issues uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.question_form_headings uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.question_headings uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.nearby_answer_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.B19.evidence.missing_nearby_answer_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D06.evidence.organization_type_declared uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D06.evidence.declared_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_typed_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_named_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_unnamed_entities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.jsonld_valid_blocks uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G09.evidence.declared_types uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.duplicate_heading_texts uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.empty_headings uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G14.evidence.question_form_headings uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.brand_reference_supplied uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.checked_title_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.matching_title_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.nonmatching_title_fields uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G15.evidence.brand_reference uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G16.evidence.citation_markup_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G16.evidence.explicit_reference_links uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G18.evidence.publication_date_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.G18.evidence.modification_date_declarations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D07.evidence.contact_link_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H10.evidence.contact_link_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D08.evidence.privacy_link_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.D09.evidence.terms_link_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E03.evidence.breadcrumb_markup_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E04.evidence.navigation_elements uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E17.evidence.rel_prev_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.E17.evidence.rel_next_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H02.evidence.cta_label_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.form_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.visible_control_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H05.evidence.required_control_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.H18.evidence.form_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.form_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.form_control_count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I06.evidence.unlabelled_form_controls uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I07.evidence.search_control_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.I07.evidence.filter_control_candidates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.N10.evidence.declared_hreflang_links uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full expected detail.html_factor_observations.N10.evidence.declaration_issues uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full brand target in response uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full no brand HTML execution uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full SSR factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "full responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired HTML file populated required field uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired optional brand populated uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired brand target in response uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired no brand HTML execution uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired SSR factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "repaired responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand HTML file populated required field uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand optional brand populated uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand brand target in response uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand no brand HTML execution uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand SSR factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no_brand responsive 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links HTML file populated required field uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links optional brand populated uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links brand target in response uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links no brand HTML execution uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links SSR factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe_links responsive 1280 uk",
+      "status": "PASS"
+    }
+  ]
+}

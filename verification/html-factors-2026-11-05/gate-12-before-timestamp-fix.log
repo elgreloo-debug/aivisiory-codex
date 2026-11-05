@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: comparable reanalysis in /var/www/html/tests/commerce_factor_chain_20261104.php:14
+Stack trace:
+#0 /var/www/html/tests/commerce_factor_chain_20261104.php(31): chainCheck(false, 'comparable rean...')
+#1 {main}
+  thrown in /var/www/html/tests/commerce_factor_chain_20261104.php on line 14

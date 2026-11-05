@@ -1,0 +1,41 @@
+{
+    "status": "FAIL",
+    "assertions": 121,
+    "failures": [
+        "canonical absence not a hreflang defect",
+        "relative canonical keeps explicit port",
+        "userinfo base rejected",
+        "oversize alternate rejected",
+        "question levels1 through6 consistent",
+        "D07 no fabricated navigable declaration",
+        "D08 no fabricated navigable declaration",
+        "D09 no fabricated navigable declaration",
+        "H10 no fabricated navigable declaration",
+        "author rel is case-insensitive token list"
+    ],
+    "factor_ids": [
+        "A22",
+        "B19",
+        "D06",
+        "G09",
+        "G14",
+        "G15",
+        "G16",
+        "G18",
+        "D07",
+        "H10",
+        "D08",
+        "D09",
+        "E03",
+        "E04",
+        "E17",
+        "H02",
+        "H05",
+        "H18",
+        "I06",
+        "I07",
+        "N10"
+    ],
+    "scope": "Supplied static HTML declarations only. No business\/legal validity, rendered usability, identity, factual freshness, search eligibility or ranking claims.",
+    "fully_accepted": false
+}

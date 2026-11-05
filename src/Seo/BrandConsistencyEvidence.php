@@ -18,7 +18,7 @@ final class BrandConsistencyEvidence {
    else $missing[]=$field;
   }
   return ['status'=>$brand===''||$checked===0?'NOT_MEASURED':($matches===$checked?'OBSERVED':'NEEDS_REVIEW'),
-   'brand_reference_supplied'=>$brand!=='','checked_title_declarations'=>$checked,
+   'brand_reference_supplied'=>$brand!=='','brand_reference'=>$brand!==''?$brand:null,'checked_title_declarations'=>$checked,
    'matching_title_declarations'=>$brand===''?null:$matches,'nonmatching_title_fields'=>$brand===''?[]:$missing,
    'present_title_fields'=>$present,'source'=>'EXPLICIT_BRAND_REFERENCE_AND_HTML_ONLY',
    'limitation'=>'Literal brand label comparison only; no proof of brand identity, entity recognition or search performance.'];

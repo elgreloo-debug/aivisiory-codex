@@ -1,0 +1,1 @@
+{"status": "PASS", "applied": true, "runtime_files": 481, "runtime_directories": 43, "changes": [{"path": "config/html_factor_display_20261105.json", "before": "0o600", "after": "0o644"}, {"path": "src/ServiceWorkbench/PdfUnicodeFont.php", "before": "0o600", "after": "0o644"}], "private_files": "not modified; .local/env permissions checked"}
