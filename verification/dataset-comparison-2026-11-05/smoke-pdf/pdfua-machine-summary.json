@@ -1,0 +1,37 @@
+{
+  "validator_build": {
+    "releaseDetails": [
+      {
+        "id": "core",
+        "version": "1.30.3",
+        "buildDate": 1791367320000
+      },
+      {
+        "id": "validation-model",
+        "version": "1.30.3",
+        "buildDate": 1791380640000
+      },
+      {
+        "id": "apps",
+        "version": "1.30.3",
+        "buildDate": 1791381120000
+      }
+    ]
+  },
+  "scope": "Independent PDF/UA-1 machine profile only; not visual/semantic/screen-reader or full service acceptance",
+  "files": [
+    {
+      "file": "ga4-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    }
+  ],
+  "sha256": {
+    "ga4-en.pdf": "61b9b604c7e6ac32d7298de377544a55da44f20c774dfe489c1ecd829a55bc32"
+  },
+  "passed": 1,
+  "failed": 0,
+  "exit_code": 0
+}

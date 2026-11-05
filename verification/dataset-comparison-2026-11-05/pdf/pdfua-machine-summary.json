@@ -1,0 +1,101 @@
+{
+  "validator_build": {
+    "releaseDetails": [
+      {
+        "id": "core",
+        "version": "1.30.3",
+        "buildDate": 1791367320000
+      },
+      {
+        "id": "validation-model",
+        "version": "1.30.3",
+        "buildDate": 1791380640000
+      },
+      {
+        "id": "apps",
+        "version": "1.30.3",
+        "buildDate": 1791381120000
+      }
+    ]
+  },
+  "scope": "Independent PDF/UA-1 machine profile only; not visual/semantic/screen-reader or full service acceptance",
+  "files": [
+    {
+      "file": "ga4-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ga4-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "timezone-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "timezone-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "timezone-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ga4-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    }
+  ],
+  "sha256": {
+    "ga4-en.pdf": "5e45be1baf2c20bdd50f510aa7b41e77ed38d2b762ee93f5ec247448e4f92e0f",
+    "ga4-ru.pdf": "6e0312c280fa24dfc59560951d3022808b1322cfdc732d9b48e6ecf0e5a3f8e4",
+    "ga4-uk.pdf": "b1ebe9cf9bb925e58222f8387fbafc5c6a7661a2d7a6fd10f9449c7678ce73dd",
+    "gsc-en.pdf": "979df248ec4aa0305b15a41f0793d5bdfc95a397544e842daa6290dc282a4420",
+    "gsc-ru.pdf": "88f006798111d495fe8e20a5bcaa01315572422211ca63961f7861557100b1b5",
+    "gsc-uk.pdf": "ec530f2336b3cb955907696131267bddf581ca85aa58d43f72239e95fc92d0aa",
+    "timezone-en.pdf": "97bb116f06cd821d5ac543434269de2093cc52e0223cd958312cceb7a8e633b5",
+    "timezone-ru.pdf": "2c6c3299a2555f7d8f0486ca852cc9e91f6e43319668a4a0e33c261cdc861d67",
+    "timezone-uk.pdf": "076d2c09266278ea764cf9c78c5247ed35945dc561c94f241dfa8a78b36d6982"
+  },
+  "passed": 9,
+  "failed": 0,
+  "exit_code": 0
+}

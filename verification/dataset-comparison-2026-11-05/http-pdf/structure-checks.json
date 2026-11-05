@@ -1,0 +1,28 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 3,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "gsc-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 39,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc-ru.pdf",
+      "pages": 1,
+      "marked_text_spans": 41,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "gsc-uk.pdf",
+      "pages": 1,
+      "marked_text_spans": 40,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    }
+  ]
+}

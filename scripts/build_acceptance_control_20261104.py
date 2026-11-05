@@ -1,6 +1,7 @@
 """Expose every local gate separately from deferred external acceptance; never promote legacy claims."""
 from pathlib import Path
 import csv,hashlib,json,argparse,re
+from proof_freshness import scoped_revalidation
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser();parser.add_argument('--out',default='verification/acceptance-control-2026-11-04');parser.add_argument('--date',default='2026-11-04');args=parser.parse_args()
 assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',args.date), 'INVALID_SNAPSHOT_DATE'
@@ -30,10 +31,11 @@ stages={
  'disk-cleanup':['schema'],
  'unicode-pdf':list(base['services']),
  'html-factors':['page_seo','schema'],
+ 'dataset-comparison':['history','gsc','gsc_queries','ga4'],
 }
 receipts={}
 for stage,services in stages.items():
- path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors'] else f'verification/{stage}-2026-11-04/receipt.json')
+ path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison'] else f'verification/{stage}-2026-11-04/receipt.json')
  if not path.exists():continue
  data=json.loads(path.read_text());assert data.get('status')=='PASS',(stage,'failed receipt')
  hashes=next((data[k] for k in ['sha256','source_sha256','evidence_hashes'] if isinstance(data.get(k),dict)),{})
@@ -43,10 +45,15 @@ for stage,services in stages.items():
   if not target.is_file():missing.append(file)
   elif hashlib.sha256(target.read_bytes()).hexdigest()!=digest:changed.append(file)
  receipts[stage]={'path':str(path.relative_to(root)),'services':services,'recorded_status':'PASS','hashed_files':len(hashes),'changed_since_run':changed,'missing_since_run':missing,'snapshot_matches':not changed and not missing if hashes else None}
+for stage,info in receipts.items():
+ proof=json.loads((root/info['path']).read_text())
+ amendment=scoped_revalidation(root,info['path'],proof,info['changed_since_run'],info['missing_since_run'],'verification/dataset-comparison-2026-11-05/receipt.json')
+ info['scoped_revalidation']=amendment
+ info['effective_snapshot_matches']=info['snapshot_matches'] is True or amendment is not None
 local_gates=['complete_specification','all_branch_oracles','invalid_empty_boundary','row_size_time_limits','repeat_cancel_retry','recommendation_chain','persistence_and_access','browser_all_locales','visual_pdf_and_reading_order','accessibility_and_pdfua']
 shared_gates={}
-for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup','unicode-pdf','html-factors']:
- path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors'] else f'verification/{stage}-2026-11-04/receipt.json')
+for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup','unicode-pdf','html-factors','dataset-comparison']:
+ path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison'] else f'verification/{stage}-2026-11-04/receipt.json')
  if path.exists():
   data=json.loads(path.read_text())
   assert data['status']=='PASS'
@@ -62,7 +69,7 @@ for stage in ['commerce-factors','html-factors']:
  if not info:continue
  proof=json.loads((root/info['path']).read_text());assert proof['status']=='PASS'
  proof_ids=proof.get('bounded_factor_ids',[]);assert len(proof_ids)==len(set(proof_ids)) and set(proof_ids)<=set(ids)
- if not info['snapshot_matches']:
+ if not info['effective_snapshot_matches']:
   stale_proofs.append((stage,set(proof_ids)));continue
  for id in proof_ids:
   paths=proof.get('test_paths_by_factor',{}).get(id,proof.get('independent_test_paths',[]));assert paths,(stage,id,'missing oracle')

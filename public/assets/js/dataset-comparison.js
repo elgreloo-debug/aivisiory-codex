@@ -1,0 +1,33 @@
+/* Read-only saved-report comparisons. Server data is rendered through textContent only. */
+(()=>{'use strict';
+ const form=document.getElementById('dataset-comparison-form'),config=document.getElementById('workspace-config');
+ if(!form||!config)return;
+ const c=JSON.parse(config.textContent),t=JSON.parse(document.getElementById('dataset-comparison-text').textContent);
+ const root=document.getElementById('dataset-comparison-result'),message=document.getElementById('dataset-comparison-message'),nav=document.getElementById('dataset-comparison-pages'),pdf=document.getElementById('dataset-comparison-pdf');
+ let busy=false,selection=null;
+ const add=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;};
+ function parameters(){const fields=new FormData(form),p=new URLSearchParams({project_id:String(c.project),report_kind:'service',compare_baseline:fields.get('compare_baseline'),compare_current:fields.get('compare_current'),group_by:fields.get('group_by'),lang:c.lang});for(const key of ['query','url','device','country','channel']){const value=fields.get('filter_'+key);if(value!=='')p.set('comparison_filters['+key+']',value);}return p;}
+ async function load(page=1){
+  if(busy)return;busy=true;message.textContent=t.loading;root.setAttribute('aria-busy','true');pdf.hidden=true;nav.replaceChildren();
+  const controls=[...form.querySelectorAll('input,select,button')];controls.forEach(n=>n.disabled=true);
+  try{
+   const p=new URLSearchParams(selection);p.set('comparison_page',String(page));
+   const response=await fetch('/aivisiory/api/local-reports?'+p,{credentials:'same-origin'});if(!response.ok)throw Error('REQUEST');const data=await response.json(),r=data.comparison,d=data.display,mt=c.metric_text||{};const metric=name=>{const split=name.lastIndexOf(' :: ');return split<0?name:name.slice(0,split+4)+(mt[name.slice(split+4)]||name.slice(split+4));};const unit=value=>{const parts=String(value).split(' ');return (mt[parts[0]]||parts[0])+parts.slice(1).map(p=>' '+p).join('');};
+   root.replaceChildren();add(root,'h4',t.title+' · '+r.baseline.id+' → '+r.current.id);add(root,'p',t.states[d.status]||d.status);
+   if(d.reason)add(root,'p',d.reason);
+   for(const row of d.changes||[])add(root,'p',metric(row.metric)+': '+String(row.before)+' → '+String(row.after)+' '+unit(row.unit)+(row.currency?' '+row.currency:''));
+   for(const row of d.not_measured||[])add(root,'p',metric(row.metric)+': '+row.reason);
+   for(const limit of d.limitations||[])add(root,'p',limit);
+   add(nav,'span',t.page+' '+r.page+(r.total_pages?' / '+r.total_pages:'')+' · '+t.groups+': '+r.total_groups);
+   for(const [label,target] of [[t.previous,r.page-1],[t.next,r.page+1]])if(target>=1&&target<=r.total_pages){const b=add(nav,'button',label);b.type='button';b.addEventListener('click',()=>load(target));}
+   p.set('format','pdf');pdf.href='/aivisiory/api/local-reports?'+p;pdf.hidden=false;message.textContent=r.total_groups?'':d.reason||t.empty;root.focus();
+  }catch(_){root.replaceChildren();message.textContent=t.error;}
+  finally{controls.forEach(n=>n.disabled=false);root.removeAttribute('aria-busy');busy=false;}
+ }
+ const list=document.getElementById('service-report-list');
+ function selectReports(){if(!list)return;for(const row of list.querySelectorAll('[data-row]')){if(row.dataset.comparisonBound||!/^gsc(?:_queries)? #|^ga4 #/.test(row.querySelector('strong')?.textContent||''))continue;row.dataset.comparisonBound='true';for(const side of ['baseline','current']){const button=add(row,'button',t[side]);button.type='button';button.setAttribute('aria-label',t[side]+' '+row.dataset.row);button.addEventListener('click',()=>{if(busy)return;const field=form.elements.namedItem('compare_'+side);field.value=row.dataset.row;field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();});}}}
+ selectReports();if(list)new MutationObserver(selectReports).observe(list,{childList:true,subtree:true});
+ form.addEventListener('submit',event=>{event.preventDefault();selection=parameters();load();});
+ // Editing makes the previous output explicitly stale; it cannot retain an old export link.
+ form.addEventListener('input',()=>{if(!busy){pdf.hidden=true;nav.replaceChildren();root.replaceChildren();message.textContent='';}});
+})();

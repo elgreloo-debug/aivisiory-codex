@@ -1,0 +1,93 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tests/check_tagged_pdfs.py",
+      "--folder",
+      "verification/dataset-comparison-2026-11-05/pdf",
+      "--expected",
+      "9",
+      "--require-ua-metadata"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/pdf-0.log"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "scripts/validate_service_pdfua_20261104.py",
+      "--folder",
+      "verification/dataset-comparison-2026-11-05/pdf",
+      "--expected",
+      "9",
+      "--validator",
+      "/workspace/aivisiory-codex/.local/test-tools/verapdf/verapdf"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/pdf-1.log"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tests/check_tagged_pdfs.py",
+      "--folder",
+      "verification/dataset-comparison-2026-11-05/http-pdf",
+      "--expected",
+      "3",
+      "--require-ua-metadata"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/pdf-2.log"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "scripts/validate_service_pdfua_20261104.py",
+      "--folder",
+      "verification/dataset-comparison-2026-11-05/http-pdf",
+      "--expected",
+      "3",
+      "--validator",
+      "/workspace/aivisiory-codex/.local/test-tools/verapdf/verapdf"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/pdf-3.log"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tests/check_tagged_pdfs.py",
+      "--folder",
+      "verification/dataset-comparison-2026-11-05/smoke-pdf",
+      "--expected",
+      "1",
+      "--require-ua-metadata"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/pdf-4.log"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "scripts/validate_service_pdfua_20261104.py",
+      "--folder",
+      "verification/dataset-comparison-2026-11-05/smoke-pdf",
+      "--expected",
+      "1",
+      "--validator",
+      "/workspace/aivisiory-codex/.local/test-tools/verapdf/verapdf"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/pdf-5.log"
+  },
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tests/check_dataset_comparison_pdfs_20261105.py",
+      "--out",
+      "verification/dataset-comparison-2026-11-05"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/pdf-6.log"
+  }
+]

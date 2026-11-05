@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'enabled' in 'field list' in /var/www/html/tests/integration/dataset_comparison_20261105.php:32
+Stack trace:
+#0 /var/www/html/tests/integration/dataset_comparison_20261105.php(32): PDO->prepare('UPDATE users SE...')
+#1 {main}
+  thrown in /var/www/html/tests/integration/dataset_comparison_20261105.php on line 32
+

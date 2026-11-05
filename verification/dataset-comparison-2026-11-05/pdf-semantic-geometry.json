@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "pdf/ga4-en.pdf",
+      "pages": 2,
+      "words": 311,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "pdf/ga4-ru.pdf",
+      "pages": 2,
+      "words": 309,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "pdf/ga4-uk.pdf",
+      "pages": 2,
+      "words": 309,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "pdf/gsc-en.pdf",
+      "pages": 1,
+      "words": 263,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "pdf/gsc-ru.pdf",
+      "pages": 1,
+      "words": 255,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "pdf/gsc-uk.pdf",
+      "pages": 1,
+      "words": 255,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "pdf/timezone-en.pdf",
+      "pages": 1,
+      "words": 174,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "pdf/timezone-ru.pdf",
+      "pages": 1,
+      "words": 167,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "pdf/timezone-uk.pdf",
+      "pages": 1,
+      "words": 167,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "http-pdf/gsc-en.pdf",
+      "pages": 1,
+      "words": 263,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "http-pdf/gsc-ru.pdf",
+      "pages": 1,
+      "words": 255,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "http-pdf/gsc-uk.pdf",
+      "pages": 1,
+      "words": 255,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    },
+    {
+      "file": "smoke-pdf/ga4-en.pdf",
+      "pages": 2,
+      "words": 311,
+      "semantic_text": "PASS",
+      "geometry": "PASS"
+    }
+  ],
+  "scope": "Independent extraction, known numeric counterexamples and Poppler bounding boxes; not full visual or human PDF/UA acceptance"
+}

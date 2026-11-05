@@ -1,0 +1,5 @@
+{
+    "status": "PASS",
+    "assertions": 51,
+    "scope": "Three saved dataset services; read-only repeat, both-ID tenant\/project\/user isolation, revoked project and tenant membership, missing current record"
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "scripts/check_docker_headroom.py",
+      "--image",
+      "aivisiory-dev:php83"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/unit-0.log"
+  },
+  {
+    "command": [
+      "docker",
+      "--host=unix:///var/run/docker.sock",
+      "compose",
+      "-p",
+      "aivisiory-audit-20261103",
+      "--env-file",
+      ".local/audit-2026-11-03.env",
+      "-f",
+      "infra/compose.cloud.yml",
+      "run",
+      "--rm",
+      "--no-deps",
+      "--user",
+      "1000:1000",
+      "-e",
+      "AIVISIORY_DISPOSABLE_DB=YES",
+      "-e",
+      "AIVISIORY_COMPARISON_OUT=verification/dataset-comparison-2026-11-05",
+      "runner",
+      "php",
+      "tests/dataset_comparison_20261105.php"
+    ],
+    "exit_code": 0,
+    "log": "verification/dataset-comparison-2026-11-05/unit-1.log"
+  }
+]

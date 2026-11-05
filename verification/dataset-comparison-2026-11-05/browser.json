@@ -1,0 +1,554 @@
+{
+  "completed": true,
+  "scope": "Chromium/local HTTP;3 locales,390/1280,filters/pagination/error/focus/PDF; prior page_seo full-case SSR on modified template",
+  "checks": [
+    {
+      "name": "inherited HTML factor A22 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor B19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G14 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G15 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G16 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D08 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D09 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E03 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E04 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E17 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H02 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H05 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor I06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor I07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor N10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison form localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "all controls labelled en",
+      "status": "PASS"
+    },
+    {
+      "name": "history selection buttons en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized comparison status en",
+      "status": "PASS"
+    },
+    {
+      "name": "actual query before/after en",
+      "status": "PASS"
+    },
+    {
+      "name": "missing group retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized limits en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus moved to result en",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated comparison PDF en",
+      "status": "PASS"
+    },
+    {
+      "name": "stale PDF removed after edit en",
+      "status": "PASS"
+    },
+    {
+      "name": "exact filter en",
+      "status": "PASS"
+    },
+    {
+      "name": "empty filter state en",
+      "status": "PASS"
+    },
+    {
+      "name": "empty filter has no page 1/0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "GA4 signed revenue en",
+      "status": "PASS"
+    },
+    {
+      "name": "fractional events en",
+      "status": "PASS"
+    },
+    {
+      "name": "pagination only selected page en",
+      "status": "PASS"
+    },
+    {
+      "name": "page-bound export en",
+      "status": "PASS"
+    },
+    {
+      "name": "safe error state en",
+      "status": "PASS"
+    },
+    {
+      "name": "no stale result on error en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile form 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile form 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor A22 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor B19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G14 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G15 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G16 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D08 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D09 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E03 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E04 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E17 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H02 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H05 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor I06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor I07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor N10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison form localized ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all controls labelled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "history selection buttons ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized comparison status ru",
+      "status": "PASS"
+    },
+    {
+      "name": "actual query before/after ru",
+      "status": "PASS"
+    },
+    {
+      "name": "missing group retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized limits ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focus moved to result ru",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated comparison PDF ru",
+      "status": "PASS"
+    },
+    {
+      "name": "stale PDF removed after edit ru",
+      "status": "PASS"
+    },
+    {
+      "name": "exact filter ru",
+      "status": "PASS"
+    },
+    {
+      "name": "empty filter state ru",
+      "status": "PASS"
+    },
+    {
+      "name": "empty filter has no page 1/0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "GA4 signed revenue ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fractional events ru",
+      "status": "PASS"
+    },
+    {
+      "name": "pagination only selected page ru",
+      "status": "PASS"
+    },
+    {
+      "name": "page-bound export ru",
+      "status": "PASS"
+    },
+    {
+      "name": "safe error state ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no stale result on error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile form 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile form 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor A22 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor B19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G14 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G15 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G16 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor G18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D08 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor D09 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E03 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E04 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor E17 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H02 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H05 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor H18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor I06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor I07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "inherited HTML factor N10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison form localized uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all controls labelled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "history selection buttons uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized comparison status uk",
+      "status": "PASS"
+    },
+    {
+      "name": "actual query before/after uk",
+      "status": "PASS"
+    },
+    {
+      "name": "missing group retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized limits uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focus moved to result uk",
+      "status": "PASS"
+    },
+    {
+      "name": "authenticated comparison PDF uk",
+      "status": "PASS"
+    },
+    {
+      "name": "stale PDF removed after edit uk",
+      "status": "PASS"
+    },
+    {
+      "name": "exact filter uk",
+      "status": "PASS"
+    },
+    {
+      "name": "empty filter state uk",
+      "status": "PASS"
+    },
+    {
+      "name": "empty filter has no page 1/0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "GA4 signed revenue uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fractional events uk",
+      "status": "PASS"
+    },
+    {
+      "name": "pagination only selected page uk",
+      "status": "PASS"
+    },
+    {
+      "name": "page-bound export uk",
+      "status": "PASS"
+    },
+    {
+      "name": "safe error state uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no stale result on error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile form 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile form 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid HTTP &group_by=channel",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid HTTP &group_by=query,query",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid HTTP &group_by=query&comparison_page=0",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid HTTP &group_by=query&comparison_filters[query][]=x",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid HTTP &group_by=query&comparison_filters[bogus]=x",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only HTTP no report inserted",
+      "status": "PASS"
+    },
+    {
+      "name": "existing report GET preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "existing history POST preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "existing POST idempotency preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "GSC POST for XSS fixture",
+      "status": "PASS"
+    },
+    {
+      "name": "XSS label is literal text",
+      "status": "PASS"
+    }
+  ]
+}

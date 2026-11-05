@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "containers": [],
+  "volumes": [
+    "aivisiory-audit-20261103_db"
+  ],
+  "images": [
+    "aivisiory-browser:v513",
+    "aivisiory-dev:php83",
+    "mysql:8.4"
+  ],
+  "disk_bytes": {
+    "total": 8417406976,
+    "used": 1429352448,
+    "free": 6541783040
+  },
+  "cleanup": "Only own disposable fixtures/containers and generated Python cache; current DB volume, private settings/backups, source and proof history retained",
+  "removed_temporary_files": [
+    "scripts/__pycache__/proof_freshness.cpython-312.pyc"
+  ]
+}
