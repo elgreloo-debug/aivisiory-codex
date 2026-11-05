@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/local_schedule_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/scheduler-logs/0-local_schedule_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 11 local schedule assertions\n",
+      "seconds": 0.023
+    },
+    {
+      "file": "tests/integration/local_schedule_cli_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/scheduler-logs/1-local_schedule_cli_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 8 real local scheduler checks\n",
+      "seconds": 0.174
+    },
+    {
+      "file": "tests/snapshot_ddl_scope.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/scheduler-logs/2-snapshot_ddl_scope.log",
+      "exit_code": 0,
+      "output": "PASS 10 snapshot DDL scope checks\n",
+      "seconds": 0.014
+    }
+  ],
+  "assertions_enabled": true
+}

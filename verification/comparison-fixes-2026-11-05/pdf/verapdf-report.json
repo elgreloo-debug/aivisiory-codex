@@ -1,0 +1,223 @@
+{"report":{"buildInformation":{"releaseDetails":[{
+  "id" : "core",
+  "version" : "1.30.3",
+  "buildDate" : 1791367320000
+},{
+  "id" : "validation-model",
+  "version" : "1.30.3",
+  "buildDate" : 1791380640000
+},{
+  "id" : "apps",
+  "version" : "1.30.3",
+  "buildDate" : 1791381120000
+}]},"jobs":[{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/ga4-en.pdf",
+  "size" : 405941
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6051,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885325188,
+  "finish" : 1793885326028,
+  "duration" : "00:00:00.840",
+  "difference" : 840
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/gsc-ru.pdf",
+  "size" : 404842
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6023,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885326083,
+  "finish" : 1793885326396,
+  "duration" : "00:00:00.313",
+  "difference" : 313
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/gsc-uk.pdf",
+  "size" : 404428
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5976,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885326399,
+  "finish" : 1793885326630,
+  "duration" : "00:00:00.231",
+  "difference" : 231
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/ga4-ru.pdf",
+  "size" : 407485
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6942,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885326632,
+  "finish" : 1793885326915,
+  "duration" : "00:00:00.283",
+  "difference" : 283
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/timezone-uk.pdf",
+  "size" : 401965
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4669,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885326920,
+  "finish" : 1793885327105,
+  "duration" : "00:00:00.185",
+  "difference" : 185
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/timezone-ru.pdf",
+  "size" : 402169
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4699,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885327110,
+  "finish" : 1793885327299,
+  "duration" : "00:00:00.189",
+  "difference" : 189
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/gsc-en.pdf",
+  "size" : 403352
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5389,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885327303,
+  "finish" : 1793885327492,
+  "duration" : "00:00:00.189",
+  "difference" : 189
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/timezone-en.pdf",
+  "size" : 400719
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4162,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885327496,
+  "finish" : 1793885327620,
+  "duration" : "00:00:00.124",
+  "difference" : 124
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/comparison-fixes-2026-11-05/pdf/ga4-uk.pdf",
+  "size" : 406843
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6809,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1793885327627,
+  "finish" : 1793885327746,
+  "duration" : "00:00:00.119",
+  "difference" : 119
+}}],"batchSummary":{
+  "duration" : {
+    "start" : 1793885325110,
+    "finish" : 1793885327748,
+    "duration" : "00:00:02.638",
+    "difference" : 2638
+  },
+  "totalJobs" : 9,
+  "outOfMemory" : 0,
+  "veraExceptions" : 0,
+  "failedEncryptedJobs" : 0,
+  "failedParsingJobs" : 0,
+  "validationSummary" : {
+    "nonCompliantPdfaCount" : 0,
+    "failedJobCount" : 0,
+    "compliantPdfaCount" : 9,
+    "totalJobCount" : 9,
+    "successfulJobCount" : 9
+  },
+  "featuresSummary" : {
+    "failedJobCount" : 0,
+    "totalJobCount" : 0,
+    "successfulJobCount" : 0
+  },
+  "repairSummary" : {
+    "failedJobCount" : 0,
+    "totalJobCount" : 0,
+    "successfulJobCount" : 0
+  },
+  "multiJob" : true
+}}}

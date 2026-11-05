@@ -1,8 +1,9 @@
 """Independent PDF text and Poppler page geometry checks, including HTTP exports."""
 from pathlib import Path
-import argparse,json,subprocess,xml.etree.ElementTree as ET
+import argparse,json,subprocess,xml.etree.ElementTree as ET,sys
 from pypdf import PdfReader
-p=argparse.ArgumentParser();p.add_argument('--out',default='verification/dataset-comparison-2026-11-05');args=p.parse_args();root=Path(__file__).resolve().parents[1];folder=(root/args.out).resolve();assert (root/'verification').resolve() in folder.parents
+p=argparse.ArgumentParser();p.add_argument('--out',default='verification/dataset-comparison-2026-11-05');args=p.parse_args();root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'scripts'));from proof_output_guard import output_directory
+folder=output_directory(root,args.out);assert (root/'verification').resolve() in folder.parents
 files=sorted(folder.glob('pdf/*.pdf'))+sorted(folder.glob('http-pdf/*.pdf'))+sorted(folder.glob('smoke-pdf/*.pdf'));assert len(files)==13;results=[]
 for path in files:
  reader=PdfReader(path,strict=True);text='\n'.join(page.extract_text() for page in reader.pages)

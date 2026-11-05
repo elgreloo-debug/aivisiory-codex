@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scheduler_healthy": true,
+  "health_repeat_observed": true,
+  "backup_verified": true,
+  "backup_key_private": true,
+  "health_completed_at": 1793886398,
+  "backup_completed_at": 1793885436,
+  "tables": 74,
+  "scope": "Local disposable database only; scheduler and MySQL remain active. Docker health inspected separately. No production or external provider."
+}

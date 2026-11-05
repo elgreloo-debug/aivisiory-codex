@@ -1,0 +1,30 @@
+{
+    "status": "PASS",
+    "assertions": 143,
+    "failures": [],
+    "factor_ids": [
+        "A22",
+        "B19",
+        "D06",
+        "G09",
+        "G14",
+        "G15",
+        "G16",
+        "G18",
+        "D07",
+        "H10",
+        "D08",
+        "D09",
+        "E03",
+        "E04",
+        "E17",
+        "H02",
+        "H05",
+        "H18",
+        "I06",
+        "I07",
+        "N10"
+    ],
+    "scope": "Supplied static HTML declarations only. No business\/legal validity, rendered usability, identity, factual freshness, search eligibility or ranking claims.",
+    "fully_accepted": false
+}

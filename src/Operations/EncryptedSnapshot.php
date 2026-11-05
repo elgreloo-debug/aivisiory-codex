@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Operations;
-require_once __DIR__.'/SnapshotDdl.php';
+require_once __DIR__.'/SnapshotDdl.php';require_once __DIR__.'/SnapshotMemoryBudget.php';
 /** Bounded encrypted logical MySQL snapshot. Operator CLI only; no HTTP restore. */
 final class EncryptedSnapshot {
  public const MAX_BYTES=67108864;
@@ -16,15 +16,29 @@ final class EncryptedSnapshot {
  public static function export(\PDO $db,string $path,#[\SensitiveParameter] string $key):array {
   if(strlen($key)!==32||$db->inTransaction()||$db->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql')throw new \InvalidArgumentException('INVALID_BACKUP_CONFIG');
   $parent=realpath(dirname($path));$public=realpath(__DIR__.'/../../public');if(!$parent||$parent===$public||str_starts_with($parent,$public.DIRECTORY_SEPARATOR)||file_exists($path))throw new \InvalidArgumentException('PRIVATE_NEW_BACKUP_PATH_REQUIRED');
-  $tables=[];$bytes=0;$db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');$db->beginTransaction();
-  try{foreach($db->query('SHOW TABLES')->fetchAll(\PDO::FETCH_COLUMN) as $table){$id=self::ident($table);$ddl=$db->query('SHOW CREATE TABLE '.$id)->fetch(\PDO::FETCH_NUM)[1];$rows=[];$query=$db->query('SELECT * FROM '.$id);while($row=$query->fetch(\PDO::FETCH_ASSOC)){foreach($row as &$v)$v=$v===null?null:base64_encode((string)$v);unset($v);$encoded=json_encode($row,JSON_THROW_ON_ERROR);$bytes+=strlen($encoded);if($bytes>self::MAX_BYTES)throw new \LengthException('BACKUP_TOO_LARGE');$rows[]=$row;}$tables[$table]=['ddl'=>$ddl,'rows'=>$rows];}$db->commit();}catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
-  $plain=json_encode(['format'=>'aivisiory-logical-v516','created_at'=>gmdate('c'),'tables'=>$tables],JSON_THROW_ON_ERROR);if(strlen($plain)>self::MAX_BYTES)throw new \LengthException('BACKUP_TOO_LARGE');
-  $iv=random_bytes(12);$tag='';$cipher=openssl_encrypt($plain,'aes-256-gcm',$key,OPENSSL_RAW_DATA,$iv,$tag,'AIVisiory-v516',16);if(!is_string($cipher))throw new \RuntimeException('BACKUP_ENCRYPTION_FAILED');$blob="AIV516\0".$iv.$tag.$cipher;
-  $f=fopen($path,'x');if(!$f)throw new \RuntimeException('BACKUP_CREATE_FAILED');chmod($path,0600);try{if(fwrite($f,$blob)!==strlen($blob))throw new \RuntimeException('BACKUP_WRITE_FAILED');}finally{fclose($f);}
-  return ['tables'=>count($tables),'bytes'=>strlen($blob),'sha256'=>hash('sha256',$blob),'encrypted'=>true];
+  // Stream JSON rows to a private, byte-capped spool, preserving the legacy archive format.
+  $temporary=tempnam($parent,'.aiv-plain-');if($temporary===false)throw new \RuntimeException('BACKUP_SPOOL_UNAVAILABLE');chmod($temporary,0600);$stream=fopen($temporary,'w+b');if(!$stream){unlink($temporary);throw new \RuntimeException('BACKUP_SPOOL_UNAVAILABLE');}
+  $bytes=0;$tableCount=0;$buffered=(bool)$db->getAttribute(\PDO::MYSQL_ATTR_USE_BUFFERED_QUERY);$created=false;
+  $write=static function(string $chunk)use($stream,&$bytes):void{$length=strlen($chunk);if($length>self::MAX_BYTES-$bytes)throw new \LengthException('BACKUP_TOO_LARGE');if(fwrite($stream,$chunk)!==$length)throw new \RuntimeException('BACKUP_SPOOL_WRITE_FAILED');$bytes+=$length;};
+  try{
+   $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');$db->beginTransaction();$names=$db->query('SHOW TABLES')->fetchAll(\PDO::FETCH_COLUMN);$db->setAttribute(\PDO::MYSQL_ATTR_USE_BUFFERED_QUERY,false);
+   $write('{"format":"aivisiory-logical-v516","created_at":'.json_encode(gmdate('c'),JSON_THROW_ON_ERROR).',"tables":{');
+   foreach($names as $table){$id=self::ident($table);$ddlQuery=$db->query('SHOW CREATE TABLE '.$id);$ddl=$ddlQuery->fetch(\PDO::FETCH_NUM)[1];$ddlQuery->closeCursor();if($tableCount++)$write(',');$write(json_encode($table,JSON_THROW_ON_ERROR).':{"ddl":'.json_encode($ddl,JSON_THROW_ON_ERROR).',"rows":[');$query=$db->query('SELECT * FROM '.$id);$first=true;
+    try{while($row=$query->fetch(\PDO::FETCH_ASSOC)){foreach($row as &$v)$v=$v===null?null:base64_encode((string)$v);unset($v);if(!$first)$write(',');$write(json_encode($row,JSON_THROW_ON_ERROR));$first=false;}}finally{$query->closeCursor();}
+    $write(']}');
+   }
+   $write('}}');$db->commit();$db->setAttribute(\PDO::MYSQL_ATTR_USE_BUFFERED_QUERY,$buffered);
+   SnapshotMemoryBudget::assertCapacity($bytes);rewind($stream);$plain=stream_get_contents($stream);if(!is_string($plain)||strlen($plain)!==$bytes)throw new \RuntimeException('BACKUP_SPOOL_READ_FAILED');
+   $iv=random_bytes(12);$tag='';$cipher=openssl_encrypt($plain,'aes-256-gcm',$key,OPENSSL_RAW_DATA,$iv,$tag,'AIVisiory-v516',16);unset($plain);if(!is_string($cipher))throw new \RuntimeException('BACKUP_ENCRYPTION_FAILED');
+   $file=fopen($path,'x');if(!$file)throw new \RuntimeException('BACKUP_CREATE_FAILED');$created=true;chmod($path,0600);
+   try{$header="AIV516\0".$iv.$tag;if(fwrite($file,$header)!==strlen($header)||fwrite($file,$cipher)!==strlen($cipher))throw new \RuntimeException('BACKUP_WRITE_FAILED');}finally{fclose($file);}
+   return ['tables'=>$tableCount,'bytes'=>35+strlen($cipher),'sha256'=>hash_file('sha256',$path),'encrypted'=>true];
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();if($created&&is_file($path))unlink($path);throw $e;}
+  finally{$db->setAttribute(\PDO::MYSQL_ATTR_USE_BUFFERED_QUERY,$buffered);fclose($stream);if(is_file($temporary))unlink($temporary);}
+
  }
  public static function read(string $path,#[\SensitiveParameter] string $key):array {
-  if(strlen($key)!==32||!is_file($path)||filesize($path)>self::MAX_BYTES+1024)throw new \InvalidArgumentException('INVALID_BACKUP');$blob=file_get_contents($path);
+  if(strlen($key)!==32||!is_file($path)||filesize($path)>self::MAX_BYTES+1024)throw new \InvalidArgumentException('INVALID_BACKUP');SnapshotMemoryBudget::assertCapacity((int)filesize($path),64);$blob=file_get_contents($path);
   if(!is_string($blob)||strlen($blob)<35||substr($blob,0,7)!=="AIV516\0")throw new \InvalidArgumentException('INVALID_BACKUP');
   $plain=openssl_decrypt(substr($blob,35),'aes-256-gcm',$key,OPENSSL_RAW_DATA,substr($blob,7,12),substr($blob,19,16),'AIVisiory-v516');if(!is_string($plain))throw new \DomainException('BACKUP_AUTHENTICATION_FAILED');
   $data=json_decode($plain,true,16,JSON_THROW_ON_ERROR);if(($data['format']??null)!=='aivisiory-logical-v516'||!is_array($data['tables']??null))throw new \DomainException('INVALID_BACKUP_FORMAT');return $data;

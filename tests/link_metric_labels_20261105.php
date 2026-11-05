@@ -1,0 +1,7 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';require_once __DIR__.'/../src/ServiceWorkbench/View.php';require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';require_once __DIR__.'/support/PdfUnicodeText.php';
+use AIVisiory\ServiceWorkbench\{Executor,View,Pdf};$n=0;
+$keys=['linked_targets','provided_link_responses','available_link_observations','broken_observations','unresolved_link_responses','unmeasured_links'];
+foreach(['en','ru','uk','ua'] as $lang){$r=Executor::run('broken_links',['html'=>'<a href="/target">Target</a>','link_responses'=>[['url'=>'https://example.org/target','status'=>429,'observed_at'=>'2026-11-01T12:00:00Z']]],7,$lang,['url'=>'https://example.org/']);$saved=['id'=>1,'created_at'=>'2026-11-05 00:00:00','result'=>$r];$html=View::render($saved,$lang);preg_match('~<dl class="metrics">(.*?)</dl>~s',$html,$match);$pdf=PdfUnicodeText::extract(Pdf::render($saved,$lang));foreach($keys as $key){if(str_contains($match[1]??'',$key)||str_contains($pdf,$key.':'))throw new RuntimeException('RAW_METRIC_LABEL_'.$key);$n++;}$expected=match($lang){'ru'=>'Цели без HTTP-наблюдений','uk','ua'=>'Цілі без HTTP-спостережень',default=>'Targets without HTTP observations'};if(!str_contains($html,$expected)||!str_contains($pdf,$expected))throw new RuntimeException('MEANINGFUL_LINK_TRANSLATION');$n++;}
+echo "PASS $n localized HTML/PDF metric-label assertions\n";

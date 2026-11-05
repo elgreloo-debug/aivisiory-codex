@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/snapshot_memory_budget_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/operations-logs/0-snapshot_memory_budget_20261105.log",
+      "exit_code": 0,
+      "output": "PASS memory limit parsing and fail-before-allocation budget\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/bounded_retry_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/operations-logs/1-bounded_retry_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 16 bounded read-only retry assertions\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/integration/audit_integrity_backup_20261105.php",
+      "status": "FAIL",
+      "log": "verification/audit-fixes-2026-11-05/operations-logs/2-audit_integrity_backup_20261105.log",
+      "exit_code": 255,
+      "output": "Restore test called parameters in the wrong order; subsequent cleanup attempted a nonexistent schema. Test invocation and cleanup corrected. Original trace arguments redacted because they contained an ephemeral fixture-only key.",
+      "seconds": 0.86
+    },
+    {
+      "file": "tests/google_oauth_hardening_v86.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/operations-logs/3-google_oauth_hardening_v86.log",
+      "exit_code": 0,
+      "output": "Google OAuth v86 checks passed\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/google_oauth_v62.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/operations-logs/4-google_oauth_v62.log",
+      "exit_code": 0,
+      "output": "google_oauth_v62 OK\n",
+      "seconds": 0.015
+    }
+  ],
+  "assertions_enabled": true
+}

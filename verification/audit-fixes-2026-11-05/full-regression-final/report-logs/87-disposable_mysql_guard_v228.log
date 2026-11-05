@@ -1,0 +1,6 @@
+PASS unix guard precedes apply
+PASS windows guard precedes apply
+PASS guard validates live database
+PASS guard requires consent
+PASS guard requires MySQL
+PASS guard fails closed

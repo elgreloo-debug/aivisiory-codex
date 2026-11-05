@@ -1,0 +1,664 @@
+{
+    "status": "PASS",
+    "assertions": 177,
+    "large_comparison_seconds": 0.10578393936157227,
+    "memory_peak_bytes": 16777216,
+    "cases": {
+        "gsc": {
+            "version": "dataset-comparison-20261105",
+            "status": "PARTIAL_COMPARISON",
+            "reason": null,
+            "dimensions": [
+                "query"
+            ],
+            "filters": [],
+            "page": 1,
+            "page_size": 25,
+            "total_groups": 4,
+            "total_pages": 1,
+            "groups": [
+                {
+                    "dimensions": {
+                        "query": "alpha"
+                    },
+                    "status": "COMPARABLE",
+                    "baseline": {
+                        "clicks": 5,
+                        "impressions": 40,
+                        "ctr": 0.125,
+                        "position": 8
+                    },
+                    "current": {
+                        "clicks": 10,
+                        "impressions": 40,
+                        "ctr": 0.25,
+                        "position": 8
+                    },
+                    "changes": [
+                        {
+                            "metric": "clicks",
+                            "before": 5,
+                            "after": 10,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        },
+                        {
+                            "metric": "impressions",
+                            "before": 40,
+                            "after": 40,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "UNCHANGED"
+                        },
+                        {
+                            "metric": "ctr",
+                            "before": 0.125,
+                            "after": 0.25,
+                            "unit": "ratio",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        },
+                        {
+                            "metric": "position",
+                            "before": 8,
+                            "after": 8,
+                            "unit": "average_position",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "UNCHANGED"
+                        }
+                    ],
+                    "not_measured": [],
+                    "reason": null
+                },
+                {
+                    "dimensions": {
+                        "query": "beta"
+                    },
+                    "status": "PARTIAL_COMPARISON",
+                    "baseline": {
+                        "clicks": 0,
+                        "impressions": 0,
+                        "ctr": null,
+                        "position": null
+                    },
+                    "current": {
+                        "clicks": 2,
+                        "impressions": 10,
+                        "ctr": 0.2,
+                        "position": 4
+                    },
+                    "changes": [
+                        {
+                            "metric": "clicks",
+                            "before": 0,
+                            "after": 2,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        },
+                        {
+                            "metric": "impressions",
+                            "before": 0,
+                            "after": 10,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        }
+                    ],
+                    "not_measured": [
+                        {
+                            "metric": "ctr",
+                            "reason": "NOT_MEASURED"
+                        },
+                        {
+                            "metric": "position",
+                            "reason": "NOT_MEASURED"
+                        }
+                    ],
+                    "reason": null
+                },
+                {
+                    "dimensions": {
+                        "query": "new"
+                    },
+                    "status": "CURRENT_ONLY",
+                    "baseline": null,
+                    "current": {
+                        "clicks": 1,
+                        "impressions": 10,
+                        "ctr": 0.1,
+                        "position": 2
+                    },
+                    "changes": [],
+                    "not_measured": [],
+                    "reason": "MISSING_IN_ONE_REPORT"
+                },
+                {
+                    "dimensions": {
+                        "query": "old"
+                    },
+                    "status": "BASELINE_ONLY",
+                    "baseline": {
+                        "clicks": 1,
+                        "impressions": 10,
+                        "ctr": 0.1,
+                        "position": 3
+                    },
+                    "current": null,
+                    "changes": [],
+                    "not_measured": [],
+                    "reason": "MISSING_IN_ONE_REPORT"
+                }
+            ],
+            "baseline": {
+                "id": 11,
+                "service": "gsc",
+                "method_version": "service-workbench-20261105-html",
+                "analyzed_at": "2026-11-05T13:26:26Z",
+                "period": {
+                    "start": "2026-11-01",
+                    "end": "2026-11-07",
+                    "kind": "SUPPLIED_DATE_RANGE"
+                },
+                "currency": null,
+                "source_context": {
+                    "complete": true,
+                    "filters": [],
+                    "property": "sc-domain:example.org",
+                    "provider": "google_gsc",
+                    "sampled": false,
+                    "search_type": "web",
+                    "timezone": "Europe\/Kyiv"
+                }
+            },
+            "current": {
+                "id": 12,
+                "service": "gsc",
+                "method_version": "service-workbench-20261105-html",
+                "analyzed_at": "2026-11-05T13:26:26Z",
+                "period": {
+                    "start": "2026-11-08",
+                    "end": "2026-11-14",
+                    "kind": "SUPPLIED_DATE_RANGE"
+                },
+                "currency": null,
+                "source_context": {
+                    "complete": true,
+                    "filters": [],
+                    "property": "sc-domain:example.org",
+                    "provider": "google_gsc",
+                    "sampled": false,
+                    "search_type": "web",
+                    "timezone": "Europe\/Kyiv"
+                }
+            },
+            "aggregate_comparison": {
+                "comparison_version": "report-comparison-20261105-integrity",
+                "status": "COMPARABLE",
+                "reason": null,
+                "mismatched_fields": [],
+                "baseline_report_id": 11,
+                "current_report_id": 12,
+                "baseline_analyzed_at": "2026-11-05T13:26:26Z",
+                "current_analyzed_at": "2026-11-05T13:26:26Z",
+                "changes": [
+                    {
+                        "metric": "clicks",
+                        "before": 6,
+                        "after": 13,
+                        "unit": "count",
+                        "source": "USER_IMPORTED",
+                        "currency": null,
+                        "baseline_period": {
+                            "start": "2026-11-01",
+                            "end": "2026-11-07",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "current_period": {
+                            "start": "2026-11-08",
+                            "end": "2026-11-14",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "change": "CHANGED"
+                    },
+                    {
+                        "metric": "ctr",
+                        "before": 0.12,
+                        "after": 0.21666666666666667,
+                        "unit": "ratio",
+                        "source": "USER_IMPORTED",
+                        "currency": null,
+                        "baseline_period": {
+                            "start": "2026-11-01",
+                            "end": "2026-11-07",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "current_period": {
+                            "start": "2026-11-08",
+                            "end": "2026-11-14",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "change": "CHANGED"
+                    },
+                    {
+                        "metric": "impressions",
+                        "before": 50,
+                        "after": 60,
+                        "unit": "count",
+                        "source": "USER_IMPORTED",
+                        "currency": null,
+                        "baseline_period": {
+                            "start": "2026-11-01",
+                            "end": "2026-11-07",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "current_period": {
+                            "start": "2026-11-08",
+                            "end": "2026-11-14",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "change": "CHANGED"
+                    },
+                    {
+                        "metric": "position",
+                        "before": 7,
+                        "after": 6.333333333333333,
+                        "unit": "average_position",
+                        "source": "USER_IMPORTED",
+                        "currency": null,
+                        "baseline_period": {
+                            "start": "2026-11-01",
+                            "end": "2026-11-07",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "current_period": {
+                            "start": "2026-11-08",
+                            "end": "2026-11-14",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "change": "CHANGED"
+                    }
+                ],
+                "not_measured": [],
+                "limitations": [
+                    "Comparison requires the same service, URL, scope, source and analyzer version.",
+                    "Periods are disclosed from report provenance; calendar comparability is not inferred.",
+                    "A missing metric is NOT_MEASURED, never evidence that an issue was fixed."
+                ]
+            },
+            "matched_groups": 2,
+            "one_sided_groups": 2,
+            "unmeasured_metrics": 2
+        },
+        "ga4": {
+            "version": "dataset-comparison-20261105",
+            "status": "PARTIAL_COMPARISON",
+            "reason": null,
+            "dimensions": [
+                "channel"
+            ],
+            "filters": [],
+            "page": 1,
+            "page_size": 25,
+            "total_groups": 2,
+            "total_pages": 1,
+            "groups": [
+                {
+                    "dimensions": {
+                        "channel": "Direct"
+                    },
+                    "status": "COMPARABLE",
+                    "baseline": {
+                        "sessions": 5,
+                        "converted_sessions": 0,
+                        "conversions": 0,
+                        "conversion_rate": 0,
+                        "revenue_cents": 0
+                    },
+                    "current": {
+                        "sessions": 5,
+                        "converted_sessions": 1,
+                        "conversions": 1,
+                        "conversion_rate": 0.2,
+                        "revenue_cents": 200
+                    },
+                    "changes": [
+                        {
+                            "metric": "sessions",
+                            "before": 5,
+                            "after": 5,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "UNCHANGED"
+                        },
+                        {
+                            "metric": "converted_sessions",
+                            "before": 0,
+                            "after": 1,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        },
+                        {
+                            "metric": "conversions",
+                            "before": 0,
+                            "after": 1,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        },
+                        {
+                            "metric": "conversion_rate",
+                            "before": 0,
+                            "after": 0.2,
+                            "unit": "ratio",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        },
+                        {
+                            "metric": "revenue_cents",
+                            "before": 0,
+                            "after": 200,
+                            "unit": "minor_currency_units",
+                            "currency": "USD",
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        }
+                    ],
+                    "not_measured": [],
+                    "reason": null
+                },
+                {
+                    "dimensions": {
+                        "channel": "Organic Search"
+                    },
+                    "status": "PARTIAL_COMPARISON",
+                    "baseline": {
+                        "sessions": 15,
+                        "converted_sessions": 5,
+                        "conversions": 0.3,
+                        "conversion_rate": 0.3333333333333333,
+                        "revenue_cents": 100
+                    },
+                    "current": {
+                        "sessions": 15,
+                        "converted_sessions": null,
+                        "conversions": 1,
+                        "conversion_rate": null,
+                        "revenue_cents": -50
+                    },
+                    "changes": [
+                        {
+                            "metric": "sessions",
+                            "before": 15,
+                            "after": 15,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "UNCHANGED"
+                        },
+                        {
+                            "metric": "conversions",
+                            "before": 0.3,
+                            "after": 1,
+                            "unit": "count",
+                            "currency": null,
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        },
+                        {
+                            "metric": "revenue_cents",
+                            "before": 100,
+                            "after": -50,
+                            "unit": "minor_currency_units",
+                            "currency": "USD",
+                            "source": "USER_IMPORTED",
+                            "change": "CHANGED"
+                        }
+                    ],
+                    "not_measured": [
+                        {
+                            "metric": "converted_sessions",
+                            "reason": "NOT_MEASURED"
+                        },
+                        {
+                            "metric": "conversion_rate",
+                            "reason": "NOT_MEASURED"
+                        }
+                    ],
+                    "reason": null
+                }
+            ],
+            "baseline": {
+                "id": 11,
+                "service": "ga4",
+                "method_version": "service-workbench-20261105-html",
+                "analyzed_at": "2026-11-05T13:26:26Z",
+                "period": {
+                    "start": "2026-11-01",
+                    "end": "2026-11-07",
+                    "kind": "SUPPLIED_DATE_RANGE"
+                },
+                "currency": "USD",
+                "source_context": {
+                    "complete": true,
+                    "filters": [],
+                    "property": "properties\/123",
+                    "provider": "google_ga4",
+                    "sampled": false,
+                    "search_type": null,
+                    "timezone": "Europe\/Kyiv"
+                }
+            },
+            "current": {
+                "id": 12,
+                "service": "ga4",
+                "method_version": "service-workbench-20261105-html",
+                "analyzed_at": "2026-11-05T13:26:26Z",
+                "period": {
+                    "start": "2026-11-08",
+                    "end": "2026-11-14",
+                    "kind": "SUPPLIED_DATE_RANGE"
+                },
+                "currency": "USD",
+                "source_context": {
+                    "complete": true,
+                    "filters": [],
+                    "property": "properties\/123",
+                    "provider": "google_ga4",
+                    "sampled": false,
+                    "search_type": null,
+                    "timezone": "Europe\/Kyiv"
+                }
+            },
+            "aggregate_comparison": {
+                "comparison_version": "report-comparison-20261105-integrity",
+                "status": "PARTIAL_COMPARISON",
+                "reason": null,
+                "mismatched_fields": [],
+                "baseline_report_id": 11,
+                "current_report_id": 12,
+                "baseline_analyzed_at": "2026-11-05T13:26:26Z",
+                "current_analyzed_at": "2026-11-05T13:26:26Z",
+                "changes": [
+                    {
+                        "metric": "conversions",
+                        "before": 0.3,
+                        "after": 2,
+                        "unit": "count",
+                        "source": "USER_IMPORTED",
+                        "currency": null,
+                        "baseline_period": {
+                            "start": "2026-11-01",
+                            "end": "2026-11-07",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "current_period": {
+                            "start": "2026-11-08",
+                            "end": "2026-11-14",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "change": "CHANGED"
+                    },
+                    {
+                        "metric": "revenue_cents",
+                        "before": 100,
+                        "after": 150,
+                        "unit": "minor_currency_units",
+                        "source": "USER_IMPORTED",
+                        "currency": "USD",
+                        "baseline_period": {
+                            "start": "2026-11-01",
+                            "end": "2026-11-07",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "current_period": {
+                            "start": "2026-11-08",
+                            "end": "2026-11-14",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "change": "CHANGED"
+                    },
+                    {
+                        "metric": "sessions",
+                        "before": 20,
+                        "after": 20,
+                        "unit": "count",
+                        "source": "USER_IMPORTED",
+                        "currency": null,
+                        "baseline_period": {
+                            "start": "2026-11-01",
+                            "end": "2026-11-07",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "current_period": {
+                            "start": "2026-11-08",
+                            "end": "2026-11-14",
+                            "kind": "SUPPLIED_DATE_RANGE"
+                        },
+                        "change": "UNCHANGED"
+                    }
+                ],
+                "not_measured": [
+                    {
+                        "metric": "conversion_rate",
+                        "reason": "SOURCE_UNIT_OR_MEASUREMENT_MISMATCH"
+                    },
+                    {
+                        "metric": "converted_sessions",
+                        "reason": "SOURCE_UNIT_OR_MEASUREMENT_MISMATCH"
+                    }
+                ],
+                "limitations": [
+                    "Comparison requires the same service, URL, scope, source and analyzer version.",
+                    "Periods are disclosed from report provenance; calendar comparability is not inferred.",
+                    "A missing metric is NOT_MEASURED, never evidence that an issue was fixed."
+                ]
+            },
+            "matched_groups": 2,
+            "one_sided_groups": 0,
+            "unmeasured_metrics": 2
+        },
+        "timezone": {
+            "version": "dataset-comparison-20261105",
+            "status": "INCOMPARABLE",
+            "reason": "REPORT_CONTEXT_NOT_COMPARABLE",
+            "dimensions": [
+                "query"
+            ],
+            "filters": [],
+            "page": 1,
+            "page_size": 25,
+            "total_groups": 0,
+            "total_pages": 0,
+            "groups": [],
+            "baseline": {
+                "id": 11,
+                "service": "gsc",
+                "method_version": "service-workbench-20261105-html",
+                "analyzed_at": "2026-11-05T13:26:26Z",
+                "period": {
+                    "start": "2026-11-01",
+                    "end": "2026-11-07",
+                    "kind": "SUPPLIED_DATE_RANGE"
+                },
+                "currency": null,
+                "source_context": {
+                    "complete": true,
+                    "filters": [],
+                    "property": "sc-domain:example.org",
+                    "provider": "google_gsc",
+                    "sampled": false,
+                    "search_type": "web",
+                    "timezone": "Europe\/Kyiv"
+                }
+            },
+            "current": {
+                "id": 12,
+                "service": "gsc",
+                "method_version": "service-workbench-20261105-html",
+                "analyzed_at": "2026-11-05T13:26:26Z",
+                "period": {
+                    "start": "2026-11-08",
+                    "end": "2026-11-14",
+                    "kind": "SUPPLIED_DATE_RANGE"
+                },
+                "currency": null,
+                "source_context": {
+                    "complete": true,
+                    "filters": [],
+                    "property": "sc-domain:example.org",
+                    "provider": "google_gsc",
+                    "sampled": false,
+                    "search_type": "web",
+                    "timezone": "UTC"
+                }
+            },
+            "aggregate_comparison": {
+                "comparison_version": "report-comparison-20261105-integrity",
+                "status": "INCOMPARABLE",
+                "reason": "NO_COMPARABLE_METRICS",
+                "mismatched_fields": [],
+                "baseline_report_id": 11,
+                "current_report_id": 12,
+                "baseline_analyzed_at": "2026-11-05T13:26:26Z",
+                "current_analyzed_at": "2026-11-05T13:26:26Z",
+                "changes": [],
+                "not_measured": [
+                    {
+                        "metric": "clicks",
+                        "reason": "SAMPLE_SCOPE_MISMATCH"
+                    },
+                    {
+                        "metric": "ctr",
+                        "reason": "SAMPLE_SCOPE_MISMATCH"
+                    },
+                    {
+                        "metric": "impressions",
+                        "reason": "SAMPLE_SCOPE_MISMATCH"
+                    },
+                    {
+                        "metric": "position",
+                        "reason": "SAMPLE_SCOPE_MISMATCH"
+                    }
+                ],
+                "limitations": [
+                    "Comparison requires the same service, URL, scope, source and analyzer version.",
+                    "Periods are disclosed from report provenance; calendar comparability is not inferred.",
+                    "A missing metric is NOT_MEASURED, never evidence that an issue was fixed."
+                ]
+            }
+        }
+    }
+}

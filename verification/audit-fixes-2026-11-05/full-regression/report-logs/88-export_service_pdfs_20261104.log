@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: OUTPUT_REQUIRED in /var/www/html/tests/export_service_pdfs_20261104.php:5
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/export_service_pdfs_20261104.php on line 5

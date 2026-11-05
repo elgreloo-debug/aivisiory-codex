@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/export_service_pdfs_20261104.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/default-export-followup-logs/0-export_service_pdfs_20261104.log",
+      "exit_code": 0,
+      "output": "PASS rendered 117 representative service PDFs\n",
+      "seconds": 4.637
+    },
+    {
+      "file": "tests/snapshot_memory_budget_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/default-export-followup-logs/1-snapshot_memory_budget_20261105.log",
+      "exit_code": 0,
+      "output": "PASS memory limit parsing and fail-before-allocation budget\n",
+      "seconds": 0.015
+    }
+  ],
+  "assertions_enabled": true
+}

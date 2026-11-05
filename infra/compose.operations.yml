@@ -1,0 +1,32 @@
+services:
+  scheduler:
+    extends:
+      file: compose.cloud.yml
+      service: runner
+    user: '1000:1000'
+    profiles: [operations]
+    environment:
+      AIVISIORY_DB_USER: aivisiory_test
+      AIVISIORY_DB_PASSWORD: ${LOCAL_DB_PASSWORD}
+      AIVISIORY_ENABLE_MOCK_WORKFLOW: 'NO'
+      AIV_TEST_ALLOW_DESTRUCTIVE: 'NO'
+      AIVISIORY_OPERATIONS_SCHEDULE_ENABLED: 'YES'
+    command: ['php', 'scripts/operations_schedule.php', '--config=/var/www/html/.local/local-operations/schedule.json', '--loop']
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: '5m'
+        max-file: '2'
+    healthcheck:
+      test: ['CMD', 'php', '-r', '$$s=json_decode(@file_get_contents("/var/www/html/.local/local-operations/state.json"),true);$$h=$$s["tasks"]["health"]??[];exit(($$h["state"]??"")==="SUCCEEDED"&&time()-($$h["completed_at"]??0)<180&&empty($$h["result"]["requires_attention"])?0:1);']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

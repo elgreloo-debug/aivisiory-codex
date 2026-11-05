@@ -1,0 +1,22 @@
+PASS active project member
+PASS other tenant denied
+PASS other user denied
+PASS other project denied
+PASS invalid tenant denied
+PASS matching URL
+PASS other tenant URL denied
+PASS other project URL denied
+PASS other URL denied
+PASS lock requires transaction
+PASS lock active member
+PASS lock other tenant denied
+PASS lock other user denied
+PASS lock other project denied
+PASS locking queries use FOR UPDATE
+PASS valid identity
+PASS string identity denied
+PASS zero tenant denied
+PASS expired session 401
+PASS CSRF 403
+PASS forbidden 403
+PASS unexpected exception internal

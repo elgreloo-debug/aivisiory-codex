@@ -1,0 +1,20 @@
+PHP Fatal error:  Uncaught AssertionError: {
+    "status": "FAIL",
+    "checks": 506,
+    "routes": 96,
+    "services": 35,
+    "migrations": 46,
+    "errors": [
+        "SQL migration inventory differs from reviewed 001–032,039–051"
+    ],
+    "warnings": [],
+    "limitations": [
+        "No Apache rewrite execution",
+        "No MySQL transaction tests",
+        "No browser/OAuth/PayPal/provider E2E"
+    ]
+} in /var/www/html/tests/offline_audit_v127.php:7
+Stack trace:
+#0 /var/www/html/tests/offline_audit_v127.php(7): assert()
+#1 {main}
+  thrown in /var/www/html/tests/offline_audit_v127.php on line 7

@@ -1,0 +1,53 @@
+{
+  "validator_build": {
+    "releaseDetails": [
+      {
+        "id": "core",
+        "version": "1.30.3",
+        "buildDate": 1791367320000
+      },
+      {
+        "id": "validation-model",
+        "version": "1.30.3",
+        "buildDate": 1791380640000
+      },
+      {
+        "id": "apps",
+        "version": "1.30.3",
+        "buildDate": 1791381120000
+      }
+    ]
+  },
+  "scope": "Independent PDF/UA-1 machine profile only; not visual/semantic/screen-reader or full service acceptance",
+  "files": [
+    {
+      "file": "gsc-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    }
+  ],
+  "sha256": {
+    "gsc-en.pdf": "4bf4154bc68c4d392ef69087874b800a44ba700530cb487c7509d29c7ac3ee12",
+    "gsc-ru.pdf": "1f7c7182b0e07d8f28d772979af8ecbf90acd3cd79154e953ac6d973687f0051",
+    "gsc-uk.pdf": "d14131fad554c58414f39813ee8066167ff5cfe93533c8f10804c7f5ed07e1a5"
+  },
+  "passed": 3,
+  "failed": 0,
+  "exit_code": 0
+}

@@ -1,0 +1,91 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 12,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "full-en.pdf",
+      "pages": 11,
+      "marked_text_spans": 498,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "full-ru.pdf",
+      "pages": 12,
+      "marked_text_spans": 525,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "full-uk.pdf",
+      "pages": 12,
+      "marked_text_spans": 514,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-en.pdf",
+      "pages": 11,
+      "marked_text_spans": 498,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-ru.pdf",
+      "pages": 12,
+      "marked_text_spans": 525,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "no_brand-uk.pdf",
+      "pages": 12,
+      "marked_text_spans": 514,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-en.pdf",
+      "pages": 11,
+      "marked_text_spans": 498,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-ru.pdf",
+      "pages": 12,
+      "marked_text_spans": 525,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "repaired-uk.pdf",
+      "pages": 12,
+      "marked_text_spans": 514,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "unsafe_links-en.pdf",
+      "pages": 11,
+      "marked_text_spans": 500,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "unsafe_links-ru.pdf",
+      "pages": 12,
+      "marked_text_spans": 527,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "unsafe_links-uk.pdf",
+      "pages": 12,
+      "marked_text_spans": 516,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    }
+  ]
+}

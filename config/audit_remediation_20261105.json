@@ -1,0 +1,18 @@
+{
+  "metric": "audit_remediation",
+  "scope": "Twelve concrete technical findings from the5 November audit. This percentage is not overall project completion or35/349 acceptance.",
+  "findings": [
+    {"id":"F01","title":"CID/ToUnicode-aware PDF regression tests","checks":[{"file":"verification/audit-fixes-2026-11-05/full-regression-final/report.json","test":"tests/comparison_top_level_reasons.php"},{"file":"verification/audit-fixes-2026-11-05/full-regression-final/report.json","test":"tests/report_comparison_reason_text_v522.php"}]},
+    {"id":"F02","title":"Metric/provenance value consistency","checks":[{"file":"verification/audit-fixes-2026-11-05/full-regression-final/report.json","test":"tests/comparison_integrity_20261105.php"}]},
+    {"id":"F03","title":"Required unit/source and invalid metadata rejection","checks":[{"file":"verification/audit-fixes-2026-11-05/full-regression-final/report.json","test":"tests/comparison_integrity_20261105.php"}]},
+    {"id":"F04","title":"Object-order-independent comparison with strict lists/types","checks":[{"file":"verification/audit-fixes-2026-11-05/full-regression-final/report.json","test":"tests/comparison_integrity_20261105.php"}]},
+    {"id":"F05","title":"Fresh bounded proof continuation and explicit criterion claims","checks":[{"file":"verification/acceptance-control-2026-11-05-r14/summary.json","pointer":"/bounded_factors","equals":133},{"file":"verification/audit-fixes-2026-11-05/acceptance-claims-tests.json","pointer":"/status","equals":"PASS"}]},
+    {"id":"F06","title":"SQL content integrity and explicit legacy baseline","checks":[{"file":"verification/audit-fixes-2026-11-05/backup-migration.json","pointer":"/status","equals":"PASS"}]},
+    {"id":"F07","title":"Capped private JSON spool, memory guards and authenticated restore","checks":[{"file":"verification/audit-fixes-2026-11-05/backup-migration.json","pointer":"/rows_exercised","equals":5000},{"file":"verification/audit-fixes-2026-11-05/backup-migration.json","pointer":"/status","equals":"PASS"}]},
+    {"id":"F08","title":"Durable bounded runner and immutable output paths","checks":[{"file":"verification/audit-fixes-2026-11-05/runner-tests.json","pointer":"/status","equals":"PASS"},{"file":"verification/audit-fixes-2026-11-05/proof-output-tests.json","pointer":"/status","equals":"PASS"}]},
+    {"id":"F09","title":"Bounded read-only retry, Retry-After and no mutation replay","checks":[{"file":"verification/audit-fixes-2026-11-05/full-regression-final/report.json","test":"tests/bounded_retry_20261105.php"}]},
+    {"id":"F10","title":"Human-readable link metric labels in all locales","checks":[{"file":"verification/audit-fixes-2026-11-05/full-regression-final/report.json","test":"tests/link_metric_labels_20261105.php"}]},
+    {"id":"F11","title":"Active local health/backup schedule with private state and resource/log limits","checks":[{"file":"verification/audit-fixes-2026-11-05/live-schedule.json","pointer":"/scheduler_healthy","equals":true},{"file":"verification/audit-fixes-2026-11-05/live-schedule.json","pointer":"/health_repeat_observed","equals":true},{"file":"verification/audit-fixes-2026-11-05/live-schedule.json","pointer":"/backup_verified","equals":true},{"file":"verification/audit-fixes-2026-11-05/live-schedule.json","pointer":"/backup_key_private","equals":true}]},
+    {"id":"F12","title":"Current operating index and retired legacy entrypoint classification","checks":[{"file":"verification/audit-fixes-2026-11-05/documentation-tests.json","pointer":"/status","equals":"PASS"}]}
+  ]
+}

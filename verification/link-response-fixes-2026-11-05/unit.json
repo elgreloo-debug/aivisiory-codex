@@ -1,0 +1,1660 @@
+{
+    "status": "PASS",
+    "assertions": 307,
+    "status_cases": {
+        "AVAILABLE": [
+            200,
+            204,
+            206,
+            299
+        ],
+        "NOT_FOUND": [
+            404,
+            410
+        ],
+        "ACCESS_RESTRICTED": [
+            401,
+            403,
+            407
+        ],
+        "RATE_LIMITED": [
+            429
+        ],
+        "SERVER_ERROR": [
+            500,
+            502,
+            503,
+            504,
+            599
+        ],
+        "REDIRECT_UNVERIFIED": [
+            300,
+            301,
+            302,
+            303,
+            307,
+            308,
+            399
+        ],
+        "HTTP_UNRESOLVED": [
+            100,
+            101,
+            199,
+            304,
+            400,
+            402,
+            405,
+            408,
+            409,
+            422,
+            499
+        ]
+    },
+    "boundary_200_seconds": 0.0032548904418945312,
+    "records": {
+        "200": {
+            "version": "service-workbench-20261105-links",
+            "service": "broken_links",
+            "parent_service": "broken_links",
+            "project_id": 7,
+            "url": "https:\/\/example.org\/start\/",
+            "scope": "SELECTED_SUPPLIED_PAGE",
+            "source": "USER_SUPPLIED_HTML",
+            "input_provenance": {
+                "origin": "USER_SUPPLIED_HTML",
+                "independently_verified": false,
+                "fixture_is_demo": false
+            },
+            "status": "PARTIAL",
+            "observed_at": "2026-11-05T13:13:22Z",
+            "analyzed_at": "2026-11-05T13:13:22Z",
+            "metric_provenance": {
+                "checks": {
+                    "sample_scope": [],
+                    "value": 2,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "issues": {
+                    "sample_scope": [],
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "linked_targets": {
+                    "sample_scope": [],
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "provided_link_responses": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "available_link_observations": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "broken_observations": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "unresolved_link_responses": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "unmeasured_links": {
+                    "sample_scope": [],
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                }
+            },
+            "metrics": {
+                "checks": 2,
+                "issues": 0,
+                "linked_targets": 1,
+                "provided_link_responses": 1,
+                "available_link_observations": 1,
+                "broken_observations": 0,
+                "unresolved_link_responses": 0,
+                "unmeasured_links": 0
+            },
+            "checks": [
+                {
+                    "code": "LINK_TARGET_REL",
+                    "factors": [
+                        "A29"
+                    ],
+                    "status": "NOT_APPLICABLE",
+                    "evidence": {
+                        "blank_targets": 0,
+                        "missing_explicit_rel": 0,
+                        "scope": "defence_in_depth_modern_browsers_may_imply_noopener"
+                    },
+                    "severity": "low",
+                    "source": "USER_SUPPLIED_HTML"
+                },
+                {
+                    "code": "EMPTY_ANCHORS",
+                    "factors": [
+                        "E08"
+                    ],
+                    "status": "PASS",
+                    "evidence": {
+                        "empty_targets": 0,
+                        "scope": "not_remote_link_health"
+                    },
+                    "severity": "low",
+                    "source": "USER_SUPPLIED_HTML"
+                }
+            ],
+            "recommendations": [],
+            "detail": {
+                "diagnostics": {
+                    "http_metric_provenance": [],
+                    "version": "diagnostic-report-20261103-metadata",
+                    "technical_evidence": [],
+                    "rule_version": "html-diagnostics-v272",
+                    "source": "USER_SUPPLIED_HTML",
+                    "captured_at": "2026-11-05T13:13:22+00:00",
+                    "http_evidence": [],
+                    "language": "en",
+                    "checks": [
+                        {
+                            "code": "LINK_TARGET_REL",
+                            "factors": [
+                                "A29"
+                            ],
+                            "status": "NOT_APPLICABLE",
+                            "evidence": {
+                                "blank_targets": 0,
+                                "missing_explicit_rel": 0,
+                                "scope": "defence_in_depth_modern_browsers_may_imply_noopener"
+                            },
+                            "severity": "low",
+                            "source": "USER_SUPPLIED_HTML"
+                        },
+                        {
+                            "code": "EMPTY_ANCHORS",
+                            "factors": [
+                                "E08"
+                            ],
+                            "status": "PASS",
+                            "evidence": {
+                                "empty_targets": 0,
+                                "scope": "not_remote_link_health"
+                            },
+                            "severity": "low",
+                            "source": "USER_SUPPLIED_HTML"
+                        }
+                    ],
+                    "dimensions": [
+                        {
+                            "dimension": "TECHNICAL_HEALTH",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 3,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "ON_PAGE_SEO",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 5,
+                            "issues": 3
+                        },
+                        {
+                            "dimension": "CONTENT_QUALITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "PERFORMANCE",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "EEAT_READINESS",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "INTERNAL_LINKING",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 1,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "AI_VISIBILITY_READINESS",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "OBSERVED_AI_VISIBILITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "CONVERSION_READINESS",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 3,
+                            "issues": 1
+                        },
+                        {
+                            "dimension": "GROWTH_OPPORTUNITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        }
+                    ],
+                    "summary": {
+                        "checked": 13,
+                        "issues": 5,
+                        "review": 0,
+                        "not_applicable": 22,
+                        "not_measured": 4
+                    },
+                    "limits": [
+                        "Markup observations only, not rendered accessibility, remote indexing, actual conversion, ranking or measured performance.",
+                        "A passing local rule does not certify the complete factor. JSON-LD profiles are advisory, not Google rich-result eligibility."
+                    ],
+                    "score_method": "NO_GLOBAL_SCORE_FROM_INCOMPLETE_DATA",
+                    "automatic_application": false,
+                    "comparison": {
+                        "status": "NO_BASELINE"
+                    }
+                },
+                "limits": [
+                    "No remote fetch, no external search, no live rankings or verified broken-link HTTP status. JSON-LD check validates JSON syntax and nonempty structure only, not schema.org semantics. HTML-only heuristic; no performance or mobile usability measurement.",
+                    "Search-intent output, when present, reports exact token overlap only: no stemming, synonyms, semantic model, intent classification, SERP, index, or ranking evidence."
+                ],
+                "link_response_analysis": {
+                    "version": "service-workbench-20261105-links",
+                    "source": "USER_IMPORTED_DATA",
+                    "html_sha256": "9bcab51a18e012f8fb715aebfa0417a1310c0ba25202c839479e6e370889ae38",
+                    "page_url": "https:\/\/example.org\/start\/",
+                    "effective_base_url": "https:\/\/example.org\/start\/",
+                    "targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                    "observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                    "observations_sha256": "0cf9bf93b5a5372cd260734dcfc10569e03ed0fbf253dadaf833da1543242ad0",
+                    "linked_targets": 1,
+                    "provided_link_responses": 1,
+                    "available_link_observations": 1,
+                    "broken_observations": 0,
+                    "unresolved_link_responses": 0,
+                    "unmeasured_links": 0,
+                    "observations": [
+                        {
+                            "url": "https:\/\/example.org\/target",
+                            "status": 200,
+                            "observed_at": "2026-11-01T12:00:00Z",
+                            "classification": "AVAILABLE",
+                            "internal": true
+                        }
+                    ],
+                    "broken_links": [],
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "limitation": "Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health."
+                },
+                "broken_links": [],
+                "unmeasured_links": 0
+            },
+            "billing_status": "NOT_BILLABLE",
+            "billing": {
+                "state": "DISABLED_UNPRICED",
+                "billable": false,
+                "charged_cents": 0,
+                "quote": null,
+                "quote_endpoint": "\/aivisiory\/api\/job-billing",
+                "required_actions": [
+                    "validate_provider_cost",
+                    "approve_margin_and_price",
+                    "add_verified_fixed_price",
+                    "create_linked_job"
+                ],
+                "reason": "No verified fixed USD price is registered; no quote, paid dispatch or wallet debit is allowed."
+            },
+            "limits": [
+                "Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health.",
+                "Provided evidence only; no external API\/model\/browser called or automatic application.",
+                "PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open."
+            ]
+        },
+        "404": {
+            "version": "service-workbench-20261105-links",
+            "service": "broken_links",
+            "parent_service": "broken_links",
+            "project_id": 7,
+            "url": "https:\/\/example.org\/start\/",
+            "scope": "SELECTED_SUPPLIED_PAGE",
+            "source": "USER_SUPPLIED_HTML",
+            "input_provenance": {
+                "origin": "USER_SUPPLIED_HTML",
+                "independently_verified": false,
+                "fixture_is_demo": false
+            },
+            "status": "PARTIAL",
+            "observed_at": "2026-11-05T13:13:22Z",
+            "analyzed_at": "2026-11-05T13:13:22Z",
+            "metric_provenance": {
+                "checks": {
+                    "sample_scope": [],
+                    "value": 3,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "issues": {
+                    "sample_scope": [],
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "linked_targets": {
+                    "sample_scope": [],
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "provided_link_responses": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "available_link_observations": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "broken_observations": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "unresolved_link_responses": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "unmeasured_links": {
+                    "sample_scope": [],
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                }
+            },
+            "metrics": {
+                "checks": 3,
+                "issues": 1,
+                "linked_targets": 1,
+                "provided_link_responses": 1,
+                "available_link_observations": 0,
+                "broken_observations": 1,
+                "unresolved_link_responses": 0,
+                "unmeasured_links": 0
+            },
+            "checks": [
+                {
+                    "code": "LINK_TARGET_REL",
+                    "factors": [
+                        "A29"
+                    ],
+                    "status": "NOT_APPLICABLE",
+                    "evidence": {
+                        "blank_targets": 0,
+                        "missing_explicit_rel": 0,
+                        "scope": "defence_in_depth_modern_browsers_may_imply_noopener"
+                    },
+                    "severity": "low",
+                    "source": "USER_SUPPLIED_HTML"
+                },
+                {
+                    "code": "EMPTY_ANCHORS",
+                    "factors": [
+                        "E08"
+                    ],
+                    "status": "PASS",
+                    "evidence": {
+                        "empty_targets": 0,
+                        "scope": "not_remote_link_health"
+                    },
+                    "severity": "low",
+                    "source": "USER_SUPPLIED_HTML"
+                },
+                {
+                    "code": "BROKEN_LINK_TARGET",
+                    "factors": [
+                        "A21"
+                    ],
+                    "category": "TECHNICAL_SEO",
+                    "status": "ISSUE",
+                    "severity": "medium",
+                    "source": "USER_IMPORTED_DATA",
+                    "observed_at": "2026-11-01T12:00:00Z",
+                    "evidence": {
+                        "url": "https:\/\/example.org\/target",
+                        "status": 404,
+                        "observed_at": "2026-11-01T12:00:00Z",
+                        "classification": "NOT_FOUND",
+                        "internal": true
+                    }
+                }
+            ],
+            "recommendations": [
+                {
+                    "recommendation_id": "71d58411857fd2d81aaf1fa7006c018c",
+                    "project_id": 7,
+                    "url": "https:\/\/example.org\/start\/",
+                    "service": "broken_links",
+                    "category": "TECHNICAL_SEO",
+                    "factor": [
+                        "A21"
+                    ],
+                    "problem": "Provided link response indicates failure",
+                    "evidence": {
+                        "rule": "BROKEN_LINK_TARGET",
+                        "observations": {
+                            "url": "https:\/\/example.org\/target",
+                            "status": 404,
+                            "observed_at": "2026-11-01T12:00:00Z",
+                            "classification": "NOT_FOUND",
+                            "internal": true
+                        },
+                        "observed_at": "2026-11-01T12:00:00Z",
+                        "type": "SUPPLIED_CAPTURE_OBSERVATION"
+                    },
+                    "data_source": "USER_IMPORTED_DATA",
+                    "severity": "medium",
+                    "priority": "P1",
+                    "business_impact": {
+                        "traffic": null,
+                        "conversion": null,
+                        "revenue": null,
+                        "status": "NOT_ESTIMATED"
+                    },
+                    "recommended_fix": "Recheck the source page and target response before updating the link.",
+                    "implementation_steps": [
+                        "Locate the reported elements in the page template.",
+                        "Apply the change in a test copy while preserving working behavior.",
+                        "Reanalyze updated HTML and check the page in a browser."
+                    ],
+                    "suggested_code_or_content": null,
+                    "estimated_effort": {
+                        "level": "REQUIRES_REVIEW",
+                        "cost": null
+                    },
+                    "expected_outcome": {
+                        "type": "QUALITATIVE_NOT_GUARANTEED",
+                        "text": "The change addresses the reported HTML\/HTTP condition. Traffic, conversion and AI-answer effects are not measured or guaranteed.",
+                        "measured_uplift": null
+                    },
+                    "confidence": {
+                        "level": "CAPTURE_OBSERVATION_ONLY",
+                        "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                    },
+                    "verification_method": "Reanalyze updated HTML and check the page in a browser.",
+                    "current_status": "OPEN",
+                    "created_at": "2026-11-05T13:13:22Z",
+                    "updated_at": "2026-11-05T13:13:22Z",
+                    "analysis_version": "service-workbench-20261105-links",
+                    "priority_inputs": {
+                        "severity": "medium",
+                        "seo_impact": null,
+                        "traffic_impact": null,
+                        "conversion_impact": null,
+                        "revenue_impact": null,
+                        "ai_visibility_opportunity": null,
+                        "effort": "REQUIRES_REVIEW",
+                        "confidence": "CAPTURE_ONLY",
+                        "data_quality": "USER_SUPPLIED",
+                        "dependencies": {
+                            "status": "NOT_ASSESSED",
+                            "items": []
+                        },
+                        "estimated_cost": null,
+                        "dependencies_status": "NOT_ASSESSED",
+                        "estimated_cost_status": "NOT_ASSESSED"
+                    },
+                    "confidence_status": "PRODUCER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "evidence_source": {
+                        "source": "USER_IMPORTED_DATA",
+                        "observed_at": "2026-11-01T12:00:00Z",
+                        "scope": "DIAGNOSTIC_CHECK"
+                    },
+                    "cost_basis": {
+                        "status": "UNKNOWN_NOT_ZERO",
+                        "currency": null,
+                        "amount": null,
+                        "source": null
+                    },
+                    "recommendation_contract_version": "recommendation-contract-v505-static",
+                    "group": "LONG_TERM_IMPROVEMENTS"
+                }
+            ],
+            "detail": {
+                "diagnostics": {
+                    "http_metric_provenance": [],
+                    "version": "diagnostic-report-20261103-metadata",
+                    "technical_evidence": [],
+                    "rule_version": "html-diagnostics-v272",
+                    "source": "USER_SUPPLIED_HTML",
+                    "captured_at": "2026-11-05T13:13:22+00:00",
+                    "http_evidence": [],
+                    "language": "en",
+                    "checks": [
+                        {
+                            "code": "LINK_TARGET_REL",
+                            "factors": [
+                                "A29"
+                            ],
+                            "status": "NOT_APPLICABLE",
+                            "evidence": {
+                                "blank_targets": 0,
+                                "missing_explicit_rel": 0,
+                                "scope": "defence_in_depth_modern_browsers_may_imply_noopener"
+                            },
+                            "severity": "low",
+                            "source": "USER_SUPPLIED_HTML"
+                        },
+                        {
+                            "code": "EMPTY_ANCHORS",
+                            "factors": [
+                                "E08"
+                            ],
+                            "status": "PASS",
+                            "evidence": {
+                                "empty_targets": 0,
+                                "scope": "not_remote_link_health"
+                            },
+                            "severity": "low",
+                            "source": "USER_SUPPLIED_HTML"
+                        }
+                    ],
+                    "dimensions": [
+                        {
+                            "dimension": "TECHNICAL_HEALTH",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 3,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "ON_PAGE_SEO",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 5,
+                            "issues": 3
+                        },
+                        {
+                            "dimension": "CONTENT_QUALITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "PERFORMANCE",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "EEAT_READINESS",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "INTERNAL_LINKING",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 1,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "AI_VISIBILITY_READINESS",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "OBSERVED_AI_VISIBILITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "CONVERSION_READINESS",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 3,
+                            "issues": 1
+                        },
+                        {
+                            "dimension": "GROWTH_OPPORTUNITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        }
+                    ],
+                    "summary": {
+                        "checked": 13,
+                        "issues": 5,
+                        "review": 0,
+                        "not_applicable": 22,
+                        "not_measured": 4
+                    },
+                    "limits": [
+                        "Markup observations only, not rendered accessibility, remote indexing, actual conversion, ranking or measured performance.",
+                        "A passing local rule does not certify the complete factor. JSON-LD profiles are advisory, not Google rich-result eligibility."
+                    ],
+                    "score_method": "NO_GLOBAL_SCORE_FROM_INCOMPLETE_DATA",
+                    "automatic_application": false,
+                    "comparison": {
+                        "status": "NO_BASELINE"
+                    }
+                },
+                "limits": [
+                    "No remote fetch, no external search, no live rankings or verified broken-link HTTP status. JSON-LD check validates JSON syntax and nonempty structure only, not schema.org semantics. HTML-only heuristic; no performance or mobile usability measurement.",
+                    "Search-intent output, when present, reports exact token overlap only: no stemming, synonyms, semantic model, intent classification, SERP, index, or ranking evidence."
+                ],
+                "link_response_analysis": {
+                    "version": "service-workbench-20261105-links",
+                    "source": "USER_IMPORTED_DATA",
+                    "html_sha256": "9bcab51a18e012f8fb715aebfa0417a1310c0ba25202c839479e6e370889ae38",
+                    "page_url": "https:\/\/example.org\/start\/",
+                    "effective_base_url": "https:\/\/example.org\/start\/",
+                    "targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                    "observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                    "observations_sha256": "c9284bbaa0558e23236d61a70f63fb42a3ee6dd582801c66c6a2ddb8d065f080",
+                    "linked_targets": 1,
+                    "provided_link_responses": 1,
+                    "available_link_observations": 0,
+                    "broken_observations": 1,
+                    "unresolved_link_responses": 0,
+                    "unmeasured_links": 0,
+                    "observations": [
+                        {
+                            "url": "https:\/\/example.org\/target",
+                            "status": 404,
+                            "observed_at": "2026-11-01T12:00:00Z",
+                            "classification": "NOT_FOUND",
+                            "internal": true
+                        }
+                    ],
+                    "broken_links": [
+                        {
+                            "url": "https:\/\/example.org\/target",
+                            "status": 404,
+                            "observed_at": "2026-11-01T12:00:00Z",
+                            "classification": "NOT_FOUND",
+                            "internal": true
+                        }
+                    ],
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "limitation": "Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health."
+                },
+                "broken_links": [
+                    {
+                        "url": "https:\/\/example.org\/target",
+                        "status": 404,
+                        "observed_at": "2026-11-01T12:00:00Z",
+                        "classification": "NOT_FOUND",
+                        "internal": true
+                    }
+                ],
+                "unmeasured_links": 0
+            },
+            "billing_status": "NOT_BILLABLE",
+            "billing": {
+                "state": "DISABLED_UNPRICED",
+                "billable": false,
+                "charged_cents": 0,
+                "quote": null,
+                "quote_endpoint": "\/aivisiory\/api\/job-billing",
+                "required_actions": [
+                    "validate_provider_cost",
+                    "approve_margin_and_price",
+                    "add_verified_fixed_price",
+                    "create_linked_job"
+                ],
+                "reason": "No verified fixed USD price is registered; no quote, paid dispatch or wallet debit is allowed."
+            },
+            "limits": [
+                "Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health.",
+                "Provided evidence only; no external API\/model\/browser called or automatic application.",
+                "PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open."
+            ]
+        },
+        "429": {
+            "version": "service-workbench-20261105-links",
+            "service": "broken_links",
+            "parent_service": "broken_links",
+            "project_id": 7,
+            "url": "https:\/\/example.org\/start\/",
+            "scope": "SELECTED_SUPPLIED_PAGE",
+            "source": "USER_SUPPLIED_HTML",
+            "input_provenance": {
+                "origin": "USER_SUPPLIED_HTML",
+                "independently_verified": false,
+                "fixture_is_demo": false
+            },
+            "status": "PARTIAL",
+            "observed_at": "2026-11-05T13:13:22Z",
+            "analyzed_at": "2026-11-05T13:13:22Z",
+            "metric_provenance": {
+                "checks": {
+                    "sample_scope": [],
+                    "value": 2,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "issues": {
+                    "sample_scope": [],
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "linked_targets": {
+                    "sample_scope": [],
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "provided_link_responses": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "available_link_observations": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "broken_observations": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": null,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "NOT_MEASURED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "unresolved_link_responses": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "unmeasured_links": {
+                    "sample_scope": [],
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                }
+            },
+            "metrics": {
+                "checks": 2,
+                "issues": 0,
+                "linked_targets": 1,
+                "provided_link_responses": 1,
+                "available_link_observations": 0,
+                "broken_observations": null,
+                "unresolved_link_responses": 1,
+                "unmeasured_links": 0
+            },
+            "checks": [
+                {
+                    "code": "LINK_TARGET_REL",
+                    "factors": [
+                        "A29"
+                    ],
+                    "status": "NOT_APPLICABLE",
+                    "evidence": {
+                        "blank_targets": 0,
+                        "missing_explicit_rel": 0,
+                        "scope": "defence_in_depth_modern_browsers_may_imply_noopener"
+                    },
+                    "severity": "low",
+                    "source": "USER_SUPPLIED_HTML"
+                },
+                {
+                    "code": "EMPTY_ANCHORS",
+                    "factors": [
+                        "E08"
+                    ],
+                    "status": "PASS",
+                    "evidence": {
+                        "empty_targets": 0,
+                        "scope": "not_remote_link_health"
+                    },
+                    "severity": "low",
+                    "source": "USER_SUPPLIED_HTML"
+                }
+            ],
+            "recommendations": [],
+            "detail": {
+                "diagnostics": {
+                    "http_metric_provenance": [],
+                    "version": "diagnostic-report-20261103-metadata",
+                    "technical_evidence": [],
+                    "rule_version": "html-diagnostics-v272",
+                    "source": "USER_SUPPLIED_HTML",
+                    "captured_at": "2026-11-05T13:13:22+00:00",
+                    "http_evidence": [],
+                    "language": "en",
+                    "checks": [
+                        {
+                            "code": "LINK_TARGET_REL",
+                            "factors": [
+                                "A29"
+                            ],
+                            "status": "NOT_APPLICABLE",
+                            "evidence": {
+                                "blank_targets": 0,
+                                "missing_explicit_rel": 0,
+                                "scope": "defence_in_depth_modern_browsers_may_imply_noopener"
+                            },
+                            "severity": "low",
+                            "source": "USER_SUPPLIED_HTML"
+                        },
+                        {
+                            "code": "EMPTY_ANCHORS",
+                            "factors": [
+                                "E08"
+                            ],
+                            "status": "PASS",
+                            "evidence": {
+                                "empty_targets": 0,
+                                "scope": "not_remote_link_health"
+                            },
+                            "severity": "low",
+                            "source": "USER_SUPPLIED_HTML"
+                        }
+                    ],
+                    "dimensions": [
+                        {
+                            "dimension": "TECHNICAL_HEALTH",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 3,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "ON_PAGE_SEO",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 5,
+                            "issues": 3
+                        },
+                        {
+                            "dimension": "CONTENT_QUALITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "PERFORMANCE",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "EEAT_READINESS",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "INTERNAL_LINKING",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 1,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "AI_VISIBILITY_READINESS",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "OBSERVED_AI_VISIBILITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "CONVERSION_READINESS",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 3,
+                            "issues": 1
+                        },
+                        {
+                            "dimension": "GROWTH_OPPORTUNITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        }
+                    ],
+                    "summary": {
+                        "checked": 13,
+                        "issues": 5,
+                        "review": 0,
+                        "not_applicable": 22,
+                        "not_measured": 4
+                    },
+                    "limits": [
+                        "Markup observations only, not rendered accessibility, remote indexing, actual conversion, ranking or measured performance.",
+                        "A passing local rule does not certify the complete factor. JSON-LD profiles are advisory, not Google rich-result eligibility."
+                    ],
+                    "score_method": "NO_GLOBAL_SCORE_FROM_INCOMPLETE_DATA",
+                    "automatic_application": false,
+                    "comparison": {
+                        "status": "NO_BASELINE"
+                    }
+                },
+                "limits": [
+                    "No remote fetch, no external search, no live rankings or verified broken-link HTTP status. JSON-LD check validates JSON syntax and nonempty structure only, not schema.org semantics. HTML-only heuristic; no performance or mobile usability measurement.",
+                    "Search-intent output, when present, reports exact token overlap only: no stemming, synonyms, semantic model, intent classification, SERP, index, or ranking evidence."
+                ],
+                "link_response_analysis": {
+                    "version": "service-workbench-20261105-links",
+                    "source": "USER_IMPORTED_DATA",
+                    "html_sha256": "9bcab51a18e012f8fb715aebfa0417a1310c0ba25202c839479e6e370889ae38",
+                    "page_url": "https:\/\/example.org\/start\/",
+                    "effective_base_url": "https:\/\/example.org\/start\/",
+                    "targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                    "observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                    "observations_sha256": "64280f49998740742027ac3395d76eb9aea71f4cb2c00c2a78e341a9ffbbdae4",
+                    "linked_targets": 1,
+                    "provided_link_responses": 1,
+                    "available_link_observations": 0,
+                    "broken_observations": null,
+                    "unresolved_link_responses": 1,
+                    "unmeasured_links": 0,
+                    "observations": [
+                        {
+                            "url": "https:\/\/example.org\/target",
+                            "status": 429,
+                            "observed_at": "2026-11-01T12:00:00Z",
+                            "classification": "RATE_LIMITED",
+                            "internal": true
+                        }
+                    ],
+                    "broken_links": [],
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "limitation": "Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health."
+                },
+                "broken_links": [],
+                "unmeasured_links": 0
+            },
+            "billing_status": "NOT_BILLABLE",
+            "billing": {
+                "state": "DISABLED_UNPRICED",
+                "billable": false,
+                "charged_cents": 0,
+                "quote": null,
+                "quote_endpoint": "\/aivisiory\/api\/job-billing",
+                "required_actions": [
+                    "validate_provider_cost",
+                    "approve_margin_and_price",
+                    "add_verified_fixed_price",
+                    "create_linked_job"
+                ],
+                "reason": "No verified fixed USD price is registered; no quote, paid dispatch or wallet debit is allowed."
+            },
+            "limits": [
+                "Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health.",
+                "Provided evidence only; no external API\/model\/browser called or automatic application.",
+                "PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open."
+            ]
+        },
+        "503": {
+            "version": "service-workbench-20261105-links",
+            "service": "broken_links",
+            "parent_service": "broken_links",
+            "project_id": 7,
+            "url": "https:\/\/example.org\/start\/",
+            "scope": "SELECTED_SUPPLIED_PAGE",
+            "source": "USER_SUPPLIED_HTML",
+            "input_provenance": {
+                "origin": "USER_SUPPLIED_HTML",
+                "independently_verified": false,
+                "fixture_is_demo": false
+            },
+            "status": "PARTIAL",
+            "observed_at": "2026-11-05T13:13:22Z",
+            "analyzed_at": "2026-11-05T13:13:22Z",
+            "metric_provenance": {
+                "checks": {
+                    "sample_scope": [],
+                    "value": 2,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "issues": {
+                    "sample_scope": [],
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "linked_targets": {
+                    "sample_scope": [],
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "provided_link_responses": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "available_link_observations": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "broken_observations": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": null,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "NOT_MEASURED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "unresolved_link_responses": {
+                    "sample_scope": {
+                        "html_link_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                        "http_observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27"
+                    },
+                    "value": 1,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_IMPORTED_DATA",
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                },
+                "unmeasured_links": {
+                    "sample_scope": [],
+                    "value": 0,
+                    "unit": "count",
+                    "currency": null,
+                    "source": "USER_SUPPLIED_HTML",
+                    "period": {
+                        "start": "2026-11-05T13:13:22Z",
+                        "end": "2026-11-05T13:13:22Z",
+                        "kind": "ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD"
+                    },
+                    "reliability": "SOURCE_PERIOD_NOT_PROVIDED",
+                    "analyzed_at": "2026-11-05T13:13:22Z"
+                }
+            },
+            "metrics": {
+                "checks": 2,
+                "issues": 0,
+                "linked_targets": 1,
+                "provided_link_responses": 1,
+                "available_link_observations": 0,
+                "broken_observations": null,
+                "unresolved_link_responses": 1,
+                "unmeasured_links": 0
+            },
+            "checks": [
+                {
+                    "code": "LINK_TARGET_REL",
+                    "factors": [
+                        "A29"
+                    ],
+                    "status": "NOT_APPLICABLE",
+                    "evidence": {
+                        "blank_targets": 0,
+                        "missing_explicit_rel": 0,
+                        "scope": "defence_in_depth_modern_browsers_may_imply_noopener"
+                    },
+                    "severity": "low",
+                    "source": "USER_SUPPLIED_HTML"
+                },
+                {
+                    "code": "EMPTY_ANCHORS",
+                    "factors": [
+                        "E08"
+                    ],
+                    "status": "PASS",
+                    "evidence": {
+                        "empty_targets": 0,
+                        "scope": "not_remote_link_health"
+                    },
+                    "severity": "low",
+                    "source": "USER_SUPPLIED_HTML"
+                }
+            ],
+            "recommendations": [],
+            "detail": {
+                "diagnostics": {
+                    "http_metric_provenance": [],
+                    "version": "diagnostic-report-20261103-metadata",
+                    "technical_evidence": [],
+                    "rule_version": "html-diagnostics-v272",
+                    "source": "USER_SUPPLIED_HTML",
+                    "captured_at": "2026-11-05T13:13:22+00:00",
+                    "http_evidence": [],
+                    "language": "en",
+                    "checks": [
+                        {
+                            "code": "LINK_TARGET_REL",
+                            "factors": [
+                                "A29"
+                            ],
+                            "status": "NOT_APPLICABLE",
+                            "evidence": {
+                                "blank_targets": 0,
+                                "missing_explicit_rel": 0,
+                                "scope": "defence_in_depth_modern_browsers_may_imply_noopener"
+                            },
+                            "severity": "low",
+                            "source": "USER_SUPPLIED_HTML"
+                        },
+                        {
+                            "code": "EMPTY_ANCHORS",
+                            "factors": [
+                                "E08"
+                            ],
+                            "status": "PASS",
+                            "evidence": {
+                                "empty_targets": 0,
+                                "scope": "not_remote_link_health"
+                            },
+                            "severity": "low",
+                            "source": "USER_SUPPLIED_HTML"
+                        }
+                    ],
+                    "dimensions": [
+                        {
+                            "dimension": "TECHNICAL_HEALTH",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 3,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "ON_PAGE_SEO",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 5,
+                            "issues": 3
+                        },
+                        {
+                            "dimension": "CONTENT_QUALITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "PERFORMANCE",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "EEAT_READINESS",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "INTERNAL_LINKING",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 1,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "AI_VISIBILITY_READINESS",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "OBSERVED_AI_VISIBILITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        },
+                        {
+                            "dimension": "CONVERSION_READINESS",
+                            "status": "PARTIAL_MARKUP_ONLY",
+                            "score": null,
+                            "checks": 3,
+                            "issues": 1
+                        },
+                        {
+                            "dimension": "GROWTH_OPPORTUNITY",
+                            "status": "NOT_MEASURED",
+                            "score": null,
+                            "checks": 0,
+                            "issues": 0
+                        }
+                    ],
+                    "summary": {
+                        "checked": 13,
+                        "issues": 5,
+                        "review": 0,
+                        "not_applicable": 22,
+                        "not_measured": 4
+                    },
+                    "limits": [
+                        "Markup observations only, not rendered accessibility, remote indexing, actual conversion, ranking or measured performance.",
+                        "A passing local rule does not certify the complete factor. JSON-LD profiles are advisory, not Google rich-result eligibility."
+                    ],
+                    "score_method": "NO_GLOBAL_SCORE_FROM_INCOMPLETE_DATA",
+                    "automatic_application": false,
+                    "comparison": {
+                        "status": "NO_BASELINE"
+                    }
+                },
+                "limits": [
+                    "No remote fetch, no external search, no live rankings or verified broken-link HTTP status. JSON-LD check validates JSON syntax and nonempty structure only, not schema.org semantics. HTML-only heuristic; no performance or mobile usability measurement.",
+                    "Search-intent output, when present, reports exact token overlap only: no stemming, synonyms, semantic model, intent classification, SERP, index, or ranking evidence."
+                ],
+                "link_response_analysis": {
+                    "version": "service-workbench-20261105-links",
+                    "source": "USER_IMPORTED_DATA",
+                    "html_sha256": "9bcab51a18e012f8fb715aebfa0417a1310c0ba25202c839479e6e370889ae38",
+                    "page_url": "https:\/\/example.org\/start\/",
+                    "effective_base_url": "https:\/\/example.org\/start\/",
+                    "targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                    "observed_targets_sha256": "25b46342680355d7b2fca5bc140f6b2a0239848f937e036df86dffbbeb4e2c27",
+                    "observations_sha256": "39ccc5311d1c636cfc55963d3cdc750123eb17f257652d954eacbdb214237ffd",
+                    "linked_targets": 1,
+                    "provided_link_responses": 1,
+                    "available_link_observations": 0,
+                    "broken_observations": null,
+                    "unresolved_link_responses": 1,
+                    "unmeasured_links": 0,
+                    "observations": [
+                        {
+                            "url": "https:\/\/example.org\/target",
+                            "status": 503,
+                            "observed_at": "2026-11-01T12:00:00Z",
+                            "classification": "SERVER_ERROR",
+                            "internal": true
+                        }
+                    ],
+                    "broken_links": [],
+                    "period": {
+                        "kind": "SUPPLIED_OBSERVATION_RANGE",
+                        "start": "2026-11-01T12:00:00Z",
+                        "end": "2026-11-01T12:00:00Z"
+                    },
+                    "limitation": "Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health."
+                },
+                "broken_links": [],
+                "unmeasured_links": 0
+            },
+            "billing_status": "NOT_BILLABLE",
+            "billing": {
+                "state": "DISABLED_UNPRICED",
+                "billable": false,
+                "charged_cents": 0,
+                "quote": null,
+                "quote_endpoint": "\/aivisiory\/api\/job-billing",
+                "required_actions": [
+                    "validate_provider_cost",
+                    "approve_margin_and_price",
+                    "add_verified_fixed_price",
+                    "create_linked_job"
+                ],
+                "reason": "No verified fixed USD price is registered; no quote, paid dispatch or wallet debit is allowed."
+            },
+            "limits": [
+                "Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health.",
+                "Provided evidence only; no external API\/model\/browser called or automatic application.",
+                "PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open."
+            ]
+        }
+    }
+}

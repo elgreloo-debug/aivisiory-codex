@@ -1,0 +1,5 @@
+{
+  "copied_source_hashes": 1396,
+  "exit_code": 0,
+  "scope": "Separate source copy with current edits and no DB credentials; original historical proof files are never writable by the test suite"
+}

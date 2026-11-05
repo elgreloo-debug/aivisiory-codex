@@ -1,0 +1,31 @@
+PASS tenant missing denied
+PASS string identity denied
+PASS invalid tenant denied
+PASS typed tenant identity accepted
+PASS invalid project denied without query
+PASS invalid URL denied without query
+PASS project member authorized for own tenant
+PASS cross tenant project access denied
+PASS other user project access denied
+PASS authorization query tenant scoped
+PASS reserve conserves cents
+PASS settlement conserves cents
+PASS overspend rejected
+PASS overcharge rejected
+PASS closed cannot restart
+PASS non USD rejected
+PASS mock groq HTTP 200 expected success
+PASS mock anthropic HTTP 200 expected success
+PASS mock dataforseo HTTP 200 expected success
+PASS mock google_gsc HTTP 200 expected success
+PASS mock google_ga4 HTTP 200 expected success
+PASS mock pagespeed HTTP 200 expected success
+PASS mock paypal HTTP 200 expected success
+PASS mock groq HTTP 429 expected failure
+PASS mock dataforseo HTTP 200 expected failure
+PASS invalid JSON rejected
+PASS missing provider fields rejected
+PASS metered Groq generation is not automatically retried
+PASS read-only Google request may retry
+PASS payment write not blindly retried
+TOTAL 30 PASS

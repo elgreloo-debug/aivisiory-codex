@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "state_file": "/private/aivisiory/operations-state.json",
+  "alert_directory": "/private/aivisiory/alerts",
+  "backup_directory": "/private/aivisiory/backups",
+  "backup_key_file": "/private/aivisiory/backup-key.base64",
+  "backup_keep": 7,
+  "tasks": [
+    {"id": "health", "interval_seconds": 60, "enabled": false},
+    {"id": "backup", "interval_seconds": 86400, "enabled": false}
+  ]
+}

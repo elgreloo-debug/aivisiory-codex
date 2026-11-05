@@ -1,0 +1,183 @@
+{
+    "cases": {
+        "full": {
+            "service": "page_seo",
+            "input": {
+                "html": "<!doctype html><html lang=\"en\"><head><title>North Guide<\/title><meta property=\"og:title\" content=\"North Guide\"><meta name=\"twitter:title\" content=\"Other Guide\"><link rel=\"canonical\" href=\"https:\/\/example.org:8443\/guide\"><link rel=\"alternate\" hreflang=\"en\" href=\"https:\/\/example.org:8443\/en\"><link rel=\"alternate\" hreflang=\"uk\" href=\"https:\/\/example.org:8443\/uk\"><link rel=\"alternate\" hreflang=\"x-default\" href=\"https:\/\/example.org:8443\/\"><link rel=\"prev\" href=\"\/p1\"><link rel=\"next\" href=\"\/p3\"><meta name=\"author\" content=\"North Author\"><meta property=\"article:published_time\" content=\"2026-01-01\"><meta property=\"article:modified_time\" content=\"2026-02-01\"><script type=\"application\/ld+json\">{\"@context\":\"https:\/\/schema.org\",\"@type\":\"Organization\",\"name\":\"North\"}<\/script><\/head><body><nav aria-label=\"Breadcrumb\"><a href=\"\/\">Home<\/a><\/nav><main><h1>North Guide<\/h1><h2>What is North?<\/h2><p>North provides useful information for this example.<\/p><h3>How does it work?<\/h3><p>This answer contains six useful sample words.<\/p><h4>How does it work?<\/h4><cite>Supplied reference<\/cite><blockquote cite=\"https:\/\/source.example\/a\">A quoted passage.<\/blockquote><a href=\"https:\/\/source.example\/b\" rel=\"external\">Reference<\/a><a href=\"mailto:help@example.org\">Email<\/a><a href=\"tel:+123456\">Telephone<\/a><a href=\"\/contact\">Reach us<\/a><a href=\"\/privacy\">Privacy<\/a><a href=\"\/terms\">Terms<\/a><form method=\"post\"><input type=\"search\" name=\"query\" aria-label=\"Search\" required><select name=\"category\" aria-label=\"Category\"><option>Parts<\/option><\/select><textarea name=\"message\" aria-label=\"Message\"><\/textarea><input type=\"hidden\" name=\"token\"><button type=\"submit\">Buy now<\/button><\/form><\/main><\/body><\/html>",
+                "brand_reference": "North",
+                "url": "https:\/\/example.org:8443\/guide"
+            },
+            "expected": {
+                "detail.html_factor_observations.A22.evidence.hreflang_entries": 3,
+                "detail.html_factor_observations.A22.evidence.declaration_issues": [],
+                "detail.html_factor_observations.B19.evidence.question_form_headings": 3,
+                "detail.html_factor_observations.B19.evidence.question_headings": 3,
+                "detail.html_factor_observations.B19.evidence.nearby_answer_candidates": 2,
+                "detail.html_factor_observations.B19.evidence.missing_nearby_answer_candidates": 1,
+                "detail.html_factor_observations.D06.evidence.organization_type_declared": true,
+                "detail.html_factor_observations.D06.evidence.declared_types": [
+                    "Organization"
+                ],
+                "detail.html_factor_observations.G09.evidence.declared_typed_entities": 1,
+                "detail.html_factor_observations.G09.evidence.declared_named_entities": 1,
+                "detail.html_factor_observations.G09.evidence.declared_unnamed_entities": 0,
+                "detail.html_factor_observations.G09.evidence.jsonld_valid_blocks": 1,
+                "detail.html_factor_observations.G09.evidence.declared_types": [
+                    "Organization"
+                ],
+                "detail.html_factor_observations.G14.evidence.duplicate_heading_texts": 1,
+                "detail.html_factor_observations.G14.evidence.empty_headings": 0,
+                "detail.html_factor_observations.G14.evidence.question_form_headings": 3,
+                "detail.html_factor_observations.G15.evidence.brand_reference_supplied": true,
+                "detail.html_factor_observations.G15.evidence.checked_title_declarations": 3,
+                "detail.html_factor_observations.G15.evidence.matching_title_declarations": 2,
+                "detail.html_factor_observations.G15.evidence.nonmatching_title_fields": [
+                    "twitter_title"
+                ],
+                "detail.html_factor_observations.G15.evidence.brand_reference": "North",
+                "detail.html_factor_observations.G16.evidence.citation_markup_count": 2,
+                "detail.html_factor_observations.G16.evidence.explicit_reference_links": 1,
+                "detail.html_factor_observations.G18.evidence.publication_date_declarations": 1,
+                "detail.html_factor_observations.G18.evidence.modification_date_declarations": 1,
+                "detail.html_factor_observations.D07.evidence.contact_link_candidates": 3,
+                "detail.html_factor_observations.H10.evidence.contact_link_candidates": 3,
+                "detail.html_factor_observations.D08.evidence.privacy_link_count": 1,
+                "detail.html_factor_observations.D09.evidence.terms_link_count": 1,
+                "detail.html_factor_observations.E03.evidence.breadcrumb_markup_candidates": 1,
+                "detail.html_factor_observations.E04.evidence.navigation_elements": 1,
+                "detail.html_factor_observations.E17.evidence.rel_prev_count": 1,
+                "detail.html_factor_observations.E17.evidence.rel_next_count": 1,
+                "detail.html_factor_observations.H02.evidence.cta_label_candidates": 1,
+                "detail.html_factor_observations.H05.evidence.form_count": 1,
+                "detail.html_factor_observations.H05.evidence.visible_control_count": 3,
+                "detail.html_factor_observations.H05.evidence.required_control_count": 1,
+                "detail.html_factor_observations.H18.evidence.form_count": 1,
+                "detail.html_factor_observations.I06.evidence.form_count": 1,
+                "detail.html_factor_observations.I06.evidence.form_control_count": 3,
+                "detail.html_factor_observations.I06.evidence.unlabelled_form_controls": 0,
+                "detail.html_factor_observations.I07.evidence.search_control_candidates": 1,
+                "detail.html_factor_observations.I07.evidence.filter_control_candidates": 1,
+                "detail.html_factor_observations.N10.evidence.declared_hreflang_links": 3,
+                "detail.html_factor_observations.N10.evidence.declaration_issues": 0
+            },
+            "factor_ids": [
+                "A22",
+                "B19",
+                "D06",
+                "G09",
+                "G14",
+                "G15",
+                "G16",
+                "G18",
+                "D07",
+                "H10",
+                "D08",
+                "D09",
+                "E03",
+                "E04",
+                "E17",
+                "H02",
+                "H05",
+                "H18",
+                "I06",
+                "I07",
+                "N10"
+            ]
+        },
+        "repaired": {
+            "service": "page_seo",
+            "input": {
+                "html": "<!doctype html><html lang=\"en\"><head><title>North Guide<\/title><meta property=\"og:title\" content=\"North Guide\"><meta name=\"twitter:title\" content=\"North Guide\"><link rel=\"canonical\" href=\"https:\/\/example.org:8443\/guide\"><link rel=\"alternate\" hreflang=\"en\" href=\"https:\/\/example.org:8443\/en\"><link rel=\"alternate\" hreflang=\"uk\" href=\"https:\/\/example.org:8443\/uk\"><link rel=\"alternate\" hreflang=\"x-default\" href=\"https:\/\/example.org:8443\/\"><link rel=\"prev\" href=\"\/p1\"><link rel=\"next\" href=\"\/p3\"><meta name=\"author\" content=\"North Author\"><meta property=\"article:published_time\" content=\"2026-01-01\"><meta property=\"article:modified_time\" content=\"2026-02-01\"><script type=\"application\/ld+json\">{\"@context\":\"https:\/\/schema.org\",\"@type\":\"Organization\",\"name\":\"North\"}<\/script><\/head><body><nav aria-label=\"Breadcrumb\"><a href=\"\/\">Home<\/a><\/nav><main><h1>North Guide<\/h1><h2>What is North?<\/h2><p>North provides useful information for this example.<\/p><h3>How does it work?<\/h3><p>This answer contains six useful sample words.<\/p><h4>When is it ready?<\/h4><p>This reply contains seven useful example words.<\/p><cite>Supplied reference<\/cite><blockquote cite=\"https:\/\/source.example\/a\">A quoted passage.<\/blockquote><a href=\"https:\/\/source.example\/b\" rel=\"external\">Reference<\/a><a href=\"mailto:help@example.org\">Email<\/a><a href=\"tel:+123456\">Telephone<\/a><a href=\"\/contact\">Reach us<\/a><a href=\"\/privacy\">Privacy<\/a><a href=\"\/terms\">Terms<\/a><form method=\"post\"><input type=\"search\" name=\"query\" aria-label=\"Search\" required><select name=\"category\" aria-label=\"Category\"><option>Parts<\/option><\/select><textarea name=\"message\" aria-label=\"Message\"><\/textarea><input type=\"hidden\" name=\"token\"><button type=\"submit\">Buy now<\/button><\/form><\/main><\/body><\/html>",
+                "brand_reference": "North",
+                "url": "https:\/\/example.org:8443\/guide"
+            },
+            "expected": [],
+            "factor_ids": [
+                "A22",
+                "B19",
+                "D06",
+                "G09",
+                "G14",
+                "G15",
+                "G16",
+                "G18",
+                "D07",
+                "H10",
+                "D08",
+                "D09",
+                "E03",
+                "E04",
+                "E17",
+                "H02",
+                "H05",
+                "H18",
+                "I06",
+                "I07",
+                "N10"
+            ]
+        },
+        "no_brand": {
+            "service": "page_seo",
+            "input": {
+                "html": "<!doctype html><html lang=\"en\"><head><title>North Guide<\/title><meta property=\"og:title\" content=\"North Guide\"><meta name=\"twitter:title\" content=\"Other Guide\"><link rel=\"canonical\" href=\"https:\/\/example.org:8443\/guide\"><link rel=\"alternate\" hreflang=\"en\" href=\"https:\/\/example.org:8443\/en\"><link rel=\"alternate\" hreflang=\"uk\" href=\"https:\/\/example.org:8443\/uk\"><link rel=\"alternate\" hreflang=\"x-default\" href=\"https:\/\/example.org:8443\/\"><link rel=\"prev\" href=\"\/p1\"><link rel=\"next\" href=\"\/p3\"><meta name=\"author\" content=\"North Author\"><meta property=\"article:published_time\" content=\"2026-01-01\"><meta property=\"article:modified_time\" content=\"2026-02-01\"><script type=\"application\/ld+json\">{\"@context\":\"https:\/\/schema.org\",\"@type\":\"Organization\",\"name\":\"North\"}<\/script><\/head><body><nav aria-label=\"Breadcrumb\"><a href=\"\/\">Home<\/a><\/nav><main><h1>North Guide<\/h1><h2>What is North?<\/h2><p>North provides useful information for this example.<\/p><h3>How does it work?<\/h3><p>This answer contains six useful sample words.<\/p><h4>How does it work?<\/h4><cite>Supplied reference<\/cite><blockquote cite=\"https:\/\/source.example\/a\">A quoted passage.<\/blockquote><a href=\"https:\/\/source.example\/b\" rel=\"external\">Reference<\/a><a href=\"mailto:help@example.org\">Email<\/a><a href=\"tel:+123456\">Telephone<\/a><a href=\"\/contact\">Reach us<\/a><a href=\"\/privacy\">Privacy<\/a><a href=\"\/terms\">Terms<\/a><form method=\"post\"><input type=\"search\" name=\"query\" aria-label=\"Search\" required><select name=\"category\" aria-label=\"Category\"><option>Parts<\/option><\/select><textarea name=\"message\" aria-label=\"Message\"><\/textarea><input type=\"hidden\" name=\"token\"><button type=\"submit\">Buy now<\/button><\/form><\/main><\/body><\/html>",
+                "url": "https:\/\/example.org:8443\/guide"
+            },
+            "expected": [],
+            "factor_ids": [
+                "A22",
+                "B19",
+                "D06",
+                "G09",
+                "G14",
+                "G15",
+                "G16",
+                "G18",
+                "D07",
+                "H10",
+                "D08",
+                "D09",
+                "E03",
+                "E04",
+                "E17",
+                "H02",
+                "H05",
+                "H18",
+                "I06",
+                "I07",
+                "N10"
+            ]
+        },
+        "unsafe_links": {
+            "service": "page_seo",
+            "input": {
+                "html": "<!doctype html><html lang=\"en\"><head><title>North Guide<\/title><meta property=\"og:title\" content=\"North Guide\"><meta name=\"twitter:title\" content=\"Other Guide\"><link rel=\"canonical\" href=\"https:\/\/example.org:8443\/guide\"><link rel=\"alternate\" hreflang=\"en\" href=\"https:\/\/example.org:8443\/en\"><link rel=\"alternate\" hreflang=\"uk\" href=\"https:\/\/example.org:8443\/uk\"><link rel=\"alternate\" hreflang=\"x-default\" href=\"https:\/\/example.org:8443\/\"><link rel=\"prev\" href=\"\/p1\"><link rel=\"next\" href=\"\/p3\"><meta name=\"author\" content=\"North Author\"><meta property=\"article:published_time\" content=\"2026-01-01\"><meta property=\"article:modified_time\" content=\"2026-02-01\"><script type=\"application\/ld+json\">{\"@context\":\"https:\/\/schema.org\",\"@type\":\"Organization\",\"name\":\"North\"}<\/script><\/head><body><nav aria-label=\"Breadcrumb\"><a href=\"\/\">Home<\/a><\/nav><main><h1>North Guide<\/h1><h2>What is North?<\/h2><p>North provides useful information for this example.<\/p><h3>How does it work?<\/h3><p>This answer contains six useful sample words.<\/p><h4>How does it work?<\/h4><cite>Supplied reference<\/cite><blockquote cite=\"https:\/\/source.example\/a\">A quoted passage.<\/blockquote><a href=\"https:\/\/source.example\/b\" rel=\"external\">Reference<\/a><a href=\"mailto:help@example.org\">Email<\/a><a href=\"tel:+123456\">Telephone<\/a><a href=\"\/contact\">Reach us<\/a><a href=\"javascript:alert(1)\">Privacy<\/a><a href=\"data:text\/plain,x\">Terms<\/a><form method=\"post\"><input type=\"search\" name=\"query\" aria-label=\"Search\" required><select name=\"category\" aria-label=\"Category\"><option>Parts<\/option><\/select><textarea name=\"message\" aria-label=\"Message\"><\/textarea><input type=\"hidden\" name=\"token\"><button type=\"submit\">Buy now<\/button><\/form><\/main><\/body><\/html>",
+                "brand_reference": "<img src=x onerror=alert(1)>",
+                "url": "https:\/\/example.org:8443\/guide"
+            },
+            "expected": [],
+            "factor_ids": [
+                "A22",
+                "B19",
+                "D06",
+                "G09",
+                "G14",
+                "G15",
+                "G16",
+                "G18",
+                "D07",
+                "H10",
+                "D08",
+                "D09",
+                "E03",
+                "E04",
+                "E17",
+                "H02",
+                "H05",
+                "H18",
+                "I06",
+                "I07",
+                "N10"
+            ]
+        }
+    }
+}

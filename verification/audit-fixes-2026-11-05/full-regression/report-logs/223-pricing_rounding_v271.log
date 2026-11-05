@@ -1,0 +1,1 @@
+PASS 97 pricing grids: rounded fees, >=70% margin, minimal valid cents and overflow rejection

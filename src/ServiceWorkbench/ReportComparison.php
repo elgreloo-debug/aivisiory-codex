@@ -5,7 +5,9 @@ namespace AIVisiory\ServiceWorkbench;
 /** Conservative comparison for immutable workbench reports. */
 final class ReportComparison {
  public static function reasonText(string $reason,string $lang='en'):string {$en=['MISSING_PROJECT_SCOPE'=>'The project is missing from one report.','IDENTITY_MISMATCH'=>'Reports differ in project, page, service, source, scope or method version.','MISSING_METRIC_PROVENANCE'=>'Metric provenance is missing from one report.','NO_COMPARABLE_METRICS'=>'There are no comparable measured metrics.','MISSING_IN_ONE_REPORT'=>'The metric is missing from one report.','INVALID_METRIC_PROVENANCE'=>'Metric provenance is invalid.','CURRENCY_MISMATCH_OR_UNKNOWN'=>'Currency differs or is unknown.','SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED'=>'Source context is incomplete or sampled.','SAMPLE_SCOPE_MISMATCH'=>'Dataset scope or filters differ.','MISSING_SOURCE_CONTEXT'=>'Required source context is missing.','PERIOD_SCOPE_MISMATCH'=>'Periods differ or are not comparable.','SOURCE_UNIT_OR_MEASUREMENT_MISMATCH'=>'Source, unit, or measurement status differs.','NOT_MEASURED'=>'The metric was not measured in one report.'];$ru=['MISSING_PROJECT_SCOPE'=>'В одном из отчётов не указан проект.','IDENTITY_MISMATCH'=>'Различаются проект, страница, сервис, источник, охват или версия методики.','MISSING_METRIC_PROVENANCE'=>'В одном из отчётов нет данных о происхождении метрик.','NO_COMPARABLE_METRICS'=>'Нет измеренных метрик, пригодных для сравнения.','MISSING_IN_ONE_REPORT'=>'Метрика отсутствует в одном из отчётов.','INVALID_METRIC_PROVENANCE'=>'Метаданные происхождения метрики некорректны.','CURRENCY_MISMATCH_OR_UNKNOWN'=>'Валюта различается или неизвестна.','SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED'=>'Контекст источника неполон либо содержит выборку.','SAMPLE_SCOPE_MISMATCH'=>'Набор данных или фильтры различаются.','MISSING_SOURCE_CONTEXT'=>'Для источника нет обязательного контекста.','PERIOD_SCOPE_MISMATCH'=>'Периоды различаются или несопоставимы.','SOURCE_UNIT_OR_MEASUREMENT_MISMATCH'=>'Источник, единицы или статус измерения различаются.','NOT_MEASURED'=>'Метрика не измерена в одном из отчётов.'];$uk=['MISSING_PROJECT_SCOPE'=>'В одному зі звітів не вказано проєкт.','IDENTITY_MISMATCH'=>'Відрізняються проєкт, сторінка, сервіс, джерело, охоплення або версія методики.','MISSING_METRIC_PROVENANCE'=>'В одному зі звітів немає даних про походження метрик.','NO_COMPARABLE_METRICS'=>'Немає виміряних метрик, придатних для порівняння.','MISSING_IN_ONE_REPORT'=>'Метрика відсутня в одному зі звітів.','INVALID_METRIC_PROVENANCE'=>'Метадані походження метрики некоректні.','CURRENCY_MISMATCH_OR_UNKNOWN'=>'Валюта відрізняється або невідома.','SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED'=>'Контекст джерела неповний або містить вибірку.','SAMPLE_SCOPE_MISMATCH'=>'Набір даних або фільтри відрізняються.','MISSING_SOURCE_CONTEXT'=>'Для джерела немає обов’язкового контексту.','PERIOD_SCOPE_MISMATCH'=>'Періоди відрізняються або непорівнювані.','SOURCE_UNIT_OR_MEASUREMENT_MISMATCH'=>'Джерело, одиниці або статус вимірювання відрізняються.','NOT_MEASURED'=>'Метрику не виміряно в одному зі звітів.'];return ($lang==='ru'?$ru:(in_array($lang,['uk','ua'],true)?$uk:$en))[$reason]??$reason;}
- public static function compare(array $baseline,array $current):array {
+ public const VERSION='report-comparison-20261105-integrity';
+ public static function compare(array $baseline,array $current):array {return ['comparison_version'=>self::VERSION]+self::compareValidated($baseline,$current);}
+ private static function compareValidated(array $baseline,array $current):array {
   $a=self::identity($baseline);$b=self::identity($current);$mismatches=[];
   foreach(['service','url','scope','source','version','project_id'] as $field)if($a[$field]!==$b[$field])$mismatches[]=$field;
   if(!is_int($a['project_id'])||$a['project_id']<1||!is_int($b['project_id'])||$b['project_id']<1)return ['status'=>'INCOMPARABLE','reason'=>'MISSING_PROJECT_SCOPE','mismatched_fields'=>['project_id'],'changes'=>[],'not_measured'=>[]];
@@ -16,9 +18,10 @@ final class ReportComparison {
    if(!array_key_exists($key,$old)||!array_key_exists($key,$new)||!isset($oldProv[$key],$newProv[$key])){$notMeasured[]=['metric'=>$key,'reason'=>'MISSING_IN_ONE_REPORT'];continue;}
    $left=$oldProv[$key];$right=$newProv[$key];
    if(!is_array($left)||!is_array($right)){$notMeasured[]=['metric'=>$key,'reason'=>'INVALID_METRIC_PROVENANCE'];continue;}
+   if(!self::validProvenance($left,$old[$key])||!self::validProvenance($right,$new[$key])){$notMeasured[]=['metric'=>$key,'reason'=>'INVALID_METRIC_PROVENANCE'];continue;}
    if(($left['currency']??null)!==($right['currency']??null)||(($left['unit']??null)==='minor_currency_units'&&(!is_string($left['currency']??null)||!preg_match('/^[A-Z]{3}$/D',$left['currency'])))){$notMeasured[]=['metric'=>$key,'reason'=>'CURRENCY_MISMATCH_OR_UNKNOWN'];continue;}
    $native=$left['sample_scope']['source_context']??null;if(is_array($native)&&(!is_string($native['property']??null)||!is_string($native['timezone']??null)||($native['sampled']??null)!==false||($native['complete']??null)!==true)){$notMeasured[]=['metric'=>$key,'reason'=>'SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED'];continue;}
-   if(($left['sample_scope']??null)!==($right['sample_scope']??null)){$notMeasured[]=['metric'=>$key,'reason'=>'SAMPLE_SCOPE_MISMATCH'];continue;}
+   if(!self::sameStructure($left['sample_scope']??null,$right['sample_scope']??null)){$notMeasured[]=['metric'=>$key,'reason'=>'SAMPLE_SCOPE_MISMATCH'];continue;}
    if(in_array($a['service'],['gsc','gsc_queries','ga4','cannibalization'],true)&&!is_array($native)){$notMeasured[]=['metric'=>$key,'reason'=>'MISSING_SOURCE_CONTEXT'];continue;}
    if(!self::periodsComparable($left['period']??null,$right['period']??null)){$notMeasured[]=['metric'=>$key,'reason'=>'PERIOD_SCOPE_MISMATCH'];continue;}
 
@@ -29,6 +32,20 @@ final class ReportComparison {
    $changes[]=['metric'=>$key,'before'=>$x,'after'=>$y,'unit'=>$right['unit'],'source'=>$right['source'],'currency'=>$right['currency']??null,'baseline_period'=>$left['period']??null,'current_period'=>$right['period']??null,'change'=>(is_bool($x)||is_bool($y)?$x===$y:$x==$y)?'UNCHANGED':'CHANGED'];
   }
   return ['status'=>$changes===[]?'INCOMPARABLE':($notMeasured===[]?'COMPARABLE':'PARTIAL_COMPARISON'),'reason'=>$changes===[]?'NO_COMPARABLE_METRICS':null,'mismatched_fields'=>[],'baseline_report_id'=>$baseline['id']??null,'current_report_id'=>$current['id']??null,'baseline_analyzed_at'=>$baseline['analyzed_at']??null,'current_analyzed_at'=>$current['analyzed_at']??null,'changes'=>$changes,'not_measured'=>$notMeasured,'limitations'=>['Comparison requires the same service, URL, scope, source and analyzer version.','Periods are disclosed from report provenance; calendar comparability is not inferred.','A missing metric is NOT_MEASURED, never evidence that an issue was fixed.']];
+ }
+ /** Object key order is irrelevant; list order and scalar types remain significant. */
+ private static function sameStructure(mixed $left,mixed $right):bool {
+  if(!is_array($left)||!is_array($right))return $left===$right;
+  if(array_is_list($left)!==array_is_list($right)||count($left)!==count($right))return false;
+  foreach($left as $key=>$value)if(!array_key_exists($key,$right)||!self::sameStructure($value,$right[$key]))return false;
+  return true;
+ }
+ private static function validProvenance(array $p,mixed $value):bool {
+  foreach(['unit','source','reliability'] as $key)if(!is_string($p[$key]??null)||trim($p[$key])==='')return false;
+  if(!array_key_exists('value',$p))return false;
+  $declared=$p['value'];
+  if(is_int($value)||is_float($value))return (is_int($declared)||is_float($declared))&&is_finite((float)$value)&&is_finite((float)$declared)&&$value==$declared;
+  return (is_bool($value)||$value===null)&&$value===$declared;
  }
  private static function periodsComparable(mixed $left,mixed $right):bool {
   if(!is_array($left)||!is_array($right)||!is_string($left['kind']??null)||($left['kind']??null)!==($right['kind']??null))return false;

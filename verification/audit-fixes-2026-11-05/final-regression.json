@@ -1,0 +1,118 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 13,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/comparison_integrity_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/0-comparison_integrity_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 14 comparison integrity and independent Unicode assertions\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/comparison_top_level_reasons.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/1-comparison_top_level_reasons.log",
+      "exit_code": 0,
+      "output": "PASS 54 top-level comparison branch/HTML/PDF/immutability checks\n",
+      "seconds": 0.541
+    },
+    {
+      "file": "tests/report_comparison_reason_text_v522.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/2-report_comparison_reason_text_v522.log",
+      "exit_code": 0,
+      "output": "PASS localized comparison reasons\n",
+      "seconds": 0.051
+    },
+    {
+      "file": "tests/report_comparison_v514.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/3-report_comparison_v514.log",
+      "exit_code": 0,
+      "output": "PASS currency/project/period/provenance comparison boundaries\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/import_comparison_v515.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/4-import_comparison_v515.log",
+      "exit_code": 0,
+      "output": "PASS sample scope, unknown period, methods, invalid calendar date, stable comparison\n",
+      "seconds": 0.027
+    },
+    {
+      "file": "tests/native_import_v516.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/5-native_import_v516.log",
+      "exit_code": 0,
+      "output": "PASS native GSC/GA4 weighted results, minor units, timezone, sampling/completeness safeguards\n",
+      "seconds": 0.031
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/6-service_workbench_v276.log",
+      "exit_code": 0,
+      "output": "PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate\n",
+      "seconds": 0.074
+    },
+    {
+      "file": "tests/metadata_version_contracts.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/7-metadata_version_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 19 metadata method-version contracts\n",
+      "seconds": 0.031
+    },
+    {
+      "file": "tests/link_responses_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/8-link_responses_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 307 link response assertions\n",
+      "seconds": 0.515
+    },
+    {
+      "file": "tests/link_metric_labels_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/9-link_metric_labels_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 28 localized HTML/PDF metric-label assertions\n",
+      "seconds": 0.171
+    },
+    {
+      "file": "tests/local_schedule_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/10-local_schedule_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 11 local schedule assertions\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/bounded_retry_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/11-bounded_retry_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 16 bounded read-only retry assertions\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/snapshot_memory_budget_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/final-regression-logs/12-snapshot_memory_budget_20261105.log",
+      "exit_code": 0,
+      "output": "PASS memory limit parsing and fail-before-allocation budget\n",
+      "seconds": 0.013
+    }
+  ],
+  "assertions_enabled": true
+}

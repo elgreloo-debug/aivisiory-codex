@@ -1,0 +1,94 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/comparison_integrity_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/0-comparison_integrity_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 14 comparison integrity and independent Unicode assertions\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/comparison_top_level_reasons.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/1-comparison_top_level_reasons.log",
+      "exit_code": 0,
+      "output": "PASS 54 top-level comparison branch/HTML/PDF/immutability checks\n",
+      "seconds": 0.546
+    },
+    {
+      "file": "tests/report_comparison_reason_text_v522.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/2-report_comparison_reason_text_v522.log",
+      "exit_code": 0,
+      "output": "PASS localized comparison reasons\n",
+      "seconds": 0.057
+    },
+    {
+      "file": "tests/report_comparison_v514.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/3-report_comparison_v514.log",
+      "exit_code": 0,
+      "output": "PASS currency/project/period/provenance comparison boundaries\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/import_comparison_v515.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/4-import_comparison_v515.log",
+      "exit_code": 0,
+      "output": "PASS sample scope, unknown period, methods, invalid calendar date, stable comparison\n",
+      "seconds": 0.028
+    },
+    {
+      "file": "tests/native_import_v516.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/5-native_import_v516.log",
+      "exit_code": 0,
+      "output": "PASS native GSC/GA4 weighted results, minor units, timezone, sampling/completeness safeguards\n",
+      "seconds": 0.031
+    },
+    {
+      "file": "tests/csv_formats_v517.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/6-csv_formats_v517.log",
+      "exit_code": 0,
+      "output": "PASS BOM/semicolon/tab/quoted headers,GA4 minor units,unknown context and malformed CSV\nPASS1000row boundary/1001reject,duplicates,dates,JPY/USD/KWD and timezone context\n",
+      "seconds": 0.065
+    },
+    {
+      "file": "tests/ai_report_identity_20261104.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/7-ai_report_identity_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 9 AI identity comparison assertions\n",
+      "seconds": 0.029
+    },
+    {
+      "file": "tests/backlinks_acceptance_matrix.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/8-backlinks_acceptance_matrix.log",
+      "exit_code": 0,
+      "output": "PASS 448 backlink assertions across27 cases\n",
+      "seconds": 0.228
+    },
+    {
+      "file": "tests/dataset_comparison_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/comparison-logs/9-dataset_comparison_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 177 dataset comparison assertions\n",
+      "seconds": 0.605
+    }
+  ],
+  "assertions_enabled": true
+}

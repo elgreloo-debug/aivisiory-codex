@@ -1,0 +1,10 @@
+PHP Fatal error:  Uncaught InvalidArgumentException: ISOLATED_RESTORE_NAME_REQUIRED in /var/www/html/src/Operations/EncryptedSnapshot.php:48
+Stack trace:
+[trace arguments redacted: ephemeral fixture-only key]
+[trace arguments redacted: ephemeral fixture-only key]
+
+Next PDOException: SQLSTATE[HY000]: General error: 1008 Can't drop database 'aivisiory_restore_5d8912758713'; database doesn't exist in /var/www/html/tests/integration/audit_integrity_backup_20261105.php:20
+Stack trace:
+[trace arguments redacted: ephemeral fixture-only key]
+[trace arguments redacted: ephemeral fixture-only key]
+  thrown in /var/www/html/tests/integration/audit_integrity_backup_20261105.php on line 20

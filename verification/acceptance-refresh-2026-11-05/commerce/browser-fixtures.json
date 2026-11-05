@@ -1,0 +1,245 @@
+{
+    "cases": {
+        "full": {
+            "service": "schema",
+            "input": {
+                "url": "https:\/\/example.org\/product",
+                "html": "<html lang=\"uk\"><head><title>North<\/title><meta name=\"description\" content=\"Supplied product declarations\"><script type=\"application\/ld+json\">{\"@context\":\"https:\\\/\\\/schema.org\",\"@graph\":[{\"@type\":\"Product\",\"name\":\"Товар North\",\"description\":\"Опис товару\",\"image\":\"https:\\\/\\\/example.org\\\/p.png\",\"sku\":\"N-1\",\"additionalProperty\":{\"name\":\"Width\",\"value\":\"20\"},\"review\":{\"text\":\"Supplied declaration\"},\"hasVariant\":{\"@id\":\"#variant\"},\"warranty\":{\"@id\":\"#warranty\"},\"isAccessoryOrSparePartFor\":{\"@id\":\"#parent\"},\"offers\":{\"@id\":\"#offer\"}},{\"@type\":\"ProductGroup\",\"hasVariant\":{\"@id\":\"#variant\"}},{\"@type\":\"Offer\",\"price\":0,\"priceCurrency\":\"UAH\",\"availability\":\"https:\\\/\\\/schema.org\\\/InStock\",\"hasMerchantReturnPolicy\":{\"@id\":\"#returns\"},\"warranty\":{\"@id\":\"#warranty\"}},{\"@type\":\"AggregateRating\",\"ratingValue\":4},{\"@type\":\"Organization\",\"address\":{\"streetAddress\":\"Example\"}},{\"@type\":\"LocalBusiness\",\"address\":{\"streetAddress\":\"Example\"},\"openingHours\":\"Mo-Fr 09:00-17:00\",\"openingHoursSpecification\":{\"dayOfWeek\":\"Monday\"},\"additionalType\":\"https:\\\/\\\/example.org\\\/category\"},{\"@type\":\"BreadcrumbList\"},{\"@type\":\"Article\"},{\"@type\":\"BlogPosting\"},{\"@type\":\"VideoObject\"},{\"@type\":\"Recipe\"},{\"@type\":\"Event\"},{\"@type\":\"JobPosting\"},{\"@type\":\"SoftwareApplication\"},{\"@type\":\"FAQPage\"},{\"@type\":\"DefinedTerm\"}]}<\/script><\/head><body><h1>Товар North<\/h1><\/body><\/html>"
+            },
+            "expected": {
+                "detail.schema_factor_observations.L01.evidence.declared_schema_types": [
+                    "Organization"
+                ],
+                "detail.schema_factor_observations.L01.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L02.evidence.declared_schema_types": [
+                    "LocalBusiness"
+                ],
+                "detail.schema_factor_observations.L02.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L03.evidence.declared_schema_types": [
+                    "Product"
+                ],
+                "detail.schema_factor_observations.L03.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L04.evidence.declared_schema_types": [
+                    "Offer"
+                ],
+                "detail.schema_factor_observations.L04.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L05.evidence.declared_schema_types": [
+                    "AggregateRating"
+                ],
+                "detail.schema_factor_observations.L05.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L06.evidence.declared_schema_types": [
+                    "BreadcrumbList"
+                ],
+                "detail.schema_factor_observations.L06.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L07.evidence.declared_schema_types": [
+                    "Article"
+                ],
+                "detail.schema_factor_observations.L07.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L08.evidence.declared_schema_types": [
+                    "BlogPosting"
+                ],
+                "detail.schema_factor_observations.L08.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L09.evidence.declared_schema_types": [
+                    "VideoObject"
+                ],
+                "detail.schema_factor_observations.L09.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L10.evidence.declared_schema_types": [
+                    "Recipe"
+                ],
+                "detail.schema_factor_observations.L10.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L11.evidence.declared_schema_types": [
+                    "Event"
+                ],
+                "detail.schema_factor_observations.L11.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L12.evidence.declared_schema_types": [
+                    "JobPosting"
+                ],
+                "detail.schema_factor_observations.L12.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L13.evidence.declared_schema_types": [
+                    "SoftwareApplication"
+                ],
+                "detail.schema_factor_observations.L13.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L14.evidence.declared_schema_types": [
+                    "FAQPage"
+                ],
+                "detail.schema_factor_observations.L14.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.L15.evidence.other_declared_types": [
+                    "DefinedTerm",
+                    "ProductGroup"
+                ],
+                "detail.schema_factor_observations.L15.evidence.other_type_count": 2,
+                "detail.schema_factor_observations.M01.evidence.product_entities": 1,
+                "detail.schema_factor_observations.M01.evidence.product_name_declarations": 1,
+                "detail.schema_factor_observations.M02.evidence.product_entities": 1,
+                "detail.schema_factor_observations.M02.evidence.product_description_declarations": 1,
+                "detail.schema_factor_observations.M03.evidence.product_entities": 1,
+                "detail.schema_factor_observations.M03.evidence.product_specification_property_declarations": 2,
+                "detail.schema_factor_observations.M04.evidence.offer_entities": 1,
+                "detail.schema_factor_observations.M04.evidence.availability_declarations": 1,
+                "detail.schema_factor_observations.M05.evidence.offer_entities": 1,
+                "detail.schema_factor_observations.M05.evidence.price_declarations": 1,
+                "detail.schema_factor_observations.M05.evidence.currency_declarations": 1,
+                "detail.schema_factor_observations.M06.evidence.product_image_property_declarations": 1,
+                "detail.schema_factor_observations.M06.evidence.page_images": 0,
+                "detail.schema_factor_observations.M07.evidence.product_entities": 1,
+                "detail.schema_factor_observations.M07.evidence.review_or_rating_declarations": 2,
+                "detail.schema_factor_observations.M10.evidence.product_entities": 1,
+                "detail.schema_factor_observations.M10.evidence.product_group_entities": 1,
+                "detail.schema_factor_observations.M10.evidence.product_variant_property_declarations": 2,
+                "detail.schema_factor_observations.M16.evidence.product_entities": 1,
+                "detail.schema_factor_observations.M16.evidence.offer_entities": 1,
+                "detail.schema_factor_observations.M16.evidence.return_or_warranty_property_declarations": 3,
+                "detail.schema_factor_observations.M18.evidence.offer_entities": 1,
+                "detail.schema_factor_observations.M18.evidence.availability_declarations": 1,
+                "detail.schema_factor_observations.M19.evidence.product_entities": 1,
+                "detail.schema_factor_observations.M19.evidence.compatibility_property_declarations": 1,
+                "detail.schema_factor_observations.M20.evidence.navigation_elements": 0,
+                "detail.schema_factor_observations.M20.evidence.breadcrumb_markup_candidates": 1,
+                "detail.schema_factor_observations.M20.evidence.product_schema_entities": 1,
+                "detail.schema_factor_observations.M21.evidence.product_entities": 1,
+                "detail.schema_factor_observations.M21.evidence.offers_property_declarations": 1,
+                "detail.schema_factor_observations.M21.evidence.offer_entities": 1,
+                "detail.schema_factor_observations.H13.evidence.product_entities": 1,
+                "detail.schema_factor_observations.H13.evidence.product_name_declarations": 1,
+                "detail.schema_factor_observations.H13.evidence.product_description_declarations": 1,
+                "detail.schema_factor_observations.H13.evidence.product_image_declarations": 1,
+                "detail.schema_factor_observations.H13.evidence.product_specification_property_declarations": 2,
+                "detail.schema_factor_observations.N04.evidence.business_entities": 2,
+                "detail.schema_factor_observations.N04.evidence.address_property_declarations": 2,
+                "detail.schema_factor_observations.N05.evidence.local_business_entities": 1,
+                "detail.schema_factor_observations.N05.evidence.opening_hours_property_declarations": 2,
+                "detail.schema_factor_observations.N06.evidence.local_business_entities": 1,
+                "detail.schema_factor_observations.N06.evidence.category_property_declarations": 1,
+                "detail.schema_factor_observations.N12.evidence.offer_entities": 1,
+                "detail.schema_factor_observations.N12.evidence.offer_currency_property_declarations": 1,
+                "detail.schema_factor_observations.G30.evidence.jsonld_blocks": 1,
+                "detail.schema_factor_observations.G30.evidence.typed_entities": 16,
+                "detail.schema_factor_observations.G30.evidence.structural_issue_count": 0
+            },
+            "factor_ids": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06",
+                "L07",
+                "L08",
+                "L09",
+                "L10",
+                "L11",
+                "L12",
+                "L13",
+                "L14",
+                "L15",
+                "M01",
+                "M02",
+                "M03",
+                "M04",
+                "M05",
+                "M06",
+                "M07",
+                "M10",
+                "M16",
+                "M18",
+                "M19",
+                "M20",
+                "M21",
+                "H13",
+                "N04",
+                "N05",
+                "N06",
+                "N12",
+                "G30"
+            ]
+        },
+        "optional": {
+            "service": "schema",
+            "input": {
+                "url": "https:\/\/example.org\/product",
+                "html": "<html lang=\"uk\"><head><title>North<\/title><meta name=\"description\" content=\"Supplied product declarations\"><script type=\"application\/ld+json\">{\"@context\":\"https:\\\/\\\/schema.org\",\"@graph\":[{\"@type\":\"Product\"},{\"@type\":\"ProductGroup\"},{\"@type\":\"Offer\"},{\"@type\":\"LocalBusiness\"}]}<\/script><\/head><body><h1>Товар North<\/h1><\/body><\/html>"
+            },
+            "expected": [],
+            "factor_ids": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06",
+                "L07",
+                "L08",
+                "L09",
+                "L10",
+                "L11",
+                "L12",
+                "L13",
+                "L14",
+                "L15",
+                "M01",
+                "M02",
+                "M03",
+                "M04",
+                "M05",
+                "M06",
+                "M07",
+                "M10",
+                "M16",
+                "M18",
+                "M19",
+                "M20",
+                "M21",
+                "H13",
+                "N04",
+                "N05",
+                "N06",
+                "N12",
+                "G30"
+            ]
+        },
+        "invalid": {
+            "service": "schema",
+            "input": {
+                "url": "https:\/\/example.org\/product",
+                "html": "<html><head><script type=\"application\/ld+json\">{<\/script><\/head><body><h1>North<\/h1><\/body><\/html>"
+            },
+            "expected": [],
+            "factor_ids": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06",
+                "L07",
+                "L08",
+                "L09",
+                "L10",
+                "L11",
+                "L12",
+                "L13",
+                "L14",
+                "L15",
+                "M01",
+                "M02",
+                "M03",
+                "M04",
+                "M05",
+                "M06",
+                "M07",
+                "M10",
+                "M16",
+                "M18",
+                "M19",
+                "M20",
+                "M21",
+                "H13",
+                "N04",
+                "N05",
+                "N06",
+                "N12",
+                "G30"
+            ]
+        }
+    }
+}

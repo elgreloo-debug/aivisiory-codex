@@ -1,0 +1,8 @@
+{
+    "status": "PASS",
+    "assertions": 15,
+    "rows_exercised": 5000,
+    "archive_bytes": 7079489,
+    "peak_memory_bytes": 33828864,
+    "scope": "Disposable DB only; no old migration edits; labelled legacy baseline, transaction-rolled-back tampering, capped spool, low-memory cleanup, authenticated roundtrip and fresh-schema restore"
+}

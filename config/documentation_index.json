@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "rule": "Only CURRENT documents are operating instructions; historical reports remain immutable evidence, static contracts are drafts until accepted.",
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "status": "CURRENT",
+      "role": "Agent rules and short continuation"
+    },
+    {
+      "path": "docs/CURRENT_STATUS_RU.md",
+      "status": "CURRENT",
+      "role": "Current readiness and evidence"
+    },
+    {
+      "path": "docs/EXECUTION_QUEUE_RU.md",
+      "status": "CURRENT",
+      "role": "Open work queue"
+    },
+    {
+      "path": "docs/USER_WORK_PLAN_RU.md",
+      "status": "REQUIREMENTS",
+      "role": "Owner's full14-part scope"
+    },
+    {
+      "path": "docs/design/AIVisiory_PUBLIC_SITE_DESIGN_PROTOTYPE_v8_13.html",
+      "status": "REQUIREMENTS",
+      "role": "V8.13 design source; not proof of implemented pages"
+    },
+    {
+      "path": "docs/OPERATIONS_CURRENT_RU.md",
+      "status": "CURRENT",
+      "role": "Migration integrity, bounded backup and local schedule"
+    },
+    {
+      "path": "docs/CODEX_EFFICIENCY_RU.md",
+      "status": "CURRENT",
+      "role": "Context and verification economy"
+    },
+    {
+      "path": "docs/DATASET_COMPARISON_CONTRACT_2026_11_05_RU.md",
+      "status": "CURRENT",
+      "role": "Bounded dataset comparison contract"
+    },
+    {
+      "path": "docs/LINK_RESPONSES_2026_11_05_RU.md",
+      "status": "HISTORICAL",
+      "role": "Link classification increment; current source includes later integrity fixes"
+    },
+    {
+      "path": "docs/PROJECT_ASSESSMENT_2026_11_05_RU.md",
+      "status": "HISTORICAL",
+      "role": "Assessment before audit remediation"
+    },
+    {
+      "path": "config/service_io_contracts_v511.json",
+      "status": "DRAFT",
+      "role": "Static input/output inventory; runtime source and accepted contracts take precedence"
+    },
+    {
+      "path": "scripts/run_mysql_integration_container.sh",
+      "status": "HISTORICAL",
+      "role": "Legacy integration pipeline; use explicit current targeted commands and fresh output paths"
+    },
+    {
+      "path": "scripts/run_isolated_php_regression.py",
+      "status": "CURRENT",
+      "role": "Safe full PHP regression with a disposable source copy and immutable report outputs"
+    }
+  ]
+}

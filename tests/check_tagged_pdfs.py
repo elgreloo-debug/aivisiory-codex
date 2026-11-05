@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Independent pypdf structure-tree and reading-order checks, not PDF/UA certification."""
 from pathlib import Path
-import json,argparse,xml.etree.ElementTree as ET
+import json,argparse,xml.etree.ElementTree as ET,sys
 from pypdf import PdfReader
 from pypdf.generic import ContentStream
-root=Path(__file__).resolve().parents[1];parser=argparse.ArgumentParser();parser.add_argument('--folder',default='verification/tagged-pdf-2026-11-03');parser.add_argument('--expected',type=int,default=109);parser.add_argument('--require-ua-metadata',action='store_true');args=parser.parse_args();folder=(root/args.folder).resolve();assert (root/'verification').resolve() in folder.parents;results=[]
+root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'scripts'));from proof_output_guard import output_directory
+parser=argparse.ArgumentParser();parser.add_argument('--folder',default='verification/tagged-pdf-2026-11-03');parser.add_argument('--expected',type=int,default=109);parser.add_argument('--require-ua-metadata',action='store_true');parser.add_argument('--report-dir');args=parser.parse_args();folder=(root/args.folder).resolve();assert (root/'verification').resolve() in folder.parents;results=[];report_dir=output_directory(root,args.report_dir or str(folder))
 for path in sorted(folder.glob('*.pdf')):
  reader=PdfReader(path,strict=True);catalog=reader.trailer['/Root'];tree=catalog['/StructTreeRoot'];doc=tree['/K'][0].get_object();assert catalog['/MarkInfo']['/Marked'];assert catalog['/Lang'] in ['en','ru','uk'];assert reader.metadata.title
  assert doc['/S']=='/Document';assert doc['/K'][0].get_object()['/S']=='/H1';assert doc.raw_get('/P').idnum==tree.indirect_reference.idnum
@@ -36,4 +37,4 @@ for path in sorted(folder.glob('*.pdf')):
  results.append({'file':path.name,'pages':len(reader.pages),'marked_text_spans':len(referenced),'paragraph_crosses_pages':spanning,'status':'PASS'})
 assert len(results)==args.expected,f'Expected {args.expected} reports, got {len(results)}'
 report={'scope':'Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance','pdfs':len(results),'fully_certified_services':0,'results':results}
-(folder/'structure-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print('PASS',len(results),'tagged PDFs with independent structure/Unicode checks')
+(report_dir/'structure-checks.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print('PASS',len(results),'tagged PDFs with independent structure/Unicode checks')

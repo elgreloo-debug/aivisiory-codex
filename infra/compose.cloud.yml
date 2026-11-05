@@ -28,6 +28,7 @@ services:
       AIVISIORY_RATE_SECRET: ${LOCAL_RATE_SECRET}
     volumes: &source
       - ..:/var/www/html
+      - ../infra/dev-runtime.ini:/usr/local/etc/php/conf.d/zz-aivisiory-runtime.ini:ro
     depends_on:
       mysql:
         condition: service_healthy
@@ -42,7 +43,6 @@ services:
       AIVISIORY_DOCKER_TEST_RUNNER: 'YES'
       AIV_TEST_ALLOW_DESTRUCTIVE: 'YES'
       AIVISIORY_AUDIT_DIR: verification/cloud-onboarding
-      AIVISIORY_PHP_TEST_REPORT: verification/cloud-onboarding/php-tests.json
     volumes: *source
     networks: [local]
     profiles: [tools]
@@ -59,6 +59,7 @@ services:
     image: aivisiory-browser:v513
     volumes:
       - ..:/var/www/html
+      - ../infra/dev-runtime.ini:/usr/local/etc/php/conf.d/zz-aivisiory-runtime.ini:ro
     shm_size: 1gb
     networks: [local]
     profiles: [tools]

@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/export_service_pdfs_20261104.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/full-followup-logs/0-export_service_pdfs_20261104.log",
+      "exit_code": 0,
+      "output": "PASS rendered 117 representative service PDFs\n",
+      "seconds": 4.623
+    },
+    {
+      "file": "tests/offline_audit_v126.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/full-followup-logs/1-offline_audit_v126.log",
+      "exit_code": 0,
+      "output": "PASS offline audit v126: assets, unique clean routes, 35 services, 45 migrations with documented 033–038 gap, launch gate\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/offline_audit_v127.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/full-followup-logs/2-offline_audit_v127.log",
+      "exit_code": 0,
+      "output": "PASS offline audit v127\n",
+      "seconds": 0.033
+    }
+  ],
+  "assertions_enabled": true
+}

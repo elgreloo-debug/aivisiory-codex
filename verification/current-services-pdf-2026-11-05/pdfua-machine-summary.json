@@ -1,0 +1,965 @@
+{
+  "validator_build": {
+    "releaseDetails": [
+      {
+        "id": "core",
+        "version": "1.30.3",
+        "buildDate": 1791367320000
+      },
+      {
+        "id": "validation-model",
+        "version": "1.30.3",
+        "buildDate": 1791380640000
+      },
+      {
+        "id": "apps",
+        "version": "1.30.3",
+        "buildDate": 1791381120000
+      }
+    ]
+  },
+  "scope": "Independent PDF/UA-1 machine profile only; not visual/semantic/screen-reader or full service acceptance",
+  "files": [
+    {
+      "file": "backlinks-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "content_gaps-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "backlinks-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ga4-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "decline_detection-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "conversion_opportunities-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "backlinks-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "keyword_research-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "monitoring-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "action_plan-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "fix_verification-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "rank_tracking-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "conversion_opportunities-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "keyword_recommendations-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ctr_opportunities-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "action_plan-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "robots_sitemap-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "monitoring-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "content_gaps-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "page_seo-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_page_analysis-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ctr_opportunities-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "mobile-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "robots_sitemap-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "metadata-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "competitor_analysis-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "indexability-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "mobile-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "conversion_opportunities-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "history-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_mentions-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "search_intent-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth_opportunities-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "rank_tracking-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ga4-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "keyword_research-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "internal_links-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "content-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "mobile-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "search_intent-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "indexability-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc_queries-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "schema-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "broken_links-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "fix_verification-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc_queries-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ranking_opportunities-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "internal_links-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "geo_readiness-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ranking_opportunities-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth_opportunities-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "broken_links-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "content-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "post_fix_impact-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "pagespeed-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "growth_opportunities-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "broken_links-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "images-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "cannibalization-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "competitor_analysis-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "seo_copilot-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "indexability-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "pagespeed-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "history-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "keyword_recommendations-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "cannibalization-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ranking_opportunities-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "gsc_queries-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "images-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_mentions-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "metadata-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "seo_copilot-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "technical_seo-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "content_gaps-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "post_fix_impact-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "decline_detection-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "cannibalization-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "page_seo-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "reports-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_page_analysis-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "decline_detection-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "internal_links-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "content-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "revenue_attribution-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "competitor_analysis-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "seo_copilot-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "keyword_recommendations-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "monitoring-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "images-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "reports-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_mentions-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "robots_sitemap-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ctr_opportunities-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ai_page_analysis-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "metadata-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "ga4-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "reports-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "technical_seo-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "technical_seo-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "keyword_research-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "geo_readiness-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "search_intent-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "schema-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "post_fix_impact-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "revenue_attribution-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "schema-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "action_plan-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "history-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "geo_readiness-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "page_seo-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "rank_tracking-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "pagespeed-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "revenue_attribution-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "fix_verification-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    }
+  ],
+  "sha256": {
+    "action_plan-en.pdf": "de8a77b645401d9a48e93502371453793239e36229944344581ba1f453e5bdd9",
+    "action_plan-ru.pdf": "5f83cb91166241c72ff742b28e21aea50083c4e1a95f965573b41f3dbab2cae8",
+    "action_plan-uk.pdf": "36515593279a4a4e69b245df69e879c6cbe87a1f39f140ee0863bbbab7bb0404",
+    "ai_mentions-en.pdf": "89843d7d79294ef08132f60267fe4f7f15fbe24d31efe593e7c79c4acda785e0",
+    "ai_mentions-ru.pdf": "de1432e1e65354dda32c80527363363e1aa5245673abc80670f07ac344c09708",
+    "ai_mentions-uk.pdf": "52e66f7bb96907c2c998c0f823cdfcb8107e2a8aa3fab9ba499e3d94f5a07df3",
+    "ai_page_analysis-en.pdf": "9b9a0625bcc8d7e5d1299b5444ca07520bb141ca072fffb5d66e30b2c8776881",
+    "ai_page_analysis-ru.pdf": "97376f18f939565a3b6f4ebebfc61c2d2d3fa1c5b52eff669d242063c1037ddf",
+    "ai_page_analysis-uk.pdf": "3866d3ae8002e76a055a74b7346b38bbe2c2ca2e9b489a877d72b1b04c82c493",
+    "backlinks-en.pdf": "2eb977e15cfc067f073b4a19d94001806f476bc6ddc8da7ec311a9d683e14f4d",
+    "backlinks-ru.pdf": "ff3bbe9a4bb955ffb244071006ede78077ff4d52fc52e8ba5dd95a4918644d35",
+    "backlinks-uk.pdf": "6a82e1ce3cc35e06fd60d8764dd631da7216c4305e2b66b7e8714096df9448a2",
+    "broken_links-en.pdf": "e67f6167bbe994afeaf715048a1e7cae796fd1e5de52b257164418f812f168b6",
+    "broken_links-ru.pdf": "104ac18bdbad23da0aba830042753b19549618956dcd8515ee7fc88f1d3c4011",
+    "broken_links-uk.pdf": "29b53bcfb52a63c6d7449c368a6b6ff8430c27a5227a9c0ed5900f0400eaa8c5",
+    "cannibalization-en.pdf": "5da601709441ad0952ab7d9bd65fe2c07ecdf491121e0c0874e06d5d3b23e26e",
+    "cannibalization-ru.pdf": "d9cf8f2217229fa832e45831a7c54071f00366f37be28afa5e4369143d1c4458",
+    "cannibalization-uk.pdf": "6a9b823afdf0e573677bdab8d204edde9fbb39c3ec5f21440f769fb5b899ae72",
+    "competitor_analysis-en.pdf": "8abae8f10a6c8db8a1286b088ae1b78da36a21ecc0cda0e7cfbd646e695c6b9b",
+    "competitor_analysis-ru.pdf": "6e82597ed60b9e5348dd5fe3e8899c461b13cb54b4eaf243eefbce7985798fd5",
+    "competitor_analysis-uk.pdf": "7847ed58a1e0b08fc948f80d0d0e9e9dd78548912ae99dde9a5dd6834293feca",
+    "content-en.pdf": "40fdf1da6d5b59ebd1621358097f66e9dadcc01eb53f68364e77922b4dea7181",
+    "content-ru.pdf": "19e937f92509e06a504a7f4b8d6924b571f3cb1011b240f45237742466df1cb3",
+    "content-uk.pdf": "c0318f0e524fdbfe37665cb1b426d857e5bca664630a4a146df4c977de9c2300",
+    "content_gaps-en.pdf": "3efb1759a3fa738d6156833bc9868ad244ff14be94716cce0778ea0adc54be9c",
+    "content_gaps-ru.pdf": "3b54f29874125e992e3c1504a762d35daac49ef219a7134bd735908ad7238565",
+    "content_gaps-uk.pdf": "ba3a7bd48f25a865b89559bf1e665f158da3f5b15ea81200f47123753272c646",
+    "conversion_opportunities-en.pdf": "623a6e148212ac368dad481bcaaa7a23ed6e0f3be21d59d9bdbf7280fc010fbe",
+    "conversion_opportunities-ru.pdf": "e1e488849c4d7acfaf1c85a58af619034a05957958bca50960d2ffcd14de89fa",
+    "conversion_opportunities-uk.pdf": "5df8e07fd6d6b723683f7344e0d048aab314f43e0178e7c60b2a18ef0884dee4",
+    "ctr_opportunities-en.pdf": "3ee5803a41bab3347a382c586da5b27a235922875b2b7dc290a718a6ae714801",
+    "ctr_opportunities-ru.pdf": "45b225940dca2aeed8a0e77885fcc9c3e81a288051bd54102f04423050732a0a",
+    "ctr_opportunities-uk.pdf": "aa8a902f6c30bf020b1e9b45ecfef4824d998bbd5a92e85a1467cbed857c5a6c",
+    "decline_detection-en.pdf": "51a19b51a3b6cd636afb930f75ceb211da8640e8308d0af337fe519fb5d6a151",
+    "decline_detection-ru.pdf": "c085e3a5fdb9808d6073e9d9fd4a8a3f55c08f75e70a0f6816c411a9f6c5ff83",
+    "decline_detection-uk.pdf": "778ee9f227b0042958d8cd54277c27a6e05f7fc5e6b8458aba19214d46bfdbc3",
+    "fix_verification-en.pdf": "01d66a3ea8938671d3f53a1ae0abd3e0ad78eb3c528c5765b3d7b03fe643087b",
+    "fix_verification-ru.pdf": "7d8fa354fcdb7518b71af96853e790f80e73e335bb18a537e6c23910e14fa2f8",
+    "fix_verification-uk.pdf": "8c972067f55c20da87251f13b6448b131629219d815ae83e857538d866942785",
+    "ga4-en.pdf": "9c60a5cd5b20aa4c7cc0650f94148f8e80c10fb57ba3b8c2016b5ca8090d0035",
+    "ga4-ru.pdf": "acb4ab283a85b5bd7eef590c4221cd8c92b7bf88514784e7df74eecc9f64e227",
+    "ga4-uk.pdf": "c04840c480a28c912da344c1e23076a7e7997b24082c8946e1e0b95763a8adfe",
+    "geo_readiness-en.pdf": "1040e993438850414d4d666922af446c060cc24877d703714051371cb4882f4d",
+    "geo_readiness-ru.pdf": "8d9bcd4fe2ed1da991a485fd5313c3f237ddaf5ca401bd77700eb643ff39f443",
+    "geo_readiness-uk.pdf": "f770fb88f73500e7f057b50446a4b4ab868873bb7e38cd75af9722535493adc0",
+    "growth_opportunities-en.pdf": "9a9e576a8d8363b101e17344c37b235eb573089707cb6f908c4d08da0153d1fb",
+    "growth_opportunities-ru.pdf": "f67451d0d74765a796e3b199b8ac8f38723dc0850a7164ca015ab64ad1552673",
+    "growth_opportunities-uk.pdf": "c059b9bcbcdb3bf19ac6ca1d6c4108db34f0342fe13e5a0070255173ffc0189e",
+    "gsc-en.pdf": "20411999527e54416adafa34022f2516dd4c51a80a12f99c20353accabb02298",
+    "gsc-ru.pdf": "0083a5f32902055b7d1ac92cd9caffd75dce1474fc393e2464eef6ade374c9b4",
+    "gsc-uk.pdf": "a6e07dc3b4f2a7bb214be68408ec3a37a8a5045bfb1a92e5f4c1571e92296484",
+    "gsc_queries-en.pdf": "78dae85b5e76beaa8b21c96e6b23611417aaeee553f01bad9185fdbfb9f79293",
+    "gsc_queries-ru.pdf": "366877dfd943f21b6c2f1386f2df7f857c0ec7d0f3624b812fe0b87215835537",
+    "gsc_queries-uk.pdf": "e435df89f19637e9e8a2ddc9397e20fc425d2e93c36ccf808614c2f810b0121c",
+    "history-en.pdf": "1d22bd557e969e1e300b2a6d591ffc8a7551ec85e866f4f07a9e910410abbdfd",
+    "history-ru.pdf": "f4d2789023dd014551a45d4aa0b53b5609979c1a287540a7a2e3096d3d736962",
+    "history-uk.pdf": "caa5bd3482e25896a27792a7d10b5ed24f1ca5fc35fb30fa56151668ee11b387",
+    "images-en.pdf": "8d53a334076a2ed0d9bcd5bc3ee9bc0dc65d0cf4afc46fdc5f865f3dead74f31",
+    "images-ru.pdf": "55a93dbf451b8387cc7582ba50707e59c1ce6516b7dfb92e6af168f0e782c0bb",
+    "images-uk.pdf": "cce85386c7e8d7ce1fd19520d859723a211fc5991e118a9783a4b8a4b6a18a5f",
+    "indexability-en.pdf": "2f164d71a4e6b9bf2b2c8ba39c93f404e627d5339d03f8c13f4860cab512ae47",
+    "indexability-ru.pdf": "c193eed670527cf5f3b75dc6575435f245dee90789dcd0686f5942e243ee2d2e",
+    "indexability-uk.pdf": "e702689aeba5f453b1ce64ccd561b8a67cf386bf07d39acddbe69327b11a4600",
+    "internal_links-en.pdf": "6e92f23dbc681cabed185636111213399f236ef2ed57a1d324051c8a8c733118",
+    "internal_links-ru.pdf": "3cfbb81642af5c33af7ba6684b6187f0e16578964aa2339735e9c2f3aacfc090",
+    "internal_links-uk.pdf": "cf44506c0706ea1c03a8eb41e2b83a3287ae821822f9264234de3fe4409810b1",
+    "keyword_recommendations-en.pdf": "74c721235482bcea6ee33b6278a4ad6175c90566c6817714ecfe90291ef3a0e4",
+    "keyword_recommendations-ru.pdf": "7de8479478efbe0e55b98c8790bad775404a381920c3bf529844ddd5d496f467",
+    "keyword_recommendations-uk.pdf": "5ffb022b92492ae6a15fa17a8cc358ed65f402af71d696f49e2bc0006e947192",
+    "keyword_research-en.pdf": "077462132a5f67f2326c807e10f3cc3762cb22c6179c0c564ff355f9c1399ab2",
+    "keyword_research-ru.pdf": "638e735d0b79bfd7d8b57a1a52c735576690085a51f5141b9a2c3b2c48f1531a",
+    "keyword_research-uk.pdf": "4c4defa7d66807dc48e6fbd5d71a03e7953d4e9cd82346bdaa6bf8af0f9f7155",
+    "metadata-en.pdf": "50b5a63853eab35e11e2a33265861ed009a77c613467c7de62a9783d45694546",
+    "metadata-ru.pdf": "36404a0022cdb717c5357847277e7fba48071ef527eea083cf4a5e46b793186b",
+    "metadata-uk.pdf": "4f9f36cd5312eaf0dd0636f303dd13c0fd906d51e1798dfd4dd02b05d02a1b87",
+    "mobile-en.pdf": "9c25e539525b5fa42af64cb9e944e4e4fb5f83b9e29fa211b06eaa584d08ba78",
+    "mobile-ru.pdf": "b1a8276ea0bfc3e68fcd13536f3992248824dee047125ee918db8c0cbb96c7b8",
+    "mobile-uk.pdf": "e8fc9cb45c57aee566fdd4e57a4744b0025c3f0c16f486be0180c152c9512c17",
+    "monitoring-en.pdf": "58f40b6bd2e68f400d2bc81e8d47d57a20752eca0421f301bbc2e4e478b5f26d",
+    "monitoring-ru.pdf": "424b2002bf013000ba1e5882dc8b9db92f51ee7251cc3d1e4d5017008af02135",
+    "monitoring-uk.pdf": "38aa54c03694f8dc80f481fdb4b5a28f1c123d093529309a3a18bbee1d0588ff",
+    "page_seo-en.pdf": "842acb897960973471aed3e2377965adfd5e211e03c8bdce8e9c9f2efc5de13d",
+    "page_seo-ru.pdf": "7b9337991a28c19e95c3c820768f26c6f6a92bffffa38bb7b4ce36e7dafa15a1",
+    "page_seo-uk.pdf": "8fcb75de7f1896f8e33338b196243cefc720eb6160d1950296a829444170040f",
+    "pagespeed-en.pdf": "2df27252884da97e491511c272c5fad1611a32fe7983921401f5827c5b09d7af",
+    "pagespeed-ru.pdf": "866ed1ab02ba3f264d422629bb68d30095d97b093dacd5b1e857e961c40a4b2c",
+    "pagespeed-uk.pdf": "bd045474cdb886c9ce7ca9c15101e0a46070c510679641aceca1b6ee9868acc3",
+    "post_fix_impact-en.pdf": "0792ab62f20778bbc580c928d7edf11cccfd25a4c94a1f7134a9752cb2ed43e5",
+    "post_fix_impact-ru.pdf": "990f08ab39cfaa4ab724c2b8f00b6af34cea395b8212d5d9a666c069a5fcf349",
+    "post_fix_impact-uk.pdf": "6b7a748037744079a0235b192ec067baccea9692876dd9aabdf44d6017a93081",
+    "rank_tracking-en.pdf": "65f77463a6d892935709aec64c1d8e48880025c5d4c657f8c644f2c96dc5d157",
+    "rank_tracking-ru.pdf": "2300d8f4e14dde1a370607ec49ac46d6a2c84cf2214f75cc19378b1d3506afbd",
+    "rank_tracking-uk.pdf": "dfe90d7c08702cf4ab04775e4c7e086278cab2f1d5584c583cb4cf897089c378",
+    "ranking_opportunities-en.pdf": "ba60113a76563e9691df6707057608234147fafbc3378a9b0e4a56f8c8d2070a",
+    "ranking_opportunities-ru.pdf": "be4919df3ee68610e2c66e5a8e9e72cf48d451910b1ad4e3c884bd744679743a",
+    "ranking_opportunities-uk.pdf": "07c5c1b4e691e458b43ccf2770de7aa14eed00d34c292ebec83c913a9c54500b",
+    "reports-en.pdf": "ece5f8d59e6ade86d60560d12e53d1a1f2fcc50302bb25bf8bc62c1a13acfbc4",
+    "reports-ru.pdf": "da8726cf06616a3cffecf5f08387f4c52492cfcd0edeba9ef52080cbb0c06b98",
+    "reports-uk.pdf": "ff848cb24f34404cdf9c86167a872b02fa656155087cb0e3d1983d885807b581",
+    "revenue_attribution-en.pdf": "3f8e50480b5fa77ea67f93e79aecc681bb7199486d75583894df1ff20354df0b",
+    "revenue_attribution-ru.pdf": "90a4ce2553cb65e3d2067629badaa4638d1da15e41183c70df6ed8e1cefca3f2",
+    "revenue_attribution-uk.pdf": "0d44d95c27d2333b549e8a17ac53296b3eb5160d9647a79b63382a5fa4688631",
+    "robots_sitemap-en.pdf": "a3a89764292ccb0ff6f6501e37376dba6c67d1e02ba6e49a4471dd075c4751ec",
+    "robots_sitemap-ru.pdf": "d0d5c74e17bc2ef3e8ad41986e3150c4236c168e54a3bddcdec24c72830f5972",
+    "robots_sitemap-uk.pdf": "79efe7fb08a9566f337b8221b096be7deda3dac552842e98c7d7aa84feac1ccb",
+    "schema-en.pdf": "33e81561da2c48af5f62dbc769f579a11018c0b2cbadd4a7ee48918dae7f0180",
+    "schema-ru.pdf": "af246e426ba1d34604431c31a93ad2b4d8d058f789d7078fcc61a057d2166182",
+    "schema-uk.pdf": "af5e38b94d06271b8a4e113cad67e76eda6e731892e7a7ae032321df2d6afeaf",
+    "search_intent-en.pdf": "4b1f05f813b96c6697d4dd2f9f3d5d703ecf4816b9a51e4d400db92a87b648a1",
+    "search_intent-ru.pdf": "a899b8376377b655ca71da433b97ca0db7fccd58a26a085aba24cf5263c6dff4",
+    "search_intent-uk.pdf": "c8acb26fcabff1b81cc7d732fc6846e436677bc1e309f142841a0aa507d2bd4d",
+    "seo_copilot-en.pdf": "0cbd0d55814ab21be3325ac782d451275d3fce42fcd65c3d7ca29a229ff9f1b1",
+    "seo_copilot-ru.pdf": "7aaaddfad625ce8a6d7e410a4d642853b2f1700193787539e5e9ee3b3bf42466",
+    "seo_copilot-uk.pdf": "3a0a59fbf8d86e88d4ea4e4899e33c42dfffccc5d8665acfacc4c0b037efcbf3",
+    "technical_seo-en.pdf": "9be16cf1f307199a61640d79a4716fbd2605fe234441118cd8e89432b5cd8557",
+    "technical_seo-ru.pdf": "eff9507216a63ccdeb42f7411dbbf998d7783fbef5f7a93a5257433a5dc4813e",
+    "technical_seo-uk.pdf": "921eb007b6a2cb7fa651af739390049ae4900462cce1be69e4b9266a64486c42"
+  },
+  "passed": 117,
+  "failed": 0,
+  "exit_code": 0
+}

@@ -1,0 +1,91 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 12,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "status-200-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 44,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-200-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 46,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-200-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 45,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "status-404-en.pdf",
+      "pages": 2,
+      "marked_text_spans": 69,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-404-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 73,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-404-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 70,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-429-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 44,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-429-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 46,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-429-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 45,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "status-503-en.pdf",
+      "pages": 1,
+      "marked_text_spans": 44,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-503-ru.pdf",
+      "pages": 2,
+      "marked_text_spans": 46,
+      "paragraph_crosses_pages": false,
+      "status": "PASS"
+    },
+    {
+      "file": "status-503-uk.pdf",
+      "pages": 2,
+      "marked_text_spans": 45,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    }
+  ]
+}

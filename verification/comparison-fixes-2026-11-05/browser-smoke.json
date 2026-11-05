@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "scope": "Current GA4 currency projection, fractional values and authenticated PDF",
+  "checks": [
+    {
+      "name": "current GA4 signed revenue/currency display",
+      "status": "PASS"
+    },
+    {
+      "name": "current fractional conversion display",
+      "status": "PASS"
+    },
+    {
+      "name": "current GA4 authenticated PDF",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only HTTP no report inserted",
+      "status": "PASS"
+    }
+  ]
+}

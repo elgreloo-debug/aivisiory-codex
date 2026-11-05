@@ -1,0 +1,101 @@
+{
+  "validator_build": {
+    "releaseDetails": [
+      {
+        "id": "core",
+        "version": "1.30.3",
+        "buildDate": 1791367320000
+      },
+      {
+        "id": "validation-model",
+        "version": "1.30.3",
+        "buildDate": 1791380640000
+      },
+      {
+        "id": "apps",
+        "version": "1.30.3",
+        "buildDate": 1791381120000
+      }
+    ]
+  },
+  "scope": "Independent PDF/UA-1 machine profile only; not visual/semantic/screen-reader or full service acceptance",
+  "files": [
+    {
+      "file": "invalid-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "optional-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "invalid-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "full-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "optional-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "full-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "optional-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "full-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "invalid-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    }
+  ],
+  "sha256": {
+    "full-en.pdf": "42908cc422feac81479411db06ddd616a29a7a83bda101e844e48b7d214123e1",
+    "full-ru.pdf": "85de5d04dc769ebe2982ef42eb9e49b31994e7634249d3614f72969768323ee8",
+    "full-uk.pdf": "7865a353a6fda98afa2bf011065f045a602bea11b8f6798efcfe9f12a4e0394a",
+    "invalid-en.pdf": "b5f36749321cbea01c614912caa5585d84fe43867e519c7e03b6158be1c98642",
+    "invalid-ru.pdf": "1a88e2e0f03b448d65dac00c1a9b9ed6c4ea99b207668271f1268ca1239d2486",
+    "invalid-uk.pdf": "f9e755170b5e6ae1ec4fc98860d5319b967ea98314987e646286dfc2793fd952",
+    "optional-en.pdf": "adb256d25f1feb1f8a1794455188253dce6699e33eb0313c14ee2baca30302f5",
+    "optional-ru.pdf": "16aea33024e610214349280ab89ba8b215b68655b8f61688b041197c6b5c397b",
+    "optional-uk.pdf": "8ae4a6719927111405dd3c83f611c90be6d64b52d49c7fe6761948d3080e79fa"
+  },
+  "passed": 9,
+  "failed": 0,
+  "exit_code": 0
+}

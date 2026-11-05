@@ -1,0 +1,1 @@
+PASS: runner differentiates PASS, PARTIAL, SKIP, FAIL and TIMEOUT

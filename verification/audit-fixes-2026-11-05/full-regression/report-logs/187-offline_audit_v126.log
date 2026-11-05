@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught AssertionError: assert(array_map(static fn($p) => (int)substr(basename($p), 0, 3), $migrations) === array_merge(range(1, 32), range(39, 51))) in /var/www/html/tests/offline_audit_v126.php:19
+Stack trace:
+#0 /var/www/html/tests/offline_audit_v126.php(19): assert()
+#1 {main}
+  thrown in /var/www/html/tests/offline_audit_v126.php on line 19

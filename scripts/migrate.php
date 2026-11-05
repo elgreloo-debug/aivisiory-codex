@@ -4,6 +4,7 @@ declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require_once __DIR__.'/../src/Db.php';
 require_once __DIR__.'/../src/SqlMigrationSplitter.php';
+require_once __DIR__.'/../src/MigrationIntegrity.php';
 use AIVisiory\Infrastructure\Db;
 
 $args = array_slice($argv, 1);
@@ -11,10 +12,11 @@ $help = in_array('--help', $args, true);
 $plan = in_array('--plan', $args, true);
 $status = in_array('--status', $args, true);
 $apply = in_array('--apply', $args, true);
+$baseline = in_array('--baseline-integrity', $args, true);
 $targets = array_values(array_filter($args, static fn(string $a): bool => str_starts_with($a, '--to=')));
-$unknown = array_values(array_filter($args, static fn(string $a): bool => !in_array($a, ['--help','--plan','--status','--apply'], true) && !str_starts_with($a,'--to=')));
-if ($help) { echo "Usage: php scripts/migrate.php --plan | --status | --apply [--to=018]\n"; exit(0); }
-if (count($targets)>1 || $unknown || (int)$plan+(int)$status+(int)$apply!==1 || ($targets && !$apply)) {
+$unknown = array_values(array_filter($args, static fn(string $a): bool => !in_array($a, ['--help','--plan','--status','--apply','--baseline-integrity'], true) && !str_starts_with($a,'--to=')));
+if ($help) { echo "Usage: php scripts/migrate.php --plan | --status | --apply [--to=018] [--baseline-integrity]\n"; exit(0); }
+if (count($targets)>1 || $unknown || (int)$plan+(int)$status+(int)$apply!==1 || ($targets && !$apply) || ($baseline && !$apply)) {
     fwrite(STDERR, "Choose exactly one of --plan, --status, --apply; optional --to=NNN with --apply.\n"); exit(2);
 }
 $target = null;
@@ -47,6 +49,10 @@ try {
     $existing=[];
     try { $existing=$db->query('SELECT filename FROM schema_migrations ORDER BY filename')->fetchAll(PDO::FETCH_COLUMN); }
     catch (PDOException $e) { if ($status) { fwrite(STDERR,"Migration history unavailable; run --apply on a disposable database first.\n"); exit(3); } throw $e; }
+    $integrity=\AIVisiory\Infrastructure\MigrationIntegrity::inspect($db,$files);
+    \AIVisiory\Infrastructure\MigrationIntegrity::assertUnchanged($integrity);
+    if($existing&&$integrity['missing']&&!$baseline)throw new RuntimeException('MIGRATION_INTEGRITY_BASELINE_REQUIRED');
+    $newNames=[];
     $applied=array_fill_keys($existing,true);
     foreach ($existing as $name) if (!in_array($name,array_map('basename',$files),true)) { fwrite(STDERR,"Unknown applied migration in database; aborting: $name\n"); exit(3); }
     foreach ($files as $file) {
@@ -62,11 +68,13 @@ try {
         // DDL auto-commits; a failed statement is intentionally not marked applied.
         foreach ($statements as $statement) $db->exec($statement);
         $mark=$db->prepare('INSERT INTO schema_migrations(filename) VALUES (?)');
-        $mark->execute([$name]);
+        $mark->execute([$name]);$newNames[]=$name;
         echo "APPLIED $name\n";
     }
+    if($apply){$integrity=\AIVisiory\Infrastructure\MigrationIntegrity::recordMissing($db,$files,$newNames,$baseline);echo $integrity['initialized']?"INTEGRITY_VERIFIED\n":"INTEGRITY_PENDING_MIGRATION_052\n";}
 } catch (Throwable $e) {
     // Do not print DSN, credentials, or raw PDO error details in CLI logs.
+    if(in_array($e->getMessage(),['MIGRATION_CONTENT_MISMATCH','MIGRATION_INTEGRITY_BASELINE_REQUIRED'],true))fwrite(STDERR,$e->getMessage()."\n");
     fwrite(STDERR,"Migration failed; inspect DB state and logs before retrying (".get_class($e).").\n");
     exit(1);
 }

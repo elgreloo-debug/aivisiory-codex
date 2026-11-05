@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/audit_integrity_backup_20261105.php",
+      "status": "PASS",
+      "log": "verification/audit-fixes-2026-11-05/operations-followup-logs/0-audit_integrity_backup_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 15 migration/backup assertions,5000 rows and fresh-schema restore\n",
+      "seconds": 8.931
+    }
+  ],
+  "assertions_enabled": true
+}

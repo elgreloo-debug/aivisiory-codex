@@ -1,0 +1,83 @@
+{
+  "metric": "audit_remediation",
+  "scope": "Twelve concrete technical findings from the5 November audit. This percentage is not overall project completion or35/349 acceptance.",
+  "closed": 12,
+  "total": 12,
+  "percent": 100.0,
+  "findings": [
+    {
+      "id": "F01",
+      "title": "CID/ToUnicode-aware PDF regression tests",
+      "closed": true
+    },
+    {
+      "id": "F02",
+      "title": "Metric/provenance value consistency",
+      "closed": true
+    },
+    {
+      "id": "F03",
+      "title": "Required unit/source and invalid metadata rejection",
+      "closed": true
+    },
+    {
+      "id": "F04",
+      "title": "Object-order-independent comparison with strict lists/types",
+      "closed": true
+    },
+    {
+      "id": "F05",
+      "title": "Fresh bounded proof continuation and explicit criterion claims",
+      "closed": true
+    },
+    {
+      "id": "F06",
+      "title": "SQL content integrity and explicit legacy baseline",
+      "closed": true
+    },
+    {
+      "id": "F07",
+      "title": "Capped private JSON spool, memory guards and authenticated restore",
+      "closed": true
+    },
+    {
+      "id": "F08",
+      "title": "Durable bounded runner and immutable output paths",
+      "closed": true
+    },
+    {
+      "id": "F09",
+      "title": "Bounded read-only retry, Retry-After and no mutation replay",
+      "closed": true
+    },
+    {
+      "id": "F10",
+      "title": "Human-readable link metric labels in all locales",
+      "closed": true
+    },
+    {
+      "id": "F11",
+      "title": "Active local health/backup schedule with private state and resource/log limits",
+      "closed": true
+    },
+    {
+      "id": "F12",
+      "title": "Current operating index and retired legacy entrypoint classification",
+      "closed": true
+    }
+  ],
+  "product_acceptance": {
+    "date": "2026-11-05",
+    "services": 35,
+    "factors": 349,
+    "local_accepted_services": 0,
+    "local_accepted_factors": 0,
+    "fully_accepted_services": 0,
+    "fully_accepted_factors": 0,
+    "bounded_factors": 133,
+    "unproven_factors": 216,
+    "external_calls_authorized": false,
+    "note": "An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest."
+  },
+  "note": "Audit fixes are not full service/factor/release acceptance. Real integrations remain disabled."
+}

@@ -1,0 +1,62 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/html_factor_oracles_20261105.php",
+      "status": "PASS",
+      "log": "verification/acceptance-refresh-2026-11-05/php-logs/0-html_factor_oracles_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":143,\"failures\":[],\"factor_ids\":[\"A22\",\"B19\",\"D06\",\"G09\",\"G14\",\"G15\",\"G16\",\"G18\",\"D07\",\"H10\",\"D08\",\"D09\",\"E03\",\"E04\",\"E17\",\"H02\",\"H05\",\"H18\",\"I06\",\"I07\",\"N10\"],\"scope\":\"Supplied static HTML declarations only. No business\\/legal validity, rendered usability, identity, factual freshness, search eligibility or ranking claims.\",\"fully_accepted\":false}\n",
+      "seconds": 0.035
+    },
+    {
+      "file": "tests/html_factor_chain_20261105.php",
+      "status": "PASS",
+      "log": "verification/acceptance-refresh-2026-11-05/php-logs/1-html_factor_chain_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 1291 HTML chain assertions\n",
+      "seconds": 0.788
+    },
+    {
+      "file": "tests/commerce_factor_oracles_20261104.php",
+      "status": "PASS",
+      "log": "verification/acceptance-refresh-2026-11-05/php-logs/2-commerce_factor_oracles_20261104.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":277,\"failures\":[],\"factor_ids\":[\"L01\",\"L02\",\"L03\",\"L04\",\"L05\",\"L06\",\"L07\",\"L08\",\"L09\",\"L10\",\"L11\",\"L12\",\"L13\",\"L14\",\"L15\",\"M01\",\"M02\",\"M03\",\"M04\",\"M05\",\"M06\",\"M07\",\"M10\",\"M16\",\"M18\",\"M19\",\"M20\",\"M21\",\"H13\",\"N04\",\"N05\",\"N06\",\"N12\",\"G30\"],\"fully_accepted\":false,\"scope\":\"Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.\"}\n",
+      "seconds": 0.029
+    },
+    {
+      "file": "tests/commerce_factor_chain_20261104.php",
+      "status": "PASS",
+      "log": "verification/acceptance-refresh-2026-11-05/php-logs/3-commerce_factor_chain_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 1521 schema chain assertions\n",
+      "seconds": 0.606
+    },
+    {
+      "file": "tests/factor_oracles_20261103.php",
+      "status": "PASS",
+      "log": "verification/acceptance-refresh-2026-11-05/php-logs/4-factor_oracles_20261103.log",
+      "exit_code": 0,
+      "output": "PASS 195 new independent assertions across58 bounded factors;0 certified\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/local_schedule_20261105.php",
+      "status": "PASS",
+      "log": "verification/acceptance-refresh-2026-11-05/php-logs/5-local_schedule_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 10 local schedule assertions\n",
+      "seconds": 0.017
+    }
+  ],
+  "assertions_enabled": true
+}

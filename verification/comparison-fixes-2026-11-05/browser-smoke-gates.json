@@ -1,0 +1,43 @@
+[
+  {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "scripts/check_docker_headroom.py",
+      "--image",
+      "aivisiory-browser:v513"
+    ],
+    "exit_code": 0,
+    "log": "verification/comparison-fixes-2026-11-05/browser-smoke-0.log"
+  },
+  {
+    "command": [
+      "docker",
+      "--host=unix:///var/run/docker.sock",
+      "compose",
+      "-p",
+      "aivisiory-audit-20261103",
+      "--env-file",
+      ".local/audit-2026-11-03.env",
+      "-f",
+      "infra/compose.cloud.yml",
+      "-f",
+      "infra/compose.browser-runner.yml",
+      "run",
+      "--rm",
+      "--no-deps",
+      "--user",
+      "1000:1000",
+      "-e",
+      "AIVISIORY_DISPOSABLE_DB=YES",
+      "-e",
+      "AIVISIORY_COMPARISON_OUT=verification/comparison-fixes-2026-11-05",
+      "-e",
+      "AIVISIORY_COMPARISON_BROWSER_SMOKE=YES",
+      "runner",
+      "python3",
+      "tests/browser_dataset_comparison_20261105.py"
+    ],
+    "exit_code": 0,
+    "log": "verification/comparison-fixes-2026-11-05/browser-smoke-1.log"
+  }
+]

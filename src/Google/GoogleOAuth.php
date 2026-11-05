@@ -5,6 +5,7 @@ use AIVisiory\Integration\ExternalIntegrationPolicy;
 require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
 require_once __DIR__.'/../Http/BoundedResponse.php';
 
+require_once __DIR__.'/../Http/BoundedRetry.php';
 final class GoogleOAuth {
  public const SCOPES=['https://www.googleapis.com/auth/webmasters.readonly','https://www.googleapis.com/auth/analytics.readonly','openid','email'];
  public static function config():array {
@@ -52,7 +53,7 @@ final class GoogleOAuth {
   if(!function_exists('curl_init'))throw new \RuntimeException('PHP_CURL_REQUIRED');
   $c=curl_init($url);curl_setopt_array($c,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_HTTPHEADER=>$headers,CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>15,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_MAXREDIRS=>0,CURLOPT_PROTOCOLS=>CURLPROTO_HTTPS,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
   if($form!==null){curl_setopt($c,CURLOPT_POST,true);curl_setopt($c,CURLOPT_POSTFIELDS,http_build_query($form,'','&',PHP_QUERY_RFC3986));}
-  $response=\AIVisiory\Http\BoundedResponse::execute($c);$raw=$response['ok']?$response['body']:false;$status=$response['http_status'];curl_close($c);
+  $response=\AIVisiory\Http\BoundedRetry::run(static function(int $remaining)use($c):array{curl_setopt($c,CURLOPT_15000_MS,min(15000,$remaining));curl_setopt($c,CURLOPT_CONNECT15000_MS,min(5000,$remaining));return \AIVisiory\Http\BoundedResponse::execute($c);},$form===null);$raw=$response['ok']?$response['body']:false;$status=$response['http_status'];curl_close($c);
   if(!is_string($raw)||strlen($raw)>2097152||$status<200||$status>=300)throw new \RuntimeException('GOOGLE_API_UNAVAILABLE');
   $data=json_decode($raw,true,64,JSON_THROW_ON_ERROR);if(!is_array($data))throw new \RuntimeException('GOOGLE_RESPONSE_INVALID');return $data;
  }
@@ -63,7 +64,7 @@ final class GoogleOAuth {
   if(!function_exists('curl_init'))throw new \RuntimeException('PHP_CURL_REQUIRED');
   $body=json_encode($payload,JSON_THROW_ON_ERROR);
   $c=curl_init($url);curl_setopt_array($c,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>$body,CURLOPT_HTTPHEADER=>['Accept: application/json','Content-Type: application/json','Authorization: Bearer '.$token],CURLOPT_CONNECTTIMEOUT=>5,CURLOPT_TIMEOUT=>20,CURLOPT_FOLLOWLOCATION=>false,CURLOPT_MAXREDIRS=>0,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2]);
-  $response=\AIVisiory\Http\BoundedResponse::execute($c);$raw=$response['ok']?$response['body']:false;$status=$response['http_status'];curl_close($c);
+  $response=\AIVisiory\Http\BoundedRetry::run(static function(int $remaining)use($c):array{curl_setopt($c,CURLOPT_20000_MS,min(20000,$remaining));curl_setopt($c,CURLOPT_CONNECT20000_MS,min(5000,$remaining));return \AIVisiory\Http\BoundedResponse::execute($c);},true);$raw=$response['ok']?$response['body']:false;$status=$response['http_status'];curl_close($c);
   if(!is_string($raw)||strlen($raw)>2097152||$status<200||$status>=300)throw new \RuntimeException('GOOGLE_API_UNAVAILABLE');
   $result=json_decode($raw,true,64,JSON_THROW_ON_ERROR);if(!is_array($result))throw new \RuntimeException('GOOGLE_RESPONSE_INVALID');return $result;
  }

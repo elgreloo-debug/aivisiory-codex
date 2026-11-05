@@ -1,0 +1,12 @@
+{
+    "status": "PASS",
+    "assertions": 1291,
+    "cases": 4,
+    "locales": [
+        "en",
+        "ru",
+        "uk"
+    ],
+    "pdfs": 12,
+    "scope": "Supplied static HTML declarations only. No business\/legal validity, rendered usability, identity, factual freshness, search eligibility or ranking claims."
+}
