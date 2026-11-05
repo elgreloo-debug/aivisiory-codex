@@ -22,7 +22,7 @@ final class LocalSchedule {
  }
  public static function validateTasks(array $tasks):array {
   if(count($tasks)>8)throw new \InvalidArgumentException('INVALID_SCHEDULE');$normalized=[];
-  foreach($tasks as $task){$id=$task['id']??null;$interval=$task['interval_seconds']??null;if(!in_array($id,['health','backup'],true)||isset($normalized[$id])||!is_int($interval)||$interval<60||$interval>2592000||!is_bool($task['enabled']??null))throw new \InvalidArgumentException('INVALID_SCHEDULE_TASK');$normalized[$id]=$task;}
+  foreach($tasks as $task){$id=$task['id']??null;$interval=$task['interval_seconds']??null;if(!in_array($id,['health','backup','import_retention'],true)||isset($normalized[$id])||!is_int($interval)||$interval<60||$interval>2592000||!is_bool($task['enabled']??null))throw new \InvalidArgumentException('INVALID_SCHEDULE_TASK');$normalized[$id]=$task;}
   return $normalized;
  }
  private static function save(string $path,array $state):void {

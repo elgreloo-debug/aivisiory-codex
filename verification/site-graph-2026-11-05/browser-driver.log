@@ -1,0 +1,5 @@
+time="2026-11-05T14:05:26Z" level=warning msg="Found orphan containers ([aivisiory-audit-20261103-scheduler-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+checking en graph
+checking ru graph
+checking uk graph
+PASS 84 report detail browser checks

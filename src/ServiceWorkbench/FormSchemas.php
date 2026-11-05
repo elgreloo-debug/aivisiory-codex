@@ -13,6 +13,7 @@ final class FormSchemas {
    $branches=$schema['oneOf']??[$schema];
    $out[$id]=['branches'=>array_map(static fn(array $branch):array=>['properties'=>$branch['properties']??[],'required'=>$branch['required']??[],'label'=>$branch['branch_label']??[]],$branches),'note'=>$schema['note']??null,'schema_state'=>$schema['schema_state']??'STATIC_NOT_RUNTIME_VERIFIED'];
   }
+  $out['technical_seo']['branches'][]=['properties'=>['site_graph'=>['type'=>'object','description'=>'Supplied same-origin graph: root, observed_at, inventory_complete, pages[{url,content_sha256?}], edges[{from,to}]. At most5000pages/50000edges and the shared1MiB input cap. No network verification.']],'required'=>['site_graph'],'label'=>['en'=>'Supplied site graph','ru'=>'Предоставленный граф сайта','uk'=>'Наданий граф сайту']];
   return $out;
  }
 }

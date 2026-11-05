@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":18,"scope":"Own disposable fixtures only: graph save\/replay\/ACL\/revocation, retention preview, legal hold, idempotent audit and retained ordinary reports. Not full lifecycle acceptance."}

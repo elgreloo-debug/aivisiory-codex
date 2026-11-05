@@ -6,7 +6,21 @@
   "backup_key_file": "/private/aivisiory/backup-key.base64",
   "backup_keep": 7,
   "tasks": [
-    {"id": "health", "interval_seconds": 60, "enabled": false},
-    {"id": "backup", "interval_seconds": 86400, "enabled": false}
-  ]
+    {
+      "id": "health",
+      "interval_seconds": 60,
+      "enabled": false
+    },
+    {
+      "id": "backup",
+      "interval_seconds": 86400,
+      "enabled": false
+    },
+    {
+      "id": "import_retention",
+      "enabled": false,
+      "interval_seconds": 3600
+    }
+  ],
+  "import_retention_days": 30
 }

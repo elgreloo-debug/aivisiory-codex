@@ -66,6 +66,16 @@
       "path": "scripts/run_isolated_php_regression.py",
       "status": "CURRENT",
       "role": "Safe full PHP regression with a disposable source copy and immutable report outputs"
+    },
+    {
+      "path": "docs/SITE_GRAPH_CONTRACT_2026_11_05_RU.md",
+      "status": "CURRENT",
+      "role": "Bounded supplied graph contract, not full technical SEO acceptance"
+    },
+    {
+      "path": "docs/OFFLINE_ACCEPTANCE_PROGRESS_2026_11_05_RU.md",
+      "status": "CURRENT",
+      "role": "Current completed increment and explicit remaining offline work"
     }
   ]
 }

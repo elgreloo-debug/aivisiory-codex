@@ -1,0 +1,32 @@
+{
+  "status": "BOUNDED_VISUAL_REVIEW",
+  "reviewer": "Codex image inspection, not independent human or assistive-technology certification",
+  "pdfs": 4,
+  "pages": 20,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "observed": [
+    "All20 rendered page thumbnails inspected in two contact sheets",
+    "No visible text overlap, blank glyph boxes or clipping in inspected renderings",
+    "Page numbering and continuation present; Cyrillic visible",
+    "UA alias rendering follows Ukrainian locale"
+  ],
+  "remaining": [
+    "Technical evidence keys remain technical; full editorial localization review open",
+    "Detailed screen-reader and manual semantic PDF/UA review not performed",
+    "35-service visual matrix with long tables and all edge cases not accepted"
+  ],
+  "fully_accepted": false,
+  "sha256": {
+    "verification/site-graph-2026-11-05/pdf/graph-uk.pdf": "714f9e0584594d4ba1cc38a662bb52262f0c41ca2a82220898892a50fd77481b",
+    "verification/site-graph-2026-11-05/pdf/graph-ua.pdf": "714f9e0584594d4ba1cc38a662bb52262f0c41ca2a82220898892a50fd77481b",
+    "verification/site-graph-2026-11-05/pdf/graph-ru.pdf": "648752d58181cc9a4b84c19752ea99cfbda785a47a14bc4dbc45db89a369a22c",
+    "verification/site-graph-2026-11-05/pdf/graph-en.pdf": "fbbb90604970fe55f75513603bb7db965d4a9f354693377de10e93ac3f240f1d",
+    "verification/site-graph-2026-11-05/visual-review/contact-1.png": "c18459e3a1e4b486c236d3439767b15265f6b135aafdff23ea95dd4cb556db5a",
+    "verification/site-graph-2026-11-05/visual-review/contact-2.png": "b8b871f203c273e1413be42e3de5b7c37cf928efd109a232fd2629ffc3197e72"
+  }
+}

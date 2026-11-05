@@ -1,0 +1,31 @@
+{
+  "scope": "Poppler word bounding boxes for every exported page; contact sheets/previews for selected input mode; not complete visual/PDF-UA certification",
+  "pdfs": 4,
+  "pages": 20,
+  "results": [
+    {
+      "file": "graph-en.pdf",
+      "pages": 5,
+      "words": 1041,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "graph-ru.pdf",
+      "pages": 5,
+      "words": 1042,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "graph-ua.pdf",
+      "pages": 5,
+      "words": 1041,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "graph-uk.pdf",
+      "pages": 5,
+      "words": 1041,
+      "page_bounds": "PASS"
+    }
+  ]
+}

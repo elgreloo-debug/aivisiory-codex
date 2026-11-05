@@ -1,0 +1,1 @@
+{"status":"PASS","declared_rows":1000000,"max_supported_rows":50000,"streamed_before_rejection":52000,"accepted_before_rejection":49500,"reader_cancelled":true,"scope":"Million-row input is safely rejected at current quota. Successful million-row import is NOT implemented or accepted."}

@@ -1,0 +1,34 @@
+{
+  "status": "VERIFIED_INCREMENT_NOT_FULL_COMPLETION",
+  "acceptance": {
+    "date": "2026-11-05",
+    "services": 35,
+    "factors": 349,
+    "local_accepted_services": 0,
+    "local_accepted_factors": 0,
+    "fully_accepted_services": 0,
+    "fully_accepted_factors": 0,
+    "bounded_factors": 140,
+    "unproven_factors": 209,
+    "external_calls_authorized": false,
+    "note": "An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest."
+  },
+  "bounded_factor_percent": 40.11,
+  "new_bounded_factors": 7,
+  "common_service_matrix": {
+    "services_checked": 35,
+    "assertions": 1598,
+    "criteria_planned": 350,
+    "full_local_criteria_accepted": 0
+  },
+  "root_regression": {
+    "passed": 469,
+    "failed": 0
+  },
+  "external_calls_authorized": false,
+  "scope_note": "No overall project percentage is inferred from suite or bounded-factor coverage. Million-row imports, full35/349 acceptance and remaining UI/PDF/lifecycle/fault tests remain open.",
+  "sha256": {
+    "verification/site-graph-2026-11-05/receipt.json": "3572a4053bd9d48a258273869dccf836c2b990f03b3c41628cde3b5e3d3e4159",
+    "verification/acceptance-control-2026-11-05-r15/summary.json": "6884d45b9cd85d6eb57056d8566b8cc45b02ac9e50abfe423facd2374315b0e5"
+  }
+}

@@ -1,0 +1,10 @@
+{
+    "status": "PASS",
+    "assertions": 20,
+    "operation_fixture_rows": 10000,
+    "audit_fixture_rows": 10000,
+    "query_samples": 7,
+    "query_max_ms": 33.885,
+    "query_median_ms": 31.506,
+    "scope": "Synthetic read-model archive only; no real payments, ledger conservation, million-row scale or production SLO acceptance."
+}

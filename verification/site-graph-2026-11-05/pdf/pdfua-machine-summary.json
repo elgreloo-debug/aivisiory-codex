@@ -1,0 +1,61 @@
+{
+  "validator_build": {
+    "releaseDetails": [
+      {
+        "id": "core",
+        "version": "1.30.3",
+        "buildDate": 1791367320000
+      },
+      {
+        "id": "validation-model",
+        "version": "1.30.3",
+        "buildDate": 1791380640000
+      },
+      {
+        "id": "apps",
+        "version": "1.30.3",
+        "buildDate": 1791381120000
+      }
+    ]
+  },
+  "scope": "Independent PDF/UA-1 machine profile only; not visual/semantic/screen-reader or full service acceptance",
+  "files": [
+    {
+      "file": "graph-uk.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "graph-ua.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "graph-ru.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    },
+    {
+      "file": "graph-en.pdf",
+      "compliant": true,
+      "passed_rules": 106,
+      "failed_rules": 0,
+      "profile": "PDF/UA-1 validation profile"
+    }
+  ],
+  "sha256": {
+    "graph-en.pdf": "fbbb90604970fe55f75513603bb7db965d4a9f354693377de10e93ac3f240f1d",
+    "graph-ru.pdf": "648752d58181cc9a4b84c19752ea99cfbda785a47a14bc4dbc45db89a369a22c",
+    "graph-ua.pdf": "714f9e0584594d4ba1cc38a662bb52262f0c41ca2a82220898892a50fd77481b",
+    "graph-uk.pdf": "714f9e0584594d4ba1cc38a662bb52262f0c41ca2a82220898892a50fd77481b"
+  },
+  "passed": 4,
+  "failed": 0,
+  "exit_code": 0
+}

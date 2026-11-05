@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/site_graph_oracles_20261105.php",
+      "status": "PASS",
+      "log": "verification/site-graph-2026-11-05/targeted-logs/0-site_graph_oracles_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":67,\"bounded_factors\":[\"A18\",\"A19\",\"E06\",\"E07\",\"E10\",\"A30\",\"B20\"]}\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/site_graph_chain_20261105.php",
+      "status": "PASS",
+      "log": "verification/site-graph-2026-11-05/targeted-logs/1-site_graph_chain_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":115,\"pdfs\":4,\"fully_accepted\":false}\n",
+      "seconds": 0.23
+    },
+    {
+      "file": "tests/site_graph_load_20261105.php",
+      "status": "PASS",
+      "log": "verification/site-graph-2026-11-05/targeted-logs/2-site_graph_load_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"pages\":5000,\"edges\":50000,\"duration_ms\":598.334,\"peak_php_bytes\":52957184,\"scope\":\"Analyzer boundary only. HTTP1MiB input and512KiB stored report limits remain; this is not a5000-page persisted report or production capacity certification.\"}\n",
+      "seconds": 0.621
+    },
+    {
+      "file": "tests/service_acceptance_matrix_20261105.php",
+      "status": "PASS",
+      "log": "verification/site-graph-2026-11-05/targeted-logs/3-service_acceptance_matrix_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":1598,\"services\":35}\n",
+      "seconds": 0.549
+    },
+    {
+      "file": "tests/local_schedule_20261105.php",
+      "status": "PASS",
+      "log": "verification/site-graph-2026-11-05/targeted-logs/4-local_schedule_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 11 local schedule assertions\n",
+      "seconds": 0.04
+    }
+  ],
+  "assertions_enabled": true
+}

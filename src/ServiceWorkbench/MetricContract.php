@@ -17,6 +17,7 @@ final class MetricContract {
    foreach($input['rows']??[] as $row)if(is_array($row)&&isset($row[$dimension])&&is_scalar($row[$dimension]))$values[]=(string)$row[$dimension];
    if($values){$values=array_values(array_unique($values));sort($values,SORT_STRING);$scope[$dimension]=$values;}
   }
+  if(isset($input['site_graph'],$detail['inventory']))$scope['site_graph']=array_intersect_key($detail['inventory'],array_flip(['root','inventory_sha256','inventory_declared_complete','closed_inventory']));
   $out=[];if(isset($input['baseline_period'],$input['current_period'])){$b=Input::period($input['baseline_period']);$a=Input::period($input['current_period']);if($b['end']>=$a['start'])throw new \InvalidArgumentException('OVERLAPPING_COMPARISON_PERIODS');}
   $walk=function(array $items,string $prefix='')use(&$walk,&$out,$detail,$input,$source,$period,$analyzedAt,$scope):void{
    foreach($items as $key=>$value){$name=$prefix===''?(string)$key:$prefix.'.'.$key;if(is_array($value)){$walk($value,$name);continue;}

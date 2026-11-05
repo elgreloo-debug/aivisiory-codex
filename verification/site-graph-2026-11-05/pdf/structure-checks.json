@@ -1,0 +1,35 @@
+{
+  "scope": "Independent pypdf parse, Unicode extraction, complete parent-tree/MCID coverage and paragraph order; not visual, screen-reader or ISO PDF/UA acceptance",
+  "pdfs": 4,
+  "fully_certified_services": 0,
+  "results": [
+    {
+      "file": "graph-en.pdf",
+      "pages": 5,
+      "marked_text_spans": 210,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "graph-ru.pdf",
+      "pages": 5,
+      "marked_text_spans": 225,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "graph-ua.pdf",
+      "pages": 5,
+      "marked_text_spans": 218,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    },
+    {
+      "file": "graph-uk.pdf",
+      "pages": 5,
+      "marked_text_spans": 218,
+      "paragraph_crosses_pages": true,
+      "status": "PASS"
+    }
+  ]
+}

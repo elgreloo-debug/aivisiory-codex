@@ -1,5 +1,10 @@
 # AIVisiory — текущее состояние на 5 ноября 2026
 
+Текущее продолжение5 ноября2026: `docs/OFFLINE_ACCEPTANCE_PROGRESS_2026_11_05_RU.md`. Новая ветвь `technical_seo.site_graph`, методика `site-graph-20261105`,7 новых ограниченных факторов A18/A19/E06/E07/E10/A30/B20. Независимые oracle67, chain115, реальный MySQL/retention18, Chromium84, нагрузка5000nodes/50000edges и operator10000operations+10000auditrows20assertions — PASS. Общая регрессия469/469 PASS. Матрица35 сервисов:350 открытых критериев,39 заявленных ветвей; общий исполняемый набор1598assertions PASS, не полная приёмка ветвей. PDF4/20pages: machine и ограниченный визуальный просмотр Codex; ручная экспертная/assistive проверка открыта. Реестр `verification/acceptance-control-2026-11-05-r15/`:140 bounded/209 unproven (40,11%), полная приёмка0/35 и0/349. Доказательства `verification/site-graph-2026-11-05/`, `verification/site-graph-regression-2026-11-05/`, `verification/service-matrix-run-2026-11-05/`.
+
+Миграция053 добавляет отдельные действия аудита истечения/очистки импортов;47 SQL/74 таблицы. Scheduler и MySQL активны; новая задача import_retention выполняет только read-only preview, удаления по расписанию не включены. Импорт миллиона строк не поддержан: lazy1M fixture проверяет раннее отклонение по лимиту50k и отмену чтения; ограничения1MiB workbench/512KiB report/32MiB normalized batch не повышать без архитектуры/нагрузки. Полный остаток остаётся в EXECUTION_QUEUE_RU.md; внешние API/live и production выключены, NO-GO. Не повторять469тестов без новых изменений общего кода. Исторические receipts не переписывать; текущий site-graph receipt заново подтверждает55 прежних HTML/schema факторов и7 новых, не повышая полную приёмку.
+
+
 Актуальный проект находится в ветке `codex/aivisiory-r8-2026-11-04`. Имя ветки историческое; локальные устаревшие дистрибутивы удалены. [Скачать текущую версию](DOWNLOAD_RU.md).
 
 - [Последнее исправление HTTP-наблюдений ссылок](docs/LINK_RESPONSES_2026_11_05_RU.md)

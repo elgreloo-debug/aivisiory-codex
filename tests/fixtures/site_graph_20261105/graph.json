@@ -1,0 +1,91 @@
+{
+  "scope": "Independent six-node fixture: shortcut, disconnected cycle, self-link orphan and one duplicate edge. Hash labels are synthetic, not authenticated source content.",
+  "input": {
+    "root": "https://example.org/",
+    "observed_at": "2026-11-05T12:00:00Z",
+    "inventory_complete": true,
+    "pages": [
+      {
+        "url": "https://example.org/",
+        "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "url": "https://example.org/a",
+        "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+        "url": "https://example.org/b",
+        "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+        "url": "https://example.org/x",
+        "content_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+        "url": "https://example.org/y",
+        "content_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+        "url": "https://example.org/orphan",
+        "content_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    ],
+    "edges": [
+      {
+        "from": "https://example.org/",
+        "to": "https://example.org/a"
+      },
+      {
+        "from": "https://example.org/a",
+        "to": "https://example.org/b"
+      },
+      {
+        "from": "https://example.org/",
+        "to": "https://example.org/b"
+      },
+      {
+        "from": "https://example.org/x",
+        "to": "https://example.org/y"
+      },
+      {
+        "from": "https://example.org/y",
+        "to": "https://example.org/x"
+      },
+      {
+        "from": "https://example.org/orphan",
+        "to": "https://example.org/orphan"
+      },
+      {
+        "from": "https://example.org/",
+        "to": "https://example.org/a"
+      }
+    ]
+  },
+  "expected_metrics": {
+    "provided_pages": 6,
+    "unique_edges": 6,
+    "reachable_pages": 3,
+    "unreachable_pages": 3,
+    "zero_inlink_pages": 1,
+    "equal_hash_groups": 1
+  },
+  "depth": {
+    "https://example.org/": 0,
+    "https://example.org/a": 1,
+    "https://example.org/b": 1
+  },
+  "orphans": [
+    "https://example.org/orphan"
+  ],
+  "unreachable": [
+    "https://example.org/orphan",
+    "https://example.org/x",
+    "https://example.org/y"
+  ],
+  "hash_groups": {
+    "1111111111111111111111111111111111111111111111111111111111111111": [
+      "https://example.org/a",
+      "https://example.org/b"
+    ]
+  }
+}

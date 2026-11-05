@@ -1,0 +1,342 @@
+{
+  "completed": true,
+  "scope": "Chromium graph input branch and persisted/dynamic7 supplied graph factors,3 locales,390/1280 widths; no real provider calls",
+  "checks": [
+    {
+      "name": "graph graph branch field labelled en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph ordinary JSON fields editable en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.provided_pages en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.unique_edges en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.reachable_pages en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.unreachable_pages en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.zero_inlink_pages en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.equal_hash_groups en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph imported source not verified en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A30 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor B20 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A18 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A19 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E06 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E07 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E10 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A30 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor B20 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph persisted SSR metric rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph responsive 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph responsive 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "graph graph branch field labelled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph ordinary JSON fields editable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.provided_pages ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.unique_edges ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.reachable_pages ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.unreachable_pages ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.zero_inlink_pages ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.equal_hash_groups ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph imported source not verified ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A30 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor B20 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A18 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A19 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E06 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E07 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E10 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A30 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor B20 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph persisted SSR metric rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph responsive 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph responsive 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "graph graph branch field labelled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph ordinary JSON fields editable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.provided_pages uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.unique_edges uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.reachable_pages uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.unreachable_pages uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.zero_inlink_pages uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph expected metrics.equal_hash_groups uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph imported source not verified uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor E10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor A30 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic factor B20 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph dynamic metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A18 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A19 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E06 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E07 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor E10 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor A30 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph SSR factor B20 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph persisted SSR metric rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph responsive 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "graph responsive 1280 uk",
+      "status": "PASS"
+    }
+  ]
+}

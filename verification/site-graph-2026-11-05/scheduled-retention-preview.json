@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "task": "import_retention",
+  "local_test_only": true,
+  "state": {
+    "state": "SUCCEEDED",
+    "completed_at": 1793887728,
+    "next_at": 1793891328,
+    "result": {
+      "mode": "PREVIEW",
+      "expirable": 0,
+      "purgeable": 0,
+      "retention_days": 30,
+      "deletes_data": false
+    }
+  },
+  "note": "Read-only candidate counts. No scheduled deletion has been enabled."
+}
