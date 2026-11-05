@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-05",
+  "source_commit": "bbd42b7fd0ed39802bec7acaf4f4934a39b356a4",
+  "overall": "NO_GO",
+  "scope": "Key source controls, current syntax, read-only test DB, targeted regression probes, receipt freshness and safe cleanup; not exhaustive service/factor acceptance or remote penetration testing",
+  "syntax": {
+    "php": 405,
+    "python": 232,
+    "javascript": 22,
+    "failed": 0
+  },
+  "targeted_tests": {
+    "passed": 6,
+    "failed": 2
+  },
+  "test_failures": [
+    {
+      "file": "tests/comparison_top_level_reasons.php",
+      "exit_code": 255,
+      "log": "verification/deep-audit-2026-11-05/comparison_top_level_reasons.log"
+    },
+    {
+      "file": "tests/report_comparison_reason_text_v522.php",
+      "exit_code": 255,
+      "log": "verification/deep-audit-2026-11-05/report_comparison_reason_text_v522.log"
+    }
+  ],
+  "database": {
+    "tables": 73,
+    "applied_migrations": 45,
+    "missing": [],
+    "unknown_project_policy_tables": []
+  },
+  "receipt_freshness": {
+    "link-responses-2026-11-05": {
+      "recorded_status": "PASS",
+      "hash_count": 44,
+      "changed_since_run": []
+    },
+    "dataset-comparison-2026-11-05": {
+      "recorded_status": "PASS",
+      "hash_count": 85,
+      "changed_since_run": [
+        "src/ServiceWorkbench/Store.php"
+      ]
+    },
+    "html-factors-2026-11-05": {
+      "recorded_status": "PASS",
+      "hash_count": 40,
+      "changed_since_run": [
+        "src/ServiceWorkbench/Executor.php",
+        "public/analysis_workspace.php"
+      ]
+    },
+    "unicode-pdf-2026-11-05": {
+      "recorded_status": "PASS",
+      "hash_count": 17,
+      "changed_since_run": []
+    }
+  },
+  "cleanup": {
+    "removed_files": 6,
+    "deleted_file_bytes": 12060871,
+    "source_entries_preserved_in_git": 1854,
+    "unique_manifest_preserved_privately": true
+  },
+  "product_code_modified": false,
+  "human_report": "Delivered directly in chat as requested"
+}

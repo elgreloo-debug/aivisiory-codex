@@ -1,0 +1,42 @@
+[
+    {
+        "file": "tests\/report_comparison_v514.php",
+        "exit_code": 0,
+        "log": "verification\/deep-audit-2026-11-05\/report_comparison_v514.log"
+    },
+    {
+        "file": "tests\/import_comparison_v515.php",
+        "exit_code": 0,
+        "log": "verification\/deep-audit-2026-11-05\/import_comparison_v515.log"
+    },
+    {
+        "file": "tests\/comparison_top_level_reasons.php",
+        "exit_code": 255,
+        "log": "verification\/deep-audit-2026-11-05\/comparison_top_level_reasons.log"
+    },
+    {
+        "file": "tests\/report_comparison_reason_text_v522.php",
+        "exit_code": 255,
+        "log": "verification\/deep-audit-2026-11-05\/report_comparison_reason_text_v522.log"
+    },
+    {
+        "file": "tests\/security_v27.php",
+        "exit_code": 0,
+        "log": "verification\/deep-audit-2026-11-05\/security_v27.log"
+    },
+    {
+        "file": "tests\/google_oauth_hardening_v86.php",
+        "exit_code": 0,
+        "log": "verification\/deep-audit-2026-11-05\/google_oauth_hardening_v86.log"
+    },
+    {
+        "file": "tests\/google_oauth_v62.php",
+        "exit_code": 0,
+        "log": "verification\/deep-audit-2026-11-05\/google_oauth_v62.log"
+    },
+    {
+        "file": "tests\/session_expiry_http_status_v262.php",
+        "exit_code": 0,
+        "log": "verification\/deep-audit-2026-11-05\/session_expiry_http_status_v262.log"
+    }
+]

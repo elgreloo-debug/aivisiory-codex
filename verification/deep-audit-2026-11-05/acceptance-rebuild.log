@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/aivisiory-codex/scripts/build_acceptance_control_20261104.py", line 78, in <module>
+    assert old_ids<=set(additional_proofs),(stage,'Stale bounded proofs require scoped revalidation, never automatic promotion')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('commerce-factors', 'Stale bounded proofs require scoped revalidation, never automatic promotion')

@@ -1,0 +1,31 @@
+{
+    "scope": "Read-only current disposable integration DB; no deletes or migration execution",
+    "mysql_version": "8.4.13",
+    "tables": 73,
+    "applied_migrations": 45,
+    "missing_migrations": [],
+    "unknown_migrations": [],
+    "migration_metadata_columns": [
+        "filename",
+        "applied_at"
+    ],
+    "project_table_policy_unknown": [],
+    "orphan_service_runs": 0,
+    "record_counts": {
+        "users": 0,
+        "projects": 0,
+        "service_runs": 0,
+        "wallet_accounts": 0,
+        "wallet_ledger": 0,
+        "offline_analysis_jobs": 0
+    },
+    "queue": {
+        "checked_at": "2026-11-05T12:19:59Z",
+        "queue_counts": [],
+        "oldest_pending_seconds": 0,
+        "stale_running": 0,
+        "terminal_unreconciled": 0,
+        "requires_attention": false,
+        "policy": "Read-only; stale RUNNING needs worker\/dependency investigation before any financial action"
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "ru_pdf_raw_metric_labels": [
+    "linked_targets",
+    "provided_link_responses",
+    "available_link_observations",
+    "broken_observations",
+    "unresolved_link_responses",
+    "unmeasured_links"
+  ],
+  "system_cron_files_referencing_project": [],
+  "crontab_binary_available": false,
+  "scope": "Current local environment only; no assumptions about a future production host"
+}

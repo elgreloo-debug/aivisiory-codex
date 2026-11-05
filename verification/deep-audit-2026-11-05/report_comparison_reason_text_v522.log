@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: PDF_REASON_NOT_LOCALIZED in /var/www/html/tests/report_comparison_reason_text_v522.php:24
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/report_comparison_reason_text_v522.php on line 24

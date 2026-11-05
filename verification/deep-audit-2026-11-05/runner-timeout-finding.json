@@ -1,0 +1,4 @@
+{
+  "confirmed_unhandled_timeout_before_report": true,
+  "scope": "Mocked process timeout; no long sleep, no actual test execution or source modification"
+}

@@ -1,0 +1,32 @@
+{
+    "provenance_value_disagrees": {
+        "confirmed": true,
+        "observed": "COMPARABLE",
+        "metric_values": [
+            1,
+            2
+        ],
+        "declared_provenance_values": [
+            999,
+            999
+        ]
+    },
+    "missing_unit_and_source": {
+        "confirmed": true,
+        "observed": "COMPARABLE",
+        "warnings": [
+            "Undefined array key \"unit\"",
+            "Undefined array key \"source\""
+        ]
+    },
+    "json_object_key_order": {
+        "confirmed": true,
+        "observed": "INCOMPARABLE",
+        "not_measured": [
+            {
+                "metric": "x",
+                "reason": "SAMPLE_SCOPE_MISMATCH"
+            }
+        ]
+    }
+}

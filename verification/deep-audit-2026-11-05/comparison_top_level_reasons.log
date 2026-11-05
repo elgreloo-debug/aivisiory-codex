@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: PDF final text en MISSING_PROJECT_SCOPE in /var/www/html/tests/comparison_top_level_reasons.php:12
+Stack trace:
+#0 /var/www/html/tests/comparison_top_level_reasons.php(21): reasonOk(false, 'PDF final text ...')
+#1 {main}
+  thrown in /var/www/html/tests/comparison_top_level_reasons.php on line 12

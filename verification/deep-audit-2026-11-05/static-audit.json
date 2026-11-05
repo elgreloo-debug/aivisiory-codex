@@ -1,0 +1,8 @@
+{
+  "python_files": 232,
+  "python_failures": [],
+  "runtime_javascript_files": 22,
+  "javascript_failures": [],
+  "high_confidence_secret_pattern_candidates": [],
+  "scope": "Tracked runtime/config/scripts patterns only; not entire Git history, credential values never printed"
+}
