@@ -1,0 +1,5 @@
+{
+    "status": "PASS",
+    "assertions": 64,
+    "scope": "Own disposable MySQL fixtures; current\/legacy method, storage\/replay, worker freeze\/execute, ACL\/revocation, rollback; no paid\/provider dispatch"
+}

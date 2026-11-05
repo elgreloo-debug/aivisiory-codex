@@ -1,0 +1,7 @@
+PASS 289 link response assertions
+PHP Fatal error:  Uncaught RuntimeException: broken_links missing source never succeeds in /var/www/html/tests/service_workbench_v276.php:6
+Stack trace:
+#0 /var/www/html/tests/service_workbench_v276.php(10): v276(false, 'broken_links mi...')
+#1 {main}
+  thrown in /var/www/html/tests/service_workbench_v276.php on line 6
+

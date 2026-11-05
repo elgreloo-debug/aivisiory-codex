@@ -1,0 +1,3 @@
+PASS 293 link response assertions
+PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate
+PASS 19 metadata method-version contracts

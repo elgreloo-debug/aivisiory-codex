@@ -1,0 +1,1 @@
+{"status": "PASS", "applied": true, "runtime_files": 487, "runtime_directories": 43, "changes": [{"path": "src/ServiceWorkbench/LinkResponses.php", "before": "0o600", "after": "0o644"}], "private_files": "not modified; .local/env permissions checked"}

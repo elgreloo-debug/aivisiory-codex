@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "status-200-en.pdf",
+      "status": "PASS",
+      "pages": 1,
+      "scope_localized": true,
+      "unknown_not_zero": false
+    },
+    {
+      "file": "status-200-ru.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": false
+    },
+    {
+      "file": "status-200-uk.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": false
+    },
+    {
+      "file": "status-404-en.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": false
+    },
+    {
+      "file": "status-404-ru.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": false
+    },
+    {
+      "file": "status-404-uk.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": false
+    },
+    {
+      "file": "status-429-en.pdf",
+      "status": "PASS",
+      "pages": 1,
+      "scope_localized": true,
+      "unknown_not_zero": true
+    },
+    {
+      "file": "status-429-ru.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": true
+    },
+    {
+      "file": "status-429-uk.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": true
+    },
+    {
+      "file": "status-503-en.pdf",
+      "status": "PASS",
+      "pages": 1,
+      "scope_localized": true,
+      "unknown_not_zero": true
+    },
+    {
+      "file": "status-503-ru.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": true
+    },
+    {
+      "file": "status-503-uk.pdf",
+      "status": "PASS",
+      "pages": 2,
+      "scope_localized": true,
+      "unknown_not_zero": true
+    }
+  ]
+}

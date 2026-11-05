@@ -33,6 +33,8 @@
 
 ## Актуальный рабочий контекст
 
+Последнее исправление: `docs/LINK_RESPONSES_2026_11_05_RU.md`, receipt `verification/link-responses-2026-11-05/receipt.json`. Только broken_links использует `Executor::version(service)`=`service-workbench-20261105-links`; Store/JobBridge должны применять тот же метод.403/429/5xx/неподтверждённый redirect не означает битую/исправную ссылку; нет определённых ответов — null, не0. Не запускать старое замороженное задание как новую методику. Практическая экономия: `docs/CODEX_EFFICIENCY_RU.md`.
+
 Состояние: `docs/CURRENT_STATUS_RU.md`. Очередь: `docs/EXECUTION_QUEUE_RU.md`. Оценки/остаток: `docs/PROJECT_ASSESSMENT_2026_11_05_RU.md`. Последний путь: `docs/DATASET_COMPARISON_CONTRACT_2026_11_05_RU.md`, receipt `verification/dataset-comparison-2026-11-05/receipt.json`. Контроль r13:133 bounded,216 unproven; полная приёмка0/35 и0/349. Workbench `service-workbench-20261105-html`, сравнение `dataset-comparison-20261105`. Сравнение read-only, полные сохранённые GSC/GA4 наборы до1000 строк,25 групп/страницу; отсутствие группы не ноль, preview не полный набор. Не ослаблять sample scope/методики/периоды/валюты/таймзоны ради сравнимости. JSON object keys order-independent, scalar/list semantics strict. `verify_dataset_comparison_20261105.py --only` запускает только нужную фазу; новый --out, sealed receipts не перезаписывать. `proof_freshness.py` допускает только hash-bound подтверждение конкретного общего UI-шаблона, не изменения расчётного кода. Предыдущие Unicode/HTML receipts и proofs сохраняются; не повторять147 PDF/771+99 Chromium без новых оснований. Внешние API, production и live-платежи не включены.
 
 ## Диск и воспроизводимость окружения

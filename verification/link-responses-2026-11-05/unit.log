@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught RuntimeException: recommendation binding 404 in /var/www/html/tests/link_responses_20261105.php:9
+Stack trace:
+#0 /var/www/html/tests/link_responses_20261105.php(19): linkCheck(false, 'recommendation ...')
+#1 {main}
+  thrown in /var/www/html/tests/link_responses_20261105.php on line 9
+
