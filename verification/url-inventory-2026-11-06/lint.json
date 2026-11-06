@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "src/Seo/UrlInventoryEvidence.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Seo/FactorPresentation.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Seo/FactorRecommendationRules.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Executor.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/MetricContract.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/FormSchemas.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/url_inventory_oracles_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/url_inventory_chain_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/site_graph_chain_20261105.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/integration/url_inventory_persistence_20261106.php",
+      "exit": 0
+    }
+  ]
+}

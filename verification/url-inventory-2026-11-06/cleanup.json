@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "removed": [
+    {
+      "path": "verification/url-inventory-2026-11-06/pdf/duplicate-en.pdf",
+      "bytes": 404006,
+      "sha256": "5e40cdb2050624b71d894b27fd16bc4f4679c751fd8700e1e2c8d828631fe0c2",
+      "reason": "Own failed-attempt/reproducible scratch; final PDFs and diagnostic logs preserved."
+    },
+    {
+      "path": "/tmp/inventory-permissions.json",
+      "bytes": 339,
+      "sha256": "db71c751bb986bb9e9e09609795847bd178c45822a6d2e0fe5f11e58907ab9d1",
+      "reason": "Own failed-attempt/reproducible scratch; final PDFs and diagnostic logs preserved."
+    },
+    {
+      "path": "/tmp/inventory-permissions-2.json",
+      "bytes": 165,
+      "sha256": "c2d9e070b56ce27d5d5eb641c573b3fc019f47fb529a84b427f5e674f94dffa7",
+      "reason": "Own failed-attempt/reproducible scratch; final PDFs and diagnostic logs preserved."
+    },
+    {
+      "path": "/tmp/inventory-final-permissions.json",
+      "bytes": 165,
+      "sha256": "c2d9e070b56ce27d5d5eb641c573b3fc019f47fb529a84b427f5e674f94dffa7",
+      "reason": "Own failed-attempt/reproducible scratch; final PDFs and diagnostic logs preserved."
+    }
+  ],
+  "database_fixture_cleanup": "integration/url_inventory_persistence_20261106.php finally completed",
+  "preserved": [
+    "all historical proofs",
+    "final nine PDFs",
+    "database volume",
+    "private keys"
+  ]
+}

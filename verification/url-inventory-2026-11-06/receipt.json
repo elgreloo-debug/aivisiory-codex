@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "bounded_factor_ids": [
+    "A14"
+  ],
+  "independent_test_paths": [
+    "tests/fixtures/url_inventory_20261106/case.json",
+    "tests/url_inventory_oracles_20261106.php",
+    "tests/url_inventory_chain_20261106.php",
+    "tests/integration/url_inventory_persistence_20261106.php",
+    "tests/check_url_inventory_pdfs_20261106.py"
+  ],
+  "scope": "Repeated normalized request references in supplied same-origin inventory, NOT duplicate content or indexed pages.",
+  "assertions": {
+    "oracles": 21,
+    "chain": 86,
+    "mysql": 18,
+    "pdf_text": 48
+  },
+  "compatibility": [
+    "site_graph_oracles_20261105.php:67 PASS",
+    "site_graph_chain_20261105.php:115 PASS",
+    "declaration_factor_oracles_20261106.php:149 PASS"
+  ],
+  "method": "url-inventory-20261106",
+  "service_version": "technical-seo-20261106-inventory",
+  "source_authenticity_verified": false,
+  "full_accepted_services": 0,
+  "full_accepted_factors": 0,
+  "initial_failure": "Test expected scope instead of sample_scope. Only expectation fixed; final-targets PASS. Initial targeted.json preserved.",
+  "sha256": {
+    "AGENTS.md": "73a04e07540d8e5877a7939d0ff61d7a6bd5fd934f14518423ede1b456874e7a",
+    "README.md": "3cb7958df036073b8fa39a3533f705c06412e62282ea3ec558cf3542c31bae1f",
+    "config/documentation_index.json": "f80491a1361cf826d31f69b31a22eebe5a2643e81c5d6619a7aee7149d26b1c0",
+    "config/url_inventory_display_20261106.json": "155654ebdd29102897124ad46048c7d290c0984f54d9ec58cf45e0c7e3ef8c90",
+    "docs/CURRENT_STATUS_RU.md": "4b7df2febcb236ca8268906218d44956dd4f38c2e8b19719369f26da5a8dc696",
+    "docs/EXECUTION_QUEUE_RU.md": "e23d7b28122ff06eebb4d4f9370aafdd5e135d9d665001ede582333cc1c1e484",
+    "docs/URL_INVENTORY_2026_11_06_RU.md": "de6560ff319d0f136cc676ea26ac1cdd6eff7fca154724ecad47580fa9154893",
+    "scripts/append_url_inventory_acceptance_20261106.py": "93f58fb12670b3eb94145988d8dc0b69c6d5c70fdc95b78a247b06d31437358c",
+    "src/Seo/FactorPresentation.php": "b8e28eb3e534cdf882b6d67cd2f874a9a68d19d1da0a3d107bf92559cbf49464",
+    "src/Seo/FactorRecommendationRules.php": "f72a9d50d6b151465e2a322002ef87c6726b0043c14b10aa81b32da801900138",
+    "src/Seo/UrlInventoryEvidence.php": "296a77273d3c394ce88f169d272745ea5119924e4a49d9b0bcde4048022863ba",
+    "src/ServiceWorkbench/Executor.php": "af117aa1e47c95e138d67418347f95e91cb96e6edd5aa0afbeaed291e51417ca",
+    "src/ServiceWorkbench/FormSchemas.php": "b0d5dde7761bcc337ce3744e1d5b61dcdfe00bc5c8de7210febe8ee156b19d0b",
+    "src/ServiceWorkbench/MetricContract.php": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+    "tests/check_url_inventory_pdfs_20261106.py": "655760bbfbcd06cfb3dd09e59fe253451d0e4a4aa482d4072c7e040bcb0a4d3b",
+    "tests/fixtures/url_inventory_20261106/case.json": "76c9ab589c7444773e72538348eb7bb9bdce59ab4a527924a1bd408838e5d4ef",
+    "tests/integration/url_inventory_persistence_20261106.php": "7b1c0e2c8162d4f00b0e901b52feed31fc1c2fb876be2153fee1588b45af05e9",
+    "tests/site_graph_chain_20261105.php": "a504879e4a33efa7856e15cbf1cd6e8dd6b96448f47963504986bb47a56454e5",
+    "tests/url_inventory_chain_20261106.php": "4cb453b10e71afed2e8a63e6a82d2163c892e056080ed63d13867b9965a89c8f",
+    "tests/url_inventory_oracles_20261106.php": "374f200a08fc41edafa3a5e402cca6c088f2a01bda0eaf0a2af22a2a63d75ed1",
+    "verification/url-inventory-2026-11-06/cleanup.json": "9791404d849e0109869ce205d8efb5640cdcbf5052ba07fbbc93e395ddfb72b2",
+    "verification/url-inventory-2026-11-06/final-chain/chain.json": "f6534eb2a70d00cca1410be1158bba158f739a4ecf56202cb4ef32e81ef5693c",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/duplicate-en.pdf": "5e40cdb2050624b71d894b27fd16bc4f4679c751fd8700e1e2c8d828631fe0c2",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/duplicate-ru.pdf": "5dc62bfa7dd4fb1b40feff31e16e751d02d2bba83c282c3a51a245d4404862ce",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/duplicate-uk.pdf": "79e07cc32b1bdb46844a9bd08865dd7c279bedf3e7f5b2b2849b8268605a132f",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/incomplete-en.pdf": "de92079ed214cc7776a571fd5f56e1a34036cf8428cc31ef333a9f4ca06ea841",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/incomplete-ru.pdf": "d18bd23bda1c0480de5f125c8f1f443d7a4974653a532429cd2955413da6cbcb",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/incomplete-uk.pdf": "919540b5651e8f678747034994dd3b650e0b92428894ed305500b857ddb532ce",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/unique-en.pdf": "fbf4d078bb66019302ed20b3e7471d46fd04d99cd64ff09653ed441d8b833778",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/unique-ru.pdf": "c63378efb27c29c6edec5cf2f397311010c65776f8d3f8216c5d9da009d5f937",
+    "verification/url-inventory-2026-11-06/final-chain/pdf/unique-uk.pdf": "c41241772f582f8cd36897cdfaa010e42ccbc61ca3e534493ddf35451926af68",
+    "verification/url-inventory-2026-11-06/final-targets.json": "a8d90aaec8069c444cd3454b57bbf951c12682e45235864e79d03f1a9eb8d366",
+    "verification/url-inventory-2026-11-06/lint.json": "85ab577e8819d1abe208ebcfe296753f7e985018ff024102b9e3fa20f22c75cd",
+    "verification/url-inventory-2026-11-06/pdf-text.json": "65566620ed674b3585110a4510c51eb5767fd12d9dddfc2aedbf05f8eade45ea",
+    "verification/url-inventory-2026-11-06/targeted.json": "dd345185151b5d7c147eba1a0e56900b3d7ac1c3d2a6a7bf92bd34b0e0fd071c",
+    "verification/url-inventory-2026-11-06/source-manifest.json": "52b766d0a8294c30a342e25e96bc4046e49d4885704797be5c605eb330c20918",
+    "verification/url-inventory-2026-11-06/static.json": "8863aafe4d56f5935ed882f30debc412757ab6dd0111f04aa7bb298b0238006c"
+  }
+}

@@ -48,6 +48,8 @@
 
 ## Актуальный рабочий контекст
 
+Последний этап: A14 supplied URL inventory, docs/URL_INVENTORY_2026_11_06_RU.md, verification/url-inventory-2026-11-06/receipt.json; r20:143bounded/206unproven, полная приёмка0/35 и0/349. Technical SEO версия technical-seo-20261106-inventory; только повторы ссылок, не дубли контента/индекса.
+
 Последний этап: A31/A35, docs/DECLARATION_FACTORS_2026_11_06_RU.md и verification/declarations-final-2026-11-06/receipt.json. Новый bounded-снимок r19:142/349,207unproven; полная приёмка0/35 и0/349. Page SEO метод declaration-factors-20261106; остальные сервисы сохраняют версии.
 
 Последний этап: браузерный upload CSV/NDJSON, docs/BROWSER_UPLOAD_2026_11_06_RU.md; verification/browser-upload-2026-11-06/receipt.json. 45 финальных малых browser checks, один реальный миллионный NDJSON прогон 93,1с; общие 35/349 показатели не повышены. Старые receipt привязаны к прежним снимкам исходников.

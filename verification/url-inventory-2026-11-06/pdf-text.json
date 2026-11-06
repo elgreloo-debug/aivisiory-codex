@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": 48,
+  "files": [
+    {
+      "file": "duplicate-en.pdf",
+      "status": "PASS",
+      "checks": 8
+    },
+    {
+      "file": "duplicate-ru.pdf",
+      "status": "PASS",
+      "checks": 8
+    },
+    {
+      "file": "duplicate-uk.pdf",
+      "status": "PASS",
+      "checks": 8
+    },
+    {
+      "file": "incomplete-en.pdf",
+      "status": "PASS",
+      "checks": 4
+    },
+    {
+      "file": "incomplete-ru.pdf",
+      "status": "PASS",
+      "checks": 4
+    },
+    {
+      "file": "incomplete-uk.pdf",
+      "status": "PASS",
+      "checks": 4
+    },
+    {
+      "file": "unique-en.pdf",
+      "status": "PASS",
+      "checks": 4
+    },
+    {
+      "file": "unique-ru.pdf",
+      "status": "PASS",
+      "checks": 4
+    },
+    {
+      "file": "unique-uk.pdf",
+      "status": "PASS",
+      "checks": 4
+    }
+  ],
+  "scope": "A14 counter, localization and Unicode checks; no whole-document visual or PDF-UA certification."
+}

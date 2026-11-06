@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "file": "tests/url_inventory_oracles_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":21}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/url_inventory_chain_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":86,\"pdfs\":9,\"scope\":\"A14 inventory-only observations; localized recommendation\\/HTML\\/PDF, replay and method\\/source comparison.\"}\n",
+      "error": ""
+    }
+  ]
+}

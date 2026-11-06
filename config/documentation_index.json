@@ -111,6 +111,11 @@
       "path": "docs/DECLARATION_FACTORS_2026_11_06_RU.md",
       "status": "CURRENT",
       "role": "A31/A35 bounded static head declarations, sources, independent oracles and chain"
+    },
+    {
+      "path": "docs/URL_INVENTORY_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "Bounded A14 supplied normalized URL reference inventory"
     }
   ]
 }

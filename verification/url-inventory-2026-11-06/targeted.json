@@ -1,0 +1,41 @@
+{
+  "status": "FAIL",
+  "results": [
+    {
+      "file": "tests/url_inventory_oracles_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":21}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/url_inventory_chain_20261106.php",
+      "exit": 255,
+      "output": "",
+      "error": "PHP Fatal error:  Uncaught RuntimeException: inventory-bound metric scope in /var/www/html/tests/url_inventory_chain_20261106.php:7\nStack trace:\n#0 /var/www/html/tests/url_inventory_chain_20261106.php(9): ui()\n#1 {main}\n  thrown in /var/www/html/tests/url_inventory_chain_20261106.php on line 7\n"
+    },
+    {
+      "file": "tests/integration/url_inventory_persistence_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":18}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/site_graph_oracles_20261105.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":67,\"bounded_factors\":[\"A18\",\"A19\",\"E06\",\"E07\",\"E10\",\"A30\",\"B20\"]}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/site_graph_chain_20261105.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":115,\"pdfs\":4,\"fully_accepted\":false}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/declaration_factor_oracles_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":149,\"cases\":18,\"scope\":\"Independent supplied-HTML declaration expectations and counterexamples; no live or indexing claims.\"}\n",
+      "error": ""
+    }
+  ]
+}

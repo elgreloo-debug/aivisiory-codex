@@ -1,14 +1,15 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
-require_once __DIR__.'/../Seo/SiteGraphEvidence.php';require_once __DIR__.'/LinkResponses.php';require_once __DIR__.'/NativeImport.php';require_once __DIR__.'/../Seo/MetadataFactorPresentation.php';require_once __DIR__.'/../Seo/HtmlSignals.php';require_once __DIR__.'/../Seo/FactorEvidence.php';require_once __DIR__.'/../Seo/CanonicalFactorCatalog.php';require_once __DIR__.'/../Seo/CrawlFactorEvidence.php';
+require_once __DIR__.'/../Seo/UrlInventoryEvidence.php';require_once __DIR__.'/../Seo/SiteGraphEvidence.php';require_once __DIR__.'/LinkResponses.php';require_once __DIR__.'/NativeImport.php';require_once __DIR__.'/../Seo/MetadataFactorPresentation.php';require_once __DIR__.'/../Seo/HtmlSignals.php';require_once __DIR__.'/../Seo/FactorEvidence.php';require_once __DIR__.'/../Seo/CanonicalFactorCatalog.php';require_once __DIR__.'/../Seo/CrawlFactorEvidence.php';
 require_once __DIR__.'/Catalog.php';require_once __DIR__.'/MetricContract.php';require_once __DIR__.'/RecommendationPolicy.php';require_once __DIR__.'/ReportComparison.php';require_once __DIR__.'/BillingPolicy.php';require_once __DIR__.'/../Services/LocalOperationalProcessors.php';require_once __DIR__.'/Analyses.php';require_once __DIR__.'/../Services/LocalPageBundle.php';require_once __DIR__.'/../PageSet/PageSetReport.php';
 /** Full registry dispatch of bounded supplied-data processing. Capability gaps never become fabricated success. */
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
- public static function version(string $service):string {return match($service){'page_seo'=>\AIVisiory\Seo\DeclarationFactorEvidence::VERSION,'broken_links'=>LinkResponses::VERSION,'technical_seo'=>\AIVisiory\Seo\SiteGraphEvidence::VERSION,default=>self::VERSION};}
+ public static function version(string $service):string {return match($service){'page_seo'=>\AIVisiory\Seo\DeclarationFactorEvidence::VERSION,'broken_links'=>LinkResponses::VERSION,'technical_seo'=>'technical-seo-20261106-inventory',default=>self::VERSION};}
  public static function run(string $service,array $data,int $project,string $lang='en',array $context=[]):array {
   $version=self::version($service);
+  if(array_key_exists('url_inventory',$data)&&($service!=='technical_seo'||array_diff(array_keys($data),['url_inventory'])))throw new \InvalidArgumentException('URL_INVENTORY_BRANCH_CONFLICT');
   if(array_key_exists('site_graph',$data)&&($service!=='technical_seo'||array_key_exists('html',$data)))throw new \InvalidArgumentException('GRAPH_BRANCH_CONFLICT');
   $data=NativeImport::normalize($service,$data);$definition=Catalog::get($service);if($project<1)throw new \InvalidArgumentException('INVALID_PROJECT');Input::clean($data);if(strlen(json_encode($data,JSON_THROW_ON_ERROR))>1048576)throw new \InvalidArgumentException('INPUT_TOO_LARGE');$inputOrigin=$data['_input_origin']??null;if($inputOrigin!==null&&!in_array($inputOrigin,['USER_IMPORTED'],true))throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');unset($data['_input_origin']);$analyzedAt=gmdate('Y-m-d\TH:i:s\Z');$now=$analyzedAt;$source=$inputOrigin==='USER_IMPORTED'?'USER_IMPORTED':'USER_SUPPLIED_DATA';$metrics=[];$recommendations=[];$checks=[];$status='PARTIAL';$detail=[];
   if($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}
@@ -60,6 +61,10 @@ final class Executor {
     $detail['link_response_analysis']=$links;$detail['broken_links']=$links['broken_links'];$detail['unmeasured_links']=$links['unmeasured_links'];
     foreach(['linked_targets','provided_link_responses','available_link_observations','broken_observations','unresolved_link_responses','unmeasured_links'] as $metric)$metrics[$metric]=$links[$metric];
    }
+  }elseif($service==='technical_seo'&&array_key_exists('url_inventory',$data)){
+   if(!is_array($data['url_inventory'])||array_is_list($data['url_inventory']))throw new \InvalidArgumentException('INVALID_URL_INVENTORY');
+   $detail=\AIVisiory\Seo\UrlInventoryEvidence::analyze($data['url_inventory']);$metrics=$detail['metrics'];$source='USER_IMPORTED';$now=$detail['observed_at'];
+   foreach($detail['url_inventory_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
   }elseif($service==='technical_seo'&&array_key_exists('site_graph',$data)){
    if(!is_array($data['site_graph'])||array_is_list($data['site_graph']))throw new \InvalidArgumentException('INVALID_SITE_GRAPH');
    $detail=\AIVisiory\Seo\SiteGraphEvidence::analyze($data['site_graph']);$metrics=$detail['metrics'];$source='USER_IMPORTED';$now=$data['site_graph']['observed_at'];
