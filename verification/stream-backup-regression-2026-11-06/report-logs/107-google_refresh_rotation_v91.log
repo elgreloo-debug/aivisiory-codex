@@ -1,0 +1,5 @@
+PASS: refresh rotation is persisted
+PASS: CAS checks original refresh token
+PASS: no rotation preserves existing token
+PASS: successful CAS rechecks authorization
+PASS: revocation is checked after CAS

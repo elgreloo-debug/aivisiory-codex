@@ -81,6 +81,11 @@
       "path": "docs/LARGE_DATASET_CONTRACT_2026_11_06_RU.md",
       "status": "CURRENT",
       "role": "Local-only retained million-row dataset contract, accepted scopes and remaining browser/backup gates"
+    },
+    {
+      "path": "docs/STREAM_BACKUP_CONTRACT_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "Current bounded stream backup, isolated restore and operational limits"
     }
   ]
 }

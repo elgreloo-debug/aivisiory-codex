@@ -1,0 +1,34 @@
+[
+    {
+        "test": "duplicate robots",
+        "status": "PASS"
+    },
+    {
+        "test": "googlebot restriction",
+        "status": "PASS"
+    },
+    {
+        "test": "positive directives",
+        "status": "PASS"
+    },
+    {
+        "test": "substring safe",
+        "status": "PASS"
+    },
+    {
+        "test": "position 3.99",
+        "status": "PASS"
+    },
+    {
+        "test": "position 4",
+        "status": "PASS"
+    },
+    {
+        "test": "position 20",
+        "status": "PASS"
+    },
+    {
+        "test": "position 20.01",
+        "status": "PASS"
+    }
+]

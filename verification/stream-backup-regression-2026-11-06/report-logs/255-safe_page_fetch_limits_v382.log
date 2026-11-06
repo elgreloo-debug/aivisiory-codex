@@ -1,0 +1,1 @@
+PASS: safe page fetch guards present (static; no network used)

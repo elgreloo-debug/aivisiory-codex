@@ -1,0 +1,2 @@
+time="2026-11-06T07:17:22Z" level=warning msg="Found orphan containers ([aivisiory-audit-20261103-scheduler-1]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+{"missing": [], "PASS": 1, "FAIL": 0, "BLOCKED_ENV": 0, "TIMEOUT": 0, "OUTPUT_LIMIT": 0, "report": "verification/stream-backup-2026-11-06/restore-followup.json"}

@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/stream_snapshot_restore_20261106.php",
+      "status": "PASS",
+      "log": "verification/stream-backup-2026-11-06/restore-followup-logs/0-stream_snapshot_restore_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":13,\"fixture_rows\":1000000,\"archive_bytes\":338115826,\"tables\":78,\"total_restored_rows\":1000167,\"duration_seconds\":70.326,\"peak_php_bytes\":16789504,\"scope\":\"Actual full-schema local export\\/isolated restore beyond64MiB, one-million binary\\/generated\\/timestamp rows, wrong-key and oversized-row guards. No offsite\\/PITR\\/failover certification.\"}\n",
+      "seconds": 71.326
+    }
+  ],
+  "assertions_enabled": true
+}

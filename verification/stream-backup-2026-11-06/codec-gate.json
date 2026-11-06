@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/stream_snapshot_codec_20261106.php",
+      "status": "PASS",
+      "log": "verification/stream-backup-2026-11-06/codec-gate-logs/0-stream_snapshot_codec_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22}\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/snapshot_ddl_scope.php",
+      "status": "PASS",
+      "log": "verification/stream-backup-2026-11-06/codec-gate-logs/1-snapshot_ddl_scope.log",
+      "exit_code": 0,
+      "output": "PASS 10 snapshot DDL scope checks\n",
+      "seconds": 0.014
+    }
+  ],
+  "assertions_enabled": true
+}

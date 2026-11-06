@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "Reuse existing8 large-dataset scalar factor evidence; algorithm/source/security/test dependencies unchanged. Million import not rerun. New472 root suites independently cover the other62 mapped factor IDs.",
+  "dependencies_sha256": {
+    "src/ServiceWorkbench/LargeDataset.php": "f9b11c79b8d4fbc2f72f45ef4ccfaf19ae938522da1e033010a6d67214308706",
+    "src/ServiceWorkbench/Analytics.php": "9a50a8ce31da304db2193a2b07cf1d4fd47fb480ba0dd4b766ecc7b33be80083",
+    "src/ServiceWorkbench/Input.php": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+    "src/ServiceWorkbench/AttributedCount.php": "8d541caea5609675d09ed77fff7e55fb68b3f9f8130eacd05c2655d0076f6bd4",
+    "src/ServiceWorkbench/BatchImport.php": "ff388894a546124703fd2fdf51ac4936bb54863c4fc33c5463856fee7cec2330",
+    "src/ServiceWorkbench/NativeImport.php": "c8d5c777852b43776fa7f2f8285b9b2ad0c30d5fb60964067587f580e13aed0c",
+    "src/ServiceWorkbench/CsvDataset.php": "ab9dbac359f1b4f64a8c5f3aa873ae24e29ae4041a1685e363b8edfb0c5c51e2",
+    "src/ServiceWorkbench/NativeBatchImport.php": "a6452444982fd2cc06eaf2f159a6a8d1dbb126bf45a50da2a393ce004ce90af7",
+    "src/Seo/CanonicalFactorCatalog.php": "2d41c5b047f60016e3a5e03b2f11e7baf4a5ab6ebce58ff5ca620f438516438e",
+    "src/Seo/FactorRecommendationRules.php": "8535e62da662b3e7bdeea4c85f71f5516c1281b0245668f0c6183055fe98a08f",
+    "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+    "src/SessionGuard.php": "c84d0ba75e8923b8bcebe1362e18fc2c47bcc8e999494519f2b66f6a4c7b1fd7",
+    "public/api/large_datasets.php": "929abcc3c34a1ebde5290e8031a344b3f889f668f5c1f9153f7adfa887b83d93",
+    "tests/integration/large_dataset_20261105.php": "e44ea70a7525d3d6ea9debccc7423c07bdd123f98677901ff2f448baf3762bb1",
+    "tests/integration/large_dataset_million_20261105.php": "06bdf53abba6968217682ef18bb44f8b54abf8640dc996f93090adb12d6710ff",
+    "tests/integration/large_dataset_http_20261106.php": "d01c645e9ded5946cfd028e8a9f2eb55205752e69fd62142b2b4ae2c48a42036"
+  },
+  "evidence": [
+    "verification/large-datasets-2026-11-05/factor-branches.json",
+    "verification/large-datasets-2026-11-05/million.json",
+    "verification/large-datasets-2026-11-05/http-gate.json"
+  ],
+  "original_receipt_sha256": "a97121ae4d72c47473498c24517240d2faaf40d498e89f89b42cc186555a460f"
+}

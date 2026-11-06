@@ -1,0 +1,13 @@
+PASS cost sum
+PASS 70 percent target rounds up
+PASS profit calculated
+PASS target margin reached
+PASS rounded fees included in minimum margin-safe quote
+PASS rounded fee quote preserves target margin
+PASS fees reflected in profit
+PASS unknown quota not zero
+PASS zero quota explicit
+PASS reject missing or unverified costs
+PASS reject missing or unverified costs
+PASS reject missing or unverified costs
+PASS reject impossible margin

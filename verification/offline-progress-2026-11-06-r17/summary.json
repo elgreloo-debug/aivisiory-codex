@@ -1,0 +1,60 @@
+{
+  "status": "VERIFIED_INCREMENT_NOT_FULL_COMPLETION",
+  "acceptance": {
+    "date": "2026-11-06",
+    "services": 35,
+    "factors": 349,
+    "local_accepted_services": 0,
+    "local_accepted_factors": 0,
+    "fully_accepted_services": 0,
+    "fully_accepted_factors": 0,
+    "bounded_factors": 140,
+    "unproven_factors": 209,
+    "external_calls_authorized": false,
+    "note": "An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest."
+  },
+  "bounded_factor_percent": 40.11,
+  "stream_restore": {
+    "status": "PASS",
+    "assertions": 13,
+    "fixture_rows": 1000000,
+    "archive_bytes": 338115826,
+    "tables": 78,
+    "total_restored_rows": 1000167,
+    "duration_seconds": 70.326,
+    "peak_php_bytes": 16789504,
+    "scope": "Actual full-schema local export/isolated restore beyond64MiB, one-million binary/generated/timestamp rows, wrong-key and oversized-row guards. No offsite/PITR/failover certification."
+  },
+  "scheduled_backup": {
+    "status": "PASS",
+    "format": "aivisiory-stream-v1",
+    "authenticated": true,
+    "tables": 77,
+    "rows": 167,
+    "private_stream_key": true,
+    "separate_legacy_key_preserved": true,
+    "legacy_archives_preserved": 1,
+    "completed_at": 1793949984,
+    "scope": "Actual local scheduled stream backup; no private key values or source rows exported."
+  },
+  "regression": {
+    "PASS": 472,
+    "FAIL": 0
+  },
+  "economy": [
+    "No million-row import rerun;16 algorithm/source/security/test hashes verified",
+    "No separate PDF/browser matrix rerun",
+    "Single full regression justified by new cryptographic format and shared scheduler branch",
+    "No image rebuild, package install or full ZIP; fixture archives removed after validation"
+  ],
+  "open": [
+    "million-row browser upload/resume",
+    "canonical/native million JSON",
+    "remaining full35/349 acceptance matrices",
+    "remaining UI/accessibility/PDF/lifecycle/fault/load tasks",
+    "offsite/key custody/PITR/failover/productionRPO-RTO and archive legal-hold policy"
+  ],
+  "sha256": {
+    "verification/stream-backup-2026-11-06/receipt.json": "7a02592bbdc617078d1e29c6cbc03c0a0d88505caac850325c5a50dcb9b9665d"
+  }
+}

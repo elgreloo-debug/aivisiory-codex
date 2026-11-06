@@ -4,6 +4,9 @@ import csv,hashlib,json,argparse,re
 from proof_freshness import scoped_revalidation
 from acceptance_claims import apply_claims
 root=Path(__file__).resolve().parents[1]
+def receipt_path(stage):
+ day='06' if stage=='stream-backup' else ('05' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph','large-datasets'] else '04')
+ return root/f'verification/{stage}-2026-11-{day}/receipt.json'
 parser=argparse.ArgumentParser();parser.add_argument('--out',default='verification/acceptance-control-2026-11-04');parser.add_argument('--date',default='2026-11-04');args=parser.parse_args()
 assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',args.date), 'INVALID_SNAPSHOT_DATE'
 if not re.fullmatch(r'verification/[a-zA-Z0-9_-]+',args.out):raise SystemExit('INVALID_OUTPUT_PATH')
@@ -37,10 +40,11 @@ stages={
  'audit-fixes':list(base['services']),
  'site-graph':['technical_seo','page_seo','schema'],
  'large-datasets':['gsc','ga4','technical_seo','page_seo','schema'],
+ 'stream-backup':list(base['services']),
 }
 receipts={}
 for stage,services in stages.items():
- path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph','large-datasets'] else f'verification/{stage}-2026-11-04/receipt.json')
+ path=receipt_path(stage)
  if not path.exists():continue
  data=json.loads(path.read_text());assert data.get('status')=='PASS',(stage,'failed receipt')
  hashes=next((data[k] for k in ['sha256','source_sha256','evidence_hashes'] if isinstance(data.get(k),dict)),{})
@@ -57,8 +61,8 @@ for stage,info in receipts.items():
  info['effective_snapshot_matches']=info['snapshot_matches'] is True or amendment is not None
 local_gates=['complete_specification','all_branch_oracles','invalid_empty_boundary','row_size_time_limits','repeat_cancel_retry','recommendation_chain','persistence_and_access','browser_all_locales','visual_pdf_and_reading_order','accessibility_and_pdfua']
 shared_gates={}
-for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph','large-datasets']:
- path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph','large-datasets'] else f'verification/{stage}-2026-11-04/receipt.json')
+for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph','large-datasets','stream-backup']:
+ path=receipt_path(stage)
  if path.exists():
   data=json.loads(path.read_text())
   assert data['status']=='PASS'
@@ -69,7 +73,7 @@ for service,old in base['services'].items():
  linked=[v['path'] for v in receipts.values() if service in v['services']]
  services.append({'service_id':service,'local_accepted':False,'full_accepted':False,'bounded_claims_from_previous_ledger':{k:v for k,v in old.items() if k in ['independent_expectations','counterexample','empty','repeat','secret_rejection','size_limit','html_pdf_locales']},'local_gates':{gate:'NOT_FULLY_ACCEPTED' for gate in local_gates},'external_gate':'DEFERRED_IF_REQUIRED_NOT_A_LOCAL_BLOCKER','bounded_independent_expectations':old.get('independent_expectations','NOT_PROVEN'),'bounded_counterexamples':old.get('counterexample','NOT_PROVEN'),'latest_receipts':'; '.join(linked),'open_local_gates':'; '.join(local_gates),'evidence':[str(base_path.relative_to(root))+'#services.'+service]+linked,'next_action':'Finish and independently review the full local gate matrix; external checks are not the reason local gates remain open.'})
 additional_proofs={};stale_proofs=[]
-for stage in ['commerce-factors','html-factors','acceptance-refresh','site-graph','large-datasets']:
+for stage in ['commerce-factors','html-factors','acceptance-refresh','site-graph','large-datasets','stream-backup']:
  info=receipts.get(stage)
  if not info:continue
  proof=json.loads((root/info['path']).read_text());assert proof['status']=='PASS'

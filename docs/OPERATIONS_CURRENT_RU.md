@@ -43,3 +43,7 @@ Google read-only GET и read-only report POST имеют bounded retry для429
 ## Большие наборы
 
 Контракт — LARGE_DATASET_CONTRACT_2026_11_06_RU.md. Миграция054 добавляет3 отдельные таблицы и отдельный audit action; старые лимиты импортов не меняются. Режим разрешён только для явной локальной проверки, по умолчанию выключен. OPEN блокирует удаление проекта и закрытие аккаунта; legal hold защищает erase. Полный retained dataset1M превосходит64MiB legacy snapshot: large backup/restore не принято. Не включать режим в production и не объявлять старый backup достаточным.
+
+## Потоковый backup/restore
+
+STREAM_BACKUP_CONTRACT_2026_11_06_RU.md задаёт новый формат и ограничения. Legacy64MiB остаётся только legacy-лимитом; stream-v1 принят локально на338MB и1Mfixture rows. Локальный scheduler уже использует stream-v1/отдельный ключ/keep2, старый ключ и архив сохранены. Source48SQL/77tables. Отдельные restore-схемы не заменяют рабочую БД; offsite/PITR/failover и productionRPO/RTO не приняты.

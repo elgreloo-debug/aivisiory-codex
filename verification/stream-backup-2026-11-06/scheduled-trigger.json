@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "Explicit local test backup due once after format switch; no running or uncertain backup reset",
+  "before": {
+    "state": "SUCCEEDED",
+    "next_at": 1793971836,
+    "previous_format": "legacy"
+  }
+}

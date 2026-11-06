@@ -22,5 +22,6 @@
       "interval_seconds": 3600
     }
   ],
-  "import_retention_days": 30
+  "import_retention_days": 30,
+  "backup_format": "legacy"
 }

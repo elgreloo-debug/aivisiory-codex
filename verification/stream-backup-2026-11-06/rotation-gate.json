@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/stream_backup_rotation_20261106.php",
+      "status": "PASS",
+      "log": "verification/stream-backup-2026-11-06/rotation-gate-logs/0-stream_backup_rotation_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":8,\"scope\":\"Own temporary archives: authenticated retention, corruption\\/foreign-key preservation, unknown\\/legacy preservation and lock. No offsite or provider.\"}\n",
+      "seconds": 0.964
+    },
+    {
+      "file": "tests/stream_snapshot_codec_20261106.php",
+      "status": "PASS",
+      "log": "verification/stream-backup-2026-11-06/rotation-gate-logs/1-stream_snapshot_codec_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":26}\n",
+      "seconds": 0.035
+    }
+  ],
+  "assertions_enabled": true
+}

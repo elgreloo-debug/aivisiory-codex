@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":8,"scope":"Own temporary archives: authenticated retention, corruption\/foreign-key preservation, unknown\/legacy preservation and lock. No offsite or provider."}
