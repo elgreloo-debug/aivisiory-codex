@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/metadata_canonical_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-06/unit-logs/0-metadata_canonical_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 755 canonical oracle/UI/PDF assertions across 19 cases and four locale codes\n",
+      "seconds": 2.879
+    },
+    {
+      "file": "tests/metadata_acceptance_matrix.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-06/unit-logs/1-metadata_acceptance_matrix.log",
+      "exit_code": 0,
+      "output": "PASS 4216 metadata assertions across24 independent cases\n",
+      "seconds": 1.184
+    },
+    {
+      "file": "tests/metadata_version_contracts.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-06/unit-logs/2-metadata_version_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 19 metadata method-version contracts\n",
+      "seconds": 0.03
+    }
+  ],
+  "assertions_enabled": true
+}

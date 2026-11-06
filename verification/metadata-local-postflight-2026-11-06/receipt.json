@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "scope": "Metadata local stage postflight; functional scope and remaining blockers are in linked receipt",
+  "sha256": {
+    "verification/metadata-local-2026-11-06/receipt.json": "6dbcadf7edae42770662685131a83f9eafea023d3b931b3b0e604c85dc2932a2",
+    "verification/metadata-local-postflight-2026-11-06/checks.json": "2b2c49de398a8e0ea42c29ef9a2153d4b1efde759a62dff294d36851f7e595ba"
+  }
+}

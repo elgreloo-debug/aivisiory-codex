@@ -1,0 +1,80 @@
+{
+  "status": "PASS_BOUNDED_LOCAL_MODE",
+  "service": "metadata",
+  "method_version": "metadata-20261106-canonical",
+  "scope": "Supplied parsed HTML: six diagnostic rules plus B01/B02 observations; no external source or full-service certification",
+  "checks": {
+    "canonical_oracle_ui_pdf": 915,
+    "mysql_acl_replay": 1008,
+    "previous_metadata_matrix_current_run": 4216,
+    "version_contracts": 19,
+    "chromium_en_ru_uk": 45,
+    "scoped_axe_violations": 0,
+    "visually_reviewed_pdf_pages": 6,
+    "pdf_ua1_machine_compliant_files": 3
+  },
+  "authoritative_tests": [
+    "unicode-final.json",
+    "browser-check/report.json"
+  ],
+  "reused_targeted_results": [
+    "unit.json (metadata matrix and version contracts only)"
+  ],
+  "intermediate_browser_failures": {
+    "browser": "CDP Enter missing text event",
+    "browser-final": "innerText excludes closed evidence; final test uses textContent"
+  },
+  "open": [
+    "Independent real source verification",
+    "Human assistive-technology/PDF-UA acceptance",
+    "Full service and factor scope beyond this local mode"
+  ],
+  "full_acceptance": {
+    "services": 0,
+    "services_total": 35,
+    "factors": 0,
+    "factors_total": 349
+  },
+  "sha256": {
+    "AGENTS.md": "03bca8604893623fceb0692e1d05b0792ea8c30f5d3ad11b6f8c5cb4b0acbf17",
+    "config/documentation_index.json": "17d0d27d0495004d8a76e931e46a155bf834d3f3bee33505a5bca19a2f10a219",
+    "docs/CURRENT_STATUS_RU.md": "294847f4d65549520b4b6a68e434a25f7a274c28c8c98884f40321400b1d3209",
+    "docs/METADATA_LOCAL_ACCEPTANCE_2026_11_06_RU.md": "b1e913ebf5dbcb055729c36604e000293b732a391e43de304ac28030fc08fe74",
+    "src/ServiceWorkbench/Executor.php": "a0025e1f805092876d9bb8498f614f13c2d796cc58511a061e72ba265f5fbfe9",
+    "src/ServiceWorkbench/MetadataCanonical.php": "a6a9156fbcc1820db4d61b3162847bd455e7ef6f3c949419de0718b86e6e6c59",
+    "tests/browser_metadata_local_20261106.cjs": "b87c45ab75cad0bd8510dff6a09a067f5013e0b5c615dffc5f5609ee9fde1ad1",
+    "tests/fixtures/metadata_canonical_20261106.json": "6dae4c383051793ebe4164dea0d4dab26eb388f1a7d63386b3cb97a2bf1e746e",
+    "tests/metadata_canonical_acceptance_20261106.php": "65a4da723f64bd80102b3d88520132a0965c6d76aa058cad36127967e4600486",
+    "tests/metadata_store_acceptance_20261106.php": "3eded2196119ef6b518fd3adccce67fa6b482cf0eae7b14367985882e98948a1",
+    "verification/metadata-local-2026-11-06/browser-check/axe-en.json": "c9ef40c9684fdfbba81e192f9e08ebbc73ddf1014bc75e68d48f51289f6e6413",
+    "verification/metadata-local-2026-11-06/browser-check/axe-ru.json": "c9ef40c9684fdfbba81e192f9e08ebbc73ddf1014bc75e68d48f51289f6e6413",
+    "verification/metadata-local-2026-11-06/browser-check/axe-uk.json": "c9ef40c9684fdfbba81e192f9e08ebbc73ddf1014bc75e68d48f51289f6e6413",
+    "verification/metadata-local-2026-11-06/browser-check/metadata-en.png": "96739ad369dbcaa01b18958c16be80b9169ac9bba0e0658ae49cfdef4b64a15b",
+    "verification/metadata-local-2026-11-06/browser-check/metadata-ru.png": "cbd7116dd1483f280bfa57f356cd1b41ddc48805da750b32ee1a9f51c48d51d5",
+    "verification/metadata-local-2026-11-06/browser-check/metadata-uk.png": "2c9fa5cf318f7c6e2beb31fb405cdfc18f89affc9f992802940524bb3e90a4e1",
+    "verification/metadata-local-2026-11-06/browser-check/report.json": "320810ffbde791091ef1cd7ea4823d03888a1d1a6e857765c916b4bc1e5064b1",
+    "verification/metadata-local-2026-11-06/browser-final/report.json": "4e569ed2b611849f0f28ee34bf7ba188ca8b1dc30b3cc64240f981b3a2f70730",
+    "verification/metadata-local-2026-11-06/browser/report.json": "ba3505ec857aff119b61024d495fe5028e8369e783931f208e267cadb22d10cb",
+    "verification/metadata-local-2026-11-06/final-version-logs/0-metadata_canonical_acceptance_20261106.log": "398bb02ec8281665058fc1521feb92f574f76991b180535ed68153367e62a27c",
+    "verification/metadata-local-2026-11-06/final-version-logs/1-metadata_store_acceptance_20261106.log": "260ad7a7728e06920a170e08788aa11db9b636252ad5726af63bb7058d6d63f5",
+    "verification/metadata-local-2026-11-06/final-version-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/metadata-local-2026-11-06/final-version.json": "9b1b44409bb7a6806cd1f45eebdda0b3d7eede40b8947f6c96dc45e877d389a9",
+    "verification/metadata-local-2026-11-06/pdf-ua-machine.json": "32588a757685989a1b1f45090592b9c98334b3c61555b9d27e22ebfe319db0c2",
+    "verification/metadata-local-2026-11-06/pdf/metadata-en.pdf": "322ef3fc0d57d6496ae8b59be745eb04e9a8418d00ba9911ebdf6f6f30faaae5",
+    "verification/metadata-local-2026-11-06/pdf/metadata-ru.pdf": "42b66e14d1e78e93157abcb09ae9030a78276c718fc583732bb14043aca456a3",
+    "verification/metadata-local-2026-11-06/pdf/metadata-ua.pdf": "40f57adfd360fe577be707d730fe6e55263b3da3f4079d2c7bcfe4055f49457b",
+    "verification/metadata-local-2026-11-06/pdf/metadata-uk.pdf": "40f57adfd360fe577be707d730fe6e55263b3da3f4079d2c7bcfe4055f49457b",
+    "verification/metadata-local-2026-11-06/store-logs/0-metadata_store_acceptance_20261106.log": "260ad7a7728e06920a170e08788aa11db9b636252ad5726af63bb7058d6d63f5",
+    "verification/metadata-local-2026-11-06/store-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/metadata-local-2026-11-06/store.json": "b840a88ef8074df0d4ddf788d0412bfa8da03a5e221093ddbc2739b8605dbfb7",
+    "verification/metadata-local-2026-11-06/unicode-final-logs/0-metadata_canonical_acceptance_20261106.log": "fcb67d85b0300dd0034870674922a32205eefb6f721ad718ebd2f15479e4bd72",
+    "verification/metadata-local-2026-11-06/unicode-final-logs/1-metadata_store_acceptance_20261106.log": "80c9461e5fbbd478df85f3b83249e6c3aea7f21255ba9169984a3a8eaebfb68a",
+    "verification/metadata-local-2026-11-06/unicode-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/metadata-local-2026-11-06/unicode-final.json": "6b9c8ab6fc81909ea654253353ed8e7c66a8a95db18c7686b706a921039fc728",
+    "verification/metadata-local-2026-11-06/unit-logs/0-metadata_canonical_acceptance_20261106.log": "d57608858b4e709eeb0f6786f7c3f8b4a455c4b242c08e94b591b66a2d54ea21",
+    "verification/metadata-local-2026-11-06/unit-logs/1-metadata_acceptance_matrix.log": "dc90fd24eea93d1eab396fd9222e29b419208f94ff1b4957cf33fd1dabdc5410",
+    "verification/metadata-local-2026-11-06/unit-logs/2-metadata_version_contracts.log": "630da5cc75a063e1f4e01bf1064249404a8ab6464a3654c71d0788932fa2cf79",
+    "verification/metadata-local-2026-11-06/unit-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/metadata-local-2026-11-06/unit.json": "65304dd3fec18bcedac114414abb3dfbdb906675ae6dc2eab1001c6175b1aa95"
+  }
+}

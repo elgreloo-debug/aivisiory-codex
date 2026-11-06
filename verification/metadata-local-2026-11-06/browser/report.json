@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "keyboard focus en",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 32.582,
+  "own_fixtures_cleaned": true
+}

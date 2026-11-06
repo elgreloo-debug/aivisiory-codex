@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/metadata_store_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-06/store-logs/0-metadata_store_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 912 metadata MySQL/ACL/replay assertions; own fixtures removed\n",
+      "seconds": 1.99
+    }
+  ],
+  "assertions_enabled": true
+}

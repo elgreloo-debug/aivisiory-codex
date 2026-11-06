@@ -1,6 +1,9 @@
 # Текущее состояние — 6 ноября 2026
 
-Текущий этап: [P1 общий входной протокол](P1_SERVICE_PROTOCOL_2026_11_06_RU.md):35 сервисов,59 top-level modes,972 protocol/1598 shared checks;43 новых Store +86 P0 persistence checks. Исправлен mobile HTML/source crossover; сырые envelopes проверяются до нормализации. P1 COMPLETE_BOUNDED_STAGE, далее P2; полные service gates и числовые/source-quality критерии остаются открытыми.
+Текущий фокус: [локальная приёмка metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_06_RU.md). Исправлена проверка canonical (схемы, credentials, синтаксис и Unicode-пробелы), введена изолированная версия metadata-20261106-canonical. 21 новый oracle:915 UI/PDF/unit,1008 MySQL/ACL/replay; прежние4216 metadata и19 version checks PASS. Chromium EN/RU/UA:45 PASS, scoped axe0 нарушений; три двухстраничных PDF визуально просмотрены и прошли машинный PDF/UA-1. Это проверенный локальный режим, не полная приёмка услуги/факторов; человеческая assistive-technology приёмка и реальные источники остаются открытыми. Receipt: verification/metadata-local-2026-11-06/receipt.json. Общие0/35,0/349 сохранены.
+
+
+Предыдущий этап: [P1 общий входной протокол](P1_SERVICE_PROTOCOL_2026_11_06_RU.md):35 сервисов,59 top-level modes,972 protocol/1598 shared checks;43 новых Store +86 P0 persistence checks. Исправлен mobile HTML/source crossover; сырые envelopes проверяются до нормализации. P1 COMPLETE_BOUNDED_STAGE, далее P2; полные service gates и числовые/source-quality критерии остаются открытыми.
 
 Предыдущий этап: [пакет P0 по трём сервисам](P0_SERVICES_2026_11_06_RU.md) выполнен в ограниченном объёме; 87 unit/86 MySQL/75 Chromium/54 export проверок. Версии и формы согласованы, compare использует реальный baseline producer. Следующий пакет матрицы — P1. Полная приёмка сервисов не повышена.
 

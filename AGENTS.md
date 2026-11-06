@@ -52,6 +52,8 @@
 
 ## Актуальный рабочий контекст
 
+Текущий фокус: docs/METADATA_LOCAL_ACCEPTANCE_2026_11_06_RU.md, verification/metadata-local-2026-11-06/receipt.json. Metadata supplied HTML: canonical исправлен отдельно от других сервисов, версия metadata-20261106-canonical, включая вложенные diagnostics. 21 oracle/915 unit-UI-PDF/1008 MySQL/45 Chromium checks PASS; scoped axe0; EN/RU/UA PDF visual+machine UA1 PASS. Не объявлять full acceptance: реальный источник и human assistive-technology открыты;0/35 и0/349 сохранены. Не перезапускать прежние проваленные CDP варианты browser/browser-final; успешный browser-check использует textContent для закрытого evidence.
+
 Последний этап: docs/P1_SERVICE_PROTOCOL_2026_11_06_RU.md, verification/p1-services-2026-11-06/receipt.json. P1 выполнен как top-level input/transport/context protocol35сервисов/59режимов, не все числовые/quality predicates. Далее P2. ServiceInputProtocol применяется до normalization в Executor/Store; mobile HTML исправлен, версия mobile-20261106-input-modes. Полная0/35 и0/349, bounded143/206unproven.
 
 Предыдущий этап: docs/P0_SERVICES_2026_11_06_RU.md, verification/p0-services-2026-11-06/receipt.json. P0 COMPLETE_BOUNDED_STAGE; текущий профиль трёх сервисов config/service_p0_contracts_20261106.json. Fix сравнивает реальный baseline producer без подмены версии. Следующий P1; полная0/35 и0/349, bounded143/206unproven.

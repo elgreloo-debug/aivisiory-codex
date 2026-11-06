@@ -141,6 +141,11 @@
       "path": "config/service_input_modes_20261106.json",
       "status": "CURRENT",
       "role": "Audited local workbench top-level mode/context inventory; not all numerical predicates or full service acceptance"
+    },
+    {
+      "path": "docs/METADATA_LOCAL_ACCEPTANCE_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "Supplied HTML metadata contract, canonical correction and bounded acceptance evidence"
     }
   ]
 }

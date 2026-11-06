@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/metadata_canonical_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-06/unicode-final-logs/0-metadata_canonical_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 915 canonical oracle/UI/PDF assertions across 21 cases and four locale codes\n",
+      "seconds": 3.287
+    },
+    {
+      "file": "tests/metadata_store_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-06/unicode-final-logs/1-metadata_store_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 1008 metadata MySQL/ACL/replay assertions; own fixtures removed\n",
+      "seconds": 1.989
+    }
+  ],
+  "assertions_enabled": true
+}

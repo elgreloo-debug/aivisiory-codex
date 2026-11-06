@@ -1,0 +1,23 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "keyboard focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical HTTP en",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical oracle en",
+      "status": "PASS"
+    },
+    {
+      "name": "new method en",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 21.575,
+  "own_fixtures_cleaned": true
+}

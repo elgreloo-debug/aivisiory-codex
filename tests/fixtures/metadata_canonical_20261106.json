@@ -1,0 +1,191 @@
+[
+  {
+    "name": "missing",
+    "targets": [],
+    "conflict": "NOT_MEASURED",
+    "status": "NOT_MEASURED",
+    "invalid": 0
+  },
+  {
+    "name": "absolute",
+    "targets": [
+      "https://example.org/a"
+    ],
+    "conflict": "PASS",
+    "status": "PASS",
+    "invalid": 0
+  },
+  {
+    "name": "relative",
+    "targets": [
+      "../a?x=1"
+    ],
+    "conflict": "PASS",
+    "status": "PASS",
+    "invalid": 0
+  },
+  {
+    "name": "root",
+    "targets": [
+      "/a"
+    ],
+    "conflict": "PASS",
+    "status": "PASS",
+    "invalid": 0
+  },
+  {
+    "name": "network",
+    "targets": [
+      "//example.org/a"
+    ],
+    "conflict": "PASS",
+    "status": "PASS",
+    "invalid": 0
+  },
+  {
+    "name": "query",
+    "targets": [
+      "?page=2"
+    ],
+    "conflict": "PASS",
+    "status": "PASS",
+    "invalid": 0
+  },
+  {
+    "name": "same_twice",
+    "targets": [
+      "/a",
+      "/a"
+    ],
+    "conflict": "PASS",
+    "status": "PASS",
+    "invalid": 0
+  },
+  {
+    "name": "distinct",
+    "targets": [
+      "/a",
+      "/b"
+    ],
+    "conflict": "ISSUE",
+    "status": "PASS",
+    "invalid": 0
+  },
+  {
+    "name": "empty",
+    "targets": [
+      ""
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "fragment",
+    "targets": [
+      "/a#b"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "ftp",
+    "targets": [
+      "ftp://example.org/a"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "mailto",
+    "targets": [
+      "mailto:a@example.org"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "javascript",
+    "targets": [
+      "javascript:alert(1)"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "broken_http",
+    "targets": [
+      "https://"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "space",
+    "targets": [
+      "https://example.org/a b"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "credentials",
+    "targets": [
+      "https://user:pass@example.org/a"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "bad_percent",
+    "targets": [
+      "/a%zz"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "backslash",
+    "targets": [
+      "https://example.org/a\\b"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "bad_port",
+    "targets": [
+      "https://example.org:99999/a"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "unicode_space",
+    "targets": [
+      "/a b"
+    ],
+    "conflict": "PASS",
+    "status": "ISSUE",
+    "invalid": 1
+  },
+  {
+    "name": "encoded_fragment",
+    "targets": [
+      "/a%23b"
+    ],
+    "conflict": "PASS",
+    "status": "PASS",
+    "invalid": 0
+  }
+]
