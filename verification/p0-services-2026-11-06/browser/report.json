@@ -1,0 +1,23 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "technical_seo branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 0 en",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 2.664,
+  "own_fixtures_cleaned": true
+}

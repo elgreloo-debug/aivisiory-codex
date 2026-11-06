@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "removed": [
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/fix-en.pdf",
+      "bytes": 496953,
+      "sha256": "23a4623f4661134afd3bb168ded2e5eca44b4d3e95a8fbcf59f8b644e088a01d",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/fix-ru.pdf",
+      "bytes": 500911,
+      "sha256": "e426f3a0f8b78711d372f6590636d49990ea6f8c47657cabbc2cab40f43d4788",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/keywords-en.pdf",
+      "bytes": 401423,
+      "sha256": "1256711997cc05aaf33326fbc371569da9c18e03b13322325b98c1c3c8587ea5",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/topic-en.pdf",
+      "bytes": 392297,
+      "sha256": "d97395f081a70316d8179576ea85b31ceb3de5a1cf81976ae94ff200b068d527",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/topic-uk.pdf",
+      "bytes": 392898,
+      "sha256": "3650b7b7355bb5c87a6bbec83f7c35c015ad4b7360eebf9c82efc300436d8679",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/topic-ru.pdf",
+      "bytes": 393052,
+      "sha256": "2c8da32a4182fac8b33f08ffda0d231f28fc721cbe6fa476f3263c4ae94d126f",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/fix-uk.pdf",
+      "bytes": 498302,
+      "sha256": "6fc7bc6a9f97c7eade0d4735faef8d01a457559d890845892a132cbb242dfd82",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/keywords-ru.pdf",
+      "bytes": 403370,
+      "sha256": "7a02b45c4dbf110cc24ed6b0715919982b88c92a4bbac46ffa43ad4f3ee8a62d",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "verification/p0-services-2026-11-06/pdf/keywords-uk.pdf",
+      "bytes": 402700,
+      "sha256": "6902d7deab7069114d801e4d6847d65f9a3f8eda5df51a399b895e1f63892141",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "/tmp/p0-permissions.json",
+      "bytes": 251,
+      "sha256": "0e6119628a2d97a1bfdb24e149e8c39614ec1afcd9e2f6633366bb2e8e087965",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "/tmp/p0-permissions-2.json",
+      "bytes": 454,
+      "sha256": "89a591f4f33ec800a489843ab6f6278be2aee01ba20737f1749a2fcddf28b685",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "/tmp/p0-permissions-3.json",
+      "bytes": 165,
+      "sha256": "539cab2f2e1ce5b240a3358db942c99503cee78916a3d84ead3b85dd52e2c732",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "/tmp/p0-permissions-4.json",
+      "bytes": 165,
+      "sha256": "539cab2f2e1ce5b240a3358db942c99503cee78916a3d84ead3b85dd52e2c732",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "/tmp/p0-permissions-5.json",
+      "bytes": 165,
+      "sha256": "539cab2f2e1ce5b240a3358db942c99503cee78916a3d84ead3b85dd52e2c732",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    },
+    {
+      "path": "/tmp/p0-final-permissions.json",
+      "bytes": 165,
+      "sha256": "539cab2f2e1ce5b240a3358db942c99503cee78916a3d84ead3b85dd52e2c732",
+      "reason": "Own initial/reproducible output, superseded by accepted final exports and durable reports."
+    }
+  ],
+  "own_loopback_server_stopped": true,
+  "no_new_container_or_image": true,
+  "fixtures_and_sessions_cleaned": "Browser accepted report and persistence finally blocks",
+  "preserved": [
+    "source database volume",
+    "private keys",
+    "historical proofs",
+    "final nine PDFs",
+    "failure diagnostics"
+  ]
+}

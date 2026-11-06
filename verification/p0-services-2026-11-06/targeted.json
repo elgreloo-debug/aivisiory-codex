@@ -1,0 +1,59 @@
+{
+  "status": "FAIL",
+  "results": [
+    {
+      "file": "tests/p0_services_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":84,\"scope\":\"P0 producer comparison, current branch contracts, independent lexical oracles and negative\\/mixed inputs.\"}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/integration/p0_persistence_20261106.php",
+      "exit": 255,
+      "output": "",
+      "error": "PHP Fatal error:  Uncaught PDOException: SQLSTATE[22001]: String data, right truncated: 1406 Data too long for column 'analyzer_version' at row 1 in /var/www/html/src/ServiceWorkbench/Store.php:17\nStack trace:\n#0 /var/www/html/src/ServiceWorkbench/Store.php(17): PDOStatement->execute()\n#1 /var/www/html/tests/integration/p0_persistence_20261106.php(12): AIVisiory\\ServiceWorkbench\\Store::save()\n#2 {main}\n  thrown in /var/www/html/src/ServiceWorkbench/Store.php on line 17\n"
+    },
+    {
+      "file": "tests/p0_export_chain_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":54,\"pdfs\":9,\"scope\":\"P0 fix and both keyword branches, EN\\/RU\\/UK, real Unicode PDF and immutable reanalysis. Not PDF-UA\\/full visual certification.\"}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/site_graph_chain_20261105.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":115,\"pdfs\":4,\"fully_accepted\":false}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/url_inventory_chain_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":86,\"pdfs\":9,\"scope\":\"A14 inventory-only observations; localized recommendation\\/HTML\\/PDF, replay and method\\/source comparison.\"}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "exit": 0,
+      "output": "PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate\n",
+      "error": ""
+    },
+    {
+      "file": "tests/report_comparison_v514.php",
+      "exit": 0,
+      "output": "PASS currency/project/period/provenance comparison boundaries\n",
+      "error": ""
+    },
+    {
+      "file": "tests/fix_verification_integrity_v197.php",
+      "exit": 0,
+      "output": "PASS strict URL/date identity and consistent 64-character check IDs\n",
+      "error": ""
+    },
+    {
+      "file": "tests/p0_fix_reproduction_20261106.php",
+      "exit": 0,
+      "output": "{\"baseline_version\":\"declaration-factors-20261106\",\"fix_version\":\"fix-verification-20261106-reanalysis\",\"comparison\":{\"comparison_version\":\"report-comparison-20261105-integrity\",\"status\":\"COMPARABLE\",\"reason\":null,\"mismatched_fields\":[],\"baseline_report_id\":null,\"current_report_id\":null,\"baseline_analyzed_at\":\"2026-11-06T12:32:02Z\",\"current_analyzed_at\":\"2026-11-06T12:32:02Z\",\"changes\":[{\"metric\":\"checks\",\"before\":66,\"after\":66,\"unit\":\"count\",\"source\":\"USER_SUPPLIED_HTML\",\"currency\":null,\"baseline_period\":{\"start\":\"2026-11-06T12:32:02Z\",\"end\":\"2026-11-06T12:32:02Z\",\"kind\":\"ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD\"},\"current_period\":{\"start\":\"2026-11-06T12:32:02Z\",\"end\":\"2026-11-06T12:32:02Z\",\"kind\":\"ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD\"},\"change\":\"UNCHANGED\"},{\"metric\":\"issues\",\"before\":3,\"after\":3,\"unit\":\"count\",\"source\":\"USER_SUPPLIED_HTML\",\"currency\":null,\"baseline_period\":{\"start\":\"2026-11-06T12:32:02Z\",\"end\":\"2026-11-06T12:32:02Z\",\"kind\":\"ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD\"},\"current_period\":{\"start\":\"2026-11-06T12:32:02Z\",\"end\":\"2026-11-06T12:32:02Z\",\"kind\":\"ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD\"},\"change\":\"UNCHANGED\"}],\"not_measured\":[],\"limitations\":[\"Comparison requires the same service, URL, scope, source and analyzer version.\",\"Periods are disclosed from report provenance; calendar comparability is not inferred.\",\"A missing metric is NOT_MEASURED, never evidence that an issue was fixed.\"]}}\n",
+      "error": ""
+    }
+  ]
+}

@@ -52,7 +52,9 @@
 
 ## Актуальный рабочий контекст
 
-Следующая работа — docs/SERVICE_GAP_MATRIX_RU.md:35 services/350 open full local gates, P0 fix_verification version review +technical_seo/keyword branches, затем общие пакеты. Матрица не повышает статусы; app/full regression/1M не повторялись. Правила экономии commit/push выше сохраняются.
+Последний этап: docs/P0_SERVICES_2026_11_06_RU.md, verification/p0-services-2026-11-06/receipt.json. P0 COMPLETE_BOUNDED_STAGE; текущий профиль трёх сервисов config/service_p0_contracts_20261106.json. Fix сравнивает реальный baseline producer без подмены версии. Следующий P1; полная0/35 и0/349, bounded143/206unproven.
+
+Следующая работа — docs/SERVICE_GAP_MATRIX_RU.md:35 services/350 open full local gates, P0 выполнен; далее P1 независимые ожидания, затем общие пакеты. Матрица не повышает статусы; app/full regression/1M не повторялись. Правила экономии commit/push выше сохраняются.
 
 Последний этап: A14 supplied URL inventory, docs/URL_INVENTORY_2026_11_06_RU.md, verification/url-inventory-2026-11-06/receipt.json; r20:143bounded/206unproven, полная приёмка0/35 и0/349. Technical SEO версия technical-seo-20261106-inventory; только повторы ссылок, не дубли контента/индекса.
 

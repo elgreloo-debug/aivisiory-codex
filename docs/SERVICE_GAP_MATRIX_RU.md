@@ -1,10 +1,10 @@
 # Единая матрица приёмочных пробелов
 
-Текущий снимок: [35 сервисов — матрица и порядок работ](../verification/service-gap-matrix-2026-11-06-final/matrix.md). Машинные детали: [matrix.json](../verification/service-gap-matrix-2026-11-06-final/matrix.json); [35 строк CSV](../verification/service-gap-matrix-2026-11-06-final/services-35.csv); [350 критериев CSV](../verification/service-gap-matrix-2026-11-06-final/criteria-350.csv).
+Текущий снимок: [35 сервисов — матрица и порядок работ](../verification/service-gap-matrix-p0-2026-11-06/matrix.md). Машинные детали: [matrix.json](../verification/service-gap-matrix-p0-2026-11-06/matrix.json); [35 строк CSV](../verification/service-gap-matrix-p0-2026-11-06/services-35.csv); [350 критериев CSV](../verification/service-gap-matrix-p0-2026-11-06/criteria-350.csv).
 
 Реестр r20 содержит 350 открытых полных локальных критериев (35×10); это не число подтверждённых ошибок. Ограниченные проверки существуют, но не закрывают всю приёмку. Матрица сохраняет bounded evidence, отдельно показывает несовпадения source hashes, внешние зависимости и следующий конкретный локальный шаг каждого сервиса. Отсутствие API не мешает локальным задачам; Safari, screen-reader и полная PDF-UA оценка могут требовать дополнительного окружения и ручной работы.
 
-Первая волна P0: воспроизвести риск method-version в fix_verification на новом page_seo baseline; согласовать три ветви technical_seo и две keyword_recommendations с формами/контрактами. Затем общий протокол независимых ожиданий и общий блок лимитов/ACL/replay; после этого числовые/HTML/observation группы и сквозная UI/PDF приёмка.
+P0 выполнен в ограниченном объёме: producer comparison исправлен, текущие ветви трёх сервисов согласованы, пройдены unit/MySQL/Chromium/export проверки. [Результат P0](P0_SERVICES_2026_11_06_RU.md). Следующий пакет — P1, полный протокол независимых ожиданий по сервисам; затем P2 — общие лимиты/ACL/replay. Полные критерии сервисов остаются открытыми.
 
 Статические находки являются заданиями для проверки, не автоматически доказанными runtime-дефектами. `service_io_contracts_v511.json` остаётся DRAFT; матрица не делает его источником истины о текущем runtime. Заявление полных ветвей для каждого сервиса требует отдельной содержательной проверки.
 

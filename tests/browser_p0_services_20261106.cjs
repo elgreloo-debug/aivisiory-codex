@@ -1,0 +1,43 @@
+'use strict';
+// Host Chromium CDP + existing disposable PHP/MySQL HTTP runner; no npm packages.
+const http=require('node:http'),readline=require('node:readline');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),out=path.resolve(root,process.env.P0_BROWSER_PROOF||'verification/p0-services-2026-11-06/browser');if(fs.existsSync(out))throw Error('REFUSE_EXISTING_PROOF');fs.mkdirSync(out,{recursive:true});
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'aivisiory-p0-browser-')),container='aivisiory-audit-20261103-scheduler-1',baseHolder=null,env={...process.env};for(const x of ['DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH'])delete env[x];
+function fixture(action){return JSON.parse(cp.execFileSync('docker',['--host=unix:///var/run/docker.sock','exec','-e','AIVISIORY_DISPOSABLE_DB=YES',container,'php','tests/support/P0BrowserFixture.php',action],{cwd:root,env,encoding:'utf8',maxBuffer:4*1024*1024}));}
+const checks=[];let base,bridge,bridgeProcess;const responses=new Map();let bridgeSeq=0;
+let chrome,ws,ids,seq=0,waiting=new Map(),finished=false;const started=Date.now();
+function check(name,value){checks.push({name,status:value?'PASS':'FAIL'});assert.ok(value,name);}
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function until(fn,ms=20000){const end=Date.now()+ms;while(Date.now()<end){if(await fn())return;await delay(80);}throw Error('WAIT_TIMEOUT');}
+function send(method,params={}){const id=++seq;return new Promise((resolve,reject)=>{waiting.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});}
+async function evaluate(expression){const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error('BROWSER_EVALUATION_FAILED');return r.result.value;}
+async function click(id){await evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);}
+(async()=>{try{
+ bridgeProcess=cp.spawn('docker',['--host=unix:///var/run/docker.sock','exec','-i',container,'python3','-u','tests/support/http_stdio_bridge_20261106.py'],{cwd:root,env,stdio:['pipe','pipe','ignore']});
+ readline.createInterface({input:bridgeProcess.stdout}).on('line',line=>{const r=JSON.parse(line),res=responses.get(r.id);if(res){responses.delete(r.id);const headers={};for(const [k,v] of r.headers)if(!['transfer-encoding','connection','content-length'].includes(k.toLowerCase())){if(k.toLowerCase()==='set-cookie'){headers[k]??=[];headers[k].push(v);}else headers[k]=v;}res.writeHead(r.status,headers);res.end(Buffer.from(r.body,'base64'));}});
+ bridge=http.createServer((req,res)=>{const chunks=[];req.on('data',c=>chunks.push(c));req.on('end',()=>{const id=++bridgeSeq;responses.set(id,res);bridgeProcess.stdin.write(JSON.stringify({id,method:req.method,path:req.url,headers:req.headers,body:Buffer.concat(chunks).toString('base64')})+'\n');});});await new Promise((r,j)=>{bridge.once('error',j);bridge.listen(0,'127.0.0.1',r);});base=`http://127.0.0.1:${bridge.address().port}/aivisiory`;
+ ids=fixture('create');chrome=cp.spawn('/usr/bin/chromium',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+path.join(temp,'profile'),'--window-size=1280,900','about:blank'],{stdio:'ignore',env});
+ const portFile=path.join(temp,'profile','DevToolsActivePort');await until(()=>fs.existsSync(portFile));const port=fs.readFileSync(portFile,'utf8').split('\n')[0];const targets=await(await fetch(`http://127.0.0.1:${port}/json/list`)).json();ws=new WebSocket(targets.find(x=>x.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const h=waiting.get(m.id);if(h){waiting.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}}};await send('Page.enable');await send('Network.enable');await send('Network.setCookie',{name:'PHPSESSID',value:ids.session,url:base,httpOnly:true,sameSite:'Lax'});
+
+ const html='<html><head><title>Example</title></head><body><h1>Example</h1></body></html>',graph=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/site_graph_20261105/graph.json'))).input,inventory=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/url_inventory_20261106/case.json'))).input;
+ const cases=[{service:'technical_seo',branch:0,data:{html},test:r=>!!r.detail.diagnostics},{service:'technical_seo',branch:1,data:{url_inventory:inventory},test:r=>r.metrics.observed_duplicate_occurrences===2},{service:'technical_seo',branch:2,data:{site_graph:graph},test:r=>r.detail.method==='site-graph-20261105'},{service:'keyword_recommendations',branch:0,data:{topic:'red apple'},test:r=>r.detail.method==='TOPIC_WORKFLOW_ONLY'},{service:'keyword_recommendations',branch:1,data:{start:'2026-10-01',end:'2026-10-31',rows:[{keyword:'red apple'},{keyword:'red apple pie'},{keyword:'blue ocean'}]},test:r=>r.metrics.keywords===3&&r.metrics.clusters===2},{service:'fix_verification',branch:0,data:{html,report_id:ids.baseline},test:r=>r.detail.metric_comparison.status==='COMPARABLE'}];
+ for(const lang of ['en','ru','uk']){
+  await send('Page.navigate',{url:base+`/analysis-workspace?project_id=${ids.projects[0]}&lang=${lang}`});await until(()=>evaluate("!!document.getElementById('service-select')&&document.readyState==='complete'"));
+  await evaluate(`for(const d of document.querySelectorAll('details'))d.open=true;window.__last=null;window.realFetch=window.fetch;window.fetch=async(...a)=>{const r=await window.realFetch(...a);if(a[1]?.method==='POST'&&String(a[0]).includes('local-reports'))window.__last={status:r.status,body:await r.clone().json(),sent:JSON.parse(a[1].body)};return r;};`);
+  for(const c of cases){
+   await evaluate(`{document.getElementById('service-data').value='';const s=document.getElementById('service-select');s.value=${JSON.stringify(c.service)};s.dispatchEvent(new Event('change'));const b=document.getElementById('service-input-branch');if(b){b.value=${JSON.stringify(String(c.branch))};b.dispatchEvent(new Event('change'));}}`);
+   const count=await evaluate(`document.getElementById('service-input-branch')?.options.length||1`);check(c.service+' branch count '+lang,count==={technical_seo:3,keyword_recommendations:2,fix_verification:1}[c.service]);
+   await evaluate(`{const data=${JSON.stringify(c.data)};document.getElementById('service-data').value=JSON.stringify(data);document.getElementById('service-data').dispatchEvent(new Event('input'));for(const f of document.querySelectorAll('[data-profile-field]')){const v=data[f.dataset.profileField];f.value=v===undefined?'':typeof v==='object'?JSON.stringify(v):String(v);}document.getElementById('service-html').value=data.html||'';window.__last=null;}`);
+   check(c.service+' labelled fields '+c.branch+' '+lang,await evaluate(`[...document.querySelectorAll('[data-profile-field]')].every(x=>x.closest('label')!==null)`));await click('service-run');await until(()=>evaluate('window.__last!==null'),30000);const result=await evaluate('window.__last');if(![200,201].includes(result.status))fs.writeFileSync(path.join(out,'http-failure.json'),JSON.stringify({service:c.service,branch:c.branch,lang,status:result.status,error:result.body.error,data:result.sent.data},null,2));check(c.service+' HTTP save '+c.branch+' '+lang,[200,201].includes(result.status));check(c.service+' expected result '+c.branch+' '+lang,c.test(result.body.saved.result));
+   if(c.service==='keyword_recommendations'&&c.branch===1)check('no stale legacy fields '+lang,!('topic' in result.sent.data)&&!('url' in result.sent.data));
+  }
+  const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'p0-'+lang+'.png'),Buffer.from(shot.data,'base64'));
+ }
+ finished=true;
+}finally{
+
+ let cleaned=false;try{if(ids)fixture('cleanup');cleaned=true;}catch{finished=false;}
+ if(ws)ws.close();if(chrome){chrome.kill('SIGTERM');await new Promise(r=>chrome.once('exit',r));}
+ if(bridge)bridge.closeAllConnections();if(bridge)bridge.close();if(bridgeProcess)bridgeProcess.kill();fs.rmSync(temp,{recursive:true,force:true});fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({status:finished?'PASS':'FAIL',checks,duration_seconds:(Date.now()-started)/1000,own_fixtures_cleaned:cleaned},null,2)+'\n');
+}console.log(JSON.stringify({status:'PASS',checks:checks.length}));})().catch(e=>{console.error(e.message);process.exitCode=1;});

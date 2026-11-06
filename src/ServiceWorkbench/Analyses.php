@@ -25,6 +25,7 @@ final class Analyses {
      $result['method'].='; recommendations describe supplied observations only, not independently measured demand or guaranteed growth';
      return $result;
     }
+    if(!array_key_exists('url',$d)&&is_string($context['url']??null))$d['url']=$context['url'];
     return \AIVisiory\Services\LocalAdditionalProcessors::run($id,$d)['result'];
    case 'revenue_attribution':return Analytics::attribution($d);
    case 'rank_tracking':

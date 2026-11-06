@@ -11,7 +11,7 @@
     "technical_seo": {
       "family": "html",
       "runtime_branches_reviewed": "HTML; site_graph; url_inventory",
-      "next_local_action": "Согласовать три ветви, их лимиты, сохранение и несовместимость методик; не смешивать повторы ссылок с дублями страниц.",
+      "next_local_action": "P0: три ветви согласованы. P1: полный oracle/negative/limits протокол по каждой ветви и применимости источников.",
       "external_validation": "Реальный crawl/HTTP и полнота сайта; источник снимка должен быть подтверждён."
     },
     "metadata": {
@@ -65,7 +65,7 @@
     "fix_verification": {
       "family": "html",
       "runtime_branches_reviewed": "Новый HTML + сохранённый baseline",
-      "next_local_action": "Проверить версии baseline page_seo и current в metric_comparison; затем changed/unchanged/missing-evidence сценарии.",
+      "next_local_action": "P0 producer mismatch исправлен. P1: полная матрица baseline/capture/unknown/changed ветвей, ограничений и сравнения.",
       "external_validation": "Свежие реальные источники только для проверки фактически опубликованного исправления."
     },
     "broken_links": {
@@ -119,7 +119,7 @@
     "keyword_recommendations": {
       "family": "keywords",
       "runtime_branches_reviewed": "Legacy URL/topic; предоставленные keyword rows",
-      "next_local_action": "Согласовать обе ветви с формой/контрактом, проверить tie-break, объём/единицы и независимые рекомендации.",
+      "next_local_action": "P0: обе ветви согласованы. P1: полная матрица lexical boundaries, imported quality, URL/topic workflow и лимитов.",
       "external_validation": "Keyword/GSC/SERP источник; AI только для функций, заявленных как генерация."
     },
     "competitor_analysis": {
@@ -227,7 +227,10 @@
         "all_branch_oracles"
       ],
       "done": "Согласованы runtime/форма/контракт для найденных расхождений; независимые branch fixtures и контрпример сравнения методик прошли.",
-      "priority": 1
+      "priority": 1,
+      "status": "COMPLETE_BOUNDED_STAGE",
+      "receipt": "verification/p0-services-2026-11-06/receipt.json",
+      "completed_scope": "Reproduced and repaired producer comparison; unified three technical branches and two keyword branches; unit/MySQL/Chromium/export proofs. Not full local service-gate acceptance."
     },
     {
       "id": "P1",
@@ -467,9 +470,11 @@
         "fix_verification"
       ],
       "source": "src/ServiceWorkbench/Executor.php",
-      "observation": "В построении metric_comparison current.version используется self::VERSION, тогда как page_seo имеет отдельную версию.",
-      "status": "STATIC_REVIEW_REQUIRED_NOT_RUNTIME_REPRODUCED",
-      "next": "Воспроизвести на новом сохранённом page_seo baseline и определить сопоставимую методику до исправления."
+      "observation": "P0: current HTML переанализируется настоящим baseline producer; старые version/identity mismatch сохраняются. Риск подтверждён before-fix.json и исправлен.",
+      "status": "RESOLVED_WITHIN_P0_BOUNDED_SCOPE",
+      "next": "P1: расширить полный протокол независимых ожиданий; full service gates не закрыты.",
+      "historical_observation": "В построении metric_comparison current.version используется self::VERSION, тогда как page_seo имеет отдельную версию.",
+      "resolution_receipt": "verification/p0-services-2026-11-06/receipt.json"
     },
     {
       "id": "DRAFT_BRANCH_DRIFT",
@@ -478,9 +483,11 @@
         "keyword_recommendations"
       ],
       "source": "config/service_io_contracts_v511.json",
-      "observation": "DRAFT описывает technical_seo только через html, а keyword_recommendations через URL/topic; текущие дополнительные ветви отражены в runtime, не в этом DRAFT.",
-      "status": "CONFIRMED_DOCUMENTED_DRAFT_GAP_NOT_PRODUCT_FAILURE",
-      "next": "Согласовать исполняемые контракты и форму, сохраняя статус DRAFT до содержательной приёмки."
+      "observation": "P0: для трёх сервисов действует единый текущий override service_p0_contracts_20261106; общий v511 остаётся DRAFT.",
+      "status": "RESOLVED_WITHIN_P0_BOUNDED_SCOPE",
+      "next": "P1: расширить полный протокол независимых ожиданий; full service gates не закрыты.",
+      "historical_observation": "DRAFT описывает technical_seo только через html, а keyword_recommendations через URL/topic; текущие дополнительные ветви отражены в runtime, не в этом DRAFT.",
+      "resolution_receipt": "verification/p0-services-2026-11-06/receipt.json"
     }
   ]
 }

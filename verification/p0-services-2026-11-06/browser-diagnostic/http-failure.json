@@ -1,0 +1,10 @@
+{
+  "service": "keyword_recommendations",
+  "branch": 0,
+  "lang": "en",
+  "status": 503,
+  "error": "SERVICE_UNAVAILABLE",
+  "data": {
+    "topic": "red apple"
+  }
+}

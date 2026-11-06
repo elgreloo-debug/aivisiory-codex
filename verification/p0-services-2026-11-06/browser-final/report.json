@@ -1,0 +1,67 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "technical_seo branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 2 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 2 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 2 en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations labelled fields 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations HTTP save 0 en",
+      "status": "FAIL"
+    }
+  ],
+  "duration_seconds": 1.816,
+  "own_fixtures_cleaned": true
+}

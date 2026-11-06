@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "functional_receipt": "verification/p0-services-2026-11-06/receipt.json",
+  "matrix_checks": 6,
+  "documentation_and_secret_hygiene": "PASS",
+  "package_completed": "P0 bounded scope",
+  "next_package": "P1",
+  "no_full_service_gate_promoted": true,
+  "sha256": {
+    "verification/p0-services-2026-11-06/receipt.json": "16204318b71206c464deab2d4ec8fe5ab189ff0182252ecdb3f7274179114b94",
+    "verification/p0-postflight-2026-11-06/matrix-checks.log": "83e93953b1e037842c619327be7ff24cf0760a7e9eda8778a76d653c2a8489e4",
+    "verification/p0-postflight-2026-11-06/static.json": "34760169b83ded2e151e1dbdedb6f188ed06bfc7bcfac9bf070a8f27a4754329",
+    "verification/service-gap-matrix-p0-2026-11-06/criteria-350.csv": "f1c4f8ba69e90209948f6c3c745c0066e59f7ebb975d56491e854b51733a104a",
+    "verification/service-gap-matrix-p0-2026-11-06/matrix.json": "aef7deace27e5f8e5f58fbf660b84f5ea822989b75a835ca71eedba7975b7922",
+    "verification/service-gap-matrix-p0-2026-11-06/matrix.md": "73dfebe7206d2c03fe562e1bc970f12c081bd2b0c499688b4838a66f3469a35a",
+    "verification/service-gap-matrix-p0-2026-11-06/provenance.json": "faf5580178aabfbcdd5bc38cc6629a704709b6fc4c16f3945c79637502865492",
+    "verification/service-gap-matrix-p0-2026-11-06/services-35.csv": "c68c62285c2f72384c3794e4046e257db618cb617506473c08e625ceb6cacf23"
+  }
+}

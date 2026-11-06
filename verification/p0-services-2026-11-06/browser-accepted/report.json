@@ -1,0 +1,307 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "technical_seo branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 2 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 2 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 2 en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations labelled fields 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations HTTP save 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations expected result 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations labelled fields 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations HTTP save 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations expected result 1 en",
+      "status": "PASS"
+    },
+    {
+      "name": "no stale legacy fields en",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification branch count en",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification labelled fields 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification HTTP save 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification expected result 0 en",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 1 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 1 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 1 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 2 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 2 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 2 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations branch count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations labelled fields 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations HTTP save 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations expected result 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations branch count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations labelled fields 1 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations HTTP save 1 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations expected result 1 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no stale legacy fields ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification branch count ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification labelled fields 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification HTTP save 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification expected result 0 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 1 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 1 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 1 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo branch count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo labelled fields 2 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo HTTP save 2 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "technical_seo expected result 2 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations branch count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations labelled fields 0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations HTTP save 0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations expected result 0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations branch count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations labelled fields 1 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations HTTP save 1 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyword_recommendations expected result 1 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no stale legacy fields uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification branch count uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification labelled fields 0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification HTTP save 0 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fix_verification expected result 0 uk",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 4.078,
+  "own_fixtures_cleaned": true
+}

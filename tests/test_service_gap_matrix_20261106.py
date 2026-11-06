@@ -1,8 +1,8 @@
 """Targeted planning-artifact integrity checks; never runs the application or promotes gates."""
 from pathlib import Path
-import hashlib,json,subprocess,sys,unittest
+import hashlib,json,subprocess,sys,unittest,os
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'verification/service-gap-matrix-2026-11-06-final'
+OUT=ROOT/os.getenv('AIVISIORY_GAP_MATRIX_OUT','verification/service-gap-matrix-p0-2026-11-06')
 
 class MatrixChecks(unittest.TestCase):
  @classmethod

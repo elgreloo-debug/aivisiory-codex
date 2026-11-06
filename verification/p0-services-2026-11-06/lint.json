@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "src/ServiceWorkbench/FixVerificationComparison.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/ServiceBranchContracts.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Executor.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Analyses.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/FormSchemas.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/p0_services_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/p0_export_chain_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/integration/p0_persistence_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/support/P0BrowserFixture.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/support/P0FixReproduction.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/site_graph_chain_20261105.php",
+      "exit": 0
+    }
+  ]
+}

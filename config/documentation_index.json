@@ -121,6 +121,16 @@
       "path": "docs/SERVICE_GAP_MATRIX_RU.md",
       "status": "CURRENT",
       "role": "Unified 35-service gap matrix, bounded proof freshness and ordered local work packages"
+    },
+    {
+      "path": "docs/P0_SERVICES_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "P0 producer comparison fix and current branches of three services"
+    },
+    {
+      "path": "config/service_p0_contracts_20261106.json",
+      "status": "CURRENT",
+      "role": "Bounded runtime form/branch override for technical_seo, keyword_recommendations and fix_verification; not full acceptance"
     }
   ]
 }

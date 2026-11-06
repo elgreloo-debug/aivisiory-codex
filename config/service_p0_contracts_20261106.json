@@ -1,0 +1,683 @@
+{
+  "version": 1,
+  "state": "BOUNDED_RUNTIME_PROFILE_NOT_FULL_SERVICE_ACCEPTANCE",
+  "limits": {
+    "request_bytes": 1048576,
+    "saved_report_bytes": 524288
+  },
+  "transport_note": "_input_origin is reserved supplied-origin metadata. Saved URL context and report ACL are resolved by Store. Executor may receive a preloaded trusted baseline without report_id. Legacy URL/topic may use the selected saved URL context when url is omitted.",
+  "services": {
+    "technical_seo": {
+      "method_version": "technical-seo-20261106-p0",
+      "branches": [
+        {
+          "properties": {
+            "html": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            },
+            "http_evidence": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 599
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                  "format": "date-time"
+                },
+                "headers": {
+                  "type": "object",
+                  "properties": {
+                    "x-robots-tag": {
+                      "type": [
+                        "string",
+                        "array"
+                      ]
+                    },
+                    "location": {
+                      "type": [
+                        "string",
+                        "array"
+                      ]
+                    },
+                    "content-type": {
+                      "type": [
+                        "string",
+                        "array"
+                      ]
+                    },
+                    "cache-control": {
+                      "type": [
+                        "string",
+                        "array"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "ttfb_ms": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600000
+                },
+                "response_ms": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600000
+                }
+              },
+              "required": [
+                "status",
+                "observed_at"
+              ],
+              "additionalProperties": true,
+              "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+            },
+            "crawl_evidence": {
+              "type": "object",
+              "properties": {
+                "robots": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 599
+                    },
+                    "observed_at": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                      "format": "date-time"
+                    },
+                    "body": {
+                      "type": "string",
+                      "maxLength": 524288
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "maxLength": 2048
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "observed_at"
+                  ],
+                  "additionalProperties": true,
+                  "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                },
+                "sitemap": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 599
+                    },
+                    "observed_at": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                      "format": "date-time"
+                    },
+                    "body": {
+                      "type": "string",
+                      "maxLength": 1048576
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "maxLength": 2048
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "observed_at"
+                  ],
+                  "additionalProperties": true,
+                  "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                },
+                "redirects": {
+                  "type": "object",
+                  "properties": {
+                    "observed_at": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                      "format": "date-time"
+                    },
+                    "hops": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "maxLength": 2048
+                          },
+                          "status": {
+                            "type": "integer",
+                            "minimum": 100,
+                            "maximum": 599
+                          },
+                          "location": {
+                            "type": "string",
+                            "maxLength": 2048
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "status"
+                        ],
+                        "additionalProperties": true,
+                        "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                      },
+                      "maxItems": 6
+                    }
+                  },
+                  "required": [
+                    "observed_at",
+                    "hops"
+                  ],
+                  "additionalProperties": true,
+                  "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                }
+              },
+              "additionalProperties": true,
+              "size_limit_bytes": 524288
+            }
+          },
+          "required": [
+            "html"
+          ],
+          "url_source": "data.url or selected project URL context",
+          "type": "object",
+          "additionalProperties": true,
+          "additionalPropertiesNote": "Legacy HTML validators may ignore unknown auxiliary fields. Known alternate branch keys are rejected.",
+          "branch_label": {
+            "en": "Supplied HTML",
+            "ru": "Предоставленный HTML",
+            "uk": "Наданий HTML"
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "url_inventory": {
+              "type": "object",
+              "properties": {
+                "root": {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 2048
+                },
+                "observed_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+                },
+                "inventory_complete": {
+                  "type": "boolean"
+                },
+                "records": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 5000
+                }
+              },
+              "required": [
+                "root",
+                "observed_at",
+                "inventory_complete",
+                "records"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "url_inventory"
+          ],
+          "additionalProperties": false,
+          "branch_label": {
+            "en": "Supplied URL inventory",
+            "ru": "Предоставленный список URL",
+            "uk": "Наданий список URL"
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "site_graph": {
+              "type": "object",
+              "properties": {
+                "root": {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 2048
+                },
+                "observed_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+                },
+                "inventory_complete": {
+                  "type": "boolean"
+                },
+                "pages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      },
+                      "content_sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "required": [
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 5000
+                },
+                "edges": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      },
+                      "to": {
+                        "type": "string",
+                        "format": "uri",
+                        "maxLength": 2048
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "to"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 50000
+                }
+              },
+              "required": [
+                "root",
+                "observed_at",
+                "inventory_complete",
+                "pages",
+                "edges"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "site_graph"
+          ],
+          "additionalProperties": false,
+          "branch_label": {
+            "en": "Supplied site graph",
+            "ru": "Предоставленный граф сайта",
+            "uk": "Наданий граф сайту"
+          }
+        }
+      ]
+    },
+    "keyword_recommendations": {
+      "method_version": "kw-recommendations-20261106-p0",
+      "branches": [
+        {
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            },
+            "topic": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "required": [
+            "url",
+            "topic"
+          ],
+          "type": "object",
+          "additionalProperties": false,
+          "additionalPropertiesNote": "Current request validation does not reject all unknown keys; documented properties describe consumed fields, not a strict allowlist.",
+          "branch_label": {
+            "en": "URL/topic review workflow",
+            "ru": "Проверка URL/темы",
+            "uk": "Перевірка URL/теми"
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date"
+            },
+            "end": {
+              "type": "string",
+              "format": "date"
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 300,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "keyword": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "minLength": 1
+                  },
+                  "volume": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "difficulty": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "intent": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "unknown",
+                      "informational",
+                      "commercial",
+                      "transactional",
+                      "navigational",
+                      "local",
+                      null
+                    ]
+                  },
+                  "target_url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "uri",
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "keyword"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "_source_context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "rows"
+          ],
+          "additionalProperties": false,
+          "branch_label": {
+            "en": "Supplied keyword observations",
+            "ru": "Предоставленные keyword-наблюдения",
+            "uk": "Надані keyword-спостереження"
+          }
+        }
+      ]
+    },
+    "fix_verification": {
+      "method_version": "fix-verification-20261106",
+      "branches": [
+        {
+          "properties": {
+            "html": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            },
+            "report_id": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "http_evidence": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 599
+                },
+                "observed_at": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                  "format": "date-time"
+                },
+                "headers": {
+                  "type": "object",
+                  "properties": {
+                    "x-robots-tag": {
+                      "type": [
+                        "string",
+                        "array"
+                      ]
+                    },
+                    "location": {
+                      "type": [
+                        "string",
+                        "array"
+                      ]
+                    },
+                    "content-type": {
+                      "type": [
+                        "string",
+                        "array"
+                      ]
+                    },
+                    "cache-control": {
+                      "type": [
+                        "string",
+                        "array"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "ttfb_ms": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600000
+                },
+                "response_ms": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 3600000
+                }
+              },
+              "required": [
+                "status",
+                "observed_at"
+              ],
+              "additionalProperties": true,
+              "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+            },
+            "crawl_evidence": {
+              "type": "object",
+              "properties": {
+                "robots": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 599
+                    },
+                    "observed_at": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                      "format": "date-time"
+                    },
+                    "body": {
+                      "type": "string",
+                      "maxLength": 524288
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "maxLength": 2048
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "observed_at"
+                  ],
+                  "additionalProperties": true,
+                  "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                },
+                "sitemap": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 599
+                    },
+                    "observed_at": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                      "format": "date-time"
+                    },
+                    "body": {
+                      "type": "string",
+                      "maxLength": 1048576
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "maxLength": 2048
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "observed_at"
+                  ],
+                  "additionalProperties": true,
+                  "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                },
+                "redirects": {
+                  "type": "object",
+                  "properties": {
+                    "observed_at": {
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+                      "format": "date-time"
+                    },
+                    "hops": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "format": "uri",
+                            "maxLength": 2048
+                          },
+                          "status": {
+                            "type": "integer",
+                            "minimum": 100,
+                            "maximum": 599
+                          },
+                          "location": {
+                            "type": "string",
+                            "maxLength": 2048
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "status"
+                        ],
+                        "additionalProperties": true,
+                        "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                      },
+                      "maxItems": 6
+                    }
+                  },
+                  "required": [
+                    "observed_at",
+                    "hops"
+                  ],
+                  "additionalProperties": true,
+                  "additionalPropertiesNote": "Current PHP row validators accept unknown keys; consumers may ignore them. This is not an allowlist or exact rejection contract."
+                }
+              },
+              "additionalProperties": true,
+              "size_limit_bytes": 524288
+            },
+            "brand_reference": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "html",
+            "report_id"
+          ],
+          "url_source": "data.url or selected project URL context",
+          "type": "object",
+          "additionalProperties": true,
+          "additionalPropertiesNote": "Current request validation does not reject all unknown keys; documented properties describe consumed fields, not a strict allowlist.",
+          "branch_label": {
+            "en": "Current HTML with saved baseline",
+            "ru": "Новый HTML и сохранённый baseline",
+            "uk": "Новий HTML та збережений baseline"
+          }
+        }
+      ]
+    }
+  }
+}

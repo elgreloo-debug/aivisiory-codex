@@ -1,0 +1,6 @@
+{
+    "status": "PASS",
+    "assertions": 54,
+    "pdfs": 9,
+    "scope": "P0 fix and both keyword branches, EN\/RU\/UK, real Unicode PDF and immutable reanalysis. Not PDF-UA\/full visual certification."
+}
