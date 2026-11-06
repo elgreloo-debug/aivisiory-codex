@@ -1,0 +1,23 @@
+{
+  "earlier_attempts": [
+    {
+      "proof": "browser/report.json",
+      "reason": "Docker published loopback not reachable from executor; replaced with fixed-target stdio bridge."
+    },
+    {
+      "proof": "browser-r2/million.json",
+      "result": "Million upload PASS; subsequent UI erase timed out at former 20s, fixture cleanup then deadlocked with still-running DELETE. Explicit own-fixture cleanup later PASS."
+    },
+    {
+      "proof": "browser-final-driver.log",
+      "reason": "Stale runner held fixed bridge port; stopped exact own process and changed bridge to OS-assigned ephemeral port."
+    },
+    {
+      "proof": "php-targets.json",
+      "reason": "One cross-format replay expectation incorrect: CSV position float and JSON integer intentionally hash differently. Changed expectation to protected conflict; http-final.json PASS."
+    }
+  ],
+  "final_browser": "browser-r4/report.json",
+  "million_not_repeated": true,
+  "million_runtime_snapshot": "million-runtime-uploader.js"
+}

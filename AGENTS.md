@@ -48,13 +48,15 @@
 
 ## Актуальный рабочий контекст
 
-Последний этап: восемь локальных задач, docs/EIGHT_TASKS_2026_11_06_RU.md и verification/eight-tasks-2026-11-06/receipt.json. Строгий operations preflight, backup alerts, restore drill, локализованный viewer и две выбранные формы. Текущая очередь — docs/EXECUTION_QUEUE_RU.md. Исторические числа ниже относятся к прежним этапам; общая приёмка остаётся 0/35 и 0/349.
+Последний этап: браузерный upload CSV/NDJSON, docs/BROWSER_UPLOAD_2026_11_06_RU.md; verification/browser-upload-2026-11-06/receipt.json. 45 финальных малых browser checks, один реальный миллионный NDJSON прогон 93,1с; общие 35/349 показатели не повышены. Старые receipt привязаны к прежним снимкам исходников.
+
+Предыдущий этап: восемь локальных задач, docs/EIGHT_TASKS_2026_11_06_RU.md и verification/eight-tasks-2026-11-06/receipt.json. Строгий operations preflight, backup alerts, restore drill, локализованный viewer и две выбранные формы. Текущая очередь — docs/EXECUTION_QUEUE_RU.md. Исторические числа ниже относятся к прежним этапам; общая приёмка остаётся 0/35 и 0/349.
 
 Продолжение6 ноября2026 — потоковый backup: `docs/STREAM_BACKUP_CONTRACT_2026_11_06_RU.md`. Новый aivisiory-stream-v1 (sodium secretstream), без plaintext spool; legacy AIV516/64MiB не изменён. Архив338115826байт восстановлен в свежую изолированную схему:78таблиц,1000000fixture-строк +167остальных, полная проверка данных/FK,≈70с, peakPHP≈16MiB. Codec/tamper/framing и rotation — PASS; общая регрессия472/472 PASS. Ограничения:1GiB archive/4MiB record/512tables/10Mrows; только InnoDB, без views/routines/triggers/events и concurrent DDL. Proofs `verification/stream-backup-2026-11-06/`, `verification/stream-backup-regression-2026-11-06/`.
 
 Реальное локальное расписание переключено на stream-v1 с отдельным приватным ключом. Ключ/архив legacy сохранены; подтверждён actual scheduled authenticated backup77tables/167rows. Rotation не удаляет corrupt/unknown/other-key archives; requires_attention сохраняется. Тестовые данные/restore-схемы/338MB archive удалены только после сверки. Scheduler/MySQL остаются активными; source schema48migrations/77tables. Offsite, ключи вне среды, PITR/failover, productionRPO/RTO и archive legal-hold policy остаются открытыми.
 
-Реестр `verification/acceptance-control-2026-11-06-r17/`:140bounded/209unproven, полная приёмка0/35 и0/349. Миллионный импорт и8скалярных факторов прошлого этапа не повторялись: их алгоритмы/тесты неизменны, hashes проверены; текущие factor root-tests прошли в472. Браузерный upload/resume1M, canonical/native1MJSON, остальной UI/PDF/a11y/полные35/349 матрицы и fault/load всё ещё открыты. Внешние API/live/production выключены. Экономия: один обоснованный full regression после криптографии; целевые проверки, краткие сводки, без отдельных повторных PDF/browser/1Mimport/ZIP/build.
+Реестр `verification/acceptance-control-2026-11-06-r17/`:140bounded/209unproven, полная приёмка0/35 и0/349. Миллионный импорт и8скалярных факторов прошлого этапа не повторялись: их алгоритмы/тесты неизменны, hashes проверены; текущие factor root-tests прошли в472. Открыт canonical/native1MJSON; browser CSV/NDJSON upload принят последующим этапом. остальной UI/PDF/a11y/полные35/349 матрицы и fault/load всё ещё открыты. Внешние API/live/production выключены. Экономия: один обоснованный full regression после криптографии; целевые проверки, краткие сводки, без отдельных повторных PDF/browser/1Mimport/ZIP/build.
 
 ## Диск и воспроизводимость окружения
 

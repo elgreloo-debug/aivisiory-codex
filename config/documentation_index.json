@@ -101,6 +101,11 @@
       "path": "docs/EIGHT_TASKS_2026_11_06_RU.md",
       "status": "CURRENT",
       "role": "Current local task instructions and evidence"
+    },
+    {
+      "path": "docs/BROWSER_UPLOAD_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "Streaming browser CSV/NDJSON upload, resume and bounded acceptance"
     }
   ]
 }

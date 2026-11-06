@@ -25,6 +25,12 @@ try{
  $rows=[['date'=>'2026-10-20','query'=>'audit','url'=>'https://example.org/a','clicks'=>3,'impressions'=>10,'position'=>5]];
  [$code,$s]=lhRequest($base,$owner,'POST',$common+['action'=>'append','sequence'=>0,'rows'=>$rows]);lh($code===200&&$s['rows']===1,'HTTP append');
  [$code,$s]=lhRequest($base,$owner,'POST',$common+['action'=>'append','sequence'=>0,'rows'=>$rows]);lh($code===200&&$s['replayed'],'HTTP idempotent replay');
+ $csv="date,query,url,clicks,impressions,position\n2026-10-20,audit,https://example.org/a,3,10,5\n";
+ [$code,$s]=lhRequest($base,$owner,'POST',$common+['action'=>'append','sequence'=>0,'csv'=>$csv]);lh($code===409,'CSV float versus JSON integer representation cannot change committed chunk');
+ [$code]=lhRequest($base,$owner,'POST',$common+['action'=>'append','sequence'=>1,'csv'=>$csv,'rows'=>$rows]);lh($code===422,'ambiguous CSV and rows rejected');
+ [$code]=lhRequest($base,$owner,'POST',$common+['action'=>'append','sequence'=>1,'csv'=>"date,password\n2026-10-20,PRIVATE_SENTINEL\n"]);lh($code===422,'unknown CSV fields rejected');
+ [$code,$s]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$id,'action'=>'status']);lh($code===200&&$s['rows']===1&&$s['next_sequence']===1,'invalid CSV preserves rows and sequence');
+ [$code]=lhRequest($base,$other,'POST',['project_id'=>$p,'csrf'=>$otherCsrf??'','id'=>$id,'action'=>'append','sequence'=>1,'csv'=>$csv]);lh(in_array($code,[403,404],true),'CSV append enforces identity or CSRF');
  [$code]=lhRequest($base,$owner,'POST',$common+['action'=>'finish','rows'=>2,'chunks'=>1,'source_sha256'=>str_repeat('a',64)]);lh($code===409,'mismatched completion denied');
  [$code]=lhRequest($base,$owner,'POST',$common+['action'=>'finish','rows'=>1,'chunks'=>1,'source_sha256'=>str_repeat('a',64)]);lh($code===200,'HTTP completion');
  [$code,$s]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$id,'action'=>'summary']);lh($code===200&&$s['metrics']['clicks']===3&&!$s['independently_verified'],'HTTP exact summary and scope');

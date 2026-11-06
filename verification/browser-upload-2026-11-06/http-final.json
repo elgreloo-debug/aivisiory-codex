@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "output": "{\"status\":\"PASS\",\"assertions\":31,\"scope\":\"Real local PHP HTTP, persisted sessions, CSRF, project\\/owner access, retained rows\\/groups\\/factors and confirmed erase; no external calls.\"}\n",
+  "error": ""
+}

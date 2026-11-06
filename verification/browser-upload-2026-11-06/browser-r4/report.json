@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "missing file focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "upload keyboard navigation en",
+      "status": "PASS"
+    },
+    {
+      "name": "upload labels en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost response localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "server retained first 500 en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong file refused en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong file error focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "resumed exact CSV totals en",
+      "status": "PASS"
+    },
+    {
+      "name": "fingerprint matches independent oracle en",
+      "status": "PASS"
+    },
+    {
+      "name": "resume manifest removed en",
+      "status": "PASS"
+    },
+    {
+      "name": "progress complete en",
+      "status": "PASS"
+    },
+    {
+      "name": "axe upload en",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile containment en",
+      "status": "PASS"
+    },
+    {
+      "name": "missing file focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "upload keyboard navigation ru",
+      "status": "PASS"
+    },
+    {
+      "name": "upload labels ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost response localized ru",
+      "status": "PASS"
+    },
+    {
+      "name": "server retained first 500 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong file refused ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong file error focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "resumed exact CSV totals ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fingerprint matches independent oracle ru",
+      "status": "PASS"
+    },
+    {
+      "name": "resume manifest removed ru",
+      "status": "PASS"
+    },
+    {
+      "name": "progress complete ru",
+      "status": "PASS"
+    },
+    {
+      "name": "axe upload ru",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile containment ru",
+      "status": "PASS"
+    },
+    {
+      "name": "missing file focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "upload keyboard navigation uk",
+      "status": "PASS"
+    },
+    {
+      "name": "upload labels uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost response localized uk",
+      "status": "PASS"
+    },
+    {
+      "name": "server retained first 500 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong file refused uk",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong file error focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "resumed exact CSV totals uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fingerprint matches independent oracle uk",
+      "status": "PASS"
+    },
+    {
+      "name": "resume manifest removed uk",
+      "status": "PASS"
+    },
+    {
+      "name": "progress complete uk",
+      "status": "PASS"
+    },
+    {
+      "name": "axe upload uk",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile containment uk",
+      "status": "PASS"
+    },
+    {
+      "name": "pause retains acknowledged rows",
+      "status": "PASS"
+    },
+    {
+      "name": "discard requires confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel persisted and cascaded",
+      "status": "PASS"
+    },
+    {
+      "name": "GA4 exact signed money and attribution",
+      "status": "PASS"
+    },
+    {
+      "name": "GA4 factor evidence all rows",
+      "status": "PASS"
+    },
+    {
+      "name": "delete tolerates response beyond former 20-second deadline",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 28.475,
+  "own_fixtures_cleaned": true
+}

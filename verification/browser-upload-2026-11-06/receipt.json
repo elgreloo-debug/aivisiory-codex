@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "scope": "Browser CSV/NDJSON upload, progress, immutable-file resume, confirmed cancellation, EN/RU/UA and targeted accessibility.",
+  "gates": {
+    "reader_assertions": 26,
+    "http_assertions": 31,
+    "final_browser_checks": 45,
+    "axe_violations": 0,
+    "million_rows": 1000000,
+    "million_chunks": 2000,
+    "million_seconds": 93.1,
+    "static": "PASS"
+  },
+  "million_scope": "Real NDJSON browser upload and independent SHA/metrics/factor expectations. Initial million UI delete timed out; fixture later cleaned. Final deadline fix tested on small delayed response; million not rerun.",
+  "earlier_failures": "diagnostics.json; retained, not overwritten",
+  "source_calculation_core_unchanged": true,
+  "general_acceptance": {
+    "bounded_factors": 140,
+    "unproven_factors": 209,
+    "full_services": 0,
+    "full_factors": 0
+  },
+  "next_group_selected": [
+    "A35",
+    "A31"
+  ],
+  "next_group_status": "NOT_PROVEN; selection only, not implementation",
+  "external_apis_used": false,
+  "own_http_runner_removed": true,
+  "additional_cleanup": [
+    {
+      "path": "/tmp/final-upload-runtime-permissions.json",
+      "bytes": 165,
+      "reason": "Own reproducible permission log"
+    }
+  ],
+  "sha256": {
+    "AGENTS.md": "c4d0b4b4ec38d0e9fd087a8be0be956f70616bbad8be9864667fd11bb0e574d6",
+    "config/documentation_index.json": "2968a04b3730bc868f4b1b4ce17856fc9804fc4196c2a09fa93d3e66c1fabdb2",
+    "config/large_dataset_text_20261106.json": "fc2885851e0c29b40b775c8b38ba5374cd7bac21d994a551d7b4334425d1e6fa",
+    "docs/BROWSER_UPLOAD_2026_11_06_RU.md": "4409743c493dc8b21e654eacc63fdf28dbafadc04b8a88855b0c28f40dd5b285",
+    "docs/CURRENT_STATUS_RU.md": "f2d7ded5c62b88ca66fc22d551a2ec264c0432684ad7bd845d43998caac19a92",
+    "docs/EXECUTION_QUEUE_RU.md": "d8dfadf04f2c87336fe0c39d3e28b76a233eb6c3ab89b672398a3408bd740ff5",
+    "docs/LARGE_DATASET_CONTRACT_2026_11_06_RU.md": "c952c8c5d5bee40143c35df04882a80bb1d68355cf37f7c4295e262aee0f1546",
+    "public/api/large_datasets.php": "54d7ae83d117ee3d486397687570e63f5391aa806c6dad771996dbac462240fc",
+    "public/assets/js/large-datasets.js": "dc89bdd7b40f890df121a5b0184d211cbd37d1312fbe36dbae09b1b90ff0936e",
+    "public/assets/js/large-upload-reader.js": "2393cb11b9c5f1e422fe564197dfa9c49d8b8b0d6346263979e2097ba71da402",
+    "public/assets/js/large-upload.js": "40e447529407ea27eb2a759c47188a253dc5c162d4cb2383df6e99ef19f02906",
+    "public/large_datasets.php": "fcb576adafe9c476dfe1cbf2cdca1c93f2f5cc06ea547bbfe648c8b7645c1d95",
+    "scripts/check_current_interface.py": "c47ed65bd74b087f63b495f84a238a3e6823f5e533cb74362b39a6f0e89817b1",
+    "tests/browser_large_upload_20261106.cjs": "c33bf7ac40b790d9e2f0a95eb252d0a665384e9bf9be8dc7b9de392a5c940f6d",
+    "tests/integration/large_dataset_http_20261106.php": "91916cc96f5e2e62ba869025dc05c0c6434d200ee2a902fb0869d583fb9898be",
+    "tests/large_upload_reader_20261106.cjs": "2e9c710b2ac73b3a9169f36c85c75f435033602c66d3a839df0f846395103f2f",
+    "tests/support/BrowserUploadFixture.php": "66739873165d46990ac151af8637b46930cd721e6eefa1910723d8ea6b399da6",
+    "tests/support/http_stdio_bridge_20261106.py": "1f4631b08c276fe72cf5370a48a55bc5b786cf53b6dbeb979635e39904c4da7f",
+    "verification/browser-upload-2026-11-06/browser-driver.log": "4cb9dbbbbb8b8453235475dc8aefe561d3c9f2e8ff6be543862e775c5ec76884",
+    "verification/browser-upload-2026-11-06/browser-final-driver.log": "768e1ed48265d94f3965741c36de8b5c7b67ea0e7bdb4252164df40441eaae45",
+    "verification/browser-upload-2026-11-06/browser-r2-driver.log": "62d7a89659490fe2d5fd12c5352cd89b25436ada7986fef580c2ed3e7da34772",
+    "verification/browser-upload-2026-11-06/browser-r2/million.json": "a09619b02d474db7c42a59342d581ec82483b3d05b6ee35abac2bd46602ae5c5",
+    "verification/browser-upload-2026-11-06/browser-r2/upload-en.png": "90cdf7c13a4f88876a50466a6f19fd32f1f4cb060de761d0f4309ac663b61979",
+    "verification/browser-upload-2026-11-06/browser-r2/upload-ru.png": "42040680f869858d87939e0687cf09ee2c542cb4994c102236a6f9ebaf02fdfc",
+    "verification/browser-upload-2026-11-06/browser-r2/upload-uk.png": "2ef1d660bcdce9e962c672be3d7477a6ba5b54fbc024b6a7ea24121e4209e4c7",
+    "verification/browser-upload-2026-11-06/browser-r4-driver.log": "e0d15e61e6df5ffd950d2a40509685f4114e96b79a31bcdb9641fa697399a9a0",
+    "verification/browser-upload-2026-11-06/browser-r4/report.json": "f0c9cbe4a32276f186856593ffa0ffdbcda4722716af65c60585e165fee589fc",
+    "verification/browser-upload-2026-11-06/browser-r4/upload-en.png": "90cdf7c13a4f88876a50466a6f19fd32f1f4cb060de761d0f4309ac663b61979",
+    "verification/browser-upload-2026-11-06/browser-r4/upload-ru.png": "42040680f869858d87939e0687cf09ee2c542cb4994c102236a6f9ebaf02fdfc",
+    "verification/browser-upload-2026-11-06/browser-r4/upload-uk.png": "2ef1d660bcdce9e962c672be3d7477a6ba5b54fbc024b6a7ea24121e4209e4c7",
+    "verification/browser-upload-2026-11-06/browser/report.json": "de50f479c6efc59271456c27d091aad28b5acf8a94c056122fd6e845bc3a57aa",
+    "verification/browser-upload-2026-11-06/cleanup.json": "38240986aae620018dedc61b8885d216f8524e8e3598d1da8cd48c440d991c01",
+    "verification/browser-upload-2026-11-06/diagnostics.json": "a2b367d687674f32281ef2bcae06394bd3fa67898cb5189c3dc91e45efa85434",
+    "verification/browser-upload-2026-11-06/http-final.json": "e6ada778861c763583c26754ab56226084de9cf402624105d03a19f0cc72069d",
+    "verification/browser-upload-2026-11-06/lint.json": "b74a2e5873d4451b5a346914cec0db91231a9fa39f5eef52d1939698c699d4fa",
+    "verification/browser-upload-2026-11-06/million-runtime-uploader.js": "184bf81e39370cb6baff171c5bee1ec70e424283f117e58a66f345ac8560f3e7",
+    "verification/browser-upload-2026-11-06/php-targets.json": "572116c1b183a96ef2e813a1c7a97fbfe363ad7450c6ee839edb7da3718d2cf6",
+    "verification/browser-upload-2026-11-06/reader.json": "c7ff71fc156fec41b1ecf589b3a450f8e7eb9b823f61d8a30eac961c1c120f34",
+    "verification/browser-upload-2026-11-06/source-manifest.json": "4f6d5c964c28549377c95fe075e655c98e5a309a3c6785c241d7c1fe651e6a56",
+    "verification/browser-upload-2026-11-06/final-static.json": "a52d87070ffb12ed2384ca2d8f60fd847d125f3d81cd4925ca5a484aad3f312d"
+  }
+}

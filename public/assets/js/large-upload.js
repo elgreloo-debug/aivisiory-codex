@@ -1,0 +1,43 @@
+'use strict';
+(()=>{
+ const c=JSON.parse(document.getElementById('large-dataset-config').textContent),t=c.upload,by=id=>document.getElementById(id),R=globalThis.LargeUploadReader;
+ const slot=`aivisiory:large-upload:v1:${c.tenant_id}:${c.user_id}:${c.project_id}`;let busy=false,stopped=false,pending=null;
+ class UploadError extends Error {constructor(message,field){super(message);this.field=field;}}
+ try{const saved=JSON.parse(localStorage.getItem(slot)||'null');if(saved&&saved.version===1&&/^[a-f0-9]{32}$/.test(saved.key)&&/^[a-f0-9]{64}$/.test(saved.hash))pending=saved;}catch{by('upload-storage').textContent=t.storage;}
+ function save(){try{if(pending)localStorage.setItem(slot,JSON.stringify(pending));else localStorage.removeItem(slot);}catch{by('upload-storage').textContent=t.storage;}}
+ function message(text){by('upload-status').textContent=text;}
+ function clear(){by('upload-error').textContent='';for(const id of ['upload-file','upload-start','upload-end','upload-currency','upload-confirm']){by(id).removeAttribute('aria-invalid');by(id).removeAttribute('aria-describedby');}by('upload-file').setAttribute('aria-describedby','upload-help');}
+ function error(e){message('');by('upload-error').textContent=e instanceof UploadError?e.message:(t[e.message]||c.fallback);const field=by(e.field||'upload-error');if(e.field){field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby','upload-error');}field.focus();}
+ function working(value){busy=value;by('upload-controls').disabled=value;by('upload-pause').disabled=!value;by('upload-discard').disabled=value;by('dataset-controls').disabled=value;by('delete-controls').disabled=value;by('dataset-upload').setAttribute('aria-busy',String(value));}
+ async function api(action,extra={},post=true){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),action==='erase'?180000:20000);try{const data={project_id:c.project_id,lang:c.lang,action,...extra};const response=await fetch('/aivisiory/api/large-datasets'+(post?'':'?'+new URLSearchParams(data)),post?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,csrf:c.csrf}),signal:controller.signal}:{signal:controller.signal});const body=await response.json();if(!response.ok)throw new UploadError(typeof body.message==='string'?body.message:c.fallback);return body;}catch(e){if(e instanceof UploadError)throw e;throw new UploadError(navigator.onLine?c.fallback:c.text.offline);}finally{clearTimeout(timer);}}
+ const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+ async function refresh(){const result=await api('list',{},false);c.items=result.items;window.dispatchEvent(new CustomEvent('large-datasets-changed',{detail:result.items}));}
+ const same=(a,b)=>a.service===b.service&&JSON.stringify(a.metadata)===JSON.stringify(b.metadata)&&a.hash===b.hash;
+ by('dataset-upload').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;clear();const file=by('upload-file').files[0];if(!file){error(new UploadError(t.choose_file,'upload-file'));return;}
+  const service=by('upload-service').value,metadata={start:by('upload-start').value,end:by('upload-end').value};if(!by('upload-start').validity.valid||!metadata.start){error(new UploadError(t.settings,'upload-start'));return;}if(!by('upload-end').validity.valid||!metadata.end||metadata.end<metadata.start){error(new UploadError(t.settings,'upload-end'));return;}if(service==='ga4'){metadata.currency=by('upload-currency').value;if(!/^[A-Z]{3}$/.test(metadata.currency)){error(new UploadError(t.settings,'upload-currency'));return;}}
+  stopped=false;working(true);by('upload-confirm').checked=false;
+  try{
+   let percent=-1;message(t.scan);by('upload-progress').value=0;const info=await R.inspect(file,()=>stopped,value=>{const next=Math.floor(value*100);if(next!==percent){percent=next;by('upload-progress').value=next;}});if(stopped)throw Error('paused');
+   if(pending?.id){await refresh();if(!c.items.some(item=>item.id===pending.id)){pending=null;save();}}
+   const candidate={version:1,key:random(),hash:info.hash,service,metadata};if(pending&&!same(pending,candidate))throw new UploadError(t.mismatch,'upload-file');
+   if(!pending){const open=c.items.find(item=>item.state==='OPEN');if(open){const state=await api('status',{id:open.id},false);if(state.source_sha256!==info.hash||open.service!==service||open.period.start!==metadata.start||open.period.end!==metadata.end||(open.currency||null)!==(metadata.currency||null))throw new UploadError(t.mismatch,'upload-file');candidate.id=open.id;}pending=candidate;save();}
+   const state=pending.id?await api('status',{id:pending.id},false):await api('create',{service,metadata,source_sha256:info.hash,request_key:pending.key});pending.id=state.id;save();if(state.source_sha256!==info.hash)throw new UploadError(t.mismatch,'upload-file');
+   if(state.state!=='COMPLETED'){
+    let sequence=0,count=0;by('upload-progress').value=0;
+    for await(const chunk of R.chunks(file,()=>stopped)){if(stopped)throw Error('paused');const ack=await api('append',{id:pending.id,sequence,...chunk.payload});sequence++;count+=chunk.rows;by('upload-progress').value=count/info.rows*100;message(`${t.sending}: ${Math.max(count,ack.rows)} / ${info.rows}`);if(stopped)throw Error('paused');}
+    await api('finish',{id:pending.id,rows:info.rows,chunks:info.chunks,source_sha256:info.hash});
+   }
+   pending=null;save();by('upload-progress').value=100;message(t.done);await refresh();
+  }catch(err){working(false);if(err.message==='paused'){message(t.paused);}else error(err);}finally{working(false);}
+ });
+ by('upload-pause').addEventListener('click',()=>{stopped=true;by('upload-pause').disabled=true;});
+ by('upload-discard-form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;clear();if(!by('upload-confirm').checked){error(new UploadError(t.cancel_needed,'upload-confirm'));return;}working(true);try{
+  // Reconcile a lost create response without creating data just to discard it.
+  await refresh();let id=pending?.id;if(id&&!c.items.some(item=>item.id===id)){pending=null;id=null;save();}
+  if(pending&&!id){const open=c.items.find(item=>item.state==='OPEN');if(!open){pending=null;save();by('upload-confirm').checked=false;message(t.discarded);return;}const state=await api('status',{id:open.id},false);if(state.source_sha256!==pending.hash)throw new UploadError(t.mismatch);id=open.id;}
+  if(!id)id=c.items.find(item=>item.state==='OPEN')?.id;if(!id)throw new UploadError(t.no_pending);
+  const state=await api('status',{id},false);if(state.state!=='OPEN')throw new UploadError(t.no_pending);
+  await api('erase',{id,confirmation:'DELETE LARGE DATASET'});pending=null;save();by('upload-confirm').checked=false;by('upload-progress').value=0;await refresh();message(t.discarded);
+ }catch(err){error(err);}finally{working(false);}});
+ window.addEventListener('offline',()=>{if(busy)stopped=true;});if(pending)message(t.paused);
+})();

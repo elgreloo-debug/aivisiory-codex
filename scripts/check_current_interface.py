@@ -73,6 +73,7 @@ def has_secret(text):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True)
+    parser.add_argument('--receipt', default='verification/browser-upload-2026-11-06/receipt.json')
     args = parser.parse_args()
     output = Path(args.out).resolve()
     if not output.is_relative_to(ROOT / 'verification') or output.exists():
@@ -99,9 +100,10 @@ def main():
         raise AssertionError('Link negative control failed')
     assert has_secret('ghp_' + 'X' * 36) and not has_secret('AIVISIORY_DB_PASSWORD')
     results = {}
-    js = 'public/assets/js/large-datasets.js'
-    subprocess.run(['node', '--check', js], cwd=ROOT, check=True, capture_output=True)
-    results['javascript'] = {'status': 'PASS', 'files': [js]}
+    js = ['public/assets/js/large-datasets.js', 'public/assets/js/large-upload-reader.js', 'public/assets/js/large-upload.js']
+    for file in js:
+        subprocess.run(['node', '--check', file], cwd=ROOT, check=True, capture_output=True)
+    results['javascript'] = {'status': 'PASS', 'files': js}
     index = json.loads((ROOT / 'config/documentation_index.json').read_text())
     docs = [ROOT / row['path'] for row in index['documents'] if row['status'] == 'CURRENT' and row['path'].endswith('.md')]
     links = 0
@@ -114,7 +116,9 @@ def main():
                 links += 1
     results['documentation_links'] = {'status': 'PASS', 'documents': len(docs), 'local_links': links}
     results['translations'] = {'status': 'PASS', 'locales': ['en', 'ru', 'uk'], 'keys_per_locale': translation_check(original), 'ua_alias': 'uk; runtime acceptance reused from eight-tasks unit.json'}
-    receipt = ROOT / 'verification/eight-tasks-2026-11-06/receipt.json'
+    receipt = (ROOT / args.receipt).resolve()
+    if not receipt.is_relative_to(ROOT / 'verification'):
+        raise ValueError('Receipt must be in verification')
     pins = json.loads(receipt.read_text())['sha256']
     for name, expected in pins.items():
         file = (ROOT / name).resolve()

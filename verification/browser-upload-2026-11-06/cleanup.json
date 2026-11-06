@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "removed": [
+    {
+      "path": "/tmp/aivisiory-upload-qkiNKX",
+      "bytes": 0,
+      "reason": "Own browser-upload test scratch; durable proofs retained."
+    },
+    {
+      "path": "/tmp/aivisiory-upload-PkyZs4",
+      "bytes": 208567719,
+      "reason": "Own browser-upload test scratch; durable proofs retained."
+    },
+    {
+      "path": "/tmp/add_upload_text.py",
+      "bytes": 9339,
+      "reason": "Own browser-upload test scratch; durable proofs retained."
+    },
+    {
+      "path": "/tmp/upload-permissions-3.json",
+      "bytes": 165,
+      "reason": "Own browser-upload test scratch; durable proofs retained."
+    },
+    {
+      "path": "/tmp/upload-permissions-2.json",
+      "bytes": 165,
+      "reason": "Own browser-upload test scratch; durable proofs retained."
+    },
+    {
+      "path": "/tmp/upload-permissions.json",
+      "bytes": 336,
+      "reason": "Own browser-upload test scratch; durable proofs retained."
+    }
+  ],
+  "bytes_freed": 208577724,
+  "database_fixtures_cleaned": "Final browser report and explicit cleanup after interrupted million-delete request",
+  "preserved": [
+    "private keys",
+    "source database volume",
+    "legacy and stream backups",
+    "historical verification"
+  ]
+}

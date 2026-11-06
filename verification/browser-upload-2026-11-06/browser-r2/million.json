@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "rows": 1000000,
+  "chunks": 2000,
+  "bytes": 110788890,
+  "source_sha256": "ff94b52a5a071bc3d007e611d18f5a33334993e1de5f6623e22b4b569cb070d7",
+  "duration_seconds": 93.1,
+  "metrics": {
+    "clicks": 500000,
+    "impressions": 2000000,
+    "ctr": 0.25,
+    "position": 5.5
+  },
+  "scope": "Actual host Chromium → local PHP HTTP → MySQL, NDJSON million rows; exact independent totals and factors."
+}

@@ -1,0 +1,14 @@
+PHP Fatal error:  Uncaught PDOException: SQLSTATE[40001]: Serialization failure: 1213 Deadlock found when trying to get lock; try restarting transaction in /var/www/html/tests/support/LargeDatasetFixture.php:17
+Stack trace:
+#0 /var/www/html/tests/support/LargeDatasetFixture.php(17): PDOStatement->execute()
+#1 /var/www/html/tests/support/BrowserUploadFixture.php(13): LargeDatasetFixture->cleanup()
+#2 {main}
+  thrown in /var/www/html/tests/support/LargeDatasetFixture.php on line 17
+Command failed: docker --host=unix:///var/run/docker.sock exec aivisiory-upload-http-20261106 php tests/support/BrowserUploadFixture.php cleanup
+PHP Fatal error:  Uncaught PDOException: SQLSTATE[40001]: Serialization failure: 1213 Deadlock found when trying to get lock; try restarting transaction in /var/www/html/tests/support/LargeDatasetFixture.php:17
+Stack trace:
+#0 /var/www/html/tests/support/LargeDatasetFixture.php(17): PDOStatement->execute()
+#1 /var/www/html/tests/support/BrowserUploadFixture.php(13): LargeDatasetFixture->cleanup()
+#2 {main}
+  thrown in /var/www/html/tests/support/LargeDatasetFixture.php on line 17
+
