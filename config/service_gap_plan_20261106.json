@@ -1,0 +1,486 @@
+{
+  "version": 1,
+  "baseline": "verification/acceptance-control-2026-11-06-r20/ledger.json",
+  "services": {
+    "page_seo": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML; метаданные; HTML-факторы; A31/A35; supplied crawl",
+      "next_local_action": "Расширить независимые ожидания на все поддержанные группы факторов; проверить отсутствие и конфликт источников.",
+      "external_validation": "Реальная страница, HTTP/рендеринг и поведение поисковой системы вне HTML-снимка."
+    },
+    "technical_seo": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML; site_graph; url_inventory",
+      "next_local_action": "Согласовать три ветви, их лимиты, сохранение и несовместимость методик; не смешивать повторы ссылок с дублями страниц.",
+      "external_validation": "Реальный crawl/HTTP и полнота сайта; источник снимка должен быть подтверждён."
+    },
+    "metadata": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML: title/description",
+      "next_local_action": "Закрыть ветви пустых/повторных/Unicode метаданных, независимые рекомендации и переанализ.",
+      "external_validation": "Реальный HTML/рендеринг, если приёмка включает живую страницу."
+    },
+    "content": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML: структура и описательные content-сигналы",
+      "next_local_action": "Отделить счётчики от выводов о качестве; покрыть языки, скрытый текст, неоднозначный main и контрпримеры.",
+      "external_validation": "Независимая смысловая оценка качества; внешняя модель только при заявленной функции."
+    },
+    "geo_readiness": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML: локальные AI/answer hints",
+      "next_local_action": "Определить проверяемые HTML-признаки и ограничения; не выдавать наличие markup за видимость в AI.",
+      "external_validation": "Реальные AI/поисковые ответы для выводов о внешней видимости."
+    },
+    "schema": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML: JSON-LD, типы и свойства",
+      "next_local_action": "Закрыть поддержанные типы/свойства, вложенность, конфликтующие источники и optional-property контрпримеры.",
+      "external_validation": "Provider eligibility/rich results и реальный опубликованный markup."
+    },
+    "images": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML: изображения и атрибуты",
+      "next_local_action": "Проверить missing/empty/decorative alt, src/srcset, invalid URL; отделить декларации от загрузки ресурсов.",
+      "external_validation": "Реальная загрузка изображений, размеры и браузерное поведение."
+    },
+    "internal_links": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML: ссылки и anchor hints",
+      "next_local_action": "Проверить относительные URL, base, fragment, canonical origin и пустые/общие анкоры.",
+      "external_validation": "Обход целей и реальный граф сайта, если заявлена проверка доступности."
+    },
+    "indexability": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML + предоставленные robots/crawl наблюдения",
+      "next_local_action": "Зафиксировать UNKNOWN при недостающих HTTP/robots данных; проверить запреты, конфликты и повторный анализ.",
+      "external_validation": "Реальные robots/HTTP и при необходимости GSC; HTML не подтверждает индексацию."
+    },
+    "robots_sitemap": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML + предоставленные robots/sitemap/crawl captures",
+      "next_local_action": "Покрыть status/content-type, некорректные robots/sitemap и неполный охват; сохранять unavailable.",
+      "external_validation": "Реальные robots.txt/sitemap/HTTP и разрешённый crawl."
+    },
+    "fix_verification": {
+      "family": "html",
+      "runtime_branches_reviewed": "Новый HTML + сохранённый baseline",
+      "next_local_action": "Проверить версии baseline page_seo и current в metric_comparison; затем changed/unchanged/missing-evidence сценарии.",
+      "external_validation": "Свежие реальные источники только для проверки фактически опубликованного исправления."
+    },
+    "broken_links": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML + предоставленные link_responses",
+      "next_local_action": "Завершить матрицу target/status/time/repeated responses; неизвестная цель не должна становиться 404.",
+      "external_validation": "Реальные HTTP-проверки целей, retry/timeout и разрешение сети."
+    },
+    "mobile": {
+      "family": "html",
+      "runtime_branches_reviewed": "HTML hints; предоставленная геометрия viewport/content",
+      "next_local_action": "Покрыть обе ветви, неверные единицы и граничный overflow; отделить supplied geometry от browser rendering.",
+      "external_validation": "Реальная отрисовка Chromium/Firefox/Safari и устройства; продуктовый API для неё не обязателен."
+    },
+    "gsc": {
+      "family": "analytics",
+      "runtime_branches_reviewed": "Supplied/native GSC; CSV/JSON; retained datasets",
+      "next_local_action": "Довести native/canonical большие JSON, гранулярность query/page/device/country и ограничения качества.",
+      "external_validation": "GSC OAuth, scopes/ownership, реальные ресурсы, квоты и свежесть."
+    },
+    "gsc_queries": {
+      "family": "analytics",
+      "runtime_branches_reviewed": "Supplied query observations; GSC aggregates",
+      "next_local_action": "Проверить query identity, row loss, даты и агрегацию; не выводить спрос/позиции вне охвата.",
+      "external_validation": "GSC и подтверждённые реальные query/page разрезы."
+    },
+    "ga4": {
+      "family": "analytics",
+      "runtime_branches_reviewed": "Supplied/native GA4; CSV/JSON; retained datasets",
+      "next_local_action": "Закрыть валюты/часовые пояса, signed revenue, attribution precision и converted sessions vs events.",
+      "external_validation": "GA4 OAuth, ownership, реальные dimensions/metrics, квоты и свежесть."
+    },
+    "ctr_opportunities": {
+      "family": "analytics",
+      "runtime_branches_reviewed": "Предоставленные GSC-метрики и периоды",
+      "next_local_action": "Проверить пороги, объём выборки, интервалы и incomplete/sampled источники; не обещать рост трафика.",
+      "external_validation": "GSC для подтверждения реальных исходных наблюдений."
+    },
+    "ranking_opportunities": {
+      "family": "analytics",
+      "runtime_branches_reviewed": "Предоставленные GSC-метрики и периоды",
+      "next_local_action": "Покрыть диапазоны позиции, нулевые impressions, дубли/разрезы и запрет экстраполяции.",
+      "external_validation": "GSC/разрешённый SERP источник для реальных позиций."
+    },
+    "conversion_opportunities": {
+      "family": "analytics",
+      "runtime_branches_reviewed": "Согласованные GSC и GA4 aggregates",
+      "next_local_action": "Проверить периоды, scope, валюты и quality suppression; не подменять корреляцию причинностью.",
+      "external_validation": "GSC+GA4 с сопоставимыми реальными ресурсами и определениями метрик."
+    },
+    "keyword_recommendations": {
+      "family": "keywords",
+      "runtime_branches_reviewed": "Legacy URL/topic; предоставленные keyword rows",
+      "next_local_action": "Согласовать обе ветви с формой/контрактом, проверить tie-break, объём/единицы и независимые рекомендации.",
+      "external_validation": "Keyword/GSC/SERP источник; AI только для функций, заявленных как генерация."
+    },
+    "competitor_analysis": {
+      "family": "keywords",
+      "runtime_branches_reviewed": "Предоставленные страницы и keyword-наборы",
+      "next_local_action": "Покрыть нормализацию терминов, own/competitor scope, дубли и неполный набор конкурентов.",
+      "external_validation": "Разрешённые реальные competitor/SERP/keyword данные."
+    },
+    "content_gaps": {
+      "family": "keywords",
+      "runtime_branches_reviewed": "Предоставленные own/competitor keyword-наборы",
+      "next_local_action": "Проверить разность наборов, полноту, Unicode и контрпримеры; отсутствие термина не доказывает content opportunity.",
+      "external_validation": "Реальные конкурентные источники и смысловая проверка применимости."
+    },
+    "search_intent": {
+      "family": "intent",
+      "runtime_branches_reviewed": "HTML+query lexical overlap; импортированные model suggestions",
+      "next_local_action": "Принять обе ветви отдельно: lexical coverage не классификация intent; исключить доверие инструкциям из suggestions.",
+      "external_validation": "Реальный модельный/SERP источник, если функция заявлена как AI intent."
+    },
+    "rank_tracking": {
+      "family": "observations",
+      "runtime_branches_reviewed": "Предоставленный SERP snapshot",
+      "next_local_action": "Покрыть позиции/URL, ties, location/device/time, пустой snapshot и несовместимые сравнения.",
+      "external_validation": "SERP provider, реальные локации/устройства, свежесть и квоты."
+    },
+    "ai_page_analysis": {
+      "family": "observations",
+      "runtime_branches_reviewed": "Предоставленные provider/model suggestions",
+      "next_local_action": "Проверить provenance, невалидные/враждебные рекомендации, неизвестные оценки и отсутствие автоматического исполнения.",
+      "external_validation": "Реальная модель, параметры, стоимость, timeout и независимая оценка ответов."
+    },
+    "ai_mentions": {
+      "family": "observations",
+      "runtime_branches_reviewed": "Предоставленные AI responses и entity reference",
+      "next_local_action": "Завершить literal entity boundary, Unicode, нулевые/неполные ответы; не путать упоминание с endorsement.",
+      "external_validation": "Реальные AI providers, версия модели, fresh responses и стоимость."
+    },
+    "pagespeed": {
+      "family": "observations",
+      "runtime_branches_reviewed": "Предоставленные lab/field measurements",
+      "next_local_action": "Покрыть lab/field, отсутствующие percentiles, граничные CWV, единицы, freshness и scope.",
+      "external_validation": "PageSpeed/CrUX/Lighthouse или иной явно разрешённый измерительный источник."
+    },
+    "backlinks": {
+      "family": "observations",
+      "runtime_branches_reviewed": "Предоставленные backlink observations",
+      "next_local_action": "Проверить URL/domain identity, повторные наблюдения, rel/status/time и неполноту охвата.",
+      "external_validation": "Backlink provider, актуальность, лицензирование и квоты."
+    },
+    "decline_detection": {
+      "family": "series",
+      "runtime_branches_reviewed": "Предоставленные исторические ряды",
+      "next_local_action": "Закрыть пропуски, нулевую базу, порядок/дубли дат, неполные периоды и пороги падения.",
+      "external_validation": "Подтверждённые исходные временные ряды при реальной эксплуатации."
+    },
+    "growth_opportunities": {
+      "family": "series",
+      "runtime_branches_reviewed": "История + предоставленные keywords",
+      "next_local_action": "Проверить совместимость периодов и scope, tie-break приоритетов, incomplete данные и неизвестную стоимость.",
+      "external_validation": "Подтверждённые аналитические/keyword источники для бизнес-выводов."
+    },
+    "action_plan": {
+      "family": "series",
+      "runtime_branches_reviewed": "Предоставленные findings",
+      "next_local_action": "Проверить порядок/зависимости, unknown confidence/cost, повторные findings и отсутствие обещаний результата.",
+      "external_validation": "Внешний API не нужен для плана по supplied findings; реальные исходные findings принимаются отдельно."
+    },
+    "post_fix_impact": {
+      "family": "series",
+      "runtime_branches_reviewed": "Baseline/current GSC+GA4",
+      "next_local_action": "Проверить сопоставимость периодов, валют и охвата, нулевую базу; явно исключить причинный вывод.",
+      "external_validation": "Реальные сопоставимые GSC/GA4 данные после опубликованного изменения."
+    },
+    "history": {
+      "family": "stored",
+      "runtime_branches_reviewed": "Сохранённые отчёты; сравнение и фильтры",
+      "next_local_action": "Закрыть breakdown comparisons, версии, неполную историю, timezones/currencies и причины несопоставимости.",
+      "external_validation": "API не нужен для локального хранения/сравнения; свежесть первичных источников принимается отдельно."
+    },
+    "reports": {
+      "family": "stored",
+      "runtime_branches_reviewed": "Экспорт разрешённого сохранённого report_id",
+      "next_local_action": "Проверить архивы/удалённые отчёты, read-only export, ACL и все 35 содержимых EN/RU/UA.",
+      "external_validation": "Для локального экспорта API не нужен; экспорт не подтверждает исходные данные."
+    },
+    "monitoring": {
+      "family": "monitoring",
+      "runtime_branches_reviewed": "Предоставленные readings/rules; сохранённое schedule",
+      "next_local_action": "Проверить недостающие readings, дедуп, интервалы, потери worker, повторные tick и операторское восстановление.",
+      "external_validation": "SMTP/внешняя доставка, а также реальные источники readings при их подключении."
+    }
+  },
+  "packages": [
+    {
+      "id": "P0",
+      "title": "Контракты и версии до расширения тестов",
+      "services": [
+        "fix_verification",
+        "technical_seo",
+        "keyword_recommendations"
+      ],
+      "gates": [
+        "complete_specification",
+        "all_branch_oracles"
+      ],
+      "done": "Согласованы runtime/форма/контракт для найденных расхождений; независимые branch fixtures и контрпример сравнения методик прошли.",
+      "priority": 1
+    },
+    {
+      "id": "P1",
+      "title": "Общий протокол локальной приёмки",
+      "services": [
+        "page_seo",
+        "technical_seo",
+        "metadata",
+        "content",
+        "geo_readiness",
+        "schema",
+        "images",
+        "internal_links",
+        "indexability",
+        "robots_sitemap",
+        "fix_verification",
+        "broken_links",
+        "mobile",
+        "gsc",
+        "gsc_queries",
+        "ga4",
+        "ctr_opportunities",
+        "ranking_opportunities",
+        "conversion_opportunities",
+        "keyword_recommendations",
+        "competitor_analysis",
+        "content_gaps",
+        "search_intent",
+        "rank_tracking",
+        "ai_page_analysis",
+        "ai_mentions",
+        "pagespeed",
+        "backlinks",
+        "decline_detection",
+        "growth_opportunities",
+        "action_plan",
+        "post_fix_impact",
+        "history",
+        "reports",
+        "monitoring"
+      ],
+      "gates": [
+        "complete_specification",
+        "all_branch_oracles",
+        "invalid_empty_boundary"
+      ],
+      "done": "Для каждого сервиса есть исчерпывающий список ветвей и независимые ожидания. Общее покрытие засчитывается только явно проверенным сервисам.",
+      "priority": 2
+    },
+    {
+      "id": "P2",
+      "title": "Общие лимиты, сохранение, ACL и повтор",
+      "services": [
+        "page_seo",
+        "technical_seo",
+        "metadata",
+        "content",
+        "geo_readiness",
+        "schema",
+        "images",
+        "internal_links",
+        "indexability",
+        "robots_sitemap",
+        "fix_verification",
+        "broken_links",
+        "mobile",
+        "gsc",
+        "gsc_queries",
+        "ga4",
+        "ctr_opportunities",
+        "ranking_opportunities",
+        "conversion_opportunities",
+        "keyword_recommendations",
+        "competitor_analysis",
+        "content_gaps",
+        "search_intent",
+        "rank_tracking",
+        "ai_page_analysis",
+        "ai_mentions",
+        "pagespeed",
+        "backlinks",
+        "decline_detection",
+        "growth_opportunities",
+        "action_plan",
+        "post_fix_impact",
+        "history",
+        "reports",
+        "monitoring"
+      ],
+      "gates": [
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "persistence_and_access"
+      ],
+      "done": "Матрица фактических лимитов и применимых replay/cancel/retry сценариев пройдена на disposable fixtures; неприменимость обоснована.",
+      "priority": 3
+    },
+    {
+      "id": "P3",
+      "title": "Числовые данные и большие импорты",
+      "services": [
+        "gsc",
+        "gsc_queries",
+        "ga4",
+        "ctr_opportunities",
+        "ranking_opportunities",
+        "conversion_opportunities",
+        "keyword_recommendations",
+        "competitor_analysis",
+        "content_gaps",
+        "decline_detection",
+        "growth_opportunities",
+        "action_plan",
+        "post_fix_impact"
+      ],
+      "gates": [
+        "all_branch_oracles",
+        "recommendation_chain",
+        "row_size_time_limits"
+      ],
+      "done": "Единые проверки period/scope/currency/precision/quality применены ко всем перечисленным сервисам; большие JSON и разрезы проверены адресно.",
+      "priority": 4
+    },
+    {
+      "id": "P4",
+      "title": "HTML и смысловые ограничения факторов",
+      "services": [
+        "page_seo",
+        "technical_seo",
+        "metadata",
+        "content",
+        "geo_readiness",
+        "schema",
+        "images",
+        "internal_links",
+        "indexability",
+        "robots_sitemap",
+        "fix_verification",
+        "broken_links",
+        "mobile"
+      ],
+      "gates": [
+        "all_branch_oracles",
+        "recommendation_chain"
+      ],
+      "done": "Поддержанные HTML/capture ветви и связанные факторы имеют источники, независимые контрпримеры и консервативные рекомендации.",
+      "priority": 5
+    },
+    {
+      "id": "P5",
+      "title": "Импортированные AI/SERP/performance observations",
+      "services": [
+        "search_intent",
+        "rank_tracking",
+        "ai_page_analysis",
+        "ai_mentions",
+        "pagespeed",
+        "backlinks"
+      ],
+      "gates": [
+        "all_branch_oracles",
+        "recommendation_chain"
+      ],
+      "done": "Типы, происхождение, отсутствие данных, семантические ограничения и недоверенные тексты проверены локально без выдачи за реальный provider.",
+      "priority": 6
+    },
+    {
+      "id": "P6",
+      "title": "EN/RU/UA, UI, доступность и PDF для всех сервисов",
+      "services": [
+        "page_seo",
+        "technical_seo",
+        "metadata",
+        "content",
+        "geo_readiness",
+        "schema",
+        "images",
+        "internal_links",
+        "indexability",
+        "robots_sitemap",
+        "fix_verification",
+        "broken_links",
+        "mobile",
+        "gsc",
+        "gsc_queries",
+        "ga4",
+        "ctr_opportunities",
+        "ranking_opportunities",
+        "conversion_opportunities",
+        "keyword_recommendations",
+        "competitor_analysis",
+        "content_gaps",
+        "search_intent",
+        "rank_tracking",
+        "ai_page_analysis",
+        "ai_mentions",
+        "pagespeed",
+        "backlinks",
+        "decline_detection",
+        "growth_opportunities",
+        "action_plan",
+        "post_fix_impact",
+        "history",
+        "reports",
+        "monitoring"
+      ],
+      "gates": [
+        "browser_all_locales",
+        "visual_pdf_and_reading_order",
+        "accessibility_and_pdfua"
+      ],
+      "done": "Матрица 35×3 содержимых и состояний пройдена; визуальные/keyboard/screen-reader/PDF-UA проверки отдельно подтверждены, representative gate не заменяет полный.",
+      "priority": 7
+    },
+    {
+      "id": "P7",
+      "title": "История, экспорт и локальное расписание",
+      "services": [
+        "history",
+        "reports",
+        "monitoring"
+      ],
+      "gates": [
+        "all_branch_oracles",
+        "recommendation_chain",
+        "repeat_cancel_retry",
+        "persistence_and_access"
+      ],
+      "done": "Разрезы/несопоставимость/immutable export/scheduler recovery приняты локально; внешняя доставка отмечена отдельно.",
+      "priority": 8
+    }
+  ],
+  "static_findings": [
+    {
+      "id": "VERSION_BASELINE_REVIEW",
+      "services": [
+        "fix_verification"
+      ],
+      "source": "src/ServiceWorkbench/Executor.php",
+      "observation": "В построении metric_comparison current.version используется self::VERSION, тогда как page_seo имеет отдельную версию.",
+      "status": "STATIC_REVIEW_REQUIRED_NOT_RUNTIME_REPRODUCED",
+      "next": "Воспроизвести на новом сохранённом page_seo baseline и определить сопоставимую методику до исправления."
+    },
+    {
+      "id": "DRAFT_BRANCH_DRIFT",
+      "services": [
+        "technical_seo",
+        "keyword_recommendations"
+      ],
+      "source": "config/service_io_contracts_v511.json",
+      "observation": "DRAFT описывает technical_seo только через html, а keyword_recommendations через URL/topic; текущие дополнительные ветви отражены в runtime, не в этом DRAFT.",
+      "status": "CONFIRMED_DOCUMENTED_DRAFT_GAP_NOT_PRODUCT_FAILURE",
+      "next": "Согласовать исполняемые контракты и форму, сохраняя статус DRAFT до содержательной приёмки."
+    }
+  ]
+}

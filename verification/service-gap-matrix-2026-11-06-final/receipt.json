@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "scope": "Unified planning matrix:35 parent services,350 existing open full-local gates; no application changes or new service acceptance.",
+  "summary": {
+    "services": 35,
+    "local_gates": 350,
+    "full_local_gates_closed": 0,
+    "fully_accepted_services": 0,
+    "bounded_factors": 143,
+    "unproven_factors": 206,
+    "receipts_reviewed": 27,
+    "explicit_pinned_files_hashed_once": 4572,
+    "freshness_counts": {
+      "RUNTIME_REVIEW_REQUIRED": 23,
+      "OTHER_SNAPSHOT_DRIFT": 2,
+      "TEST_TOOL_REVIEW_REQUIRED": 1,
+      "EXACT_SNAPSHOT_MATCH": 1
+    },
+    "application_tests_run": false,
+    "interpretation": "350 open acceptance criteria, not 350 confirmed defects. No gates promoted; freshness is a hash comparison, not a new test run."
+  },
+  "checks": {
+    "planning_artifact_tests": 6,
+    "documentation_index_entries": 24,
+    "application_tests_run": false
+  },
+  "savings": "Explicit inputs/receipts only, cached pin hashes once, no application regression/containers/build/ZIP, one stage commit/push.",
+  "unchanged_acceptance": {
+    "full_services": 0,
+    "full_factors": 0,
+    "bounded_factors": 143,
+    "unproven_factors": 206
+  },
+  "sha256": {
+    "AGENTS.md": "61107bc14f5330f20e06be40f11a4412a4994abf34ac9a44b1b7c208385cd556",
+    "config/documentation_index.json": "f6f1c4ce6cd2cee8de0926380ef7153e5ad884ff41eac6eef86d3fb41aade415",
+    "config/service_gap_plan_20261106.json": "07b65c345c904794706db5ea626a3b5b098317a0d2187d495712d881e2d5cc4f",
+    "docs/CODEX_EFFICIENCY_RU.md": "43fcef47b8188755c82164f4206ed7db712d7d68d9b88fbc7ab96e99cc34fd10",
+    "docs/CURRENT_STATUS_RU.md": "f3245aebf213dd13eff469352a03fd1fd14f26b3d8e7746333e4ae1955e9f277",
+    "docs/EXECUTION_QUEUE_RU.md": "105d1dae6b0143438faf3b422cb98da8dd78e1d6ddc698862a2abc9029724f76",
+    "docs/SERVICE_GAP_MATRIX_RU.md": "b973dbf6bef16aecd7be9539601492d186a8b242f67463d1d766deaab7b588c1",
+    "scripts/build_service_gap_matrix_20261106.py": "4ebb329dc5f7e28771a3aedb32857113c4017b8373472d1e194f5c765ded7c82",
+    "tests/test_service_gap_matrix_20261106.py": "4fe5295081259b9ee55308a5a62e64c65daddd0b4c2636ab8e35a47ef83d26b3",
+    "verification/service-gap-matrix-2026-11-06-final/checks.json": "f98221bd83d8851ee05c55ea5375e67809490be6b6e808f7fc74dfc4cd100a86",
+    "verification/service-gap-matrix-2026-11-06-final/checks.log": "0c4c5c2184d00bb1a2cc8247d010064830edfd9055be88923c8c8f632a6b3dcd",
+    "verification/service-gap-matrix-2026-11-06-final/criteria-350.csv": "f1c4f8ba69e90209948f6c3c745c0066e59f7ebb975d56491e854b51733a104a",
+    "verification/service-gap-matrix-2026-11-06-final/matrix.json": "f6c2a40f8db35f48cfe54b4d8673eea03fbc631e1f2c7b04286d354103890880",
+    "verification/service-gap-matrix-2026-11-06-final/matrix.md": "15e565d91cecd1b0427ac555857933287065db0bd2116d90083ec9bf30c4af7c",
+    "verification/service-gap-matrix-2026-11-06-final/provenance.json": "84881fbd74fbd782a2735ed1d6b1eb35233e48d951231faa3c7b47677e4cf9ad",
+    "verification/service-gap-matrix-2026-11-06-final/services-35.csv": "6f9e74fa1a637b8d2771395b4f2a320ba155f818ea8669d5db5e888bb5b12a54"
+  }
+}

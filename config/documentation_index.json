@@ -116,6 +116,11 @@
       "path": "docs/URL_INVENTORY_2026_11_06_RU.md",
       "status": "CURRENT",
       "role": "Bounded A14 supplied normalized URL reference inventory"
+    },
+    {
+      "path": "docs/SERVICE_GAP_MATRIX_RU.md",
+      "status": "CURRENT",
+      "role": "Unified 35-service gap matrix, bounded proof freshness and ordered local work packages"
     }
   ]
 }

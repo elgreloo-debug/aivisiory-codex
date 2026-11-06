@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "targeted_artifact_checks": 6,
+  "application_tests_run": false,
+  "initial_attempt": "CSV serialization encountered nested dict values; fixed serialization to selected CSV fields. Final fresh output passed checks.",
+  "removed_own_partial_output": [
+    {
+      "path": "verification/service-gap-matrix-2026-11-06/matrix.json",
+      "bytes": 767574,
+      "sha256": "11d0899f627d9aede8c63949335825a68f14f4300a91a2e6aca6e54bc3b122e1"
+    },
+    {
+      "path": "verification/service-gap-matrix-2026-11-06/matrix.md",
+      "bytes": 23146,
+      "sha256": "a1f2f479145a68e01cf25c4e04ed0c22a7f2022fbce9f0cd6a52bec7d2f021a6"
+    },
+    {
+      "path": "verification/service-gap-matrix-2026-11-06/services-35.csv",
+      "bytes": 129,
+      "sha256": "9ec8d462a5d47319a72aaec26b1db674c0b7f52f743fe2bef4a8eca3712fc6ea"
+    }
+  ]
+}
