@@ -1,0 +1,52 @@
+{
+    "status": "PASS",
+    "assertions": 164,
+    "pdf": [
+        {
+            "file": "conflict-en.pdf",
+            "status": "NEEDS_REVIEW",
+            "lang": "en"
+        },
+        {
+            "file": "conflict-ru.pdf",
+            "status": "NEEDS_REVIEW",
+            "lang": "ru"
+        },
+        {
+            "file": "conflict-uk.pdf",
+            "status": "NEEDS_REVIEW",
+            "lang": "uk"
+        },
+        {
+            "file": "repaired-en.pdf",
+            "status": "OBSERVED",
+            "lang": "en"
+        },
+        {
+            "file": "repaired-ru.pdf",
+            "status": "OBSERVED",
+            "lang": "ru"
+        },
+        {
+            "file": "repaired-uk.pdf",
+            "status": "OBSERVED",
+            "lang": "uk"
+        },
+        {
+            "file": "missing-en.pdf",
+            "status": "NOT_MEASURED",
+            "lang": "en"
+        },
+        {
+            "file": "missing-ru.pdf",
+            "status": "NOT_MEASURED",
+            "lang": "ru"
+        },
+        {
+            "file": "missing-uk.pdf",
+            "status": "NOT_MEASURED",
+            "lang": "uk"
+        }
+    ],
+    "scope": "A31\/A35 → specific recommendation → localized HTML\/PDF → immutable repeated analysis. PDF visual\/PDF-UA not implied."
+}

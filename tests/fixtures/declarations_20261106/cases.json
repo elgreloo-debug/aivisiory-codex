@@ -1,0 +1,23 @@
+{
+ "url":"https://example.org/dir/page?old=1",
+ "cases":[
+  {"name":"absent","head":"","A31":{"status":"NOT_MEASURED","canonical_declarations":0},"A35":{"status":"NOT_MEASURED","literal_opposition_count":0}},
+  {"name":"preferred-other-url-is-not-error","head":"<link rel='canonical' href='https://other.example/preferred'><meta name='robots' content='index, follow'>","A31":{"status":"OBSERVED","resolved_targets":["https://other.example/preferred"]},"A35":{"status":"OBSERVED","literal_opposition_count":0}},
+  {"name":"distinct-targets","head":"<link rel='canonical' href='/a'><link rel='canonical' href='/b'>","A31":{"status":"NEEDS_REVIEW","resolved_unique_targets":2,"conflicting_canonical_targets":1},"A35":{"status":"NOT_MEASURED"}},
+  {"name":"equivalent-duplicates","head":"<link rel='canonical' href='/a'><link rel='CANONICAL' href='https://EXAMPLE.org:443/a'>","A31":{"status":"OBSERVED","resolved_unique_targets":1,"duplicate_resolved_declarations":1},"A35":{"status":"NOT_MEASURED"}},
+  {"name":"relative-first-base","head":"<base href='/shop/'><base href='/ignored/'><link rel='alternate canonical' href='../preferred?x=2'>","A31":{"status":"OBSERVED","resolved_targets":["https://example.org/preferred?x=2"]},"A35":{"status":"NOT_MEASURED"}},
+  {"name":"invalid-base-relative","head":"<base href='javascript:bad'><link rel='canonical' href='preferred'>","A31":{"status":"NOT_MEASURED","unresolved_relative_declarations":1,"base_url_resolved":false},"A35":{"status":"NOT_MEASURED"}},
+  {"name":"invalid-base-absolute","head":"<base href='javascript:bad'><link rel='canonical' href='https://example.org/a'>","A31":{"status":"OBSERVED","resolved_targets":["https://example.org/a"]},"A35":{"status":"NOT_MEASURED"}},
+  {"name":"invalid-reference","head":"<link rel='canonical' href='javascript:alert(1)'><link rel='canonical' href='https://user:pass@example.org/a'><link rel='canonical' href=''>","A31":{"status":"NEEDS_REVIEW","invalid_canonical_declarations":3},"A35":{"status":"NOT_MEASURED"}},
+  {"name":"fragment","head":"<link rel='canonical' href='/a#section'>","A31":{"status":"NEEDS_REVIEW","fragment_declarations":1,"resolved_targets":["https://example.org/a"]},"A35":{"status":"NOT_MEASURED"}},
+  {"name":"same-scope-opposition","head":"<meta name='ROBOTS' content='INDEX, noindex, follow'>","A31":{"status":"NOT_MEASURED"},"A35":{"status":"NEEDS_REVIEW","literal_opposition_count":2,"literal_oppositions":["robots:index/noindex","googlebot:index/noindex"]}},
+  {"name":"overlapping-scopes","head":"<meta name='robots' content='index'><meta name='googlebot' content='noindex'>","A31":{"status":"NOT_MEASURED"},"A35":{"status":"NEEDS_REVIEW","literal_opposition_count":1,"literal_oppositions":["googlebot:index/noindex"]}},
+  {"name":"duplicate-tags-combined","head":"<meta name='googlebot' content='follow'><meta name='GoogleBot' content='nofollow'>","A31":{"status":"NOT_MEASURED"},"A35":{"status":"NEEDS_REVIEW","literal_opposition_count":1}},
+  {"name":"none-is-not-conflict","head":"<meta name='robots' content='none'>","A31":{"status":"NOT_MEASURED"},"A35":{"status":"OBSERVED","literal_opposition_count":0,"parsed_directive_scopes":{"robots":["nofollow","noindex"],"googlebot":[]}}},
+  {"name":"all-none-expand","head":"<meta name='robots' content='all, none'>","A31":{"status":"NOT_MEASURED"},"A35":{"status":"NEEDS_REVIEW","literal_opposition_count":4}},
+  {"name":"unknown-not-parsed-as-supported","head":"<meta name='robots' content='noindexfoo, nosnippet'>","A31":{"status":"NOT_MEASURED"},"A35":{"status":"NOT_MEASURED","unsupported_token_count":2,"literal_opposition_count":0}},
+  {"name":"other-agents-do-not-cross","head":"<meta name='bingbot' content='noindex'><meta name='googlebot' content='index'>","A31":{"status":"NOT_MEASURED"},"A35":{"status":"OBSERVED","literal_opposition_count":0}},
+  {"name":"comments-and-script-ignored","head":"<!-- <link rel='canonical' href='/bad'> --><script>const x=\"<meta name='robots' content='index,noindex'>\";</script><link rel='canonical' href='/real'>","A31":{"status":"OBSERVED","canonical_declarations":1},"A35":{"status":"NOT_MEASURED","supported_meta_declarations":0}},
+  {"name":"empty-directive","head":"<meta name='robots' content=''>","A31":{"status":"NOT_MEASURED"},"A35":{"status":"NOT_MEASURED","supported_meta_declarations":1}}
+ ]
+}

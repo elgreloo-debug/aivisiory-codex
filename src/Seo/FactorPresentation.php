@@ -19,6 +19,8 @@ final class FactorPresentation {
   return ['site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
+  if(($check['source']??null)==='HTML_ONLY'&&($check['evidence']['measurement_version']??null)==='declaration-factors-20261106'&&in_array($check['code']??null,['A31','A35'],true)&&in_array($check['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){static $declarations=null;$declarations??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/declaration_factor_display_20261106.json'),true,32,JSON_THROW_ON_ERROR);$locale=$lang==='ua'?'uk':(in_array($lang,['en','ru','uk'],true)?$lang:'en');$words=$declarations[$locale][$check['code']];$check['limitation']=$words['limitation'];$check['recommendation']=$words[$check['status']];$check['display_status']=self::dictionary($locale)['states'][$check['status']];return $check;}
+
   if(($check['source']??null)==='HTML_ONLY'&&in_array($check['code']??'', ['B01','B02','B03','B04'],true)&&in_array($check['status']??'', ['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
    $dictionary=self::dictionary($lang);$key=MetadataFactorPresentation::key($check['code'],$check['status'],$check['evidence']??[]);$check['limitation']=$dictionary['html_metadata']['limitations'][$check['code']];$check['recommendation']=$dictionary['html_metadata']['recommendations'][$key];$check['display_status']=$dictionary['states'][$check['status']];return $check;
   }

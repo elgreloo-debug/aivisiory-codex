@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "file": "src/Seo/DeclarationFactorEvidence.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Seo/HtmlSignals.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Seo/FactorEvidence.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Seo/FactorPresentation.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Seo/FactorRecommendationRules.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Executor.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/declaration_factor_oracles_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/declaration_factor_chain_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/declaration_legacy_compatibility_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/integration/declaration_factor_persistence_20261106.php",
+      "exit": 0
+    }
+  ]
+}

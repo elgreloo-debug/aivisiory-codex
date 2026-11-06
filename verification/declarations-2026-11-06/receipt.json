@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "bounded_factor_ids": [
+    "A31",
+    "A35"
+  ],
+  "independent_test_paths": [
+    "tests/fixtures/declarations_20261106/cases.json",
+    "tests/declaration_factor_oracles_20261106.php",
+    "tests/declaration_factor_chain_20261106.php",
+    "tests/integration/declaration_factor_persistence_20261106.php",
+    "tests/check_declaration_pdfs_20261106.py"
+  ],
+  "test_paths_by_factor": {
+    "A31": [
+      "tests/fixtures/declarations_20261106/cases.json",
+      "tests/declaration_factor_oracles_20261106.php",
+      "tests/declaration_factor_chain_20261106.php",
+      "tests/integration/declaration_factor_persistence_20261106.php",
+      "tests/check_declaration_pdfs_20261106.py"
+    ],
+    "A35": [
+      "tests/fixtures/declarations_20261106/cases.json",
+      "tests/declaration_factor_oracles_20261106.php",
+      "tests/declaration_factor_chain_20261106.php",
+      "tests/integration/declaration_factor_persistence_20261106.php",
+      "tests/check_declaration_pdfs_20261106.py"
+    ]
+  },
+  "source_contract": "SUPPLIED_STATIC_HEAD_ONLY_NOT_HTTP_OR_LIVE",
+  "assertions": {
+    "independent_oracles": 149,
+    "chain": 164,
+    "mysql": 24,
+    "pdf_text": 75,
+    "previous_compatibility_scenarios": 8
+  },
+  "full_accepted_services": 0,
+  "full_accepted_factors": 0,
+  "method_version": "declaration-factors-20261106",
+  "historical_proof_reuse": "Prior bounded factor counts are baseline, not a new full regression. Existing 38 HTML factor expectations,21-factor chain, HTTP and markup compatibility rerun; other unchanged algorithms reused.",
+  "failures_resolved": {
+    "targeted.json": "Two test expectation errors: result uses version, denied report uses LOCAL_REPORT_NOT_FOUND. final-targets.json PASS. No application source changes after first unit run.",
+    "runner_command": "Unsupported --only on full wrapper caught before execution; current docs corrected to targeted runner."
+  },
+  "visual_scope": "Russian conflict PDF page11 only; no full visual/PDF-UA claim.",
+  "external_calls_authorized": false,
+  "sha256": {
+    "AGENTS.md": "8caf2c501026ce2af040c6aaa85359e89e2b511c7149e4c513b5db88d21ef942",
+    "README.md": "8b41f73222fd91aaa5bc1f50ab6c0a54495ae631169fa729287454a74ddee2d4",
+    "config/declaration_factor_display_20261106.json": "7143bab1f5fe3b4c5096e591c1a3042e1085d816aecb70b7e81145e4baeeff15",
+    "config/documentation_index.json": "7113e40861a8bafe821a917d894e8b91ff34e355248579196a397d765c59d413",
+    "docs/CURRENT_STATUS_RU.md": "ed30d9d4d387579cc6ec87b169fde7dc81c8741d748e833bfeb7de22dbadfdba",
+    "docs/DECLARATION_FACTORS_2026_11_06_RU.md": "91bc9738b8b998f27f7bf5b59df1ff93a7edefc6acb2269696ae6e017b2764cc",
+    "docs/EXECUTION_QUEUE_RU.md": "e36aa6849e1f6c52a93c982998bc7075aff729cf6f79aeae3789376c12bf9fd5",
+    "docs/OPERATIONS_CURRENT_RU.md": "c3dc2d9c04c7a494eebfe4f693bf2e72bc07cd5bdfff1805348a877de04e8df9",
+    "scripts/build_declaration_acceptance_20261106.py": "a17ecaddd403ed1e6546aed631184e2ce5c1450e1a54b70978fe4803a55ea6c8",
+    "src/Seo/DeclarationFactorEvidence.php": "98a11d808577d05f7271ea99e420f541a8b849cdf0da2875b52c1abc58d74fcd",
+    "src/Seo/FactorEvidence.php": "e7793c887fcabd82404aad5fbb53eb63cdd6946acedc066e1a93062584ba2dd2",
+    "src/Seo/FactorPresentation.php": "64b94cfd8ce8c0add103604ae5f1069e65420b4e2be48fc526a532c559ec4682",
+    "src/Seo/FactorRecommendationRules.php": "8680c3e006d2988f123a6771428a848162f4ca47b5b0a5fa9723a6ad2ae5c8de",
+    "src/Seo/HtmlSignals.php": "546988dcb66b7d90d3e223835b4c0b1e6e4957ae460b94834a3e1cff005a9883",
+    "src/ServiceWorkbench/Executor.php": "989d9a2f310321f9d41c33fd47d3cb08a71dce644ccfa80051944d75805ef1c4",
+    "tests/check_declaration_pdfs_20261106.py": "34aae498703a68b32c7010c4b4b7a9aae8f24f0e65e17b8460fc5072abae97a7",
+    "tests/declaration_factor_chain_20261106.php": "abb69bad9ef84c295c7ddef26fd8219108afb1f1967215cdd37ed868397fe008",
+    "tests/declaration_factor_oracles_20261106.php": "8e1f2b94b9a4f4e3556853a76471a4e53948d71833bffb90499efbec848f920d",
+    "tests/declaration_legacy_compatibility_20261106.php": "3d918b3795545edf56b2e927b8bc8581ecaa463320d03fd251c2c5a265cea2fe",
+    "tests/fixtures/declarations_20261106/cases.json": "fbb4d6ced944e16d217536ae221f0aa2e32830f6e37f7c30d8690ab151155b1a",
+    "tests/integration/declaration_factor_persistence_20261106.php": "03b53863bdc5efab2b2d48b0f6a7b449c8c797ec8b469c6e05032b6c532dc336",
+    "verification/declarations-2026-11-06/cleanup.json": "11a3dbfff25d19a3588779f037bafde3ac50cbb5fafb9ba44e81cc32f0b42593",
+    "verification/declarations-2026-11-06/compatibility.json": "c3f5c2a36b0178fcbdd55d61fc693ff7864f7672acbf1dc143fabc0f33918108",
+    "verification/declarations-2026-11-06/final-chain/chain.json": "a10a69a9ae72a7106cda3e100510031ca3aea184b9f1cc095184bbb77d27ab3d",
+    "verification/declarations-2026-11-06/final-chain/pdf/conflict-en.pdf": "c097439877affb2961085587bceef7622684d98bd32b1170bff38f774da65f5b",
+    "verification/declarations-2026-11-06/final-chain/pdf/conflict-ru.pdf": "1e75e2794aa2c2a7d6bdb8ea52630b9c09831a2006a65a8a24eda78ceaab90d1",
+    "verification/declarations-2026-11-06/final-chain/pdf/conflict-uk.pdf": "8eaefff803bef6dec82eaf1dd3440da670213fa2fb58bb4cb3f97f481ff41590",
+    "verification/declarations-2026-11-06/final-chain/pdf/missing-en.pdf": "5f9d22602c4d42acfb554c3a838a060113f34d15ef9f0313d3481800a25b25dd",
+    "verification/declarations-2026-11-06/final-chain/pdf/missing-ru.pdf": "dcc739fbc3e175d14f6b5dcbc00dd62f80fba75c4da7e9c1b4dbc18c59f687d3",
+    "verification/declarations-2026-11-06/final-chain/pdf/missing-uk.pdf": "89d1f510c270d33c9b780770a2080d4c975ddf1f2445da51d482c8efd971ffee",
+    "verification/declarations-2026-11-06/final-chain/pdf/repaired-en.pdf": "1234f7c30823f5e51eb343112e0a501ca4eb6c77f9282534ae8067ba0c82d28c",
+    "verification/declarations-2026-11-06/final-chain/pdf/repaired-ru.pdf": "96b2b999edb7dd9cd2b57f9f5bf03aa1fd8d3a03bbfa4e7457b868ae295e2304",
+    "verification/declarations-2026-11-06/final-chain/pdf/repaired-uk.pdf": "630b5b816fcbfcf508711005ac189467bb62f1866f8f3649b2bfe77d59f9cb71",
+    "verification/declarations-2026-11-06/final-targets.json": "ec256cb4e4b1d566197981106d70833add72a4edc22ccd91a6dc4860425ed4ee",
+    "verification/declarations-2026-11-06/legacy-v515/factor-semantics.json": "24ccce3cac353b00fab98d44983a0531ba64e7188b0173e0888d931ab429ad1d",
+    "verification/declarations-2026-11-06/legacy-v515/source.json": "8dfa739f7857166321a7d3716cf389870d523b1178dc3c84002641882535bfe1",
+    "verification/declarations-2026-11-06/legacy-v518/http-factor-semantics.json": "cfd8964e80f339bcd6a1249b4065ca4787e6b84773db0061b0ee31ff9d387c87",
+    "verification/declarations-2026-11-06/legacy-v518/source.json": "915a1fca39a3334f4b1755d7ab7f0af5dc247c37d337ff2af6e23d93fc31d213",
+    "verification/declarations-2026-11-06/lint.json": "f7c25b486fb816f79b298d7952add203a35f7f35ec9747cd0f00e14ecf3da73c",
+    "verification/declarations-2026-11-06/pdf-text.json": "1faecc5d0d57dc3a154c48c1e501276f74c7a2d747997e3312cdadcd832eb114",
+    "verification/declarations-2026-11-06/targeted.json": "4a63be608d9c92aaf11dfc15a179b7669427074cd71110271a846b613d4b4b5a",
+    "verification/declarations-2026-11-06/visual-ru-page11.png": "0d318fba88cb320e4d06b2fa7b0399c257705352c78f8d1630993610d6807c63",
+    "verification/declarations-2026-11-06/static.json": "130cb0c19db5a378187243e7d502aa99a644ee236ab99d5a9b826aadcaaecdcb",
+    "verification/declarations-2026-11-06/source-manifest.json": "9eaf0f3471a27f7a0bdffa7949ad5bea1bd447244624ecf0a7acc2a67a47669f"
+  }
+}

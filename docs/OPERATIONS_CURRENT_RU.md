@@ -32,6 +32,6 @@ Restore всегда в новую схему `aivisiory_restore_<12 hex>`: ау
 
 ## Проверки и хранение
 
-Целевые тесты запускать через `scripts/run_isolated_php_regression.py --only ... --out verification/<новый-файл>.json`; существующие/sealed outputs не перезаписывать. Текущий этап: `verification/eight-tasks-2026-11-06/`. Проверенные инструкции определяет `config/documentation_index.json`; исторические отчёты сохраняются.
+Целевые тесты запускать через `scripts/run_php_unit_with_environment_report.py --only ... --out verification/<новый-файл>.json`; существующие/sealed outputs не перезаписывать. Текущий этап: `verification/eight-tasks-2026-11-06/`. Проверенные инструкции определяет `config/documentation_index.json`; исторические отчёты сохраняются.
 
 Retention импортов аудируется транзакционно; legal hold исключает кандидатов. Завершённые и обычные отчёты preview/очисткой терминального metadata не удаляются. Общая политика хранения всех типов данных ещё не принята.

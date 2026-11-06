@@ -6,7 +6,7 @@ require_once __DIR__.'/Catalog.php';require_once __DIR__.'/MetricContract.php';r
 /** Full registry dispatch of bounded supplied-data processing. Capability gaps never become fabricated success. */
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
- public static function version(string $service):string {return match($service){'broken_links'=>LinkResponses::VERSION,'technical_seo'=>\AIVisiory\Seo\SiteGraphEvidence::VERSION,default=>self::VERSION};}
+ public static function version(string $service):string {return match($service){'page_seo'=>\AIVisiory\Seo\DeclarationFactorEvidence::VERSION,'broken_links'=>LinkResponses::VERSION,'technical_seo'=>\AIVisiory\Seo\SiteGraphEvidence::VERSION,default=>self::VERSION};}
  public static function run(string $service,array $data,int $project,string $lang='en',array $context=[]):array {
   $version=self::version($service);
   if(array_key_exists('site_graph',$data)&&($service!=='technical_seo'||array_key_exists('html',$data)))throw new \InvalidArgumentException('GRAPH_BRANCH_CONFLICT');
@@ -38,6 +38,12 @@ final class Executor {
      $detail['html_brand_reference']=$brandReference;
      $detail['html_factor_input_sha256']=hash('sha256',json_encode(['html'=>$data['html'],'brand_reference'=>$brandReference,'url'=>$url],JSON_THROW_ON_ERROR));
      foreach($detail['html_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation_type'=>$factor['recommendation']['type'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
+    }
+    if($service==='page_seo'){
+     $detail['declaration_factor_observations']=array_intersect_key($canonical['factors'],array_flip(['A31','A35']));
+     $detail['declaration_factor_version']=\AIVisiory\Seo\DeclarationFactorEvidence::VERSION;
+     $detail['declaration_input_sha256']=hash('sha256',json_encode(['html'=>$data['html'],'url'=>$url],JSON_THROW_ON_ERROR));
+     foreach($detail['declaration_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation_type'=>$factor['recommendation']['type'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
     }
     $metrics['checks']=count($checks);
    }

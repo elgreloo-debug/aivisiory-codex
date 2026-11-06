@@ -1,0 +1,312 @@
+{
+    "scope": "38 independently expected local HTML observations; not full SEO factor certification",
+    "expected_authoring": "Hand-counted fixture and semantic counterexamples; no snapshot generation",
+    "factors": {
+        "A03": {
+            "status": "OBSERVED",
+            "expected": {
+                "meta_noindex": false
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A07": {
+            "status": "OBSERVED",
+            "expected": {
+                "canonical_link_count": 1,
+                "canonical_hrefs": [
+                    "https:\/\/example.org\/a"
+                ]
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A10": {
+            "status": "OBSERVED",
+            "expected": {
+                "declared_url_scheme": "https"
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A11": {
+            "status": "OBSERVED",
+            "expected": {
+                "http_on_https_candidates": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A12": {
+            "status": "OBSERVED",
+            "expected": {
+                "url_path": "\/a",
+                "path_length": 2
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A13": {
+            "status": "OBSERVED",
+            "expected": {
+                "has_query": false,
+                "query_length": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A23": {
+            "status": "OBSERVED",
+            "expected": {
+                "prev_count": 0,
+                "next_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A24": {
+            "status": "NEEDS_REVIEW",
+            "expected": {
+                "json_ld_blocks": 0,
+                "invalid_json_blocks": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A27": {
+            "status": "OBSERVED",
+            "expected": {
+                "supplied_page_internal_links": 1,
+                "invalid_page_link_references": 0,
+                "targets_fetched": false
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A28": {
+            "status": "OBSERVED",
+            "expected": {
+                "automated_issue_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "A29": {
+            "status": "OBSERVED",
+            "expected": {
+                "mixed_content_candidates": 0,
+                "http_form_actions_on_https": 0,
+                "password_forms_not_post": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B01": {
+            "status": "OBSERVED",
+            "expected": {
+                "title_count": 1,
+                "empty_title_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B02": {
+            "status": "OBSERVED",
+            "expected": {
+                "description_count": 1,
+                "empty_description_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B03": {
+            "status": "OBSERVED",
+            "expected": {
+                "h1_count": 1,
+                "empty_h1_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B04": {
+            "status": "OBSERVED",
+            "expected": {
+                "heading_level_jumps": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B10": {
+            "status": "OBSERVED",
+            "expected": {
+                "visible_word_count_estimate": 6
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B14": {
+            "status": "OBSERVED",
+            "expected": {
+                "image_count": 1,
+                "missing_alt_attribute": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B15": {
+            "status": "OBSERVED",
+            "expected": {
+                "image_count": 1,
+                "generic_or_opaque_filename_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B16": {
+            "status": "OBSERVED",
+            "expected": {
+                "internal_links": 1,
+                "unique_internal_targets": 1,
+                "repeated_internal_links": 0,
+                "internal_nofollow": 0,
+                "empty_text_anchors": 0,
+                "generic_anchors": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B17": {
+            "status": "OBSERVED",
+            "expected": {
+                "external_links": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B18": {
+            "status": "OBSERVED",
+            "expected": {
+                "paragraphs": 1,
+                "lists": 0,
+                "list_items": 0,
+                "tables": 0,
+                "emphasis_nodes": 0,
+                "blockquote_nodes": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "B22": {
+            "status": "OBSERVED",
+            "expected": {
+                "sentences_with_4plus_words": 1,
+                "average_sentence_words": 4
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "C07": {
+            "status": "OBSERVED",
+            "expected": {
+                "synchronous_head_scripts": 0,
+                "head_stylesheet_references": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "C08": {
+            "status": "OBSERVED",
+            "expected": {
+                "stylesheet_references": 0,
+                "inline_style_blocks": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "C09": {
+            "status": "OBSERVED",
+            "expected": {
+                "external_script_references": 0,
+                "inline_script_blocks": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "C11": {
+            "status": "OBSERVED",
+            "expected": {
+                "bmp_or_tiff_references": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "C12": {
+            "status": "OBSERVED",
+            "expected": {
+                "image_count": 1,
+                "lazy_loading_attribute_count": 1
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "C16": {
+            "status": "OBSERVED",
+            "expected": {
+                "supplied_html_bytes": 378
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "C19": {
+            "status": "OBSERVED",
+            "expected": {
+                "third_party_script_references": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "C20": {
+            "status": "OBSERVED",
+            "expected": {
+                "selected_resource_url_references_in_markup": 1
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "D05": {
+            "status": "OBSERVED",
+            "expected": {
+                "declared_author_count": 1
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "E01": {
+            "status": "OBSERVED",
+            "expected": {
+                "internal_links": 1,
+                "unique_internal_targets": 1,
+                "internal_nofollow": 0,
+                "empty_internal_anchors": 0,
+                "generic_internal_anchors": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "G27": {
+            "status": "OBSERVED",
+            "expected": {
+                "automated_issue_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "H16": {
+            "status": "OBSERVED",
+            "expected": {
+                "automated_issue_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "I01": {
+            "status": "OBSERVED",
+            "expected": {
+                "viewport_meta_declarations": 1
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "I05": {
+            "status": "OBSERVED",
+            "expected": {
+                "automated_issue_count": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "N11": {
+            "status": "OBSERVED",
+            "expected": {
+                "html_lang": "en",
+                "hreflang_declarations": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        },
+        "N15": {
+            "status": "OBSERVED",
+            "expected": {
+                "canonical_declarations": 1,
+                "hreflang_declarations": 0,
+                "declaration_issues": 0
+            },
+            "result": "PASS_LOCAL_DECLARATION_ONLY"
+        }
+    },
+    "negative_review_cases": 20,
+    "missing_evidence_cases": 38
+}

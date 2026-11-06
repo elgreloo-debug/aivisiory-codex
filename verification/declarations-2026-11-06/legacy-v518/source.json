@@ -1,0 +1,6 @@
+{
+    "original_test": "tests\/http_factor_semantics_v518.php",
+    "sha256": "7eea54ccc77e31e6994b4febc06b7254097a2e8f07a5e3a58a7eeb46060d8aea",
+    "only_change": "Historical output directory redirected; assertions unchanged.",
+    "replacements": 1
+}

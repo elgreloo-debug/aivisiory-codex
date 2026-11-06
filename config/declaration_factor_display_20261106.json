@@ -1,0 +1,44 @@
+{
+  "en": {
+    "A31": {
+      "limitation": "Static head canonical declarations only. Targets, HTTP headers and the search-engine selected canonical are unverified. A missing canonical is not automatically an error.",
+      "OBSERVED": "Compare the declarations with the intended preferred URL and verify targets separately; matching syntax does not prove correct canonicalization.",
+      "NEEDS_REVIEW": "Review distinct canonical targets, invalid references or fragments. Correct only confirmed declaration issues, then repeat the analysis.",
+      "NOT_MEASURED": "Supply applicable canonical declarations and a valid document base before assessing them. Absence alone is not a defect."
+    },
+    "A35": {
+      "limitation": "Literal opposition in supported robots/googlebot meta directives only. HTTP headers, robots.txt, other agents and actual indexing are not checked.",
+      "OBSERVED": "No supported literal opposition was observed in the supplied declarations. Verify the intended policy and crawler-specific behavior separately.",
+      "NEEDS_REVIEW": "Review opposing index/noindex or follow/nofollow declarations in overlapping scopes. Confirm intent before changing them, then reanalyze.",
+      "NOT_MEASURED": "No supported directives could be assessed. Supply the relevant declarations; absence alone does not prove a conflict."
+    }
+  },
+  "ru": {
+    "A31": {
+      "limitation": "Только canonical-декларации в статическом head. Целевые страницы, HTTP-заголовки и выбор поисковой системы не проверены. Отсутствие canonical само по себе не ошибка.",
+      "OBSERVED": "Сопоставьте декларации с выбранным основным URL и отдельно проверьте целевые страницы; корректный синтаксис не доказывает правильность каноникализации.",
+      "NEEDS_REVIEW": "Проверьте разные canonical-цели, некорректные ссылки и фрагменты. Исправьте подтверждённые ошибки деклараций и повторите анализ.",
+      "NOT_MEASURED": "Предоставьте применимые canonical-декларации и корректный базовый URL документа. Само отсутствие декларации не является дефектом."
+    },
+    "A35": {
+      "limitation": "Только противоположные поддержанные meta-директивы robots/googlebot. HTTP-заголовки, robots.txt, другие агенты и фактическая индексация не проверены.",
+      "OBSERVED": "В переданных декларациях не обнаружено поддержанных противоположных директив. Отдельно проверьте намерение и правила конкретного робота.",
+      "NEEDS_REVIEW": "Проверьте противоположные index/noindex или follow/nofollow в пересекающихся областях. Перед изменением подтвердите намерение и повторите анализ.",
+      "NOT_MEASURED": "Нет поддержанных директив для оценки. Предоставьте соответствующие декларации; их отсутствие не доказывает конфликт."
+    }
+  },
+  "uk": {
+    "A31": {
+      "limitation": "Лише canonical-декларації у статичному head. Цільові сторінки, HTTP-заголовки та вибір пошукової системи не перевірено. Відсутність canonical сама по собі не помилка.",
+      "OBSERVED": "Зіставте декларації з обраним основним URL та окремо перевірте цільові сторінки; правильний синтаксис не доводить правильність канонікалізації.",
+      "NEEDS_REVIEW": "Перевірте різні canonical-цілі, некоректні посилання та фрагменти. Виправте підтверджені помилки декларацій і повторіть аналіз.",
+      "NOT_MEASURED": "Надайте застосовні canonical-декларації та коректний базовий URL документа. Сама відсутність декларації не є дефектом."
+    },
+    "A35": {
+      "limitation": "Лише протилежні підтримані meta-директиви robots/googlebot. HTTP-заголовки, robots.txt, інші агенти та фактичну індексацію не перевірено.",
+      "OBSERVED": "У наданих деклараціях не виявлено підтриманих протилежних директив. Окремо перевірте намір і правила конкретного робота.",
+      "NEEDS_REVIEW": "Перевірте протилежні index/noindex або follow/nofollow у сумісних областях. Перед зміною підтвердьте намір і повторіть аналіз.",
+      "NOT_MEASURED": "Немає підтриманих директив для оцінки. Надайте відповідні декларації; їхня відсутність не доводить конфлікт."
+    }
+  }
+}

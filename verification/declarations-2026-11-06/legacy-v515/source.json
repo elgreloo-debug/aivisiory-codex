@@ -1,0 +1,6 @@
+{
+    "original_test": "tests\/factor_semantics_v515.php",
+    "sha256": "8d891fc62c3496d1520a4e015a1b243f20598f4f184e10ddcfcca8d03514f7cf",
+    "only_change": "Historical output directory redirected; assertions unchanged.",
+    "replacements": 2
+}

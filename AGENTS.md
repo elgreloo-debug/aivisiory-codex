@@ -48,6 +48,8 @@
 
 ## Актуальный рабочий контекст
 
+Последний этап: A31/A35, docs/DECLARATION_FACTORS_2026_11_06_RU.md и verification/declarations-final-2026-11-06/receipt.json. Новый bounded-снимок r19:142/349,207unproven; полная приёмка0/35 и0/349. Page SEO метод declaration-factors-20261106; остальные сервисы сохраняют версии.
+
 Последний этап: браузерный upload CSV/NDJSON, docs/BROWSER_UPLOAD_2026_11_06_RU.md; verification/browser-upload-2026-11-06/receipt.json. 45 финальных малых browser checks, один реальный миллионный NDJSON прогон 93,1с; общие 35/349 показатели не повышены. Старые receipt привязаны к прежним снимкам исходников.
 
 Предыдущий этап: восемь локальных задач, docs/EIGHT_TASKS_2026_11_06_RU.md и verification/eight-tasks-2026-11-06/receipt.json. Строгий operations preflight, backup alerts, restore drill, локализованный viewer и две выбранные формы. Текущая очередь — docs/EXECUTION_QUEUE_RU.md. Исторические числа ниже относятся к прежним этапам; общая приёмка остаётся 0/35 и 0/349.

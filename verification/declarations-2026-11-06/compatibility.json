@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "file": "tests/html_factor_chain_20261105.php",
+      "exit": 0,
+      "output": "PASS 1291 HTML chain assertions\n",
+      "error": ""
+    },
+    {
+      "file": "tests/test_markup_factor_evidence_v472.php",
+      "exit": 0,
+      "output": "PASS markup factor evidence v472 (10 assertions)\n",
+      "error": ""
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "exit": 0,
+      "output": "PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate\n",
+      "error": ""
+    },
+    {
+      "file": "tests/html_signals_v152.php",
+      "exit": 0,
+      "output": "PASS: HTML signals fixtures\n",
+      "error": ""
+    },
+    {
+      "file": "tests/html_signals_scope_v161.php",
+      "exit": 0,
+      "output": "PASS: first-main text scope and script exclusion\n",
+      "error": ""
+    },
+    {
+      "file": "tests/report_comparison_v514.php",
+      "exit": 0,
+      "output": "PASS currency/project/period/provenance comparison boundaries\n",
+      "error": ""
+    },
+    {
+      "file": "tests/factor_semantics_v515.php",
+      "output_redirect_wrapper": "tests/declaration_legacy_compatibility_20261106.php",
+      "exit": 0,
+      "output": "PASS 38 local factors with independent counts,20 negative and38 missing evidence cases\n",
+      "error": ""
+    },
+    {
+      "file": "tests/http_factor_semantics_v518.php",
+      "output_redirect_wrapper": "tests/declaration_legacy_compatibility_20261106.php",
+      "exit": 0,
+      "output": "PASS 20 HTTP semantic checks\n",
+      "error": ""
+    }
+  ]
+}

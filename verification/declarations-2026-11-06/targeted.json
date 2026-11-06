@@ -1,0 +1,47 @@
+{
+  "status": "FAIL",
+  "results": [
+    {
+      "file": "tests/declaration_factor_oracles_20261106.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":149,\"cases\":18,\"scope\":\"Independent supplied-HTML declaration expectations and counterexamples; no live or indexing claims.\"}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/declaration_factor_chain_20261106.php",
+      "exit": 255,
+      "output": "",
+      "error": "PHP Fatal error:  Uncaught RuntimeException: old method comparison rejected in /var/www/html/tests/declaration_factor_chain_20261106.php:7\nStack trace:\n#0 /var/www/html/tests/declaration_factor_chain_20261106.php(15): ch()\n#1 {main}\n  thrown in /var/www/html/tests/declaration_factor_chain_20261106.php on line 7\n"
+    },
+    {
+      "file": "tests/integration/declaration_factor_persistence_20261106.php",
+      "exit": 255,
+      "output": "",
+      "error": "PHP Fatal error:  Uncaught RuntimeException: access isolated in /var/www/html/tests/integration/declaration_factor_persistence_20261106.php:6\nStack trace:\n#0 /var/www/html/tests/integration/declaration_factor_persistence_20261106.php(10): dp()\n#1 {main}\n  thrown in /var/www/html/tests/integration/declaration_factor_persistence_20261106.php on line 6\n"
+    },
+    {
+      "file": "tests/html_factor_oracles_20261105.php",
+      "exit": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":143,\"failures\":[],\"factor_ids\":[\"A22\",\"B19\",\"D06\",\"G09\",\"G14\",\"G15\",\"G16\",\"G18\",\"D07\",\"H10\",\"D08\",\"D09\",\"E03\",\"E04\",\"E17\",\"H02\",\"H05\",\"H18\",\"I06\",\"I07\",\"N10\"],\"scope\":\"Supplied static HTML declarations only. No business\\/legal validity, rendered usability, identity, factual freshness, search eligibility or ranking claims.\",\"fully_accepted\":false}\n",
+      "error": ""
+    },
+    {
+      "file": "tests/test_canonical_factor_semantics_v373.php",
+      "exit": 0,
+      "output": "PASS canonical factor semantics v373\n",
+      "error": ""
+    },
+    {
+      "file": "tests/test_http_factor_evidence_v315.php",
+      "exit": 0,
+      "output": "HTTP_FACTOR_EVIDENCE_V315 PASS\n",
+      "error": ""
+    },
+    {
+      "file": "tests/factor_presentation.php",
+      "exit": 0,
+      "output": "PASS 420 factor locale/source-scope contracts\n",
+      "error": ""
+    }
+  ]
+}

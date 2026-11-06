@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "removed": [
+    {
+      "path": "verification/declarations-2026-11-06/pdf/repaired-en.pdf",
+      "bytes": 590015,
+      "sha256": "1b32e5cf60bb02ae79ee3bdd1c50d0f69eed3d2b2e397bb913edebaad781a677",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "verification/declarations-2026-11-06/pdf/repaired-uk.pdf",
+      "bytes": 594614,
+      "sha256": "ce50106caa49ab853dd3388dc6abb2eac10382bd3ed8ff26e9083b25b30190fe",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "verification/declarations-2026-11-06/pdf/conflict-ru.pdf",
+      "bytes": 617866,
+      "sha256": "dcbaba91555e34491a3fdac70d072c5dee1e5aa8e120eede52dc44aa8d9ea64a",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "verification/declarations-2026-11-06/pdf/conflict-en.pdf",
+      "bytes": 605658,
+      "sha256": "9a478799c18eb600f0b721c9e5f298803f00ddaf753c5e71829955313435fda5",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "verification/declarations-2026-11-06/pdf/conflict-uk.pdf",
+      "bytes": 610278,
+      "sha256": "7456d0ccfeb9ae393dd8cfabe3aaacf2d5ebcbe89a3366b534969dea1999c54b",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "verification/declarations-2026-11-06/pdf/missing-ru.pdf",
+      "bytes": 594599,
+      "sha256": "3113b5db0404a6e14fdc6c77faf3b42e16e8eca5c9238a42f808e599bab28b81",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "verification/declarations-2026-11-06/pdf/missing-en.pdf",
+      "bytes": 582298,
+      "sha256": "1e7eec540f7620faff77d987e3c36d794735190626548b863fc4410e583e470f",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "verification/declarations-2026-11-06/pdf/missing-uk.pdf",
+      "bytes": 587419,
+      "sha256": "3dc0b1b5e5e70e91d19ca6602e917f1eef4c2d40936f122966205d1038c18577",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "verification/declarations-2026-11-06/pdf/repaired-ru.pdf",
+      "bytes": 602020,
+      "sha256": "58004a2638e9f1d7747676d16244f730209604bb999f7da014d66f25039fc515",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "/tmp/declaration-permissions.json",
+      "bytes": 349,
+      "sha256": "8cea075aad81d976a77e20c620c0b845687af907eeace13d1cebe2fc78042030",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "/tmp/declaration-permissions-2.json",
+      "bytes": 165,
+      "sha256": "0d8e911c1b629d4fc6a2a88548ab856ea08fb3ee4ab17608efd5426835128723",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "/tmp/declaration-permissions-3.json",
+      "bytes": 165,
+      "sha256": "0d8e911c1b629d4fc6a2a88548ab856ea08fb3ee4ab17608efd5426835128723",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    },
+    {
+      "path": "/tmp/declaration-final-permissions.json",
+      "bytes": 165,
+      "sha256": "0d8e911c1b629d4fc6a2a88548ab856ea08fb3ee4ab17608efd5426835128723",
+      "reason": "Own initial/reproducible scratch; final nine accepted PDFs and failure logs retained."
+    }
+  ],
+  "bytes_freed": 5385611,
+  "preserved": [
+    "historical receipts",
+    "final PDFs",
+    "failure diagnostics",
+    "private keys",
+    "database volume"
+  ],
+  "visual_review": {
+    "artifact": "visual-ru-page11.png",
+    "scope": "Russian conflict PDF page 11 only; localized text legible, no clipping; not whole-document or PDF-UA certification."
+  }
+}
