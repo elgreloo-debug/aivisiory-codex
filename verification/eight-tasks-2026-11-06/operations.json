@@ -1,0 +1,5 @@
+{
+    "status": "PASS",
+    "assertions": 14,
+    "scope": "Real local backup failure\/corruption\/recovery notifications and the documented small-archive CLI restore\/verify\/cleanup sequence. No million-row rerun."
+}

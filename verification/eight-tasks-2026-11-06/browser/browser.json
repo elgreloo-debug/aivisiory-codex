@@ -1,0 +1,346 @@
+{
+  "completed": true,
+  "scope": "Two selected forms: dataset view and confirmed delete,EN/RU/UA,keyboard/focus/labels/live alerts,390/1280px,real local HTTP and axe. Not full product or manual screen-reader certification.",
+  "checks": [
+    {
+      "name": "HTML locale en",
+      "status": "PASS"
+    },
+    {
+      "name": "labels en",
+      "status": "PASS"
+    },
+    {
+      "name": "required dataset error en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid field focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid described en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus visible en",
+      "status": "PASS"
+    },
+    {
+      "name": "native keyboard order en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized metrics en",
+      "status": "PASS"
+    },
+    {
+      "name": "first row page en",
+      "status": "PASS"
+    },
+    {
+      "name": "hostile query is text en",
+      "status": "PASS"
+    },
+    {
+      "name": "table headers en",
+      "status": "PASS"
+    },
+    {
+      "name": "next cursor page en",
+      "status": "PASS"
+    },
+    {
+      "name": "delete confirmation error en",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmation focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "checkbox keyboard en",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmation resets on context change en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized revoked error en",
+      "status": "PASS"
+    },
+    {
+      "name": "error alert focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "accessible alert live region en",
+      "status": "PASS"
+    },
+    {
+      "name": "network error has no technical leak en",
+      "status": "PASS"
+    },
+    {
+      "name": "offline announcement en",
+      "status": "PASS"
+    },
+    {
+      "name": "offline selection preserved en",
+      "status": "PASS"
+    },
+    {
+      "name": "online status en",
+      "status": "PASS"
+    },
+    {
+      "name": "viewport en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "viewport en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "axe chosen forms en",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML locale ru",
+      "status": "PASS"
+    },
+    {
+      "name": "labels ru",
+      "status": "PASS"
+    },
+    {
+      "name": "required dataset error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid field focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid described ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus visible ru",
+      "status": "PASS"
+    },
+    {
+      "name": "native keyboard order ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized metrics ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first row page ru",
+      "status": "PASS"
+    },
+    {
+      "name": "hostile query is text ru",
+      "status": "PASS"
+    },
+    {
+      "name": "table headers ru",
+      "status": "PASS"
+    },
+    {
+      "name": "next cursor page ru",
+      "status": "PASS"
+    },
+    {
+      "name": "delete confirmation error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmation focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "checkbox keyboard ru",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmation resets on context change ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized revoked error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "error alert focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "accessible alert live region ru",
+      "status": "PASS"
+    },
+    {
+      "name": "network error has no technical leak ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offline announcement ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offline selection preserved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "online status ru",
+      "status": "PASS"
+    },
+    {
+      "name": "viewport ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "viewport ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "axe chosen forms ru",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML locale uk",
+      "status": "PASS"
+    },
+    {
+      "name": "labels uk",
+      "status": "PASS"
+    },
+    {
+      "name": "required dataset error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid field focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid described uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus visible uk",
+      "status": "PASS"
+    },
+    {
+      "name": "native keyboard order uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized metrics uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first row page uk",
+      "status": "PASS"
+    },
+    {
+      "name": "hostile query is text uk",
+      "status": "PASS"
+    },
+    {
+      "name": "table headers uk",
+      "status": "PASS"
+    },
+    {
+      "name": "next cursor page uk",
+      "status": "PASS"
+    },
+    {
+      "name": "delete confirmation error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmation focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "checkbox keyboard uk",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmation resets on context change uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized revoked error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "error alert focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "accessible alert live region uk",
+      "status": "PASS"
+    },
+    {
+      "name": "network error has no technical leak uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offline announcement uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offline selection preserved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "online status uk",
+      "status": "PASS"
+    },
+    {
+      "name": "viewport uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "viewport uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "axe chosen forms uk",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed deletion UI",
+      "status": "PASS"
+    },
+    {
+      "name": "confirmed deletion persisted",
+      "status": "PASS"
+    }
+  ],
+  "axe": [
+    {
+      "lang": "en",
+      "result": {
+        "violations": []
+      }
+    },
+    {
+      "lang": "ru",
+      "result": {
+        "violations": []
+      }
+    },
+    {
+      "lang": "uk",
+      "result": {
+        "violations": []
+      }
+    }
+  ]
+}

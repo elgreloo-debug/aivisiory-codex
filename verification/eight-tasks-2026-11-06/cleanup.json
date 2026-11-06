@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "removed": [
+    {
+      "path": "/tmp/aivisiory-eight-permissions.json",
+      "bytes": 851,
+      "sha256": "e72efc3562062beaf2174308a0a4add2cf15e9bdf6548b9ae99e46854a126579",
+      "reason": "Own reproducible runtime-permission report; tracked runtime files already normalized."
+    },
+    {
+      "path": "/tmp/aivisiory-eight-browser-permissions.json",
+      "bytes": 165,
+      "sha256": "fe2ad22d1e79c5894751c44410a329c85b93ebe044ef8a064d3d50350f28fe3a",
+      "reason": "Own reproducible runtime-permission report; tracked runtime files already normalized."
+    },
+    {
+      "path": "/tmp/aivisiory-eight-final-permissions.json",
+      "bytes": 165,
+      "sha256": "fe2ad22d1e79c5894751c44410a329c85b93ebe044ef8a064d3d50350f28fe3a",
+      "reason": "Own reproducible runtime-permission report; tracked runtime files already normalized."
+    }
+  ],
+  "bytes_freed": 1181,
+  "preserved": [
+    "source",
+    "historical verification",
+    "database volume",
+    "private configuration",
+    "backup keys",
+    "archives"
+  ],
+  "scope": "Only three exact own temporary reports; test fixtures and containers cleaned by their test finalizers."
+}

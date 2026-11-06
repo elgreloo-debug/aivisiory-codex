@@ -33,6 +33,9 @@ final class LargeDataset {
    $r=self::read($db,$t,$u,$p,$id);$db->commit();return self::state($r);
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
+ public static function listing(\PDO $db,int $t,int $u,int $p):array{
+  self::enabled();if(!Security::projectAccess($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');$q=$db->prepare('SELECT id,service_id,state,row_count,created_at,metadata_json FROM large_datasets WHERE tenant_id=? AND project_id=? AND user_id=? ORDER BY created_at DESC,id DESC LIMIT 2');$q->execute([$t,$p,$u]);$items=[];foreach($q as $r){$m=json_decode($r['metadata_json'],true,32,JSON_THROW_ON_ERROR);$items[]=['id'=>$r['id'],'service'=>$r['service_id'],'state'=>$r['state'],'rows'=>(int)$r['row_count'],'created_at'=>$r['created_at'],'period'=>['start'=>$m['start'],'end'=>$m['end']],'currency'=>$m['currency']??null];}return ['items'=>$items];
+ }
  public static function status(\PDO $db,int $t,int $u,int $p,string $id):array{
   self::enabled();if(!Security::projectAccess($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');return self::state(self::read($db,$t,$u,$p,$id));
  }

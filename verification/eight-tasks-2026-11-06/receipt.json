@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "completed_tasks": 8,
+  "total_tasks": 8,
+  "tasks": [
+    {
+      "id": "documentation",
+      "status": "PASS",
+      "evidence": [
+        "documentation.json"
+      ]
+    },
+    {
+      "id": "large_dataset_negatives",
+      "status": "PASS",
+      "evidence": [
+        "data-gates.json",
+        "final-targets.json"
+      ]
+    },
+    {
+      "id": "localized_errors",
+      "status": "PASS",
+      "evidence": [
+        "unit.json",
+        "final-targets.json",
+        "browser/browser.json"
+      ]
+    },
+    {
+      "id": "local_backup_alerts",
+      "status": "PASS",
+      "evidence": [
+        "operations.json",
+        "live-operations.json"
+      ]
+    },
+    {
+      "id": "operations_preflight",
+      "status": "PASS",
+      "evidence": [
+        "final-targets.json",
+        "live-operations.json"
+      ]
+    },
+    {
+      "id": "restore_runbook",
+      "status": "PASS",
+      "evidence": [
+        "operations.json",
+        "documentation.json"
+      ]
+    },
+    {
+      "id": "selected_forms_accessibility",
+      "status": "PASS",
+      "evidence": [
+        "browser/browser.json"
+      ]
+    },
+    {
+      "id": "own_temporary_cleanup",
+      "status": "PASS",
+      "evidence": [
+        "cleanup.json"
+      ]
+    }
+  ],
+  "browser_checks": 80,
+  "general_acceptance": {
+    "full_services": 0,
+    "total_services": 35,
+    "full_factors": 0,
+    "total_factors": 349,
+    "bounded_factors": 140,
+    "unproven_factors": 209,
+    "baseline": "verification/acceptance-control-2026-11-06-r17/"
+  },
+  "reuse": {
+    "previous_full_regression": 472,
+    "not_rerun": true,
+    "calculation_code_unchanged_except_additive_listing": true,
+    "stream_crypto_core_unchanged": true
+  },
+  "limits": [
+    "Two selected forms; Chromium, not full product accessibility certification.",
+    "Synthetic quota counters, not new million-row load run.",
+    "Local notifications, not external delivery.",
+    "No external API, live payments or production activation."
+  ],
+  "sha256": {
+    "AGENTS.md": "86163ecf3dd6edd1f95e2dc8e363ba7b70dd8ba3cbb15840e1f038ff9ec08395",
+    "README.md": "93ca8d4381711da7b52e58112c3cf013b1ea64c982c5a09a40c60f4a50894293",
+    "config/app_clean_routes_v119.json": "5a6c913b8caf9f69cf5b584cbefdb138ac48a76a31eb6fca46fc62cea79f89dc",
+    "config/documentation_index.json": "b4ee8db81697007873522bbe58d5f87f805b55a94cbfdb9c67b9090a33d4223f",
+    "config/large_dataset_text_20261106.json": "3b43c0316daec013a9191c477a980c765b1d98c290cc4f1c19df1885f98a5135",
+    "docs/CURRENT_STATUS_RU.md": "8d91859b2eff4467b054b6217966240d95aa9f38a417b51fad3a78c7fe8fa879",
+    "docs/EIGHT_TASKS_2026_11_06_RU.md": "d4b7514e2d4ff5b1c9af61cc6b648a6eb756204533bb83f9ec2c96a50840120a",
+    "docs/EXECUTION_QUEUE_RU.md": "f4646025e1336a358899da802ce79a4225fbe3eeb75d4e0207887b0b041e9e2f",
+    "docs/LARGE_DATASET_CONTRACT_2026_11_06_RU.md": "b28a506d3f8c13014e7b1eeddc4f7dddca4c5547795a15ceb9afd6092bda8842",
+    "docs/OPERATIONS_CURRENT_RU.md": "db52201d77ff5d55b9f037c4253e36719b70a47b5b6d5e8c07949cc55b2d1895",
+    "docs/RESTORE_RUNBOOK_2026_11_06_RU.md": "9d93298fc5b8f0de457f537b9f97eede73b1496730be7cb2a220df7a2b0e2edb",
+    "docs/STREAM_BACKUP_CONTRACT_2026_11_06_RU.md": "449ce5c1bd6cecc29f41d826a8defbba7fba9164a498bbee18fd47f46cf2588b",
+    "public/.htaccess": "98f1e2bb82d8dc189993f580a22163bd5b70ed192a7f9007b60a1633ba6bd23c",
+    "public/api/large_datasets.php": "7c2be318b07024ba09d81fd1550b8654abb69f11930c7f3dc9ce60e80d32adb1",
+    "public/assets/css/large-datasets.css": "5517310bcdc5b1bb5b5c4a0c7d8b1467c2d206f8aab9f796e4c982dfe1d20044",
+    "public/assets/js/large-datasets.js": "88c47a5a138b9b20ab780278a5522a2265e38c6aaaacaec844b14cfb74c8252b",
+    "public/large_datasets.php": "204e98eb0f19c6f7c1b8d19204be6b2f7ce5a91f8c0bdc852e374fc4fbe925a6",
+    "scripts/operations_schedule.php": "79138bc1d0f00162c4d4b88ac7bad70dd03c237642b2c6ff4d836dab67751ab6",
+    "scripts/restore_stream_drill.php": "7a635fa57552131056610117a39bc8480604b0e280b5adda7fbbdff78e9de921",
+    "src/Operations/BackupAlert.php": "e1214629f1b0405eda1a96168fe9ff1db2377ee114e1ed7733d8c7cddf0d14cc",
+    "src/Operations/LocalSchedule.php": "a96a32c64ee8a2da13a490cc51712724887c98b3c5b5a4d99dbccd9e75e6cbc7",
+    "src/Operations/OperationsConfig.php": "a996cb74e6dbbd9093459152bb7088d690987367217b14574acdcdc418b3de80",
+    "src/Operations/PrivateOperationsPath.php": "af7d9aaaafd4fd1f182ec9ec2535f2fe932b5c1ef99806999c94f7d191f113fc",
+    "src/ServiceWorkbench/LargeDataset.php": "077b4fcfe86a674133315c1ac1044682b2512e3716ea22704c406d128f4e7295",
+    "src/ServiceWorkbench/LargeDatasetText.php": "e1b016f325580933974c41a7c35076910394ac75452a6032e7d34dcca58bad05",
+    "tests/backup_notifications_20261106.php": "e57bcded54ec53134fdcc4db11020448941edf5ec5d452f2940bfb631ffdea6f",
+    "tests/browser_eight_forms_20261106.py": "67dcee3a2b6dbdd4f8323d393f2e293d8b8a27a83e0b9415351b02a7eddcd8b7",
+    "tests/integration/eight_operations_20261106.php": "e66687682fa8a6c75c16f6611b7ffa964af4f676b7b53ab506c56d5c46d2d38d",
+    "tests/integration/large_dataset_http_20261106.php": "db47b7a80cfd1f28f9651399b531d96d49e65387ae460197e265dd42c86e713b",
+    "tests/integration/large_dataset_negative_20261106.php": "2bab289865633ee3ec92798dfb29da095c9b328fd3936d14c263865d5e41704d",
+    "tests/integration/local_schedule_cli_20261105.php": "2cd3f5b9fea5d283f7ee530ee77aadbdcfbd467bafb32ad987c7186991aac1d0",
+    "tests/large_dataset_text_20261106.php": "27907eda5e89bb6f94223849b8d53a2ade1be184e9a5f83b9b28034266ae1250",
+    "tests/operations_preflight_20261106.php": "0345a7ed36d64be6273f42eaf1db2bdd213d7a5343df3be3d7fcfb334f267e85",
+    "tests/stream_schedule_config_20261106.php": "188ba8a00024bd9b539009e2f136967ca7f08336d88b27cce026615761cb94b6",
+    "tests/support/EightTaskProof.php": "47e4748c080dbdb9abca5caf2a64070cb5a3b07a0f89178a0d56fca593002164",
+    "verification/eight-tasks-2026-11-06/browser-driver.log": "8a3f95038a938daa09c7c6ab86da9e058779b52bac21dbdb170d00477cd46689",
+    "verification/eight-tasks-2026-11-06/browser/browser.json": "981de5f874ec3460c08ca40d8effd6267d44605b09becd0551d741c39a81d329",
+    "verification/eight-tasks-2026-11-06/browser/screenshots/forms-en.png": "bf3d2a8179d66556fcecf3cf578367878e30a563f0fe0c0f17e84c1e46df7c34",
+    "verification/eight-tasks-2026-11-06/browser/screenshots/forms-ru.png": "4a69712de7258f6b8faae011a30e94ae1bf22c8fc1fecd6fb2e45e4977205231",
+    "verification/eight-tasks-2026-11-06/browser/screenshots/forms-uk.png": "57d1da2ea1506e73206267aaf6ef916ee83f5af4f9c9647122c2ed52526f2e9a",
+    "verification/eight-tasks-2026-11-06/cleanup.json": "5e893fb6661562a4512372b226dba7c11ee13cff097657d8e261195f39c640e8",
+    "verification/eight-tasks-2026-11-06/data-gates-logs/0-large_dataset_negative_20261106.log": "c2722246b826d603e51e56ce05361ac636382ebcc12bf01168c092560d81a831",
+    "verification/eight-tasks-2026-11-06/data-gates-logs/1-large_dataset_20261105.log": "fcb149443721eb9f605127f840493d35f77d269ebcabfaf187fa12b99a2458cc",
+    "verification/eight-tasks-2026-11-06/data-gates-logs/2-large_dataset_http_20261106.log": "750b1a3728d7d1e7829dc7b4eae684b0a10eff434c37b987531de456c7a343ab",
+    "verification/eight-tasks-2026-11-06/data-gates-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/eight-tasks-2026-11-06/data-gates.json": "c2f47bcd1af9c6b53c49f54895980a06a9c25a2c4e7213f0b14cf2bd1ebbab04",
+    "verification/eight-tasks-2026-11-06/documentation.json": "894e2742fec20b12d1366e63dd220315d60d4c35de1cf8756d7536c7151053b7",
+    "verification/eight-tasks-2026-11-06/final-targets-logs/0-operations_preflight_20261106.log": "f0561fe9fbca9455e43d98b9af33d41fac51bca02efe12bc59048ece538e9de8",
+    "verification/eight-tasks-2026-11-06/final-targets-logs/1-large_dataset_http_20261106.log": "1b591e36532363d4217c39a430de24135734294a430eb4c810f2318989cdad36",
+    "verification/eight-tasks-2026-11-06/final-targets-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/eight-tasks-2026-11-06/final-targets.json": "7e05acfa396f4233059e157caf43e187fce8fed5b341c43cf9d7e60f505de807",
+    "verification/eight-tasks-2026-11-06/lint.json": "be3bdbe2e54da1dbbfe167fb342de3fe0a43896c594423a922e157cd2720d9b7",
+    "verification/eight-tasks-2026-11-06/live-operations.json": "24c5c15e291811e8c26f0fdff0ab5ea59248bb4432b763639b229c0d9c1af177",
+    "verification/eight-tasks-2026-11-06/operations-driver.log": "1df68a13729f988d283f55e64a3488e22b3d1ca9b5118d9e746d4ba84a60ae21",
+    "verification/eight-tasks-2026-11-06/operations-gates-logs/0-eight_operations_20261106.log": "41b42af7ff66114dea00933214961679540750626929600f6f325c11d00cd5f4",
+    "verification/eight-tasks-2026-11-06/operations-gates-logs/1-local_schedule_cli_20261105.log": "51a5f35b3d4d1f6400def8d01a7951fda91a080ba4b3a1721db89b9869dac647",
+    "verification/eight-tasks-2026-11-06/operations-gates-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/eight-tasks-2026-11-06/operations-gates.json": "26abf52a9cfc3f76d8d5cb6021628d771b4cdf6cc642d1e606b7bcb5fc2b434f",
+    "verification/eight-tasks-2026-11-06/operations.json": "992242fe5a2efa1489c3797584276bee07eb1014a8a142f96bf257083f1d6215",
+    "verification/eight-tasks-2026-11-06/php-files.json": "0ec2601949d84ab641263f328ee4c0c7d1052bf6c5dced91e5a7041be2ba662e",
+    "verification/eight-tasks-2026-11-06/schedule-cli.json": "e9484ef2b33c2f05768beffdf3d97a63c7f56852803c90689e4ff58396a603c8",
+    "verification/eight-tasks-2026-11-06/unit-logs/0-operations_preflight_20261106.log": "679140cd1046312b1ca4e1746300ad91865cb953d13a5508145a1f8daac7abf9",
+    "verification/eight-tasks-2026-11-06/unit-logs/1-backup_notifications_20261106.log": "66b41c7993b65dd75790c9e26aefbb84549817e656e825ea5ebafca6ab55264a",
+    "verification/eight-tasks-2026-11-06/unit-logs/2-large_dataset_text_20261106.log": "cdccd9c6585974ddddfb1b04d7120be647effdf948f23534ad21cd553c18a8b4",
+    "verification/eight-tasks-2026-11-06/unit-logs/3-local_schedule_20261105.log": "0d2b87212c93595d78070dfb264da71546b1201755e7ba433dd21a5af95380fd",
+    "verification/eight-tasks-2026-11-06/unit-logs/4-stream_schedule_config_20261106.log": "e7ce8db9d2a426bc81019e3b765d55fb40967e1b3fac5ac4d251597a34099027",
+    "verification/eight-tasks-2026-11-06/unit-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/eight-tasks-2026-11-06/unit.json": "a8a3bb4548bff6276b364ffe63e202e769b145735c9f6dc0941ebbf1c6082931"
+  }
+}

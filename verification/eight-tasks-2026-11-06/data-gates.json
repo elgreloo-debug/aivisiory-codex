@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/large_dataset_negative_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/data-gates-logs/0-large_dataset_negative_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":39,\"scope\":\"Own small fixtures and explicit synthetic quota counters; no repeated million-row load.\"}\n",
+      "seconds": 0.17
+    },
+    {
+      "file": "tests/integration/large_dataset_20261105.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/data-gates-logs/1-large_dataset_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":33}\n",
+      "seconds": 0.159
+    },
+    {
+      "file": "tests/integration/large_dataset_http_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/data-gates-logs/2-large_dataset_http_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":18,\"scope\":\"Real local PHP HTTP, persisted sessions, CSRF, project\\/owner access, retained rows\\/groups\\/factors and confirmed erase; no external calls.\"}\n",
+      "seconds": 0.343
+    }
+  ],
+  "assertions_enabled": true
+}

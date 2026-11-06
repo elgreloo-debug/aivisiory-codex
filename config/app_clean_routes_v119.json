@@ -486,6 +486,11 @@
       "path": "/api/large-datasets",
       "script": "public/api/large_datasets.php",
       "zone": "customer_or_api"
+    },
+    {
+      "path": "/large-datasets",
+      "script": "public/large_datasets.php",
+      "zone": "customer_or_api"
     }
   ]
 }

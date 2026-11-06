@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Operations/OperationsConfig.php';
+use AIVisiory\Operations\OperationsConfig as C;
+$dir=sys_get_temp_dir().'/ops-preflight-'.bin2hex(random_bytes(8));mkdir($dir,0700);mkdir($dir.'/backups',0700);mkdir($dir.'/alerts',0700);$key=$dir.'/key';file_put_contents($key,base64_encode(random_bytes(32)));chmod($key,0600);$path=$dir.'/config.json';$n=0;
+function op(bool $v,string $label):void{global $n;$n++;if(!$v)throw new RuntimeException($label);}
+function opConfig(string $path,array $c,bool $valid):void{file_put_contents($path,json_encode($c,JSON_THROW_ON_ERROR));chmod($path,0600);try{C::load($path);if(!$valid)throw new LogicException('invalid config accepted');op(true,'valid preflight');}catch(InvalidArgumentException|RuntimeException|JsonException $e){if($valid)throw $e;op(true,'invalid config rejected');}}
+try{
+ $base=['version'=>1,'state_file'=>$dir.'/state.json','alert_directory'=>$dir.'/alerts','backup_directory'=>$dir.'/backups','backup_key_file'=>$key,'backup_keep'=>2,'backup_format'=>'stream-v1','tasks'=>[['id'=>'backup','enabled'=>true,'interval_seconds'=>3600]]];opConfig($path,$base,true);
+ foreach([['backup_keep'=>0],['backup_keep'=>366],['backup_keep'=>'2'],['import_retention_days'=>0],['backup_format'=>'shell'],['state_file'=>'relative.json'],['state_file'=>$dir.'/../escape.json'],['state_file'=>dirname(__DIR__).'/public/state.json'],['state_file'=>$path],['state_file'=>$key],['backup_directory'=>$dir.'/alerts'],['unexpected_secret'=>'SYNTHETIC_SECRET'],['tasks'=>['named'=>$base['tasks'][0]]],['tasks'=>[['id'=>'backup','enabled'=>'YES','interval_seconds'=>3600]]],['tasks'=>[['id'=>'backup','enabled'=>true,'interval_seconds'=>59]]],['tasks'=>[['id'=>'backup','enabled'=>true,'interval_seconds'=>2592001]]],['tasks'=>[['id'=>'backup','enabled'=>true,'interval_seconds'=>3600,'command'=>'arbitrary shell']]],['tasks'=>[$base['tasks'][0],$base['tasks'][0]]]] as $change)opConfig($path,array_replace($base,$change),false);
+ chmod($dir.'/alerts',0600);opConfig($path,$base,false);chmod($dir.'/alerts',0700);chmod($key,0644);opConfig($path,$base,false);chmod($key,0600);$original=file_get_contents($key);file_put_contents($key,'INVALID_KEY_SECRET');opConfig($path,$base,false);file_put_contents($key,$original);symlink($key,$dir.'/link');opConfig($path,array_replace($base,['backup_key_file'=>$dir.'/link']),false);unlink($dir.'/link');
+ symlink($key,$dir.'/alerts/alerts.jsonl');opConfig($path,$base,false);unlink($dir.'/alerts/alerts.jsonl');symlink($key,$dir.'/backups/rotation.lock');opConfig($path,$base,false);unlink($dir.'/backups/rotation.lock');
+ file_put_contents($dir.'/backups/key',$original);chmod($dir.'/backups/key',0600);opConfig($path,array_replace($base,['backup_key_file'=>$dir.'/backups/key']),false);
+ file_put_contents($dir.'/state.json',str_repeat('x',1048577));chmod($dir.'/state.json',0600);opConfig($path,$base,false);unlink($dir.'/state.json');
+ op(!is_file($dir.'/state.json.lock')&&glob($dir.'/alerts/*')===[]&&count(glob($dir.'/backups/*'))===1,'preflight performs no operational writes');
+ file_put_contents($path,json_encode($base));chmod($path,0600);op(!str_contains(json_encode(C::load($path)),trim($original)),'config result does not contain key bytes');echo json_encode(['status'=>'PASS','assertions'=>$n])."\n";
+}finally{foreach(['backups','alerts'] as $sub){foreach(glob($dir.'/'.$sub.'/*') as $p)unlink($p);rmdir($dir.'/'.$sub);}foreach(glob($dir.'/*') as $p)unlink($p);rmdir($dir);}

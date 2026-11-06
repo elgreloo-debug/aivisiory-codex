@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../support/LargeDatasetFixture.php';require_once __DIR__.'/../../src/ServiceWorkbench/LargeDatasetText.php';
 use AIVisiory\Security\Security;
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
 $f=new LargeDatasetFixture();$db=$f->db;$t=$f->tenant;$u=$f->user;$p=$f->projects[0];$dir=sys_get_temp_dir().'/large-http-'.bin2hex(random_bytes(8));mkdir($dir,0700);$process=null;$n=0;putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
@@ -33,6 +33,7 @@ try{
  [$code,$s]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$id,'action'=>'rows','limit'=>1]);lh($code===200&&$s['rows'][0]['query']==='audit'&&!$s['has_more'],'HTTP retained rows');
  [$code]=lhRequest($base,$other,'GET',['project_id'=>$p,'id'=>$id,'action'=>'summary']);lh($code===404,'other project member cannot read owner dataset');
  [$code]=lhRequest($base,$owner,'GET',['project_id'=>$f->projects[1],'id'=>$id,'action'=>'summary']);lh($code===404,'other project cannot read dataset');
+ foreach(['en','ru','uk','ua'] as $language){[$code,$body]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$id,'action'=>'rows','after'=>-1,'lang'=>$language]);$expected=AIVisiory\ServiceWorkbench\LargeDatasetText::locale($language);lh($code===422&&$body['language']===$expected&&$body['message']===AIVisiory\ServiceWorkbench\LargeDatasetText::message($body['error'],$expected),'localized cursor error '.$language);[$code,$body]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$id,'action'=>'summary','lang'=>$language,'unknown'=>'PRIVATE_SENTINEL']);lh($code===422&&!str_contains($body['message'],'PRIVATE_SENTINEL')&&$body['message']!==$body['error'],'localized unknown field '.$language);}
  [$code]=lhRequest($base,$owner,'POST',$common+['action'=>'erase']);lh($code===422,'explicit deletion confirmation required');
  [$code]=lhRequest($base,$owner,'POST',$common+['action'=>'erase','confirmation'=>'DELETE LARGE DATASET']);lh($code===200,'confirmed HTTP erase');
  [$code]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$id,'action'=>'summary']);lh($code===404,'deleted data not readable');

@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/eight_operations_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/operations-gates-logs/0-eight_operations_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14,\"scope\":\"Real local backup failure\\/corruption\\/recovery notifications and the documented small-archive CLI restore\\/verify\\/cleanup sequence. No million-row rerun.\"}\n",
+      "seconds": 2.644
+    },
+    {
+      "file": "tests/integration/local_schedule_cli_20261105.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/operations-gates-logs/1-local_schedule_cli_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 8 real local scheduler checks\n",
+      "seconds": 0.214
+    }
+  ],
+  "assertions_enabled": true
+}

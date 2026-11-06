@@ -35,3 +35,7 @@ Erase требует точного подтверждения DELETE LARGE DATA
 Миллионный сценарий прошёл на реальной локальной MySQL:1000000строк,2000частей,113888890байт исходника и144890890байт нормализованных данных, около93с. CLI memory_limit96MiB; peak6MiB относится к родительскому тесту, а не измерению памяти дочернего CLI. Проверены resume, точные агрегаты/разрез, факторы, первичный индекс курсора и удаление собственных данных.
 
 Открыты: браузерный streaming upload/resume1M, canonical/native JSON этого масштаба, большой UI/PDF, все факторные ветви, concurrency/fault soak и production resource/cost gates. Legacy encrypted snapshot сохраняет лимит64MiB. Новый потоковый backup/restore локально проверен на архиве338MB и1Mfixture rows; контракт STREAM_BACKUP_CONTRACT_2026_11_06_RU.md задаёт ограничения1GiB/4MiB-record. Offsite/PITR/productionRPO/RTO по-прежнему не приняты. Текущий тест не выдаётся за полную приёмку сервисов GSC/GA4 или production.
+
+## Актуальный интерфейс и ошибки
+
+Локальная страница `/large-datasets` поддерживает listing текущего владельца/проекта, summary, rows, groups, factors и подтверждённое erase. Файловой загрузки через страницу нет. API принимает `lang`, ошибки содержат прежний машинный `error` и безопасные локализованные `message`/`language`; en/ru/uk, alias ua → uk. Авторизация, CSRF и test-only gate сохранены. Проверки: `verification/eight-tasks-2026-11-06/`; 80 Chromium-проверок двух форм не являются полной UI-приёмкой. Лимиты 1M строк/256 MiB, 500 строк/512 KiB chunk, 4096 chunks не изменены.

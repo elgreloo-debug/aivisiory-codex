@@ -86,6 +86,21 @@
       "path": "docs/STREAM_BACKUP_CONTRACT_2026_11_06_RU.md",
       "status": "CURRENT",
       "role": "Current bounded stream backup, isolated restore and operational limits"
+    },
+    {
+      "path": "README.md",
+      "status": "CURRENT",
+      "role": "Current local task instructions and evidence"
+    },
+    {
+      "path": "docs/RESTORE_RUNBOOK_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "Current local task instructions and evidence"
+    },
+    {
+      "path": "docs/EIGHT_TASKS_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "Current local task instructions and evidence"
     }
   ]
 }

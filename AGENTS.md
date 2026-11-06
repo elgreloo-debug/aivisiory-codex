@@ -48,6 +48,8 @@
 
 ## Актуальный рабочий контекст
 
+Последний этап: восемь локальных задач, docs/EIGHT_TASKS_2026_11_06_RU.md и verification/eight-tasks-2026-11-06/receipt.json. Строгий operations preflight, backup alerts, restore drill, локализованный viewer и две выбранные формы. Текущая очередь — docs/EXECUTION_QUEUE_RU.md. Исторические числа ниже относятся к прежним этапам; общая приёмка остаётся 0/35 и 0/349.
+
 Продолжение6 ноября2026 — потоковый backup: `docs/STREAM_BACKUP_CONTRACT_2026_11_06_RU.md`. Новый aivisiory-stream-v1 (sodium secretstream), без plaintext spool; legacy AIV516/64MiB не изменён. Архив338115826байт восстановлен в свежую изолированную схему:78таблиц,1000000fixture-строк +167остальных, полная проверка данных/FK,≈70с, peakPHP≈16MiB. Codec/tamper/framing и rotation — PASS; общая регрессия472/472 PASS. Ограничения:1GiB archive/4MiB record/512tables/10Mrows; только InnoDB, без views/routines/triggers/events и concurrent DDL. Proofs `verification/stream-backup-2026-11-06/`, `verification/stream-backup-regression-2026-11-06/`.
 
 Реальное локальное расписание переключено на stream-v1 с отдельным приватным ключом. Ключ/архив legacy сохранены; подтверждён actual scheduled authenticated backup77tables/167rows. Rotation не удаляет corrupt/unknown/other-key archives; requires_attention сохраняется. Тестовые данные/restore-схемы/338MB archive удалены только после сверки. Scheduler/MySQL остаются активными; source schema48migrations/77tables. Offsite, ключи вне среды, PITR/failover, productionRPO/RTO и archive legal-hold policy остаются открытыми.

@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/operations_preflight_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/final-targets-logs/0-operations_preflight_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":29}\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/integration/large_dataset_http_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/final-targets-logs/1-large_dataset_http_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":26,\"scope\":\"Real local PHP HTTP, persisted sessions, CSRF, project\\/owner access, retained rows\\/groups\\/factors and confirmed erase; no external calls.\"}\n",
+      "seconds": 0.331
+    }
+  ],
+  "assertions_enabled": true
+}

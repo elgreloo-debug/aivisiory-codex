@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/operations_preflight_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/unit-logs/0-operations_preflight_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":26}\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/backup_notifications_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/unit-logs/1-backup_notifications_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":10}\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/large_dataset_text_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/unit-logs/2-large_dataset_text_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":45}\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/local_schedule_20261105.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/unit-logs/3-local_schedule_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 11 local schedule assertions\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/stream_schedule_config_20261106.php",
+      "status": "PASS",
+      "log": "verification/eight-tasks-2026-11-06/unit-logs/4-stream_schedule_config_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":4}\n",
+      "seconds": 0.122
+    }
+  ],
+  "assertions_enabled": true
+}

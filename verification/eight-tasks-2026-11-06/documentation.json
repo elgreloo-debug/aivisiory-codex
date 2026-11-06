@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "index_documents": 20,
+  "cli_verify_syntax": "php scripts/stream_backup.php verify /absolute/archive",
+  "restore_sequence_test": "operations.json",
+  "large_dataset_calculation_code_unchanged": true,
+  "scope": "Current operating instructions updated; historical evidence preserved."
+}

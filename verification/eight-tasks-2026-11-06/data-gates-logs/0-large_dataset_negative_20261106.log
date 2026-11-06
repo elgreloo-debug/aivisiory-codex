@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":39,"scope":"Own small fixtures and explicit synthetic quota counters; no repeated million-row load."}

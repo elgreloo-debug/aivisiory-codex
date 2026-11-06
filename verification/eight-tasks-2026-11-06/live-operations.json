@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "preflight": "PASS",
+  "scheduler_recreated": true,
+  "scheduler_health": "healthy",
+  "mysql_health": "healthy",
+  "backup_state": "SUCCEEDED",
+  "notification": {
+    "emitted": true,
+    "requires_attention": false,
+    "type": "BACKUP_OK"
+  },
+  "key_mode": "0o600",
+  "legacy_key_preserved": true,
+  "source_database_preserved": true
+}
