@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "tasks": {
+    "javascript": {
+      "status": "PASS",
+      "files": [
+        "public/assets/js/large-datasets.js",
+        "public/assets/js/large-upload-reader.js",
+        "public/assets/js/large-upload.js"
+      ]
+    },
+    "documentation_links": {
+      "status": "PASS",
+      "documents": 20,
+      "local_links": 30
+    },
+    "translations": {
+      "status": "PASS",
+      "locales": [
+        "en",
+        "ru",
+        "uk"
+      ],
+      "keys_per_locale": 110,
+      "ua_alias": "uk; runtime acceptance reused from eight-tasks unit.json"
+    },
+    "evidence_integrity": {
+      "status": "PASS",
+      "receipt": "verification/html-local-states-2026-11-06/receipt.json",
+      "files": 57
+    },
+    "secret_hygiene": {
+      "status": "PASS",
+      "scanned_text_files": 109,
+      "private_tracked_files": 0,
+      "ignore_probes": 4,
+      "scope": "Implementation commit 6db7373 plus current changes; known token/private-key/credential-URL patterns, not a full security audit."
+    }
+  },
+  "negative_controls": 4,
+  "source_sha256": "c47ed65bd74b087f63b495f84a238a3e6823f5e533cb74362b39a6f0e89817b1"
+}

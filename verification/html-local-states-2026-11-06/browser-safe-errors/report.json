@@ -1,0 +1,739 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "metadata empty API en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata empty SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "content empty API en",
+      "status": "PASS"
+    },
+    {
+      "name": "content empty SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized invalid_html en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert invalid_html en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus invalid_html en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata real invalid HTML en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized required en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert required en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus required en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata required HTML prevents request en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized network en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert network en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata failed before request en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata loading disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata retry recovered en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata stale invalid cleared en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized network en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert network en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata response-loss idempotency en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata zero charge en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized invalid_html en",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert invalid_html en",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus invalid_html en",
+      "status": "PASS"
+    },
+    {
+      "name": "content real invalid HTML en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized required en",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert required en",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus required en",
+      "status": "PASS"
+    },
+    {
+      "name": "content required HTML prevents request en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized network en",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert network en",
+      "status": "PASS"
+    },
+    {
+      "name": "content failed before request en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content loading disabled en",
+      "status": "PASS"
+    },
+    {
+      "name": "content retry recovered en",
+      "status": "PASS"
+    },
+    {
+      "name": "content stale invalid cleared en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized network en",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert network en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content response-loss idempotency en",
+      "status": "PASS"
+    },
+    {
+      "name": "content zero charge en",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped axe en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata empty API ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata empty SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content empty API ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content empty SSR ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized invalid_json ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert invalid_json ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus invalid_json ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized invalid_html ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert invalid_html ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus invalid_html ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata real invalid HTML ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized required ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert required ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus required ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata required HTML prevents request ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized network ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert network ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata failed before request ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata loading disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata retry recovered ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata stale invalid cleared ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized network ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert network ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata response-loss idempotency ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata zero charge ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized invalid_json ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert invalid_json ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus invalid_json ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized invalid_html ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert invalid_html ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus invalid_html ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content real invalid HTML ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized required ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert required ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus required ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content required HTML prevents request ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized network ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert network ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content failed before request ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content loading disabled ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content retry recovered ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content stale invalid cleared ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized network ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert network ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content response-loss idempotency ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content zero charge ru",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped axe ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata empty API uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata empty SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content empty API uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content empty SSR uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized invalid_json uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert invalid_json uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus invalid_json uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized invalid_html uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert invalid_html uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus invalid_html uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata real invalid HTML uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized required uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert required uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus required uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata required HTML prevents request uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized network uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert network uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata failed before request uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata loading disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata retry recovered uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata stale invalid cleared uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized network uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert network uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata response-loss idempotency uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata zero charge uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized invalid_json uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert invalid_json uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus invalid_json uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized invalid_html uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert invalid_html uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus invalid_html uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content real invalid HTML uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized required uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert required uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content focus required uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content required HTML prevents request uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized network uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert network uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content failed before request uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content loading disabled uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content retry recovered uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content stale invalid cleared uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized network uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content alert network uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "content response-loss idempotency uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content zero charge uk",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped axe uk",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 7.766,
+  "own_fixtures_cleaned": true
+}

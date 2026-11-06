@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/content_store_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/content-local-2026-11-06/store-logs/0-content_store_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 708 content MySQL/oracle/tenant/ACL/replay checks; own fixtures removed\n",
+      "seconds": 0.916
+    }
+  ],
+  "assertions_enabled": true
+}

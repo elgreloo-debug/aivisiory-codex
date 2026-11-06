@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "API error status hidden-error en",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error hidden-error en",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak hidden-error en",
+      "status": "PASS"
+    },
+    {
+      "name": "API error status unknown-service en",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error unknown-service en",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak unknown-service en",
+      "status": "PASS"
+    },
+    {
+      "name": "API error status input-size en",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error input-size en",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak input-size en",
+      "status": "PASS"
+    },
+    {
+      "name": "API error status hidden-error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error hidden-error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak hidden-error ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API error status unknown-service ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error unknown-service ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak unknown-service ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API error status input-size ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error input-size ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak input-size ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API error status hidden-error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error hidden-error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak hidden-error uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API error status unknown-service uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error unknown-service uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak unknown-service uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API error status input-size uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API safe error input-size uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API no detail leak input-size uk",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 2.642,
+  "own_fixtures_cleaned": true
+}

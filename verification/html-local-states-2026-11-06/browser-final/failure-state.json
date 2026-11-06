@@ -1,0 +1,59 @@
+{
+  "message": "Check the fields, data format and project access.",
+  "role": "alert",
+  "focus": "service-message",
+  "disabled": false,
+  "jsonLength": 12,
+  "invalid": [
+    {
+      "id": ""
+    },
+    {
+      "id": "",
+      "message": "Please fill out this field."
+    },
+    {
+      "id": "saved-analysis-form"
+    },
+    {
+      "id": "analysis-html",
+      "message": "Please fill out this field."
+    },
+    {
+      "id": "offline-job-form"
+    },
+    {
+      "id": "offline-job-id",
+      "message": "Please fill out this field."
+    },
+    {
+      "id": "offline-billing-form"
+    },
+    {
+      "id": "billing-job-id",
+      "message": "Please fill out this field."
+    },
+    {
+      "id": "dataset-comparison-form"
+    },
+    {
+      "id": "",
+      "message": "Please fill out this field."
+    },
+    {
+      "id": "",
+      "message": "Please fill out this field."
+    },
+    {
+      "id": "monitor-form"
+    },
+    {
+      "id": "",
+      "message": "Please fill out this field."
+    },
+    {
+      "id": "",
+      "message": "Please fill out this field."
+    }
+  ]
+}

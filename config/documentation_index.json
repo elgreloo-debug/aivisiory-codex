@@ -146,6 +146,11 @@
       "path": "docs/METADATA_LOCAL_ACCEPTANCE_2026_11_06_RU.md",
       "status": "CURRENT",
       "role": "Supplied HTML metadata contract, canonical correction and bounded acceptance evidence"
+    },
+    {
+      "path": "docs/HTML_LOCAL_REVIEW_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "Metadata gate-by-gate reconciliation, accessible HTML error/retry states and content markup acceptance scope"
     }
   ]
 }

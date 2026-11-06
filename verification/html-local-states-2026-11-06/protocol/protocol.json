@@ -1,0 +1,25 @@
+{
+    "status": "PASS",
+    "assertions": 23,
+    "canonical_services": 35,
+    "covered_modes": 2,
+    "modes": {
+        "metadata\/html": {
+            "service_id": "metadata",
+            "executor_service": "metadata",
+            "mode": "html",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.metadata",
+            "status": "PASS"
+        },
+        "content\/html": {
+            "service_id": "content",
+            "executor_service": "content",
+            "mode": "html",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.content",
+            "status": "PASS"
+        }
+    },
+    "failures": [],
+    "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical\/quality predicate or full service acceptance.",
+    "fully_accepted_services": 0
+}

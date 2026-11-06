@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 21.588,
+  "own_fixtures_cleaned": true
+}

@@ -28,6 +28,17 @@ class MatrixChecks(unittest.TestCase):
   p0=self.matrix['packages'][0];self.assertEqual(p0['services'],['fix_verification','technical_seo','keyword_recommendations'])
   for r in self.matrix['criteria']:
    if r['gate'] in ['browser_all_locales','accessibility_and_pdfua','visual_pdf_and_reading_order']:self.assertTrue(r['execution_constraints'])
+ def test_local_scope_review_cannot_promote_full_service_or_gate(self):
+  import runpy,copy
+  from unittest.mock import patch
+  build=runpy.run_path(str(ROOT/'scripts/build_service_gap_matrix_20261106.py'))['build'];original=build.__globals__['read'];path='config/metadata_local_review_20261106.json'
+  for kind in ['service','gate']:
+   invalid=copy.deepcopy(original(path))
+   if kind=='service':invalid['full_service_accepted']=True
+   else:invalid['gates']['complete_specification']['full_gate_closed']=True
+   with patch.dict(build.__globals__,{'read':lambda p:invalid if p==path else original(p)}):
+    with self.assertRaisesRegex(ValueError,'LOCAL_REVIEW_CANNOT_PROMOTE_FULL_ACCEPTANCE|INVALID_LOCAL_SCOPE_REVIEW'):build()
+
  def test_frozen_inputs_and_output_overwrite_guard(self):
   provenance=json.loads((OUT/'provenance.json').read_text())
   for p,digest in provenance['input_sha256'].items():self.assertEqual(hashlib.sha256((ROOT/p).read_bytes()).hexdigest(),digest,p)

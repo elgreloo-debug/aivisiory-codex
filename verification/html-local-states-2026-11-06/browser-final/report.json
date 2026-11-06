@@ -1,0 +1,47 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "metadata empty API en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata empty SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "content empty API en",
+      "status": "PASS"
+    },
+    {
+      "name": "content empty SSR en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata alert invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata focus invalid_json en",
+      "status": "PASS"
+    },
+    {
+      "name": "focused submit",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized invalid_html en",
+      "status": "FAIL"
+    }
+  ],
+  "duration_seconds": 2.37,
+  "own_fixtures_cleaned": true
+}

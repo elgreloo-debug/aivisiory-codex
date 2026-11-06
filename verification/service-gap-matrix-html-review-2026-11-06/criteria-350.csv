@@ -1,0 +1,351 @@
+service_id,gate,label_ru,baseline_status,full_gate_closed,work_without_api,done_when
+page_seo,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+page_seo,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+page_seo,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+page_seo,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+page_seo,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+page_seo,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+page_seo,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+page_seo,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+page_seo,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+page_seo,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+technical_seo,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+technical_seo,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+technical_seo,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+technical_seo,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+technical_seo,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+technical_seo,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+technical_seo,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+technical_seo,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+technical_seo,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+technical_seo,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+metadata,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+metadata,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+metadata,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+metadata,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+metadata,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+metadata,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+metadata,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+metadata,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+metadata,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+metadata,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+content,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+content,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+content,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+content,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+content,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+content,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+content,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+content,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+content,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+content,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+geo_readiness,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+geo_readiness,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+geo_readiness,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+geo_readiness,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+geo_readiness,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+geo_readiness,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+geo_readiness,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+geo_readiness,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+geo_readiness,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+geo_readiness,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+schema,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+schema,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+schema,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+schema,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+schema,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+schema,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+schema,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+schema,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+schema,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+schema,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+images,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+images,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+images,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+images,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+images,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+images,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+images,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+images,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+images,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+images,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+internal_links,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+internal_links,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+internal_links,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+internal_links,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+internal_links,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+internal_links,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+internal_links,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+internal_links,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+internal_links,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+internal_links,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+indexability,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+indexability,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+indexability,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+indexability,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+indexability,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+indexability,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+indexability,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+indexability,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+indexability,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+indexability,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+robots_sitemap,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+robots_sitemap,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+robots_sitemap,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+robots_sitemap,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+robots_sitemap,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+robots_sitemap,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+robots_sitemap,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+robots_sitemap,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+robots_sitemap,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+robots_sitemap,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+fix_verification,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+fix_verification,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+fix_verification,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+fix_verification,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+fix_verification,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+fix_verification,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+fix_verification,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+fix_verification,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+fix_verification,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+fix_verification,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+broken_links,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+broken_links,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+broken_links,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+broken_links,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+broken_links,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+broken_links,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+broken_links,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+broken_links,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+broken_links,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+broken_links,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+gsc,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+gsc,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+gsc,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+gsc,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+gsc,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+gsc,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+gsc,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+gsc,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+gsc,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+gsc,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+gsc_queries,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+gsc_queries,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+gsc_queries,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+gsc_queries,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+gsc_queries,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+gsc_queries,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+gsc_queries,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+gsc_queries,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+gsc_queries,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+gsc_queries,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+ga4,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+ga4,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+ga4,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+ga4,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+ga4,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+ga4,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+ga4,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+ga4,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+ga4,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+ga4,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+keyword_recommendations,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+keyword_recommendations,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+keyword_recommendations,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+keyword_recommendations,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+keyword_recommendations,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+keyword_recommendations,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+keyword_recommendations,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+keyword_recommendations,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+keyword_recommendations,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+keyword_recommendations,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+rank_tracking,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+rank_tracking,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+rank_tracking,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+rank_tracking,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+rank_tracking,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+rank_tracking,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+rank_tracking,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+rank_tracking,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+rank_tracking,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+rank_tracking,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+competitor_analysis,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+competitor_analysis,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+competitor_analysis,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+competitor_analysis,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+competitor_analysis,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+competitor_analysis,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+competitor_analysis,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+competitor_analysis,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+competitor_analysis,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+competitor_analysis,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+content_gaps,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+content_gaps,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+content_gaps,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+content_gaps,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+content_gaps,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+content_gaps,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+content_gaps,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+content_gaps,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+content_gaps,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+content_gaps,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+search_intent,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+search_intent,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+search_intent,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+search_intent,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+search_intent,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+search_intent,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+search_intent,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+search_intent,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+search_intent,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+search_intent,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+ai_page_analysis,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+ai_page_analysis,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+ai_page_analysis,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+ai_page_analysis,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+ai_page_analysis,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+ai_page_analysis,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+ai_page_analysis,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+ai_page_analysis,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+ai_page_analysis,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+ai_page_analysis,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+ai_mentions,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+ai_mentions,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+ai_mentions,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+ai_mentions,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+ai_mentions,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+ai_mentions,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+ai_mentions,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+ai_mentions,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+ai_mentions,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+ai_mentions,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+pagespeed,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+pagespeed,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+pagespeed,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+pagespeed,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+pagespeed,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+pagespeed,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+pagespeed,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+pagespeed,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+pagespeed,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+pagespeed,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+mobile,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+mobile,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+mobile,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+mobile,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+mobile,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+mobile,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+mobile,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+mobile,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+mobile,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+mobile,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+backlinks,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+backlinks,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+backlinks,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+backlinks,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+backlinks,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+backlinks,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+backlinks,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+backlinks,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+backlinks,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+backlinks,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+ctr_opportunities,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+ctr_opportunities,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+ctr_opportunities,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+ctr_opportunities,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+ctr_opportunities,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+ctr_opportunities,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+ctr_opportunities,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+ctr_opportunities,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+ctr_opportunities,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+ctr_opportunities,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+ranking_opportunities,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+ranking_opportunities,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+ranking_opportunities,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+ranking_opportunities,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+ranking_opportunities,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+ranking_opportunities,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+ranking_opportunities,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+ranking_opportunities,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+ranking_opportunities,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+ranking_opportunities,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+conversion_opportunities,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+conversion_opportunities,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+conversion_opportunities,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+conversion_opportunities,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+conversion_opportunities,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+conversion_opportunities,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+conversion_opportunities,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+conversion_opportunities,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+conversion_opportunities,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+conversion_opportunities,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+decline_detection,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+decline_detection,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+decline_detection,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+decline_detection,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+decline_detection,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+decline_detection,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+decline_detection,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+decline_detection,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+decline_detection,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+decline_detection,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+growth_opportunities,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+growth_opportunities,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+growth_opportunities,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+growth_opportunities,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+growth_opportunities,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+growth_opportunities,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+growth_opportunities,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+growth_opportunities,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+growth_opportunities,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+growth_opportunities,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+action_plan,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+action_plan,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+action_plan,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+action_plan,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+action_plan,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+action_plan,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+action_plan,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+action_plan,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+action_plan,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+action_plan,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+post_fix_impact,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+post_fix_impact,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+post_fix_impact,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+post_fix_impact,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+post_fix_impact,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+post_fix_impact,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+post_fix_impact,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+post_fix_impact,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+post_fix_impact,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+post_fix_impact,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+history,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+history,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+history,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+history,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+history,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+history,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+history,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+history,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+history,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+history,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+monitoring,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+monitoring,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+monitoring,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+monitoring,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+monitoring,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+monitoring,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+monitoring,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+monitoring,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+monitoring,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+monitoring,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.
+reports,complete_specification,Контракт,NOT_FULLY_ACCEPTED,False,True,"Согласовать все ветви, смысл результата, допустимые источники, единицы, ограничения и неприменимость."
+reports,all_branch_oracles,Независимые ожидания,NOT_FULLY_ACCEPTED,False,True,Для каждой ветви задать независимый результат и контрпример; не копировать snapshot реализации.
+reports,invalid_empty_boundary,Пустые/ошибочные входы,NOT_FULLY_ACCEPTED,False,True,Проверить missing/null/empty/invalid/unknown поля и граничные значения во всех ветвях.
+reports,row_size_time_limits,Лимиты,NOT_FULLY_ACCEPTED,False,True,"Проверить реальные row/byte/time/precision пороги, превышение и сохранность прежнего результата."
+reports,repeat_cancel_retry,Повтор/отмена,NOT_FULLY_ACCEPTED,False,True,Проверить применимые replay/retry/cancel/race сценарии; неприменимость документировать.
+reports,recommendation_chain,Цепочка рекомендаций,NOT_FULLY_ACCEPTED,False,True,Подтвердить evidence → рекомендация → UI/PDF → повторный анализ; неизвестные impact/cost не угадывать.
+reports,persistence_and_access,Хранение/ACL,NOT_FULLY_ACCEPTED,False,True,"Сохранить независимый результат; проверить владельца/проект/tenant/revocation, replay и immutable history."
+reports,browser_all_locales,UI/локали,NOT_FULLY_ACCEPTED,False,True,Пройти supported success/loading/error/empty/offline состояния в EN/RU/UA и нужных браузерах.
+reports,visual_pdf_and_reading_order,PDF,NOT_FULLY_ACCEPTED,False,True,"Проверить содержимое, переносы, таблицы, Unicode и порядок чтения во всех локалях."
+reports,accessibility_and_pdfua,Доступность,NOT_FULLY_ACCEPTED,False,True,Подтвердить labels/focus/keyboard/contrast/screen reader и PDF/UA отдельно от axe/машинной структуры.

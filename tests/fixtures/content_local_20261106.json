@@ -1,0 +1,275 @@
+{
+  "scope": "Markup observations only; hidden headings count, template descendants excluded; no rendered visibility or content-quality inference",
+  "cases": [
+    {
+      "name": "healthy",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><main><h1>Україна</h1><h2>Опис</h2><p>Текст.</p></main></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "PASS",
+        "HEADING_STRUCTURE": "PASS"
+      }
+    },
+    {
+      "name": "no_headings",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><main><p>Текст без заголовків.</p></main></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "NEEDS_REVIEW",
+          "h1_count": 0,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NOT_MEASURED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "ISSUE",
+        "HEADING_STRUCTURE": "NOT_MEASURED"
+      }
+    },
+    {
+      "name": "multiple_h1",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><main><h1>Україна</h1><h1>Другий</h1></main></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 2,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "REVIEW",
+        "HEADING_STRUCTURE": "PASS"
+      }
+    },
+    {
+      "name": "empty_h1",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><main><h1>  </h1><h2>Розділ</h2></main></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "NEEDS_REVIEW",
+          "h1_count": 1,
+          "empty_h1_count": 1
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "PASS",
+        "HEADING_STRUCTURE": "ISSUE"
+      }
+    },
+    {
+      "name": "empty_secondary",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><main><h1>Україна</h1><h2>  </h2></main></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NEEDS_REVIEW",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 1
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "PASS",
+        "HEADING_STRUCTURE": "ISSUE"
+      }
+    },
+    {
+      "name": "two_jumps",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><h1>Початок</h1><h3>А</h3><h2>Б</h2><h4>В</h4></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NEEDS_REVIEW",
+          "heading_level_jumps": 2,
+          "empty_secondary_headings": 0
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "PASS",
+        "HEADING_STRUCTURE": "ISSUE"
+      }
+    },
+    {
+      "name": "template_only",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><template><h1>Неактивний</h1><h3>Пропуск</h3></template></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "NEEDS_REVIEW",
+          "h1_count": 0,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NOT_MEASURED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "ISSUE",
+        "HEADING_STRUCTURE": "NOT_MEASURED"
+      }
+    },
+    {
+      "name": "hidden_markup",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><h1 hidden>Україна</h1><h3 style=\"display:none\">Прихований</h3></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 1,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "NEEDS_REVIEW",
+          "heading_level_jumps": 1,
+          "empty_secondary_headings": 0
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "PASS",
+        "HEADING_STRUCTURE": "ISSUE"
+      }
+    },
+    {
+      "name": "ambiguous_main",
+      "html": "<html><head><title>Атлас — Україна</title><meta name=\"description\" content=\"Опис сторінки\"></head><body><main><h1>Україна</h1></main><main><h1>Другий main</h1></main></body></html>",
+      "factors": {
+        "B01": {
+          "status": "OBSERVED",
+          "title_count": 1,
+          "empty_title_count": 0
+        },
+        "B02": {
+          "status": "OBSERVED",
+          "description_count": 1,
+          "empty_description_count": 0
+        },
+        "B03": {
+          "status": "OBSERVED",
+          "h1_count": 2,
+          "empty_h1_count": 0
+        },
+        "B04": {
+          "status": "OBSERVED",
+          "heading_level_jumps": 0,
+          "empty_secondary_headings": 0
+        }
+      },
+      "diagnostics": {
+        "H1_COUNT": "REVIEW",
+        "HEADING_STRUCTURE": "PASS"
+      }
+    }
+  ]
+}

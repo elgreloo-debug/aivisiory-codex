@@ -1,0 +1,7 @@
+{
+  "chromium": "/usr/bin/chromium",
+  "firefox": null,
+  "firefox-esr": null,
+  "safaridriver": null,
+  "WebKitWebDriver": null
+}
