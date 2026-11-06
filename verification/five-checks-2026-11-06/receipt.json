@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "completed": 5,
+  "total": 5,
+  "sha256": {
+    "scripts/check_current_interface.py": "4c5ee57bf53f5a8781315b497c9539124c4708514a56bc908b9dc861e37c380c",
+    "verification/five-checks-2026-11-06/report.json": "31c8ea76e00ff6d058b725730f0733470259947b77f451a23101eb98d6d34189",
+    "verification/five-checks-2026-11-06/README.md": "1870cef56bc73e95a4f057cc554b0189b987f81c1199a244630588b0063d5b95"
+  },
+  "unchanged_previous_receipt": "verification/eight-tasks-2026-11-06/receipt.json"
+}

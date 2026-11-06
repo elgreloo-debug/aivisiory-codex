@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "tasks": {
+    "javascript": {
+      "status": "PASS",
+      "files": [
+        "public/assets/js/large-datasets.js"
+      ]
+    },
+    "documentation_links": {
+      "status": "PASS",
+      "documents": 12,
+      "local_links": 11
+    },
+    "translations": {
+      "status": "PASS",
+      "locales": [
+        "en",
+        "ru",
+        "uk"
+      ],
+      "keys_per_locale": 82,
+      "ua_alias": "uk; runtime acceptance reused from eight-tasks unit.json"
+    },
+    "evidence_integrity": {
+      "status": "PASS",
+      "receipt": "verification/eight-tasks-2026-11-06/receipt.json",
+      "files": 68
+    },
+    "secret_hygiene": {
+      "status": "PASS",
+      "scanned_text_files": 67,
+      "private_tracked_files": 0,
+      "ignore_probes": 4,
+      "scope": "Implementation commit 6db7373 plus current changes; known token/private-key/credential-URL patterns, not a full security audit."
+    }
+  },
+  "negative_controls": 4,
+  "source_sha256": "4c5ee57bf53f5a8781315b497c9539124c4708514a56bc908b9dc861e37c380c"
+}
