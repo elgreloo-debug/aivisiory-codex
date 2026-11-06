@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/p1_input_protocol_store_20261106.php",
+      "status": "PASS",
+      "log": "verification/p1-services-2026-11-06/persistence-logs/0-p1_input_protocol_store_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":43,\"stored_modes\":8,\"scope\":\"Own disposable native\\/CSV\\/mobile persistence and replay; raw conflict\\/secret rejection before normalization and storage.\"}\n",
+      "seconds": 0.188
+    },
+    {
+      "file": "tests/integration/p0_persistence_20261106.php",
+      "status": "PASS",
+      "log": "verification/p1-services-2026-11-06/persistence-logs/1-p0_persistence_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":86,\"cases\":6,\"locales\":3}\n",
+      "seconds": 0.289
+    }
+  ],
+  "assertions_enabled": true
+}

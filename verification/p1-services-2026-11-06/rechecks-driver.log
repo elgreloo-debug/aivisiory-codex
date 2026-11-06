@@ -1,0 +1,1 @@
+{"status":"FAIL","assertions":21,"covered_modes":2,"failures":[{"mode":"mobile\/html","error":"INVALID_TEXT"}]}

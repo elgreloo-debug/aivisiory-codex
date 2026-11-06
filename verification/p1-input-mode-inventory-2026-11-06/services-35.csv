@@ -1,0 +1,36 @@
+service_id,main_modes,feature_modes,empty_policy,html_supported,full_accepted
+page_seo,html,,NEEDS_DATA,True,False
+technical_seo,html; site_graph; url_inventory,,NEEDS_DATA,True,False
+metadata,html,,NEEDS_DATA,True,False
+content,html,,NEEDS_DATA,True,False
+keyword_recommendations,keyword_rows; url_topic,keyword_research/canonical_feature,NEEDS_DATA,False,False
+gsc_queries,observations; native_envelope; csv_envelope,,NEEDS_CONNECTION,False,False
+rank_tracking,observations,,NEEDS_CONNECTION,False,False
+competitor_analysis,observations,,NEEDS_DATA,False,False
+content_gaps,observations,,NEEDS_DATA,False,False
+search_intent,observations; html,,NEEDS_CONNECTION,True,False
+ai_page_analysis,observations,seo_copilot/priorities; seo_copilot/critical; seo_copilot/summary; seo_copilot/freeform,NEEDS_CONNECTION,False,False
+geo_readiness,html,,NEEDS_DATA,True,False
+ai_mentions,observations,,NEEDS_CONNECTION,False,False
+pagespeed,field_samples; lab,,NEEDS_CONNECTION,False,False
+mobile,observations; html,,NEEDS_DATA,True,False
+schema,html,,NEEDS_DATA,True,False
+images,html,,NEEDS_DATA,True,False
+internal_links,html,cannibalization/canonical_feature; cannibalization/native_envelope; cannibalization/csv_envelope,NEEDS_DATA,True,False
+broken_links,html,,NEEDS_DATA,True,False
+indexability,html,,NEEDS_DATA,True,False
+robots_sitemap,html,,NEEDS_DATA,True,False
+backlinks,observations,,NEEDS_CONNECTION,False,False
+gsc,observations; native_envelope; csv_envelope,,NEEDS_CONNECTION,False,False
+ga4,observations; native_envelope; csv_envelope,,NEEDS_CONNECTION,False,False
+ctr_opportunities,observations,,NEEDS_DATA,False,False
+ranking_opportunities,observations,,NEEDS_DATA,False,False
+conversion_opportunities,observations,,NEEDS_DATA,False,False
+decline_detection,observations,,NEEDS_DATA,False,False
+growth_opportunities,observations,,NEEDS_DATA,False,False
+action_plan,observations,,NEEDS_DATA,False,False
+fix_verification,html,,NEEDS_DATA,True,False
+post_fix_impact,observations,revenue_attribution/canonical_feature; revenue_attribution/first_touch; revenue_attribution/last_touch,NEEDS_DATA,False,False
+history,saved_history,,CONTEXT_HISTORY,False,False
+monitoring,readings; schedule,,NEEDS_DATA,False,False
+reports,saved_report,,NEEDS_DATA,False,False

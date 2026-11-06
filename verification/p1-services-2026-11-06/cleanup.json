@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "removed_own_permission_logs": [
+    {
+      "path": "/tmp/p1-permissions.json",
+      "bytes": 350,
+      "sha256": "f6c52ed2d754598951fc16c7382c216b095f93867ffacb000997988c756b06d4"
+    },
+    {
+      "path": "/tmp/p1-permissions-2.json",
+      "bytes": 165,
+      "sha256": "6d0b7b64ae071dce796d8e109d964f9211b8b593c666e5903489b2ccfe91d703"
+    },
+    {
+      "path": "/tmp/p1-final-permissions.json",
+      "bytes": 165,
+      "sha256": "6d0b7b64ae071dce796d8e109d964f9211b8b593c666e5903489b2ccfe91d703"
+    }
+  ],
+  "own_database_fixtures_cleaned": "integration/p1_input_protocol_store_20261106.php and p0_persistence finally blocks",
+  "no_new_containers_or_images": true,
+  "preserved": [
+    "working DB volume",
+    "keys",
+    "historical receipts",
+    "initial failure diagnostics"
+  ]
+}

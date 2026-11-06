@@ -1,0 +1,1029 @@
+{
+  "cases": {
+    "technical_seo/site_graph": {
+      "input": {
+        "site_graph": {
+          "root": "https://example.org/",
+          "observed_at": "2026-11-05T12:00:00Z",
+          "inventory_complete": true,
+          "pages": [
+            {
+              "url": "https://example.org/",
+              "content_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "url": "https://example.org/a",
+              "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+            },
+            {
+              "url": "https://example.org/b",
+              "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+            },
+            {
+              "url": "https://example.org/x",
+              "content_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+            },
+            {
+              "url": "https://example.org/y",
+              "content_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+            },
+            {
+              "url": "https://example.org/orphan",
+              "content_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+            }
+          ],
+          "edges": [
+            {
+              "from": "https://example.org/",
+              "to": "https://example.org/a"
+            },
+            {
+              "from": "https://example.org/a",
+              "to": "https://example.org/b"
+            },
+            {
+              "from": "https://example.org/",
+              "to": "https://example.org/b"
+            },
+            {
+              "from": "https://example.org/x",
+              "to": "https://example.org/y"
+            },
+            {
+              "from": "https://example.org/y",
+              "to": "https://example.org/x"
+            },
+            {
+              "from": "https://example.org/orphan",
+              "to": "https://example.org/orphan"
+            },
+            {
+              "from": "https://example.org/",
+              "to": "https://example.org/a"
+            }
+          ]
+        }
+      },
+      "expected_paths": {
+        "metrics.provided_pages": 6,
+        "metrics.unique_edges": 6,
+        "metrics.reachable_pages": 3,
+        "metrics.unreachable_pages": 3,
+        "metrics.zero_inlink_pages": 1,
+        "metrics.equal_hash_groups": 1
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "site_graph": {
+          "root": "https://example.org/",
+          "observed_at": "2026-11-05T12:00:00Z",
+          "inventory_complete": true,
+          "pages": [],
+          "edges": [
+            {
+              "from": "https://example.org/",
+              "to": "https://example.org/a"
+            },
+            {
+              "from": "https://example.org/a",
+              "to": "https://example.org/b"
+            },
+            {
+              "from": "https://example.org/",
+              "to": "https://example.org/b"
+            },
+            {
+              "from": "https://example.org/x",
+              "to": "https://example.org/y"
+            },
+            {
+              "from": "https://example.org/y",
+              "to": "https://example.org/x"
+            },
+            {
+              "from": "https://example.org/orphan",
+              "to": "https://example.org/orphan"
+            },
+            {
+              "from": "https://example.org/",
+              "to": "https://example.org/a"
+            }
+          ]
+        }
+      },
+      "counterexample_error": "GRAPH_SOURCE_MISSING"
+    },
+    "technical_seo/url_inventory": {
+      "input": {
+        "url_inventory": {
+          "root": "https://example.org/",
+          "observed_at": "2026-11-06T09:00:00Z",
+          "inventory_complete": true,
+          "records": [
+            {
+              "url": "https://EXAMPLE.org:443/a/../b#part"
+            },
+            {
+              "url": "https://example.org/b"
+            },
+            {
+              "url": "https://example.org/b#x"
+            },
+            {
+              "url": "https://example.org/b?x=1&y=2"
+            },
+            {
+              "url": "https://example.org/b?y=2&x=1"
+            },
+            {
+              "url": "https://example.org/B"
+            },
+            {
+              "url": "https://example.org/b/"
+            },
+            {
+              "url": "https://example.org/b%2F"
+            }
+          ]
+        }
+      },
+      "expected_paths": {
+        "metrics.provided_records": 8,
+        "metrics.unique_normalized_urls": 6,
+        "metrics.observed_duplicate_occurrences": 2,
+        "metrics.observed_duplicate_url_groups": 1
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "url_inventory": {
+          "root": "https://example.org/",
+          "observed_at": "2026-11-06T09:00:00Z",
+          "inventory_complete": true,
+          "records": []
+        }
+      },
+      "counterexample_expected_paths": {
+        "checks.0.status": "NOT_MEASURED"
+      }
+    },
+    "keyword_recommendations/url_topic": {
+      "input": {
+        "url": "https://example.org/a",
+        "topic": "  red   apple "
+      },
+      "expected_paths": {
+        "detail.topic": "red apple",
+        "detail.method": "TOPIC_WORKFLOW_ONLY"
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "url": "https://example.org/a",
+        "topic": ""
+      },
+      "counterexample_error": "INVALID_TOPIC"
+    },
+    "mobile/html": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "source": "USER_SUPPLIED_HTML"
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "html": ""
+      },
+      "counterexample_error": "INVALID_HTML"
+    },
+    "search_intent/html": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "query": "Atlas parts"
+      },
+      "expected_paths": {
+        "source": "USER_SUPPLIED_HTML",
+        "detail.search_intent_scope": "EXACT_TOKEN_OVERLAP_ONLY",
+        "metrics.query_terms": 2
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "html": "",
+        "query": "Atlas parts"
+      },
+      "counterexample_error": "INVALID_HTML"
+    },
+    "pagespeed/lab": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "kind": "lab",
+        "lighthouse_performance": 0.9
+      },
+      "expected_paths": {
+        "metrics.lighthouse_performance": 0.9,
+        "detail.assessments.lighthouse_performance.band": "good"
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "kind": "lab",
+        "lighthouse_performance": 0.49
+      },
+      "counterexample_expected_paths": {
+        "detail.assessments.lighthouse_performance.band": "poor"
+      }
+    },
+    "monitoring/schedule": {
+      "input": {
+        "rules": [
+          {
+            "metric": "clicks",
+            "operator": "lt",
+            "threshold": 20,
+            "id": "p1"
+          }
+        ],
+        "schedule": {
+          "rule_key": "p1-rule",
+          "source_service": "gsc",
+          "interval_seconds": 60,
+          "enabled": false
+        }
+      },
+      "expected_paths": {
+        "metrics.configured_rules": 1,
+        "detail.schedule.enabled": false
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "rules": [
+          {
+            "metric": "clicks",
+            "operator": "lt",
+            "threshold": 20,
+            "id": "p1"
+          }
+        ],
+        "schedule": {
+          "rule_key": "p1-rule",
+          "source_service": "gsc",
+          "interval_seconds": 59,
+          "enabled": false
+        }
+      },
+      "counterexample_error": "INVALID_INTEGER"
+    },
+    "gsc/native_envelope": {
+      "input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "UTC",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": [
+            {
+              "keys": [
+                "parts",
+                "https://example.org/a",
+                "2026-10-20"
+              ],
+              "clicks": 2,
+              "impressions": 100,
+              "position": 4
+            },
+            {
+              "keys": [
+                "parts",
+                "https://example.org/b",
+                "2026-10-20"
+              ],
+              "clicks": 3,
+              "impressions": 300,
+              "position": 8
+            }
+          ]
+        }
+      },
+      "expected_paths": {
+        "metrics.clicks": 5,
+        "metrics.impressions": 400,
+        "metrics.position": 7
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "UTC",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": []
+        }
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "gsc/csv_envelope": {
+      "input": {
+        "_csv": "date,query,url,clicks,impressions,position\n2026-10-20,parts,https://example.org/a,2,10,3\n"
+      },
+      "expected_paths": {
+        "metrics.clicks": 2,
+        "metrics.impressions": 10,
+        "metrics.position": 3
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "_csv": "date,query,url,clicks,impressions,position\n"
+      },
+      "counterexample_error": "CSV_ROWS_REQUIRED"
+    },
+    "gsc_queries/native_envelope": {
+      "input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "UTC",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": [
+            {
+              "keys": [
+                "parts",
+                "https://example.org/a",
+                "2026-10-20"
+              ],
+              "clicks": 2,
+              "impressions": 100,
+              "position": 4
+            },
+            {
+              "keys": [
+                "parts",
+                "https://example.org/b",
+                "2026-10-20"
+              ],
+              "clicks": 3,
+              "impressions": 300,
+              "position": 8
+            }
+          ]
+        }
+      },
+      "expected_paths": {
+        "metrics.clicks": 5,
+        "metrics.impressions": 400,
+        "metrics.position": 7
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "UTC",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": []
+        }
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "gsc_queries/csv_envelope": {
+      "input": {
+        "_csv": "date,query,url,clicks,impressions,position\n2026-10-20,parts,https://example.org/a,2,10,3\n"
+      },
+      "expected_paths": {
+        "metrics.clicks": 2,
+        "metrics.impressions": 10,
+        "metrics.position": 3
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "_csv": "date,query,url,clicks,impressions,position\n"
+      },
+      "counterexample_error": "CSV_ROWS_REQUIRED"
+    },
+    "ga4/native_envelope": {
+      "input": {
+        "provider": "google_ga4",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "properties/123",
+          "timezone": "UTC",
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "metadata": {
+            "currencyCode": "KWD"
+          },
+          "dimensionHeaders": [
+            {
+              "name": "date"
+            },
+            {
+              "name": "pageLocation"
+            },
+            {
+              "name": "sessionDefaultChannelGroup"
+            }
+          ],
+          "metricHeaders": [
+            {
+              "name": "sessions"
+            },
+            {
+              "name": "keyEvents"
+            },
+            {
+              "name": "totalRevenue"
+            }
+          ],
+          "rows": [
+            {
+              "dimensionValues": [
+                {
+                  "value": "20261020"
+                },
+                {
+                  "value": "https://example.org/a"
+                },
+                {
+                  "value": "Organic Search"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "100"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "1.234"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected_paths": {
+        "metrics.sessions": 100,
+        "metrics.revenue_cents": 1234
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "provider": "google_ga4",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "properties/123",
+          "timezone": "UTC",
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "metadata": {
+            "currencyCode": "KWD"
+          },
+          "dimensionHeaders": [
+            {
+              "name": "date"
+            },
+            {
+              "name": "pageLocation"
+            },
+            {
+              "name": "sessionDefaultChannelGroup"
+            }
+          ],
+          "metricHeaders": [
+            {
+              "name": "sessions"
+            },
+            {
+              "name": "keyEvents"
+            },
+            {
+              "name": "totalRevenue"
+            }
+          ],
+          "rows": []
+        }
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "ga4/csv_envelope": {
+      "input": {
+        "_csv": "date,url,channel,sessions,conversions,revenue,currency\n2026-10-20,https://example.org/a,Direct,10,0.5,-1.25,USD\n"
+      },
+      "expected_paths": {
+        "metrics.sessions": 10,
+        "metrics.conversions": 0.5,
+        "metrics.revenue_cents": -125
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "_csv": "date,url,channel,sessions,conversions,revenue,currency\n"
+      },
+      "counterexample_error": "CSV_ROWS_REQUIRED"
+    },
+    "keyword_research/canonical_feature": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "rows": [
+          {
+            "keyword": "brake parts",
+            "volume": 100,
+            "difficulty": 20,
+            "intent": "commercial",
+            "target_url": "https://example.org/page"
+          },
+          {
+            "keyword": "brake parts online",
+            "volume": 50,
+            "difficulty": null,
+            "intent": "transactional"
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.keywords": 2,
+        "metrics.clusters": 1
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "rows": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "cannibalization/canonical_feature": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "rows": [
+          {
+            "date": "2026-10-20",
+            "query": "brake parts",
+            "url": "https://example.org/page",
+            "clicks": 2,
+            "impressions": 100,
+            "position": 8
+          },
+          {
+            "date": "2026-10-20",
+            "query": "brake parts",
+            "url": "https://example.org/other",
+            "clicks": 1,
+            "impressions": 50,
+            "position": 12
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.overlap_contexts": 1
+      },
+      "independent_reason": "No supplied rows give zero counted supplied overlaps, not evidence of site-wide absence; PARTIAL is not certification.",
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "rows": []
+      },
+      "counterexample_expected_paths": {
+        "metrics.overlap_contexts": 0,
+        "metrics.queries_with_multiple_pages": 0
+      }
+    },
+    "revenue_attribution/canonical_feature": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "currency": "USD",
+        "model": "linear",
+        "orders": [
+          {
+            "id": "order1",
+            "occurred_at": "2026-10-26T10:00:00Z",
+            "revenue_cents": 101,
+            "touchpoints": [
+              {
+                "id": "t1",
+                "occurred_at": "2026-10-25T10:00:00Z",
+                "url": "https://example.org/page",
+                "channel": "organic_search"
+              },
+              {
+                "id": "t2",
+                "occurred_at": "2026-10-26T09:00:00Z",
+                "url": "https://example.org/buy",
+                "channel": "direct"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.orders": 1,
+        "metrics.revenue_cents": 101
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "currency": "USD",
+        "model": "linear",
+        "orders": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "seo_copilot/priorities": {
+      "input": {
+        "report_id": 91,
+        "intent": "priorities"
+      },
+      "expected_paths": {
+        "metrics.referenced_actions": 2
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "report_id": 91,
+        "intent": "freeform"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_CONNECTION"
+      },
+      "context": {
+        "report": {
+          "id": 91,
+          "result": {
+            "recommendations": [
+              {
+                "recommendation_id": "a",
+                "priority": "P0",
+                "problem": "first",
+                "recommended_fix": "review first"
+              },
+              {
+                "recommendation_id": "b",
+                "priority": "P2",
+                "problem": "second",
+                "recommended_fix": "review second"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "seo_copilot/critical": {
+      "input": {
+        "report_id": 91,
+        "intent": "critical"
+      },
+      "expected_paths": {
+        "metrics.referenced_actions": 1
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "report_id": 91,
+        "intent": "freeform"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_CONNECTION"
+      },
+      "context": {
+        "report": {
+          "id": 91,
+          "result": {
+            "recommendations": [
+              {
+                "recommendation_id": "a",
+                "priority": "P0",
+                "problem": "first",
+                "recommended_fix": "review first"
+              },
+              {
+                "recommendation_id": "b",
+                "priority": "P2",
+                "problem": "second",
+                "recommended_fix": "review second"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "seo_copilot/summary": {
+      "input": {
+        "report_id": 91,
+        "intent": "summary"
+      },
+      "expected_paths": {
+        "metrics.referenced_actions": 2
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "report_id": 91,
+        "intent": "freeform"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_CONNECTION"
+      },
+      "context": {
+        "report": {
+          "id": 91,
+          "result": {
+            "recommendations": [
+              {
+                "recommendation_id": "a",
+                "priority": "P0",
+                "problem": "first",
+                "recommended_fix": "review first"
+              },
+              {
+                "recommendation_id": "b",
+                "priority": "P2",
+                "problem": "second",
+                "recommended_fix": "review second"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "seo_copilot/freeform": {
+      "input": {
+        "report_id": 91,
+        "intent": "freeform"
+      },
+      "expected_paths": {
+        "status": "NEEDS_CONNECTION"
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "report_id": 91,
+        "intent": "priorities"
+      },
+      "counterexample_expected_paths": {
+        "metrics.referenced_actions": 2
+      },
+      "context": {
+        "report": {
+          "id": 91,
+          "result": {
+            "recommendations": [
+              {
+                "recommendation_id": "a",
+                "priority": "P0",
+                "problem": "first",
+                "recommended_fix": "review first"
+              },
+              {
+                "recommendation_id": "b",
+                "priority": "P2",
+                "problem": "second",
+                "recommended_fix": "review second"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "revenue_attribution/first_touch": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "currency": "USD",
+        "model": "first_touch",
+        "orders": [
+          {
+            "id": "order1",
+            "occurred_at": "2026-10-26T10:00:00Z",
+            "revenue_cents": 101,
+            "touchpoints": [
+              {
+                "id": "t1",
+                "occurred_at": "2026-10-25T10:00:00Z",
+                "url": "https://example.org/page",
+                "channel": "organic_search"
+              },
+              {
+                "id": "t2",
+                "occurred_at": "2026-10-26T09:00:00Z",
+                "url": "https://example.org/buy",
+                "channel": "direct"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.orders": 1,
+        "metrics.revenue_cents": 101,
+        "detail.allocations.0.revenue_cents": 101
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "currency": "USD",
+        "model": "first_touch",
+        "orders": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "revenue_attribution/last_touch": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "currency": "USD",
+        "model": "last_touch",
+        "orders": [
+          {
+            "id": "order1",
+            "occurred_at": "2026-10-26T10:00:00Z",
+            "revenue_cents": 101,
+            "touchpoints": [
+              {
+                "id": "t1",
+                "occurred_at": "2026-10-25T10:00:00Z",
+                "url": "https://example.org/page",
+                "channel": "organic_search"
+              },
+              {
+                "id": "t2",
+                "occurred_at": "2026-10-26T09:00:00Z",
+                "url": "https://example.org/buy",
+                "channel": "direct"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.orders": 1,
+        "metrics.revenue_cents": 101,
+        "detail.allocations.0.revenue_cents": 101
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-26",
+        "currency": "USD",
+        "model": "last_touch",
+        "orders": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "cannibalization/native_envelope": {
+      "input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "UTC",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": [
+            {
+              "keys": [
+                "parts",
+                "https://example.org/a",
+                "2026-10-20"
+              ],
+              "clicks": 2,
+              "impressions": 100,
+              "position": 4
+            },
+            {
+              "keys": [
+                "parts",
+                "https://example.org/b",
+                "2026-10-20"
+              ],
+              "clicks": 3,
+              "impressions": 300,
+              "position": 8
+            }
+          ]
+        }
+      },
+      "expected_paths": {
+        "metrics.overlap_contexts": 1
+      },
+      "independent_reason": "No supplied rows give zero counted supplied overlaps, not evidence of site-wide absence; PARTIAL is not certification.",
+      "counterexample_input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "UTC",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": []
+        }
+      },
+      "counterexample_expected_paths": {
+        "metrics.overlap_contexts": 0,
+        "metrics.queries_with_multiple_pages": 0
+      }
+    },
+    "cannibalization/csv_envelope": {
+      "input": {
+        "_csv": "date,query,url,clicks,impressions,position\n2026-10-20,parts,https://example.org/a,2,10,3\n"
+      },
+      "expected_paths": {
+        "metrics.overlap_contexts": 0
+      },
+      "independent_reason": "Authored input-mode oracle; expected values are fixed, not generated from runtime.",
+      "counterexample_input": {
+        "_csv": "date,query,url,clicks,impressions,position\n"
+      },
+      "counterexample_error": "CSV_ROWS_REQUIRED"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+    "status": "FAIL",
+    "assertions": 15,
+    "canonical_services": 35,
+    "covered_modes": 1,
+    "modes": {
+        "mobile\/observations": {
+            "service_id": "mobile",
+            "executor_service": "mobile",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.mobile",
+            "status": "PASS"
+        }
+    },
+    "failures": [
+        {
+            "mode": "mobile\/html",
+            "error": "mobile INVALID_TEXT actual INVALID_HTML"
+        }
+    ],
+    "scope": "All35 canonical local workbench dispatch\/input modes plus39 registry feature identities; optional numerical\/quality branches remain explicit subsequent oracle work, not full acceptance.",
+    "fully_accepted_services": 0
+}

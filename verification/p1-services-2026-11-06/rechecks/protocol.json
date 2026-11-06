@@ -1,0 +1,30 @@
+{
+    "status": "FAIL",
+    "assertions": 21,
+    "canonical_services": 35,
+    "covered_modes": 2,
+    "modes": {
+        "cannibalization\/canonical_feature": {
+            "service_id": "internal_links",
+            "executor_service": "cannibalization",
+            "mode": "canonical_feature",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.cannibalization\/canonical_feature",
+            "status": "PASS"
+        },
+        "cannibalization\/native_envelope": {
+            "service_id": "internal_links",
+            "executor_service": "cannibalization",
+            "mode": "native_envelope",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.cannibalization\/native_envelope",
+            "status": "PASS"
+        }
+    },
+    "failures": [
+        {
+            "mode": "mobile\/html",
+            "error": "INVALID_TEXT"
+        }
+    ],
+    "scope": "All35 canonical local workbench dispatch\/input modes plus39 registry feature identities; optional numerical\/quality branches remain explicit subsequent oracle work, not full acceptance.",
+    "fully_accepted_services": 0
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "src/ServiceWorkbench/ServiceInputProtocol.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Executor.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Store.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/p1_service_protocol_20261106.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/integration/p1_input_protocol_store_20261106.php",
+      "exit": 0
+    }
+  ]
+}

@@ -131,6 +131,16 @@
       "path": "config/service_p0_contracts_20261106.json",
       "status": "CURRENT",
       "role": "Bounded runtime form/branch override for technical_seo, keyword_recommendations and fix_verification; not full acceptance"
+    },
+    {
+      "path": "docs/P1_SERVICE_PROTOCOL_2026_11_06_RU.md",
+      "status": "CURRENT",
+      "role": "P1 bounded35-service input mode protocol, source normalization guards and independent expected results"
+    },
+    {
+      "path": "config/service_input_modes_20261106.json",
+      "status": "CURRENT",
+      "role": "Audited local workbench top-level mode/context inventory; not all numerical predicates or full service acceptance"
     }
   ]
 }

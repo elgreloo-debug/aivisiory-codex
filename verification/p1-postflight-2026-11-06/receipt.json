@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "functional_receipt": "verification/p1-services-2026-11-06/receipt.json",
+  "matrix_checks": 6,
+  "next_package": "P2",
+  "no_full_service_gate_promoted": true,
+  "sha256": {
+    "verification/p1-services-2026-11-06/receipt.json": "5d161665e2f5ed24fbced6dc07db0452089d5ffc0cc1a8be383cd709aa40d65e",
+    "verification/p1-postflight-2026-11-06/matrix-checks.log": "ae0cd2c0eb7cf51425051d66c1b173330dbd0067839eb7b86de042a8f8b9dcb8",
+    "verification/p1-postflight-2026-11-06/static.json": "723a7ac8c2e14bfbb679da628c8d6aaf7826fa98e44defabd5667b46f8c9e640",
+    "verification/service-gap-matrix-p1-2026-11-06/criteria-350.csv": "f1c4f8ba69e90209948f6c3c745c0066e59f7ebb975d56491e854b51733a104a",
+    "verification/service-gap-matrix-p1-2026-11-06/matrix.json": "6b70f6934cc16be722f50a0d2c0e08c8886a32cb40a83d61a3982de249c4dbdc",
+    "verification/service-gap-matrix-p1-2026-11-06/matrix.md": "7e8f9f2c62254d7c1ba91df5ce2bda276d242a832a5b07968b6dd39adc848ab7",
+    "verification/service-gap-matrix-p1-2026-11-06/provenance.json": "2c2e52e954f71e64c76789fc61622fba48f043a051ac8532f39fabbe4c3dca7c",
+    "verification/service-gap-matrix-p1-2026-11-06/services-35.csv": "e6f398faccab61f4aba3d16d828b6d188869ef63e045ec8ea9034c9faa320dd0",
+    "verification/p1-input-mode-inventory-2026-11-06/coverage.json": "fd9d2a03adf108db9e553b1d93b8c0b4dd13f9e2a23735de67f7dc5b075c9c23",
+    "verification/p1-input-mode-inventory-2026-11-06/modes-59.csv": "e9a0920fca2578e9b4684bfebaba4f6eb2722875d0604c1327f2c7f6c64bc225",
+    "verification/p1-input-mode-inventory-2026-11-06/protocol.md": "49272674868c2d4be0ae44a7aa875b76a4f4bc618ff7a3b5770d9bece925e9b8",
+    "verification/p1-input-mode-inventory-2026-11-06/services-35.csv": "993230ea311af70cfb6de6de40919bc4f3da6bbb8ac6d5cffec7fab39e6f9b89"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "canonical_services": 35,
+  "executor_identities": 39,
+  "primary_modes": 48,
+  "feature_variants": 11,
+  "executed_modes": 59,
+  "protocol_assertions": 972,
+  "full_accepted_services": 0
+}

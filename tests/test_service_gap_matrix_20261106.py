@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,subprocess,sys,unittest,os
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/os.getenv('AIVISIORY_GAP_MATRIX_OUT','verification/service-gap-matrix-p0-2026-11-06')
+OUT=ROOT/os.getenv('AIVISIORY_GAP_MATRIX_OUT','verification/service-gap-matrix-p1-2026-11-06')
 
 class MatrixChecks(unittest.TestCase):
  @classmethod
