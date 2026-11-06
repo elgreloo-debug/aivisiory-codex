@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught RuntimeException: CLI million import exit: LARGE_CLI_ARGUMENTS
+ in /var/www/html/tests/integration/large_dataset_million_20261105.php:8
+Stack trace:
+#0 /var/www/html/tests/integration/large_dataset_million_20261105.php(15): lm()
+#1 {main}
+  thrown in /var/www/html/tests/integration/large_dataset_million_20261105.php on line 8

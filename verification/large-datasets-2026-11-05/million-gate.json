@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/large_dataset_million_20261105.php",
+      "status": "FAIL",
+      "log": "verification/large-datasets-2026-11-05/million-gate-logs/0-large_dataset_million_20261105.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: CLI million import exit: LARGE_CLI_ARGUMENTS\n in /var/www/html/tests/integration/large_dataset_million_20261105.php:8\nStack trace:\n#0 /var/www/html/tests/integration/large_dataset_million_20261105.php(15): lm()\n#1 {main}\n  thrown in /var/www/html/tests/integration/large_dataset_million_20261105.php on line 8\n",
+      "seconds": 1.757
+    }
+  ],
+  "assertions_enabled": true
+}

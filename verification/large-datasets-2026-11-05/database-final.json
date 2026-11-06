@@ -1,0 +1,1 @@
+{"status":"PASS","counts":{"schema_migrations":48,"schema_migration_integrity":48,"large_datasets":0,"large_dataset_rows":0,"large_dataset_chunks":0,"tables":77},"note":"Read-only post-test inventory; no user source data exported."}

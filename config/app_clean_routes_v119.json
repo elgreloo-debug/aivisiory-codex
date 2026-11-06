@@ -481,6 +481,11 @@
       "path": "/admin/data-holds",
       "script": "public/platform-admin/data_holds.php",
       "zone": "platform_owner"
+    },
+    {
+      "path": "/api/large-datasets",
+      "script": "public/api/large_datasets.php",
+      "zone": "customer_or_api"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/data_lifecycle_ui.php",
+      "status": "PASS",
+      "log": "verification/large-datasets-2026-11-05/lifecycle-ui-followup-logs/0-data_lifecycle_ui.log",
+      "exit_code": 0,
+      "output": "PASS 13 lifecycle UI/policy checks\n",
+      "seconds": 0.02
+    }
+  ],
+  "assertions_enabled": true
+}

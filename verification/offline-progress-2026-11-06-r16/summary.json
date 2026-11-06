@@ -1,0 +1,47 @@
+{
+  "status": "VERIFIED_INCREMENT_NOT_FULL_COMPLETION",
+  "acceptance": {
+    "date": "2026-11-06",
+    "services": 35,
+    "factors": 349,
+    "local_accepted_services": 0,
+    "local_accepted_factors": 0,
+    "fully_accepted_services": 0,
+    "fully_accepted_factors": 0,
+    "bounded_factors": 140,
+    "unproven_factors": 209,
+    "external_calls_authorized": false,
+    "note": "An external gate is deferred, not PASS. Old bounded proofs are not promoted into full local acceptance. Snapshot mismatch requests scoped review, not automatic full retest."
+  },
+  "bounded_factor_percent": 40.11,
+  "large_dataset": {
+    "status": "PASS",
+    "assertions": 11,
+    "rows": 1000000,
+    "chunks": 2000,
+    "raw_bytes": 113888890,
+    "normalized_bytes": 144890890,
+    "duration_seconds": 92.934,
+    "parent_peak_php_bytes": 6291456,
+    "cli_memory_limit_mib": 96,
+    "scope": "Actual local CLI+MySQL NDJSON million-row ingest with resume, retained normalized rows, exact totals, indexed cursor and own-data erase. Not browser million upload, all dimensions/factors or production capacity acceptance."
+  },
+  "effective_regression": {
+    "original_PASS": 469,
+    "original_FAIL": 1,
+    "targeted_followup_PASS": 1,
+    "effective_PASS": 470,
+    "all_suites_rerun_after_followup": false
+  },
+  "open": [
+    "million-row browser upload",
+    "canonical/native million JSON",
+    "large backup beyond64MiB",
+    "remaining full35/349 matrices",
+    "all remaining UI/accessibility/PDF/retention/fault/load tasks"
+  ],
+  "sha256": {
+    "verification/large-datasets-2026-11-05/receipt.json": "a97121ae4d72c47473498c24517240d2faaf40d498e89f89b42cc186555a460f",
+    "verification/acceptance-control-2026-11-06-r16/summary.json": "bf641e3d7e1af3450dce71aae496f662939ff0c2b14956e17b5c08668aff6503"
+  }
+}

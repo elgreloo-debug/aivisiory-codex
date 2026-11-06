@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught LogicException: oversized query accepted in /var/www/html/tests/large_import_file_20261105.php:13
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/large_import_file_20261105.php on line 13

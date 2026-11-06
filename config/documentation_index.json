@@ -74,8 +74,13 @@
     },
     {
       "path": "docs/OFFLINE_ACCEPTANCE_PROGRESS_2026_11_05_RU.md",
+      "status": "HISTORICAL",
+      "role": "Previous site-graph increment; superseded by current status and large-dataset contract"
+    },
+    {
+      "path": "docs/LARGE_DATASET_CONTRACT_2026_11_06_RU.md",
       "status": "CURRENT",
-      "role": "Current completed increment and explicit remaining offline work"
+      "role": "Local-only retained million-row dataset contract, accepted scopes and remaining browser/backup gates"
     }
   ]
 }

@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/LargeImportFile.php';
+use AIVisiory\ServiceWorkbench\{LargeDataset as D,LargeImportFile as F};
+if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||getenv('AIVISIORY_RUN_MILLION')!=='YES')exit(77);
+$f=new LargeDatasetFixture();$db=$f->db;$t=$f->tenant;$u=$f->user;$p=$f->projects[0];$dir=sys_get_temp_dir().'/million-'.bin2hex(random_bytes(8));mkdir($dir,0700);$n=0;$start=hrtime(true);
+function lm(bool $ok,string $label):void{global $n;$n++;if(!$ok)throw new RuntimeException($label);}
+try{
+ putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');$file=$dir.'/million.ndjson';$stream=fopen($file,'wb');chmod($file,0600);
+ for($i=0;$i<1000000;$i++){fwrite($stream,json_encode(['date'=>'2026-10-20','query'=>'q'.$i,'url'=>'https://example.org/'.($i%100),'clicks'=>$i%2,'impressions'=>2,'position'=>$i%10+1],JSON_THROW_ON_ERROR)."\n");}fclose($stream);
+ $metadata=['start'=>'2026-10-01','end'=>'2026-10-31'];$metaFile=$dir.'/metadata.json';file_put_contents($metaFile,json_encode($metadata));chmod($metaFile,0600);$hash=hash_file('sha256',$file);$key=bin2hex(random_bytes(16));
+ $s=D::create($db,$t,$u,$p,'gsc',$metadata,$hash,$key);$generator=F::chunks($file,'gsc',$metadata);foreach($generator as $batch){D::append($db,$t,$u,$p,$s['id'],0,$batch);break;}unset($generator);lm(D::status($db,$t,$u,$p,$s['id'])['rows']===500,'interrupted first chunk retained');
+ $cmd=['php','-d','memory_limit=96M','-d','zend.exception_ignore_args=1','scripts/import_large_dataset.php','--file='.$file,'--service=gsc','--metadata='.$metaFile,'--tenant='.$t,'--user='.$u,'--project='.$p,'--key='.$key];
+ $process=proc_open($cmd,[0=>['file','/dev/null','r'],1=>['file',$dir.'/stdout.json','w'],2=>['file',$dir.'/progress.log','w']],$pipes,dirname(__DIR__,2));if(!is_resource($process))throw new RuntimeException('MILLION_CLI_START');$exit=proc_close($process);lm($exit===0,'CLI million import exit: '.substr((string)file_get_contents($dir.'/progress.log'),-500));
+ $result=json_decode(file_get_contents($dir.'/stdout.json'),true,32,JSON_THROW_ON_ERROR);lm($result['rows']===1000000&&$result['next_sequence']===2000&&$result['state']==='COMPLETED','all million retained after resume');
+ $m=$result['metrics'];lm($m['clicks']===500000&&$m['impressions']===2000000&&$m['ctr']===0.25&&$m['position']===5.5,'independent million-row totals');lm($result['source_sha256']===$hash&&$result['independently_verified']===false,'source hash and honest provenance');
+ $q=$db->prepare('SELECT COUNT(*) FROM large_dataset_rows WHERE dataset_id=?');$q->execute([$s['id']]);lm((int)$q->fetchColumn()===1000000,'SQL row count not only aggregate');$last=D::rows($db,$t,$u,$p,$s['id'],999999,10);lm(count($last['rows'])===1&&$last['rows'][0]['query']==='q999999'&&!$last['has_more'],'indexed last-row cursor');
+ $q=$db->prepare('EXPLAIN SELECT row_no,row_json FROM large_dataset_rows WHERE dataset_id=? AND row_no>? ORDER BY row_no LIMIT 100');$q->execute([$s['id'],999900]);$plan=$q->fetch(PDO::FETCH_ASSOC);lm($plan['key']==='PRIMARY','cursor uses primary index');
+ $groups=D::groups($db,$t,$u,$p,$s['id'],'url','',1);lm($groups['items'][0]['group_key']==='https://example.org/0'&&$groups['items'][0]['row_count']===10000&&$groups['items'][0]['impressions']==='20000'&&$groups['has_more'],'full million-row dimension group');$factors=D::factors($db,$t,$u,$p,$s['id'])['factors'];lm($factors['K01']['evidence']['impressions']===2000000&&$factors['K02']['evidence']['clicks']===500000,'factor analysis uses all million rows');
+ D::erase($db,$t,$u,$p,$s['id']);$q=$db->prepare('SELECT COUNT(*) FROM large_dataset_rows WHERE dataset_id=?');$q->execute([$s['id']]);lm((int)$q->fetchColumn()===0,'million-row deletion cascades');
+ $report=['status'=>'PASS','assertions'=>$n,'rows'=>1000000,'chunks'=>2000,'raw_bytes'=>filesize($file),'normalized_bytes'=>$result['bytes'],'duration_seconds'=>round((hrtime(true)-$start)/1e9,3),'parent_peak_php_bytes'=>memory_get_peak_usage(true),'cli_memory_limit_mib'=>96,'scope'=>'Actual local CLI+MySQL NDJSON million-row ingest with resume, retained normalized rows, exact totals, indexed cursor and own-data erase. Not browser million upload, all dimensions/factors or production capacity acceptance.'];
+ $out=getenv('AIVISIORY_LARGE_OUT');if($out){if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$out)||str_contains($out,'..')||is_file($out.'/receipt.json')||is_file($out.'/million.json'))throw new RuntimeException('INVALID_OUTPUT');file_put_contents($out.'/million.json',json_encode($report,JSON_PRETTY_PRINT)."\n");copy($dir.'/progress.log',$out.'/million-progress.log');}echo json_encode($report)."\n";
+}finally{$f->cleanup();foreach(glob($dir.'/*') as $path)unlink($path);rmdir($dir);}

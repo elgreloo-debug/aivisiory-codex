@@ -1,0 +1,3774 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 469,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/access_control_mock_v263.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/0-access_control_mock_v263.log",
+      "exit_code": 0,
+      "output": "PASS active project member\nPASS other tenant denied\nPASS other user denied\nPASS other project denied\nPASS invalid tenant denied\nPASS matching URL\nPASS other tenant URL denied\nPASS other project URL denied\nPASS other URL denied\nPASS lock requires transaction\nPASS lock active member\nPASS lock other tenant denied\nPASS lock other user denied\nPASS lock other project denied\nPASS locking queries use FOR UPDATE\nPASS valid identity\nPASS string identity denied\nPASS zero tenant denied\nPASS expired session 401\nPASS CSRF 403\nPASS forbidden 403\nPASS unexpected exception internal\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/account_policy_v269.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/1-account_policy_v269.log",
+      "exit_code": 0,
+      "output": "PASS account policy: trusted URLs, ciphertext validation, password limits, long-password integrity and localized safe forms\n",
+      "seconds": 0.787
+    },
+    {
+      "file": "tests/action_completion_timestamp_v192.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/2-action_completion_timestamp_v192.log",
+      "exit_code": 0,
+      "output": "PASS: completion date provenance, stale isolation and UI disclaimer\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/action_followup_v215.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/3-action_followup_v215.log",
+      "exit_code": 0,
+      "output": "PASS: localized follow-up guidance for saved comparisons\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/action_plan_v180.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/4-action_plan_v180.log",
+      "exit_code": 0,
+      "output": "PASS: prioritized action plan, verification, provenance, empty-state\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/action_progress_endpoint_v183.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/5-action_progress_endpoint_v183.log",
+      "exit_code": 0,
+      "output": "PASS: action progress authenticated GET/POST endpoint contracts\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/action_progress_repository_v182.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/6-action_progress_repository_v182.log",
+      "exit_code": 0,
+      "output": "PASS: action progress repository schema, scoped read/write contracts and validation\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/action_progress_safety_v303.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/7-action_progress_safety_v303.log",
+      "exit_code": 0,
+      "output": "PASS: action progress default, untrusted status reset, stale fingerprints and bridge\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/action_progress_v181.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/8-action_progress_v181.log",
+      "exit_code": 0,
+      "output": "PASS: action progress transitions, stale evidence and invalid state guards\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/action_workspace_filters_v213.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/9-action_workspace_filters_v213.log",
+      "exit_code": 0,
+      "output": "PASS action workspace filters v213\n",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests/action_workspace_locale_v185.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/10-action_workspace_locale_v185.log",
+      "exit_code": 0,
+      "output": "PASS: EN/RU/UK localized workspace, escaped output and preserved progress workflow\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/action_workspace_recheck_v195.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/11-action_workspace_recheck_v195.log",
+      "exit_code": 0,
+      "output": "PASS action workspace live recheck contract v195\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/action_workspace_v184.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/12-action_workspace_v184.log",
+      "exit_code": 0,
+      "output": "PASS: secured report UI, CSRF, same-origin API, text-only rendering, progress states\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/action_workspace_verification_v194.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/13-action_workspace_verification_v194.log",
+      "exit_code": 0,
+      "output": "PASS localized secured verification UI contract\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/admin_locale_v490.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/14-admin_locale_v490.log",
+      "exit_code": 0,
+      "output": "PASS 95 admin locale assertions\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/ai_csv_capacity_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/15-ai_csv_capacity_20261104.log",
+      "exit_code": 0,
+      "output": "PASS maximum100x50 AI citations CSV\n",
+      "seconds": 0.07
+    },
+    {
+      "file": "tests/ai_demo_boundary_v108.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/16-ai_demo_boundary_v108.log",
+      "exit_code": 0,
+      "output": "ai_demo_boundary_v108 PASS\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/ai_demo_ui_v109.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/17-ai_demo_ui_v109.log",
+      "exit_code": 0,
+      "output": "ai_demo_ui_v109 PASS\n",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests/ai_entity_boundaries_v279.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/18-ai_entity_boundaries_v279.log",
+      "exit_code": 0,
+      "output": "PASS 7 Unicode entity boundary cases\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/ai_model_registry_v113.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/19-ai_model_registry_v113.log",
+      "exit_code": 0,
+      "output": "AI registry v113 PASS\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/ai_model_router_v111.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/20-ai_model_router_v111.log",
+      "exit_code": 0,
+      "output": "Offline model router v111 OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/ai_offline_pipeline_v106.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/21-ai_offline_pipeline_v106.log",
+      "exit_code": 0,
+      "output": "Offline AI pipeline v106 OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/ai_offline_v100.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/22-ai_offline_v100.log",
+      "exit_code": 0,
+      "output": "offline AI contracts OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/ai_privacy_v102.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/23-ai_privacy_v102.log",
+      "exit_code": 0,
+      "output": "AI privacy boundary OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/ai_provider_internal_v110.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/24-ai_provider_internal_v110.log",
+      "exit_code": 0,
+      "output": "ai_provider_internal_v110 PASS\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/ai_provider_normalization_v105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/25-ai_provider_normalization_v105.log",
+      "exit_code": 0,
+      "output": "AI provider normalization v105 OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/ai_provider_preflight_v103.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/26-ai_provider_preflight_v103.log",
+      "exit_code": 0,
+      "output": "AI provider offline preflight v103 OK\n",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests/ai_provider_request_v104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/27-ai_provider_request_v104.log",
+      "exit_code": 0,
+      "output": "AI provider request templates v104 OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/ai_registry_change_v114.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/28-ai_registry_change_v114.log",
+      "exit_code": 0,
+      "output": "AI registry change v114 PASS\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/ai_registry_review_store_v115.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/29-ai_registry_review_store_v115.log",
+      "exit_code": 0,
+      "output": "AI registry persistent review static contract v115 PASS (MySQL integration unavailable)\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/ai_report_identity_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/30-ai_report_identity_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 9 AI identity comparison assertions\n",
+      "seconds": 0.034
+    },
+    {
+      "file": "tests/ai_response_contract_v148.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/31-ai_response_contract_v148.log",
+      "exit_code": 0,
+      "output": "PASS: 7 AI response contract tests\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/ai_result_validator_v101.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/32-ai_result_validator_v101.log",
+      "exit_code": 0,
+      "output": "AI result validator OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/ai_router_freshness_v112.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/33-ai_router_freshness_v112.log",
+      "exit_code": 0,
+      "output": "Router freshness v112 OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/all_35_offline_gateway_v231.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/34-all_35_offline_gateway_v231.log",
+      "exit_code": 0,
+      "output": "{\n    \"status\": \"PASS\",\n    \"assertions\": 247,\n    \"registered\": 35,\n    \"fixture_processors\": 4,\n    \"fixture_replays_not_functional_executors\": 31,\n    \"live_api_calls\": 0,\n    \"billing_calls\": 0\n}\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/all_35_service_paths_v230.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/35-all_35_service_paths_v230.log",
+      "exit_code": 0,
+      "output": "{\n    \"pass\": 80,\n    \"executed_service_fixtures\": [\n        \"rank_tracking\",\n        \"competitor_analysis\",\n        \"pagespeed\",\n        \"backlinks\"\n    ],\n    \"contract_only_services\": [\n        \"page_seo\",\n        \"technical_seo\",\n        \"metadata\",\n        \"content\",\n        \"keyword_recommendations\",\n        \"gsc_queries\",\n        \"content_gaps\",\n        \"search_intent\",\n        \"ai_page_analysis\",\n        \"geo_readiness\",\n        \"ai_mentions\",\n        \"mobile\",\n        \"schema\",\n        \"images\",\n        \"internal_links\",\n        \"broken_links\",\n        \"indexability\",\n        \"robots_sitemap\",\n        \"gsc\",\n        \"ga4\",\n        \"ctr_opportunities\",\n        \"ranking_opportunities\",\n        \"conversion_opportunities\",\n        \"decline_detection\",\n        \"growth_opportunities\",\n        \"action_plan\",\n        \"fix_verification\",\n        \"post_fix_impact\",\n        \"history\",\n        \"monitoring\",\n        \"reports\"\n    ],\n    \"functional_e2e_verified\": 0\n}\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/analytics_acceptance_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/36-analytics_acceptance_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 1382 analytics assertions across 56 cases\n",
+      "seconds": 0.867
+    },
+    {
+      "file": "tests/analytics_imports_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/37-analytics_imports_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 103 analytics import assertions\n",
+      "seconds": 0.486
+    },
+    {
+      "file": "tests/api_tables_contract_v488.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/38-api_tables_contract_v488.log",
+      "exit_code": 0,
+      "output": "PASS API tables v488 security/route contracts\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/architecture_v28.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/39-architecture_v28.log",
+      "exit_code": 0,
+      "output": "PASS: 35 approved feature families present\nPASS: unique service IDs\nPASS: unique route IDs\nPASS: unique route patterns\nPASS: admin requires staff permission\nPASS: impact requires page authorization\nPASS: no false implementation claims\nPASS: locale path parsing\nPASS: unknown locale fallback\nPASS: dictionary en\nPASS: translation en\nPASS: dictionary uk\nPASS: keys parity uk\nPASS: translation uk\nPASS: dictionary ru\nPASS: keys parity ru\nPASS: translation ru\nPASS: output encoding\nPASS: contract page_seo\nPASS: contract technical_seo\nPASS: contract metadata\nPASS: contract content\nPASS: contract keyword_recommendations\nPASS: contract gsc_queries\nPASS: contract rank_tracking\nPASS: contract competitor_analysis\nPASS: contract content_gaps\nPASS: contract search_intent\nPASS: contract ai_page_analysis\nPASS: contract geo_readiness\nPASS: contract ai_mentions\nPASS: contract pagespeed\nPASS: contract mobile\nPASS: contract schema\nPASS: contract images\nPASS: contract internal_links\nPASS: contract broken_links\nPASS: contract indexability\nPASS: contract robots_sitemap\nPASS: contract backlinks\nPASS: contract gsc\nPASS: contract ga4\nPASS: contract ctr_opportunities\nPASS: contract ranking_opportunities\nPASS: contract conversion_opportunities\nPASS: contract decline_detection\nPASS: contract growth_opportunities\nPASS: contract action_plan\nPASS: contract fix_verification\nPASS: contract post_fix_impact\nPASS: contract history\nPASS: contract monitoring\nPASS: contract reports\nALL v28 CONTRACT TESTS PASSED\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/attributed_counts.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/40-attributed_counts.log",
+      "exit_code": 0,
+      "output": "PASS 24 exact attributed count checks\n",
+      "seconds": 0.052
+    },
+    {
+      "file": "tests/attribution_mentions_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/41-attribution_mentions_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 227 attribution/mention assertions\n",
+      "seconds": 0.492
+    },
+    {
+      "file": "tests/attribution_mentions_limits_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/42-attribution_mentions_limits_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 15 attribution/mention limit assertions\n",
+      "seconds": 0.043
+    },
+    {
+      "file": "tests/audit_regression_v83.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/43-audit_regression_v83.log",
+      "exit_code": 0,
+      "output": "audit_regression_v83 PASS\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/auth_contract.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/44-auth_contract.log",
+      "exit_code": 0,
+      "output": "PASS 13 auth/security contract checks\n",
+      "seconds": 0.576
+    },
+    {
+      "file": "tests/auto_fix_verification_v196.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/45-auto_fix_verification_v196.log",
+      "exit_code": 0,
+      "output": "PASS automatic post-recheck verification, report identity guard and localized stale state\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/autonomous_csrf_session_v264.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/46-autonomous_csrf_session_v264.log",
+      "exit_code": 0,
+      "output": "PASS: 32 autonomous CSRF/session/status checks (no DB)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/backlink_evidence_v280.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/47-backlink_evidence_v280.log",
+      "exit_code": 0,
+      "output": "PASS backlink evidence metrics and strict boolean validation\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/backlinks_acceptance_matrix.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/48-backlinks_acceptance_matrix.log",
+      "exit_code": 0,
+      "output": "PASS 448 backlink assertions across27 cases\n",
+      "seconds": 0.212
+    },
+    {
+      "file": "tests/batch_import_metadata_v519.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/49-batch_import_metadata_v519.log",
+      "exit_code": 0,
+      "output": "PASS strict import service/period/currency/metadata contract\n",
+      "seconds": 0.026
+    },
+    {
+      "file": "tests/blog_integration_v50.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/50-blog_integration_v50.log",
+      "exit_code": 0,
+      "output": "Blog integration v50: PASS\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/bounded_retry_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/51-bounded_retry_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 16 bounded read-only retry assertions\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/breadcrumb_locale_v513.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/52-breadcrumb_locale_v513.log",
+      "exit_code": 0,
+      "output": "PASS localized breadcrumb query allowlist and unsafe URL rejection\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/breadcrumbs_windows_bootstrap_v121.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/53-breadcrumbs_windows_bootstrap_v121.log",
+      "exit_code": 0,
+      "output": "v121 breadcrumbs + Windows bootstrap static checks OK\n",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests/captured_page_report_v274.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/54-captured_page_report_v274.log",
+      "exit_code": 0,
+      "output": "PASS captured report v274: 66 assertions; component captures only\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/clean_app_routes_v119.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/55-clean_app_routes_v119.log",
+      "exit_code": 0,
+      "output": "v119 clean app route contract OK: 97 routes\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/clean_urls_breadcrumbs_v118.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/56-clean_urls_breadcrumbs_v118.log",
+      "exit_code": 0,
+      "output": "Clean URL and breadcrumb checks OK\n",
+      "seconds": 0.027
+    },
+    {
+      "file": "tests/commerce_factor_chain_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/57-commerce_factor_chain_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 1521 schema chain assertions\n",
+      "seconds": 0.59
+    },
+    {
+      "file": "tests/commerce_factor_oracles_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/58-commerce_factor_oracles_20261104.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":277,\"failures\":[],\"factor_ids\":[\"L01\",\"L02\",\"L03\",\"L04\",\"L05\",\"L06\",\"L07\",\"L08\",\"L09\",\"L10\",\"L11\",\"L12\",\"L13\",\"L14\",\"L15\",\"M01\",\"M02\",\"M03\",\"M04\",\"M05\",\"M06\",\"M07\",\"M10\",\"M16\",\"M18\",\"M19\",\"M20\",\"M21\",\"H13\",\"N04\",\"N05\",\"N06\",\"N12\",\"G30\"],\"fully_accepted\":false,\"scope\":\"Local JSON-LD property declarations only. No merchant validity, fitment, legal, stock, review authenticity, eligibility or ranking claims.\"}\n",
+      "seconds": 0.035
+    },
+    {
+      "file": "tests/comparison_integrity_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/59-comparison_integrity_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 14 comparison integrity and independent Unicode assertions\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/comparison_top_level_reasons.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/60-comparison_top_level_reasons.log",
+      "exit_code": 0,
+      "output": "PASS 54 top-level comparison branch/HTML/PDF/immutability checks\n",
+      "seconds": 0.536
+    },
+    {
+      "file": "tests/consolidated_edge_v247.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/61-consolidated_edge_v247.log",
+      "exit_code": 0,
+      "output": "PASS 16 consolidated edge assertions\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/content_gap_evidence_v292.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/62-content_gap_evidence_v292.log",
+      "exit_code": 0,
+      "output": "PASS content_gap_evidence_v292\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/conversion_boundaries_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/63-conversion_boundaries_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 26 conversion boundary assertions\n",
+      "seconds": 0.027
+    },
+    {
+      "file": "tests/conversion_quality_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/64-conversion_quality_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 336 source quality assertions\n",
+      "seconds": 0.145
+    },
+    {
+      "file": "tests/crawl_factor_contracts.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/65-crawl_factor_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 97 crawl factor contracts\n",
+      "seconds": 0.772
+    },
+    {
+      "file": "tests/crawl_policies_v273.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/66-crawl_policies_v273.log",
+      "exit_code": 0,
+      "output": "PASS crawl policies v273: 40 assertions (controlled component tests, no live HTTP)\n",
+      "seconds": 0.028
+    },
+    {
+      "file": "tests/csv_data_key_boundaries.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/67-csv_data_key_boundaries.log",
+      "exit_code": 0,
+      "output": "PASS 10 CSV path/size boundary assertions\n",
+      "seconds": 0.033
+    },
+    {
+      "file": "tests/csv_formats_v517.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/68-csv_formats_v517.log",
+      "exit_code": 0,
+      "output": "PASS BOM/semicolon/tab/quoted headers,GA4 minor units,unknown context and malformed CSV\nPASS1000row boundary/1001reject,duplicates,dates,JPY/USD/KWD and timezone context\n",
+      "seconds": 0.067
+    },
+    {
+      "file": "tests/dashboard_action_summary_v212.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/69-dashboard_action_summary_v212.log",
+      "exit_code": 0,
+      "output": "PASS dashboard_action_summary_v212\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/dashboard_empty_state_v204.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/70-dashboard_empty_state_v204.log",
+      "exit_code": 0,
+      "output": "Dashboard empty state and project action guard passed\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/dashboard_localization_v206.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/71-dashboard_localization_v206.log",
+      "exit_code": 0,
+      "output": "PASS dashboard localization v206\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/dashboard_navigation_v203.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/72-dashboard_navigation_v203.log",
+      "exit_code": 0,
+      "output": "Dashboard navigation and locale tests passed\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/dashboard_pagination_v210.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/73-dashboard_pagination_v210.log",
+      "exit_code": 0,
+      "output": "PASS dashboard pagination/date filters",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/dashboard_project_integrity_v205.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/74-dashboard_project_integrity_v205.log",
+      "exit_code": 0,
+      "output": "Dashboard strict project identifiers, deduplication, escaping and logout locales passed\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/dashboard_project_switcher_v207.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/75-dashboard_project_switcher_v207.log",
+      "exit_code": 0,
+      "output": "PASS dashboard project switcher v207\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/dashboard_recent_reports_v208.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/76-dashboard_recent_reports_v208.log",
+      "exit_code": 0,
+      "output": "PASS dashboard recent reports v208\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/dashboard_report_filters_v209.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/77-dashboard_report_filters_v209.log",
+      "exit_code": 0,
+      "output": "PASS dashboard report filters v209\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/dashboard_shared_ui_v458.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/78-dashboard_shared_ui_v458.log",
+      "exit_code": 0,
+      "output": "dashboard shared interface v458: OK\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/dashboard_sort_v211.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/79-dashboard_sort_v211.log",
+      "exit_code": 0,
+      "output": "PASS dashboard report sorting",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/dashboard_v57.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/80-dashboard_v57.log",
+      "exit_code": 0,
+      "output": "Dashboard view tests passed\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/data_and_pricing_v514.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/81-data_and_pricing_v514.log",
+      "exit_code": 0,
+      "output": "PASS growth direction, method version, duplicate evidence and invalid pricing fail-closed\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/data_lifecycle_ui.php",
+      "status": "FAIL",
+      "log": "verification/isolated-full-report/report-logs/82-data_lifecycle_ui.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: financial/audit policy not protected in /var/www/html/tests/data_lifecycle_ui.php:10\nStack trace:\n#0 {main}\n  thrown in /var/www/html/tests/data_lifecycle_ui.php on line 10\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/dataset_comparison_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/83-dataset_comparison_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 177 dataset comparison assertions\n",
+      "seconds": 0.606
+    },
+    {
+      "file": "tests/dataset_factors_v516.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/84-dataset_factors_v516.log",
+      "exit_code": 0,
+      "output": "PASS 14 imported factor observations with independent expectations\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/demo_quote_v61.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/85-demo_quote_v61.log",
+      "exit_code": 0,
+      "output": "demo_quote_v61 PASS\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/diagnostic_report_v272.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/86-diagnostic_report_v272.log",
+      "exit_code": 0,
+      "output": "PASS 724 assertions: local rules, 23 recommendation fields, schemas, escaping, localization, history and bounded input\n",
+      "seconds": 0.032
+    },
+    {
+      "file": "tests/disposable_mysql_guard_v228.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/87-disposable_mysql_guard_v228.log",
+      "exit_code": 0,
+      "output": "PASS unix guard precedes apply\nPASS windows guard precedes apply\nPASS guard validates live database\nPASS guard requires consent\nPASS guard requires MySQL\nPASS guard fails closed\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/export_service_pdfs_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/88-export_service_pdfs_20261104.log",
+      "exit_code": 0,
+      "output": "PASS rendered 117 representative service PDFs\n",
+      "seconds": 4.519
+    },
+    {
+      "file": "tests/factor_boundaries_v517.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/89-factor_boundaries_v517.log",
+      "exit_code": 0,
+      "output": "PASS18 threshold boundaries and7 zero/unknown/duplicate checks\n",
+      "seconds": 0.041
+    },
+    {
+      "file": "tests/factor_oracles_20261103.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/90-factor_oracles_20261103.log",
+      "exit_code": 0,
+      "output": "PASS 195 new independent assertions across58 bounded factors;0 certified\n",
+      "seconds": 0.031
+    },
+    {
+      "file": "tests/factor_presentation.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/91-factor_presentation.log",
+      "exit_code": 0,
+      "output": "PASS 420 factor locale/source-scope contracts\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/factor_semantics_v515.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/92-factor_semantics_v515.log",
+      "exit_code": 0,
+      "output": "PASS 38 local factors with independent counts,20 negative and38 missing evidence cases\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/factor_unknown_contracts.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/93-factor_unknown_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 2443 unknown/provenance assertions across349 factors; no semantic certification\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/feature_service_contracts.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/94-feature_service_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 26 nested service-feature contracts\n",
+      "seconds": 0.031
+    },
+    {
+      "file": "tests/fix_comparison_details_v214.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/95-fix_comparison_details_v214.log",
+      "exit_code": 0,
+      "output": "PASS detailed comparison and missing-check integrity\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/fix_verification_edge_cases_v201.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/96-fix_verification_edge_cases_v201.log",
+      "exit_code": 0,
+      "output": "PASS new/removed check semantics and independent verification\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/fix_verification_integrity_v197.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/97-fix_verification_integrity_v197.log",
+      "exit_code": 0,
+      "output": "PASS strict URL/date identity and consistent 64-character check IDs\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/fix_verification_v193.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/98-fix_verification_v193.log",
+      "exit_code": 0,
+      "output": "PASS fix verification chronology and missing checks\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/google_binding_race_v87.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/99-google_binding_race_v87.log",
+      "exit_code": 0,
+      "output": "v87 binding/revocation static guards: OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/google_link_v65.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/100-google_link_v65.log",
+      "exit_code": 0,
+      "output": "google_link_v65 OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/google_membership_lock_v88.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/101-google_membership_lock_v88.log",
+      "exit_code": 0,
+      "output": "Google membership transaction lock contract: PASS (static only)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/google_metrics_revocation_v89.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/102-google_metrics_revocation_v89.log",
+      "exit_code": 0,
+      "output": "v89 Google metrics revocation guards and metrics unit tests: OK\n",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests/google_metrics_v63.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/103-google_metrics_v63.log",
+      "exit_code": 0,
+      "output": "Google metrics v63 tests passed\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/google_oauth_hardening_v86.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/104-google_oauth_hardening_v86.log",
+      "exit_code": 0,
+      "output": "Google OAuth v86 checks passed\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/google_oauth_v62.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/105-google_oauth_v62.log",
+      "exit_code": 0,
+      "output": "google_oauth_v62 OK\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/google_refresh_race_v90.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/106-google_refresh_race_v90.log",
+      "exit_code": 0,
+      "output": "v90 optimistic refresh fencing guards: OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/google_refresh_rotation_v91.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/107-google_refresh_rotation_v91.log",
+      "exit_code": 0,
+      "output": "PASS: refresh rotation is persisted\nPASS: CAS checks original refresh token\nPASS: no rotation preserves existing token\nPASS: successful CAS rechecks authorization\nPASS: revocation is checked after CAS\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/google_signin_v64.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/108-google_signin_v64.log",
+      "exit_code": 0,
+      "output": "google_signin_v64 PASS\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/google_unlink_v66.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/109-google_unlink_v66.log",
+      "exit_code": 0,
+      "output": "google_unlink_v66 OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/groq_contract_hardening_v146.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/110-groq_contract_hardening_v146.log",
+      "exit_code": 0,
+      "output": "v146 contract hardening: 9 unsafe mutations rejected\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/groq_contract_v134.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/111-groq_contract_v134.log",
+      "exit_code": 0,
+      "output": "Groq contract v134 passed\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/groq_execution_gate_v136.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/112-groq_execution_gate_v136.log",
+      "exit_code": 0,
+      "output": "Groq execution gate v136 passed\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/groq_fixture_review_v135.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/113-groq_fixture_review_v135.log",
+      "exit_code": 0,
+      "output": "Groq fixture review v135 passed\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/groq_live_smoke_contract_v173.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/114-groq_live_smoke_contract_v173.log",
+      "exit_code": 0,
+      "output": "PASS: isolated Groq live smoke contract\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/groq_safe_execution_v142.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/115-groq_safe_execution_v142.log",
+      "exit_code": 0,
+      "output": "PASS: Groq remains fail-closed; no live provider or customer charge authorized\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/groq_service_integration_v141.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/116-groq_service_integration_v141.log",
+      "exit_code": 0,
+      "output": "Groq service integration: 9/9 offline pipelines pass; live execution disabled\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/groq_service_matrix_v138.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/117-groq_service_matrix_v138.log",
+      "exit_code": 0,
+      "output": "Groq service matrix: 9 offline fixtures PASS; live API NOT TESTED\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/groq_transport_boundary_v139.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/118-groq_transport_boundary_v139.log",
+      "exit_code": 0,
+      "output": "Groq transport boundary v139 passed\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/growth_action_plan_v94.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/119-growth_action_plan_v94.log",
+      "exit_code": 0,
+      "output": "growth action plan v94: OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/growth_dashboard_v97.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/120-growth_dashboard_v97.log",
+      "exit_code": 0,
+      "output": "growth dashboard v97: OK\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/growth_impact_review_v95.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/121-growth_impact_review_v95.log",
+      "exit_code": 0,
+      "output": "growth impact review v95: OK\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/growth_impact_ui_v99.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/122-growth_impact_ui_v99.log",
+      "exit_code": 0,
+      "output": "Growth impact UI integration static checks OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/growth_live_impact_v98.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/123-growth_live_impact_v98.log",
+      "exit_code": 0,
+      "output": "growth live impact v98: OK\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/growth_opportunities_v92.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/124-growth_opportunities_v92.log",
+      "exit_code": 0,
+      "output": "Growth opportunity tests passed\n",
+      "seconds": 0.026
+    },
+    {
+      "file": "tests/growth_tracker_v96.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/125-growth_tracker_v96.log",
+      "exit_code": 0,
+      "output": "growth tracker v96: OK\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/growth_trusted_save_v107.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/126-growth_trusted_save_v107.log",
+      "exit_code": 0,
+      "output": "growth trusted save v107: OK\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/gsc_opportunity_service_v93.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/127-gsc_opportunity_service_v93.log",
+      "exit_code": 0,
+      "output": "GSC opportunity service tests passed\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/history_error_disclosure_v262.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/128-history_error_disclosure_v262.log",
+      "exit_code": 0,
+      "output": "PASS: history error response disclosure contract\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/html_audit_v157.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/129-html_audit_v157.log",
+      "exit_code": 0,
+      "output": "PASS: expanded HTML signals and recommendations\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/html_css_parser_v256.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/130-html_css_parser_v256.log",
+      "exit_code": 0,
+      "output": "PASS: 9 real PHP CSS visibility parsing cases\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/html_css_visibility_v256.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/131-html_css_visibility_v256.log",
+      "exit_code": 0,
+      "output": "PASS: spaced CSS declarations excluded, visible content retained\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/html_dom_iteration_v251.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/132-html_dom_iteration_v251.log",
+      "exit_code": 0,
+      "output": "PASS: all adjacent non-visible nodes removed\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/html_factor_chain_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/133-html_factor_chain_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 1291 HTML chain assertions\n",
+      "seconds": 0.82
+    },
+    {
+      "file": "tests/html_factor_oracles_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/134-html_factor_oracles_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":143,\"failures\":[],\"factor_ids\":[\"A22\",\"B19\",\"D06\",\"G09\",\"G14\",\"G15\",\"G16\",\"G18\",\"D07\",\"H10\",\"D08\",\"D09\",\"E03\",\"E04\",\"E17\",\"H02\",\"H05\",\"H18\",\"I06\",\"I07\",\"N10\"],\"scope\":\"Supplied static HTML declarations only. No business\\/legal validity, rendered usability, identity, factual freshness, search eligibility or ranking claims.\",\"fully_accepted\":false}\n",
+      "seconds": 0.038
+    },
+    {
+      "file": "tests/html_jsonld_mime_v253.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/135-html_jsonld_mime_v253.log",
+      "exit_code": 0,
+      "output": "PASS: JSON-LD MIME matching with parameters and case\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/html_jsonld_visibility_v252.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/136-html_jsonld_visibility_v252.log",
+      "exit_code": 0,
+      "output": "PASS: JSON-LD syntax and hidden CSS functional assertions\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/html_resource_hints_v288.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/137-html_resource_hints_v288.log",
+      "exit_code": 0,
+      "output": "PASS: HTML resource hints\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/html_signals_scope_v161.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/138-html_signals_scope_v161.log",
+      "exit_code": 0,
+      "output": "PASS: first-main text scope and script exclusion\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/html_signals_v152.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/139-html_signals_v152.log",
+      "exit_code": 0,
+      "output": "PASS: HTML signals fixtures\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/html_word_boundaries_v268.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/140-html_word_boundaries_v268.log",
+      "exit_code": 0,
+      "output": "PASS block boundaries, inline word continuity, hidden subtrees and Unicode words\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/http_evidence_v272.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/141-http_evidence_v272.log",
+      "exit_code": 0,
+      "output": "PASS 29 HTTP evidence assertions: scoped headers, 404/500, redirect review, source, dates, units, no secrets and invalid captures\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/http_factor_semantics_v518.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/142-http_factor_semantics_v518.log",
+      "exit_code": 0,
+      "output": "PASS 20 HTTP semantic checks\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/impact_trends_v191.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/143-impact_trends_v191.log",
+      "exit_code": 0,
+      "output": "PASS: selectable comparable windows, dates, daily trends, organic filtering, no empty observations\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/import_comparison_v515.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/144-import_comparison_v515.log",
+      "exit_code": 0,
+      "output": "PASS sample scope, unknown period, methods, invalid calendar date, stable comparison\n",
+      "seconds": 0.025
+    },
+    {
+      "file": "tests/imported_factor_measurements.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/145-imported_factor_measurements.log",
+      "exit_code": 0,
+      "output": "PASS 184 imported-factor assertions;18 additional bounded observations;0 fully accepted\n",
+      "seconds": 0.948
+    },
+    {
+      "file": "tests/integration_contract.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/146-integration_contract.log",
+      "exit_code": 0,
+      "output": "PASS endpoint loads\nPASS URL policy loads\nPASS URL rejected http://127.0.0.1\nPASS URL rejected http://localhost\nPASS URL rejected file:///etc/passwd\nPASS URL rejected http://user:pass@example.com\nPASS public domain allowed\nPASS auth fail closed\nPASS migration table tenants\nPASS migration table users\nPASS migration table projects\nPASS migration table project_memberships\nPASS migration table project_urls\nPASS migration table impact_daily_metrics\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/integration_gate_v175.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/147-integration_gate_v175.log",
+      "exit_code": 0,
+      "output": "PASS integration gate correctly distinguishes readiness from a real test\n",
+      "seconds": 0.032
+    },
+    {
+      "file": "tests/integration_readiness_v147.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/148-integration_readiness_v147.log",
+      "exit_code": 0,
+      "output": "PASS 11 offline integration readiness checks\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/keyword_cluster_v283.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/149-keyword_cluster_v283.log",
+      "exit_code": 0,
+      "output": "PASS keyword deterministic clustering\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/keyword_gap_acceptance_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/150-keyword_gap_acceptance_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 106 keyword/gap assertions\n",
+      "seconds": 0.544
+    },
+    {
+      "file": "tests/keyword_recommendations_v513.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/151-keyword_recommendations_v513.log",
+      "exit_code": 0,
+      "output": "PASS imported and legacy keyword recommendations; invalid/duplicate/empty branches; EN/RU/UK; no billing\n",
+      "seconds": 0.037
+    },
+    {
+      "file": "tests/large_import_file_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/152-large_import_file_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14}\n",
+      "seconds": 0.059
+    },
+    {
+      "file": "tests/launch_gate_v116.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/153-launch_gate_v116.log",
+      "exit_code": 0,
+      "output": "PASS launch gate read-only and fail-closed\n",
+      "seconds": 0.034
+    },
+    {
+      "file": "tests/launch_readiness_v168.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/154-launch_readiness_v168.log",
+      "exit_code": 0,
+      "output": "PASS launch readiness fail-closed, 35 services, evidence gates\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/link_metric_labels_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/155-link_metric_labels_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 28 localized HTML/PDF metric-label assertions\n",
+      "seconds": 0.187
+    },
+    {
+      "file": "tests/link_responses_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/156-link_responses_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 307 link response assertions\n",
+      "seconds": 0.484
+    },
+    {
+      "file": "tests/local_additional_v240.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/157-local_additional_v240.log",
+      "exit_code": 0,
+      "output": "PASS 8 local additional assertions\n",
+      "seconds": 0.025
+    },
+    {
+      "file": "tests/local_adversarial_v237.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/158-local_adversarial_v237.log",
+      "exit_code": 0,
+      "output": "PASS 85 adversarial validation checks (DOM positive execution available)\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/local_api_content_type_v261.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/159-local_api_content_type_v261.log",
+      "exit_code": 0,
+      "output": "PASS: 14 JSON media type assertions\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/local_contract_security_v236.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/160-local_contract_security_v236.log",
+      "exit_code": 0,
+      "output": "{\n    \"status\": \"PASS\",\n    \"passed\": 65,\n    \"failed\": [],\n    \"dom_runtime_available\": true\n}\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/local_data_v238.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/161-local_data_v238.log",
+      "exit_code": 0,
+      "output": "PASS 16 local data assertions\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/local_execution_v232.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/162-local_execution_v232.log",
+      "exit_code": 0,
+      "output": "PASS 17 local assertions\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/local_gsc_v239.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/163-local_gsc_v239.log",
+      "exit_code": 0,
+      "output": "PASS 6 local GSC assertions\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/local_hardening_v234.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/164-local_hardening_v234.log",
+      "exit_code": 0,
+      "output": "PASS 7 local hardening assertions\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/local_html_positive_v249.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/165-local_html_positive_v249.log",
+      "exit_code": 0,
+      "output": "PASS 25 HTML positive assertions\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/local_operational_v241.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/166-local_operational_v241.log",
+      "exit_code": 0,
+      "output": "PASS 9 operational assertions\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/local_page_bundle_v257.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/167-local_page_bundle_v257.log",
+      "exit_code": 0,
+      "output": "PASS 10\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/local_report_view_v270.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/168-local_report_view_v270.log",
+      "exit_code": 0,
+      "output": "PASS local report view: result/action co-location, provenance labels, XSS and bounded numeric pagination\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/local_schedule_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/169-local_schedule_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 11 local schedule assertions\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/local_security_v233.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/170-local_security_v233.log",
+      "exit_code": 0,
+      "output": "PASS 5 local security assertions\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/local_security_v242.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/171-local_security_v242.log",
+      "exit_code": 0,
+      "output": "PASS 5 URL and topic security checks\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/metadata_acceptance_matrix.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/172-metadata_acceptance_matrix.log",
+      "exit_code": 0,
+      "output": "PASS 4216 metadata assertions across24 independent cases\n",
+      "seconds": 1.02
+    },
+    {
+      "file": "tests/metadata_version_contracts.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/173-metadata_version_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 19 metadata method-version contracts\n",
+      "seconds": 0.029
+    },
+    {
+      "file": "tests/migration_cli_v124.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/174-migration_cli_v124.log",
+      "exit_code": 0,
+      "output": "migration_cli_v124 OK\n",
+      "seconds": 0.127
+    },
+    {
+      "file": "tests/modern_image_factor_v516.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/175-modern_image_factor_v516.log",
+      "exit_code": 0,
+      "output": "PASS WebP/AVIF src and picture declarations, not actual image bytes\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/monitoring_acceptance_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/176-monitoring_acceptance_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 225 monitoring assertions\n",
+      "seconds": 0.351
+    },
+    {
+      "file": "tests/mysql_compose_test_contract_v460.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/177-mysql_compose_test_contract_v460.log",
+      "exit_code": 0,
+      "output": "PASS static disposable MySQL/phpMyAdmin/Apache/browser test-stack contract\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/mysql_integration_smoke_contract_v177.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/178-mysql_integration_smoke_contract_v177.log",
+      "exit_code": 0,
+      "output": "PASS MySQL-only integration smoke contract and safe missing-credentials gate\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/mysql_migration_vendor_guard_v178.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/179-mysql_migration_vendor_guard_v178.log",
+      "exit_code": 0,
+      "output": "PASS migration uses shared MySQL server policy (MariaDB excluded)\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/mysql_only_gate_v176.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/180-mysql_only_gate_v176.log",
+      "exit_code": 0,
+      "output": "PASS MySQL integration image and compatible server check\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/mysql_runtime_policy_v179.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/181-mysql_runtime_policy_v179.log",
+      "exit_code": 0,
+      "output": "PASS MySQL-compatible server policy (MySQL/Percona 5.7+; MariaDB rejected): 21 cases; enforced on Db::connect\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/native_batch_v520.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/182-native_batch_v520.log",
+      "exit_code": 0,
+      "output": "PASS 26 native batch semantic checks\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/native_import_v516.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/183-native_import_v516.log",
+      "exit_code": 0,
+      "output": "PASS native GSC/GA4 weighted results, minor units, timezone, sampling/completeness safeguards\n",
+      "seconds": 0.031
+    },
+    {
+      "file": "tests/navigation_contract_v125.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/184-navigation_contract_v125.log",
+      "exit_code": 0,
+      "output": "navigation_contract_v125 OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/numeric_service_boundaries.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/185-numeric_service_boundaries.log",
+      "exit_code": 0,
+      "output": "PASS 871 numeric service assertions across52 cases\n",
+      "seconds": 0.192
+    },
+    {
+      "file": "tests/offline_acceptance_v235.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/186-offline_acceptance_v235.log",
+      "exit_code": 0,
+      "output": "{\n    \"status\": \"PASS\",\n    \"assertions_passed\": 188,\n    \"failed\": [],\n    \"blocked\": [],\n    \"service_count\": 35,\n    \"real_external_api_calls\": 0,\n    \"real_mysql_calls\": 0\n}\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/offline_adversarial_v225.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/187-offline_adversarial_v225.log",
+      "exit_code": 0,
+      "output": "PASS reservation new operation\nPASS reservation transaction committed\nPASS wallet and idempotency reads locked\nPASS single reserve ledger event\nPASS same-key replay recognized\nPASS replay makes no financial writes\nPASS changed quote rejected on same key\nPASS conflicting replay rolls back\nPASS injected write failure propagates\nPASS write failure rolls back transaction\nPASS missing wallet fails closed\nPASS missing wallet rollback\nPASS running operation cannot cancel\nPASS running cancellation rolls back\nPASS same settlement replay\nPASS different settlement replay rejected\nPASS reconcile requires review state\nPASS reconciliation overcharge rejected\nPASS overcharge rollback\nPASS invalid scope denied without SQL\nPASS 429 normalized with provider retry policy groq\nPASS write retry blocked groq\nPASS 429 normalized with provider retry policy anthropic\nPASS write retry blocked anthropic\nPASS 429 normalized with provider retry policy dataforseo\nPASS write retry blocked dataforseo\nPASS 429 normalized with provider retry policy google_gsc\nPASS write retry blocked google_gsc\nPASS 429 normalized with provider retry policy google_ga4\nPASS write retry blocked google_ga4\nPASS 429 normalized with provider retry policy pagespeed\nPASS write retry blocked pagespeed\nPASS 429 normalized with provider retry policy paypal\nPASS write retry blocked paypal\nPASS HTTP failure 400\nPASS HTTP failure 401\nPASS HTTP failure 403\nPASS HTTP failure 408\nPASS HTTP failure 429\nPASS HTTP failure 500\nPASS HTTP failure 503\nPASS malformed provider JSON\nPASS invalid provider payload\nPASS missing Anthropic usage\nPASS missing lighthouse data\nPASS partial DataForSEO task failure\nPASS missing DataForSEO task status\nPASS GSC empty valid\nPASS GA4 empty valid\nPASS GA4 invalid rows rejected\nPASS PayPal error inside 200 rejected\nTOTAL 51 PASS\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/offline_audit_v126.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/188-offline_audit_v126.log",
+      "exit_code": 0,
+      "output": "PASS offline audit v126: assets, unique clean routes, 35 services, 45 migrations with documented 033–038 gap, launch gate\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/offline_audit_v127.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/189-offline_audit_v127.log",
+      "exit_code": 0,
+      "output": "PASS offline audit v127\n",
+      "seconds": 0.032
+    },
+    {
+      "file": "tests/offline_data_matrix_v243.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/190-offline_data_matrix_v243.log",
+      "exit_code": 0,
+      "output": "PASS 27 offline data matrix assertions\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/offline_edge_cases_v245.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/191-offline_edge_cases_v245.log",
+      "exit_code": 0,
+      "output": "PASS 10 offline edge assertions\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/offline_four_gates_v224.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/192-offline_four_gates_v224.log",
+      "exit_code": 0,
+      "output": "PASS tenant missing denied\nPASS string identity denied\nPASS invalid tenant denied\nPASS typed tenant identity accepted\nPASS invalid project denied without query\nPASS invalid URL denied without query\nPASS project member authorized for own tenant\nPASS cross tenant project access denied\nPASS other user project access denied\nPASS authorization query tenant scoped\nPASS reserve conserves cents\nPASS settlement conserves cents\nPASS overspend rejected\nPASS overcharge rejected\nPASS closed cannot restart\nPASS non USD rejected\nPASS mock groq HTTP 200 expected success\nPASS mock anthropic HTTP 200 expected success\nPASS mock dataforseo HTTP 200 expected success\nPASS mock google_gsc HTTP 200 expected success\nPASS mock google_ga4 HTTP 200 expected success\nPASS mock pagespeed HTTP 200 expected success\nPASS mock paypal HTTP 200 expected success\nPASS mock groq HTTP 429 expected failure\nPASS mock dataforseo HTTP 200 expected failure\nPASS invalid JSON rejected\nPASS missing provider fields rejected\nPASS metered Groq generation is not automatically retried\nPASS read-only Google request may retry\nPASS payment write not blindly retried\nTOTAL 30 PASS\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/offline_preflight_v246.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/193-offline_preflight_v246.log",
+      "exit_code": 0,
+      "output": "PASS offline_preflight_v246 checks=10\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/offline_readiness_v244.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/194-offline_readiness_v244.log",
+      "exit_code": 0,
+      "output": "PASS 48 offline coverage assertions; no unimplemented service claims local execution\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/operator_query_filters_v518.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/195-operator_query_filters_v518.log",
+      "exit_code": 0,
+      "output": "PASS bounded query parsing and10 malformed search/page filters\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/opportunity_periods_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/196-opportunity_periods_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 241 opportunity period assertions\n",
+      "seconds": 0.292
+    },
+    {
+      "file": "tests/opportunity_quality_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/197-opportunity_quality_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 441 opportunity quality assertions\n",
+      "seconds": 0.317
+    },
+    {
+      "file": "tests/organic_impact_v190.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/198-organic_impact_v190.log",
+      "exit_code": 0,
+      "output": "PASS organic page-scoped GA4 filtering and impact UI contract\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/page_analyzer_v70.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/199-page_analyzer_v70.log",
+      "exit_code": 0,
+      "output": "OK: page analyzer + URL guard\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/page_check_diff_hardening_v202.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/200-page_check_diff_hardening_v202.log",
+      "exit_code": 0,
+      "output": "PASS diff URL isolation and evidence types\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/page_check_history_membership_v229.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/201-page_check_history_membership_v229.log",
+      "exit_code": 0,
+      "output": "PASS INNER JOIN project_memberships pm\nPASS pm.revoked_at IS NULL\nPASS tm.revoked_at IS NULL\nPASS pm.project_id=pu.project_id\nPASS pm.user_id=:member_project\nPASS 'member_project'=>\nPASS pu.project_id=:project_check\nPASS pu.tenant_id=:tenant_check\nPASS source-level membership gate (requires real MySQL E2E)\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/page_google_metrics_wiring_v189.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/202-page_google_metrics_wiring_v189.log",
+      "exit_code": 0,
+      "output": "PASS page-scoped Google metrics wiring and validation\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/page_metrics_scope_v188.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/203-page_metrics_scope_v188.log",
+      "exit_code": 0,
+      "output": "PASS page-specific GSC/GA4 request contracts\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/page_presenter_regression_v159.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/204-page_presenter_regression_v159.log",
+      "exit_code": 0,
+      "output": "PASS: priorities, actionable recommendation, duplicate check and source validation\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/page_report_dedup_v163.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/205-page_report_dedup_v163.log",
+      "exit_code": 0,
+      "output": "PASS: findings deduplicated and independent signals preserved\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/page_report_integrity_v169.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/206-page_report_integrity_v169.log",
+      "exit_code": 0,
+      "output": "PASS: valid report + 8 invalid reports rejected\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/page_report_integrity_v170.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/207-page_report_integrity_v170.log",
+      "exit_code": 0,
+      "output": "PASS: 5 disallowed report URL forms rejected\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/page_report_pipeline_v153.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/208-page_report_pipeline_v153.log",
+      "exit_code": 0,
+      "output": "PASS: combined report, provenance, noindex, schema, links, score, invalid URL\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/page_report_presenter_v156.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/209-page_report_presenter_v156.log",
+      "exit_code": 0,
+      "output": "PASS: 12 assertions for prioritized actionable findings, noindex, invalid JSON-LD, duplicate and provenance guards\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/page_report_ui_v158.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/210-page_report_ui_v158.log",
+      "exit_code": 0,
+      "output": "PASS: report UI wiring and scoped retrieval static checks\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/page_semantics_v164.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/211-page_semantics_v164.log",
+      "exit_code": 0,
+      "output": "PASS: report validation, alt semantics, DOM analysis\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/page_set_v275.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/212-page_set_v275.log",
+      "exit_code": 0,
+      "output": "PASS page set v275: 49 assertions; static supplied pages only\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/pagespeed_evidence_v281.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/213-pagespeed_evidence_v281.log",
+      "exit_code": 0,
+      "output": "PASS performance evidence boundaries and validation\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/pagespeed_lab_v282.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/214-pagespeed_lab_v282.log",
+      "exit_code": 0,
+      "output": "PASS pagespeed lab score bands and invalid inputs\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/pdf_nested_factor_evidence.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/215-pdf_nested_factor_evidence.log",
+      "exit_code": 0,
+      "output": "PASS 36 independent nested PDF evidence checks\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/pdf_render_v516.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/216-pdf_render_v516.log",
+      "exit_code": 0,
+      "output": "PASS generated EN/RU/UK PDFs for independent renderer/text inspection\n",
+      "seconds": 0.149
+    },
+    {
+      "file": "tests/pdf_unicode_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/217-pdf_unicode_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 31 Unicode font/render assertions\n",
+      "seconds": 1.475
+    },
+    {
+      "file": "tests/performance_v513.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/218-performance_v513.log",
+      "exit_code": 0,
+      "output": "{\"scope\":\"DEMO local analyzer microbenchmark, not production capacity or external API performance\",\"iterations\":25,\"input_bytes\":2516,\"p50_ms\":1.548898,\"p95_ms\":2.577748,\"peak_memory_bytes\":6291456,\"report_bytes\":532090,\"oversized_input_rejected\":true}\n",
+      "seconds": 0.068
+    },
+    {
+      "file": "tests/platform_auth_v117.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/219-platform_auth_v117.log",
+      "exit_code": 0,
+      "output": "platform auth v117 OK\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/platform_price_drafts_v123.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/220-platform_price_drafts_v123.log",
+      "exit_code": 0,
+      "output": "PriceDrafts offline tests passed\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/platform_provider_vault_v122.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/221-platform_provider_vault_v122.log",
+      "exit_code": 0,
+      "output": "ProviderVault offline tests passed\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/platform_readiness_snapshot_v486.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/222-platform_readiness_snapshot_v486.log",
+      "exit_code": 0,
+      "output": "PASS: readiness uses v520 matrices (349 factors, 35 services); zero E2E certifications remain explicit\n",
+      "seconds": 0.077
+    },
+    {
+      "file": "tests/pricing_boundary_autonomous.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/223-pricing_boundary_autonomous.log",
+      "exit_code": 0,
+      "output": "PASS 14 autonomous finance boundary assertions\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/pricing_rounding_v271.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/224-pricing_rounding_v271.log",
+      "exit_code": 0,
+      "output": "PASS 97 pricing grids: rounded fees, >=70% margin, minimal valid cents and overflow rejection\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/process_deadline_v516.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/225-process_deadline_v516.log",
+      "exit_code": 0,
+      "output": "PASS normal child, real deadline, confirmed stop, bounded input streaming\n",
+      "seconds": 1.099
+    },
+    {
+      "file": "tests/project_archive_ui.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/226-project_archive_ui.log",
+      "exit_code": 0,
+      "output": "PASS 35 archive UI checks\n",
+      "seconds": 0.025
+    },
+    {
+      "file": "tests/project_creation_v58.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/227-project_creation_v58.log",
+      "exit_code": 0,
+      "output": "Project creation v58: PASS\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/project_effectiveness_contract_v221.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/228-project_effectiveness_contract_v221.log",
+      "exit_code": 0,
+      "output": "PASS project_effectiveness_contract_v221\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/project_effectiveness_v217.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/229-project_effectiveness_v217.log",
+      "exit_code": 0,
+      "output": "PASS project_effectiveness_v217\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/project_history_ui.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/230-project_history_ui.log",
+      "exit_code": 0,
+      "output": "PASS 12 project history UI checks\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/prompt_boundaries_v271.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/231-prompt_boundaries_v271.log",
+      "exit_code": 0,
+      "output": "[\n    {\n        \"test\": \"duplicate robots\",\n        \"status\": \"PASS\"\n    },\n    {\n        \"test\": \"googlebot restriction\",\n        \"status\": \"PASS\"\n    },\n    {\n        \"test\": \"positive directives\",\n        \"status\": \"PASS\"\n    },\n    {\n        \"test\": \"substring safe\",\n        \"status\": \"PASS\"\n    },\n    {\n        \"test\": \"position 3.99\",\n        \"status\": \"PASS\"\n    },\n    {\n        \"test\": \"position 4\",\n        \"status\": \"PASS\"\n    },\n    {\n        \"test\": \"position 20\",\n        \"status\": \"PASS\"\n    },\n    {\n        \"test\": \"position 20.01\",\n        \"status\": \"PASS\"\n    }\n]\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/provider_connection_result_v132.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/232-provider_connection_result_v132.log",
+      "exit_code": 0,
+      "output": "Provider HTTP classification v132 passed\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/provider_diagnostic_invalidation_v131.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/233-provider_diagnostic_invalidation_v131.log",
+      "exit_code": 0,
+      "output": "Provider diagnostics invalidation v131 passed\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/provider_diagnostics_v130.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/234-provider_diagnostics_v130.log",
+      "exit_code": 0,
+      "output": "Provider diagnostics v130 passed\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/provider_live_probe_v133.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/235-provider_live_probe_v133.log",
+      "exit_code": 0,
+      "output": "Provider live probe v133 passed\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/provider_profile_hardening_v129.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/236-provider_profile_hardening_v129.log",
+      "exit_code": 0,
+      "output": "provider_profile_hardening_v129 OK\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/provider_profiles_v128.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/237-provider_profiles_v128.log",
+      "exit_code": 0,
+      "output": "Provider profiles offline tests passed\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/provider_protocol_contracts_v150.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/238-provider_protocol_contracts_v150.log",
+      "exit_code": 0,
+      "output": "PASS 56 offline protocol checks across 7 provider APIs\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/provider_response_normalizer_v155.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/239-provider_response_normalizer_v155.log",
+      "exit_code": 0,
+      "output": "PASS 15 provider response and retry regression checks\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/public_documentroot_routes_v120.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/240-public_documentroot_routes_v120.log",
+      "exit_code": 0,
+      "output": "v120 public DocumentRoot route parity OK: 97 routes\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/recommendation_timeline_v216.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/241-recommendation_timeline_v216.log",
+      "exit_code": 0,
+      "output": "PASS recommendation_timeline_v216\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/regression_runner_contract_v171.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/242-regression_runner_contract_v171.log",
+      "exit_code": 0,
+      "output": "PASS: regression runner recognizes legacy SKIP and partial coverage\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/regression_runner_status_v172.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/243-regression_runner_status_v172.log",
+      "exit_code": 0,
+      "output": "PASS: runner differentiates PASS, PARTIAL, SKIP, FAIL and TIMEOUT\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/related_articles_v54.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/244-related_articles_v54.log",
+      "exit_code": 0,
+      "output": "PASS related articles rendering, locale, safety and breakpoints\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/report_comparison_reason_text_v522.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/245-report_comparison_reason_text_v522.log",
+      "exit_code": 0,
+      "output": "PASS localized comparison reasons\n",
+      "seconds": 0.049
+    },
+    {
+      "file": "tests/report_comparison_v514.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/246-report_comparison_v514.log",
+      "exit_code": 0,
+      "output": "PASS currency/project/period/provenance comparison boundaries\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/report_detail_acceptance_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/247-report_detail_acceptance_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 182 report detail assertions\n",
+      "seconds": 0.841
+    },
+    {
+      "file": "tests/robots_consistency_v166.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/248-robots_consistency_v166.log",
+      "exit_code": 0,
+      "output": "PASS robots consistency DOM integration\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/robots_meta_policy_v165.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/249-robots_meta_policy_v165.log",
+      "exit_code": 0,
+      "output": "PASS 11 robots meta policy and report integration checks\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/route_alignment_v43.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/250-route_alignment_v43.log",
+      "exit_code": 0,
+      "output": "PASS: 48 localized service URLs; unknown routes rejected; admin/customer boundaries retained\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/route_registry_truth_v452.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/251-route_registry_truth_v452.log",
+      "exit_code": 0,
+      "output": "PASS route registry truth v452: 21 localized page renders plus registration/blog/admin/FAQ route wiring\n",
+      "seconds": 0.036
+    },
+    {
+      "file": "tests/routing_v29.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/252-routing_v29.log",
+      "exit_code": 0,
+      "output": "login available to guests\nPASS unsupported locale rejected\nPASS unknown route rejected\nPASS base path isolation\nPASS encoded slash rejected\nPASS double slash rejected\nPASS admin routes present\nPASS admin blocked for ordinary user admin\nPASS admin allowed for operator admin\nPASS admin blocked for ordinary user admin_users\nPASS admin allowed for operator admin_users\nPASS admin blocked for ordinary user admin_projects\nPASS admin allowed for operator admin_projects\nPASS admin blocked for ordinary user admin_services\nPASS admin allowed for operator admin_services\nPASS admin blocked for ordinary user admin_readiness\nPASS admin allowed for operator admin_readiness\nPASS admin blocked for ordinary user admin_providers\nPASS admin allowed for operator admin_providers\nPASS admin blocked for ordinary user admin_costs\nPASS admin allowed for operator admin_costs\nPASS admin blocked for ordinary user admin_billing\nPASS admin allowed for operator admin_billing\nPASS admin blocked for ordinary user admin_paypal\nPASS admin allowed for operator admin_paypal\nPASS admin blocked for ordinary user admin_jobs\nPASS admin allowed for operator admin_jobs\nPASS admin blocked for ordinary user admin_security\nPASS admin allowed for operator admin_security\nPASS admin blocked for ordinary user admin_support\nPASS admin allowed for operator admin_support\nPASS admin blocked for ordinary user admin_audit\nPASS admin allowed for operator admin_audit\nPASS admin blocked for ordinary user admin_reports\nPASS admin allowed for operator admin_reports\nPASS admin blocked for ordinary user admin_refunds\nPASS admin allowed for operator admin_refunds\nPASS client routes present\nPASS client blocked for guest dashboard\nPASS client blocked for guest impact\nPASS client blocked for guest projects\nPASS client blocked for guest project\nPASS client blocked for guest pages\nPASS client blocked for guest page_report\nPASS client blocked for guest recommendations\nPASS client blocked for guest keywords\nPASS client blocked for guest competitors\nPASS client blocked for guest google\nPASS client blocked for guest monitoring\nPASS client blocked for guest reports\nPASS client blocked for guest history\nPASS client blocked for guest wallet\nPASS client blocked for guest transactions\nPASS client blocked for guest settings\nPASS client blocked for guest support\nPASS client blocked for guest notifications\nPASS client blocked for guest api_tables\nPASS client blocked for guest batch_imports\nPASS client blocked for guest batch_imports_api\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/runtime_preflight_v154.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/253-runtime_preflight_v154.log",
+      "exit_code": 0,
+      "output": "PASS: runtime preflight correctly reports capabilities and exit status\n",
+      "seconds": 0.029
+    },
+    {
+      "file": "tests/safe_fetch_proxy_guard_v167.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/254-safe_fetch_proxy_guard_v167.log",
+      "exit_code": 0,
+      "output": "PARTIAL: proxy bypass prevention, pinned DNS, TLS, redirects, URL and private IP guards verified statically; live cURL skipped offline\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/safe_page_fetch_limits_v382.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/255-safe_page_fetch_limits_v382.log",
+      "exit_code": 0,
+      "output": "PASS: safe page fetch guards present (static; no network used)\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/security_v27.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/256-security_v27.log",
+      "exit_code": 0,
+      "output": "PASS: 9 security checks (no database)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/sensitive_action_guard_v67.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/257-sensitive_action_guard_v67.log",
+      "exit_code": 0,
+      "output": "sensitive_action_guard_v67 OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/sensitive_lifecycle_parameters.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/258-sensitive_lifecycle_parameters.log",
+      "exit_code": 0,
+      "output": "PASS 2 sensitive argument trace checks\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/seo_audit_v80.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/259-seo_audit_v80.log",
+      "exit_code": 0,
+      "output": "seo_audit_v80 OK (static contract)\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/seo_batch_ui_v79.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/260-seo_batch_ui_v79.log",
+      "exit_code": 0,
+      "output": "seo_batch_ui_v79 OK (static contract only)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/seo_batch_v78.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/261-seo_batch_v78.log",
+      "exit_code": 0,
+      "output": "seo_batch_v78 OK (static contracts; MySQL not tested)\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/seo_diff_v73.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/262-seo_diff_v73.log",
+      "exit_code": 0,
+      "output": "seo_diff_v73: OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/seo_history_v72.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/263-seo_history_v72.log",
+      "exit_code": 0,
+      "output": "seo_history_v72 OK (static contract; MySQL integration not tested)\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/seo_input_preconditions_v162.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/264-seo_input_preconditions_v162.log",
+      "exit_code": 0,
+      "output": "PASS: 2 input/runtime precondition checks\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/seo_limits_v75.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/265-seo_limits_v75.log",
+      "exit_code": 0,
+      "output": "seo_limits_v75 OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/seo_outcome_report_v187.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/266-seo_outcome_report_v187.log",
+      "exit_code": 0,
+      "output": "PASS SEO outcome: verified technical fixes + observed metrics + no fabricated uplift\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/seo_outcome_view_v187.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/267-seo_outcome_view_v187.log",
+      "exit_code": 0,
+      "output": "PASS localized safe SEO outcome view\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/seo_preview_v71.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/268-seo_preview_v71.log",
+      "exit_code": 0,
+      "output": "SEO preview contract OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/seo_queue_access_v85.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/269-seo_queue_access_v85.log",
+      "exit_code": 0,
+      "output": "seo_queue_access_v85 static contract OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/seo_queue_atomic_v84.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/270-seo_queue_atomic_v84.log",
+      "exit_code": 0,
+      "output": "seo_queue_atomic_v84 static contract OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/seo_queue_reliability_v77.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/271-seo_queue_reliability_v77.log",
+      "exit_code": 0,
+      "output": "seo_queue_reliability_v77 OK (unit/static; no MySQL concurrency test)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/seo_queue_v76.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/272-seo_queue_v76.log",
+      "exit_code": 0,
+      "output": "SEO queue contract OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/seo_reports_navigation_v186.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/273-seo_reports_navigation_v186.log",
+      "exit_code": 0,
+      "output": "SEO report navigation and security contracts passed\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/seo_runtime_gate_v160.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/274-seo_runtime_gate_v160.log",
+      "exit_code": 0,
+      "output": "PASS: readiness matrix and pre-rate-limit gate ordering\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/seo_score_v74.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/275-seo_score_v74.log",
+      "exit_code": 0,
+      "output": "seo_score_v74 OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/seo_worker_preflight_v161.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/276-seo_worker_preflight_v161.log",
+      "exit_code": 0,
+      "output": "PASS: worker preflight ordering; integration requires configured MySQL\n",
+      "seconds": 0.033
+    },
+    {
+      "file": "tests/seo_workspace_csp_v223.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/277-seo_workspace_csp_v223.log",
+      "exit_code": 0,
+      "output": "PASS seo_workspace_csp_v223\\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/series_acceptance_20261104.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/278-series_acceptance_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 333 series/action assertions\n",
+      "seconds": 0.503
+    },
+    {
+      "file": "tests/service_acceptance_matrix_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/279-service_acceptance_matrix_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":1598,\"services\":35}\n",
+      "seconds": 0.591
+    },
+    {
+      "file": "tests/service_adverse_v517.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/280-service_adverse_v517.log",
+      "exit_code": 0,
+      "output": "PASS 35 service-specific adverse branches and35 oversized inputs\n",
+      "seconds": 0.082
+    },
+    {
+      "file": "tests/service_contract_validator_v149.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/281-service_contract_validator_v149.log",
+      "exit_code": 0,
+      "output": "{\n    \"status\": \"PASS\",\n    \"contracts\": 35,\n    \"checks\": 175,\n    \"live_api_calls\": 0,\n    \"customer_charges\": 0\n}\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/service_inventory_v151.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/282-service_inventory_v151.log",
+      "exit_code": 0,
+      "output": "PASS 35/35 registry and evidence references; zero unsupported readiness claims\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/service_semantic_matrix.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/283-service_semantic_matrix.log",
+      "exit_code": 0,
+      "output": "PASS 748 independent semantic assertions across35 services\n",
+      "seconds": 4.51
+    },
+    {
+      "file": "tests/service_semantics_v278.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/284-service_semantics_v278.log",
+      "exit_code": 0,
+      "output": "PASS service semantics v278: 921 assertions;117 new service/language PDF renders plus legacy; no provider calls\n",
+      "seconds": 5.017
+    },
+    {
+      "file": "tests/service_semantics_v516.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/285-service_semantics_v516.log",
+      "exit_code": 0,
+      "output": "PASS 35 bounded service semantic oracles\n",
+      "seconds": 0.074
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/286-service_workbench_v276.log",
+      "exit_code": 0,
+      "output": "PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate\n",
+      "seconds": 0.075
+    },
+    {
+      "file": "tests/session_expiry_http_status_v262.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/287-session_expiry_http_status_v262.log",
+      "exit_code": 0,
+      "output": "PASS: 10 session/status assertions\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/shared_html_text_v513.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/288-shared_html_text_v513.log",
+      "exit_code": 0,
+      "output": "PASS same static text/scope/hash/version across single-page and PageSet; hidden/ambiguous content handled\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/signed_revenue.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/289-signed_revenue.log",
+      "exit_code": 0,
+      "output": "PASS 18 signed revenue/precision/counterexample checks\n",
+      "seconds": 0.037
+    },
+    {
+      "file": "tests/site_graph_chain_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/290-site_graph_chain_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":115,\"pdfs\":4,\"fully_accepted\":false}\n",
+      "seconds": 0.232
+    },
+    {
+      "file": "tests/site_graph_load_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/291-site_graph_load_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"pages\":5000,\"edges\":50000,\"duration_ms\":400.466,\"peak_php_bytes\":52957184,\"scope\":\"Analyzer boundary only. HTTP1MiB input and512KiB stored report limits remain; this is not a5000-page persisted report or production capacity certification.\"}\n",
+      "seconds": 0.427
+    },
+    {
+      "file": "tests/site_graph_oracles_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/292-site_graph_oracles_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":67,\"bounded_factors\":[\"A18\",\"A19\",\"E06\",\"E07\",\"E10\",\"A30\",\"B20\"]}\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/snapshot_ddl_scope.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/293-snapshot_ddl_scope.log",
+      "exit_code": 0,
+      "output": "PASS 10 snapshot DDL scope checks\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/snapshot_memory_budget_20261105.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/294-snapshot_memory_budget_20261105.log",
+      "exit_code": 0,
+      "output": "PASS memory limit parsing and fail-before-allocation budget\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/sql_migration_splitter_v199.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/295-sql_migration_splitter_v199.log",
+      "exit_code": 0,
+      "output": "PASS: parsed 48 migration files, 95 statements; malformed SQL rejected\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/sql_pager_v488.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/296-sql_pager_v488.log",
+      "exit_code": 0,
+      "output": "PASS SqlPager v488 assertions=12\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/tagged_pdf_structure.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/297-tagged_pdf_structure.log",
+      "exit_code": 0,
+      "output": "PASS 40 tagged PDF structural smoke checks\n",
+      "seconds": 0.218
+    },
+    {
+      "file": "tests/test_action_report_freshness_v302.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/298-test_action_report_freshness_v302.log",
+      "exit_code": 0,
+      "output": "PASS: stale report updates rejected\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_analytics_evidence_v293.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/299-test_analytics_evidence_v293.log",
+      "exit_code": 0,
+      "output": "PASS analytics evidence v293\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_answer_mapping_static_v371.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/300-test_answer_mapping_static_v371.log",
+      "exit_code": 0,
+      "output": "PASS answer mapping static\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_answer_structure_v371.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/301-test_answer_structure_v371.log",
+      "exit_code": 0,
+      "output": "PASS answer structure B19 and independent G15\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/test_atomic_reservation_amounts_v389.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/302-test_atomic_reservation_amounts_v389.log",
+      "exit_code": 0,
+      "output": "PASS atomic reservation amount parsing v389\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_atomic_reservation_v362.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/303-test_atomic_reservation_v362.log",
+      "exit_code": 0,
+      "output": "PASS atomic reservation v362 (static transaction guards and signed quote)\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_autonomous_finance_regression_v437.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/304-test_autonomous_finance_regression_v437.log",
+      "exit_code": 0,
+      "output": "PASS autonomous finance regression v437: 17 assertions\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_autonomous_hardening_v435.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/305-test_autonomous_hardening_v435.log",
+      "exit_code": 0,
+      "output": "PASS autonomous hardening v435: 86 assertions\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_autonomous_security_finance_v438.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/306-test_autonomous_security_finance_v438.log",
+      "exit_code": 0,
+      "output": "PASS autonomous security finance v438: 22 assertions\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_billing_database_cents_v388.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/307-test_billing_database_cents_v388.log",
+      "exit_code": 0,
+      "output": "PASS strict database cents v388\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_billing_workspace_v364.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/308-test_billing_workspace_v364.log",
+      "exit_code": 0,
+      "output": "PASS v364 billing workspace contract\n",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests/test_blog.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/309-test_blog.log",
+      "exit_code": 0,
+      "output": "PASS 9 blog checks\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_bound_offline_fixtures_v327.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/310-test_bound_offline_fixtures_v327.log",
+      "exit_code": 0,
+      "output": "PASS bound fixture tests: 16 assertions\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_brand_consistency_v377.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/311-test_brand_consistency_v377.log",
+      "exit_code": 0,
+      "output": "PASS brand consistency explicit-reference measurement, factor and recommendation\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_brand_pipeline_input_v378.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/312-test_brand_pipeline_input_v378.log",
+      "exit_code": 0,
+      "output": "PASS brand input contract, mismatch, recommendations, unverified fallback\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/test_brand_unicode_boundaries_v381.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/313-test_brand_unicode_boundaries_v381.log",
+      "exit_code": 0,
+      "output": "PASS unicode brand boundaries v381\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_business_boundary_v448.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/314-test_business_boundary_v448.log",
+      "exit_code": 0,
+      "output": "PASS v448 business boundary assertions=32\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_canonical_factor_catalog_v313.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/315-test_canonical_factor_catalog_v313.log",
+      "exit_code": 0,
+      "output": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_canonical_factor_semantics_v373.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/316-test_canonical_factor_semantics_v373.log",
+      "exit_code": 0,
+      "output": "PASS canonical factor semantics v373\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/test_comparison_url_v398.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/317-test_comparison_url_v398.log",
+      "exit_code": 0,
+      "output": "PASS comparison URL and graph complex fixtures\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_confirmed_job_reservation_v361.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/318-test_confirmed_job_reservation_v361.log",
+      "exit_code": 0,
+      "output": "PASS confirmed job reservation v361 (signed quote invariants and API contract)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_content_evidence_v360.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/319-test_content_evidence_v360.log",
+      "exit_code": 0,
+      "output": "PASS content evidence v360\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_content_readability_factor_v374.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/320-test_content_readability_factor_v374.log",
+      "exit_code": 0,
+      "output": "PASS content readability factor v374\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_content_v34.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/321-test_content_v34.log",
+      "exit_code": 0,
+      "output": "PASS 78 localized page variants\n",
+      "seconds": 0.104
+    },
+    {
+      "file": "tests/test_conversion_metrics_v284.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/322-test_conversion_metrics_v284.log",
+      "exit_code": 0,
+      "output": "PASS conversion metrics v284\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_cross_page_factor_integration_v395.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/323-test_cross_page_factor_integration_v395.log",
+      "exit_code": 0,
+      "output": "PASS canonical B26/B27 report integration\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_ctr_interval_v285.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/324-test_ctr_interval_v285.log",
+      "exit_code": 0,
+      "output": "CTR interval tests PASS\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_duplicate_content_evidence_v391.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/325-test_duplicate_content_evidence_v391.log",
+      "exit_code": 0,
+      "output": "PASS duplicate content evidence v391\n",
+      "seconds": 0.025
+    },
+    {
+      "file": "tests/test_entity_evidence_v369.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/326-test_entity_evidence_v369.log",
+      "exit_code": 0,
+      "output": "PASS entity evidence v369\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_evidence_integrity_v436.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/327-test_evidence_integrity_v436.log",
+      "exit_code": 0,
+      "output": "PASS evidence integrity v436: 9 assertions\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_evidence_provenance_v417.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/328-test_evidence_provenance_v417.log",
+      "exit_code": 0,
+      "output": "PASS v417 evidence provenance\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/test_factor_consistency_v413.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/329-test_factor_consistency_v413.log",
+      "exit_code": 0,
+      "output": "PASS factor consistency v413\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_factor_count_consistency_v432.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/330-test_factor_count_consistency_v432.log",
+      "exit_code": 0,
+      "output": "PASS factor count consistency v432 (8 cases)\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_factor_coverage_summary_v324.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/331-test_factor_coverage_summary_v324.log",
+      "exit_code": 0,
+      "output": "PASS factor coverage summary v324\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_factor_cross_analyzer_v415.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/332-test_factor_cross_analyzer_v415.log",
+      "exit_code": 0,
+      "output": "PASS factor cross analyzer v415\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_factor_evidence_boundary_v418.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/333-test_factor_evidence_boundary_v418.log",
+      "exit_code": 0,
+      "output": "PASS factor evidence boundary v418\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_factor_evidence_contract_v323.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/334-test_factor_evidence_contract_v323.log",
+      "exit_code": 0,
+      "output": "FACTOR_EVIDENCE_CONTRACT_V323 PASS\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_factor_evidence_guard_v431.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/335-test_factor_evidence_guard_v431.log",
+      "exit_code": 0,
+      "output": "PASS factor evidence guard v431 (8 cases)\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_factor_evidence_v308.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/336-test_factor_evidence_v308.log",
+      "exit_code": 0,
+      "output": "PASS factor evidence v308\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_factor_evidence_v309.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/337-test_factor_evidence_v309.log",
+      "exit_code": 0,
+      "output": "PASS factor evidence v309\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_factor_evidence_v310.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/338-test_factor_evidence_v310.log",
+      "exit_code": 0,
+      "output": "PASS v310\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_factor_evidence_v311.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/339-test_factor_evidence_v311.log",
+      "exit_code": 0,
+      "output": "PASS factor evidence v311\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_factor_integrity_v414.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/340-test_factor_integrity_v414.log",
+      "exit_code": 0,
+      "output": "PASS factor integrity v414\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_factor_local_signals_v367.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/341-test_factor_local_signals_v367.log",
+      "exit_code": 0,
+      "output": "PASS v367 local factor signals\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_factor_matrix_and_algorithms_v409.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/342-test_factor_matrix_and_algorithms_v409.log",
+      "exit_code": 0,
+      "output": "PASS factor-support algorithms v409\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_factor_matrix_integrity_v410.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/343-test_factor_matrix_integrity_v410.log",
+      "exit_code": 0,
+      "output": "PASS: 349 unique factor rows, evidence/acceptance fields, no unearned certification v410\n",
+      "seconds": 0.026
+    },
+    {
+      "file": "tests/test_factor_measurements_v411.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/344-test_factor_measurements_v411.log",
+      "exit_code": 0,
+      "output": "PASS factor measurement evidence v411\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_factor_merge_v314.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/345-test_factor_merge_v314.log",
+      "exit_code": 0,
+      "output": "FACTOR_MERGE_V314 PASS\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_factor_presence_v421.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/346-test_factor_presence_v421.log",
+      "exit_code": 0,
+      "output": "PASS factor presence v421 (9 cases)\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_factor_recommendations_v318.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/347-test_factor_recommendations_v318.log",
+      "exit_code": 0,
+      "output": "PASS factor recommendations v318\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_factor_recommendations_v319.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/348-test_factor_recommendations_v319.log",
+      "exit_code": 0,
+      "output": "PASS factor recommendations v319\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/test_factor_report_assembler_v316.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/349-test_factor_report_assembler_v316.log",
+      "exit_code": 0,
+      "output": "PASS factor report assembler v316\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_factor_report_trust_v424.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/350-test_factor_report_trust_v424.log",
+      "exit_code": 0,
+      "output": "PASS factor-report provenance adversarial cases=8\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_factor_source_boundary_v320.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/351-test_factor_source_boundary_v320.log",
+      "exit_code": 0,
+      "output": "PASS factor source boundary v320\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/test_finance_readability_guard_v390.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/352-test_finance_readability_guard_v390.log",
+      "exit_code": 0,
+      "output": "PASS finance and readability v390\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_finance_v37.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/353-test_finance_v37.log",
+      "exit_code": 0,
+      "output": "PASS cost sum\nPASS 70 percent target rounds up\nPASS profit calculated\nPASS target margin reached\nPASS rounded fees included in minimum margin-safe quote\nPASS rounded fee quote preserves target margin\nPASS fees reflected in profit\nPASS unknown quota not zero\nPASS zero quota explicit\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject missing or unverified costs\nPASS reject impossible margin\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_g14_evidence_integrity_v433.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/354-test_g14_evidence_integrity_v433.log",
+      "exit_code": 0,
+      "output": "PASS G14 evidence integrity v433 cases=7\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_gap_plan_v380.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/355-test_gap_plan_v380.log",
+      "exit_code": 0,
+      "output": "PASS gap plan, full inventory, honest test classification\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/test_gateway_bound_v328.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/356-test_gateway_bound_v328.log",
+      "exit_code": 0,
+      "output": "PASS gateway bound v328: 13 checks\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/test_google_comparison_v69.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/357-test_google_comparison_v69.log",
+      "exit_code": 0,
+      "output": "Google comparison v69 OK\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_google_dashboard_v68.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/358-test_google_dashboard_v68.log",
+      "exit_code": 0,
+      "output": "OK Google dashboard contract\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_graph_gap_intent_v399.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/359-test_graph_gap_intent_v399.log",
+      "exit_code": 0,
+      "output": "PASS v399 graph depth, components, lexical gap, declared intent\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_graph_input_contract_v447.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/360-test_graph_input_contract_v447.log",
+      "exit_code": 0,
+      "output": "PASS v447 graph input contract: 15 assertions\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_graph_paths_v403.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/361-test_graph_paths_v403.log",
+      "exit_code": 0,
+      "output": "PASS graph shortest paths v403\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_graph_unselected_targets_v405.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/362-test_graph_unselected_targets_v405.log",
+      "exit_code": 0,
+      "output": "PASS graph unselected targets v405\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_heading_and_wallet_boundaries_v419.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/363-test_heading_and_wallet_boundaries_v419.log",
+      "exit_code": 0,
+      "output": "PASS heading evidence and wallet adversarial boundaries v419\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_heading_question_bounds_v434.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/364-test_heading_question_bounds_v434.log",
+      "exit_code": 0,
+      "output": "PASS heading question bounds v434 cases=7\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_html_action_workspace_bridge_v300.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/365-test_html_action_workspace_bridge_v300.log",
+      "exit_code": 0,
+      "output": "PASS html action workspace bridge v300\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_html_recommendation_bridge_v295.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/366-test_html_recommendation_bridge_v295.log",
+      "exit_code": 0,
+      "output": "PASS html recommendation bridge v295\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_html_recommendation_bridge_v304.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/367-test_html_recommendation_bridge_v304.log",
+      "exit_code": 0,
+      "output": "PASS: expanded HTML recommendations v304\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_http_capture_binding_v322.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/368-test_http_capture_binding_v322.log",
+      "exit_code": 0,
+      "output": "PASS HTTP capture binding v322\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_http_capture_pipeline_v317.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/369-test_http_capture_pipeline_v317.log",
+      "exit_code": 0,
+      "output": "PASS HTTP_CAPTURE_PIPELINE_V317\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_http_factor_evidence_v314.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/370-test_http_factor_evidence_v314.log",
+      "exit_code": 0,
+      "output": "HTTP_FACTOR_EVIDENCE_V314 PASS\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_http_factor_evidence_v315.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/371-test_http_factor_evidence_v315.log",
+      "exit_code": 0,
+      "output": "HTTP_FACTOR_EVIDENCE_V315 PASS\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_integrated_crosspage_v400.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/372-test_integrated_crosspage_v400.log",
+      "exit_code": 0,
+      "output": "PASS v400 integrated graph, intent and content gap report\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/test_internal_link_evidence_v366.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/373-test_internal_link_evidence_v366.log",
+      "exit_code": 0,
+      "output": "PASS internal link evidence v366\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_internal_linking_v294.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/374-test_internal_linking_v294.log",
+      "exit_code": 0,
+      "output": "PASS internal linking v294\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_international_factor_integrity_v425.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/375-test_international_factor_integrity_v425.log",
+      "exit_code": 0,
+      "output": "PASS international factor integrity v425\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_international_seo_evidence_v365.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/376-test_international_seo_evidence_v365.log",
+      "exit_code": 0,
+      "output": "PASS international SEO declarations v365\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_job_billing_api_v363.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/377-test_job_billing_api_v363.log",
+      "exit_code": 0,
+      "output": "PASS v363 fixed-price fail-closed registry and API contract\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_job_billing_policy_v352.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/378-test_job_billing_policy_v352.log",
+      "exit_code": 0,
+      "output": "PASS job billing policy v352\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_job_billing_policy_v386.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/379-test_job_billing_policy_v386.log",
+      "exit_code": 0,
+      "output": "PASS billing policy v386\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_job_billing_policy_v387.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/380-test_job_billing_policy_v387.log",
+      "exit_code": 0,
+      "output": "PASS billing strict replay and scope v387\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/test_jsonld_factor_v368.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/381-test_jsonld_factor_v368.log",
+      "exit_code": 0,
+      "output": "PASS v368 JSON-LD factor and recommendations\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/test_keyword_evidence_boundaries_v410.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/382-test_keyword_evidence_boundaries_v410.log",
+      "exit_code": 0,
+      "output": "PASS: keyword input boundaries and evidence deduplication v410\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_linked_wallet_guards_v353.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/383-test_linked_wallet_guards_v353.log",
+      "exit_code": 0,
+      "output": "PASS linked wallet guards v353 (static and validation only)\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_local_action_progress_v298.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/384-test_local_action_progress_v298.log",
+      "exit_code": 0,
+      "output": "PASS local action progress v298\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_local_action_view_v297.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/385-test_local_action_view_v297.log",
+      "exit_code": 0,
+      "output": "PASS local action view v297\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_local_content_gap_v334.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/386-test_local_content_gap_v334.log",
+      "exit_code": 0,
+      "output": "PASS content gap evaluator v334\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/test_local_report_csv_v338.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/387-test_local_report_csv_v338.log",
+      "exit_code": 0,
+      "output": "PASS CSV report export v338\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_local_report_renderer_v333.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/388-test_local_report_renderer_v333.log",
+      "exit_code": 0,
+      "output": "PASS local report preview v333\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_markup_factor_evidence_v472.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/389-test_markup_factor_evidence_v472.log",
+      "exit_code": 0,
+      "output": "PASS markup factor evidence v472 (10 assertions)\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/test_monitoring_evaluation_v332.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/390-test_monitoring_evaluation_v332.log",
+      "exit_code": 0,
+      "output": "PASS monitoring snapshot evaluation v332\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_monitoring_timeline_v337.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/391-test_monitoring_timeline_v337.log",
+      "exit_code": 0,
+      "output": "PASS monitoring timeline v337\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_monitoring_transitions_v336.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/392-test_monitoring_transitions_v336.log",
+      "exit_code": 0,
+      "output": "PASS monitoring transitions v336\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_mysql_offline_job_repository_v344.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/393-test_mysql_offline_job_repository_v344.log",
+      "exit_code": 0,
+      "output": "PASS mysql offline job repository static contracts v344 (MySQL integration NOT run)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_offline_adversarial_v446.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/394-test_offline_adversarial_v446.log",
+      "exit_code": 0,
+      "output": "PASS v446 adversarial factor, graph, and ACL contracts: 51 assertions\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/test_offline_batch_worker_v351.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/395-test_offline_batch_worker_v351.log",
+      "exit_code": 0,
+      "output": "PASS offline batch worker v351\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/test_offline_factor_chain_v441.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/396-test_offline_factor_chain_v441.log",
+      "exit_code": 0,
+      "output": "PASS v441 offline evidence scenarios: 7; assertions=78\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_offline_job_http_worker_v349.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/397-test_offline_job_http_worker_v349.log",
+      "exit_code": 0,
+      "output": "PASS: API route contract, worker CLI guard, queue transaction contract, invalid worker arguments\n",
+      "seconds": 0.034
+    },
+    {
+      "file": "tests/test_offline_job_integrity_v342.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/398-test_offline_job_integrity_v342.log",
+      "exit_code": 0,
+      "output": "PASS offline job history integrity v342\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_offline_job_lifecycle_v341.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/399-test_offline_job_lifecycle_v341.log",
+      "exit_code": 0,
+      "output": "PASS offline job lifecycle\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_offline_job_queue_v348.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/400-test_offline_job_queue_v348.log",
+      "exit_code": 0,
+      "output": "PASS offline job queue input contract v348\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_offline_job_recovery_v356.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/401-test_offline_job_recovery_v356.log",
+      "exit_code": 0,
+      "output": "PASS: 8 recovery decisions + static transaction guards\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_offline_job_runner_v347.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/402-test_offline_job_runner_v347.log",
+      "exit_code": 0,
+      "output": "PASS offline job runner\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/test_offline_job_settlement_v355.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/403-test_offline_job_settlement_v355.log",
+      "exit_code": 0,
+      "output": "PASS v355 fixed-price billing policy and static settlement safeguards\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_offline_job_snapshot_v343.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/404-test_offline_job_snapshot_v343.log",
+      "exit_code": 0,
+      "output": "PASS offline job snapshot v343\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_offline_job_start_v358.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/405-test_offline_job_start_v358.log",
+      "exit_code": 0,
+      "output": "PASS v358 atomic-start contract (static; MySQL integration pending)\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_offline_jobs_http_contract_v345.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/406-test_offline_jobs_http_contract_v345.log",
+      "exit_code": 0,
+      "output": "PASS offline jobs HTTP boundary contract\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_offline_post_run_v357.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/407-test_offline_post_run_v357.log",
+      "exit_code": 0,
+      "output": "PASS: post-run reconciliation decisions and worker wiring\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_offline_recovery_v350.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/408-test_offline_recovery_v350.log",
+      "exit_code": 0,
+      "output": "PASS offline recovery triage v350\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_offline_result_store_v346.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/409-test_offline_result_store_v346.log",
+      "exit_code": 0,
+      "output": "PASS offline result storage contract v346 (static; no MySQL connected)\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_offline_security_recommendations_v445.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/410-test_offline_security_recommendations_v445.log",
+      "exit_code": 0,
+      "output": "PASS v445 recommendations and ACL source contracts: 38 assertions\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/test_page_pipeline_runtime_v376.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/411-test_page_pipeline_runtime_v376.log",
+      "exit_code": 0,
+      "output": "PASS runtime preflight; full HTML integration must be tested separately\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/test_page_report_contract_v375.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/412-test_page_report_contract_v375.log",
+      "exit_code": 0,
+      "output": "PASS page report consistency v375\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_page_report_offline_chain_v376.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/413-test_page_report_offline_chain_v376.log",
+      "exit_code": 0,
+      "output": "PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/test_platform_session_expiry_v384.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/414-test_platform_session_expiry_v384.log",
+      "exit_code": 0,
+      "output": "platform session expiry v384 OK\n",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests/test_project_comparison_view_v481.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/415-test_project_comparison_view_v481.log",
+      "exit_code": 0,
+      "output": "PASS project comparison client view v481: 13 checks\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_project_keyword_report_contract_v396.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/416-test_project_keyword_report_contract_v396.log",
+      "exit_code": 0,
+      "output": "PASS project keyword report preflight\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_project_link_security_v397.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/417-test_project_link_security_v397.log",
+      "exit_code": 0,
+      "output": "PASS link ACL static and HTTP route contract\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_project_scoped_duplicate_report_v392.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/418-test_project_scoped_duplicate_report_v392.log",
+      "exit_code": 0,
+      "output": "PASS project-scoped B20 report integration\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/test_project_text_snapshot_repository_v393.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/419-test_project_text_snapshot_repository_v393.log",
+      "exit_code": 0,
+      "output": "PASS: scope validation and SQL contract; real MySQL integration pending\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_public_v33.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/420-test_public_v33.log",
+      "exit_code": 0,
+      "output": "OK: 78 localized page renders; locale and page rejection passed\n",
+      "seconds": 0.102
+    },
+    {
+      "file": "tests/test_quote_confirmation_v359.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/421-test_quote_confirmation_v359.log",
+      "exit_code": 0,
+      "output": "PASS quote confirmation v359\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_readiness_boundary_v331.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/422-test_readiness_boundary_v331.log",
+      "exit_code": 0,
+      "output": "PASS readiness boundary v331 {\"LOCAL_PROCESSOR\":22,\"SYNTHETIC_PROVIDER_FIXTURE_ONLY\":3,\"BOUND_FIXTURE_ONLY\":4,\"LOCAL_EVIDENCE_PROCESSOR\":3,\"AI_PREPARATION_OR_PROVIDER_ENVELOPE_ONLY\":1,\"AGGREGATED_TARGET_METRICS_FIXTURE_ONLY_PROMPTS_UNSUPPORTED\":1,\"NEEDS_CONNECTION_OR_IMPLEMENTATION\":1}\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_readiness_matrix_v379.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/423-test_readiness_matrix_v379.log",
+      "exit_code": 0,
+      "output": "PASS readiness matrix 349 factors, 35 services, conservative statuses\n",
+      "seconds": 0.038
+    },
+    {
+      "file": "tests/test_recommendations_v39.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/424-test_recommendations_v39.log",
+      "exit_code": 0,
+      "output": "recommendations_v39: 17/17 PASS\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_release_gates_v423.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/425-test_release_gates_v423.log",
+      "exit_code": 0,
+      "output": "{\n    \"passed\": 20,\n    \"failed\": 0,\n    \"total\": 20,\n    \"php_extensions\": {\n        \"dom\": true,\n        \"mbstring\": true,\n        \"pdo_mysql\": true\n    },\n    \"database_integration\": \"NOT_TESTED\",\n    \"browser_integration\": \"NOT_TESTED\",\n    \"external_api_integration\": \"NOT_TESTED\",\n    \"pdf_export_integration\": \"NOT_TESTED\"\n}\n",
+      "seconds": 1.022
+    },
+    {
+      "file": "tests/test_runtime_gates_v380.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/426-test_runtime_gates_v380.log",
+      "exit_code": 0,
+      "output": "PASS runtime gates and honest certification\n",
+      "seconds": 0.036
+    },
+    {
+      "file": "tests/test_safe_page_redirect_capture_v466.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/427-test_safe_page_redirect_capture_v466.log",
+      "exit_code": 0,
+      "output": "PASS safe page redirect capture v466\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/test_scoped_action_workspace_v299.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/428-test_scoped_action_workspace_v299.log",
+      "exit_code": 0,
+      "output": "PASS scoped action workspace v299\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_security_regression_v383.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/429-test_security_regression_v383.log",
+      "exit_code": 0,
+      "output": "PASS security regression v383\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_service_batch_evidence_v407.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/430-test_service_batch_evidence_v407.log",
+      "exit_code": 0,
+      "output": "{\n    \"services\": 35,\n    \"positive_pass\": 23,\n    \"positive_uncovered\": 12,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 0,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 23,\n    \"oversize_failed\": 0\n}\n",
+      "seconds": 0.087
+    },
+    {
+      "file": "tests/test_service_batch_evidence_v408.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/431-test_service_batch_evidence_v408.log",
+      "exit_code": 0,
+      "output": "{\n    \"services\": 35,\n    \"positive_pass\": 35,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 0,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n",
+      "seconds": 0.127
+    },
+    {
+      "file": "tests/test_service_csv_export_v339.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/432-test_service_csv_export_v339.log",
+      "exit_code": 0,
+      "output": "PASS service CSV export v339\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/test_service_pipeline_v422.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/433-test_service_pipeline_v422.log",
+      "exit_code": 0,
+      "output": "{\n    \"services\": 35,\n    \"pipeline_validated\": 35,\n    \"positive_pass\": 35,\n    \"positive_uncovered\": 0,\n    \"positive_failed\": 0,\n    \"positive_blocked_env\": 0,\n    \"negative_pass\": 35,\n    \"negative_failed\": 0,\n    \"oversize_pass\": 35,\n    \"oversize_failed\": 0\n}\n",
+      "seconds": 0.151
+    },
+    {
+      "file": "tests/test_service_run_user_isolation_v385.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/434-test_service_run_user_isolation_v385.log",
+      "exit_code": 0,
+      "output": "PASS service run user isolation static contracts\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_site_graph_diagnostics_v401.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/435-test_site_graph_diagnostics_v401.log",
+      "exit_code": 0,
+      "output": "PASS site graph diagnostics v401\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_site_internal_link_graph_v396.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/436-test_site_internal_link_graph_v396.log",
+      "exit_code": 0,
+      "output": "PASS site internal link graph\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_snapshot_write_and_cannibalization_v394.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/437-test_snapshot_write_and_cannibalization_v394.log",
+      "exit_code": 0,
+      "output": "PASS: trusted snapshot write guards and offline keyword-overlap evaluator; MySQL not tested\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_stored_factor_coverage_v325.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/438-test_stored_factor_coverage_v325.log",
+      "exit_code": 0,
+      "output": "PASS stored factor coverage v325\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_stored_factor_coverage_v326.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/439-test_stored_factor_coverage_v326.log",
+      "exit_code": 0,
+      "output": "PASS stored factor coverage v326\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_stored_factor_detail_payload_v462.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/440-test_stored_factor_detail_payload_v462.log",
+      "exit_code": 0,
+      "output": "PASS stored factor detail payload v462 (349 rows)\n",
+      "seconds": 0.023
+    },
+    {
+      "file": "tests/test_stored_report_action_bridge_v301.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/441-test_stored_report_action_bridge_v301.log",
+      "exit_code": 0,
+      "output": "PASS: stored report action bridge v301\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_structured_data_diagnostics_v359.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/442-test_structured_data_diagnostics_v359.log",
+      "exit_code": 0,
+      "output": "PASS structured data diagnostics v359\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_systematic_35_349_v402.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/443-test_systematic_35_349_v402.log",
+      "exit_code": 0,
+      "output": "{\n    \"services_checked\": 35,\n    \"services_pass\": 35,\n    \"services_failed\": [],\n    \"factors_checked\": 349,\n    \"unmeasured_without_evidence\": 349,\n    \"certified_without_evidence\": 0\n}\n",
+      "seconds": 0.027
+    },
+    {
+      "file": "tests/test_trust_factor_mapping_v370.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/444-test_trust_factor_mapping_v370.log",
+      "exit_code": 0,
+      "output": "PASS provenance factor mapping\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/test_trust_provenance_v370.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/445-test_trust_provenance_v370.log",
+      "exit_code": 0,
+      "output": "PASS provenance evidence v370\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_unified_factor_actions_v372.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/446-test_unified_factor_actions_v372.log",
+      "exit_code": 0,
+      "output": "PASS unified canonical factor actions v372\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_unified_recommendation_view_v296.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/447-test_unified_recommendation_view_v296.log",
+      "exit_code": 0,
+      "output": "PASS unified recommendation view v296\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_url_identity_v416.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/448-test_url_identity_v416.log",
+      "exit_code": 0,
+      "output": "PASS URL identity normalization v416\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/test_v479_virtual_acceptance.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/449-test_v479_virtual_acceptance.log",
+      "exit_code": 0,
+      "output": "PASS v479 virtual acceptance: offline metadata, estimate-only finance, recommendations, local analysis and bound PageSpeed fixture\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/test_verified_batch_v340.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/450-test_verified_batch_v340.log",
+      "exit_code": 0,
+      "output": "PASS verified offline batch\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/test_verified_job_evidence_v354.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/451-test_verified_job_evidence_v354.log",
+      "exit_code": 0,
+      "output": "PASS verified job evidence v354 (pure tests; MySQL pending)\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_verified_operational_v335.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/452-test_verified_operational_v335.log",
+      "exit_code": 0,
+      "output": "PASS verified operational v335\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_verified_service_gateway_v330.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/453-test_verified_service_gateway_v330.log",
+      "exit_code": 0,
+      "output": "PASS verified gateway v330: 25 local, 4 bound, 6 unavailable\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/test_wallet_adversarial_v418.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/454-test_wallet_adversarial_v418.log",
+      "exit_code": 0,
+      "output": "PASS adversarial wallet audit v418\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_wallet_audit_cast_guard_v443.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/455-test_wallet_audit_cast_guard_v443.log",
+      "exit_code": 0,
+      "output": "PASS wallet cast guard v443: 15 assertions\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_wallet_available_ledger_reconciliation_v467.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/456-test_wallet_available_ledger_reconciliation_v467.log",
+      "exit_code": 0,
+      "output": "PASS available-balance ledger reconciliation v467\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/test_wallet_event_shapes_v420.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/457-test_wallet_event_shapes_v420.log",
+      "exit_code": 0,
+      "output": "PASS wallet ledger malformed event shape cases: 7\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_wallet_topup_v453.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/458-test_wallet_topup_v453.log",
+      "exit_code": 0,
+      "output": "PASS wallet unit checks=37\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_wallet_v38.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/459-test_wallet_v38.log",
+      "exit_code": 0,
+      "output": "wallet_v38: 17/17 PASS\n",
+      "seconds": 0.011
+    },
+    {
+      "file": "tests/test_workspace_action_overview_v305.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/460-test_workspace_action_overview_v305.log",
+      "exit_code": 0,
+      "output": "PASS workspace action overview v305\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/test_workspace_report_resilience_v306.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/461-test_workspace_report_resilience_v306.log",
+      "exit_code": 0,
+      "output": "PASS workspace report resilience v306\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/url_file_parser_v60.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/462-url_file_parser_v60.log",
+      "exit_code": 0,
+      "output": "OK: TXT CSV validation and XLSX capability test\n",
+      "seconds": 0.032
+    },
+    {
+      "file": "tests/url_intake_v59.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/463-url_intake_v59.log",
+      "exit_code": 0,
+      "output": "URL intake v59 OK\n",
+      "seconds": 0.012
+    },
+    {
+      "file": "tests/wallet_audit_strict_v260.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/464-wallet_audit_strict_v260.log",
+      "exit_code": 0,
+      "output": "PASS: 7 strict wallet audit checks\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/wallet_integrity_hardening_v145.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/465-wallet_integrity_hardening_v145.log",
+      "exit_code": 0,
+      "output": "PASS: 7 wallet integrity hardening fixtures\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/wallet_integrity_v144.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/466-wallet_integrity_v144.log",
+      "exit_code": 0,
+      "output": "PASS: 5 wallet integrity fixtures\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/wallet_reservation_v137.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/467-wallet_reservation_v137.log",
+      "exit_code": 0,
+      "output": "Wallet reservation repository v137 contract passed (no MySQL runtime)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/wallet_settlement_v140.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/468-wallet_settlement_v140.log",
+      "exit_code": 0,
+      "output": "Wallet settlement v140 contract passed (no MySQL runtime)\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/webroot_security_v56.php",
+      "status": "PASS",
+      "log": "verification/isolated-full-report/report-logs/469-webroot_security_v56.log",
+      "exit_code": 0,
+      "output": "PASS: internal directories denied\nPASS: direct public directory denied\nPASS: dotfiles denied\nPASS: sql and env files denied\nPASS: no existing-file bypass\nPASS: only web assets allowed\nPASS: PHP direct access denied\nPASS: router fallback\nPASS: login routed\nPASS: blog endpoint routed\n",
+      "seconds": 0.012
+    }
+  ],
+  "assertions_enabled": true
+}

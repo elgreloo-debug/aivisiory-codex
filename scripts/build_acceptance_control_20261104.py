@@ -36,10 +36,11 @@ stages={
  'acceptance-refresh':['page_seo','schema'],
  'audit-fixes':list(base['services']),
  'site-graph':['technical_seo','page_seo','schema'],
+ 'large-datasets':['gsc','ga4','technical_seo','page_seo','schema'],
 }
 receipts={}
 for stage,services in stages.items():
- path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph'] else f'verification/{stage}-2026-11-04/receipt.json')
+ path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph','large-datasets'] else f'verification/{stage}-2026-11-04/receipt.json')
  if not path.exists():continue
  data=json.loads(path.read_text());assert data.get('status')=='PASS',(stage,'failed receipt')
  hashes=next((data[k] for k in ['sha256','source_sha256','evidence_hashes'] if isinstance(data.get(k),dict)),{})
@@ -56,8 +57,8 @@ for stage,info in receipts.items():
  info['effective_snapshot_matches']=info['snapshot_matches'] is True or amendment is not None
 local_gates=['complete_specification','all_branch_oracles','invalid_empty_boundary','row_size_time_limits','repeat_cancel_retry','recommendation_chain','persistence_and_access','browser_all_locales','visual_pdf_and_reading_order','accessibility_and_pdfua']
 shared_gates={}
-for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph']:
- path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph'] else f'verification/{stage}-2026-11-04/receipt.json')
+for stage in ['report-detail-acceptance','accessibility-forms','commerce-factors','disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph','large-datasets']:
+ path=root/(f'verification/{stage}-2026-11-05/receipt.json' if stage in ['disk-cleanup','unicode-pdf','html-factors','dataset-comparison','acceptance-refresh','audit-fixes','site-graph','large-datasets'] else f'verification/{stage}-2026-11-04/receipt.json')
  if path.exists():
   data=json.loads(path.read_text())
   assert data['status']=='PASS'
@@ -68,7 +69,7 @@ for service,old in base['services'].items():
  linked=[v['path'] for v in receipts.values() if service in v['services']]
  services.append({'service_id':service,'local_accepted':False,'full_accepted':False,'bounded_claims_from_previous_ledger':{k:v for k,v in old.items() if k in ['independent_expectations','counterexample','empty','repeat','secret_rejection','size_limit','html_pdf_locales']},'local_gates':{gate:'NOT_FULLY_ACCEPTED' for gate in local_gates},'external_gate':'DEFERRED_IF_REQUIRED_NOT_A_LOCAL_BLOCKER','bounded_independent_expectations':old.get('independent_expectations','NOT_PROVEN'),'bounded_counterexamples':old.get('counterexample','NOT_PROVEN'),'latest_receipts':'; '.join(linked),'open_local_gates':'; '.join(local_gates),'evidence':[str(base_path.relative_to(root))+'#services.'+service]+linked,'next_action':'Finish and independently review the full local gate matrix; external checks are not the reason local gates remain open.'})
 additional_proofs={};stale_proofs=[]
-for stage in ['commerce-factors','html-factors','acceptance-refresh','site-graph']:
+for stage in ['commerce-factors','html-factors','acceptance-refresh','site-graph','large-datasets']:
  info=receipts.get(stage)
  if not info:continue
  proof=json.loads((root/info['path']).read_text());assert proof['status']=='PASS'

@@ -1,0 +1,9 @@
+{
+    "status": "PASS",
+    "assertions_passed": 188,
+    "failed": [],
+    "blocked": [],
+    "service_count": 35,
+    "real_external_api_calls": 0,
+    "real_mysql_calls": 0
+}

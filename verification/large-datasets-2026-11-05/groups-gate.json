@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/large_dataset_20261105.php",
+      "status": "PASS",
+      "log": "verification/large-datasets-2026-11-05/groups-gate-logs/0-large_dataset_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":31}\n",
+      "seconds": 0.174
+    }
+  ],
+  "assertions_enabled": true
+}

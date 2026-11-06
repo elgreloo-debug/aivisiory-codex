@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: financial/audit policy not protected in /var/www/html/tests/data_lifecycle_ui.php:10
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/data_lifecycle_ui.php on line 10

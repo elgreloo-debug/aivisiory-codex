@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/large_dataset_million_20261105.php",
+      "status": "PASS",
+      "log": "verification/large-datasets-2026-11-05/million-followup-logs/0-large_dataset_million_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":11,\"rows\":1000000,\"chunks\":2000,\"raw_bytes\":113888890,\"normalized_bytes\":144890890,\"duration_seconds\":92.934,\"parent_peak_php_bytes\":6291456,\"cli_memory_limit_mib\":96,\"scope\":\"Actual local CLI+MySQL NDJSON million-row ingest with resume, retained normalized rows, exact totals, indexed cursor and own-data erase. Not browser million upload, all dimensions\\/factors or production capacity acceptance.\"}\n",
+      "seconds": 93.108
+    }
+  ],
+  "assertions_enabled": true
+}
