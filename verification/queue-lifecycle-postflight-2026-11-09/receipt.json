@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "42 functional evidence pins verified; current documentation links and current-change known-secret patterns checked; preserved container health. No full acceptance promotion.",
+  "sha256": {
+    "verification/queue-lifecycle-2026-11-09/receipt.json": "8e1e021882b37c668a1e3b6c5306677f167ac4bdb34b0dc19857f7763d84a5bb",
+    "verification/queue-lifecycle-postflight-2026-11-09/checks.json": "cf28be8a3d52ec2911da41bedc03ef7cb53055cb7ceeec538758516f004baf65",
+    "verification/queue-lifecycle-postflight-2026-11-09/containers.txt": "b96f5fb6c0cc0261de69014f63828c6584a85d089bde714205fb29237369ad9d"
+  }
+}

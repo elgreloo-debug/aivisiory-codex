@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/account_closure_race_20261109.php",
+      "status": "PASS",
+      "log": "verification/queue-lifecycle-2026-11-09/account-race-logs/0-account_closure_race_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 8 account-closure/protected-writer race checks; shared data preserved\n",
+      "seconds": 0.501
+    }
+  ],
+  "assertions_enabled": true
+}

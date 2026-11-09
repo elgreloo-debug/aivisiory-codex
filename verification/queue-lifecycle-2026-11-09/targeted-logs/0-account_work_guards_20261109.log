@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aivisiory_integration_test.rate_limits' doesn't exist in /var/www/html/tests/account_work_guards_20261109.php:23
+Stack trace:
+#0 /var/www/html/tests/account_work_guards_20261109.php(23): PDO->prepare()
+#1 {main}
+  thrown in /var/www/html/tests/account_work_guards_20261109.php on line 23

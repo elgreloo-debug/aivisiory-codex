@@ -1,0 +1,582 @@
+{
+    "status": "PASS",
+    "scope": "Bounded sustained local supplied-data queue test; no provider calls, not production SLA\/endurance certification",
+    "requested_seconds": 300,
+    "elapsed_seconds": 301.81,
+    "jobs": 960,
+    "input_bytes_written": 125968320,
+    "producer_peak_php_bytes": 6291456,
+    "peak_sampled_backlog": 12,
+    "workers": [
+        {
+            "succeeded": 239,
+            "skipped": 407,
+            "unresolved": 0,
+            "batches": 5062,
+            "php_peak_bytes": 4194304
+        },
+        {
+            "succeeded": 237,
+            "skipped": 420,
+            "unresolved": 0,
+            "batches": 5065,
+            "php_peak_bytes": 4194304
+        },
+        {
+            "succeeded": 240,
+            "skipped": 409,
+            "unresolved": 0,
+            "batches": 5055,
+            "php_peak_bytes": 4194304
+        },
+        {
+            "succeeded": 244,
+            "skipped": 407,
+            "unresolved": 0,
+            "batches": 5053,
+            "php_peak_bytes": 4194304
+        }
+    ],
+    "samples": [
+        {
+            "seconds": 1.17,
+            "created": 16,
+            "states": {
+                "SUCCEEDED": 9,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 5.66,
+            "created": 32,
+            "states": {
+                "SUCCEEDED": 26,
+                "RUNNING": 3,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 10.57,
+            "created": 48,
+            "states": {
+                "SUCCEEDED": 39,
+                "RUNNING": 3,
+                "VALIDATED": 6
+            }
+        },
+        {
+            "seconds": 15.64,
+            "created": 64,
+            "states": {
+                "SUCCEEDED": 59,
+                "RUNNING": 2,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 20.46,
+            "created": 80,
+            "states": {
+                "SUCCEEDED": 70,
+                "RUNNING": 3,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 25.57,
+            "created": 96,
+            "states": {
+                "SUCCEEDED": 85,
+                "RUNNING": 4,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 30.95,
+            "created": 112,
+            "states": {
+                "SUCCEEDED": 107,
+                "RUNNING": 3,
+                "VALIDATED": 2
+            }
+        },
+        {
+            "seconds": 35.58,
+            "created": 128,
+            "states": {
+                "SUCCEEDED": 117,
+                "RUNNING": 3,
+                "VALIDATED": 8
+            }
+        },
+        {
+            "seconds": 40.94,
+            "created": 144,
+            "states": {
+                "SUCCEEDED": 140,
+                "RUNNING": 3,
+                "VALIDATED": 1
+            }
+        },
+        {
+            "seconds": 45.71,
+            "created": 160,
+            "states": {
+                "SUCCEEDED": 155,
+                "RUNNING": 4,
+                "VALIDATED": 1
+            }
+        },
+        {
+            "seconds": 50.75,
+            "created": 176,
+            "states": {
+                "SUCCEEDED": 170,
+                "RUNNING": 3,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 55.84,
+            "created": 192,
+            "states": {
+                "SUCCEEDED": 181,
+                "RUNNING": 3,
+                "VALIDATED": 8
+            }
+        },
+        {
+            "seconds": 60.5,
+            "created": 208,
+            "states": {
+                "SUCCEEDED": 198,
+                "RUNNING": 2,
+                "VALIDATED": 8
+            }
+        },
+        {
+            "seconds": 65.65,
+            "created": 224,
+            "states": {
+                "SUCCEEDED": 218,
+                "RUNNING": 2,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 70.66,
+            "created": 240,
+            "states": {
+                "SUCCEEDED": 235,
+                "RUNNING": 3,
+                "VALIDATED": 2
+            }
+        },
+        {
+            "seconds": 75.54,
+            "created": 256,
+            "states": {
+                "SUCCEEDED": 249,
+                "RUNNING": 2,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 80.81,
+            "created": 272,
+            "states": {
+                "SUCCEEDED": 265,
+                "RUNNING": 4,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 85.48,
+            "created": 288,
+            "states": {
+                "SUCCEEDED": 279,
+                "RUNNING": 2,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 90.54,
+            "created": 304,
+            "states": {
+                "SUCCEEDED": 296,
+                "RUNNING": 2,
+                "VALIDATED": 6
+            }
+        },
+        {
+            "seconds": 95.56,
+            "created": 320,
+            "states": {
+                "SUCCEEDED": 314,
+                "RUNNING": 3,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 100.48,
+            "created": 336,
+            "states": {
+                "SUCCEEDED": 328,
+                "RUNNING": 3,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 105.68,
+            "created": 352,
+            "states": {
+                "SUCCEEDED": 345,
+                "RUNNING": 4,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 110.56,
+            "created": 368,
+            "states": {
+                "SUCCEEDED": 363,
+                "RUNNING": 1,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 115.46,
+            "created": 384,
+            "states": {
+                "SUCCEEDED": 376,
+                "RUNNING": 3,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 120.48,
+            "created": 400,
+            "states": {
+                "SUCCEEDED": 393,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 125.5,
+            "created": 416,
+            "states": {
+                "SUCCEEDED": 409,
+                "RUNNING": 4,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 130.48,
+            "created": 432,
+            "states": {
+                "SUCCEEDED": 423,
+                "RUNNING": 4,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 135.46,
+            "created": 448,
+            "states": {
+                "SUCCEEDED": 439,
+                "RUNNING": 4,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 140.49,
+            "created": 464,
+            "states": {
+                "SUCCEEDED": 456,
+                "RUNNING": 2,
+                "VALIDATED": 6
+            }
+        },
+        {
+            "seconds": 145.79,
+            "created": 480,
+            "states": {
+                "SUCCEEDED": 474,
+                "RUNNING": 3,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 150.69,
+            "created": 496,
+            "states": {
+                "SUCCEEDED": 490,
+                "RUNNING": 2,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 156.06,
+            "created": 512,
+            "states": {
+                "SUCCEEDED": 505,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 160.35,
+            "created": 528,
+            "states": {
+                "SUCCEEDED": 516,
+                "RUNNING": 2,
+                "VALIDATED": 10
+            }
+        },
+        {
+            "seconds": 166.25,
+            "created": 544,
+            "states": {
+                "SUCCEEDED": 538,
+                "RUNNING": 3,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 170.6,
+            "created": 560,
+            "states": {
+                "SUCCEEDED": 554,
+                "RUNNING": 3,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 175.55,
+            "created": 576,
+            "states": {
+                "SUCCEEDED": 569,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 180.56,
+            "created": 592,
+            "states": {
+                "SUCCEEDED": 585,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 185.69,
+            "created": 608,
+            "states": {
+                "SUCCEEDED": 600,
+                "RUNNING": 3,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 190.44,
+            "created": 624,
+            "states": {
+                "SUCCEEDED": 615,
+                "RUNNING": 4,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 195.49,
+            "created": 640,
+            "states": {
+                "SUCCEEDED": 632,
+                "RUNNING": 1,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 200.47,
+            "created": 656,
+            "states": {
+                "SUCCEEDED": 649,
+                "RUNNING": 1,
+                "VALIDATED": 6
+            }
+        },
+        {
+            "seconds": 205.47,
+            "created": 672,
+            "states": {
+                "SUCCEEDED": 664,
+                "RUNNING": 4,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 210.45,
+            "created": 688,
+            "states": {
+                "SUCCEEDED": 680,
+                "RUNNING": 2,
+                "VALIDATED": 6
+            }
+        },
+        {
+            "seconds": 215.47,
+            "created": 704,
+            "states": {
+                "SUCCEEDED": 696,
+                "RUNNING": 2,
+                "VALIDATED": 6
+            }
+        },
+        {
+            "seconds": 220.47,
+            "created": 720,
+            "states": {
+                "SUCCEEDED": 712,
+                "RUNNING": 3,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 225.47,
+            "created": 736,
+            "states": {
+                "SUCCEEDED": 728,
+                "RUNNING": 3,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 230.54,
+            "created": 752,
+            "states": {
+                "SUCCEEDED": 745,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 235.56,
+            "created": 768,
+            "states": {
+                "SUCCEEDED": 763,
+                "RUNNING": 2,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 240.64,
+            "created": 784,
+            "states": {
+                "SUCCEEDED": 779,
+                "RUNNING": 2,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 245.46,
+            "created": 800,
+            "states": {
+                "SUCCEEDED": 792,
+                "RUNNING": 2,
+                "VALIDATED": 6
+            }
+        },
+        {
+            "seconds": 250.37,
+            "created": 816,
+            "states": {
+                "SUCCEEDED": 807,
+                "RUNNING": 2,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 255.4,
+            "created": 832,
+            "states": {
+                "SUCCEEDED": 825,
+                "RUNNING": 2,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 260.38,
+            "created": 848,
+            "states": {
+                "SUCCEEDED": 839,
+                "RUNNING": 2,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 265.51,
+            "created": 864,
+            "states": {
+                "SUCCEEDED": 859,
+                "RUNNING": 2,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 270.4,
+            "created": 880,
+            "states": {
+                "SUCCEEDED": 871,
+                "RUNNING": 2,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 275.64,
+            "created": 896,
+            "states": {
+                "SUCCEEDED": 890,
+                "RUNNING": 2,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 280.5,
+            "created": 912,
+            "states": {
+                "SUCCEEDED": 905,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 285.46,
+            "created": 928,
+            "states": {
+                "SUCCEEDED": 919,
+                "RUNNING": 4,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 290.36,
+            "created": 944,
+            "states": {
+                "SUCCEEDED": 933,
+                "RUNNING": 3,
+                "VALIDATED": 8
+            }
+        },
+        {
+            "seconds": 295.46,
+            "created": 960,
+            "states": {
+                "SUCCEEDED": 952,
+                "RUNNING": 3,
+                "VALIDATED": 5
+            }
+        }
+    ],
+    "own_fixtures_cleaned": true
+}

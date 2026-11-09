@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/account_work_guards_20261109.php",
+      "status": "FAIL",
+      "log": "verification/queue-lifecycle-2026-11-09/targeted-logs/0-account_work_guards_20261109.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aivisiory_integration_test.rate_limits' doesn't exist in /var/www/html/tests/account_work_guards_20261109.php:23\nStack trace:\n#0 /var/www/html/tests/account_work_guards_20261109.php(23): PDO->prepare()\n#1 {main}\n  thrown in /var/www/html/tests/account_work_guards_20261109.php on line 23\n",
+      "seconds": 1.36
+    },
+    {
+      "file": "tests/queue_faults_20261109.php",
+      "status": "PASS",
+      "log": "verification/queue-lifecycle-2026-11-09/targeted-logs/1-queue_faults_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 111 worker/deadline/own-connection/stale/cancel-race checks; no shared-container outage or financial release\n",
+      "seconds": 4.596
+    }
+  ],
+  "assertions_enabled": true
+}

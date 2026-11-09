@@ -1,0 +1,75 @@
+{
+  "scope": "Explicit bounded local queue coverage, not complete fault acceptance",
+  "scenarios": [
+    {
+      "scenario": "worker_exit_before_claim",
+      "status": "PASS_LOCAL",
+      "evidence_or_remaining": "VALIDATED survives and another worker completes"
+    },
+    {
+      "scenario": "worker_killed_after_claim",
+      "status": "PASS_LOCAL",
+      "evidence_or_remaining": "RUNNING stays uncertain; no auto retry; trusted failure only after owned process stopped"
+    },
+    {
+      "scenario": "worker_abnormal_exit_after_result_commit",
+      "status": "PASS_LOCAL",
+      "evidence_or_remaining": "Committed SUCCEEDED/result is preserved"
+    },
+    {
+      "scenario": "process_deadline",
+      "status": "PASS_LOCAL",
+      "evidence_or_remaining": "Confirmed stop before marking failure"
+    },
+    {
+      "scenario": "own_mysql_connection_loss",
+      "status": "PASS_LOCAL",
+      "evidence_or_remaining": "No result/retry/financial release after loss of own connection"
+    },
+    {
+      "scenario": "cancel_claim_races",
+      "status": "PASS_LOCAL",
+      "evidence_or_remaining": "20 competing two-process races; exactly one winner"
+    },
+    {
+      "scenario": "sustained_four_workers",
+      "status": "PASS_BOUNDED",
+      "evidence_or_remaining": "300s producer,960 jobs,125968320 input bytes; no duplicate results/unresolved workers"
+    },
+    {
+      "scenario": "shared_mysql_server_restart",
+      "status": "OPEN",
+      "evidence_or_remaining": "Requires isolated fault infrastructure; shared MySQL was not stopped"
+    },
+    {
+      "scenario": "container_or_host_loss",
+      "status": "OPEN",
+      "evidence_or_remaining": "Requires isolated worker/container and restart evidence"
+    },
+    {
+      "scenario": "real_network_partition_or_commit_ack_loss",
+      "status": "OPEN",
+      "evidence_or_remaining": "Own connection kill is not a network partition test"
+    },
+    {
+      "scenario": "disk_full_or_storage_corruption",
+      "status": "OPEN",
+      "evidence_or_remaining": "Requires isolated storage and recovery fixture"
+    },
+    {
+      "scenario": "cpu_throttling_or_oom",
+      "status": "OPEN",
+      "evidence_or_remaining": "Pressure/cgroup scenarios not induced"
+    },
+    {
+      "scenario": "financial_reservation_fault_matrix",
+      "status": "OPEN",
+      "evidence_or_remaining": "Current fault/soak workload is non-billable"
+    },
+    {
+      "scenario": "multi_hour_production_volume_soak",
+      "status": "OPEN",
+      "evidence_or_remaining": "Five-minute supplied-data run is not endurance/SLA certification"
+    }
+  ]
+}

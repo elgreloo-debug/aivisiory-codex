@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "evidence_pins": 42,
+  "current_markdown_documents": 22,
+  "local_links": 33,
+  "current_changed_text_files_scanned_for_known_secret_patterns": 43,
+  "tracked_private_files": 0,
+  "scope": "Current increment only; unchanged JS/translation/PDF/import suites intentionally not rerun; not a full security audit"
+}

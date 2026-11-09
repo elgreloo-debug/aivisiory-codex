@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/retention_inventory_20261109.php",
+      "status": "PASS",
+      "log": "verification/queue-lifecycle-2026-11-09/lifecycle-final-logs/0-retention_inventory_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 85 retention inventory/read-only/new-schema checks; probe table and fixtures removed\n",
+      "seconds": 0.175
+    },
+    {
+      "file": "tests/integration/data_lifecycle.php",
+      "status": "PASS",
+      "log": "verification/queue-lifecycle-2026-11-09/lifecycle-final-logs/1-data_lifecycle.log",
+      "exit_code": 0,
+      "output": "PASS 65 data lifecycle integration checks\n",
+      "seconds": 0.949
+    }
+  ],
+  "assertions_enabled": true
+}

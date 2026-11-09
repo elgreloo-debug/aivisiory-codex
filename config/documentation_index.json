@@ -156,6 +156,11 @@
       "path": "docs/HTML_HARDENING_2026_11_09_RU.md",
       "status": "CURRENT",
       "role": "Strict metadata/content input, bounded resource and real HTTP concurrency proofs, shared PDF pagination acceptance scope"
+    },
+    {
+      "path": "docs/QUEUE_LIFECYCLE_2026_11_09_RU.md",
+      "status": "CURRENT",
+      "role": "Account active-work/race fixes, read-only retention coverage and bounded queue fault/sustained proofs"
     }
   ]
 }

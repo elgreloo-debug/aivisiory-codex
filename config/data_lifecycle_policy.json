@@ -54,5 +54,5 @@
   ],
   "financial_links": "BLOCK_PURGE_UNTIL_SEPARATE_FINANCIAL_RETENTION_PROCEDURE",
   "legal_hold": "BLOCK_MANUAL_AND_AUTOMATIC_ERASURE",
-  "account_closure": "Anonymize login/profile, erase local auth artifacts, revoke memberships. Shared workspace/support/financial/audit records retained and disclosed. Owned projects/last shared owner/active jobs/wallet balance block closure."
+  "account_closure": "Anonymize login/profile, erase local auth artifacts, revoke memberships. Shared workspace/support/financial/audit records retained and disclosed. Owned projects/last shared owner/active jobs/open batch or large imports/active monitoring/wallet balance block closure."
 }
