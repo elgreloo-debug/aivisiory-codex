@@ -1,0 +1,196 @@
+{
+  "scope": "Supplied heuristic opportunities,not forecast/provider verification",
+  "cases": {
+    "ctr_opportunities": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "parts",
+            "clicks": 2,
+            "impressions": 100,
+            "position": 10
+          },
+          {
+            "query": "catalog",
+            "clicks": 2,
+            "impressions": 200,
+            "position": 4
+          }
+        ]
+      },
+      "expected_paths": {
+        "detail.opportunities.0.query": "catalog",
+        "detail.opportunities.0.priority_score": 4,
+        "detail.opportunities.0.ctr_percent": 1,
+        "detail.opportunities.1.query": "parts",
+        "detail.opportunities.1.priority_score": 1,
+        "metrics.opportunities": 2
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "parts",
+            "clicks": 3,
+            "impressions": 100,
+            "position": 10
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "detail.opportunities": []
+      },
+      "independent_reason": "100 impressions andposition10 included;CTR2/100=.02 below.03,exact.03 excluded;priority200*(.03-.01)=4 sorts before100*(.03-.02)=1.",
+      "negative_cases": [
+        {
+          "name": "clicks_exceed_impressions",
+          "input": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "gsc_metrics": [
+              {
+                "query": "parts",
+                "clicks": 101,
+                "impressions": 100,
+                "position": 10
+              },
+              {
+                "query": "catalog",
+                "clicks": 2,
+                "impressions": 200,
+                "position": 4
+              }
+            ]
+          },
+          "error": "INVALID_GSC_METRICS"
+        },
+        {
+          "name": "duplicate_observation",
+          "input": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "gsc_metrics": [
+              {
+                "query": "parts",
+                "clicks": 2,
+                "impressions": 100,
+                "position": 10
+              },
+              {
+                "query": "catalog",
+                "clicks": 2,
+                "impressions": 200,
+                "position": 4
+              },
+              {
+                "query": "parts",
+                "clicks": 2,
+                "impressions": 100,
+                "position": 10
+              }
+            ]
+          },
+          "error": "DUPLICATE_GSC_METRIC"
+        }
+      ]
+    },
+    "ranking_opportunities": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "parts",
+            "clicks": 2,
+            "impressions": 50,
+            "position": 4
+          },
+          {
+            "query": "catalog",
+            "clicks": 10,
+            "impressions": 100,
+            "position": 20
+          }
+        ]
+      },
+      "expected_paths": {
+        "detail.opportunities.0.query": "parts",
+        "detail.opportunities.0.priority_score": 12.5,
+        "detail.opportunities.1.query": "catalog",
+        "detail.opportunities.1.priority_score": 5,
+        "metrics.opportunities": 2
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "gsc_metrics": [
+          {
+            "query": "parts",
+            "clicks": 3,
+            "impressions": 100,
+            "position": 20.001
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "detail.opportunities": []
+      },
+      "independent_reason": "Minimum50 impressions andpositions4/20 included;20.001 excluded. Priority50/4=12.5 sorts before100/20=5;CTR is not a ranking-opportunity gate.",
+      "negative_cases": [
+        {
+          "name": "clicks_exceed_impressions",
+          "input": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "gsc_metrics": [
+              {
+                "query": "parts",
+                "clicks": 51,
+                "impressions": 50,
+                "position": 4
+              },
+              {
+                "query": "catalog",
+                "clicks": 10,
+                "impressions": 100,
+                "position": 20
+              }
+            ]
+          },
+          "error": "INVALID_GSC_METRICS"
+        },
+        {
+          "name": "duplicate_observation",
+          "input": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "gsc_metrics": [
+              {
+                "query": "parts",
+                "clicks": 2,
+                "impressions": 50,
+                "position": 4
+              },
+              {
+                "query": "catalog",
+                "clicks": 10,
+                "impressions": 100,
+                "position": 20
+              },
+              {
+                "query": "parts",
+                "clicks": 2,
+                "impressions": 50,
+                "position": 4
+              }
+            ]
+          },
+          "error": "DUPLICATE_GSC_METRIC"
+        }
+      ]
+    }
+  }
+}

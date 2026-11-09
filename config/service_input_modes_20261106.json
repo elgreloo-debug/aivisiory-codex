@@ -1100,9 +1100,9 @@
       "modes": [
         {
           "id": "observations",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "fixture": "tests/fixtures/p2_opportunities_20261109.json",
           "case": "ctr_opportunities",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "source": "Independent distinct heuristic gates, priorities and negative cases;P2 persistence",
           "required_business_fields": [
             "gsc_metrics"
           ],
@@ -1127,9 +1127,9 @@
       "modes": [
         {
           "id": "observations",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "fixture": "tests/fixtures/p2_opportunities_20261109.json",
           "case": "ranking_opportunities",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "source": "Independent distinct heuristic gates, priorities and negative cases;P2 persistence",
           "required_business_fields": [
             "gsc_metrics"
           ],

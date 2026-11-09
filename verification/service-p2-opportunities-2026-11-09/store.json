@@ -1,0 +1,36 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 147,
+    "selected_modes": [
+        "ctr_opportunities\/observations",
+        "ranking_opportunities\/observations"
+    ],
+    "modes": {
+        "ctr_opportunities\/observations": {
+            "status": "PASS",
+            "parent": "ctr_opportunities",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 75,
+            "oracle": "tests\/fixtures\/p2_opportunities_20261109.json#cases.ctr_opportunities",
+            "saved_context_fixture_only": false
+        },
+        "ranking_opportunities\/observations": {
+            "status": "PASS",
+            "parent": "ranking_opportunities",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 72,
+            "oracle": "tests\/fixtures\/p2_opportunities_20261109.json#cases.ranking_opportunities",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

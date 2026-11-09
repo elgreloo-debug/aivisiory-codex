@@ -1,0 +1,25 @@
+{
+    "status": "PASS",
+    "assertions": 41,
+    "canonical_services": 35,
+    "covered_modes": 2,
+    "modes": {
+        "ctr_opportunities\/observations": {
+            "service_id": "ctr_opportunities",
+            "executor_service": "ctr_opportunities",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/p2_opportunities_20261109.json#cases.ctr_opportunities",
+            "status": "PASS"
+        },
+        "ranking_opportunities\/observations": {
+            "service_id": "ranking_opportunities",
+            "executor_service": "ranking_opportunities",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/p2_opportunities_20261109.json#cases.ranking_opportunities",
+            "status": "PASS"
+        }
+    },
+    "failures": [],
+    "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical\/quality predicate or full service acceptance.",
+    "fully_accepted_services": 0
+}
