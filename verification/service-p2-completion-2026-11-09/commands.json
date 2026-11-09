@@ -1,0 +1,15 @@
+{
+  "new_modes": "Sequential tests/service_p2_store_20261109.php batches of<=5 withAIVISIORY_DISPOSABLE_DB=YES,AIVISIORY_P2_MODES andfresh AIVISIORY_P2_OUT;exact selections ineach store.json",
+  "p1": "tests/p1_service_protocol_20261106.php fornew34 andlater changed quality2 modes;fresh outputs",
+  "copilot_and_helper": "PHP lint,test selection10,realStore Copilot4;metadata/content/geo helper regression3 afterhelper change",
+  "presentation_final": "AIVISIORY_DISPOSABLE_DB=YES AIVISIORY_P2_CHAIN_OUT=verification/service-p2-completion-2026-11-09/presentation-final python3 scripts/run_php_unit_with_environment_report.py --only tests/service_quality_saved_presentation_20261109.php --only tests/link_metric_labels_20261105.php --only tests/conversion_boundaries_20261104.php --timeout60 --out verification/service-p2-completion-2026-11-09/presentation-final-runner.json",
+  "pdf_text": "pypdf extraction:12 final PDFs,localized expected strings fromchain.json andabsence6 raw labels;99 checks",
+  "visual": "pdftoppm firstpage3 conversion suppressed PDFs EN/RU/UK,assistant inspected contact sheet",
+  "not_run": [
+    "million-row import",
+    "full regression",
+    "all-service PDF regeneration",
+    "real APIs",
+    "production"
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "scope": "Deterministic assistant over actual Store producer;supplied findings,not model integration",
+  "cases": {
+    "seo_copilot/priorities": {
+      "input": {
+        "report_id": 91,
+        "intent": "priorities"
+      },
+      "expected_paths": {
+        "metrics.referenced_actions": 2
+      },
+      "independent_reason": "Real Store action_plan producer with one critical andone low finding yields2 priorities/summary actions,1 critical,freeform remainsNEEDS_CONNECTION. P1 direct context is separate from real P2 producer.",
+      "counterexample_input": {
+        "report_id": 91,
+        "intent": "freeform"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_CONNECTION"
+      },
+      "context": {
+        "report": {
+          "id": 91,
+          "result": {
+            "recommendations": [
+              {
+                "recommendation_id": "a",
+                "priority": "P0",
+                "problem": "first",
+                "recommended_fix": "review first"
+              },
+              {
+                "recommendation_id": "b",
+                "priority": "P2",
+                "problem": "second",
+                "recommended_fix": "review second"
+              }
+            ]
+          }
+        }
+      },
+      "saved_producer": {
+        "service": "action_plan",
+        "input": {
+          "findings": [
+            {
+              "code": "SCOPED_CRITICAL",
+              "severity": "critical"
+            },
+            {
+              "code": "SCOPED_LOW",
+              "severity": "low"
+            }
+          ]
+        },
+        "expected_paths": {
+          "metrics.actions_count": 2,
+          "recommendations.0.priority": "P0",
+          "recommendations.1.priority": "P3"
+        }
+      }
+    },
+    "seo_copilot/critical": {
+      "input": {
+        "report_id": 91,
+        "intent": "critical"
+      },
+      "expected_paths": {
+        "metrics.referenced_actions": 1
+      },
+      "independent_reason": "Real Store action_plan producer with one critical andone low finding yields2 priorities/summary actions,1 critical,freeform remainsNEEDS_CONNECTION. P1 direct context is separate from real P2 producer.",
+      "counterexample_input": {
+        "report_id": 91,
+        "intent": "freeform"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_CONNECTION"
+      },
+      "context": {
+        "report": {
+          "id": 91,
+          "result": {
+            "recommendations": [
+              {
+                "recommendation_id": "a",
+                "priority": "P0",
+                "problem": "first",
+                "recommended_fix": "review first"
+              },
+              {
+                "recommendation_id": "b",
+                "priority": "P2",
+                "problem": "second",
+                "recommended_fix": "review second"
+              }
+            ]
+          }
+        }
+      },
+      "saved_producer": {
+        "service": "action_plan",
+        "input": {
+          "findings": [
+            {
+              "code": "SCOPED_CRITICAL",
+              "severity": "critical"
+            },
+            {
+              "code": "SCOPED_LOW",
+              "severity": "low"
+            }
+          ]
+        },
+        "expected_paths": {
+          "metrics.actions_count": 2,
+          "recommendations.0.priority": "P0",
+          "recommendations.1.priority": "P3"
+        }
+      }
+    },
+    "seo_copilot/summary": {
+      "input": {
+        "report_id": 91,
+        "intent": "summary"
+      },
+      "expected_paths": {
+        "metrics.referenced_actions": 2
+      },
+      "independent_reason": "Real Store action_plan producer with one critical andone low finding yields2 priorities/summary actions,1 critical,freeform remainsNEEDS_CONNECTION. P1 direct context is separate from real P2 producer.",
+      "counterexample_input": {
+        "report_id": 91,
+        "intent": "freeform"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_CONNECTION"
+      },
+      "context": {
+        "report": {
+          "id": 91,
+          "result": {
+            "recommendations": [
+              {
+                "recommendation_id": "a",
+                "priority": "P0",
+                "problem": "first",
+                "recommended_fix": "review first"
+              },
+              {
+                "recommendation_id": "b",
+                "priority": "P2",
+                "problem": "second",
+                "recommended_fix": "review second"
+              }
+            ]
+          }
+        }
+      },
+      "saved_producer": {
+        "service": "action_plan",
+        "input": {
+          "findings": [
+            {
+              "code": "SCOPED_CRITICAL",
+              "severity": "critical"
+            },
+            {
+              "code": "SCOPED_LOW",
+              "severity": "low"
+            }
+          ]
+        },
+        "expected_paths": {
+          "metrics.actions_count": 2,
+          "recommendations.0.priority": "P0",
+          "recommendations.1.priority": "P3"
+        }
+      }
+    },
+    "seo_copilot/freeform": {
+      "input": {
+        "report_id": 91,
+        "intent": "freeform"
+      },
+      "expected_paths": {
+        "status": "NEEDS_CONNECTION"
+      },
+      "independent_reason": "Real Store action_plan producer with one critical andone low finding yields2 priorities/summary actions,1 critical,freeform remainsNEEDS_CONNECTION. P1 direct context is separate from real P2 producer.",
+      "counterexample_input": {
+        "report_id": 91,
+        "intent": "priorities"
+      },
+      "counterexample_expected_paths": {
+        "metrics.referenced_actions": 2
+      },
+      "context": {
+        "report": {
+          "id": 91,
+          "result": {
+            "recommendations": [
+              {
+                "recommendation_id": "a",
+                "priority": "P0",
+                "problem": "first",
+                "recommended_fix": "review first"
+              },
+              {
+                "recommendation_id": "b",
+                "priority": "P2",
+                "problem": "second",
+                "recommended_fix": "review second"
+              }
+            ]
+          }
+        }
+      },
+      "saved_producer": {
+        "service": "action_plan",
+        "input": {
+          "findings": [
+            {
+              "code": "SCOPED_CRITICAL",
+              "severity": "critical"
+            },
+            {
+              "code": "SCOPED_LOW",
+              "severity": "low"
+            }
+          ]
+        },
+        "expected_paths": {
+          "metrics.actions_count": 2,
+          "recommendations.0.priority": "P0",
+          "recommendations.1.priority": "P3"
+        }
+      }
+    }
+  }
+}

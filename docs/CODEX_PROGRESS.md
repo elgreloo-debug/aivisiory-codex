@@ -1,24 +1,28 @@
 # Краткий журнал Codex — 9 ноября 2026
 
-## Последний проверенный этап приложения
+## Последний проверенный функциональный этап приложения
 
 Очередь и жизненный цикл данных, Git **5cee038** (сохранён в GitHub). Исправлены закрытие аккаунта при OPEN batch-import/active monitoring и race защищённой записи. Проверки:17 account +8 race +65 lifecycle +85 read-only retention +111 queue faults. Нагрузка300с:960 заданий,4 workers,125968320байт входов,все результаты сохранены без дубликатов/unresolved. Инвентаризация77таблиц не разрешает автоматическое удаление.
 
 Доказательство: `verification/queue-lifecycle-2026-11-09/receipt.json`. Область и ограничения: `docs/QUEUE_LIFECYCLE_2026_11_09_RU.md`. Полная приёмка0/35 сервисов и0/349 факторов;143 bounded/206 unproven. Production NO-GO.
 
-## Последняя приёмочная проверка
+## Последняя приёмочная проверка и исправление представления
 
-Завершён P2-пакет ctr_opportunities/observations,ranking_opportunities/observations:147 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA), плюс41 целевых P1 assertions. Независимые ожидания:CTR<.03 при>=100 impressions/position<=10;ranking>=50 impressions/positions4..20 безCTR gate. Priority4/1 и12.5/5 проверяют сортировку. Clicks>impressions идубликаты отклоняются атомарно. Проверены owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history.
+По расширенному поручению владельца закрыт ограниченный P2-пакет всех34 оставшихся режимов:30 режимов шестью пакетами по5 дали1572 MySQL assertions;4 Copilot режима —240. Всего1812 новых MySQL assertions PASS в EN/RU/UA, плюс285 P1 assertions для34 режимов. Проверены текущие независимые fixture-oracles/контрпримеры,owner/project/tenant/revocation,replay,конфликт ключа,повторный запуск иimmutable history.
 
-Результаты: [runner.json](../verification/service-p2-opportunities-2026-11-09/runner.json), [store.json](../verification/service-p2-opportunities-2026-11-09/store.json), [P1](../verification/service-p2-opportunities-2026-11-09/p1/protocol.json), [receipt.json](../verification/service-p2-opportunities-2026-11-09/receipt.json). База Git —8300f61. Изменены только тестовый manifest иновые fixtures;исправлено смешивавшее два правила пояснение вновомoracle. Код приложения идрайвер неизменны;последний функциональный этап —5cee038.
+Дополнительно расширены conversion/growth fixtures:150 MySQL и47 P1 assertions. Nested sampled-source подавляет рекомендации приcomplete root,сохраняя0.5/200×100=.25 events per100 sessions;нормализацияkeywords инулеваябаза проверены независимо. Цепочка Store→HTML/PDF:306 assertions,12 итоговыхпар EN/RU/UA. PDF text99 checks,3 страницы визуально просмотрены помощником;это неhuman/PDF-UA приёмка.
+
+Найден иисправлен product-дефект:шестьconversion metric keys выводились вUI/PDF какtechnical identifiers. ВMetricText добавлены EN/RU/UK/UA подписи. Словарь общий:28 link-label regression и26 conversion-boundary checks PASS. Расчёты,методики исохранённые JSON не менялись. Первые12 PDF сохранены какpre-fix evidence,финальные12 —presentation-final.
+
+Copilot helper теперь создаёт реальный action_plan черезStore::save сcritical/low findings:2 priorities/summary actions,1 critical action,freeform NEEDS_CONNECTION. Дополнительно сверяются скопированные recommendation_id/priority/problem/fix идействительный report_id. Прямого измененияJSON вБД нет. Драйвер/helper:PHP lint PASS;10 selection checks PASS;после изменения общего helper адресная регрессия metadata/content/geo дала144 MySQL PASS.
+
+Результаты: [покрытие59 режимов](../verification/service-p2-completion-2026-11-09/coverage.json), [Copilot](../verification/service-p2-completion-2026-11-09/copilot/store.json), [P1](../verification/service-p2-completion-2026-11-09/p1/protocol.json), [receipt](../verification/service-p2-completion-2026-11-09/receipt.json), [финальная цепочкаUI/PDF](../verification/service-p2-completion-2026-11-09/presentation-final/chain.json). Остальные30 результатов: verification/service-p2-remaining-2026-11-09/batch-1..6/store.json. База Git —4f69a46. Изменены тестовый helper/driver,новыеCopilot/quality-growth fixtures,тестовыйmanifest иподписиconversion вsrc/ServiceWorkbench/MetricText.php. Последний backend lifecycle/queue этап —5cee038;новый productchange затрагивает только HTML/PDF metric labels.
 
 ## Переиспользование и ограничения
 
-Предыдущие23 P2-режима идоказательства связаны через `verification/service-p2-ga4-2026-11-09/receipt.json`. Теперь P2 покрывает25 из59 зарегистрированных режимов в ограниченной области сохранения;34 остаются. Проверены неизменные контрольные суммы драйвера,helper,selection ипродуктовых зависимостей;предыдущие пакеты и10 selection checks не повторялись.
+Предыдущие25 P2-режимов связаны через `verification/service-p2-opportunities-2026-11-09/receipt.json`. Теперь ограниченное P2-покрытие59/59 зарегистрированных режимов,непроверенных вэтой области0. Coverage сверяет точный набор59,текущийfixture/case,успешныйresult иEN/RU/UA;это не полная приёмкауслуг.
 
-Это эвристики надпредоставленными данными,не прогноз прироста,каузальное доказательство илиподтверждениеGoogle. Полная матрица quality suppression,всех порогов,UI/PDF иреальных источников не закрыта. Полная приёмка0/35 и0/349 не повышена.
-
-Copilot producer flow не реализован:вместо synthetic rewrite выдаётся P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures. Большой59-mode запуск,PDF,1M import иобщая регрессия не повторялись.
+Числовые/quality ветви,полная ресурсная иконкурентная матрица,UI/PDF,семантика факторов иреальные источники остаются отдельными задачами. Copilot исходныеfindings предоставлены тестом;это не AI-модель ипроверка истинностиfinding. Полная приёмка0/35 и0/349 не повышена,143bounded/206unproven сохранены. Большой повторный59-mode запуск,PDF,1M import иобщая регрессия не проводились.
 
 ## Оставшиеся проблемы и ограничения
 
@@ -27,6 +31,6 @@ Copilot producer flow не реализован:вместо synthetic rewrite �
 - Изолированные инфраструктурные/финансовые fault-сценарии и утверждение retention-сроков/apply не закрыты.
 - Реальные API, платежи и production не подключать без разрешения.
 
-## Следующий приоритет
+## Следующий приоритет и текущий объём
 
-Один P2-пакет conversion/growth opportunity режимов после проверки регистрации,quality gates иформул. Полный остаток: docs/EXECUTION_QUEUE_RU.md. Не подключать реальные источники иавтоматически следующий крупный этап не начинать.
+Владелец поручил весь список локальных работ безAPI;не запрашивать повторное разрешение наобычные технические действия. Следующий содержательный пакет:по матрице350 критериев закрывать дополнительные локальные semantic/quality/resource проверки35 сервисов и206unproven факторов;не считать59/59 режимов полной приёмкой. Conversion/growth расширение уже выполнено вограниченной области,не повторять безоснования. Далее импорты,сравнение,интерфейс,PDF,данные,устойчивость,backup,операторы иподготовка запуска по docs/EXECUTION_QUEUE_RU.md. Ручную приёмку иутверждение retention/RPO/RTO автоматическими тестами не закрывать. Реальные интеграции/production не подключать.

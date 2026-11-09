@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "assertions": 99,
+  "scope": "Extractable text,localized metric labels andStore quality-warning preservation;not visual/PDF-UA acceptance",
+  "pdfs": [
+    {
+      "pdf": "conversion_opportunities-input-en.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 7
+    },
+    {
+      "pdf": "conversion_opportunities-counterexample_input-en.pdf",
+      "pages": 2,
+      "extractable_unicode_text": true,
+      "expected_text_count": 6
+    },
+    {
+      "pdf": "conversion_opportunities-input-ru.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 7
+    },
+    {
+      "pdf": "conversion_opportunities-counterexample_input-ru.pdf",
+      "pages": 2,
+      "extractable_unicode_text": true,
+      "expected_text_count": 6
+    },
+    {
+      "pdf": "conversion_opportunities-input-uk.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 7
+    },
+    {
+      "pdf": "conversion_opportunities-counterexample_input-uk.pdf",
+      "pages": 2,
+      "extractable_unicode_text": true,
+      "expected_text_count": 6
+    },
+    {
+      "pdf": "growth_opportunities-input-en.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 0
+    },
+    {
+      "pdf": "growth_opportunities-counterexample_input-en.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 0
+    },
+    {
+      "pdf": "growth_opportunities-input-ru.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 0
+    },
+    {
+      "pdf": "growth_opportunities-counterexample_input-ru.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 0
+    },
+    {
+      "pdf": "growth_opportunities-input-uk.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 0
+    },
+    {
+      "pdf": "growth_opportunities-counterexample_input-uk.pdf",
+      "pages": 1,
+      "extractable_unicode_text": true,
+      "expected_text_count": 0
+    }
+  ]
+}

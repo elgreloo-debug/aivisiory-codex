@@ -1,0 +1,55 @@
+<h3>Report #7129 · conversion_opportunities</h3><p>Partial analysis</p><p>Source: USER_SUPPLIED_DATA · 2026-11-09T14:57:45Z</p><p class="billing-state" role="status"><strong>Billing: DISABLED_UNPRICED</strong> Paid dispatch is disabled until price and billing configuration are verified. This local report does not charge funds.</p><h4>Metrics</h4><dl class="metrics"><div><dt>gsc_clicks</dt><dd>20 count<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>ga4_sessions</dt><dd>200 count<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>ga4_conversions</dt><dd>0.5 count<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>gsc_impressions</dt><dd>100 count<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Converted sessions</dt><dd>Not measured count<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · NOT_MEASURED</small></dd></div><div><dt>Conversion events / sessions × 100</dt><dd>0.25 %<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>converted_session_rate_percent</dt><dd>Not measured %<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · NOT_MEASURED</small></dd></div><div><dt>converted_session_rate_interval</dt><dd>Not measured count<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · NOT_MEASURED</small></dd></div></dl><section class="service-evidence"><h4>Evidence and checks</h4><p class="muted">This result has no separate check records.</p></section><p><a class="button secondary" href="/aivisiory/analysis-workspace?project_id=535&amp;lang=en&amp;service_report_id=7129#service-workbench">Run again</a> <small>This opens a recheck form for the same service and page; start it manually. The historical report remains unchanged.</small></p><h4>Recommendations</h4><details><summary>Import data (advanced)</summary><pre>{
+    &quot;flags&quot;: [],
+    &quot;caveat&quot;: &quot;GSC clicks and GA4 sessions have different measurement scopes; no cross-source attribution. Event conversion rate is not a probability; Wilson interval is provided only for optional unique converted sessions.&quot;,
+    &quot;method&quot;: &quot;DESCRIPTIVE_HEURISTIC&quot;,
+    &quot;period&quot;: {
+        &quot;end&quot;: &quot;2026-10-31&quot;,
+        &quot;kind&quot;: &quot;SUPPLIED_DATE_RANGE&quot;,
+        &quot;start&quot;: &quot;2026-10-01&quot;
+    },
+    &quot;metrics&quot;: {
+        &quot;gsc_clicks&quot;: 20,
+        &quot;ga4_sessions&quot;: 200,
+        &quot;ga4_conversions&quot;: 0.5,
+        &quot;gsc_impressions&quot;: 100,
+        &quot;converted_sessions&quot;: null,
+        &quot;conversion_rate_percent&quot;: 0.25,
+        &quot;converted_session_rate_percent&quot;: null,
+        &quot;converted_session_rate_interval&quot;: null
+    },
+    &quot;data_quality&quot;: {
+        &quot;reasons&quot;: [
+            {
+                &quot;code&quot;: &quot;DECLARED_SAMPLED&quot;,
+                &quot;source&quot;: &quot;ga4&quot;
+            }
+        ],
+        &quot;declared_contexts&quot;: {
+            &quot;ga4&quot;: {
+                &quot;sampled&quot;: true
+            },
+            &quot;dataset&quot;: {
+                &quot;sampled&quot;: false,
+                &quot;complete&quot;: true
+            }
+        },
+        &quot;independently_verified&quot;: false,
+        &quot;recommendations_suppressed&quot;: true
+    },
+    &quot;source_periods&quot;: {
+        &quot;supplied&quot;: {
+            &quot;end&quot;: &quot;2026-10-31&quot;,
+            &quot;kind&quot;: &quot;SUPPLIED_DATE_RANGE&quot;,
+            &quot;start&quot;: &quot;2026-10-01&quot;
+        }
+    },
+    &quot;suppressed_candidates&quot;: [
+        {
+            &quot;code&quot;: &quot;LOW_RECORDED_CONVERSION_RATE&quot;,
+            &quot;evidence&quot;: {
+                &quot;conversion_rate_percent&quot;: 0.25
+            },
+            &quot;priority&quot;: &quot;medium&quot;
+        }
+    ]
+}</pre></details><p class="muted">Data is declared incomplete or sampled. Conversion recommendations are disabled; metrics describe only the supplied data. Source completeness has not been independently verified.</p><p class="muted">Provided evidence only; no external API/model/browser called or automatic application.</p><p class="muted">PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open.</p>

@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/service_quality_saved_presentation_20261109.php",
+      "status": "PASS",
+      "log": "verification/service-p2-completion-2026-11-09/presentation-final-runner-logs/0-service_quality_saved_presentation_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 306 saved quality/growth presentation assertions;12 HTML/PDF pairs\n",
+      "seconds": 0.921
+    },
+    {
+      "file": "tests/link_metric_labels_20261105.php",
+      "status": "PASS",
+      "log": "verification/service-p2-completion-2026-11-09/presentation-final-runner-logs/1-link_metric_labels_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 28 localized HTML/PDF metric-label assertions\n",
+      "seconds": 0.256
+    },
+    {
+      "file": "tests/conversion_boundaries_20261104.php",
+      "status": "PASS",
+      "log": "verification/service-p2-completion-2026-11-09/presentation-final-runner-logs/2-conversion_boundaries_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 26 conversion boundary assertions\n",
+      "seconds": 0.043
+    }
+  ],
+  "assertions_enabled": true
+}

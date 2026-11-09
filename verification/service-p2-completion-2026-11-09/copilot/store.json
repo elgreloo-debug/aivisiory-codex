@@ -1,0 +1,66 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 240,
+    "selected_modes": [
+        "seo_copilot\/priorities",
+        "seo_copilot\/critical",
+        "seo_copilot\/summary",
+        "seo_copilot\/freeform"
+    ],
+    "modes": {
+        "seo_copilot\/priorities": {
+            "status": "PASS",
+            "parent": "ai_page_analysis",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 63,
+            "oracle": "tests\/fixtures\/p2_copilot_20261109.json#cases.seo_copilot\/priorities",
+            "saved_context_fixture_only": false,
+            "saved_producer": "action_plan"
+        },
+        "seo_copilot\/critical": {
+            "status": "PASS",
+            "parent": "ai_page_analysis",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 60,
+            "oracle": "tests\/fixtures\/p2_copilot_20261109.json#cases.seo_copilot\/critical",
+            "saved_context_fixture_only": false,
+            "saved_producer": "action_plan"
+        },
+        "seo_copilot\/summary": {
+            "status": "PASS",
+            "parent": "ai_page_analysis",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 63,
+            "oracle": "tests\/fixtures\/p2_copilot_20261109.json#cases.seo_copilot\/summary",
+            "saved_context_fixture_only": false,
+            "saved_producer": "action_plan"
+        },
+        "seo_copilot\/freeform": {
+            "status": "PASS",
+            "parent": "ai_page_analysis",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 54,
+            "oracle": "tests\/fixtures\/p2_copilot_20261109.json#cases.seo_copilot\/freeform",
+            "saved_context_fixture_only": false,
+            "saved_producer": "action_plan"
+        }
+    },
+    "failures": []
+}

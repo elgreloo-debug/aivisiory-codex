@@ -1,0 +1,75 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 279,
+    "selected_modes": [
+        "technical_seo\/html",
+        "technical_seo\/site_graph",
+        "technical_seo\/url_inventory",
+        "keyword_recommendations\/keyword_rows",
+        "keyword_recommendations\/url_topic"
+    ],
+    "modes": {
+        "technical_seo\/html": {
+            "status": "PASS",
+            "parent": "technical_seo",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 48,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.technical_seo",
+            "saved_context_fixture_only": false
+        },
+        "technical_seo\/site_graph": {
+            "status": "PASS",
+            "parent": "technical_seo",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 66,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.technical_seo\/site_graph",
+            "saved_context_fixture_only": false
+        },
+        "technical_seo\/url_inventory": {
+            "status": "PASS",
+            "parent": "technical_seo",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 57,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.technical_seo\/url_inventory",
+            "saved_context_fixture_only": false
+        },
+        "keyword_recommendations\/keyword_rows": {
+            "status": "PASS",
+            "parent": "keyword_recommendations",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 54,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.keyword_recommendations",
+            "saved_context_fixture_only": false
+        },
+        "keyword_recommendations\/url_topic": {
+            "status": "PASS",
+            "parent": "keyword_recommendations",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 54,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.keyword_recommendations\/url_topic",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

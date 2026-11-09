@@ -464,7 +464,7 @@
         {
           "service_id": "seo_copilot",
           "id": "priorities",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_copilot_20261109.json",
           "case": "seo_copilot/priorities",
           "source_limit": "Deterministic report extraction only; freeform remains NEEDS_CONNECTION",
           "required_business_fields": [
@@ -478,12 +478,13 @@
           ],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
           "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
-          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Real saved action_plan producer;independent counts and copied action identity"
         },
         {
           "service_id": "seo_copilot",
           "id": "critical",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_copilot_20261109.json",
           "case": "seo_copilot/critical",
           "source_limit": "Deterministic report extraction only; freeform remains NEEDS_CONNECTION",
           "required_business_fields": [
@@ -497,12 +498,13 @@
           ],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
           "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
-          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Real saved action_plan producer;independent counts and copied action identity"
         },
         {
           "service_id": "seo_copilot",
           "id": "summary",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_copilot_20261109.json",
           "case": "seo_copilot/summary",
           "source_limit": "Deterministic report extraction only; freeform remains NEEDS_CONNECTION",
           "required_business_fields": [
@@ -516,12 +518,13 @@
           ],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
           "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
-          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Real saved action_plan producer;independent counts and copied action identity"
         },
         {
           "service_id": "seo_copilot",
           "id": "freeform",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_copilot_20261109.json",
           "case": "seo_copilot/freeform",
           "source_limit": "Deterministic report extraction only; freeform remains NEEDS_CONNECTION",
           "required_business_fields": [
@@ -535,7 +538,8 @@
           ],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
           "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
-          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Real saved action_plan producer;independent counts and copied action identity"
         }
       ]
     },
@@ -1154,9 +1158,9 @@
       "modes": [
         {
           "id": "observations",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "fixture": "tests/fixtures/p2_conversion_growth_20261109.json",
           "case": "conversion_opportunities",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "source": "Independent quality suppression and descriptive growth boundaries;Store/UI/PDF chain",
           "required_business_fields": [
             "gsc",
             "ga4"
@@ -1209,9 +1213,9 @@
       "modes": [
         {
           "id": "observations",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "fixture": "tests/fixtures/p2_conversion_growth_20261109.json",
           "case": "growth_opportunities",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "source": "Independent quality suppression and descriptive growth boundaries;Store/UI/PDF chain",
           "required_business_fields": [
             "history",
             "keywords"

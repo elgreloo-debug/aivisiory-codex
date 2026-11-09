@@ -1,0 +1,10 @@
+{
+  "reviewer": "assistant visual inspection of rendered PDF first pages",
+  "scope": "Three suppressed conversion samples EN/RU/UK;localized labels readable,quality warning visible,no visible clipping oroverlap in reviewed pages. Not human screen-reader/PDF-UA orall-service visual acceptance.",
+  "artifacts": [
+    "conversion_opportunities-input-en.pdf",
+    "conversion_opportunities-input-ru.pdf",
+    "conversion_opportunities-input-uk.pdf"
+  ],
+  "contact_sheet": "visual-three-locales.png"
+}

@@ -1,0 +1,75 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 261,
+    "selected_modes": [
+        "search_intent\/html",
+        "ai_page_analysis\/observations",
+        "ai_mentions\/observations",
+        "cannibalization\/canonical_feature",
+        "cannibalization\/native_envelope"
+    ],
+    "modes": {
+        "search_intent\/html": {
+            "status": "PASS",
+            "parent": "search_intent",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 57,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.search_intent\/html",
+            "saved_context_fixture_only": false
+        },
+        "ai_page_analysis\/observations": {
+            "status": "PASS",
+            "parent": "ai_page_analysis",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 48,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.ai_page_analysis",
+            "saved_context_fixture_only": false
+        },
+        "ai_mentions\/observations": {
+            "status": "PASS",
+            "parent": "ai_mentions",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 54,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.ai_mentions",
+            "saved_context_fixture_only": false
+        },
+        "cannibalization\/canonical_feature": {
+            "status": "PASS",
+            "parent": "internal_links",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.cannibalization\/canonical_feature",
+            "saved_context_fixture_only": false
+        },
+        "cannibalization\/native_envelope": {
+            "status": "PASS",
+            "parent": "internal_links",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.cannibalization\/native_envelope",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

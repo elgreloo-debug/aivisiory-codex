@@ -1,0 +1,249 @@
+{
+    "status": "PASS",
+    "assertions": 285,
+    "canonical_services": 35,
+    "covered_modes": 34,
+    "modes": {
+        "technical_seo\/html": {
+            "service_id": "technical_seo",
+            "executor_service": "technical_seo",
+            "mode": "html",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.technical_seo",
+            "status": "PASS"
+        },
+        "technical_seo\/site_graph": {
+            "service_id": "technical_seo",
+            "executor_service": "technical_seo",
+            "mode": "site_graph",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.technical_seo\/site_graph",
+            "status": "PASS"
+        },
+        "technical_seo\/url_inventory": {
+            "service_id": "technical_seo",
+            "executor_service": "technical_seo",
+            "mode": "url_inventory",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.technical_seo\/url_inventory",
+            "status": "PASS"
+        },
+        "keyword_recommendations\/keyword_rows": {
+            "service_id": "keyword_recommendations",
+            "executor_service": "keyword_recommendations",
+            "mode": "keyword_rows",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.keyword_recommendations",
+            "status": "PASS"
+        },
+        "keyword_recommendations\/url_topic": {
+            "service_id": "keyword_recommendations",
+            "executor_service": "keyword_recommendations",
+            "mode": "url_topic",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.keyword_recommendations\/url_topic",
+            "status": "PASS"
+        },
+        "keyword_research\/canonical_feature": {
+            "service_id": "keyword_recommendations",
+            "executor_service": "keyword_research",
+            "mode": "canonical_feature",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.keyword_research\/canonical_feature",
+            "status": "PASS"
+        },
+        "rank_tracking\/observations": {
+            "service_id": "rank_tracking",
+            "executor_service": "rank_tracking",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.rank_tracking",
+            "status": "PASS"
+        },
+        "competitor_analysis\/observations": {
+            "service_id": "competitor_analysis",
+            "executor_service": "competitor_analysis",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.competitor_analysis",
+            "status": "PASS"
+        },
+        "content_gaps\/observations": {
+            "service_id": "content_gaps",
+            "executor_service": "content_gaps",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.content_gaps",
+            "status": "PASS"
+        },
+        "search_intent\/observations": {
+            "service_id": "search_intent",
+            "executor_service": "search_intent",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.search_intent",
+            "status": "PASS"
+        },
+        "search_intent\/html": {
+            "service_id": "search_intent",
+            "executor_service": "search_intent",
+            "mode": "html",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.search_intent\/html",
+            "status": "PASS"
+        },
+        "ai_page_analysis\/observations": {
+            "service_id": "ai_page_analysis",
+            "executor_service": "ai_page_analysis",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.ai_page_analysis",
+            "status": "PASS"
+        },
+        "seo_copilot\/priorities": {
+            "service_id": "ai_page_analysis",
+            "executor_service": "seo_copilot",
+            "mode": "priorities",
+            "fixture": "tests\/fixtures\/p2_copilot_20261109.json#cases.seo_copilot\/priorities",
+            "status": "PASS"
+        },
+        "seo_copilot\/critical": {
+            "service_id": "ai_page_analysis",
+            "executor_service": "seo_copilot",
+            "mode": "critical",
+            "fixture": "tests\/fixtures\/p2_copilot_20261109.json#cases.seo_copilot\/critical",
+            "status": "PASS"
+        },
+        "seo_copilot\/summary": {
+            "service_id": "ai_page_analysis",
+            "executor_service": "seo_copilot",
+            "mode": "summary",
+            "fixture": "tests\/fixtures\/p2_copilot_20261109.json#cases.seo_copilot\/summary",
+            "status": "PASS"
+        },
+        "seo_copilot\/freeform": {
+            "service_id": "ai_page_analysis",
+            "executor_service": "seo_copilot",
+            "mode": "freeform",
+            "fixture": "tests\/fixtures\/p2_copilot_20261109.json#cases.seo_copilot\/freeform",
+            "status": "PASS"
+        },
+        "ai_mentions\/observations": {
+            "service_id": "ai_mentions",
+            "executor_service": "ai_mentions",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.ai_mentions",
+            "status": "PASS"
+        },
+        "cannibalization\/canonical_feature": {
+            "service_id": "internal_links",
+            "executor_service": "cannibalization",
+            "mode": "canonical_feature",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.cannibalization\/canonical_feature",
+            "status": "PASS"
+        },
+        "cannibalization\/native_envelope": {
+            "service_id": "internal_links",
+            "executor_service": "cannibalization",
+            "mode": "native_envelope",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.cannibalization\/native_envelope",
+            "status": "PASS"
+        },
+        "cannibalization\/csv_envelope": {
+            "service_id": "internal_links",
+            "executor_service": "cannibalization",
+            "mode": "csv_envelope",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.cannibalization\/csv_envelope",
+            "status": "PASS"
+        },
+        "backlinks\/observations": {
+            "service_id": "backlinks",
+            "executor_service": "backlinks",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.backlinks",
+            "status": "PASS"
+        },
+        "conversion_opportunities\/observations": {
+            "service_id": "conversion_opportunities",
+            "executor_service": "conversion_opportunities",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.conversion_opportunities",
+            "status": "PASS"
+        },
+        "decline_detection\/observations": {
+            "service_id": "decline_detection",
+            "executor_service": "decline_detection",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.decline_detection",
+            "status": "PASS"
+        },
+        "growth_opportunities\/observations": {
+            "service_id": "growth_opportunities",
+            "executor_service": "growth_opportunities",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.growth_opportunities",
+            "status": "PASS"
+        },
+        "action_plan\/observations": {
+            "service_id": "action_plan",
+            "executor_service": "action_plan",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.action_plan",
+            "status": "PASS"
+        },
+        "fix_verification\/html": {
+            "service_id": "fix_verification",
+            "executor_service": "fix_verification",
+            "mode": "html",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.fix_verification",
+            "status": "PASS"
+        },
+        "post_fix_impact\/observations": {
+            "service_id": "post_fix_impact",
+            "executor_service": "post_fix_impact",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.post_fix_impact",
+            "status": "PASS"
+        },
+        "revenue_attribution\/canonical_feature": {
+            "service_id": "post_fix_impact",
+            "executor_service": "revenue_attribution",
+            "mode": "canonical_feature",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.revenue_attribution\/canonical_feature",
+            "status": "PASS"
+        },
+        "revenue_attribution\/first_touch": {
+            "service_id": "post_fix_impact",
+            "executor_service": "revenue_attribution",
+            "mode": "first_touch",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.revenue_attribution\/first_touch",
+            "status": "PASS"
+        },
+        "revenue_attribution\/last_touch": {
+            "service_id": "post_fix_impact",
+            "executor_service": "revenue_attribution",
+            "mode": "last_touch",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.revenue_attribution\/last_touch",
+            "status": "PASS"
+        },
+        "history\/saved_history": {
+            "service_id": "history",
+            "executor_service": "history",
+            "mode": "saved_history",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.history",
+            "status": "PASS"
+        },
+        "monitoring\/readings": {
+            "service_id": "monitoring",
+            "executor_service": "monitoring",
+            "mode": "readings",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.monitoring",
+            "status": "PASS"
+        },
+        "monitoring\/schedule": {
+            "service_id": "monitoring",
+            "executor_service": "monitoring",
+            "mode": "schedule",
+            "fixture": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.monitoring\/schedule",
+            "status": "PASS"
+        },
+        "reports\/saved_report": {
+            "service_id": "reports",
+            "executor_service": "reports",
+            "mode": "saved_report",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.reports",
+            "status": "PASS"
+        }
+    },
+    "failures": [],
+    "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical\/quality predicate or full service acceptance.",
+    "fully_accepted_services": 0
+}

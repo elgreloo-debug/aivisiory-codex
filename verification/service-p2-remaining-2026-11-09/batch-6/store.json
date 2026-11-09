@@ -1,0 +1,75 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 255,
+    "selected_modes": [
+        "revenue_attribution\/last_touch",
+        "history\/saved_history",
+        "monitoring\/readings",
+        "monitoring\/schedule",
+        "reports\/saved_report"
+    ],
+    "modes": {
+        "revenue_attribution\/last_touch": {
+            "status": "PASS",
+            "parent": "post_fix_impact",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 54,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.revenue_attribution\/last_touch",
+            "saved_context_fixture_only": false
+        },
+        "history\/saved_history": {
+            "status": "PASS",
+            "parent": "history",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 48,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.history",
+            "saved_context_fixture_only": false
+        },
+        "monitoring\/readings": {
+            "status": "PASS",
+            "parent": "monitoring",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 48,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.monitoring",
+            "saved_context_fixture_only": false
+        },
+        "monitoring\/schedule": {
+            "status": "PASS",
+            "parent": "monitoring",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 54,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.monitoring\/schedule",
+            "saved_context_fixture_only": false
+        },
+        "reports\/saved_report": {
+            "status": "PASS",
+            "parent": "reports",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.reports",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

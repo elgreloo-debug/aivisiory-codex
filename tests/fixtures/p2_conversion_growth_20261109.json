@@ -1,0 +1,153 @@
+{
+  "scope": "Independent source-quality gate, fractional descriptive ratio, keyword normalization andzero baseline;not source verification",
+  "cases": {
+    "conversion_opportunities": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "_source_context": {
+          "complete": true,
+          "sampled": false
+        },
+        "gsc": {
+          "clicks": 20,
+          "impressions": 100
+        },
+        "ga4": {
+          "sessions": 200,
+          "conversions": 0.5,
+          "_source_context": {
+            "sampled": true
+          }
+        }
+      },
+      "expected_paths": {
+        "metrics.ga4_sessions": 200,
+        "metrics.ga4_conversions": 0.5,
+        "metrics.conversion_rate_percent": 0.25,
+        "detail.data_quality.recommendations_suppressed": true,
+        "detail.data_quality.independently_verified": false,
+        "detail.suppressed_candidates.0.code": "LOW_RECORDED_CONVERSION_RATE",
+        "recommendations": []
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "_source_context": {
+          "complete": true,
+          "sampled": false
+        },
+        "gsc": {
+          "clicks": 20,
+          "impressions": 100
+        },
+        "ga4": {
+          "sessions": 200,
+          "conversions": 0.5,
+          "_source_context": {
+            "sampled": false
+          }
+        }
+      },
+      "counterexample_expected_paths": {
+        "metrics.ga4_sessions": 200,
+        "metrics.ga4_conversions": 0.5,
+        "metrics.conversion_rate_percent": 0.25,
+        "detail.data_quality.recommendations_suppressed": false,
+        "detail.flags.0.code": "LOW_RECORDED_CONVERSION_RATE"
+      },
+      "independent_reason": "0.5/200*100=.25 events per100 sessions,not converted-session rate. Nested sampled source suppresses recommendations despite root complete/un-sampled declaration;raw evidence retained. Repair declaration allows only bounded review recommendation.",
+      "negative_cases": [
+        {
+          "name": "invalid_quality_declaration",
+          "input": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "_source_context": {
+              "complete": true,
+              "sampled": false
+            },
+            "gsc": {
+              "clicks": 20,
+              "impressions": 100
+            },
+            "ga4": {
+              "sessions": 200,
+              "conversions": 0.5,
+              "_source_context": {
+                "sampled": "true"
+              }
+            }
+          },
+          "error": "INVALID_SOURCE_CONTEXT"
+        }
+      ]
+    },
+    "growth_opportunities": {
+      "input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 100
+          },
+          {
+            "date": "2026-10-02",
+            "value": 125
+          }
+        ],
+        "keywords": [
+          " Parts ",
+          "parts",
+          "CATALOG"
+        ]
+      },
+      "expected_paths": {
+        "detail.trend.percent_change": 25,
+        "detail.keyword_count": 2,
+        "detail.opportunity": "REVIEW_OBSERVED_GROWTH",
+        "metrics.keyword_count": 2,
+        "detail.trend.absolute_change": 25
+      },
+      "counterexample_input": {
+        "history": [
+          {
+            "date": "2026-10-01",
+            "value": 0
+          },
+          {
+            "date": "2026-10-02",
+            "value": 10
+          }
+        ],
+        "keywords": []
+      },
+      "counterexample_expected_paths": {
+        "detail.trend.percent_change": null
+      },
+      "independent_reason": "125-100=25 and25%;case/whitespace-normalized Parts equals parts,distinct catalog gives2. Zero baseline yieldsunknown percent,no forecast or causality.",
+      "negative_cases": [
+        {
+          "name": "duplicate_history_date",
+          "input": {
+            "history": [
+              {
+                "date": "2026-10-01",
+                "value": 100
+              },
+              {
+                "date": "2026-10-01",
+                "value": 125
+              }
+            ],
+            "keywords": [
+              " Parts ",
+              "parts",
+              "CATALOG"
+            ]
+          },
+          "error": "INVALID_HISTORY"
+        }
+      ]
+    }
+  }
+}

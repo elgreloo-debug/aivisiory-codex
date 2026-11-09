@@ -1,0 +1,75 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 264,
+    "selected_modes": [
+        "action_plan\/observations",
+        "fix_verification\/html",
+        "post_fix_impact\/observations",
+        "revenue_attribution\/canonical_feature",
+        "revenue_attribution\/first_touch"
+    ],
+    "modes": {
+        "action_plan\/observations": {
+            "status": "PASS",
+            "parent": "action_plan",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.action_plan",
+            "saved_context_fixture_only": false
+        },
+        "fix_verification\/html": {
+            "status": "PASS",
+            "parent": "fix_verification",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.fix_verification",
+            "saved_context_fixture_only": false
+        },
+        "post_fix_impact\/observations": {
+            "status": "PASS",
+            "parent": "post_fix_impact",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 57,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.post_fix_impact",
+            "saved_context_fixture_only": false
+        },
+        "revenue_attribution\/canonical_feature": {
+            "status": "PASS",
+            "parent": "post_fix_impact",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.revenue_attribution\/canonical_feature",
+            "saved_context_fixture_only": false
+        },
+        "revenue_attribution\/first_touch": {
+            "status": "PASS",
+            "parent": "post_fix_impact",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 54,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.revenue_attribution\/first_touch",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

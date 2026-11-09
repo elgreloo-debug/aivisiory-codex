@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/service_quality_saved_presentation_20261109.php",
+      "status": "PASS",
+      "log": "verification/service-p2-completion-2026-11-09/presentation-runner-logs/0-service_quality_saved_presentation_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 234 saved quality/growth presentation assertions;12 HTML/PDF pairs\n",
+      "seconds": 2.474
+    }
+  ],
+  "assertions_enabled": true
+}

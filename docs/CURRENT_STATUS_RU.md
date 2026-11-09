@@ -1,5 +1,7 @@
 # Текущее состояние — 9 ноября 2026
 
+Приёмочные проверки: ограниченное P2-покрытие сохранения59/59 режимов;это не полная приёмка35 сервисов/349 факторов. Copilot проверен черезреальный сохранённый action_plan producer. Актуальные доказательства иостаток: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Вэтомэтапе также исправлены6 conversion metric labels вEN/RU/UA ипринята ограниченная Store→HTML/PDF цепочкаconversion/growth. Расчёты исхемаБД не менялись. Последний backend lifecycle/queue этап описан ниже.
+
 Текущий этап: [очередь и жизненный цикл](QUEUE_LIFECYCLE_2026_11_09_RU.md). Исправлены закрытие аккаунта сOPEN batch-import/active monitoring иrace защищённой записи при подтверждении.17account+8race+65lifecycle проверок PASS. Read-only inventory77таблиц/85checks, сроки не выводятся иудаление не разрешается. Очередь:111fault checks и300с sustained run,960jobs/4workers/~126MB inputs,бездубликатов/unresolved. Собственные fixtures очищены;итоговый queue-health пустой/stale0/unreconciled0. Полная infra fault-матрица,финансовыеfaults,многочасоваянагрузка иretention approval/apply остаются. Общие0/35,0/349 и143bounded/206unproven не менялись.
 
 

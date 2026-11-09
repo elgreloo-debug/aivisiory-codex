@@ -17,9 +17,9 @@ final class P2ServiceFixture {
  }
  public int $urlId,$baselineId;public string $service,$parent,$modeKey;public array $case;
  public function __construct(array $row,array $mode,array $case,array $base){
-  if(($mode['service_id']??$row['service_id'])==='seo_copilot')throw new LogicException('P2_COPILOT_REAL_BASELINE_REQUIRED');
+  $copilot=($mode['service_id']??$row['service_id'])==='seo_copilot';if($copilot&&(($case['saved_producer']['service']??null)!=='action_plan'||!is_array($case['saved_producer']['input']??null)||!is_array($case['saved_producer']['expected_paths']??null)))throw new LogicException('P2_COPILOT_REAL_BASELINE_REQUIRED');
   $this->scope=new LargeDatasetFixture();foreach(['db','tenant','user','other','projects'] as $property)$this->$property=$this->scope->$property;$this->parent=$row['service_id'];$this->service=$mode['service_id']??$this->parent;$this->modeKey=$this->service.'/'.$mode['id'];$this->case=$case;
-  try{$p=$this->projects[0];$this->db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$this->tenant,$p,$base['url'],hash('sha256',$base['url'],true)]);$this->urlId=(int)$this->db->lastInsertId();$this->baselineId=Store::save($this->db,$this->tenant,$this->user,$p,'page_seo',['html'=>$base['html_baseline']],bin2hex(random_bytes(16)),'en',$this->urlId)['report_id'];
+  try{$p=$this->projects[0];$this->db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$this->tenant,$p,$base['url'],hash('sha256',$base['url'],true)]);$this->urlId=(int)$this->db->lastInsertId();$producer=$copilot?$case['saved_producer']:['service'=>'page_seo','input'=>['html'=>$base['html_baseline']]];$this->baselineId=Store::save($this->db,$this->tenant,$this->user,$p,$producer['service'],$producer['input'],bin2hex(random_bytes(16)),'en',$this->urlId)['report_id'];
 
   }catch(Throwable $e){$this->cleanup();throw $e;}
  }

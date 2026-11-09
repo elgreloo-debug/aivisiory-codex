@@ -1,0 +1,75 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 261,
+    "selected_modes": [
+        "cannibalization\/csv_envelope",
+        "backlinks\/observations",
+        "conversion_opportunities\/observations",
+        "decline_detection\/observations",
+        "growth_opportunities\/observations"
+    ],
+    "modes": {
+        "cannibalization\/csv_envelope": {
+            "status": "PASS",
+            "parent": "internal_links",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.cannibalization\/csv_envelope",
+            "saved_context_fixture_only": false
+        },
+        "backlinks\/observations": {
+            "status": "PASS",
+            "parent": "backlinks",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 57,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.backlinks",
+            "saved_context_fixture_only": false
+        },
+        "conversion_opportunities\/observations": {
+            "status": "PASS",
+            "parent": "conversion_opportunities",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.conversion_opportunities",
+            "saved_context_fixture_only": false
+        },
+        "decline_detection\/observations": {
+            "status": "PASS",
+            "parent": "decline_detection",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 48,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.decline_detection",
+            "saved_context_fixture_only": false
+        },
+        "growth_opportunities\/observations": {
+            "status": "PASS",
+            "parent": "growth_opportunities",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 54,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.growth_opportunities",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

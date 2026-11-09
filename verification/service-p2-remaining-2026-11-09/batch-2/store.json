@@ -1,0 +1,75 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 252,
+    "selected_modes": [
+        "keyword_research\/canonical_feature",
+        "rank_tracking\/observations",
+        "competitor_analysis\/observations",
+        "content_gaps\/observations",
+        "search_intent\/observations"
+    ],
+    "modes": {
+        "keyword_research\/canonical_feature": {
+            "status": "PASS",
+            "parent": "keyword_recommendations",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/p1_input_modes_20261106\/extra.json#cases.keyword_research\/canonical_feature",
+            "saved_context_fixture_only": false
+        },
+        "rank_tracking\/observations": {
+            "status": "PASS",
+            "parent": "rank_tracking",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.rank_tracking",
+            "saved_context_fixture_only": false
+        },
+        "competitor_analysis\/observations": {
+            "status": "PASS",
+            "parent": "competitor_analysis",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.competitor_analysis",
+            "saved_context_fixture_only": false
+        },
+        "content_gaps\/observations": {
+            "status": "PASS",
+            "parent": "content_gaps",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 51,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.content_gaps",
+            "saved_context_fixture_only": false
+        },
+        "search_intent\/observations": {
+            "status": "PASS",
+            "parent": "search_intent",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 48,
+            "oracle": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.search_intent",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}
