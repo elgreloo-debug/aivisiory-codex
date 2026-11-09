@@ -1,0 +1,32 @@
+{
+    "status": "PASS",
+    "assertions": 54,
+    "canonical_services": 35,
+    "covered_modes": 3,
+    "modes": {
+        "page_seo\/html": {
+            "service_id": "page_seo",
+            "executor_service": "page_seo",
+            "mode": "html",
+            "fixture": "tests\/fixtures\/p2_page_mobile_20261109.json#cases.page_seo",
+            "status": "PASS"
+        },
+        "mobile\/observations": {
+            "service_id": "mobile",
+            "executor_service": "mobile",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/p2_page_mobile_20261109.json#cases.mobile\/observations",
+            "status": "PASS"
+        },
+        "mobile\/html": {
+            "service_id": "mobile",
+            "executor_service": "mobile",
+            "mode": "html",
+            "fixture": "tests\/fixtures\/p2_page_mobile_20261109.json#cases.mobile\/html",
+            "status": "PASS"
+        }
+    },
+    "failures": [],
+    "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical\/quality predicate or full service acceptance.",
+    "fully_accepted_services": 0
+}

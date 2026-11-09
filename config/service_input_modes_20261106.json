@@ -8,9 +8,9 @@
       "modes": [
         {
           "id": "html",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "fixture": "tests/fixtures/p2_page_mobile_20261109.json",
           "case": "page_seo",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "source": "Independent markup/width boundary oracle and counterexample;P2 persistence/atomic rejection",
           "required_business_fields": [
             "html"
           ],
@@ -650,9 +650,9 @@
       "modes": [
         {
           "id": "observations",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
-          "case": "mobile",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "fixture": "tests/fixtures/p2_page_mobile_20261109.json",
+          "case": "mobile/observations",
+          "source": "Independent markup/width boundary oracle and counterexample;P2 persistence/atomic rejection",
           "required_business_fields": [
             "observed_at",
             "viewport_width",
@@ -666,9 +666,9 @@
         },
         {
           "id": "html",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_page_mobile_20261109.json",
           "case": "mobile/html",
-          "source": "authored supplemental oracle",
+          "source": "Independent markup/width boundary oracle and counterexample;P2 persistence/atomic rejection",
           "required_business_fields": [
             "html"
           ],

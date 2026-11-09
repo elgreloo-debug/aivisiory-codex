@@ -1,0 +1,97 @@
+{
+  "scope": "Independent markup and supplied-width observations; no browser rendering or external verification",
+  "cases": {
+    "page_seo": {
+      "input": {
+        "html": "<html lang=\"en\"><head><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "checks.@MISSING_TITLE.status": "ISSUE",
+        "source": "USER_SUPPLIED_HTML",
+        "status": "PARTIAL",
+        "checks.@MISSING_DESCRIPTION.status": "PASS"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "checks.@MISSING_TITLE.status": "PASS",
+        "checks.@MISSING_DESCRIPTION.status": "PASS"
+      },
+      "independent_reason": "Controlled single mutation; repair restores the specific observed check, without inferring SEO outcomes."
+    },
+    "mobile/observations": {
+      "input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "viewport_width": 390,
+        "content_width": 391
+      },
+      "expected_paths": {
+        "metrics.horizontal_overflow": true,
+        "status": "PARTIAL",
+        "metrics.viewport_width": 390,
+        "metrics.content_width": 391
+      },
+      "counterexample_input": {
+        "observed_at": "2026-10-20T12:00:00Z",
+        "viewport_width": 390,
+        "content_width": 390
+      },
+      "counterexample_expected_paths": {
+        "metrics.horizontal_overflow": false,
+        "metrics.viewport_width": 390,
+        "metrics.content_width": 390
+      },
+      "independent_reason": "Content width greater than viewport only; equality does not overflow.",
+      "negative_cases": [
+        {
+          "name": "zero_viewport",
+          "input": {
+            "observed_at": "2026-10-20T12:00:00Z",
+            "viewport_width": 0,
+            "content_width": 391
+          },
+          "error": "INVALID_VIEWPORT"
+        }
+      ]
+    },
+    "mobile/html": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "expected_paths": {
+        "source": "USER_SUPPLIED_HTML",
+        "status": "PARTIAL",
+        "checks.@MISSING_VIEWPORT.status": "PASS",
+        "checks.@VIEWPORT_ZOOM.status": "PASS",
+        "checks.@INTERACTIVE_NAMES.status": "PASS"
+      },
+      "independent_reason": "Viewport declaration permits zoom unless user-scalable=no; markup does not prove rendered mobile usability.",
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,user-scalable=no\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>"
+      },
+      "counterexample_expected_paths": {
+        "source": "USER_SUPPLIED_HTML",
+        "checks.@MISSING_VIEWPORT.status": "PASS",
+        "checks.@VIEWPORT_ZOOM.status": "ISSUE"
+      },
+      "negative_cases": [
+        {
+          "name": "empty_html",
+          "input": {
+            "html": ""
+          },
+          "error": "INVALID_HTML"
+        },
+        {
+          "name": "mixed_mobile_branches",
+          "input": {
+            "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+            "viewport_width": 390
+          },
+          "error": "MOBILE_BRANCH_CONFLICT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "PASS_BOUNDED_P2_PACKAGE",
+  "base_commit": "181e2602fbf2424f9e86ed288d0206c7825b40a7",
+  "selected_modes": [
+    "page_seo/html",
+    "mobile/html",
+    "mobile/observations"
+  ],
+  "mysql_assertions": 207,
+  "p1_assertions": 54,
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "scope": "Independent markup/width boundary oracles, saved-result counterexamples, atomic rejection, ACL/revocation/replay/immutable history. Not rendered mobile usability, real sources, UI/PDF or full service acceptance.",
+  "reuse": {
+    "receipt": "verification/service-p2-crawl-2026-11-09/receipt.json",
+    "unchanged_sha256_verified_files": [
+      "src/Audit/CrawlEvidence.php",
+      "src/Audit/DiagnosticReport.php",
+      "src/Audit/HtmlAudit.php",
+      "src/Audit/HttpEvidence.php",
+      "src/Audit/SchemaAudit.php",
+      "src/Seo/HtmlSignals.php",
+      "src/Seo/MarkupFactorEvidence.php",
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/LinkResponses.php",
+      "src/ServiceWorkbench/ServiceInputProtocol.php",
+      "src/ServiceWorkbench/Store.php",
+      "src/Services/LocalPageBundle.php",
+      "tests/fixtures/semantic_acceptance_20261103/services.json",
+      "tests/service_p2_selection_20261109.php",
+      "tests/service_p2_store_20261109.php",
+      "tests/support/LargeDatasetFixture.php",
+      "tests/support/P2ServiceFixture_20261109.php"
+    ],
+    "previous_modes_not_rerun": 9,
+    "selection_checks_reused": 10
+  },
+  "cumulative_p2_registered_modes": 12,
+  "registered_modes_total": 59,
+  "full_acceptance": {
+    "services": 0,
+    "total_services": 35,
+    "factors": 0,
+    "total_factors": 349
+  },
+  "not_run": [
+    "previous9 modes",
+    "remaining47 modes",
+    "PDF",
+    "million-row import",
+    "full regression",
+    "real sources"
+  ],
+  "cleanup": "Successful per-mode and foreign-scope cleanup of own disposable fixtures only.",
+  "sha256": {
+    "config/service_input_modes_20261106.json": "108749ef660ed129d6f9e091cdf2482d640d5a6e4b9de64893c1320fb17f6442",
+    "docs/CODEX_PROGRESS.md": "92da5bbd6ad1c5e2ef6c3b8924b182604bbbffbeb58e5c711aeabb3ef67b0e28",
+    "src/Audit/CrawlEvidence.php": "470a13aba70bb5445690aa4d66f89898e4807e1bb77abe1e46eccbef8f0ac06d",
+    "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
+    "src/Audit/HtmlAudit.php": "103c49c6fbb6f0452836e622db92dab2a470138e0063c8ee4fb3cb90c8f38723",
+    "src/Audit/HttpEvidence.php": "6441751583082415d2454401859f7bc34c83cbe0a692f4f6c99e9615cebdda5d",
+    "src/Audit/SchemaAudit.php": "2bb2c66227d24d1333ba43cfd7ed7e17141e61a682e1c8cd026fef7bef0cd149",
+    "src/Seo/HtmlSignals.php": "546988dcb66b7d90d3e223835b4c0b1e6e4957ae460b94834a3e1cff005a9883",
+    "src/Seo/MarkupFactorEvidence.php": "07b18a236f4cdbb99c4bfdd5fef67d03fe0d9c46c86ad25c94044973624c323d",
+    "src/ServiceWorkbench/Executor.php": "7873b594dc39a8d798a0ffbff9c10f84e19c3b5e6d3654f1ca51902f29a2ecc9",
+    "src/ServiceWorkbench/LinkResponses.php": "894cad46e5025e3d5dd9a6bd576804d2e744f0f2865d0c8fc01cf9071186535b",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "d97e1a5e00ea61f383d06dc32f5f1afd2305fccfc79cb1094b528c25014c75e3",
+    "src/ServiceWorkbench/Store.php": "9646913b1c7319921432baf5436c291ba39fdf03008f78caea432d4ceb272894",
+    "src/Services/LocalPageBundle.php": "2ee5bd9025f57e6e6a6beb16fac1a4c79be0aa98398e1a5d7fb53a11ec2846b6",
+    "tests/fixtures/p2_page_mobile_20261109.json": "f6d19ed3756453d58c3b208169c427cb67b309b92c2ed6b333866d0354b7326f",
+    "tests/fixtures/semantic_acceptance_20261103/services.json": "676be16e7e825b4ee0dfa4ba2dc007ca797af393a878fea828f3a3afcfd1f193",
+    "tests/p1_service_protocol_20261106.php": "7fe57f932917b59f030082858c19403e3066d4c17105a10491875b48d52e6d1c",
+    "tests/service_p2_selection_20261109.php": "837ada48db28631e76c9584e637f943ea341566f3b7aa1631408b894820f5e58",
+    "tests/service_p2_store_20261109.php": "5518aa3b94fd9601a0b7c2f6ce2853d714735629e5977235500d87615dfe62a5",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "tests/support/P2ServiceFixture_20261109.php": "1aa4fc9fd60db4da258b94b7c95a304305a9d7ab4bbb423e2cf7592618d5c8f9",
+    "verification/service-p2-crawl-2026-11-09/receipt.json": "b727fb27e90c7342526bf76526e51b0dce03408acd746a150bb7728ce4d1f893",
+    "verification/service-p2-page-mobile-2026-11-09/p1-runner-logs/0-p1_service_protocol_20261106.log": "9f2b6fd34d38a3b7e344da9a2e55d913ecd4d06236d184d333ce86acade1fe9e",
+    "verification/service-p2-page-mobile-2026-11-09/p1-runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/service-p2-page-mobile-2026-11-09/p1-runner.json": "af6ec5154d6f5ec81afcbd170c74c6c57eb82ff27af9372e40592fcb275d73d7",
+    "verification/service-p2-page-mobile-2026-11-09/p1/protocol.json": "ee17b1c630566be162c93b16eca027a9a3f78f23a09e8b38826086e348d29a26",
+    "verification/service-p2-page-mobile-2026-11-09/runner-logs/0-service_p2_store_20261109.log": "c693284acd5e4f3356d82d92ca0f1bdac0835a06ebdab09f2c38724f8dafdf32",
+    "verification/service-p2-page-mobile-2026-11-09/runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/service-p2-page-mobile-2026-11-09/runner.json": "2539e8de73a672df0a5443fc9c1ebf8f2a5b92ea33197b2077735e0c48212b37",
+    "verification/service-p2-page-mobile-2026-11-09/store.json": "52daffcb256d1ef0800d947b22f9c8041a9f0a705f7853747eececf6c5829b2b"
+  }
+}
