@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "evidence_pins": 33,
+  "progress_markdown_links": 0,
+  "current_changed_text_files_scanned": 19,
+  "tracked_private_files": 0,
+  "scope": "Current increment only;known secret patterns and SHA-256 integrity,not a security audit. Unchanged UI/PDF/import/full suites not rerun."
+}

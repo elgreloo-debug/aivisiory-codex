@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "sha256": {
+    "verification/service-p2-html-2026-11-09-final/receipt.json": "ca5ce82425ddd32d10f88b1f5b222c40b9ef37bf65e2b5c799248fe193bb87f4",
+    "verification/service-p2-html-postflight-2026-11-09/checks.json": "9e438c5a4a6d9ccc12c8019fbc11681e06f94b80517f32db120fe9bd7d0cf15a"
+  }
+}

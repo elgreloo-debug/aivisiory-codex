@@ -1,0 +1,39 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/support/P2ServiceFixture_20261109.php';
+use AIVisiory\ServiceWorkbench\{Store,Executor};
+if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
+$root=dirname(__DIR__);$manifest=json_decode(file_get_contents($root.'/config/service_input_modes_20261106.json'),true,64,JSON_THROW_ON_ERROR);$selected=P2ServiceFixture::selectedModes($manifest,getenv('AIVISIORY_P2_MODES')?:null);
+$relative=getenv('AIVISIORY_P2_OUT')?:'verification/service-p2-html-2026-11-09';if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$relative)||str_contains($relative,'..'))throw new RuntimeException('INVALID_OUTPUT');$out=$root.'/'.$relative;
+for($dir=$out;$dir!==$root;$dir=dirname($dir))if(is_link($dir)||is_file($dir.'/receipt.json')||is_file($dir.'/ledger.json'))throw new RuntimeException('REFUSE_SEALED_OR_SYMLINK_OUTPUT');
+if(file_exists($out.'/store.json'))throw new RuntimeException('NEW_PROOF_REQUIRED');if(!is_dir($out))mkdir($out,0775,true);
+$base=json_decode(file_get_contents(__DIR__.'/fixtures/semantic_acceptance_20261103/services.json'),true,64,JSON_THROW_ON_ERROR);$cache=[];$n=0;$results=[];$failures=[];$foreign=new LargeDatasetFixture();
+function p2check(bool $ok,string $name):void{global $n;if(!$ok)throw new RuntimeException($name);$n++;}
+function p2value(array $r,string $path):mixed{foreach(explode('.',$path) as $key){if(str_starts_with($key,'@')){$a=array_values(array_filter($r,static fn($v)=>is_array($v)&&($v['code']??null)===substr($key,1)));if(count($a)!==1)throw new RuntimeException('ambiguous oracle '.$path);$r=$a[0];}else{if(!is_array($r)||!array_key_exists($key,$r))throw new RuntimeException('missing oracle '.$path);$r=$r[$key];}}return $r;}
+function p2oracle(array $r,array $expected,string $name):void{foreach($expected as $path=>$value){$actual=p2value($r,$path);p2check(is_int($value)||is_float($value)?(is_int($actual)||is_float($actual))&&abs($actual-$value)<1e-10:$actual===$value,$name.' oracle '.$path);}}
+function p2denied(callable $fn,string $expected):void{try{$fn();throw new LogicException('unexpected success '.$expected);}catch(Throwable $e){p2check($e->getMessage()===$expected,'expected '.$expected.' got '.$e->getMessage());}}
+try{
+ foreach($manifest['services'] as $row)foreach(array_merge($row['modes'],$row['feature_modes']) as $mode){$id=($mode['service_id']??$row['service_id']).'/'.$mode['id'];if(!in_array($id,$selected,true))continue;$f=null;$startN=$n;
+  try{
+   $cache[$mode['fixture']]??=json_decode(file_get_contents($root.'/'.$mode['fixture']),true,64,JSON_THROW_ON_ERROR);$case=$cache[$mode['fixture']]['cases'][$mode['case']];$f=new P2ServiceFixture($row,$mode,$case,$base);$db=$f->db;$t=$f->tenant;$u=$f->user;$p=$f->projects[0];$data=$f->input($case['input']);
+   foreach(['en','ru','uk'] as $lang){
+    $f->resetReports();$key=bin2hex(random_bytes(16));$saved=Store::save($db,$t,$u,$p,$f->service,$data,$key,$lang,$f->urlId);$rid=$saved['report_id'];$r=Store::get($db,$t,$u,$p,$rid)['result'];p2oracle($r,$case['expected_paths'],$id.' '.$lang);
+    p2check($r['service']===$f->service&&$r['parent_service']===$f->parent&&$r['project_id']===$p,'service/project binding');p2check($r['version']===Executor::version($f->service)&&strlen($r['version'])<=40,'stored method');p2check($r['billing_status']==='NOT_BILLABLE','local save never bills');
+    $replay=Store::save($db,$t,$u,$p,$f->service,$data,$key,$lang,$f->urlId);p2check($replay['report_id']===$rid&&$replay['replayed'],'same request replay');p2denied(fn()=>Store::save($db,$t,$u,$p,$f->service,$data,$key,$lang==='en'?'ru':'en',$f->urlId),'IDEMPOTENCY_CONFLICT');
+    p2denied(fn()=>Store::get($db,$t,$f->other,$p,$rid),'LOCAL_REPORT_NOT_FOUND');p2denied(fn()=>Store::get($db,$t,$u,$f->projects[1],$rid),'LOCAL_REPORT_NOT_FOUND');p2denied(fn()=>Store::get($db,$foreign->tenant,$foreign->user,$foreign->projects[0],$rid),'LOCAL_REPORT_NOT_FOUND');
+    if(in_array($f->service,['reports','seo_copilot','fix_verification'],true))p2denied(fn()=>Store::save($db,$t,$f->other,$p,$f->service,$data,bin2hex(random_bytes(16)),$lang,$f->urlId),'LOCAL_REPORT_NOT_FOUND');
+    $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute([$p,$u]);p2denied(fn()=>Store::get($db,$t,$u,$p,$rid),'FORBIDDEN');p2denied(fn()=>Store::save($db,$t,$u,$p,$f->service,$data,bin2hex(random_bytes(16)),$lang,$f->urlId),'FORBIDDEN');$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE project_id=? AND user_id=?')->execute([$p,$u]);
+    $counter=$f->input($case['counterexample_input']);
+    if(isset($case['counterexample_error'])){$q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE project_id=?');$q->execute([$p]);$before=(int)$q->fetchColumn();p2denied(fn()=>Store::save($db,$t,$u,$p,$f->service,$counter,bin2hex(random_bytes(16)),$lang,$f->urlId),$case['counterexample_error']);$q->execute([$p]);p2check((int)$q->fetchColumn()===$before&&!$db->inTransaction(),'counterexample atomic rejection');}
+    else{$cp=$f->service==='history'?$f->projects[1]:$p;$cs=Store::save($db,$t,$u,$cp,$f->service,$counter,bin2hex(random_bytes(16)),$lang,$cp===$p?$f->urlId:null);p2oracle(Store::get($db,$t,$u,$cp,$cs['report_id'])['result'],$case['counterexample_expected_paths'],$id.' counterexample');}
+    $again=Store::save($db,$t,$u,$p,$f->service,$data,bin2hex(random_bytes(16)),$lang,$f->urlId);$ar=Store::get($db,$t,$u,$p,$again['report_id'])['result'];p2check($again['report_id']!==$rid,'new analysis new id');p2check(Store::get($db,$t,$u,$p,$rid)['result']===$r,'original immutable');
+    if($f->service==='history')p2check($ar['metrics']['records']===$r['metrics']['records']+1,'history includes its previous saved analysis');else p2check($ar['metrics']===$r['metrics'],'reanalysis metrics stable');
+    p2check(!$db->inTransaction(),'transaction closed');
+   }
+   $results[$id]=['status'=>'PASS','parent'=>$row['service_id'],'locales'=>['en','ru','uk'],'assertions'=>$n-$startN,'oracle'=>$mode['fixture'].'#cases.'.$mode['case'],'saved_context_fixture_only'=>$f->service==='seo_copilot'];
+  }catch(Throwable $e){$failures[]=['mode'=>$id,'error'=>$e->getMessage()];$results[$id]=['status'=>'FAIL','parent'=>$row['service_id'],'assertions'=>$n-$startN];}
+  finally{if($f){if($f->db->inTransaction())$f->db->rollBack();$f->cleanup();}}
+ }
+ foreach(array_diff($selected,array_keys($results)) as $missing)$failures[]=['mode'=>$missing,'error'=>'SELECTED_MODE_NOT_EXECUTED'];
+}finally{$foreign->cleanup();file_put_contents($out.'/store.json',json_encode(['status'=>$failures?'FAIL':'PASS','scope'=>'Current saved-mode oracles/counterexamples,locales,owner/project/tenant/revocation,replay,immutable history. Not all numeric/source predicates or full acceptance.','assertions'=>$n,'selected_modes'=>$selected,'modes'=>$results,'failures'=>$failures],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE).PHP_EOL);}
+echo json_encode(['status'=>$failures?'FAIL':'PASS','assertions'=>$n,'modes'=>count($results),'failures'=>$failures],JSON_UNESCAPED_UNICODE).PHP_EOL;if($failures)exit(1);

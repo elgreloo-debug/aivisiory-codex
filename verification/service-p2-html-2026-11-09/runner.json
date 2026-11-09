@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 2,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/service_p2_selection_20261109.php",
+      "status": "FAIL",
+      "log": "verification/service-p2-html-2026-11-09/runner-logs/0-service_p2_selection_20261109.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Class P2ServiceFixture cannot extend final class LargeDatasetFixture in /var/www/html/tests/support/P2ServiceFixture_20261109.php on line 7\n",
+      "seconds": 0.043
+    },
+    {
+      "file": "tests/service_p2_store_20261109.php",
+      "status": "FAIL",
+      "log": "verification/service-p2-html-2026-11-09/runner-logs/1-service_p2_store_20261109.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Class P2ServiceFixture cannot extend final class LargeDatasetFixture in /var/www/html/tests/support/P2ServiceFixture_20261109.php on line 7\n",
+      "seconds": 0.034
+    }
+  ],
+  "assertions_enabled": true
+}
