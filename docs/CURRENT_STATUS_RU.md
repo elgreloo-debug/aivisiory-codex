@@ -1,5 +1,7 @@
 # Текущее состояние — 9 ноября 2026
 
+Последнее дополнение: потоковый canonical JSON-array CLI,проверен18MB/7000rows при32M PHP (peak8MiB). Browser JSON large-upload ещё не реализован. Актуальные проверки иостаток: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Расчёты/схема/счётчики приёмки неизменны.
+
 Актуальное дополнение: signed revenue attribution иA21/E08 supplied HTTP factors. Новыйr21: **145 bounded/204 unproven**,полные0/35 и0/349. ScopedP2 остаётся59/59,4 изменённых режима проверены заново. Доказательства иследующий шаг: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Остальные разделы ниже — исторические этапы сдатированными показателями.
 
 Приёмочные проверки: ограниченное P2-покрытие сохранения59/59 режимов;это не полная приёмка35 сервисов/349 факторов. Copilot проверен черезреальный сохранённый action_plan producer. Актуальные доказательства иостаток: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Вэтомэтапе также исправлены6 conversion metric labels вEN/RU/UA ипринята ограниченная Store→HTML/PDF цепочкаconversion/growth. Расчёты исхемаБД не менялись. Последний backend lifecycle/queue этап описан ниже.

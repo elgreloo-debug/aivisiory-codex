@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/large_json_array_20261109.php",
+      "status": "PASS",
+      "log": "verification/large-json-array-2026-11-09/unit-runner-logs/0-large_json_array_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 41 streaming JSON-array transport assertions\n",
+      "seconds": 0.145
+    },
+    {
+      "file": "tests/large_import_file_20261105.php",
+      "status": "PASS",
+      "log": "verification/large-json-array-2026-11-09/unit-runner-logs/1-large_import_file_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14}\n",
+      "seconds": 0.094
+    }
+  ],
+  "assertions_enabled": true
+}

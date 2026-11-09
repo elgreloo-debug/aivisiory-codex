@@ -1,0 +1,32 @@
+{
+  "lint": [
+    "src/ServiceWorkbench/LargeImportFile.php",
+    "tests/large_json_array_20261109.php",
+    "tests/integration/large_json_cli_20261109.php"
+  ],
+  "initial_unit": [
+    "tests/large_json_array_20261109.php",
+    "tests/large_import_file_20261105.php"
+  ],
+  "final_unit": [
+    "tests/large_json_array_20261109.php"
+  ],
+  "integration": {
+    "test": "tests/integration/large_json_cli_20261109.php",
+    "env": {
+      "AIVISIORY_DISPOSABLE_DB": "YES"
+    },
+    "runner_timeout_seconds": 120,
+    "CLI_child_memory_limit": "32M"
+  },
+  "runner": "python3 scripts/run_php_unit_with_environment_report.py --only <test> --timeout <seconds> --out verification/large-json-array-2026-11-09/<fresh-report>.json",
+  "reuse": "After flat-row integration passed,only depth guard tightened to15 nested containers and15/16 unit boundaries added. Final parser suite rerun;flat large input andold CSV/NDJSON branches not affected.",
+  "not_run": [
+    "million-row NDJSON",
+    "full regression",
+    "browser",
+    "PDF",
+    "real external APIs",
+    "production"
+  ]
+}

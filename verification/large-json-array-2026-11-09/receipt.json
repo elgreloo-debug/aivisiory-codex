@@ -1,0 +1,108 @@
+{
+  "status": "PASS_SCOPED_CANONICAL_JSON_ARRAY_CLI",
+  "base_commit": "09a02c197f0b42c8e076d0262b3442fa50838c73",
+  "product_change": "LargeImportFile adds bounded canonical JSON-array streaming. CLI/Store/Analytics/LargeDataset/schema/calculation versions unchanged. Native envelopes andlarge-datasets browser JSON remain unsupported.",
+  "authoritative_results": [
+    "final-unit-runner.json",
+    "unit-runner.json",
+    "integration-runner.json",
+    "integration.json"
+  ],
+  "assertions": {
+    "final_json_parser": 45,
+    "existing_csv_ndjson": 14,
+    "real_cli_mysql": 19
+  },
+  "large_source": {
+    "bytes": 18009896,
+    "rows": 7000,
+    "sha256": "5e1fb57d23c74bacee94c9feb57ecafa30d304ef396d5fc0cebd94be21901f96",
+    "chunks": 46,
+    "php_memory_limit": "32M",
+    "peak_allocated_bytes": 8388608,
+    "metrics": {
+      "clicks": 7000,
+      "impressions": 14000,
+      "ctr": 0.5,
+      "position": 3
+    }
+  },
+  "limits": {
+    "source_bytes": 268435456,
+    "raw_record_bytes": 65536,
+    "nested_row_containers": 15,
+    "reader_rows_per_chunk": 500,
+    "reader_encoded_byte_budget": 400000,
+    "server_chunk_bytes": 524288,
+    "max_rows": 1000000,
+    "limits_changed": false
+  },
+  "validation": "Strict syntax/EOF/trailing-data/row-shape checks;UTF8/BOM andescape/Unicode boundary handling;big integers retained asstrings forsemantic validation. Standardnormalizer rejects unknown columns andinvalid amounts.",
+  "publication": "Invalid trailing data after501 parsed source rows leaves500 accepted rows OPEN;no finish orsummary publication,no automatic deletion. Existing explicit resume/erase andlegal-hold behavior preserved.",
+  "reuse": {
+    "unchanged_sha256_verified_files": {
+      "src/ServiceWorkbench/LargeDataset.php": "077b4fcfe86a674133315c1ac1044682b2512e3716ea22704c406d128f4e7295",
+      "src/ServiceWorkbench/Analytics.php": "d7e774f3bd958a21c98fad5508aedcca1aa85b993253f1fcde704f98a3a1dbd7",
+      "src/ServiceWorkbench/Store.php": "9646913b1c7319921432baf5436c291ba39fdf03008f78caea432d4ceb272894",
+      "scripts/import_large_dataset.php": "7f074ed9d81d7f1b0de20750d2b5e3cc8c6d30d22f95d4fc608050a48be1c741"
+    },
+    "integration_after_depth_only_refinement": "Valid GSC/GA4 rows andinvalid tail fixture are flat;new depth guard cannotchange those paths. Final15/16 boundary unit rerun only.",
+    "P2_modes": 59,
+    "bounded_factors": 145,
+    "unproven_factors": 204,
+    "full_service_acceptance": 0,
+    "full_factor_acceptance": 0
+  },
+  "runtime_permissions": {
+    "status": "PASS",
+    "runtime_files": 528,
+    "changes": 0,
+    "private_files_modified": false
+  },
+  "cleanup": "Successful test finally cleanup removedown temporary JSON/metadata/meter files anddisposable dataset/project/user/tenant fixtures. Working data,keys,backups,historical receipts preserved.",
+  "remaining": [
+    "Canonical/native JSON inlarge-datasets browser form",
+    "JSON formats atnear-million scale",
+    "Full factor analysis oflarge imports",
+    "Other execution-queue blocks andhuman acceptance"
+  ],
+  "not_run": [
+    "million-row NDJSON",
+    "full regression",
+    "browser",
+    "PDF",
+    "real external APIs",
+    "production"
+  ],
+  "sha256": {
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "docs/BROWSER_UPLOAD_2026_11_06_RU.md": "8606f52e06441812d53177d96b23f8d37d8ae64a90ceb66fc8099de17012dedb",
+    "docs/CODEX_PROGRESS.md": "11adc05c58fddcdf25e947685cee0e1b7db055df2d2245307ab0e8b21f2b776b",
+    "docs/CURRENT_STATUS_RU.md": "e5111b5639e077fe25881b463793e6c3094ee29c31f7c948de7b34eedd625fb4",
+    "docs/EXECUTION_QUEUE_RU.md": "5fb39da52a089513ea4822ace5caf74cf434be7e6f4b06de854a900082cdabb0",
+    "docs/LARGE_DATASET_CONTRACT_2026_11_06_RU.md": "e3f775eca22c2c797f12f40ab1d6a1dfe2c9073003b63d82b835be95b67411b2",
+    "scripts/import_large_dataset.php": "7f074ed9d81d7f1b0de20750d2b5e3cc8c6d30d22f95d4fc608050a48be1c741",
+    "src/ServiceWorkbench/Analytics.php": "d7e774f3bd958a21c98fad5508aedcca1aa85b993253f1fcde704f98a3a1dbd7",
+    "src/ServiceWorkbench/BatchImport.php": "ff388894a546124703fd2fdf51ac4936bb54863c4fc33c5463856fee7cec2330",
+    "src/ServiceWorkbench/Input.php": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+    "src/ServiceWorkbench/LargeDataset.php": "077b4fcfe86a674133315c1ac1044682b2512e3716ea22704c406d128f4e7295",
+    "src/ServiceWorkbench/LargeImportFile.php": "da03414160dea117f978ddfa2ae43598810843b7cd8412138132c58a3afefcbf",
+    "src/ServiceWorkbench/Store.php": "9646913b1c7319921432baf5436c291ba39fdf03008f78caea432d4ceb272894",
+    "tests/integration/large_json_cli_20261109.php": "daf4298e7f09908301c17ceedca54c8511af3a8a0169aa04f8c9a7db4a745015",
+    "tests/large_import_file_20261105.php": "bd4c412ccca02c1388a3d91efa7d5fad4d0f69345d327aa0c9796ed6c550a9e2",
+    "tests/large_json_array_20261109.php": "7c2419fe493473855a4bf8ee7c854980e3f2100eb4bf7a8c677a1371b4223e26",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "verification/large-json-array-2026-11-09/commands.json": "919174321763cc569a0408216bd24f32a5eafd4bdf1b5499eb678292333e6c2d",
+    "verification/large-json-array-2026-11-09/final-unit-runner-logs/0-large_json_array_20261109.log": "f3718a1475d51ae87bebd16706b3b3c8ce9b474dd5ab8b4232ababf941c868a1",
+    "verification/large-json-array-2026-11-09/final-unit-runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/large-json-array-2026-11-09/final-unit-runner.json": "45cf8f3d78e791203cec2716e7a940b218c17a3a14c0c4f1000aff9384d50f22",
+    "verification/large-json-array-2026-11-09/integration-runner-logs/0-large_json_cli_20261109.log": "7c6999dda6a31d6e52d0c26987e8430f291e6e607a2c52b07585297b2f5fa95c",
+    "verification/large-json-array-2026-11-09/integration-runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/large-json-array-2026-11-09/integration-runner.json": "f3034738039acc4ad06916f548e018f6d083cef3c3e9fbd3f20195a907fab006",
+    "verification/large-json-array-2026-11-09/integration.json": "b735bbf8ca32260c3b7c66000ac164a5af31f845f529e720e98607d99de2c3a1",
+    "verification/large-json-array-2026-11-09/unit-runner-logs/0-large_json_array_20261109.log": "def83d87c9b280358d3cc934166d6ac09f98f32a4df885df1fefe113cc507cba",
+    "verification/large-json-array-2026-11-09/unit-runner-logs/1-large_import_file_20261105.log": "a4dfad8871ce9dfde1bf2ec19aba1c69bffa9763b1c7bdf2a6ab25008bcc1ee3",
+    "verification/large-json-array-2026-11-09/unit-runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/large-json-array-2026-11-09/unit-runner.json": "6c9ba049e52989bf051dd3d00ba9ffdcf7719cc84064aa92df3f3d54a40d4f15"
+  }
+}

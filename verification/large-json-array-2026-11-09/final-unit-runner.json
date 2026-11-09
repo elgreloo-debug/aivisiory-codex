@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/large_json_array_20261109.php",
+      "status": "PASS",
+      "log": "verification/large-json-array-2026-11-09/final-unit-runner-logs/0-large_json_array_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 45 streaming JSON-array transport assertions\n",
+      "seconds": 0.497
+    }
+  ],
+  "assertions_enabled": true
+}

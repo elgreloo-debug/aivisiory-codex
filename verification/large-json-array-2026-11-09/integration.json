@@ -1,0 +1,26 @@
+{
+    "status": "PASS",
+    "assertions": 19,
+    "scope": "Actual CLI→stream reader→disposable MySQL;7000 long validrows,source>16MiB,32M PHP limit,hash,retention,ACL,replay,GA4 signed\/fractional values andinvalid-tail\/unknown-field rejection. Not browser JSON\/native envelopes orfull factor analysis.",
+    "details": {
+        "large_source": {
+            "bytes": 18009896,
+            "rows": 7000,
+            "sha256": "5e1fb57d23c74bacee94c9feb57ecafa30d304ef396d5fc0cebd94be21901f96",
+            "chunks": 46,
+            "php_memory_limit": "32M",
+            "peak_allocated_bytes": 8388608,
+            "metrics": {
+                "clicks": 7000,
+                "impressions": 14000,
+                "ctr": 0.5,
+                "position": 3
+            }
+        },
+        "bad_tail": {
+            "state": "OPEN",
+            "retained_rows": 500,
+            "read_summary": "LARGE_INCOMPLETE"
+        }
+    }
+}

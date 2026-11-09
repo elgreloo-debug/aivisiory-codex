@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/large_json_cli_20261109.php",
+      "status": "PASS",
+      "log": "verification/large-json-array-2026-11-09/integration-runner-logs/0-large_json_cli_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 19 streaming canonical JSON CLI/MySQL assertions\n",
+      "seconds": 5.292
+    }
+  ],
+  "assertions_enabled": true
+}
