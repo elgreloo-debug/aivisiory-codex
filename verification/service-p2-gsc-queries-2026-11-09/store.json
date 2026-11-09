@@ -1,0 +1,49 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 177,
+    "selected_modes": [
+        "gsc_queries\/observations",
+        "gsc_queries\/native_envelope",
+        "gsc_queries\/csv_envelope"
+    ],
+    "modes": {
+        "gsc_queries\/observations": {
+            "status": "PASS",
+            "parent": "gsc_queries",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 60,
+            "oracle": "tests\/fixtures\/p2_gsc_queries_20261109.json#cases.gsc_queries\/observations",
+            "saved_context_fixture_only": false
+        },
+        "gsc_queries\/native_envelope": {
+            "status": "PASS",
+            "parent": "gsc_queries",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 57,
+            "oracle": "tests\/fixtures\/p2_gsc_queries_20261109.json#cases.gsc_queries\/native_envelope",
+            "saved_context_fixture_only": false
+        },
+        "gsc_queries\/csv_envelope": {
+            "status": "PASS",
+            "parent": "gsc_queries",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 60,
+            "oracle": "tests\/fixtures\/p2_gsc_queries_20261109.json#cases.gsc_queries\/csv_envelope",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

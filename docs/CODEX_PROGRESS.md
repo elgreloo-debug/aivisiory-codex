@@ -8,17 +8,17 @@
 
 ## Последняя приёмочная проверка
 
-Завершён P2-пакет gsc/observations,gsc/native_envelope,gsc/csv_envelope:177 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA), плюс48 целевых P1 assertions. Независимые ожидания:суммы clicks/impressions,CTR5/50=.1 и5/400=.0125,weighted position5.2/7,CSV2/10=.2. Пустые observations/native даютNEEDS_DATA,header-only CSV отклоняется без записи. Проверены owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history.
+Завершён P2-пакет gsc_queries/observations,gsc_queries/native_envelope,gsc_queries/csv_envelope:177 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA), плюс48 целевых P1 assertions. Независимые fixtures содержат разные query:агрегаты clicks/impressions,CTR иimpression-weighted position5.2/7/6;последние два отличаются от unweighted6/5. Пустые observations/native даютNEEDS_DATA,header-only CSV отклоняется атомарно. Проверены owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history.
 
-Результаты: [runner.json](../verification/service-p2-gsc-2026-11-09/runner.json), [store.json](../verification/service-p2-gsc-2026-11-09/store.json), [P1](../verification/service-p2-gsc-2026-11-09/p1/protocol.json), [receipt.json](../verification/service-p2-gsc-2026-11-09/receipt.json). База Git —6734b9f. Изменены только тестовый manifest иновые fixtures. Код приложения идрайвер неизменны;последний функциональный этап —5cee038.
+Результаты: [runner.json](../verification/service-p2-gsc-queries-2026-11-09/runner.json), [store.json](../verification/service-p2-gsc-queries-2026-11-09/store.json), [P1](../verification/service-p2-gsc-queries-2026-11-09/p1/protocol.json), [receipt.json](../verification/service-p2-gsc-queries-2026-11-09/receipt.json). База Git —fa31228. Изменены только тестовый manifest иновые fixtures. Код приложения идрайвер неизменны;последний функциональный этап —5cee038.
 
 ## Переиспользование и ограничения
 
-Предыдущие14 P2-режимов идоказательства связаны через `verification/service-p2-performance-2026-11-09/receipt.json`. Теперь P2 покрывает17 из59 зарегистрированных режимов в ограниченной области сохранения;42 остаются. Проверены неизменные контрольные суммы драйвера,helper,selection ипродуктовых зависимостей;предыдущие пакеты и10 selection checks не повторялись.
+Предыдущие17 P2-режимов идоказательства связаны через `verification/service-p2-gsc-2026-11-09/receipt.json`. Теперь P2 покрывает20 из59 зарегистрированных режимов в ограниченной области сохранения;39 остаются. Проверены неизменные контрольные суммы драйвера,helper,selection ипродуктовых зависимостей;предыдущие пакеты и10 selection checks не повторялись.
 
-GSC данные предоставлены тестом,не получены отGoogle. Property ownership,OAuth,квоты,актуальность исемантика всех dimension combinations не доказаны. Полная приёмка0/35 и0/349 не повышена.
+Данные предоставлены тестом,не получены отGoogle. Это проверка агрегатов distinct queries,а не полная приёмка query-level UI/PDF,всех разрезов,OAuth илипровайдера. Полная приёмка0/35 и0/349 не повышена.
 
-Helper использует композицию final LargeDatasetFixture. Copilot producer flow не реализован:вместо synthetic rewrite выдаётся P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures. Большой59-mode запуск,PDF,1M import иобщая регрессия не повторялись.
+Copilot producer flow не реализован:вместо synthetic rewrite выдаётся P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures. Большой59-mode запуск,PDF,1M import иобщая регрессия не повторялись.
 
 ## Оставшиеся проблемы и ограничения
 
@@ -29,4 +29,4 @@ Helper использует композицию final LargeDatasetFixture. Copi
 
 ## Следующий приоритет
 
-Только по новому поручению:один P2-пакет gsc_queries/observations,gsc_queries/native_envelope,gsc_queries/csv_envelope ссобственными oracle checks. Полный остаток: docs/EXECUTION_QUEUE_RU.md. Не подключать реальные источники иавтоматически следующий этап не начинать.
+Один P2-пакет GA4 импортов после проверки регистрации,валют иформул. Полный остаток: docs/EXECUTION_QUEUE_RU.md. Не подключать реальные источники иавтоматически следующий крупный этап не начинать.

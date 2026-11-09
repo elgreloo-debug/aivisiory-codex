@@ -230,9 +230,9 @@
       "modes": [
         {
           "id": "observations",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
-          "case": "gsc_queries",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "fixture": "tests/fixtures/p2_gsc_queries_20261109.json",
+          "case": "gsc_queries/observations",
+          "source": "Independent distinct-query aggregates and empty counterexamples;P2 persistence",
           "required_business_fields": [
             "start",
             "end",
@@ -246,9 +246,9 @@
         },
         {
           "id": "native_envelope",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_gsc_queries_20261109.json",
           "case": "gsc_queries/native_envelope",
-          "source": "authored supplemental oracle",
+          "source": "Independent distinct-query aggregates and empty counterexamples;P2 persistence",
           "normalization": "NativeImport supplied envelope; not a live API source",
           "required_business_fields": [
             "provider",
@@ -264,9 +264,9 @@
         },
         {
           "id": "csv_envelope",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_gsc_queries_20261109.json",
           "case": "gsc_queries/csv_envelope",
-          "source": "authored supplemental oracle",
+          "source": "Independent distinct-query aggregates and empty counterexamples;P2 persistence",
           "normalization": "CsvDataset supplied CSV; parser/precision rules unchanged",
           "required_business_fields": [
             "_csv"
