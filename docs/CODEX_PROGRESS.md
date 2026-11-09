@@ -8,15 +8,15 @@
 
 ## Последняя приёмочная проверка
 
-Завершён P2-пакет pagespeed/field_samples,pagespeed/lab:195 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA), плюс63 целевых P1 assertions. Независимые ожидания:p75 third-of-four дляLCP/INP/CLS/TTFB/FCP,точные good иneeds-improvement границы,lab score0.9/0.5. Пустые samples,1001 измерение исмешение field/lab отклоняются атомарно. Проверены owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history.
+Завершён P2-пакет gsc/observations,gsc/native_envelope,gsc/csv_envelope:177 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA), плюс48 целевых P1 assertions. Независимые ожидания:суммы clicks/impressions,CTR5/50=.1 и5/400=.0125,weighted position5.2/7,CSV2/10=.2. Пустые observations/native даютNEEDS_DATA,header-only CSV отклоняется без записи. Проверены owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history.
 
-Результаты: [runner.json](../verification/service-p2-performance-2026-11-09/runner.json), [store.json](../verification/service-p2-performance-2026-11-09/store.json), [P1](../verification/service-p2-performance-2026-11-09/p1/protocol.json), [receipt.json](../verification/service-p2-performance-2026-11-09/receipt.json). База Git —45095e7. Изменены только тестовый manifest иновые fixtures. Код приложения идрайвер тестов неизменны;последний функциональный этап —5cee038.
+Результаты: [runner.json](../verification/service-p2-gsc-2026-11-09/runner.json), [store.json](../verification/service-p2-gsc-2026-11-09/store.json), [P1](../verification/service-p2-gsc-2026-11-09/p1/protocol.json), [receipt.json](../verification/service-p2-gsc-2026-11-09/receipt.json). База Git —6734b9f. Изменены только тестовый manifest иновые fixtures. Код приложения идрайвер неизменны;последний функциональный этап —5cee038.
 
 ## Переиспользование и ограничения
 
-Предыдущие P2-пакеты:metadata/content/geo_readiness (144 MySQL),schema/images/internal_links (144),indexability/robots_sitemap/broken_links (294),page_seo/mobile HTML/mobile observations (207). Их доказательства перечислены в `verification/service-p2-page-mobile-2026-11-09/receipt.json` иего предыдущих receipts. Теперь P2 покрывает14 из59 зарегистрированных режимов в ограниченной области сохранения;45 остаются. Проверены неизменные контрольные суммы драйвера,helper,selection ипродуктовых зависимостей;предыдущие пакеты и10 selection checks не повторялись.
+Предыдущие14 P2-режимов идоказательства связаны через `verification/service-p2-performance-2026-11-09/receipt.json`. Теперь P2 покрывает17 из59 зарегистрированных режимов в ограниченной области сохранения;42 остаются. Проверены неизменные контрольные суммы драйвера,helper,selection ипродуктовых зависимостей;предыдущие пакеты и10 selection checks не повторялись.
 
-Performance samples иlab score предоставлены тестом,а неPageSpeed/CrUX. Это не доказывает реальную скорость сайта,репрезентативность полевых данных илисоответствие всей услуги. Полная приёмка0/35 и0/349 не повышена.
+GSC данные предоставлены тестом,не получены отGoogle. Property ownership,OAuth,квоты,актуальность исемантика всех dimension combinations не доказаны. Полная приёмка0/35 и0/349 не повышена.
 
 Helper использует композицию final LargeDatasetFixture. Copilot producer flow не реализован:вместо synthetic rewrite выдаётся P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures. Большой59-mode запуск,PDF,1M import иобщая регрессия не повторялись.
 
@@ -29,4 +29,4 @@ Helper использует композицию final LargeDatasetFixture. Copi
 
 ## Следующий приоритет
 
-Только по новому поручению:один P2-пакет импортированных GSC-режимов после review регистрации,формул иинвариантов. Не подключать реальные источники иавтоматически следующий этап не начинать.
+Только по новому поручению:один P2-пакет gsc_queries/observations,gsc_queries/native_envelope,gsc_queries/csv_envelope ссобственными oracle checks. Полный остаток: docs/EXECUTION_QUEUE_RU.md. Не подключать реальные источники иавтоматически следующий этап не начинать.

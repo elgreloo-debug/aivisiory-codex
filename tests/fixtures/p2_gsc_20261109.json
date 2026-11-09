@@ -1,0 +1,136 @@
+{
+  "scope": "User-supplied GSC observations/native envelope/CSV;not Google integration",
+  "cases": {
+    "gsc/observations": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "rows": [
+          {
+            "date": "2026-10-20",
+            "query": "parts",
+            "url": "https://example.org/a",
+            "clicks": 2,
+            "impressions": 20,
+            "position": 4
+          },
+          {
+            "date": "2026-10-20",
+            "query": "parts",
+            "url": "https://example.org/b",
+            "clicks": 3,
+            "impressions": 30,
+            "position": 6
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.clicks": 5,
+        "metrics.impressions": 50,
+        "metrics.ctr": 0.1,
+        "metrics.position": 5.2
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "rows": []
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA",
+        "metrics.clicks": null
+      },
+      "independent_reason": "5/50=.1; weighted position=(20*4+30*6)/50=5.2; no rows means unknown."
+    },
+    "gsc/native_envelope": {
+      "input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "UTC",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": [
+            {
+              "keys": [
+                "parts",
+                "https://example.org/a",
+                "2026-10-20"
+              ],
+              "clicks": 2,
+              "impressions": 100,
+              "position": 4
+            },
+            {
+              "keys": [
+                "parts",
+                "https://example.org/b",
+                "2026-10-20"
+              ],
+              "clicks": 3,
+              "impressions": 300,
+              "position": 8
+            }
+          ]
+        }
+      },
+      "expected_paths": {
+        "metrics.clicks": 5,
+        "metrics.impressions": 400,
+        "metrics.position": 7,
+        "metrics.ctr": 0.0125
+      },
+      "independent_reason": "5 clicks /400 impressions=.0125; weighted position=(100*4+300*8)/400=7;empty rows are unknown.",
+      "counterexample_input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "UTC",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": []
+        }
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "gsc/csv_envelope": {
+      "input": {
+        "_csv": "date,query,url,clicks,impressions,position\n2026-10-20,parts,https://example.org/a,2,10,3\n"
+      },
+      "expected_paths": {
+        "metrics.clicks": 2,
+        "metrics.impressions": 10,
+        "metrics.position": 3,
+        "metrics.ctr": 0.2
+      },
+      "independent_reason": "2 clicks /10 impressions=.2;single-row position3;header-only input rejected.",
+      "counterexample_input": {
+        "_csv": "date,query,url,clicks,impressions,position\n"
+      },
+      "counterexample_error": "CSV_ROWS_REQUIRED"
+    }
+  }
+}
