@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "verified_evidence_pins": 23,
+  "progress_local_links": 3,
+  "current_text_files_scanned": 6,
+  "tracked_private_files": 0,
+  "scope": "Current increment:known secret patterns and integrity,not full security audit. No unchanged project tests rerun."
+}

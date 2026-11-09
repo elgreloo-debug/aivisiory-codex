@@ -8,15 +8,15 @@
 
 ## Последняя приёмочная проверка
 
-Завершён один P2-пакет:metadata/html,content/html,geo_readiness/html.10 проверок выбора этапа и144 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA). Подтверждены fixture-oracles/контрпримеры,owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history. Это ограниченная проверка сохранения, не полная приёмка трёх услуг.
+Завершён P2-пакет schema/html,images/html,internal_links/html:144 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA). Проверены независимые fixture-oracles/контрпримеры,owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history. Schema проверяет синтаксис JSON-LD,images наличие alt,internal_links наличие destination;rich-result eligibility,качество alt/anchor идоступность цели этим не доказаны.
 
-Авторитетные результаты: `verification/service-p2-html-2026-11-09-final/runner.json`, `store.json`, `receipt.json`. База Git при проверке —8f54978; точное проверенное содержимое закреплено SHA-256 в receipt. Последний этап изменения кода приложения —5cee038. Продуктовый код в этом P2-пакете не менялся.
+Результаты: [runner.json](../verification/service-p2-markup-2026-11-09/runner.json), [store.json](../verification/service-p2-markup-2026-11-09/store.json), [receipt.json](../verification/service-p2-markup-2026-11-09/receipt.json). База Git —0ae3471. Сценарий,helper иLargeDatasetFixture не менялись:их SHA-256 совпадают с предыдущим подтверждённым пакетом,10 selection checks не повторялись. Код приложения не менялся;последний функциональный этап —5cee038.
 
-## Исправления тестового сценария
+## Переиспользование и ограничения
 
-P2 helper больше не наследует final LargeDatasetFixture:используется композиция. Первый запуск завершился ошибкой загрузки до создания fixtures; FAIL сохранён отдельно. По умолчанию выбираются3 режима; неизвестные,пустые,повторные ислишком большие списки отклоняются до БД,зафиксирована проверка полного выполнения выбранных режимов. Запись в sealed/symlink каталоги запрещена.
+Ранее P2-пакет metadata/html,content/html,geo_readiness/html:10 selection+144 MySQL PASS, `verification/service-p2-html-2026-11-09-final/receipt.json`. Теперь P2 покрывает6 из59 зарегистрированных режимов в ограниченной области сохранения;53 остаются для следующих пакетов. Это не полная приёмка услуг:0/35 и0/349 не повышены.
 
-Synthetic rewrite сохранённого Copilot-baseline удалён. Неподтверждённая ветвь завершается P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures; producer flow для неё нужно реализовать отдельно. Остальные56 зарегистрированных режимов этим P2-сценарием не приняты. Большой59-mode запуск не повторялся; PDF,1M import,общая регрессия не запускались.
+Helper использует композицию final LargeDatasetFixture,отклоняет неизвестный/пустой/повторный/слишком большой выбор иsealed/symlink outputs. Copilot producer flow не реализован:вместо synthetic rewrite выдаётся P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures. Большой59-mode запуск,PDF,1M import иобщая регрессия не повторялись.
 
 ## Оставшиеся проблемы и ограничения
 
@@ -27,4 +27,4 @@ Synthetic rewrite сохранённого Copilot-baseline удалён. Неп
 
 ## Следующий приоритет
 
-Только по новому поручению:один P2-пакет schema/html,images/html,internal_links/html с новым каталогом результатов. Сначалаreview соответствующих fixtures,затем синтаксис ицелевая MySQL-проверка. Автоматически следующий этап не начинать.
+Только по новому поручению:один P2-пакет indexability/html,robots_sitemap/html,broken_links/html с новым каталогом результатов. Сначалаreview соответствующих fixtures иих source-ограничений,затем целевая MySQL-проверка. Не подключать реальные источники иавтоматически следующий этап не начинать.

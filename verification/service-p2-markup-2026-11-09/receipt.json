@@ -1,0 +1,74 @@
+{
+  "status": "PASS_BOUNDED_P2_PACKAGE",
+  "base_commit": "0ae34715b64b7488db713be8ef5690eff7101aea",
+  "selected_modes": [
+    "schema/html",
+    "images/html",
+    "internal_links/html"
+  ],
+  "mysql_assertions": 144,
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "authoritative_results": [
+    "runner.json",
+    "store.json"
+  ],
+  "scope": "Current saved-result oracles/counterexamples,owner/project/tenant/revocation,replay,immutable history. JSON-LD syntax,alt presence andlink destination only;not full semantic/source/UI/PDF service acceptance.",
+  "reuse": {
+    "receipt": "verification/service-p2-html-2026-11-09-final/receipt.json",
+    "unchanged_sha256_verified_files": [
+      "tests/service_p2_store_20261109.php",
+      "tests/service_p2_selection_20261109.php",
+      "tests/support/P2ServiceFixture_20261109.php",
+      "tests/support/LargeDatasetFixture.php"
+    ],
+    "selection_checks_reused": 10,
+    "reason": "Product and harness unchanged from0ae3471;new registered fixture selections only."
+  },
+  "cumulative_p2_registered_modes": 6,
+  "registered_modes_total": 59,
+  "not_run": [
+    "remaining53 modes",
+    "previous HTML package",
+    "selection suite",
+    "PDF",
+    "million-row import",
+    "full regression",
+    "real providers"
+  ],
+  "cleanup": "Own disposable fixtures removed via successful per-mode and foreign-scope cleanup;working data untouched.",
+  "full_acceptance": {
+    "services": 0,
+    "total_services": 35,
+    "factors": 0,
+    "total_factors": 349
+  },
+  "sha256": {
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "config/service_input_modes_20261106.json": "342041dfda98d5ca2410dd1d7163b44758681c5cdcb1e88ef15447fea6018ef7",
+    "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
+    "docs/CODEX_PROGRESS.md": "25713b1392b36b895d7e8f38db0ebdd3eabc3025931df197bbd440188204b701",
+    "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
+    "src/Audit/HtmlAudit.php": "103c49c6fbb6f0452836e622db92dab2a470138e0063c8ee4fb3cb90c8f38723",
+    "src/Audit/SchemaAudit.php": "2bb2c66227d24d1333ba43cfd7ed7e17141e61a682e1c8cd026fef7bef0cd149",
+    "src/Seo/HtmlSignals.php": "546988dcb66b7d90d3e223835b4c0b1e6e4957ae460b94834a3e1cff005a9883",
+    "src/Seo/MarkupFactorEvidence.php": "07b18a236f4cdbb99c4bfdd5fef67d03fe0d9c46c86ad25c94044973624c323d",
+    "src/ServiceWorkbench/Executor.php": "7873b594dc39a8d798a0ffbff9c10f84e19c3b5e6d3654f1ca51902f29a2ecc9",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "d97e1a5e00ea61f383d06dc32f5f1afd2305fccfc79cb1094b528c25014c75e3",
+    "src/ServiceWorkbench/Store.php": "9646913b1c7319921432baf5436c291ba39fdf03008f78caea432d4ceb272894",
+    "src/Services/LocalPageBundle.php": "2ee5bd9025f57e6e6a6beb16fac1a4c79be0aa98398e1a5d7fb53a11ec2846b6",
+    "tests/fixtures/semantic_acceptance_20261103/services.json": "676be16e7e825b4ee0dfa4ba2dc007ca797af393a878fea828f3a3afcfd1f193",
+    "tests/service_p2_selection_20261109.php": "837ada48db28631e76c9584e637f943ea341566f3b7aa1631408b894820f5e58",
+    "tests/service_p2_store_20261109.php": "06edd1e20a68f9427b39b4746a7f241a674a834ea44f3e6ea27d56aba784f8ed",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "tests/support/P2ServiceFixture_20261109.php": "1aa4fc9fd60db4da258b94b7c95a304305a9d7ab4bbb423e2cf7592618d5c8f9",
+    "verification/service-p2-html-2026-11-09-final/receipt.json": "ca5ce82425ddd32d10f88b1f5b222c40b9ef37bf65e2b5c799248fe193bb87f4",
+    "verification/service-p2-markup-2026-11-09/runner-logs/0-service_p2_store_20261109.log": "aa11d84f50dd67907aef0ce71bee557ce5981e92b856f2b3a961d9bc770d46ac",
+    "verification/service-p2-markup-2026-11-09/runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/service-p2-markup-2026-11-09/runner.json": "7bbc7388290c0b866cda695116a1644f16517499f084f3c24bc61ae81280292e",
+    "verification/service-p2-markup-2026-11-09/store.json": "121269e683a83b1213ff93671c0a838a8d4ade64da649ba9df43e69a2610fd00"
+  }
+}
