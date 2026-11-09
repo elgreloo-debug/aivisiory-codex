@@ -161,6 +161,21 @@
       "path": "docs/QUEUE_LIFECYCLE_2026_11_09_RU.md",
       "status": "CURRENT",
       "role": "Account active-work/race fixes, read-only retention coverage and bounded queue fault/sustained proofs"
+    },
+    {
+      "path": "docs/CODEX_MASTER_INSTRUCTIONS.md",
+      "status": "CURRENT",
+      "role": "Owner master instructions, preserved full text"
+    },
+    {
+      "path": "docs/CODEX_PROGRESS.md",
+      "status": "CURRENT",
+      "role": "Compact current state, tested commit, pending unverified work and next priority"
+    },
+    {
+      "path": "docs/CODEX_CONTEXT_HISTORY.md",
+      "status": "HISTORICAL",
+      "role": "Prior AGENTS continuation records and module-specific technical constraints"
     }
   ]
 }
