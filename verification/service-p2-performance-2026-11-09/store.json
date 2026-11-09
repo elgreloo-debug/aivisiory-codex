@@ -1,0 +1,36 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 195,
+    "selected_modes": [
+        "pagespeed\/field_samples",
+        "pagespeed\/lab"
+    ],
+    "modes": {
+        "pagespeed\/field_samples": {
+            "status": "PASS",
+            "parent": "pagespeed",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 132,
+            "oracle": "tests\/fixtures\/p2_performance_20261109.json#cases.pagespeed\/field_samples",
+            "saved_context_fixture_only": false
+        },
+        "pagespeed\/lab": {
+            "status": "PASS",
+            "parent": "pagespeed",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 63,
+            "oracle": "tests\/fixtures\/p2_performance_20261109.json#cases.pagespeed\/lab",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

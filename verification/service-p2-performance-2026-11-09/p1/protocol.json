@@ -1,0 +1,25 @@
+{
+    "status": "PASS",
+    "assertions": 63,
+    "canonical_services": 35,
+    "covered_modes": 2,
+    "modes": {
+        "pagespeed\/field_samples": {
+            "service_id": "pagespeed",
+            "executor_service": "pagespeed",
+            "mode": "field_samples",
+            "fixture": "tests\/fixtures\/p2_performance_20261109.json#cases.pagespeed\/field_samples",
+            "status": "PASS"
+        },
+        "pagespeed\/lab": {
+            "service_id": "pagespeed",
+            "executor_service": "pagespeed",
+            "mode": "lab",
+            "fixture": "tests\/fixtures\/p2_performance_20261109.json#cases.pagespeed\/lab",
+            "status": "PASS"
+        }
+    },
+    "failures": [],
+    "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical\/quality predicate or full service acceptance.",
+    "fully_accepted_services": 0
+}

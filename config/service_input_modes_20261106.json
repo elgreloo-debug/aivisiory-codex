@@ -605,9 +605,9 @@
       "modes": [
         {
           "id": "field_samples",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
-          "case": "pagespeed",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "fixture": "tests/fixtures/p2_performance_20261109.json",
+          "case": "pagespeed/field_samples",
+          "source": "Independent p75 and score boundaries;P2 persistence/atomic rejection",
           "required_business_fields": [
             "observed_at",
             "kind",
@@ -621,9 +621,9 @@
         },
         {
           "id": "lab",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_performance_20261109.json",
           "case": "pagespeed/lab",
-          "source": "authored supplemental oracle",
+          "source": "Independent p75 and score boundaries;P2 persistence/atomic rejection",
           "required_business_fields": [
             "observed_at",
             "kind=lab",
