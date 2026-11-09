@@ -26,6 +26,23 @@ async function click(id){await evaluate(`document.getElementById(${JSON.stringif
   await send('Page.navigate',{url:base+`/analysis-workspace?project_id=${ids.projects[0]}&lang=${lang}`});await until(()=>evaluate("!!document.getElementById('service-select')&&document.readyState==='complete'"));
 
 
+
+  if(process.env.HTML_POLICY_ONLY==='1'){
+   await evaluate(`{for(const d of document.querySelectorAll('details'))d.open=true;window.__last=null;const original=window.fetch;window.fetch=async(...a)=>{const r=await original(...a);if(a[1]?.method==='POST'&&String(a[0]).includes('local-reports'))window.__last={status:r.status,body:await r.clone().json()};return r;};}`);
+   const errors=await evaluate("JSON.parse(document.getElementById('workspace-config').textContent).service_errors");
+   for(const service of ['metadata','content']){
+    await evaluate(`{const s=document.getElementById('service-select');s.value=${JSON.stringify(service)};s.dispatchEvent(new Event('change'));}`);
+    const html='<html><head><title>Atlas</title></head><body><h1>Atlas</h1></body></html>';
+    const cases=[{data:{html,unexpected:1},code:'INVALID_HTML_INPUT',key:'invalid_html_input',field:'service-data'},{data:{html,http_evidence:{headers:null}},code:'INVALID_HTML_INPUT',key:'invalid_html_input',field:'service-data'},{data:{html,url:'https://example.org/other'},code:'INVALID_HTML_INPUT',key:'invalid_html_input',field:'service-data'},{data:{html:'<i>x</i>'.repeat(5001)},code:'HTML_COMPLEXITY_LIMIT',key:'html_complexity',field:'service-html'}];
+    for(const c of cases){
+     await evaluate(`{const data=${JSON.stringify(c.data)};document.getElementById('service-data').value=JSON.stringify(data);document.getElementById('service-data').dispatchEvent(new Event('input'));document.getElementById('service-html').value=data.html;window.__last=null;document.getElementById('service-run').click();}`);
+     await until(()=>evaluate("window.__last!==null&&!document.getElementById('service-run').disabled"));const r=await evaluate('window.__last');check(service+' safe policy code '+c.code+' '+lang,r.status===422&&r.body.error===c.code&&Object.keys(r.body).length===1);
+     const state=await evaluate("({message:document.getElementById('service-message').textContent,role:document.getElementById('service-message').getAttribute('role'),focus:document.activeElement.id,invalid:document.activeElement.getAttribute('aria-invalid'),described:document.activeElement.getAttribute('aria-describedby')})");check(service+' localized policy '+lang,state.message===errors[c.key]);check(service+' accessible policy '+lang,state.role==='alert'&&state.focus===c.field&&state.invalid==='true'&&state.described?.split(' ').includes('service-message'));
+    }
+    await evaluate(`{const data={html:${JSON.stringify(html)}};document.getElementById('service-data').value=JSON.stringify(data);document.getElementById('service-data').dispatchEvent(new Event('input'));document.getElementById('service-html').value=data.html;window.__last=null;document.getElementById('service-run').click();}`);await until(()=>evaluate("window.__last!==null&&!document.getElementById('service-run').disabled"));const r=await evaluate('window.__last');check(service+' corrected policy accepted '+lang,r.status===201&&r.body.saved.result.detail.input_contract_version==='html-input-20261106-v2');
+   }
+   continue;
+  }
   if(process.env.HTML_STATES_PROBES_ONLY==='1'){
    const probes=await evaluate(`(async()=>{const c=JSON.parse(document.getElementById('workspace-config').textContent);const results=[];for(const [name,service,data] of [['hidden-error','metadata',{password:'fixture-only'}],['unknown-service','fixture_unknown',{}],['input-size','metadata',{html:'x'.repeat(1048600)}]]){const r=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf:c.csrf,project_id:c.project,report_kind:'service',service,data,lang:c.lang,url_id:${ids.url_id},request_key:crypto.randomUUID().replaceAll('-','')})});const b=await r.json();results.push({name,status:r.status,error:b.error,keys:Object.keys(b)});}return results;})()`);
    for(const p of probes){check('API error status '+p.name+' '+lang,p.status===422);check('API safe error '+p.name+' '+lang,p.error===(p.name==='input-size'?'INPUT_TOO_LARGE':'INVALID_REQUEST'));check('API no detail leak '+p.name+' '+lang,p.keys.length===1&&p.keys[0]==='error');}continue;

@@ -1,0 +1,319 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code HTML_COMPLEXITY_LIMIT en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata corrected policy accepted en",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT en",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT en",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT en",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code HTML_COMPLEXITY_LIMIT en",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy en",
+      "status": "PASS"
+    },
+    {
+      "name": "content corrected policy accepted en",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code HTML_COMPLEXITY_LIMIT ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata corrected policy accepted ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code HTML_COMPLEXITY_LIMIT ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy ru",
+      "status": "PASS"
+    },
+    {
+      "name": "content corrected policy accepted ru",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code INVALID_HTML_INPUT uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata safe policy code HTML_COMPLEXITY_LIMIT uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata localized policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata accessible policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata corrected policy accepted uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code INVALID_HTML_INPUT uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content safe policy code HTML_COMPLEXITY_LIMIT uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content localized policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content accessible policy uk",
+      "status": "PASS"
+    },
+    {
+      "name": "content corrected policy accepted uk",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 14.893,
+  "own_fixtures_cleaned": true
+}

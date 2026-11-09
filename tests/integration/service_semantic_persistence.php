@@ -26,7 +26,7 @@ try{
   $key=bin2hex(random_bytes(16));$saved=Store::save($db,$t,$u,$p,$id,$data,$key,'en',$urlId);$rid=$saved['report_id'];$r=Store::get($db,$t,$u,$p,$rid);
   persistenceAssert($r['result']['service']===$id&&$r['result']['project_id']===$p,$id.' actual persistence');
   $replay=Store::save($db,$t,$u,$p,$id,$data,$key,'en',$urlId);persistenceAssert($replay['report_id']===$rid&&$replay['replayed'],$id.' replay same row');
-  persistenceDenied(fn()=>Store::save($db,$t,$u,$p,$id,$data+['acceptance_variant'=>1],$key,'en',$urlId),'IDEMPOTENCY_CONFLICT');
+  persistenceDenied(fn()=>Store::save($db,$t,$u,$p,$id,(in_array($id,['metadata','content'],true)?array_replace($data,['html'=>$data['html'].' ']):$data+['acceptance_variant'=>1]),$key,'en',$urlId),'IDEMPOTENCY_CONFLICT');
   persistenceDenied(fn()=>Store::get($db,$t,$otherUser,$p,$rid),'LOCAL_REPORT_NOT_FOUND');
   persistenceDenied(fn()=>Store::get($db,$t,$u,$sameTenantProject,$rid),'LOCAL_REPORT_NOT_FOUND');
   persistenceDenied(fn()=>Store::get($db,$otherTenant,$otherUser,$foreignProject,$rid),'LOCAL_REPORT_NOT_FOUND');

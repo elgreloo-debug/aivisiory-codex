@@ -1,0 +1,62 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/html_input_policy_20261106.php",
+      "status": "PASS",
+      "log": "verification/html-hardening-2026-11-06/unit-logs/0-html_input_policy_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 44 strict HTML-envelope assertions\n",
+      "seconds": 0.057
+    },
+    {
+      "file": "tests/pdf_pagination_20261106.php",
+      "status": "PASS",
+      "log": "verification/html-hardening-2026-11-06/unit-logs/1-pdf_pagination_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 766 pagination assertions\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/tagged_pdf_structure.php",
+      "status": "PASS",
+      "log": "verification/html-hardening-2026-11-06/unit-logs/2-tagged_pdf_structure.log",
+      "exit_code": 0,
+      "output": "PASS 40 tagged PDF structural smoke checks\n",
+      "seconds": 0.299
+    },
+    {
+      "file": "tests/pdf_unicode_20261105.php",
+      "status": "PASS",
+      "log": "verification/html-hardening-2026-11-06/unit-logs/3-pdf_unicode_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 31 Unicode font/render assertions\n",
+      "seconds": 1.784
+    },
+    {
+      "file": "tests/content_local_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/html-hardening-2026-11-06/unit-logs/4-content_local_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 904 content oracle/UI/PDF/error-localization assertions across 9 cases\n",
+      "seconds": 1.422
+    },
+    {
+      "file": "tests/metadata_canonical_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/html-hardening-2026-11-06/unit-logs/5-metadata_canonical_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 915 canonical oracle/UI/PDF assertions across 21 cases and four locale codes\n",
+      "seconds": 3.227
+    }
+  ],
+  "assertions_enabled": true
+}

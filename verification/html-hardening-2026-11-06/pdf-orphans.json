@@ -1,0 +1,475 @@
+{
+  "status": "PASS",
+  "scope": "Independent Poppler page text:diagnostic headers retain at least two following nonempty lines on the same page; not full reading-order/human accessibility acceptance",
+  "files": 117,
+  "results": [
+    {
+      "file": "action_plan-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "action_plan-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "action_plan-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "ai_mentions-en.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "ai_mentions-ru.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "ai_mentions-uk.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "ai_page_analysis-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "ai_page_analysis-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "ai_page_analysis-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "backlinks-en.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "backlinks-ru.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "backlinks-uk.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "broken_links-en.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "broken_links-ru.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "broken_links-uk.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "cannibalization-en.pdf",
+      "check_headers": 12
+    },
+    {
+      "file": "cannibalization-ru.pdf",
+      "check_headers": 12
+    },
+    {
+      "file": "cannibalization-uk.pdf",
+      "check_headers": 12
+    },
+    {
+      "file": "competitor_analysis-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "competitor_analysis-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "competitor_analysis-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "content-en.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "content-ru.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "content-uk.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "content_gaps-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "content_gaps-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "content_gaps-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "conversion_opportunities-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "conversion_opportunities-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "conversion_opportunities-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "ctr_opportunities-en.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "ctr_opportunities-ru.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "ctr_opportunities-uk.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "decline_detection-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "decline_detection-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "decline_detection-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "fix_verification-en.pdf",
+      "check_headers": 43
+    },
+    {
+      "file": "fix_verification-ru.pdf",
+      "check_headers": 43
+    },
+    {
+      "file": "fix_verification-uk.pdf",
+      "check_headers": 43
+    },
+    {
+      "file": "ga4-en.pdf",
+      "check_headers": 5
+    },
+    {
+      "file": "ga4-ru.pdf",
+      "check_headers": 5
+    },
+    {
+      "file": "ga4-uk.pdf",
+      "check_headers": 5
+    },
+    {
+      "file": "geo_readiness-en.pdf",
+      "check_headers": 6
+    },
+    {
+      "file": "geo_readiness-ru.pdf",
+      "check_headers": 6
+    },
+    {
+      "file": "geo_readiness-uk.pdf",
+      "check_headers": 6
+    },
+    {
+      "file": "growth_opportunities-en.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "growth_opportunities-ru.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "growth_opportunities-uk.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "gsc-en.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "gsc-ru.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "gsc-uk.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "gsc_queries-en.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "gsc_queries-ru.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "gsc_queries-uk.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "history-en.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "history-ru.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "history-uk.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "images-en.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "images-ru.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "images-uk.pdf",
+      "check_headers": 3
+    },
+    {
+      "file": "indexability-en.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "indexability-ru.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "indexability-uk.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "internal_links-en.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "internal_links-ru.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "internal_links-uk.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "keyword_recommendations-en.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "keyword_recommendations-ru.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "keyword_recommendations-uk.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "keyword_research-en.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "keyword_research-ru.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "keyword_research-uk.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "metadata-en.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "metadata-ru.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "metadata-uk.pdf",
+      "check_headers": 8
+    },
+    {
+      "file": "mobile-en.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "mobile-ru.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "mobile-uk.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "monitoring-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "monitoring-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "monitoring-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "page_seo-en.pdf",
+      "check_headers": 66
+    },
+    {
+      "file": "page_seo-ru.pdf",
+      "check_headers": 66
+    },
+    {
+      "file": "page_seo-uk.pdf",
+      "check_headers": 66
+    },
+    {
+      "file": "pagespeed-en.pdf",
+      "check_headers": 7
+    },
+    {
+      "file": "pagespeed-ru.pdf",
+      "check_headers": 7
+    },
+    {
+      "file": "pagespeed-uk.pdf",
+      "check_headers": 7
+    },
+    {
+      "file": "post_fix_impact-en.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "post_fix_impact-ru.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "post_fix_impact-uk.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "rank_tracking-en.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "rank_tracking-ru.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "rank_tracking-uk.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "ranking_opportunities-en.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "ranking_opportunities-ru.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "ranking_opportunities-uk.pdf",
+      "check_headers": 2
+    },
+    {
+      "file": "reports-en.pdf",
+      "check_headers": 66
+    },
+    {
+      "file": "reports-ru.pdf",
+      "check_headers": 66
+    },
+    {
+      "file": "reports-uk.pdf",
+      "check_headers": 66
+    },
+    {
+      "file": "revenue_attribution-en.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "revenue_attribution-ru.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "revenue_attribution-uk.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "robots_sitemap-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "robots_sitemap-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "robots_sitemap-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "schema-en.pdf",
+      "check_headers": 49
+    },
+    {
+      "file": "schema-ru.pdf",
+      "check_headers": 49
+    },
+    {
+      "file": "schema-uk.pdf",
+      "check_headers": 49
+    },
+    {
+      "file": "search_intent-en.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "search_intent-ru.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "search_intent-uk.pdf",
+      "check_headers": 1
+    },
+    {
+      "file": "seo_copilot-en.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "seo_copilot-ru.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "seo_copilot-uk.pdf",
+      "check_headers": 0
+    },
+    {
+      "file": "technical_seo-en.pdf",
+      "check_headers": 9
+    },
+    {
+      "file": "technical_seo-ru.pdf",
+      "check_headers": 9
+    },
+    {
+      "file": "technical_seo-uk.pdf",
+      "check_headers": 9
+    }
+  ]
+}

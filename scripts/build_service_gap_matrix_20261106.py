@@ -43,6 +43,7 @@ def build():
   'verification/p0-services-2026-11-06/receipt.json':['fix_verification','technical_seo','keyword_recommendations'],
   'verification/metadata-local-2026-11-06/receipt.json':['metadata'],
   'verification/html-local-states-2026-11-06/receipt.json':['metadata','content'],
+  'verification/html-hardening-2026-11-06/receipt.json':['metadata','content'],
   'verification/p1-services-2026-11-06/receipt.json':sorted(ids)}.items():receipt_refs.setdefault(path,set()).update(services)
  reviews={id:read(item['local_review_ref']) for id,item in plan['services'].items() if item.get('local_review_ref')}
  for id,review in reviews.items():

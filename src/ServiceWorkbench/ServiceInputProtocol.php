@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
-require_once __DIR__.'/NativeImport.php';require_once __DIR__.'/ServiceBranchContracts.php';
+require_once __DIR__.'/HtmlServiceInput.php';require_once __DIR__.'/NativeImport.php';require_once __DIR__.'/ServiceBranchContracts.php';
 /** Common validation precedes source normalization and branch discrimination. Algorithms unchanged. */
 final class ServiceInputProtocol {
  public const VERSION='service-input-protocol-20261106-p1';
@@ -14,7 +14,7 @@ final class ServiceInputProtocol {
   self::basic($data);
   if(in_array($data['provider']??null,['google_gsc','google_ga4'],true)&&array_diff(array_keys($data),['provider','period','request_context','response','_input_origin']))throw new \InvalidArgumentException('SOURCE_ENVELOPE_CONFLICT');
   if(array_key_exists('_csv',$data)&&array_diff(array_keys($data),['_csv','_csv_context','_input_origin']))throw new \InvalidArgumentException('SOURCE_ENVELOPE_CONFLICT');
-  $normalized=NativeImport::normalize($service,$data);if($normalized!==$data)self::basic($normalized);ServiceBranchContracts::validate($service,$normalized);self::modes($service,$normalized);return $normalized;
+  $normalized=NativeImport::normalize($service,$data);if($normalized!==$data)self::basic($normalized);ServiceBranchContracts::validate($service,$normalized);self::modes($service,$normalized);if(in_array($service,['metadata','content'],true))HtmlServiceInput::validate($normalized);return $normalized;
  }
  private static function modes(string $service,array $data):void {
   if($service==='monitoring'&&array_key_exists('schedule',$data)&&array_intersect(array_keys($data),['readings','observed_at']))throw new \InvalidArgumentException('MONITORING_BRANCH_CONFLICT');

@@ -17,14 +17,14 @@
     "metadata": {
       "family": "html",
       "runtime_branches_reviewed": "HTML: title/description + canonical conflict/target syntax;6 diagnostics+B01/B02",
-      "next_local_action": "Закрыты локальные ошибки/empty/offline/retry Chromium. Остаток: unknown/null policy, worst-case limits, concurrency, Firefox/Safari, human screen-reader/PDF-UA.",
+      "next_local_action": "HTML-envelope v2, лимиты и конкурентные запросы проверены;orphan PDF исправлен. Остаток:длительная нагрузка/SLA, Firefox/Safari, human screen-reader/PDF-UA и реальная source/snapshot приёмка.",
       "external_validation": "Реальный HTML/рендеринг, если приёмка включает живую страницу.",
       "local_review_ref": "config/metadata_local_review_20261106.json"
     },
     "content": {
       "family": "html",
       "runtime_branches_reviewed": "HTML: структура и описательные content-сигналы",
-      "next_local_action": "9 независимых markup fixtures,900 oracle/UI/PDF и708 MySQL/ACL checks PASS; состояния Chromium EN/RU/UA проверены. Дальше полный контракт content quality и оставшиеся limits/browser/human-PDF gates; не считать markup смысловой оценкой.",
+      "next_local_action": "Markup oracle/хранение и общий HTML-envelope v2/гонки/PDF исправлены. Остаток:смысловая приёмка контента, нагрузка/SLA, дополнительные браузеры и human accessibility.",
       "external_validation": "Независимая смысловая оценка качества; внешняя модель только при заявленной функции."
     },
     "geo_readiness": {

@@ -1,8 +1,8 @@
 # Единая матрица приёмочных пробелов
 
-Текущий снимок: [35 сервисов — матрица и порядок работ](../verification/service-gap-matrix-html-review-2026-11-06/matrix.md). Машинные детали: [matrix.json](../verification/service-gap-matrix-html-review-2026-11-06/matrix.json); [35 строк CSV](../verification/service-gap-matrix-html-review-2026-11-06/services-35.csv); [350 критериев CSV](../verification/service-gap-matrix-html-review-2026-11-06/criteria-350.csv).
+Текущий снимок: [35 сервисов — матрица и порядок работ](../verification/service-gap-matrix-html-hardening-2026-11-09/matrix.md). Машинные детали: [matrix.json](../verification/service-gap-matrix-html-hardening-2026-11-09/matrix.json); [35 строк CSV](../verification/service-gap-matrix-html-hardening-2026-11-09/services-35.csv); [350 критериев CSV](../verification/service-gap-matrix-html-hardening-2026-11-09/criteria-350.csv).
 
-Metadata: дополнено содержательное ревью десяти критериев и доказательства локальных состояний; четыре VERIFIED_LOCAL_SCOPE не являются полным закрытием. [Объём, результаты и остаток](HTML_LOCAL_REVIEW_2026_11_06_RU.md).
+Metadata: дополнено содержательное ревью десяти критериев и доказательства локальных состояний; шесть VERIFIED_LOCAL_SCOPE не являются полным закрытием. [Новые проверки, результаты и остаток](HTML_HARDENING_2026_11_09_RU.md).
 
 Реестр r20 содержит 350 открытых полных локальных критериев (35×10); это не число подтверждённых ошибок. Ограниченные проверки существуют, но не закрывают всю приёмку. Матрица сохраняет bounded evidence, отдельно показывает несовпадения source hashes, внешние зависимости и следующий конкретный локальный шаг каждого сервиса. Отсутствие API не мешает локальным задачам; Safari, screen-reader и полная PDF-UA оценка могут требовать дополнительного окружения и ручной работы.
 

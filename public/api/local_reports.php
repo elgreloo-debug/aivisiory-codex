@@ -55,6 +55,6 @@ try {
  }else{
   $page=filter_var($request['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100000]]);$q=$request['q']??'';$state=$request['state']??'all';$sort=$request['sort']??'newest';if(!$page||!is_string($q)||!is_string($state)||!is_string($sort))throw new InvalidArgumentException('INVALID_FILTER');echo json_encode(LocalReportStore::page($db,$tenant,$user,$project,'reports',$page,$q,$state,$sort),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
  }
-}catch(InvalidArgumentException|JsonException $e){http_response_code($e->getMessage()==='UNSUPPORTED_CONTENT_TYPE'?415:422);echo json_encode(['error'=>in_array($e->getMessage(),['INVALID_HTML','INPUT_TOO_LARGE'],true)?$e->getMessage():'INVALID_REQUEST']);}
+}catch(InvalidArgumentException|JsonException $e){http_response_code($e->getMessage()==='UNSUPPORTED_CONTENT_TYPE'?415:422);echo json_encode(['error'=>in_array($e->getMessage(),['INVALID_HTML','INVALID_HTML_INPUT','HTML_COMPLEXITY_LIMIT','INPUT_TOO_LARGE'],true)?$e->getMessage():'INVALID_REQUEST']);}
 catch(DomainException $e){http_response_code(409);echo '{"error":"IDEMPOTENCY_CONFLICT"}';}
 catch(Throwable $e){$code=match($e->getMessage()){'LOCAL_REPORT_NOT_FOUND'=>404,'LOCAL_ANALYSIS_RATE_LIMIT'=>429,default=>Security::errorCode($e)};if($code===429)header('Retry-After: 600');http_response_code($code===500?503:$code);echo json_encode(['error'=>match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',429=>'RATE_LIMIT',default=>'SERVICE_UNAVAILABLE'}]);}

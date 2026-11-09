@@ -151,6 +151,11 @@
       "path": "docs/HTML_LOCAL_REVIEW_2026_11_06_RU.md",
       "status": "CURRENT",
       "role": "Metadata gate-by-gate reconciliation, accessible HTML error/retry states and content markup acceptance scope"
+    },
+    {
+      "path": "docs/HTML_HARDENING_2026_11_09_RU.md",
+      "status": "CURRENT",
+      "role": "Strict metadata/content input, bounded resource and real HTTP concurrency proofs, shared PDF pagination acceptance scope"
     }
   ]
 }

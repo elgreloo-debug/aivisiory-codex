@@ -1,0 +1,709 @@
+{
+  "scope": "Poppler word bounding boxes for every exported page; contact sheets/previews for selected input mode; not complete visual/PDF-UA certification",
+  "pdfs": 117,
+  "pages": 323,
+  "results": [
+    {
+      "file": "action_plan-en.pdf",
+      "pages": 1,
+      "words": 199,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "action_plan-ru.pdf",
+      "pages": 2,
+      "words": 202,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "action_plan-uk.pdf",
+      "pages": 2,
+      "words": 201,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ai_mentions-en.pdf",
+      "pages": 2,
+      "words": 263,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ai_mentions-ru.pdf",
+      "pages": 2,
+      "words": 272,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ai_mentions-uk.pdf",
+      "pages": 2,
+      "words": 270,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ai_page_analysis-en.pdf",
+      "pages": 1,
+      "words": 207,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ai_page_analysis-ru.pdf",
+      "pages": 2,
+      "words": 210,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ai_page_analysis-uk.pdf",
+      "pages": 2,
+      "words": 208,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "backlinks-en.pdf",
+      "pages": 2,
+      "words": 341,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "backlinks-ru.pdf",
+      "pages": 2,
+      "words": 367,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "backlinks-uk.pdf",
+      "pages": 2,
+      "words": 367,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "broken_links-en.pdf",
+      "pages": 2,
+      "words": 346,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "broken_links-ru.pdf",
+      "pages": 2,
+      "words": 339,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "broken_links-uk.pdf",
+      "pages": 2,
+      "words": 336,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "cannibalization-en.pdf",
+      "pages": 5,
+      "words": 1225,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "cannibalization-ru.pdf",
+      "pages": 6,
+      "words": 1244,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "cannibalization-uk.pdf",
+      "pages": 5,
+      "words": 1237,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "competitor_analysis-en.pdf",
+      "pages": 2,
+      "words": 231,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "competitor_analysis-ru.pdf",
+      "pages": 2,
+      "words": 235,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "competitor_analysis-uk.pdf",
+      "pages": 2,
+      "words": 233,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "content-en.pdf",
+      "pages": 2,
+      "words": 485,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "content-ru.pdf",
+      "pages": 2,
+      "words": 475,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "content-uk.pdf",
+      "pages": 2,
+      "words": 474,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "content_gaps-en.pdf",
+      "pages": 2,
+      "words": 231,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "content_gaps-ru.pdf",
+      "pages": 2,
+      "words": 235,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "content_gaps-uk.pdf",
+      "pages": 2,
+      "words": 233,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "conversion_opportunities-en.pdf",
+      "pages": 2,
+      "words": 249,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "conversion_opportunities-ru.pdf",
+      "pages": 2,
+      "words": 251,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "conversion_opportunities-uk.pdf",
+      "pages": 2,
+      "words": 248,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-en.pdf",
+      "pages": 2,
+      "words": 329,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-ru.pdf",
+      "pages": 2,
+      "words": 325,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ctr_opportunities-uk.pdf",
+      "pages": 2,
+      "words": 323,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "decline_detection-en.pdf",
+      "pages": 2,
+      "words": 211,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "decline_detection-ru.pdf",
+      "pages": 2,
+      "words": 211,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "decline_detection-uk.pdf",
+      "pages": 2,
+      "words": 209,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "fix_verification-en.pdf",
+      "pages": 7,
+      "words": 1597,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "fix_verification-ru.pdf",
+      "pages": 7,
+      "words": 1569,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "fix_verification-uk.pdf",
+      "pages": 7,
+      "words": 1568,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ga4-en.pdf",
+      "pages": 2,
+      "words": 490,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ga4-ru.pdf",
+      "pages": 3,
+      "words": 529,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ga4-uk.pdf",
+      "pages": 2,
+      "words": 517,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "geo_readiness-en.pdf",
+      "pages": 2,
+      "words": 298,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "geo_readiness-ru.pdf",
+      "pages": 2,
+      "words": 301,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "geo_readiness-uk.pdf",
+      "pages": 2,
+      "words": 299,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "growth_opportunities-en.pdf",
+      "pages": 1,
+      "words": 100,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "growth_opportunities-ru.pdf",
+      "pages": 1,
+      "words": 106,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "growth_opportunities-uk.pdf",
+      "pages": 1,
+      "words": 104,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "gsc-en.pdf",
+      "pages": 3,
+      "words": 613,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "gsc-ru.pdf",
+      "pages": 3,
+      "words": 635,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "gsc-uk.pdf",
+      "pages": 3,
+      "words": 633,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "gsc_queries-en.pdf",
+      "pages": 3,
+      "words": 614,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "gsc_queries-ru.pdf",
+      "pages": 3,
+      "words": 635,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "gsc_queries-uk.pdf",
+      "pages": 3,
+      "words": 634,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "history-en.pdf",
+      "pages": 1,
+      "words": 75,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "history-ru.pdf",
+      "pages": 1,
+      "words": 80,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "history-uk.pdf",
+      "pages": 1,
+      "words": 79,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "images-en.pdf",
+      "pages": 2,
+      "words": 329,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "images-ru.pdf",
+      "pages": 2,
+      "words": 316,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "images-uk.pdf",
+      "pages": 2,
+      "words": 315,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "indexability-en.pdf",
+      "pages": 1,
+      "words": 119,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "indexability-ru.pdf",
+      "pages": 1,
+      "words": 124,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "indexability-uk.pdf",
+      "pages": 1,
+      "words": 123,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "internal_links-en.pdf",
+      "pages": 1,
+      "words": 129,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "internal_links-ru.pdf",
+      "pages": 1,
+      "words": 134,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "internal_links-uk.pdf",
+      "pages": 1,
+      "words": 133,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-en.pdf",
+      "pages": 1,
+      "words": 220,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-ru.pdf",
+      "pages": 1,
+      "words": 232,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "keyword_recommendations-uk.pdf",
+      "pages": 1,
+      "words": 230,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "keyword_research-en.pdf",
+      "pages": 1,
+      "words": 220,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "keyword_research-ru.pdf",
+      "pages": 1,
+      "words": 231,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "keyword_research-uk.pdf",
+      "pages": 1,
+      "words": 230,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "metadata-en.pdf",
+      "pages": 2,
+      "words": 401,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "metadata-ru.pdf",
+      "pages": 2,
+      "words": 396,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "metadata-uk.pdf",
+      "pages": 2,
+      "words": 393,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "mobile-en.pdf",
+      "pages": 2,
+      "words": 272,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "mobile-ru.pdf",
+      "pages": 2,
+      "words": 281,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "mobile-uk.pdf",
+      "pages": 2,
+      "words": 282,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "monitoring-en.pdf",
+      "pages": 2,
+      "words": 215,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "monitoring-ru.pdf",
+      "pages": 2,
+      "words": 220,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "monitoring-uk.pdf",
+      "pages": 2,
+      "words": 216,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "page_seo-en.pdf",
+      "pages": 12,
+      "words": 3102,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "page_seo-ru.pdf",
+      "pages": 13,
+      "words": 3097,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "page_seo-uk.pdf",
+      "pages": 12,
+      "words": 3091,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "pagespeed-en.pdf",
+      "pages": 3,
+      "words": 644,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "pagespeed-ru.pdf",
+      "pages": 3,
+      "words": 636,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "pagespeed-uk.pdf",
+      "pages": 3,
+      "words": 634,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "post_fix_impact-en.pdf",
+      "pages": 2,
+      "words": 257,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "post_fix_impact-ru.pdf",
+      "pages": 2,
+      "words": 262,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "post_fix_impact-uk.pdf",
+      "pages": 2,
+      "words": 261,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "rank_tracking-en.pdf",
+      "pages": 1,
+      "words": 133,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "rank_tracking-ru.pdf",
+      "pages": 1,
+      "words": 139,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "rank_tracking-uk.pdf",
+      "pages": 1,
+      "words": 137,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-en.pdf",
+      "pages": 2,
+      "words": 327,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-ru.pdf",
+      "pages": 2,
+      "words": 324,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "ranking_opportunities-uk.pdf",
+      "pages": 2,
+      "words": 322,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "reports-en.pdf",
+      "pages": 12,
+      "words": 3102,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "reports-ru.pdf",
+      "pages": 13,
+      "words": 3097,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "reports-uk.pdf",
+      "pages": 12,
+      "words": 3091,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "revenue_attribution-en.pdf",
+      "pages": 1,
+      "words": 111,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "revenue_attribution-ru.pdf",
+      "pages": 1,
+      "words": 116,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "revenue_attribution-uk.pdf",
+      "pages": 1,
+      "words": 115,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "robots_sitemap-en.pdf",
+      "pages": 1,
+      "words": 102,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "robots_sitemap-ru.pdf",
+      "pages": 1,
+      "words": 107,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "robots_sitemap-uk.pdf",
+      "pages": 1,
+      "words": 106,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "schema-en.pdf",
+      "pages": 10,
+      "words": 2672,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "schema-ru.pdf",
+      "pages": 11,
+      "words": 2694,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "schema-uk.pdf",
+      "pages": 10,
+      "words": 2689,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "search_intent-en.pdf",
+      "pages": 1,
+      "words": 206,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "search_intent-ru.pdf",
+      "pages": 2,
+      "words": 210,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "search_intent-uk.pdf",
+      "pages": 2,
+      "words": 208,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "seo_copilot-en.pdf",
+      "pages": 1,
+      "words": 75,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "seo_copilot-ru.pdf",
+      "pages": 1,
+      "words": 80,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "seo_copilot-uk.pdf",
+      "pages": 1,
+      "words": 79,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "technical_seo-en.pdf",
+      "pages": 2,
+      "words": 293,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "technical_seo-ru.pdf",
+      "pages": 2,
+      "words": 298,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "technical_seo-uk.pdf",
+      "pages": 2,
+      "words": 297,
+      "page_bounds": "PASS"
+    }
+  ]
+}

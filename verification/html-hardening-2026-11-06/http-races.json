@@ -1,0 +1,652 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "metadata distinct authenticated sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "same-key holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "same-key requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata one create three replay",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata one persisted id",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting-key holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting-key requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata one winner three conflicts",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata conflicts create no rows",
+      "status": "PASS"
+    },
+    {
+      "name": "distinct-keys holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "distinct-keys requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata four independent requests",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata six total reports",
+      "status": "PASS"
+    },
+    {
+      "name": "revocation holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "revocation requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata committed revocation denies all",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata denial creates no rows",
+      "status": "PASS"
+    },
+    {
+      "name": "quota-race holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "quota-race requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata exactly one quota slot",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata exact sixty rows",
+      "status": "PASS"
+    },
+    {
+      "name": "replay-at-quota holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "replay-at-quota requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata replay survives quota",
+      "status": "PASS"
+    },
+    {
+      "name": "metadata replay does not grow history",
+      "status": "PASS"
+    },
+    {
+      "name": "content distinct authenticated sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "same-key holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "same-key requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "content one create three replay",
+      "status": "PASS"
+    },
+    {
+      "name": "content one persisted id",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting-key holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting-key requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "content one winner three conflicts",
+      "status": "PASS"
+    },
+    {
+      "name": "content conflicts create no rows",
+      "status": "PASS"
+    },
+    {
+      "name": "distinct-keys holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "distinct-keys requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "content four independent requests",
+      "status": "PASS"
+    },
+    {
+      "name": "content six total reports",
+      "status": "PASS"
+    },
+    {
+      "name": "revocation holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "revocation requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "content committed revocation denies all",
+      "status": "PASS"
+    },
+    {
+      "name": "content denial creates no rows",
+      "status": "PASS"
+    },
+    {
+      "name": "quota-race holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "quota-race requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "content exactly one quota slot",
+      "status": "PASS"
+    },
+    {
+      "name": "content exact sixty rows",
+      "status": "PASS"
+    },
+    {
+      "name": "replay-at-quota holder acquired project lock",
+      "status": "PASS"
+    },
+    {
+      "name": "replay-at-quota requests blocked until release",
+      "status": "PASS"
+    },
+    {
+      "name": "content replay survives quota",
+      "status": "PASS"
+    },
+    {
+      "name": "content replay does not grow history",
+      "status": "PASS"
+    }
+  ],
+  "batches": [
+    {
+      "service": "metadata",
+      "name": "same-key",
+      "responses": [
+        {
+          "status": 201,
+          "id": 6350,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6350,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6350,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6350,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        }
+      ],
+      "seconds": 4.557,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "metadata",
+      "name": "conflicting-key",
+      "responses": [
+        {
+          "status": 409,
+          "id": null,
+          "replayed": null,
+          "error": "IDEMPOTENCY_CONFLICT",
+          "sha": null
+        },
+        {
+          "status": 409,
+          "id": null,
+          "replayed": null,
+          "error": "IDEMPOTENCY_CONFLICT",
+          "sha": null
+        },
+        {
+          "status": 201,
+          "id": 6351,
+          "replayed": false,
+          "error": null,
+          "sha": "a7fd203b1ff6be9dad33ccf3307228ac3eb7bca1bc1352fdff3ca11b829277b9"
+        },
+        {
+          "status": 409,
+          "id": null,
+          "replayed": null,
+          "error": "IDEMPOTENCY_CONFLICT",
+          "sha": null
+        }
+      ],
+      "seconds": 0.181,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "metadata",
+      "name": "distinct-keys",
+      "responses": [
+        {
+          "status": 201,
+          "id": 6352,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 201,
+          "id": 6355,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 201,
+          "id": 6354,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 201,
+          "id": 6353,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        }
+      ],
+      "seconds": 4.964,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "metadata",
+      "name": "revocation",
+      "responses": [
+        {
+          "status": 403,
+          "id": null,
+          "replayed": null,
+          "error": "FORBIDDEN",
+          "sha": null
+        },
+        {
+          "status": 403,
+          "id": null,
+          "replayed": null,
+          "error": "FORBIDDEN",
+          "sha": null
+        },
+        {
+          "status": 403,
+          "id": null,
+          "replayed": null,
+          "error": "FORBIDDEN",
+          "sha": null
+        },
+        {
+          "status": 403,
+          "id": null,
+          "replayed": null,
+          "error": "FORBIDDEN",
+          "sha": null
+        }
+      ],
+      "seconds": 1.215,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "metadata",
+      "name": "quota-race",
+      "responses": [
+        {
+          "status": 201,
+          "id": 6411,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 429,
+          "id": null,
+          "replayed": null,
+          "error": "RATE_LIMIT",
+          "sha": null
+        },
+        {
+          "status": 429,
+          "id": null,
+          "replayed": null,
+          "error": "RATE_LIMIT",
+          "sha": null
+        },
+        {
+          "status": 429,
+          "id": null,
+          "replayed": null,
+          "error": "RATE_LIMIT",
+          "sha": null
+        }
+      ],
+      "seconds": 0.523,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "metadata",
+      "name": "replay-at-quota",
+      "responses": [
+        {
+          "status": 200,
+          "id": 6350,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6350,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6350,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6350,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        }
+      ],
+      "seconds": 0.211,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "content",
+      "name": "same-key",
+      "responses": [
+        {
+          "status": 200,
+          "id": 6412,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 201,
+          "id": 6412,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6412,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6412,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        }
+      ],
+      "seconds": 0.669,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "content",
+      "name": "conflicting-key",
+      "responses": [
+        {
+          "status": 201,
+          "id": 6413,
+          "replayed": false,
+          "error": null,
+          "sha": "e3e61be93798b9f5a0ffe37ee4a7a2387374965a29fae25ec13e1b35155c4f4d"
+        },
+        {
+          "status": 409,
+          "id": null,
+          "replayed": null,
+          "error": "IDEMPOTENCY_CONFLICT",
+          "sha": null
+        },
+        {
+          "status": 409,
+          "id": null,
+          "replayed": null,
+          "error": "IDEMPOTENCY_CONFLICT",
+          "sha": null
+        },
+        {
+          "status": 409,
+          "id": null,
+          "replayed": null,
+          "error": "IDEMPOTENCY_CONFLICT",
+          "sha": null
+        }
+      ],
+      "seconds": 0.27,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "content",
+      "name": "distinct-keys",
+      "responses": [
+        {
+          "status": 201,
+          "id": 6414,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 201,
+          "id": 6417,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 201,
+          "id": 6416,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 201,
+          "id": 6415,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        }
+      ],
+      "seconds": 0.703,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "content",
+      "name": "revocation",
+      "responses": [
+        {
+          "status": 403,
+          "id": null,
+          "replayed": null,
+          "error": "FORBIDDEN",
+          "sha": null
+        },
+        {
+          "status": 403,
+          "id": null,
+          "replayed": null,
+          "error": "FORBIDDEN",
+          "sha": null
+        },
+        {
+          "status": 403,
+          "id": null,
+          "replayed": null,
+          "error": "FORBIDDEN",
+          "sha": null
+        },
+        {
+          "status": 403,
+          "id": null,
+          "replayed": null,
+          "error": "FORBIDDEN",
+          "sha": null
+        }
+      ],
+      "seconds": 0.221,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "content",
+      "name": "quota-race",
+      "responses": [
+        {
+          "status": 429,
+          "id": null,
+          "replayed": null,
+          "error": "RATE_LIMIT",
+          "sha": null
+        },
+        {
+          "status": 429,
+          "id": null,
+          "replayed": null,
+          "error": "RATE_LIMIT",
+          "sha": null
+        },
+        {
+          "status": 201,
+          "id": 6471,
+          "replayed": false,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 429,
+          "id": null,
+          "replayed": null,
+          "error": "RATE_LIMIT",
+          "sha": null
+        }
+      ],
+      "seconds": 0.268,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    },
+    {
+      "service": "content",
+      "name": "replay-at-quota",
+      "responses": [
+        {
+          "status": 200,
+          "id": 6412,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6412,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6412,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        },
+        {
+          "status": 200,
+          "id": 6412,
+          "replayed": true,
+          "error": null,
+          "sha": "fd648d37e64aa7659797efbbc4a3d94963c61f6f9dad94ac3189137ab2e4de98"
+        }
+      ],
+      "seconds": 0.896,
+      "distinct_sessions": 4,
+      "held_lock_seconds": 0.15
+    }
+  ],
+  "own_fixtures_cleaned": true
+}

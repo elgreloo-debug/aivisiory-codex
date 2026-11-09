@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "Final evidence integrity/current documentation/known secret patterns,7 matrix tests and preserved container health. Functional acceptance scope remains bounded.",
+  "sha256": {
+    "verification/html-hardening-2026-11-06/receipt.json": "cc3db901ab00727fcc2d1c7643b259a93d7a1fa4b2afe198c1ceaabcd2b8789b",
+    "verification/html-hardening-postflight-2026-11-09/checks.json": "0d31fabfd909206d6cdf9f9c667951b56867b12a870b9b93adc52e95c8826f29",
+    "verification/html-hardening-postflight-2026-11-09/containers.txt": "4b16b0557300065869ce8f8ad018eaee0ba19d41db179734f412dd7bf7479e26",
+    "verification/html-hardening-postflight-2026-11-09/matrix-tests.log": "c80784eac688c89cb6a3b49608deb85f2b77ddeb9a7f65eef25b3638f05e6e38",
+    "verification/service-gap-matrix-html-hardening-2026-11-09/criteria-350.csv": "f1c4f8ba69e90209948f6c3c745c0066e59f7ebb975d56491e854b51733a104a",
+    "verification/service-gap-matrix-html-hardening-2026-11-09/matrix.json": "3638afd6e24296c0201d9165aca9bb0ee14ac3d099763e5cca366431a813c8c5",
+    "verification/service-gap-matrix-html-hardening-2026-11-09/matrix.md": "5abdae11de7605417a12e1b06ea4c6bb435953d37651381dd3107106d7adbe4a",
+    "verification/service-gap-matrix-html-hardening-2026-11-09/provenance.json": "2b8964f568e513809c6a4de3f0b959a2c6216568d9153d46d855280ead1d6796",
+    "verification/service-gap-matrix-html-hardening-2026-11-09/services-35.csv": "518739265b6cbee50d1613711643aef62c69c9e88fdae56822e0926f51e11162"
+  }
+}

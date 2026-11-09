@@ -1,0 +1,590 @@
+{
+    "scope": "Representative supplied fixtures for35 services plus4 features,not complete service acceptance",
+    "files": [
+        {
+            "service": "page_seo",
+            "locale": "en",
+            "sha256": "29a2fe187ecc28e05fa62deee8abc2f5cfa934aa76da1e12660673dfdf20daeb"
+        },
+        {
+            "service": "technical_seo",
+            "locale": "en",
+            "sha256": "c74c54d995b153c1b1da7c3b571f82b1192992dd42bbe44cb782cd5b30351ca3"
+        },
+        {
+            "service": "metadata",
+            "locale": "en",
+            "sha256": "adb37f16532a992587178e5f4d89a9162898f1a2847ac6d891d1764c50d7221b"
+        },
+        {
+            "service": "content",
+            "locale": "en",
+            "sha256": "e372d2d9f8813c1c0efa3ec8a5ee04b32f947b3b3fa26f9753d2b90d5df5c928"
+        },
+        {
+            "service": "geo_readiness",
+            "locale": "en",
+            "sha256": "a005ecbe1d6dbfc376ca05e05845526372bbfbb4038fa33cffa786b1346f6ae8"
+        },
+        {
+            "service": "schema",
+            "locale": "en",
+            "sha256": "e97dacd18ec494e87f65066bb86f2a39c7666d88d0890486db0cb6ab2f77755c"
+        },
+        {
+            "service": "images",
+            "locale": "en",
+            "sha256": "b53f29eb79f79268d48ac35288038c49f4dccfc98e7d0413b3973ab83dc82a42"
+        },
+        {
+            "service": "internal_links",
+            "locale": "en",
+            "sha256": "fccd796edd9653bc371d79f03e266fa85d261b8cfa6bdb13f3bb20230ae39d58"
+        },
+        {
+            "service": "indexability",
+            "locale": "en",
+            "sha256": "6aa3c67d46cf27706e9da50462721f2db99246cf270eb06c484e707ef14a5a42"
+        },
+        {
+            "service": "robots_sitemap",
+            "locale": "en",
+            "sha256": "74588fb34cb476c7de0c4367610650d99c16d5f7e4e084fe486c60b2431d7889"
+        },
+        {
+            "service": "fix_verification",
+            "locale": "en",
+            "sha256": "f529813fc80f15b35274fdeb525004ef6daa5a9012c6f6d7c15318ab1bcb8781"
+        },
+        {
+            "service": "broken_links",
+            "locale": "en",
+            "sha256": "e4fa9b2ad1c87c7095da24a2546107283632ef5f040fd3508a335b4688b1df8f"
+        },
+        {
+            "service": "gsc",
+            "locale": "en",
+            "sha256": "87aef0a8f7cf242fb34946e53668259d9ebae4ebd87a92ea07bb5b05958f6f22"
+        },
+        {
+            "service": "gsc_queries",
+            "locale": "en",
+            "sha256": "5a623cfed2bc8cab09e2773ec83291cc86203d87141a19dc08c24133b0966267"
+        },
+        {
+            "service": "ga4",
+            "locale": "en",
+            "sha256": "7bc2526db406aa6ddc3d36839529ed68c4042681ccfc4cc32ac2737e0fa1456b"
+        },
+        {
+            "service": "rank_tracking",
+            "locale": "en",
+            "sha256": "65f77463a6d892935709aec64c1d8e48880025c5d4c657f8c644f2c96dc5d157"
+        },
+        {
+            "service": "competitor_analysis",
+            "locale": "en",
+            "sha256": "f7457cf729bcc8b8b956b880d534589390bf5b14962b9619c129c9e84fb99687"
+        },
+        {
+            "service": "content_gaps",
+            "locale": "en",
+            "sha256": "4c2eac167f51c5bbe2abe59650e8b3d686c6c28a7c8eb9e23f2ed04e6448eb00"
+        },
+        {
+            "service": "ai_page_analysis",
+            "locale": "en",
+            "sha256": "9b9a0625bcc8d7e5d1299b5444ca07520bb141ca072fffb5d66e30b2c8776881"
+        },
+        {
+            "service": "search_intent",
+            "locale": "en",
+            "sha256": "4b1f05f813b96c6697d4dd2f9f3d5d703ecf4816b9a51e4d400db92a87b648a1"
+        },
+        {
+            "service": "ai_mentions",
+            "locale": "en",
+            "sha256": "349985ac631baf4252ac462ef24b6b4bc516fdae1e584d45596e7aba982938b3"
+        },
+        {
+            "service": "pagespeed",
+            "locale": "en",
+            "sha256": "421d68e67159b68274267eed0f919b71b2ce7ec16ae4c53a54b4fc51e078cc8a"
+        },
+        {
+            "service": "mobile",
+            "locale": "en",
+            "sha256": "e307058ec28bcbf5da229b0ce0543cd4c4e0f8259b1e6c2658087a1288b159a9"
+        },
+        {
+            "service": "backlinks",
+            "locale": "en",
+            "sha256": "2eb977e15cfc067f073b4a19d94001806f476bc6ddc8da7ec311a9d683e14f4d"
+        },
+        {
+            "service": "ctr_opportunities",
+            "locale": "en",
+            "sha256": "140d8ab33f8f709db20f2355366d6a139e0a78257a02e4e8197f2aa1b902faf4"
+        },
+        {
+            "service": "ranking_opportunities",
+            "locale": "en",
+            "sha256": "bb31c3140c527a8ea3a7e33d4c983e38f50e3f5bff0859bde676d893a0f080ba"
+        },
+        {
+            "service": "conversion_opportunities",
+            "locale": "en",
+            "sha256": "2e40ca672dc32830efbbe3dd3c086e185344db6463b699c08b9e6547e49b452f"
+        },
+        {
+            "service": "decline_detection",
+            "locale": "en",
+            "sha256": "da053de671669c41abb397f932150a75e3e87ef850a9b87c9d4c1805b1259341"
+        },
+        {
+            "service": "growth_opportunities",
+            "locale": "en",
+            "sha256": "9a9e576a8d8363b101e17344c37b235eb573089707cb6f908c4d08da0153d1fb"
+        },
+        {
+            "service": "action_plan",
+            "locale": "en",
+            "sha256": "04c2304b84e91c135f6ae047b11689bea18c63b87e88d22d2f26de58c61464fc"
+        },
+        {
+            "service": "post_fix_impact",
+            "locale": "en",
+            "sha256": "0792ab62f20778bbc580c928d7edf11cccfd25a4c94a1f7134a9752cb2ed43e5"
+        },
+        {
+            "service": "history",
+            "locale": "en",
+            "sha256": "1d22bd557e969e1e300b2a6d591ffc8a7551ec85e866f4f07a9e910410abbdfd"
+        },
+        {
+            "service": "monitoring",
+            "locale": "en",
+            "sha256": "58f40b6bd2e68f400d2bc81e8d47d57a20752eca0421f301bbc2e4e478b5f26d"
+        },
+        {
+            "service": "reports",
+            "locale": "en",
+            "sha256": "4a197c60fb490213a4694d84c976ef424e86d2d051a8c3ee69974eaf3d127fe6"
+        },
+        {
+            "service": "keyword_research",
+            "locale": "en",
+            "sha256": "05ae82e87b6aca234cad82e64797a4925e20780f14ab05f371ee031a07550a1f"
+        },
+        {
+            "service": "cannibalization",
+            "locale": "en",
+            "sha256": "8e85127e6e6adcbb8dfcd56d3103a893a0694ae27abb4144ab61b36eac013fc7"
+        },
+        {
+            "service": "revenue_attribution",
+            "locale": "en",
+            "sha256": "3f8e50480b5fa77ea67f93e79aecc681bb7199486d75583894df1ff20354df0b"
+        },
+        {
+            "service": "seo_copilot",
+            "locale": "en",
+            "sha256": "0cbd0d55814ab21be3325ac782d451275d3fce42fcd65c3d7ca29a229ff9f1b1"
+        },
+        {
+            "service": "keyword_recommendations",
+            "locale": "en",
+            "sha256": "d3f635986f68659a922f5c8adaf786b3b97bf7b857f818e4fa6e4a826e2410ea"
+        },
+        {
+            "service": "page_seo",
+            "locale": "ru",
+            "sha256": "2d175c56c87378c3e4492e5f4bfe449e06eb456886a31d3cc1c8b858374737ec"
+        },
+        {
+            "service": "technical_seo",
+            "locale": "ru",
+            "sha256": "e01de5b221ae8893963c72fd873546e183c36ab0590491ed9b09bb5435270f61"
+        },
+        {
+            "service": "metadata",
+            "locale": "ru",
+            "sha256": "ea207cd215c500c2a31784593835e584db8e81aba92b2e58b9f8e2a340c7e45a"
+        },
+        {
+            "service": "content",
+            "locale": "ru",
+            "sha256": "d819855cc2776fab831c689e654092cfb84645c40d9926992a9c48333e7e6b1f"
+        },
+        {
+            "service": "geo_readiness",
+            "locale": "ru",
+            "sha256": "e40df2ee9d400d30e8e9b94dd83d82c659c8d74c0f0850ab6d8b261bd1ff4179"
+        },
+        {
+            "service": "schema",
+            "locale": "ru",
+            "sha256": "6ef30411bc71a5f5d9d3f7fa0092eea212132a749ff2fbb3f51308734b19045f"
+        },
+        {
+            "service": "images",
+            "locale": "ru",
+            "sha256": "ed625f4fbb1772345846c1a9031ed8c155770a13f6d9003df253eb614c2cb00c"
+        },
+        {
+            "service": "internal_links",
+            "locale": "ru",
+            "sha256": "2d2b580d1df08043bd6f789e83d39891ebecf5a88ea3cddb559305cde937c838"
+        },
+        {
+            "service": "indexability",
+            "locale": "ru",
+            "sha256": "f43cdd832c8ba47512690a8239145337bd033b039ec074a4c5838e9008d9e19d"
+        },
+        {
+            "service": "robots_sitemap",
+            "locale": "ru",
+            "sha256": "f5f64969f26de397a9fbd79ccf235b1884dc856078d2b67f29fb3635b51e0816"
+        },
+        {
+            "service": "fix_verification",
+            "locale": "ru",
+            "sha256": "59e8ae97c54c620703205b2802331b3ef3642ceb2d0604aad121ed8e279b44de"
+        },
+        {
+            "service": "broken_links",
+            "locale": "ru",
+            "sha256": "7ff39f07e86b143ee34cef64502463918897dae6f6c598d3e6b2dcb19aa99359"
+        },
+        {
+            "service": "gsc",
+            "locale": "ru",
+            "sha256": "ce570516dc8aed815cc28cf85792e8b89b04627a032f85a35809d131f9cc03ad"
+        },
+        {
+            "service": "gsc_queries",
+            "locale": "ru",
+            "sha256": "09dee61605d3b22535a257ee433caba0257494404e00d6665de7d3db81006eb5"
+        },
+        {
+            "service": "ga4",
+            "locale": "ru",
+            "sha256": "39cc22f1685e7ee525bf6e943e82d6a45e28336fcb1f705e076f8ac48e4dbc31"
+        },
+        {
+            "service": "rank_tracking",
+            "locale": "ru",
+            "sha256": "2300d8f4e14dde1a370607ec49ac46d6a2c84cf2214f75cc19378b1d3506afbd"
+        },
+        {
+            "service": "competitor_analysis",
+            "locale": "ru",
+            "sha256": "acdcb9b8a7efca8f8e0a199eeb9cb159c8380444d7f0f427d240986905492ed9"
+        },
+        {
+            "service": "content_gaps",
+            "locale": "ru",
+            "sha256": "d743ef26aba31118dae88488dacaecac8f7cdc09b5644f6d31d470d855098988"
+        },
+        {
+            "service": "ai_page_analysis",
+            "locale": "ru",
+            "sha256": "97376f18f939565a3b6f4ebebfc61c2d2d3fa1c5b52eff669d242063c1037ddf"
+        },
+        {
+            "service": "search_intent",
+            "locale": "ru",
+            "sha256": "a899b8376377b655ca71da433b97ca0db7fccd58a26a085aba24cf5263c6dff4"
+        },
+        {
+            "service": "ai_mentions",
+            "locale": "ru",
+            "sha256": "44274f180db4246904afb3159df33accf78b25dfaef3a7c4b1966fda39124ca2"
+        },
+        {
+            "service": "pagespeed",
+            "locale": "ru",
+            "sha256": "866ed1ab02ba3f264d422629bb68d30095d97b093dacd5b1e857e961c40a4b2c"
+        },
+        {
+            "service": "mobile",
+            "locale": "ru",
+            "sha256": "403af36fb9830cf831b58155930d313a1c4e8bf81cc6dfac508e00b2488e2839"
+        },
+        {
+            "service": "backlinks",
+            "locale": "ru",
+            "sha256": "ff3bbe9a4bb955ffb244071006ede78077ff4d52fc52e8ba5dd95a4918644d35"
+        },
+        {
+            "service": "ctr_opportunities",
+            "locale": "ru",
+            "sha256": "1af005dc132ff4c7d8520213d2e0981161dedaaa07c1ff15a4c8fdb629114047"
+        },
+        {
+            "service": "ranking_opportunities",
+            "locale": "ru",
+            "sha256": "d36fa02a798b9f05fd4e41298f3cc76cf7ab967c09ff04f31707ba791087f64e"
+        },
+        {
+            "service": "conversion_opportunities",
+            "locale": "ru",
+            "sha256": "added9e2e3524d42d98fed7542e4e5a5e3aad9158306d72d8524ceaeac78cccb"
+        },
+        {
+            "service": "decline_detection",
+            "locale": "ru",
+            "sha256": "8ba060dcbd34adf50dfaaab1c9f78a11ccb2b3a4f6537f8f9c04ac975ea0b41a"
+        },
+        {
+            "service": "growth_opportunities",
+            "locale": "ru",
+            "sha256": "f67451d0d74765a796e3b199b8ac8f38723dc0850a7164ca015ab64ad1552673"
+        },
+        {
+            "service": "action_plan",
+            "locale": "ru",
+            "sha256": "eb2e139c18361d2cc16da29dbe49f7c3856a07170950ec499c29b2600c7fea01"
+        },
+        {
+            "service": "post_fix_impact",
+            "locale": "ru",
+            "sha256": "990f08ab39cfaa4ab724c2b8f00b6af34cea395b8212d5d9a666c069a5fcf349"
+        },
+        {
+            "service": "history",
+            "locale": "ru",
+            "sha256": "f4d2789023dd014551a45d4aa0b53b5609979c1a287540a7a2e3096d3d736962"
+        },
+        {
+            "service": "monitoring",
+            "locale": "ru",
+            "sha256": "424b2002bf013000ba1e5882dc8b9db92f51ee7251cc3d1e4d5017008af02135"
+        },
+        {
+            "service": "reports",
+            "locale": "ru",
+            "sha256": "8df58d12683d247a9487f15dff1b1e33dc9aacc21b91cdfd0881c7032826ec5b"
+        },
+        {
+            "service": "keyword_research",
+            "locale": "ru",
+            "sha256": "bbf0a135542eb664e462ce5b8422367db692571d27786c91a46ccd48280cef25"
+        },
+        {
+            "service": "cannibalization",
+            "locale": "ru",
+            "sha256": "26f30255e0b3626c0de49b060e291b80c9ca0e5b38ce177c405356057ae10631"
+        },
+        {
+            "service": "revenue_attribution",
+            "locale": "ru",
+            "sha256": "90a4ce2553cb65e3d2067629badaa4638d1da15e41183c70df6ed8e1cefca3f2"
+        },
+        {
+            "service": "seo_copilot",
+            "locale": "ru",
+            "sha256": "7aaaddfad625ce8a6d7e410a4d642853b2f1700193787539e5e9ee3b3bf42466"
+        },
+        {
+            "service": "keyword_recommendations",
+            "locale": "ru",
+            "sha256": "810c9b588365c2f95b9e55afbdee63cd614dd8c01963718a361b7708ca44dffb"
+        },
+        {
+            "service": "page_seo",
+            "locale": "uk",
+            "sha256": "df3aef0ca8059249ac432493b8b82f78f98298a6501319602695d1abe77edd37"
+        },
+        {
+            "service": "technical_seo",
+            "locale": "uk",
+            "sha256": "4b53ee2b40255d3e3312bb427ceea4e12fe3b26f7631f4982523c3e21a4890fc"
+        },
+        {
+            "service": "metadata",
+            "locale": "uk",
+            "sha256": "ee22f584f959a288f1bdeb537f8c39a831b3bae54bb87200938ea41b224892dd"
+        },
+        {
+            "service": "content",
+            "locale": "uk",
+            "sha256": "a5a074d577129e46d6b92ee33deaa04d0aaadb07448d2dbf853e15abcf79eb1d"
+        },
+        {
+            "service": "geo_readiness",
+            "locale": "uk",
+            "sha256": "c28280f9923c34dce0fe76f1fb8eb265a17745a7fc697445201880921dbd92db"
+        },
+        {
+            "service": "schema",
+            "locale": "uk",
+            "sha256": "540f350a1f4ee362b3565aef76f2db99cef6a9bd30dc71e85478efdf2173e95c"
+        },
+        {
+            "service": "images",
+            "locale": "uk",
+            "sha256": "5c630be0b2ff35115932acf014f7abdc432c1f5661e57ceaa781986e357aef80"
+        },
+        {
+            "service": "internal_links",
+            "locale": "uk",
+            "sha256": "445f6aafb97a9c41f9d4a11c07095598aa3303d3dfe19176333392b931b0bd10"
+        },
+        {
+            "service": "indexability",
+            "locale": "uk",
+            "sha256": "5b6a04a036843ae111fc47abb1268b0d615fb6b22e8c5e894027cfbf4c88eb46"
+        },
+        {
+            "service": "robots_sitemap",
+            "locale": "uk",
+            "sha256": "a68d213adcb7b600ae3c00ebe2504448d19937baaa9e46392f561855f8aab0bd"
+        },
+        {
+            "service": "fix_verification",
+            "locale": "uk",
+            "sha256": "8fee864e328dcd3562938964b65a8d2ee35069d93f5931724c62eed2c30f9411"
+        },
+        {
+            "service": "broken_links",
+            "locale": "uk",
+            "sha256": "b86c6dd2c1240112209d403a9e41e82b4311b29b3341c5f71256c2a10aa7157c"
+        },
+        {
+            "service": "gsc",
+            "locale": "uk",
+            "sha256": "ac76ef963c8806bcf0388c6462fd1f22cf023dc7320c6b87694f24f5e3d373ce"
+        },
+        {
+            "service": "gsc_queries",
+            "locale": "uk",
+            "sha256": "db6d590e1db68d7cd07a978ff70629d25a3d333b9a22b066196a8c6ece0e4799"
+        },
+        {
+            "service": "ga4",
+            "locale": "uk",
+            "sha256": "f00b3cffecf4ae2539b726dd8f91b6e567aa13d45cebfe594d469fb3849a1996"
+        },
+        {
+            "service": "rank_tracking",
+            "locale": "uk",
+            "sha256": "dfe90d7c08702cf4ab04775e4c7e086278cab2f1d5584c583cb4cf897089c378"
+        },
+        {
+            "service": "competitor_analysis",
+            "locale": "uk",
+            "sha256": "80c505ab3e124cdf695d403270ab2d9d082fe12571c0c5e73146a237a99a3054"
+        },
+        {
+            "service": "content_gaps",
+            "locale": "uk",
+            "sha256": "0b9878a24f23af597bb59120803dfe7c90b20fdfd659517dc3e7dcc5a8529f22"
+        },
+        {
+            "service": "ai_page_analysis",
+            "locale": "uk",
+            "sha256": "3866d3ae8002e76a055a74b7346b38bbe2c2ca2e9b489a877d72b1b04c82c493"
+        },
+        {
+            "service": "search_intent",
+            "locale": "uk",
+            "sha256": "c8acb26fcabff1b81cc7d732fc6846e436677bc1e309f142841a0aa507d2bd4d"
+        },
+        {
+            "service": "ai_mentions",
+            "locale": "uk",
+            "sha256": "8bcf8c5a0395a4eff027d1ca79d0d8a737902cdb7007e2b9ca960bc45be057f3"
+        },
+        {
+            "service": "pagespeed",
+            "locale": "uk",
+            "sha256": "bd045474cdb886c9ce7ca9c15101e0a46070c510679641aceca1b6ee9868acc3"
+        },
+        {
+            "service": "mobile",
+            "locale": "uk",
+            "sha256": "606865b21978cb416c16f5118c984f692b8c3cd455b43f0fb597386aba0c858e"
+        },
+        {
+            "service": "backlinks",
+            "locale": "uk",
+            "sha256": "6a82e1ce3cc35e06fd60d8764dd631da7216c4305e2b66b7e8714096df9448a2"
+        },
+        {
+            "service": "ctr_opportunities",
+            "locale": "uk",
+            "sha256": "5ed70bcc655f4cda580f5d13ebe6f0a0883036b314fcdf8b4929be56a435f675"
+        },
+        {
+            "service": "ranking_opportunities",
+            "locale": "uk",
+            "sha256": "9a3371576196b4e4cf07435567b322344bb30b2cce0e3d92293fb01ccf51fdba"
+        },
+        {
+            "service": "conversion_opportunities",
+            "locale": "uk",
+            "sha256": "c99ca66c74ca1da755d33d8dd256deb4277e8dc15d2b1314d162114e62493a0d"
+        },
+        {
+            "service": "decline_detection",
+            "locale": "uk",
+            "sha256": "edc4b1f0c9dda5b414cb568f032bc10392b71680ac1ec9d7c701ae5783eee15e"
+        },
+        {
+            "service": "growth_opportunities",
+            "locale": "uk",
+            "sha256": "c059b9bcbcdb3bf19ac6ca1d6c4108db34f0342fe13e5a0070255173ffc0189e"
+        },
+        {
+            "service": "action_plan",
+            "locale": "uk",
+            "sha256": "24303a0931df98b9c604c56d0221bbcdbc827dd3547185a7cba156b68a32ec95"
+        },
+        {
+            "service": "post_fix_impact",
+            "locale": "uk",
+            "sha256": "6b7a748037744079a0235b192ec067baccea9692876dd9aabdf44d6017a93081"
+        },
+        {
+            "service": "history",
+            "locale": "uk",
+            "sha256": "caa5bd3482e25896a27792a7d10b5ed24f1ca5fc35fb30fa56151668ee11b387"
+        },
+        {
+            "service": "monitoring",
+            "locale": "uk",
+            "sha256": "38aa54c03694f8dc80f481fdb4b5a28f1c123d093529309a3a18bbee1d0588ff"
+        },
+        {
+            "service": "reports",
+            "locale": "uk",
+            "sha256": "7cc48f8508f5edfe63e942afab62d1a2f0fb62c0afa8a5bb0065101c8395761f"
+        },
+        {
+            "service": "keyword_research",
+            "locale": "uk",
+            "sha256": "1abe06ae4f8efda80498d8401ddca3bd5fd6b7caa9a8fbdaeaf655772a25d343"
+        },
+        {
+            "service": "cannibalization",
+            "locale": "uk",
+            "sha256": "f857221e69f885bcfcbb4fc955e6b6a3abad9766741036136b69932101d63649"
+        },
+        {
+            "service": "revenue_attribution",
+            "locale": "uk",
+            "sha256": "0d44d95c27d2333b549e8a17ac53296b3eb5160d9647a79b63382a5fa4688631"
+        },
+        {
+            "service": "seo_copilot",
+            "locale": "uk",
+            "sha256": "3a0a59fbf8d86e88d4ea4e4899e33c42dfffccc5d8665acfacc4c0b037efcbf3"
+        },
+        {
+            "service": "keyword_recommendations",
+            "locale": "uk",
+            "sha256": "3613c96d282cd29a4ea9fccf4cfd759b67285b8819c8134e33e003883bc70a74"
+        }
+    ]
+}

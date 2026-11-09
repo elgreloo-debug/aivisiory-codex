@@ -1,0 +1,2383 @@
+{"report":{"buildInformation":{"releaseDetails":[{
+  "id" : "core",
+  "version" : "1.30.3",
+  "buildDate" : 1791367320000
+},{
+  "id" : "validation-model",
+  "version" : "1.30.3",
+  "buildDate" : 1791380640000
+},{
+  "id" : "apps",
+  "version" : "1.30.3",
+  "buildDate" : 1791381120000
+}]},"jobs":[{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/backlinks-ru.pdf",
+  "size" : 412129
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 7570,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204826695,
+  "finish" : 1794204828987,
+  "duration" : "00:00:02.292",
+  "difference" : 2292
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/content_gaps-uk.pdf",
+  "size" : 405262
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5414,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204829020,
+  "finish" : 1794204829468,
+  "duration" : "00:00:00.448",
+  "difference" : 448
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/backlinks-uk.pdf",
+  "size" : 411474
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 7422,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204829475,
+  "finish" : 1794204829813,
+  "duration" : "00:00:00.338",
+  "difference" : 338
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ga4-en.pdf",
+  "size" : 416843
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8684,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204829816,
+  "finish" : 1794204830271,
+  "duration" : "00:00:00.455",
+  "difference" : 455
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/decline_detection-en.pdf",
+  "size" : 403269
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4774,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204830283,
+  "finish" : 1794204830518,
+  "duration" : "00:00:00.235",
+  "difference" : 235
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/conversion_opportunities-uk.pdf",
+  "size" : 408067
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6260,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204830519,
+  "finish" : 1794204830793,
+  "duration" : "00:00:00.274",
+  "difference" : 274
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/backlinks-en.pdf",
+  "size" : 409597
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6601,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204830795,
+  "finish" : 1794204831021,
+  "duration" : "00:00:00.226",
+  "difference" : 226
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/keyword_research-ru.pdf",
+  "size" : 402736
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4530,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204831022,
+  "finish" : 1794204831220,
+  "duration" : "00:00:00.198",
+  "difference" : 198
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/monitoring-uk.pdf",
+  "size" : 405589
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5493,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204831226,
+  "finish" : 1794204831399,
+  "duration" : "00:00:00.173",
+  "difference" : 173
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/action_plan-en.pdf",
+  "size" : 402329
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4730,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204831400,
+  "finish" : 1794204831874,
+  "duration" : "00:00:00.474",
+  "difference" : 474
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/fix_verification-en.pdf",
+  "size" : 496483
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 36592,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204831883,
+  "finish" : 1794204833810,
+  "duration" : "00:00:01.927",
+  "difference" : 1927
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/rank_tracking-uk.pdf",
+  "size" : 397326
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2671,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204833811,
+  "finish" : 1794204833982,
+  "duration" : "00:00:00.171",
+  "difference" : 171
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/conversion_opportunities-ru.pdf",
+  "size" : 408678
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6386,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204833985,
+  "finish" : 1794204834193,
+  "duration" : "00:00:00.208",
+  "difference" : 208
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/keyword_recommendations-uk.pdf",
+  "size" : 402051
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4377,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204834197,
+  "finish" : 1794204834570,
+  "duration" : "00:00:00.373",
+  "difference" : 373
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ctr_opportunities-uk.pdf",
+  "size" : 414301
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8821,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204834705,
+  "finish" : 1794204836777,
+  "duration" : "00:00:02.072",
+  "difference" : 2072
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/action_plan-uk.pdf",
+  "size" : 404100
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5302,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204836886,
+  "finish" : 1794204837326,
+  "duration" : "00:00:00.440",
+  "difference" : 440
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/robots_sitemap-ru.pdf",
+  "size" : 395925
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2400,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204837328,
+  "finish" : 1794204837770,
+  "duration" : "00:00:00.442",
+  "difference" : 442
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/monitoring-ru.pdf",
+  "size" : 406217
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5637,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204837778,
+  "finish" : 1794204838030,
+  "duration" : "00:00:00.252",
+  "difference" : 252
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/content_gaps-ru.pdf",
+  "size" : 405773
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5538,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204838032,
+  "finish" : 1794204838279,
+  "duration" : "00:00:00.247",
+  "difference" : 247
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/page_seo-uk.pdf",
+  "size" : 579969
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 69710,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204838283,
+  "finish" : 1794204839008,
+  "duration" : "00:00:00.725",
+  "difference" : 725
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ai_page_analysis-en.pdf",
+  "size" : 402725
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4637,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204839015,
+  "finish" : 1794204839212,
+  "duration" : "00:00:00.197",
+  "difference" : 197
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/gsc-ru.pdf",
+  "size" : 425310
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 11677,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204839214,
+  "finish" : 1794204839434,
+  "duration" : "00:00:00.220",
+  "difference" : 220
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ctr_opportunities-ru.pdf",
+  "size" : 415093
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 9034,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204839436,
+  "finish" : 1794204839677,
+  "duration" : "00:00:00.241",
+  "difference" : 241
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/mobile-uk.pdf",
+  "size" : 408949
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6754,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204839683,
+  "finish" : 1794204839868,
+  "duration" : "00:00:00.185",
+  "difference" : 185
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/gsc-uk.pdf",
+  "size" : 423405
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 11351,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204839874,
+  "finish" : 1794204840099,
+  "duration" : "00:00:00.225",
+  "difference" : 225
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/robots_sitemap-en.pdf",
+  "size" : 394775
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2148,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204840104,
+  "finish" : 1794204840285,
+  "duration" : "00:00:00.181",
+  "difference" : 181
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/metadata-uk.pdf",
+  "size" : 414715
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 9299,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204840287,
+  "finish" : 1794204840565,
+  "duration" : "00:00:00.278",
+  "difference" : 278
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/competitor_analysis-en.pdf",
+  "size" : 403713
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4885,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204840567,
+  "finish" : 1794204840704,
+  "duration" : "00:00:00.137",
+  "difference" : 137
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/indexability-ru.pdf",
+  "size" : 397419
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2931,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204840706,
+  "finish" : 1794204840831,
+  "duration" : "00:00:00.125",
+  "difference" : 125
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/mobile-ru.pdf",
+  "size" : 409498
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6845,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204840866,
+  "finish" : 1794204840977,
+  "duration" : "00:00:00.111",
+  "difference" : 111
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/conversion_opportunities-en.pdf",
+  "size" : 406727
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5623,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204840979,
+  "finish" : 1794204841079,
+  "duration" : "00:00:00.100",
+  "difference" : 100
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/history-ru.pdf",
+  "size" : 393466
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 1686,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841080,
+  "finish" : 1794204841168,
+  "duration" : "00:00:00.088",
+  "difference" : 88
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ai_mentions-en.pdf",
+  "size" : 404553
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4992,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841170,
+  "finish" : 1794204841253,
+  "duration" : "00:00:00.083",
+  "difference" : 83
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/search_intent-ru.pdf",
+  "size" : 405170
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5350,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841265,
+  "finish" : 1794204841356,
+  "duration" : "00:00:00.091",
+  "difference" : 91
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/growth_opportunities-en.pdf",
+  "size" : 394776
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2071,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841358,
+  "finish" : 1794204841419,
+  "duration" : "00:00:00.061",
+  "difference" : 61
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/rank_tracking-ru.pdf",
+  "size" : 397444
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2701,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841420,
+  "finish" : 1794204841499,
+  "duration" : "00:00:00.079",
+  "difference" : 79
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ga4-ru.pdf",
+  "size" : 420409
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 10134,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841501,
+  "finish" : 1794204841626,
+  "duration" : "00:00:00.125",
+  "difference" : 125
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/keyword_research-en.pdf",
+  "size" : 400698
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 3945,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841627,
+  "finish" : 1794204841722,
+  "duration" : "00:00:00.095",
+  "difference" : 95
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/internal_links-en.pdf",
+  "size" : 396823
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2882,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841723,
+  "finish" : 1794204841806,
+  "duration" : "00:00:00.083",
+  "difference" : 83
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/content-en.pdf",
+  "size" : 417255
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 9421,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841809,
+  "finish" : 1794204841906,
+  "duration" : "00:00:00.097",
+  "difference" : 97
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/mobile-en.pdf",
+  "size" : 406986
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6018,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204841908,
+  "finish" : 1794204842008,
+  "duration" : "00:00:00.100",
+  "difference" : 100
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/search_intent-en.pdf",
+  "size" : 402698
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4627,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204842009,
+  "finish" : 1794204842113,
+  "duration" : "00:00:00.104",
+  "difference" : 104
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/indexability-uk.pdf",
+  "size" : 397143
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2826,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204842115,
+  "finish" : 1794204842195,
+  "duration" : "00:00:00.080",
+  "difference" : 80
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/gsc_queries-ru.pdf",
+  "size" : 425358
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 11662,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204842196,
+  "finish" : 1794204842310,
+  "duration" : "00:00:00.114",
+  "difference" : 114
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/schema-en.pdf",
+  "size" : 543631
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 48798,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204842316,
+  "finish" : 1794204842584,
+  "duration" : "00:00:00.268",
+  "difference" : 268
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/broken_links-ru.pdf",
+  "size" : 414284
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8601,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204842586,
+  "finish" : 1794204842696,
+  "duration" : "00:00:00.110",
+  "difference" : 110
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/fix_verification-ru.pdf",
+  "size" : 500356
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 39794,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204842699,
+  "finish" : 1794204842891,
+  "duration" : "00:00:00.192",
+  "difference" : 192
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/gsc_queries-uk.pdf",
+  "size" : 423491
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 11381,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204842894,
+  "finish" : 1794204842994,
+  "duration" : "00:00:00.100",
+  "difference" : 100
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ranking_opportunities-ru.pdf",
+  "size" : 414912
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8927,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204842995,
+  "finish" : 1794204843098,
+  "duration" : "00:00:00.103",
+  "difference" : 103
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/internal_links-ru.pdf",
+  "size" : 398241
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 3154,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843099,
+  "finish" : 1794204843178,
+  "duration" : "00:00:00.079",
+  "difference" : 79
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/geo_readiness-ru.pdf",
+  "size" : 407360
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6391,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843180,
+  "finish" : 1794204843270,
+  "duration" : "00:00:00.090",
+  "difference" : 90
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ranking_opportunities-uk.pdf",
+  "size" : 414172
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8769,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843272,
+  "finish" : 1794204843377,
+  "duration" : "00:00:00.105",
+  "difference" : 105
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/growth_opportunities-uk.pdf",
+  "size" : 395279
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2193,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843379,
+  "finish" : 1794204843455,
+  "duration" : "00:00:00.076",
+  "difference" : 76
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/broken_links-uk.pdf",
+  "size" : 413484
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8380,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843456,
+  "finish" : 1794204843607,
+  "duration" : "00:00:00.151",
+  "difference" : 151
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/content-ru.pdf",
+  "size" : 419375
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 10754,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843611,
+  "finish" : 1794204843719,
+  "duration" : "00:00:00.108",
+  "difference" : 108
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/post_fix_impact-uk.pdf",
+  "size" : 402386
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4601,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843721,
+  "finish" : 1794204843802,
+  "duration" : "00:00:00.081",
+  "difference" : 81
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/pagespeed-en.pdf",
+  "size" : 430374
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 13566,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843803,
+  "finish" : 1794204843912,
+  "duration" : "00:00:00.109",
+  "difference" : 109
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/growth_opportunities-ru.pdf",
+  "size" : 395673
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2353,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843915,
+  "finish" : 1794204843992,
+  "duration" : "00:00:00.077",
+  "difference" : 77
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/broken_links-en.pdf",
+  "size" : 411917
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 7708,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204843994,
+  "finish" : 1794204844091,
+  "duration" : "00:00:00.097",
+  "difference" : 97
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/images-uk.pdf",
+  "size" : 413404
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8814,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844093,
+  "finish" : 1794204844178,
+  "duration" : "00:00:00.085",
+  "difference" : 85
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/cannibalization-uk.pdf",
+  "size" : 472762
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 28177,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844180,
+  "finish" : 1794204844339,
+  "duration" : "00:00:00.159",
+  "difference" : 159
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/competitor_analysis-ru.pdf",
+  "size" : 405800
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5553,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844341,
+  "finish" : 1794204844425,
+  "duration" : "00:00:00.084",
+  "difference" : 84
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/seo_copilot-uk.pdf",
+  "size" : 393559
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 1646,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844427,
+  "finish" : 1794204844491,
+  "duration" : "00:00:00.064",
+  "difference" : 64
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/indexability-en.pdf",
+  "size" : 396051
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2629,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844494,
+  "finish" : 1794204844581,
+  "duration" : "00:00:00.087",
+  "difference" : 87
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/pagespeed-ru.pdf",
+  "size" : 433799
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 15098,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844582,
+  "finish" : 1794204844689,
+  "duration" : "00:00:00.107",
+  "difference" : 107
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/history-uk.pdf",
+  "size" : 393330
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 1631,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844691,
+  "finish" : 1794204844764,
+  "duration" : "00:00:00.073",
+  "difference" : 73
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/keyword_recommendations-ru.pdf",
+  "size" : 402785
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4540,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844765,
+  "finish" : 1794204844840,
+  "duration" : "00:00:00.075",
+  "difference" : 75
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/cannibalization-en.pdf",
+  "size" : 470145
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 26073,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844841,
+  "finish" : 1794204844978,
+  "duration" : "00:00:00.137",
+  "difference" : 137
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ranking_opportunities-en.pdf",
+  "size" : 412667
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8137,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204844980,
+  "finish" : 1794204845064,
+  "duration" : "00:00:00.084",
+  "difference" : 84
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/gsc-en.pdf",
+  "size" : 421627
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 10214,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845065,
+  "finish" : 1794204845161,
+  "duration" : "00:00:00.096",
+  "difference" : 96
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/gsc_queries-en.pdf",
+  "size" : 421690
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 10224,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845162,
+  "finish" : 1794204845255,
+  "duration" : "00:00:00.093",
+  "difference" : 93
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/images-ru.pdf",
+  "size" : 414066
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8883,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845256,
+  "finish" : 1794204845355,
+  "duration" : "00:00:00.099",
+  "difference" : 99
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ai_mentions-ru.pdf",
+  "size" : 406769
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5837,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845356,
+  "finish" : 1794204845449,
+  "duration" : "00:00:00.093",
+  "difference" : 93
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/metadata-ru.pdf",
+  "size" : 415633
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 9418,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845451,
+  "finish" : 1794204845554,
+  "duration" : "00:00:00.103",
+  "difference" : 103
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/seo_copilot-en.pdf",
+  "size" : 392799
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 1509,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845555,
+  "finish" : 1794204845619,
+  "duration" : "00:00:00.064",
+  "difference" : 64
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/technical_seo-en.pdf",
+  "size" : 407573
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6586,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845620,
+  "finish" : 1794204845699,
+  "duration" : "00:00:00.079",
+  "difference" : 79
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/content_gaps-en.pdf",
+  "size" : 403650
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4865,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845701,
+  "finish" : 1794204845809,
+  "duration" : "00:00:00.108",
+  "difference" : 108
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/post_fix_impact-ru.pdf",
+  "size" : 403199
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5051,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845812,
+  "finish" : 1794204845903,
+  "duration" : "00:00:00.091",
+  "difference" : 91
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/decline_detection-ru.pdf",
+  "size" : 405303
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5477,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845904,
+  "finish" : 1794204845996,
+  "duration" : "00:00:00.092",
+  "difference" : 92
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/cannibalization-ru.pdf",
+  "size" : 475946
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 28648,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204845998,
+  "finish" : 1794204846176,
+  "duration" : "00:00:00.178",
+  "difference" : 178
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/page_seo-ru.pdf",
+  "size" : 587432
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 70014,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204846180,
+  "finish" : 1794204846463,
+  "duration" : "00:00:00.283",
+  "difference" : 283
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/reports-uk.pdf",
+  "size" : 579951
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 69705,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204846467,
+  "finish" : 1794204846804,
+  "duration" : "00:00:00.337",
+  "difference" : 337
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ai_page_analysis-ru.pdf",
+  "size" : 405157
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5360,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204846808,
+  "finish" : 1794204846894,
+  "duration" : "00:00:00.086",
+  "difference" : 86
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/decline_detection-uk.pdf",
+  "size" : 404717
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5296,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204846895,
+  "finish" : 1794204846973,
+  "duration" : "00:00:00.078",
+  "difference" : 78
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/internal_links-uk.pdf",
+  "size" : 397977
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 3079,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204846975,
+  "finish" : 1794204847047,
+  "duration" : "00:00:00.072",
+  "difference" : 72
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/content-uk.pdf",
+  "size" : 418519
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 10600,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847049,
+  "finish" : 1794204847170,
+  "duration" : "00:00:00.121",
+  "difference" : 121
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/revenue_attribution-uk.pdf",
+  "size" : 396633
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2630,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847172,
+  "finish" : 1794204847244,
+  "duration" : "00:00:00.072",
+  "difference" : 72
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/competitor_analysis-uk.pdf",
+  "size" : 405252
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5419,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847246,
+  "finish" : 1794204847334,
+  "duration" : "00:00:00.088",
+  "difference" : 88
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/seo_copilot-ru.pdf",
+  "size" : 393724
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 1701,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847337,
+  "finish" : 1794204847409,
+  "duration" : "00:00:00.072",
+  "difference" : 72
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/keyword_recommendations-en.pdf",
+  "size" : 400761
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 3970,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847410,
+  "finish" : 1794204847483,
+  "duration" : "00:00:00.073",
+  "difference" : 73
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/monitoring-en.pdf",
+  "size" : 404075
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4969,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847484,
+  "finish" : 1794204847568,
+  "duration" : "00:00:00.084",
+  "difference" : 84
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/images-en.pdf",
+  "size" : 412063
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8067,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847569,
+  "finish" : 1794204847629,
+  "duration" : "00:00:00.060",
+  "difference" : 60
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/reports-ru.pdf",
+  "size" : 587414
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 70009,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847632,
+  "finish" : 1794204847813,
+  "duration" : "00:00:00.181",
+  "difference" : 181
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ai_mentions-uk.pdf",
+  "size" : 405939
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5548,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847815,
+  "finish" : 1794204847879,
+  "duration" : "00:00:00.064",
+  "difference" : 64
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/robots_sitemap-uk.pdf",
+  "size" : 395685
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2315,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847880,
+  "finish" : 1794204847934,
+  "duration" : "00:00:00.054",
+  "difference" : 54
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ctr_opportunities-en.pdf",
+  "size" : 412742
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8162,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204847936,
+  "finish" : 1794204848012,
+  "duration" : "00:00:00.076",
+  "difference" : 76
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ai_page_analysis-uk.pdf",
+  "size" : 404720
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5271,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848013,
+  "finish" : 1794204848085,
+  "duration" : "00:00:00.072",
+  "difference" : 72
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/metadata-en.pdf",
+  "size" : 413572
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 8342,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848087,
+  "finish" : 1794204848149,
+  "duration" : "00:00:00.062",
+  "difference" : 62
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/ga4-uk.pdf",
+  "size" : 418397
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 9768,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848150,
+  "finish" : 1794204848225,
+  "duration" : "00:00:00.075",
+  "difference" : 75
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/reports-en.pdf",
+  "size" : 575481
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 61071,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848228,
+  "finish" : 1794204848404,
+  "duration" : "00:00:00.176",
+  "difference" : 176
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/technical_seo-uk.pdf",
+  "size" : 408747
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 7023,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848405,
+  "finish" : 1794204848471,
+  "duration" : "00:00:00.066",
+  "difference" : 66
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/technical_seo-ru.pdf",
+  "size" : 409394
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 7153,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848471,
+  "finish" : 1794204848553,
+  "duration" : "00:00:00.082",
+  "difference" : 82
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/keyword_research-uk.pdf",
+  "size" : 402041
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4377,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848555,
+  "finish" : 1794204848620,
+  "duration" : "00:00:00.065",
+  "difference" : 65
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/geo_readiness-en.pdf",
+  "size" : 405633
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5657,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848622,
+  "finish" : 1794204848695,
+  "duration" : "00:00:00.073",
+  "difference" : 73
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/search_intent-uk.pdf",
+  "size" : 404693
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5266,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848696,
+  "finish" : 1794204848761,
+  "duration" : "00:00:00.065",
+  "difference" : 65
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/schema-ru.pdf",
+  "size" : 551795
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 55643,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848766,
+  "finish" : 1794204848921,
+  "duration" : "00:00:00.155",
+  "difference" : 155
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/post_fix_impact-en.pdf",
+  "size" : 402197
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 4599,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848922,
+  "finish" : 1794204848990,
+  "duration" : "00:00:00.068",
+  "difference" : 68
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/revenue_attribution-en.pdf",
+  "size" : 395762
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2473,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204848991,
+  "finish" : 1794204849044,
+  "duration" : "00:00:00.053",
+  "difference" : 53
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/schema-uk.pdf",
+  "size" : 544369
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 53269,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204849046,
+  "finish" : 1794204849251,
+  "duration" : "00:00:00.205",
+  "difference" : 205
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/action_plan-ru.pdf",
+  "size" : 404801
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 5476,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204849253,
+  "finish" : 1794204849341,
+  "duration" : "00:00:00.088",
+  "difference" : 88
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/history-en.pdf",
+  "size" : 392729
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 1499,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204849342,
+  "finish" : 1794204849404,
+  "duration" : "00:00:00.062",
+  "difference" : 62
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/geo_readiness-uk.pdf",
+  "size" : 406913
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 6266,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204849406,
+  "finish" : 1794204849496,
+  "duration" : "00:00:00.090",
+  "difference" : 90
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/page_seo-en.pdf",
+  "size" : 575499
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 61076,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204849499,
+  "finish" : 1794204849744,
+  "duration" : "00:00:00.245",
+  "difference" : 245
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/rank_tracking-en.pdf",
+  "size" : 396156
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2454,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204849746,
+  "finish" : 1794204849886,
+  "duration" : "00:00:00.140",
+  "difference" : 140
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/pagespeed-uk.pdf",
+  "size" : 432522
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 15017,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204849888,
+  "finish" : 1794204850010,
+  "duration" : "00:00:00.122",
+  "difference" : 122
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/revenue_attribution-ru.pdf",
+  "size" : 396898
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 2700,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204850012,
+  "finish" : 1794204850081,
+  "duration" : "00:00:00.069",
+  "difference" : 69
+}},{"itemDetails":{
+  "name" : "/workspace/aivisiory-codex/verification/html-hardening-2026-11-06/pdf-all/fix_verification-uk.pdf",
+  "size" : 497763
+},"validationResult":[ {
+  "details" : {
+    "passedRules" : 106,
+    "failedRules" : 0,
+    "passedChecks" : 39436,
+    "failedChecks" : 0,
+    "ruleSummaries" : [ ]
+  },
+  "jobEndStatus" : "normal",
+  "profileName" : "PDF/UA-1 validation profile",
+  "statement" : "PDF file is compliant with Validation Profile requirements.",
+  "compliant" : true
+} ],"processingTime":{
+  "start" : 1794204850083,
+  "finish" : 1794204850248,
+  "duration" : "00:00:00.165",
+  "difference" : 165
+}}],"batchSummary":{
+  "duration" : {
+    "start" : 1794204826403,
+    "finish" : 1794204850250,
+    "duration" : "00:00:23.847",
+    "difference" : 23847
+  },
+  "totalJobs" : 117,
+  "outOfMemory" : 0,
+  "veraExceptions" : 0,
+  "failedEncryptedJobs" : 0,
+  "failedParsingJobs" : 0,
+  "validationSummary" : {
+    "nonCompliantPdfaCount" : 0,
+    "failedJobCount" : 0,
+    "compliantPdfaCount" : 117,
+    "totalJobCount" : 117,
+    "successfulJobCount" : 117
+  },
+  "featuresSummary" : {
+    "failedJobCount" : 0,
+    "totalJobCount" : 0,
+    "successfulJobCount" : 0
+  },
+  "repairSummary" : {
+    "failedJobCount" : 0,
+    "totalJobCount" : 0,
+    "successfulJobCount" : 0
+  },
+  "multiJob" : true
+}}}
