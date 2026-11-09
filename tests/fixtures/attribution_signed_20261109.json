@@ -1,0 +1,285 @@
+{
+  "scope": "Supplied signed revenue allocations,not payment/refund processing",
+  "cases": {
+    "revenue_attribution/canonical_feature": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "orders": [
+          {
+            "id": "o1",
+            "occurred_at": "2026-10-01T00:00:00Z",
+            "revenue_cents": -101,
+            "touchpoints": [
+              {
+                "id": "c",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/c",
+                "channel": "c"
+              },
+              {
+                "id": "a",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/a",
+                "channel": "a"
+              },
+              {
+                "id": "b",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/b",
+                "channel": "b"
+              }
+            ]
+          }
+        ],
+        "model": "linear"
+      },
+      "expected_paths": {
+        "metrics.orders": 1,
+        "metrics.revenue_cents": -101,
+        "version": "revenue-attribution-20261109-signed",
+        "detail.allocations.0.channel": "a",
+        "detail.allocations.0.revenue_cents": -34,
+        "detail.allocations.1.channel": "b",
+        "detail.allocations.1.revenue_cents": -34,
+        "detail.allocations.2.channel": "c",
+        "detail.allocations.2.revenue_cents": -33
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "orders": [],
+        "model": "linear"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      },
+      "negative_cases": [
+        {
+          "name": "fractional_minor_unit",
+          "input": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "currency": "USD",
+            "orders": [
+              {
+                "id": "o1",
+                "occurred_at": "2026-10-01T00:00:00Z",
+                "revenue_cents": -1.5,
+                "touchpoints": [
+                  {
+                    "id": "c",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/c",
+                    "channel": "c"
+                  },
+                  {
+                    "id": "a",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/a",
+                    "channel": "a"
+                  },
+                  {
+                    "id": "b",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/b",
+                    "channel": "b"
+                  }
+                ]
+              }
+            ],
+            "model": "linear"
+          },
+          "error": "INVALID_INTEGER"
+        }
+      ],
+      "independent_reason": "Signed-101 minor units:linear-34,-34,-33 orderedtimestamp/id;first/last allocateall-101 toearliest/latest;conservation exact,emptyunknown,not causal revenue orprovider refund."
+    },
+    "revenue_attribution/first_touch": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "orders": [
+          {
+            "id": "o1",
+            "occurred_at": "2026-10-01T00:00:00Z",
+            "revenue_cents": -101,
+            "touchpoints": [
+              {
+                "id": "c",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/c",
+                "channel": "c"
+              },
+              {
+                "id": "a",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/a",
+                "channel": "a"
+              },
+              {
+                "id": "b",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/b",
+                "channel": "b"
+              }
+            ]
+          }
+        ],
+        "model": "first_touch"
+      },
+      "expected_paths": {
+        "metrics.orders": 1,
+        "metrics.revenue_cents": -101,
+        "version": "revenue-attribution-20261109-signed",
+        "detail.allocations.0.channel": "a",
+        "detail.allocations.0.revenue_cents": -101
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "orders": [],
+        "model": "first_touch"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      },
+      "negative_cases": [
+        {
+          "name": "fractional_minor_unit",
+          "input": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "currency": "USD",
+            "orders": [
+              {
+                "id": "o1",
+                "occurred_at": "2026-10-01T00:00:00Z",
+                "revenue_cents": -1.5,
+                "touchpoints": [
+                  {
+                    "id": "c",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/c",
+                    "channel": "c"
+                  },
+                  {
+                    "id": "a",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/a",
+                    "channel": "a"
+                  },
+                  {
+                    "id": "b",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/b",
+                    "channel": "b"
+                  }
+                ]
+              }
+            ],
+            "model": "first_touch"
+          },
+          "error": "INVALID_INTEGER"
+        }
+      ],
+      "independent_reason": "Signed-101 minor units:linear-34,-34,-33 orderedtimestamp/id;first/last allocateall-101 toearliest/latest;conservation exact,emptyunknown,not causal revenue orprovider refund."
+    },
+    "revenue_attribution/last_touch": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "orders": [
+          {
+            "id": "o1",
+            "occurred_at": "2026-10-01T00:00:00Z",
+            "revenue_cents": -101,
+            "touchpoints": [
+              {
+                "id": "c",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/c",
+                "channel": "c"
+              },
+              {
+                "id": "a",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/a",
+                "channel": "a"
+              },
+              {
+                "id": "b",
+                "occurred_at": "2026-09-30T12:00:00Z",
+                "url": "https://example.org/b",
+                "channel": "b"
+              }
+            ]
+          }
+        ],
+        "model": "last_touch"
+      },
+      "expected_paths": {
+        "metrics.orders": 1,
+        "metrics.revenue_cents": -101,
+        "version": "revenue-attribution-20261109-signed",
+        "detail.allocations.0.channel": "c",
+        "detail.allocations.0.revenue_cents": -101
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "orders": [],
+        "model": "last_touch"
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      },
+      "negative_cases": [
+        {
+          "name": "fractional_minor_unit",
+          "input": {
+            "start": "2026-10-01",
+            "end": "2026-10-31",
+            "currency": "USD",
+            "orders": [
+              {
+                "id": "o1",
+                "occurred_at": "2026-10-01T00:00:00Z",
+                "revenue_cents": -1.5,
+                "touchpoints": [
+                  {
+                    "id": "c",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/c",
+                    "channel": "c"
+                  },
+                  {
+                    "id": "a",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/a",
+                    "channel": "a"
+                  },
+                  {
+                    "id": "b",
+                    "occurred_at": "2026-09-30T12:00:00Z",
+                    "url": "https://example.org/b",
+                    "channel": "b"
+                  }
+                ]
+              }
+            ],
+            "model": "last_touch"
+          },
+          "error": "INVALID_INTEGER"
+        }
+      ],
+      "independent_reason": "Signed-101 minor units:linear-34,-34,-33 orderedtimestamp/id;first/last allocateall-101 toearliest/latest;conservation exact,emptyunknown,not causal revenue orprovider refund."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/first_touch-uk.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/first_touch-ru.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/last_touch-ru.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/canonical_feature-uk.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/first_touch-en.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/canonical_feature-en.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/last_touch-uk.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/canonical_feature-ru.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/attribution-signed-2026-11-09/presentation/last_touch-en.pdf",
+      "pages": 1,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/link-factors-2026-11-09/presentation-final/internal_repaired-uk.pdf",
+      "pages": 4,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/link-factors-2026-11-09/presentation-final/mixed-en.pdf",
+      "pages": 4,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/link-factors-2026-11-09/presentation-final/internal_repaired-en.pdf",
+      "pages": 4,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/link-factors-2026-11-09/presentation-final/internal_repaired-ru.pdf",
+      "pages": 4,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/link-factors-2026-11-09/presentation-final/mixed-ru.pdf",
+      "pages": 5,
+      "extractable_text": true
+    },
+    {
+      "file": "verification/link-factors-2026-11-09/presentation-final/mixed-uk.pdf",
+      "pages": 4,
+      "extractable_text": true
+    }
+  ],
+  "scope": "Extractable text,company marker andunencrypted PDF;semantic localized text assertions are inPHP chain tests. Not visual orPDF/UA certification."
+}

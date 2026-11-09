@@ -2,6 +2,11 @@
 declare(strict_types=1);
 require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';
 use AIVisiory\ServiceWorkbench\Executor;
+$relative=getenv('AIVISIORY_ATTRIBUTION_OUT')?:'verification/attribution-mentions-2026-11-04';
+if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$relative)||str_contains($relative,'..'))throw new RuntimeException('INVALID_OUTPUT');
+$out=dirname(__DIR__).'/'.$relative;
+if(getenv('AIVISIORY_ATTRIBUTION_OUT')){for($dir=$out;$dir!==dirname(__DIR__);$dir=dirname($dir))if(is_link($dir)||is_file($dir.'/receipt.json'))throw new RuntimeException('REFUSE_SEALED_OR_SYMLINK_OUTPUT');}
+if(!is_dir($out.'/pdf'))mkdir($out.'/pdf',0775,true);
 $n=0;
 function amlCheck(bool $ok,string $label):void{global $n;if(!$ok)throw new RuntimeException($label);$n++;}
 function amlReject(string $service,array $input,string $error):void{try{Executor::run($service,$input,8);throw new LogicException('INVALID_ACCEPTED');}catch(InvalidArgumentException $e){amlCheck($e->getMessage()===$error,$error.' got '.$e->getMessage());}}
@@ -12,4 +17,4 @@ $input=$base;$input['orders'][0]['revenue_cents']=0;$r=Executor::run('revenue_at
 $row=$fixture['ai_literal']['input']['responses'][0];$rows=[];for($i=0;$i<100;$i++)$rows[]=array_replace($row,['answer'=>'unmatched'.$i,'citations'=>[]]);$input=['entity'=>'Acme','responses'=>$rows];$r=Executor::run('ai_mentions',$input,8);amlCheck($r['metrics']['observations']===100&&$r['metrics']['entity_matches']===0&&$r['metrics']['entity_match_rate_percent']===0.0,'100 observations measured negative');$input['responses'][]=array_replace($row,['answer'=>'extra']);amlReject('ai_mentions',$input,'INVALID_ROWS');
 $row['citations']=[];for($i=0;$i<50;$i++)$row['citations'][]='https://example.org/c'.$i;$r=Executor::run('ai_mentions',['entity'=>'Acme','responses'=>[$row]],8);amlCheck($r['metrics']['listed_citations']===50&&count($r['detail']['observations'][0]['citation_hosts'])===1,'50 supplied citations not 50 hosts');
 foreach(['answer'=>20000,'prompt'=>2000] as $field=>$limit){$row=$fixture['ai_literal']['input']['responses'][0];$row[$field]=str_repeat('x',$limit);$r=Executor::run('ai_mentions',['entity'=>'Acme','responses'=>[$row]],8);amlCheck($r['metrics']['observations']===1,$field.' exact byte boundary');$row[$field].='x';amlReject('ai_mentions',['entity'=>'Acme','responses'=>[$row]],'INVALID_TEXT');}
-file_put_contents(__DIR__.'/../verification/attribution-mentions-2026-11-04/limits.json',json_encode(['status'=>'PASS','assertions'=>$n,'scope'=>'500/501 orders,50/51 touches,100/101 observations,50 citations,explicit zero and text byte limits'],JSON_PRETTY_PRINT));echo "PASS $n attribution/mention limit assertions\n";
+file_put_contents($out.'/limits.json',json_encode(['status'=>'PASS','assertions'=>$n,'scope'=>'500/501 orders,50/51 touches,100/101 observations,50 citations,explicit zero and text byte limits'],JSON_PRETTY_PRINT));echo "PASS $n attribution/mention limit assertions\n";

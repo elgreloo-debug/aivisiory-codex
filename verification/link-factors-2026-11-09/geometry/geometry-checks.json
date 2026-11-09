@@ -1,0 +1,44 @@
+{
+  "scope": "Poppler word bounding boxes for every exported page; contact sheets/previews for selected input mode; not complete visual/PDF-UA certification",
+  "pdfs": 6,
+  "pages": 25,
+  "results": [
+    {
+      "file": "internal_repaired-en.pdf",
+      "pages": 4,
+      "words": 699,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "internal_repaired-ru.pdf",
+      "pages": 4,
+      "words": 681,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "internal_repaired-uk.pdf",
+      "pages": 4,
+      "words": 678,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "mixed-en.pdf",
+      "pages": 4,
+      "words": 816,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "mixed-ru.pdf",
+      "pages": 5,
+      "words": 800,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "mixed-uk.pdf",
+      "pages": 4,
+      "words": 792,
+      "page_bounds": "PASS"
+    }
+  ],
+  "temporary_raster_previews": "Own transient raster previews,not manual certification"
+}

@@ -1,0 +1,62 @@
+{
+  "scope": "Poppler word bounding boxes for every exported page; contact sheets/previews for selected input mode; not complete visual/PDF-UA certification",
+  "pdfs": 9,
+  "pages": 9,
+  "results": [
+    {
+      "file": "canonical_feature-en.pdf",
+      "pages": 1,
+      "words": 122,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "canonical_feature-ru.pdf",
+      "pages": 1,
+      "words": 127,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "canonical_feature-uk.pdf",
+      "pages": 1,
+      "words": 126,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "first_touch-en.pdf",
+      "pages": 1,
+      "words": 101,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "first_touch-ru.pdf",
+      "pages": 1,
+      "words": 106,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "first_touch-uk.pdf",
+      "pages": 1,
+      "words": 105,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "last_touch-en.pdf",
+      "pages": 1,
+      "words": 101,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "last_touch-ru.pdf",
+      "pages": 1,
+      "words": 106,
+      "page_bounds": "PASS"
+    },
+    {
+      "file": "last_touch-uk.pdf",
+      "pages": 1,
+      "words": 105,
+      "page_bounds": "PASS"
+    }
+  ],
+  "temporary_raster_previews": "Own transient raster previews,not manual certification"
+}

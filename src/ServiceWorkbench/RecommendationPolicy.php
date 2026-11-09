@@ -16,6 +16,7 @@ final class RecommendationPolicy {
   if(!in_array($severity,['critical','high','medium','low'],true))$severity=match($evidence['priority']??null){'P0'=>'critical','P1','high'=>'high','P3','low'=>'low',default=>'medium'};
   if(is_string($original)&&isset(self::CODES[$original]))$code=$original;
   $factors=self::CODES[$code]??self::SERVICES[$service]??['O16'];
+  if($code==='BROKEN_LINK_TARGET')$factors=($evidence['internal']??false)===true?['A21','E08']:['A21'];
   if($code==='POOR_CWV')$factors=[match($evidence['metric']??null){'lcp_ms'=>'C01','inp_ms'=>'C02','cls'=>'C03',default=>'C06'}];
   $category=match($factors[0][0]){'A'=>'TECHNICAL_SEO','B'=>'ON_PAGE_SEO','C'=>'PERFORMANCE','E'=>'INTERNAL_LINKING','G'=>'AI_VISIBILITY','H','I'=>'UX_CRO','O'=>'ANALYTICS',default=>'GROWTH_OPPORTUNITY'};
   return ['code'=>$code,'factors'=>$factors,'category'=>$category,'status'=>'ISSUE','severity'=>$severity,'source'=>$source,'observed_at'=>$at,'evidence'=>$evidence];

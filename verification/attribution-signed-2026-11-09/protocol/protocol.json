@@ -1,0 +1,46 @@
+{
+    "status": "PASS",
+    "assertions": 86,
+    "canonical_services": 35,
+    "covered_modes": 5,
+    "modes": {
+        "gsc\/observations": {
+            "service_id": "gsc",
+            "executor_service": "gsc",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/p2_gsc_20261109.json#cases.gsc\/observations",
+            "status": "PASS"
+        },
+        "ga4\/observations": {
+            "service_id": "ga4",
+            "executor_service": "ga4",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/p2_ga4_20261109.json#cases.ga4\/observations",
+            "status": "PASS"
+        },
+        "revenue_attribution\/canonical_feature": {
+            "service_id": "post_fix_impact",
+            "executor_service": "revenue_attribution",
+            "mode": "canonical_feature",
+            "fixture": "tests\/fixtures\/attribution_signed_20261109.json#cases.revenue_attribution\/canonical_feature",
+            "status": "PASS"
+        },
+        "revenue_attribution\/first_touch": {
+            "service_id": "post_fix_impact",
+            "executor_service": "revenue_attribution",
+            "mode": "first_touch",
+            "fixture": "tests\/fixtures\/attribution_signed_20261109.json#cases.revenue_attribution\/first_touch",
+            "status": "PASS"
+        },
+        "revenue_attribution\/last_touch": {
+            "service_id": "post_fix_impact",
+            "executor_service": "revenue_attribution",
+            "mode": "last_touch",
+            "fixture": "tests\/fixtures\/attribution_signed_20261109.json#cases.revenue_attribution\/last_touch",
+            "status": "PASS"
+        }
+    },
+    "failures": [],
+    "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical\/quality predicate or full service acceptance.",
+    "fully_accepted_services": 0
+}

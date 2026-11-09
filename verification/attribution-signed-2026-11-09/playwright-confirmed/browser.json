@@ -1,0 +1,318 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "first_touch saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch total en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch allocation a en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch table headers en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch persisted rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch total en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch allocation c en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch table headers en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch persisted rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear saved en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear total en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation a en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation b en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation c en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear table headers en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear persisted rows en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear width 390 en",
+      "status": "PASS"
+    },
+    {
+      "name": "linear width 1280 en",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch total ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch allocation a ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch table headers ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch persisted rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch width 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch width 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch total ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch allocation c ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch table headers ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch persisted rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch width 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch width 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear saved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear total ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation a ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation b ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation c ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear table headers ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear persisted rows ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear width 390 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "linear width 1280 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch total uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch dynamic rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch allocation a uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch table headers uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch persisted rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch width 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first_touch width 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch total uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch dynamic rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch allocation c uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch table headers uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch persisted rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch width 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "last_touch width 1280 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear saved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear total uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear dynamic rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation a uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation b uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear allocation c uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear table headers uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear persisted rows uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear width 390 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "linear width 1280 uk",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Local Chromium JSON upload→Store→dynamic/SSR signed allocation tables, EN/RU/UK,390/1280 widths. No real provider orfull accessibility acceptance."
+}

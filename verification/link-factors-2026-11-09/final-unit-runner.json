@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/link_response_factors_20261109.php",
+      "status": "PASS",
+      "log": "verification/link-factors-2026-11-09/final-unit-runner-logs/0-link_response_factors_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 236 A21/E08 supplied-capture factor assertions\n",
+      "seconds": 0.785
+    },
+    {
+      "file": "tests/link_responses_20261105.php",
+      "status": "PASS",
+      "log": "verification/link-factors-2026-11-09/final-unit-runner-logs/1-link_responses_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 308 link response assertions\n",
+      "seconds": 0.969
+    }
+  ],
+  "assertions_enabled": true
+}

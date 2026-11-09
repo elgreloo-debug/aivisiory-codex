@@ -1,0 +1,52 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 210,
+    "selected_modes": [
+        "revenue_attribution\/canonical_feature",
+        "revenue_attribution\/first_touch",
+        "revenue_attribution\/last_touch"
+    ],
+    "modes": {
+        "revenue_attribution\/canonical_feature": {
+            "status": "PASS",
+            "parent": "post_fix_impact",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 78,
+            "oracle": "tests\/fixtures\/attribution_signed_20261109.json#cases.revenue_attribution\/canonical_feature",
+            "saved_context_fixture_only": false,
+            "saved_producer": "page_seo"
+        },
+        "revenue_attribution\/first_touch": {
+            "status": "PASS",
+            "parent": "post_fix_impact",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 66,
+            "oracle": "tests\/fixtures\/attribution_signed_20261109.json#cases.revenue_attribution\/first_touch",
+            "saved_context_fixture_only": false,
+            "saved_producer": "page_seo"
+        },
+        "revenue_attribution\/last_touch": {
+            "status": "PASS",
+            "parent": "post_fix_impact",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 66,
+            "oracle": "tests\/fixtures\/attribution_signed_20261109.json#cases.revenue_attribution\/last_touch",
+            "saved_context_fixture_only": false,
+            "saved_producer": "page_seo"
+        }
+    },
+    "failures": []
+}

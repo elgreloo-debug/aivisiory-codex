@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/attribution_signed_20261109.php",
+      "status": "PASS",
+      "log": "verification/attribution-signed-2026-11-09/final-unit-runner-logs/0-attribution_signed_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 436 signed attribution,old-positive andmethod-version assertions\n",
+      "seconds": 0.107
+    },
+    {
+      "file": "tests/attribution_mentions_20261104.php",
+      "status": "PASS",
+      "log": "verification/attribution-signed-2026-11-09/final-unit-runner-logs/1-attribution_mentions_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 248 attribution/mention assertions\n",
+      "seconds": 0.714
+    },
+    {
+      "file": "tests/attribution_mentions_limits_20261104.php",
+      "status": "PASS",
+      "log": "verification/attribution-signed-2026-11-09/final-unit-runner-logs/2-attribution_mentions_limits_20261104.log",
+      "exit_code": 0,
+      "output": "PASS 15 attribution/mention limit assertions\n",
+      "seconds": 0.099
+    }
+  ],
+  "assertions_enabled": true
+}

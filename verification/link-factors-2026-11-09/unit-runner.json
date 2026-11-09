@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/link_response_factors_20261109.php",
+      "status": "PASS",
+      "log": "verification/link-factors-2026-11-09/unit-runner-logs/0-link_response_factors_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 224 A21/E08 supplied-capture factor assertions\n",
+      "seconds": 0.503
+    },
+    {
+      "file": "tests/link_responses_20261105.php",
+      "status": "FAIL",
+      "log": "verification/link-factors-2026-11-09/unit-runner-logs/1-link_responses_20261105.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: other method unchanged metadata in /var/www/html/tests/link_responses_20261105.php:9\nStack trace:\n#0 /var/www/html/tests/link_responses_20261105.php(34): linkCheck()\n#1 {main}\n  thrown in /var/www/html/tests/link_responses_20261105.php on line 9\n",
+      "seconds": 0.114
+    },
+    {
+      "file": "tests/link_metric_labels_20261105.php",
+      "status": "PASS",
+      "log": "verification/link-factors-2026-11-09/unit-runner-logs/2-link_metric_labels_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 28 localized HTML/PDF metric-label assertions\n",
+      "seconds": 0.281
+    }
+  ],
+  "assertions_enabled": true
+}

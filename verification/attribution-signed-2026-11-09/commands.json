@@ -1,0 +1,76 @@
+{
+  "container": "aivisiory-audit-20261103-scheduler-1",
+  "database_guard": "AIVISIORY_DISPOSABLE_DB=YES;only aivisiory_integration_test",
+  "unit_final": {
+    "env": {
+      "AIVISIORY_ATTRIBUTION_OUT": "verification/attribution-signed-2026-11-09/legacy-regression"
+    },
+    "tests": [
+      "tests/attribution_signed_20261109.php",
+      "tests/attribution_mentions_20261104.php",
+      "tests/attribution_mentions_limits_20261104.php"
+    ],
+    "runner": "scripts/run_php_unit_with_environment_report.py",
+    "timeout_seconds": 60,
+    "result": "final-unit-runner.json"
+  },
+  "signed_store_modes": [
+    "revenue_attribution/canonical_feature",
+    "revenue_attribution/first_touch",
+    "revenue_attribution/last_touch"
+  ],
+  "signed_p1_modes": [
+    "revenue_attribution/canonical_feature",
+    "revenue_attribution/first_touch",
+    "revenue_attribution/last_touch",
+    "gsc/observations",
+    "ga4/observations"
+  ],
+  "factor_final": {
+    "env": {
+      "AIVISIORY_DISPOSABLE_DB": "YES",
+      "AIVISIORY_LINK_FACTOR_OUT": "verification/link-factors-2026-11-09/presentation-final"
+    },
+    "tests": [
+      "tests/link_response_factors_20261109.php",
+      "tests/link_responses_20261105.php"
+    ],
+    "result": "verification/link-factors-2026-11-09/final-unit-runner.json"
+  },
+  "factor_store_p1_mode": "broken_links/html",
+  "browser_final": {
+    "command": [
+      "python3",
+      "tests/browser_signed_attribution_20261109.py"
+    ],
+    "env": {
+      "AIVISIORY_SIGNED_PLAYWRIGHT_OUT": "verification/attribution-signed-2026-11-09/playwright-confirmed"
+    },
+    "result": "playwright-confirmed/browser.json"
+  },
+  "geometry": {
+    "command_prefix": [
+      "python3",
+      "tests/check_pdf_geometry.py",
+      "--all-files"
+    ],
+    "folders": [
+      "verification/attribution-signed-2026-11-09/presentation",
+      "verification/link-factors-2026-11-09/presentation-final"
+    ],
+    "note": "Explicit fresh --report-dir;own transient rasters removed afterPASS"
+  },
+  "ledger_increment": [
+    "python3",
+    "scripts/append_link_response_acceptance_20261109.py"
+  ],
+  "not_run": [
+    "full regression",
+    "million-row import",
+    "all35 service PDF regeneration",
+    "Firefox/Safari",
+    "human screen-reader/PDF-UA",
+    "live/external APIs",
+    "production"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "selenium_container_attempt": "BLOCKED_ENV: Python selenium module absent;no installation performed",
+  "fallback": "Existing host Playwright/Chromium;explicit proxy bypass restricted tolocal container address,external traffic retains session proxy",
+  "initial_playwright_attempt": "Login form unavailable until explicit local routing configured;finally cleanup completed",
+  "second_playwright_attempt": "Ambiguous selector matched password andOAuth buttons;no OAuth click occurred. Selector narrowed topassword form.",
+  "authoritative_result": "playwright-confirmed/browser.json",
+  "cleanup": "Own disposable project/user/tenant rows andephemeral PHP server/log removed;existing Docker services preserved."
+}

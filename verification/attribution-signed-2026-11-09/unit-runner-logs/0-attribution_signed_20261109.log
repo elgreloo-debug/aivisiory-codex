@@ -1,0 +1,7 @@
+PHP Fatal error:  Uncaught InvalidArgumentException: MIXED_CURRENCY in /var/www/html/src/ServiceWorkbench/Analytics.php:66
+Stack trace:
+#0 /var/www/html/src/ServiceWorkbench/Analyses.php(30): AIVisiory\ServiceWorkbench\Analytics::attribution()
+#1 /var/www/html/src/ServiceWorkbench/Executor.php(76): AIVisiory\ServiceWorkbench\Analyses::run()
+#2 /var/www/html/tests/attribution_signed_20261109.php(33): AIVisiory\ServiceWorkbench\Executor::run()
+#3 {main}
+  thrown in /var/www/html/src/ServiceWorkbench/Analytics.php on line 66

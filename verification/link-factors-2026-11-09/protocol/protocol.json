@@ -1,0 +1,18 @@
+{
+    "status": "PASS",
+    "assertions": 50,
+    "canonical_services": 35,
+    "covered_modes": 1,
+    "modes": {
+        "broken_links\/html": {
+            "service_id": "broken_links",
+            "executor_service": "broken_links",
+            "mode": "html",
+            "fixture": "tests\/fixtures\/link_response_factors_20261109.json#cases.broken_links\/html",
+            "status": "PASS"
+        }
+    },
+    "failures": [],
+    "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical\/quality predicate or full service acceptance.",
+    "fully_accepted_services": 0
+}

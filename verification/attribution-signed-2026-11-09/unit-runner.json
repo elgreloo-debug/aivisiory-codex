@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/attribution_signed_20261109.php",
+      "status": "FAIL",
+      "log": "verification/attribution-signed-2026-11-09/unit-runner-logs/0-attribution_signed_20261109.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught InvalidArgumentException: MIXED_CURRENCY in /var/www/html/src/ServiceWorkbench/Analytics.php:66\nStack trace:\n#0 /var/www/html/src/ServiceWorkbench/Analyses.php(30): AIVisiory\\ServiceWorkbench\\Analytics::attribution()\n#1 /var/www/html/src/ServiceWorkbench/Executor.php(76): AIVisiory\\ServiceWorkbench\\Analyses::run()\n#2 /var/www/html/tests/attribution_signed_20261109.php(33): AIVisiory\\ServiceWorkbench\\Executor::run()\n#3 {main}\n  thrown in /var/www/html/src/ServiceWorkbench/Analytics.php on line 66\n",
+      "seconds": 0.061
+    },
+    {
+      "file": "tests/metadata_version_contracts.php",
+      "status": "PASS",
+      "log": "verification/attribution-signed-2026-11-09/unit-runner-logs/1-metadata_version_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 19 metadata method-version contracts\n",
+      "seconds": 0.04
+    }
+  ],
+  "assertions_enabled": true
+}

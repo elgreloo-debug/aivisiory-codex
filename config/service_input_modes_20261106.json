@@ -852,9 +852,9 @@
       "modes": [
         {
           "id": "html",
-          "fixture": "tests/fixtures/p2_crawl_20261109.json",
-          "case": "broken_links",
-          "source": "Independent supplied-capture oracle and counterexample;P2 persistence/atomic rejection",
+          "fixture": "tests/fixtures/link_response_factors_20261109.json",
+          "case": "broken_links/html",
+          "source": "Independent A21/E08 supplied-capture states/counts andinternal-only repair counterexample",
           "required_business_fields": [
             "html"
           ],
@@ -1329,7 +1329,7 @@
         {
           "service_id": "revenue_attribution",
           "id": "canonical_feature",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/attribution_signed_20261109.json",
           "case": "revenue_attribution/canonical_feature",
           "required_business_fields": [
             "start",
@@ -1342,12 +1342,13 @@
           "api_resolved_fields": [],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
           "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
-          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Independent signed minor-unit allocations andactual Store/PDF chain;new isolated method"
         },
         {
           "service_id": "revenue_attribution",
           "id": "first_touch",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/attribution_signed_20261109.json",
           "case": "revenue_attribution/first_touch",
           "required_business_fields": [
             "start",
@@ -1360,12 +1361,13 @@
           "api_resolved_fields": [],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
           "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
-          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Independent signed minor-unit allocations andactual Store/PDF chain;new isolated method"
         },
         {
           "service_id": "revenue_attribution",
           "id": "last_touch",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/attribution_signed_20261109.json",
           "case": "revenue_attribution/last_touch",
           "required_business_fields": [
             "start",
@@ -1378,7 +1380,8 @@
           "api_resolved_fields": [],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
           "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
-          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Independent signed minor-unit allocations andactual Store/PDF chain;new isolated method"
         }
       ]
     },

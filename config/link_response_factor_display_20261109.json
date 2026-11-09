@@ -1,0 +1,20 @@
+{
+  "en": {
+    "limitation": "Only supplied HTTP observations matched to links in this HTML snapshot. 404/410 mean a missing target in that capture; 2xx is only a supplied available response. Restrictions, redirects, server errors and missing captures remain unknown. E08 includes same-origin targets only. No live, soft-404, content, freshness, authenticity or site-wide verification.",
+    "NEEDS_REVIEW": "Verify the supplied 404/410 using current authoritative evidence. Review the source link and intended target before changing either.",
+    "OBSERVED": "Review the scope of the supplied available responses; they do not establish that every link works or that the content is correct.",
+    "NOT_MEASURED": "Supply matched HTTP observations for the linked targets. Missing or unresolved responses do not establish working or broken links."
+  },
+  "ru": {
+    "limitation": "Только предоставленные HTTP-наблюдения, сопоставленные со ссылками этого HTML-снимка. 404/410 означают отсутствие цели в этом наблюдении; 2xx — только предоставленный ответ доступности. Ограничения доступа, редиректы, ошибки сервера и отсутствующие ответы остаются неизвестными. E08 учитывает только цели того же origin. Реальные запросы, soft 404, содержимое, актуальность, подлинность и весь сайт не проверены.",
+    "NEEDS_REVIEW": "Проверьте предоставленные 404/410 по актуальным достоверным данным. Уточните исходную ссылку и целевую страницу до изменения.",
+    "OBSERVED": "Проверьте охват предоставленных ответов доступности: они не доказывают исправность всех ссылок или корректность содержимого.",
+    "NOT_MEASURED": "Предоставьте HTTP-наблюдения для целей ссылок. Отсутствующие или неопределённые ответы не доказывают исправность или поломку ссылок."
+  },
+  "uk": {
+    "limitation": "Лише надані HTTP-спостереження, зіставлені з посиланнями цього HTML-знімка. 404/410 означають відсутність цілі в цьому спостереженні; 2xx — лише надана відповідь доступності. Обмеження доступу, перенаправлення, помилки сервера та відсутні відповіді залишаються невідомими. E08 враховує лише цілі того самого origin. Реальні запити, soft 404, вміст, актуальність, справжність і весь сайт не перевірено.",
+    "NEEDS_REVIEW": "Перевірте надані 404/410 за актуальними достовірними даними. Уточніть вихідне посилання та цільову сторінку до зміни.",
+    "OBSERVED": "Перевірте охоплення наданих відповідей доступності: вони не доводять справність усіх посилань або правильність вмісту.",
+    "NOT_MEASURED": "Надайте HTTP-спостереження для цілей посилань. Відсутні або невизначені відповіді не доводять справність чи несправність посилань."
+  }
+}

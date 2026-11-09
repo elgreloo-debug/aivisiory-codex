@@ -1,0 +1,383 @@
+{
+  "scope": "Independent supplied404/410 vs2xx/unknown counts andsame-origin subset;not full broken-link acceptance",
+  "url": "https://example.org/a",
+  "factor_cases": {
+    "mixed": {
+      "input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": [
+          {
+            "url": "https://example.org/missing",
+            "status": 404,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://other.example/missing",
+            "status": 410,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://example.org/ok",
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://example.org/unknown",
+            "status": 403,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "A21": {
+          "status": "NEEDS_REVIEW",
+          "not_found_observations": 2,
+          "available_observations": 1,
+          "unresolved_observations": 1,
+          "targets_without_response": 0,
+          "linked_targets": 4
+        },
+        "E08": {
+          "status": "NEEDS_REVIEW",
+          "not_found_observations": 1,
+          "available_observations": 1,
+          "unresolved_observations": 1,
+          "targets_without_response": 0,
+          "linked_targets": 3
+        }
+      }
+    },
+    "internal_repaired": {
+      "input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": [
+          {
+            "url": "https://example.org/missing",
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://other.example/missing",
+            "status": 410,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://example.org/ok",
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://example.org/unknown",
+            "status": 403,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "A21": {
+          "status": "NEEDS_REVIEW",
+          "not_found_observations": 1,
+          "available_observations": 2,
+          "unresolved_observations": 1,
+          "targets_without_response": 0,
+          "linked_targets": 4
+        },
+        "E08": {
+          "status": "OBSERVED",
+          "not_found_observations": 0,
+          "available_observations": 2,
+          "unresolved_observations": 1,
+          "targets_without_response": 0,
+          "linked_targets": 3
+        }
+      }
+    },
+    "missing_captures": {
+      "input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": []
+      },
+      "expected": {
+        "A21": {
+          "status": "NOT_MEASURED",
+          "not_found_observations": 0,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 4,
+          "linked_targets": 4
+        },
+        "E08": {
+          "status": "NOT_MEASURED",
+          "not_found_observations": 0,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 3,
+          "linked_targets": 3
+        }
+      }
+    },
+    "external_only": {
+      "input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": [
+          {
+            "url": "https://other.example/missing",
+            "status": 410,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "A21": {
+          "status": "NEEDS_REVIEW",
+          "not_found_observations": 1,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 3,
+          "linked_targets": 4
+        },
+        "E08": {
+          "status": "NOT_MEASURED",
+          "not_found_observations": 0,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 3,
+          "linked_targets": 3
+        }
+      }
+    },
+    "restricted_only": {
+      "input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": [
+          {
+            "url": "https://example.org/unknown",
+            "status": 403,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "A21": {
+          "status": "NOT_MEASURED",
+          "not_found_observations": 0,
+          "available_observations": 0,
+          "unresolved_observations": 1,
+          "targets_without_response": 3,
+          "linked_targets": 4
+        },
+        "E08": {
+          "status": "NOT_MEASURED",
+          "not_found_observations": 0,
+          "available_observations": 0,
+          "unresolved_observations": 1,
+          "targets_without_response": 2,
+          "linked_targets": 3
+        }
+      }
+    },
+    "external_page_links": {
+      "input": {
+        "html": "<a href=\"https://other.example/missing\">External</a>",
+        "link_responses": [
+          {
+            "url": "https://other.example/missing",
+            "status": 410,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "A21": {
+          "status": "NEEDS_REVIEW",
+          "not_found_observations": 1,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 0,
+          "linked_targets": 1
+        },
+        "E08": {
+          "status": "NOT_MEASURED",
+          "not_found_observations": 0,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 0,
+          "linked_targets": 0
+        }
+      }
+    },
+    "cross_origin_base": {
+      "input": {
+        "html": "<base href=\"https://other.example/\"><a href=\"missing\">External</a>",
+        "link_responses": [
+          {
+            "url": "https://other.example/missing",
+            "status": 410,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "A21": {
+          "status": "NEEDS_REVIEW",
+          "not_found_observations": 1,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 0,
+          "linked_targets": 1
+        },
+        "E08": {
+          "status": "NOT_MEASURED",
+          "not_found_observations": 0,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 0,
+          "linked_targets": 0
+        }
+      }
+    },
+    "internal_gone": {
+      "input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": [
+          {
+            "url": "https://example.org/missing",
+            "status": 410,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "A21": {
+          "status": "NEEDS_REVIEW",
+          "not_found_observations": 1,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 3,
+          "linked_targets": 4
+        },
+        "E08": {
+          "status": "NEEDS_REVIEW",
+          "not_found_observations": 1,
+          "available_observations": 0,
+          "unresolved_observations": 0,
+          "targets_without_response": 2,
+          "linked_targets": 3
+        }
+      }
+    },
+    "available_subset": {
+      "input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": [
+          {
+            "url": "https://example.org/missing",
+            "status": 204,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "A21": {
+          "status": "OBSERVED",
+          "not_found_observations": 0,
+          "available_observations": 1,
+          "unresolved_observations": 0,
+          "targets_without_response": 3,
+          "linked_targets": 4
+        },
+        "E08": {
+          "status": "OBSERVED",
+          "not_found_observations": 0,
+          "available_observations": 1,
+          "unresolved_observations": 0,
+          "targets_without_response": 2,
+          "linked_targets": 3
+        }
+      }
+    }
+  },
+  "cases": {
+    "broken_links/html": {
+      "input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": [
+          {
+            "url": "https://example.org/missing",
+            "status": 404,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://other.example/missing",
+            "status": 410,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://example.org/ok",
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://example.org/unknown",
+            "status": 403,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected_paths": {
+        "detail.link_response_factor_observations.A21.status": "NEEDS_REVIEW",
+        "detail.link_response_factor_observations.A21.evidence.not_found_observations": 2,
+        "detail.link_response_factor_observations.A21.evidence.available_observations": 1,
+        "detail.link_response_factor_observations.A21.evidence.unresolved_observations": 1,
+        "detail.link_response_factor_observations.A21.evidence.targets_without_response": 0,
+        "detail.link_response_factor_observations.A21.evidence.linked_targets": 4,
+        "detail.link_response_factor_observations.E08.status": "NEEDS_REVIEW",
+        "detail.link_response_factor_observations.E08.evidence.not_found_observations": 1,
+        "detail.link_response_factor_observations.E08.evidence.available_observations": 1,
+        "detail.link_response_factor_observations.E08.evidence.unresolved_observations": 1,
+        "detail.link_response_factor_observations.E08.evidence.targets_without_response": 0,
+        "detail.link_response_factor_observations.E08.evidence.linked_targets": 3
+      },
+      "counterexample_input": {
+        "html": "<a href=\"/missing\">Missing</a><a href=\"https://other.example/missing\">External</a><a href=\"/ok\">Available</a><a href=\"/unknown\">Restricted</a>",
+        "link_responses": [
+          {
+            "url": "https://example.org/missing",
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://other.example/missing",
+            "status": 410,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://example.org/ok",
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z"
+          },
+          {
+            "url": "https://example.org/unknown",
+            "status": 403,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "detail.link_response_factor_observations.A21.status": "NEEDS_REVIEW",
+        "detail.link_response_factor_observations.A21.evidence.not_found_observations": 1,
+        "detail.link_response_factor_observations.A21.evidence.available_observations": 2,
+        "detail.link_response_factor_observations.A21.evidence.unresolved_observations": 1,
+        "detail.link_response_factor_observations.A21.evidence.targets_without_response": 0,
+        "detail.link_response_factor_observations.A21.evidence.linked_targets": 4,
+        "detail.link_response_factor_observations.E08.status": "OBSERVED",
+        "detail.link_response_factor_observations.E08.evidence.not_found_observations": 0,
+        "detail.link_response_factor_observations.E08.evidence.available_observations": 2,
+        "detail.link_response_factor_observations.E08.evidence.unresolved_observations": 1,
+        "detail.link_response_factor_observations.E08.evidence.targets_without_response": 0,
+        "detail.link_response_factor_observations.E08.evidence.linked_targets": 3
+      },
+      "independent_reason": "Two missing captures includingone same-origin. Repair onlyinternal404 to200 leavesexternal410: A21 stillreview,E08 onlyavailableobservations.403 remains unresolved;no site-wide inference."
+    }
+  }
+}

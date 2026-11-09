@@ -1,0 +1,21 @@
+<h3>Отчёт #7192 · revenue_attribution</h3><p>Частичный анализ</p><p>Источник: USER_SUPPLIED_DATA · 2026-11-09T15:14:51Z</p><p class="billing-state" role="status"><strong>Оплата: DISABLED_UNPRICED</strong> Для сервиса нет подтверждённой цены. Платный запуск закрыт; локальный отчёт не создаёт списание.</p><h4>Показатели</h4><dl class="metrics"><div><dt>Заказы</dt><dd>1 шт.<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Выручка</dt><dd>-101 мин. ден. ед. USD<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div></dl><section class="allocation-evidence"><h4>Распределение предоставленной выручки</h4><div class="table-responsive"><table><caption>Модель распределения: Первое касание</caption><thead><tr><th scope="col">URL</th><th scope="col">Канал</th><th scope="col">Распределённая выручка</th></tr></thead><tbody><tr><td>https://example.org/a</td><td>a</td><td>-101 мин. ден. ед. USD</td></tr></tbody></table></div></section><section class="service-evidence"><h4>Доказательства и результаты проверок</h4><p class="muted">В этом результате нет отдельных записей о проверках.</p></section><p><a class="button secondary" href="/aivisiory/analysis-workspace?project_id=553&amp;lang=ru&amp;service_report_id=7192#service-workbench">Повторить анализ</a> <small>Откроется форма повторной проверки того же сервиса и страницы; запустите её вручную. Исторический отчёт остаётся неизменным.</small></p><h4>Рекомендации</h4><details><summary>Данные импорта (дополнительно)</summary><pre>{
+    &quot;model&quot;: &quot;first_touch&quot;,
+    &quot;method&quot;: &quot;Descriptive allocation of supplied touchpoints, not incremental\/causal revenue; signed minor units, including supplied adjustments; linear remainder assigned symmetrically by timestamp\/id order&quot;,
+    &quot;period&quot;: {
+        &quot;end&quot;: &quot;2026-10-31&quot;,
+        &quot;kind&quot;: &quot;SUPPLIED_DATE_RANGE&quot;,
+        &quot;start&quot;: &quot;2026-10-01&quot;
+    },
+    &quot;metrics&quot;: {
+        &quot;orders&quot;: 1,
+        &quot;revenue_cents&quot;: -101
+    },
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;allocations&quot;: [
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/a&quot;,
+            &quot;channel&quot;: &quot;a&quot;,
+            &quot;revenue_cents&quot;: -101
+        }
+    ]
+}</pre></details><p class="muted">Проверены предоставленные данные; внешние API, модель и браузер не вызывались, изменения не применялись автоматически.</p><p class="muted">Частичный результат относится к измеренной части; полный анализ, платный запуск и проверка внешнего источника ещё не завершены.</p>

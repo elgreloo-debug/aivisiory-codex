@@ -1,0 +1,21 @@
+<h3>Звіт #7193 · revenue_attribution</h3><p>Частковий аналіз</p><p>Джерело: USER_SUPPLIED_DATA · 2026-11-09T15:14:51Z</p><p class="billing-state" role="status"><strong>Оплата: DISABLED_UNPRICED</strong> Для сервісу немає підтвердженої ціни. Платний запуск закрито; локальний звіт не створює списання.</p><h4>Показники</h4><dl class="metrics"><div><dt>Замовлення</dt><dd>1 шт.<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Дохід</dt><dd>-101 мін. грош. од. USD<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div></dl><section class="allocation-evidence"><h4>Розподіл наданого доходу</h4><div class="table-responsive"><table><caption>Модель розподілу: Перше торкання</caption><thead><tr><th scope="col">URL</th><th scope="col">Канал</th><th scope="col">Розподілений дохід</th></tr></thead><tbody><tr><td>https://example.org/a</td><td>a</td><td>-101 мін. грош. од. USD</td></tr></tbody></table></div></section><section class="service-evidence"><h4>Докази та результати перевірок</h4><p class="muted">У цьому результаті немає окремих записів перевірок.</p></section><p><a class="button secondary" href="/aivisiory/analysis-workspace?project_id=553&amp;lang=uk&amp;service_report_id=7193#service-workbench">Повторити аналіз</a> <small>Відкриється форма повторної перевірки того самого сервісу й сторінки; запустіть її вручну. Історичний звіт залишається незмінним.</small></p><h4>Рекомендації</h4><details><summary>Дані імпорту (додатково)</summary><pre>{
+    &quot;model&quot;: &quot;first_touch&quot;,
+    &quot;method&quot;: &quot;Descriptive allocation of supplied touchpoints, not incremental\/causal revenue; signed minor units, including supplied adjustments; linear remainder assigned symmetrically by timestamp\/id order&quot;,
+    &quot;period&quot;: {
+        &quot;end&quot;: &quot;2026-10-31&quot;,
+        &quot;kind&quot;: &quot;SUPPLIED_DATE_RANGE&quot;,
+        &quot;start&quot;: &quot;2026-10-01&quot;
+    },
+    &quot;metrics&quot;: {
+        &quot;orders&quot;: 1,
+        &quot;revenue_cents&quot;: -101
+    },
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;allocations&quot;: [
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/a&quot;,
+            &quot;channel&quot;: &quot;a&quot;,
+            &quot;revenue_cents&quot;: -101
+        }
+    ]
+}</pre></details><p class="muted">Перевірено надані дані; зовнішні API, модель і браузер не викликалися, зміни не застосовувалися автоматично.</p><p class="muted">Частковий результат стосується виміряної частини; повний аналіз, платний запуск та перевірка зовнішнього джерела ще не завершені.</p>

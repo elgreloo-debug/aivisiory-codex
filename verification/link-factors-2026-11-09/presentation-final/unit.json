@@ -1,0 +1,42 @@
+{
+    "status": "PASS",
+    "assertions": 236,
+    "bounded_factor_ids": [
+        "A21",
+        "E08"
+    ],
+    "actual_store_chain": true,
+    "scope": "Independent supplied-capture counts\/states,internal\/external recommendation binding,localized HTML\/PDF andmethod isolation;not live\/source\/human acceptance",
+    "artifacts": [
+        {
+            "pdf": "mixed-en.pdf",
+            "locale": "en",
+            "case": "mixed"
+        },
+        {
+            "pdf": "mixed-ru.pdf",
+            "locale": "ru",
+            "case": "mixed"
+        },
+        {
+            "pdf": "mixed-uk.pdf",
+            "locale": "uk",
+            "case": "mixed"
+        },
+        {
+            "pdf": "internal_repaired-en.pdf",
+            "locale": "en",
+            "case": "internal_repaired"
+        },
+        {
+            "pdf": "internal_repaired-ru.pdf",
+            "locale": "ru",
+            "case": "internal_repaired"
+        },
+        {
+            "pdf": "internal_repaired-uk.pdf",
+            "locale": "uk",
+            "case": "internal_repaired"
+        }
+    ]
+}

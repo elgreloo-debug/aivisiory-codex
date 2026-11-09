@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/service_p2_store_20261109.php",
+      "status": "PASS",
+      "log": "verification/link-factors-2026-11-09/store/runner-logs/0-service_p2_store_20261109.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":114,\"modes\":1,\"failures\":[]}\n",
+      "seconds": 0.346
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/attribution_signed_presentation_20261109.php",
+      "status": "PASS",
+      "log": "verification/attribution-signed-2026-11-09/presentation-runner-logs/0-attribution_signed_presentation_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 75 saved signed-attribution HTML/PDF assertions;9 locale/model pairs\n",
+      "seconds": 1.532
+    }
+  ],
+  "assertions_enabled": true
+}

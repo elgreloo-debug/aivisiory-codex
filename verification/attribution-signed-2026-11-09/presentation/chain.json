@@ -1,0 +1,112 @@
+{
+    "status": "PASS",
+    "assertions": 75,
+    "scope": "Actual Store→HTML\/PDF signed allocation andlocale text;not browser, visual or PDF\/UA certification. No payment\/refund provider invoked.",
+    "artifacts": [
+        {
+            "mode": "revenue_attribution\/canonical_feature",
+            "locale": "en",
+            "html": "canonical_feature-en.html",
+            "pdf": "canonical_feature-en.pdf",
+            "expected_allocations": {
+                "a": -34,
+                "b": -34,
+                "c": -33
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        },
+        {
+            "mode": "revenue_attribution\/canonical_feature",
+            "locale": "ru",
+            "html": "canonical_feature-ru.html",
+            "pdf": "canonical_feature-ru.pdf",
+            "expected_allocations": {
+                "a": -34,
+                "b": -34,
+                "c": -33
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        },
+        {
+            "mode": "revenue_attribution\/canonical_feature",
+            "locale": "uk",
+            "html": "canonical_feature-uk.html",
+            "pdf": "canonical_feature-uk.pdf",
+            "expected_allocations": {
+                "a": -34,
+                "b": -34,
+                "c": -33
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        },
+        {
+            "mode": "revenue_attribution\/first_touch",
+            "locale": "en",
+            "html": "first_touch-en.html",
+            "pdf": "first_touch-en.pdf",
+            "expected_allocations": {
+                "a": -101
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        },
+        {
+            "mode": "revenue_attribution\/first_touch",
+            "locale": "ru",
+            "html": "first_touch-ru.html",
+            "pdf": "first_touch-ru.pdf",
+            "expected_allocations": {
+                "a": -101
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        },
+        {
+            "mode": "revenue_attribution\/first_touch",
+            "locale": "uk",
+            "html": "first_touch-uk.html",
+            "pdf": "first_touch-uk.pdf",
+            "expected_allocations": {
+                "a": -101
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        },
+        {
+            "mode": "revenue_attribution\/last_touch",
+            "locale": "en",
+            "html": "last_touch-en.html",
+            "pdf": "last_touch-en.pdf",
+            "expected_allocations": {
+                "c": -101
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        },
+        {
+            "mode": "revenue_attribution\/last_touch",
+            "locale": "ru",
+            "html": "last_touch-ru.html",
+            "pdf": "last_touch-ru.pdf",
+            "expected_allocations": {
+                "c": -101
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        },
+        {
+            "mode": "revenue_attribution\/last_touch",
+            "locale": "uk",
+            "html": "last_touch-uk.html",
+            "pdf": "last_touch-uk.pdf",
+            "expected_allocations": {
+                "c": -101
+            },
+            "currency": "USD",
+            "method": "revenue-attribution-20261109-signed"
+        }
+    ]
+}

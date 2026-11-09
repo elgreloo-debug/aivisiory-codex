@@ -1,0 +1,24 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 114,
+    "selected_modes": [
+        "broken_links\/html"
+    ],
+    "modes": {
+        "broken_links\/html": {
+            "status": "PASS",
+            "parent": "broken_links",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 114,
+            "oracle": "tests\/fixtures\/link_response_factors_20261109.json#cases.broken_links\/html",
+            "saved_context_fixture_only": false,
+            "saved_producer": "page_seo"
+        }
+    },
+    "failures": []
+}

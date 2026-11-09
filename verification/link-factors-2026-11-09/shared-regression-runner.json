@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/factor_presentation.php",
+      "status": "PASS",
+      "log": "verification/link-factors-2026-11-09/shared-regression-runner-logs/0-factor_presentation.log",
+      "exit_code": 0,
+      "output": "PASS 420 factor locale/source-scope contracts\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/test_factor_recommendations_v318.php",
+      "status": "PASS",
+      "log": "verification/link-factors-2026-11-09/shared-regression-runner-logs/1-test_factor_recommendations_v318.log",
+      "exit_code": 0,
+      "output": "PASS factor recommendations v318\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/test_factor_recommendations_v319.php",
+      "status": "PASS",
+      "log": "verification/link-factors-2026-11-09/shared-regression-runner-logs/2-test_factor_recommendations_v319.log",
+      "exit_code": 0,
+      "output": "PASS factor recommendations v319\n",
+      "seconds": 0.024
+    }
+  ],
+  "assertions_enabled": true
+}

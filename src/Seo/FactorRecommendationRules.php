@@ -4,6 +4,7 @@ namespace AIVisiory\Seo;
 /** Conservative, evidence-triggered remediation. No outcome guarantees. */
 final class FactorRecommendationRules {
  public static function forFactor(string $id,string $status,array $evidence):?array {
+  if(in_array($id,['A21','E08'],true)&&($evidence['measurement_version']??null)==='link-response-factors-20261109'&&$status==='NEEDS_REVIEW'&&($evidence['not_found_observations']??0)>0)return self::action('Verify supplied404/410 against current authoritative evidence;review the source link andintended target before correcting it. Access restrictions ormissing captures do notprove a broken link.','not_found_observations',$evidence['not_found_observations']);
   // These signals show that a Schema.org entity exists but no optional field
   // was observed. Keep the factor NOT_MEASURED and present a neutral
   // applicability prompt instead of labelling an optional field as an error.

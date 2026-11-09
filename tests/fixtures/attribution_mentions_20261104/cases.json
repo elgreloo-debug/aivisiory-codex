@@ -243,7 +243,14 @@
           }
         ]
       },
-      "error": "INVALID_INTEGER"
+      "expected_metrics": {
+        "orders": 1,
+        "revenue_cents": -1
+      },
+      "expected_allocations": {
+        "c": -1
+      },
+      "scope": "New signed method accepts supplied negative minor-unit adjustments;default last_touch selects c. Historical unsigned method remains a different version."
     },
     "fractional_money": {
       "service": "revenue_attribution",

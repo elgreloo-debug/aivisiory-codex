@@ -1,0 +1,5 @@
+{
+    "status": "PASS",
+    "assertions": 15,
+    "scope": "500\/501 orders,50\/51 touches,100\/101 observations,50 citations,explicit zero and text byte limits"
+}

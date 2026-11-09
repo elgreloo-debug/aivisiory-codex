@@ -1,0 +1,493 @@
+{
+  "status": "PASS_BOUNDED_SAVED_MODE_COVERAGE",
+  "registered_modes": 59,
+  "covered_modes": 59,
+  "canonical_services": 35,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "new_method_modes_retested": 4,
+  "previous_modes_reused": 55,
+  "prior_coverage": "verification/service-p2-completion-2026-11-09/coverage.json",
+  "source_review": "Analytics gsc/cannibalization/ga4/keywords bodies identical to0179652. Only attribution andbroken_links methods versioned. Recommendation/presentation additions guarded byspecific factor IDs andmeasurement versions;shared targeted regressions PASS. Store/helper andother input fixtures unchanged. No full59 rerun.",
+  "unchanged_analytics_method_body_sha256": {
+    "gsc": "0ff92e02844389e8ca801de1366e6af8e62455302c1f2b1cc6b900b92ffe9fd8",
+    "cannibalization": "8697679eaa519f36d82e4fb4739ef0bd89d275455cb7008b6613b55d55319690",
+    "ga4": "45b726ba4752abfe0cb656338b61ce15938e51aaa423f4ad05575cb01474f205",
+    "keywords": "85e754dce94748fd8c5021a8e14a2319de4b8133a39d7e404b70729ec2ce807a"
+  },
+  "scope": "Current fixture oracles/counterexamples, EN/RU/UA, Store ACL/revocation/replay/immutable history. Not full numeric/quality/concurrency/resource/UI/PDF/provider acceptance.",
+  "modes": {
+    "action_plan/observations": {
+      "parent_service": "action_plan",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-5/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.action_plan",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "ai_mentions/observations": {
+      "parent_service": "ai_mentions",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-3/store.json",
+      "assertions": 54,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.ai_mentions",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "ai_page_analysis/observations": {
+      "parent_service": "ai_page_analysis",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-3/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.ai_page_analysis",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "backlinks/observations": {
+      "parent_service": "backlinks",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-4/store.json",
+      "assertions": 57,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.backlinks",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "broken_links/html": {
+      "parent_service": "broken_links",
+      "result": "verification/link-factors-2026-11-09/store/store.json",
+      "assertions": 114,
+      "oracle": "tests/fixtures/link_response_factors_20261109.json#cases.broken_links/html",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "cannibalization/canonical_feature": {
+      "parent_service": "internal_links",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-3/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.cannibalization/canonical_feature",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "cannibalization/csv_envelope": {
+      "parent_service": "internal_links",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-4/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.cannibalization/csv_envelope",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "cannibalization/native_envelope": {
+      "parent_service": "internal_links",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-3/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.cannibalization/native_envelope",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "competitor_analysis/observations": {
+      "parent_service": "competitor_analysis",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-2/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.competitor_analysis",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "content/html": {
+      "parent_service": "content",
+      "result": "verification/service-p2-completion-2026-11-09/helper-regression/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.content",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "content_gaps/observations": {
+      "parent_service": "content_gaps",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-2/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.content_gaps",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "conversion_opportunities/observations": {
+      "parent_service": "conversion_opportunities",
+      "result": "verification/service-p2-completion-2026-11-09/quality-growth/store.json",
+      "assertions": 84,
+      "oracle": "tests/fixtures/p2_conversion_growth_20261109.json#cases.conversion_opportunities",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "ctr_opportunities/observations": {
+      "parent_service": "ctr_opportunities",
+      "result": "verification/service-p2-opportunities-2026-11-09/store.json",
+      "assertions": 75,
+      "oracle": "tests/fixtures/p2_opportunities_20261109.json#cases.ctr_opportunities",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "decline_detection/observations": {
+      "parent_service": "decline_detection",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-4/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.decline_detection",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "fix_verification/html": {
+      "parent_service": "fix_verification",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-5/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.fix_verification",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "ga4/csv_envelope": {
+      "parent_service": "ga4",
+      "result": "verification/service-p2-ga4-2026-11-09/store.json",
+      "assertions": 66,
+      "oracle": "tests/fixtures/p2_ga4_20261109.json#cases.ga4/csv_envelope",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "ga4/native_envelope": {
+      "parent_service": "ga4",
+      "result": "verification/service-p2-ga4-2026-11-09/store.json",
+      "assertions": 57,
+      "oracle": "tests/fixtures/p2_ga4_20261109.json#cases.ga4/native_envelope",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "ga4/observations": {
+      "parent_service": "ga4",
+      "result": "verification/service-p2-ga4-2026-11-09/store.json",
+      "assertions": 57,
+      "oracle": "tests/fixtures/p2_ga4_20261109.json#cases.ga4/observations",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "geo_readiness/html": {
+      "parent_service": "geo_readiness",
+      "result": "verification/service-p2-completion-2026-11-09/helper-regression/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.geo_readiness",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "growth_opportunities/observations": {
+      "parent_service": "growth_opportunities",
+      "result": "verification/service-p2-completion-2026-11-09/quality-growth/store.json",
+      "assertions": 66,
+      "oracle": "tests/fixtures/p2_conversion_growth_20261109.json#cases.growth_opportunities",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "gsc/csv_envelope": {
+      "parent_service": "gsc",
+      "result": "verification/service-p2-gsc-2026-11-09/store.json",
+      "assertions": 60,
+      "oracle": "tests/fixtures/p2_gsc_20261109.json#cases.gsc/csv_envelope",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "gsc/native_envelope": {
+      "parent_service": "gsc",
+      "result": "verification/service-p2-gsc-2026-11-09/store.json",
+      "assertions": 57,
+      "oracle": "tests/fixtures/p2_gsc_20261109.json#cases.gsc/native_envelope",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "gsc/observations": {
+      "parent_service": "gsc",
+      "result": "verification/service-p2-gsc-2026-11-09/store.json",
+      "assertions": 60,
+      "oracle": "tests/fixtures/p2_gsc_20261109.json#cases.gsc/observations",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "gsc_queries/csv_envelope": {
+      "parent_service": "gsc_queries",
+      "result": "verification/service-p2-gsc-queries-2026-11-09/store.json",
+      "assertions": 60,
+      "oracle": "tests/fixtures/p2_gsc_queries_20261109.json#cases.gsc_queries/csv_envelope",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "gsc_queries/native_envelope": {
+      "parent_service": "gsc_queries",
+      "result": "verification/service-p2-gsc-queries-2026-11-09/store.json",
+      "assertions": 57,
+      "oracle": "tests/fixtures/p2_gsc_queries_20261109.json#cases.gsc_queries/native_envelope",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "gsc_queries/observations": {
+      "parent_service": "gsc_queries",
+      "result": "verification/service-p2-gsc-queries-2026-11-09/store.json",
+      "assertions": 60,
+      "oracle": "tests/fixtures/p2_gsc_queries_20261109.json#cases.gsc_queries/observations",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "history/saved_history": {
+      "parent_service": "history",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-6/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.history",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "images/html": {
+      "parent_service": "images",
+      "result": "verification/service-p2-markup-2026-11-09/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.images",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "indexability/html": {
+      "parent_service": "indexability",
+      "result": "verification/service-p2-crawl-2026-11-09/store.json",
+      "assertions": 84,
+      "oracle": "tests/fixtures/p2_crawl_20261109.json#cases.indexability",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "internal_links/html": {
+      "parent_service": "internal_links",
+      "result": "verification/service-p2-markup-2026-11-09/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.internal_links",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "keyword_recommendations/keyword_rows": {
+      "parent_service": "keyword_recommendations",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-1/store.json",
+      "assertions": 54,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.keyword_recommendations",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "keyword_recommendations/url_topic": {
+      "parent_service": "keyword_recommendations",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-1/store.json",
+      "assertions": 54,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.keyword_recommendations/url_topic",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "keyword_research/canonical_feature": {
+      "parent_service": "keyword_recommendations",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-2/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.keyword_research/canonical_feature",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "metadata/html": {
+      "parent_service": "metadata",
+      "result": "verification/service-p2-completion-2026-11-09/helper-regression/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.metadata",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "mobile/html": {
+      "parent_service": "mobile",
+      "result": "verification/service-p2-page-mobile-2026-11-09/store.json",
+      "assertions": 78,
+      "oracle": "tests/fixtures/p2_page_mobile_20261109.json#cases.mobile/html",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "mobile/observations": {
+      "parent_service": "mobile",
+      "result": "verification/service-p2-page-mobile-2026-11-09/store.json",
+      "assertions": 69,
+      "oracle": "tests/fixtures/p2_page_mobile_20261109.json#cases.mobile/observations",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "monitoring/readings": {
+      "parent_service": "monitoring",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-6/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.monitoring",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "monitoring/schedule": {
+      "parent_service": "monitoring",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-6/store.json",
+      "assertions": 54,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.monitoring/schedule",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "page_seo/html": {
+      "parent_service": "page_seo",
+      "result": "verification/service-p2-page-mobile-2026-11-09/store.json",
+      "assertions": 60,
+      "oracle": "tests/fixtures/p2_page_mobile_20261109.json#cases.page_seo",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "pagespeed/field_samples": {
+      "parent_service": "pagespeed",
+      "result": "verification/service-p2-performance-2026-11-09/store.json",
+      "assertions": 132,
+      "oracle": "tests/fixtures/p2_performance_20261109.json#cases.pagespeed/field_samples",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "pagespeed/lab": {
+      "parent_service": "pagespeed",
+      "result": "verification/service-p2-performance-2026-11-09/store.json",
+      "assertions": 63,
+      "oracle": "tests/fixtures/p2_performance_20261109.json#cases.pagespeed/lab",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "post_fix_impact/observations": {
+      "parent_service": "post_fix_impact",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-5/store.json",
+      "assertions": 57,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.post_fix_impact",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "rank_tracking/observations": {
+      "parent_service": "rank_tracking",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-2/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.rank_tracking",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "ranking_opportunities/observations": {
+      "parent_service": "ranking_opportunities",
+      "result": "verification/service-p2-opportunities-2026-11-09/store.json",
+      "assertions": 72,
+      "oracle": "tests/fixtures/p2_opportunities_20261109.json#cases.ranking_opportunities",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "reports/saved_report": {
+      "parent_service": "reports",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-6/store.json",
+      "assertions": 51,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.reports",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "revenue_attribution/canonical_feature": {
+      "parent_service": "post_fix_impact",
+      "result": "verification/attribution-signed-2026-11-09/store/store.json",
+      "assertions": 78,
+      "oracle": "tests/fixtures/attribution_signed_20261109.json#cases.revenue_attribution/canonical_feature",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "revenue_attribution/first_touch": {
+      "parent_service": "post_fix_impact",
+      "result": "verification/attribution-signed-2026-11-09/store/store.json",
+      "assertions": 66,
+      "oracle": "tests/fixtures/attribution_signed_20261109.json#cases.revenue_attribution/first_touch",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "revenue_attribution/last_touch": {
+      "parent_service": "post_fix_impact",
+      "result": "verification/attribution-signed-2026-11-09/store/store.json",
+      "assertions": 66,
+      "oracle": "tests/fixtures/attribution_signed_20261109.json#cases.revenue_attribution/last_touch",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "robots_sitemap/html": {
+      "parent_service": "robots_sitemap",
+      "result": "verification/service-p2-crawl-2026-11-09/store.json",
+      "assertions": 102,
+      "oracle": "tests/fixtures/p2_crawl_20261109.json#cases.robots_sitemap",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "schema/html": {
+      "parent_service": "schema",
+      "result": "verification/service-p2-markup-2026-11-09/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.schema",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "search_intent/html": {
+      "parent_service": "search_intent",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-3/store.json",
+      "assertions": 57,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.search_intent/html",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "search_intent/observations": {
+      "parent_service": "search_intent",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-2/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.search_intent",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "seo_copilot/critical": {
+      "parent_service": "ai_page_analysis",
+      "result": "verification/service-p2-completion-2026-11-09/copilot/store.json",
+      "assertions": 60,
+      "oracle": "tests/fixtures/p2_copilot_20261109.json#cases.seo_copilot/critical",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "seo_copilot/freeform": {
+      "parent_service": "ai_page_analysis",
+      "result": "verification/service-p2-completion-2026-11-09/copilot/store.json",
+      "assertions": 54,
+      "oracle": "tests/fixtures/p2_copilot_20261109.json#cases.seo_copilot/freeform",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "seo_copilot/priorities": {
+      "parent_service": "ai_page_analysis",
+      "result": "verification/service-p2-completion-2026-11-09/copilot/store.json",
+      "assertions": 63,
+      "oracle": "tests/fixtures/p2_copilot_20261109.json#cases.seo_copilot/priorities",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "seo_copilot/summary": {
+      "parent_service": "ai_page_analysis",
+      "result": "verification/service-p2-completion-2026-11-09/copilot/store.json",
+      "assertions": 63,
+      "oracle": "tests/fixtures/p2_copilot_20261109.json#cases.seo_copilot/summary",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "technical_seo/html": {
+      "parent_service": "technical_seo",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-1/store.json",
+      "assertions": 48,
+      "oracle": "tests/fixtures/semantic_acceptance_20261103/services.json#cases.technical_seo",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "technical_seo/site_graph": {
+      "parent_service": "technical_seo",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-1/store.json",
+      "assertions": 66,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.technical_seo/site_graph",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    },
+    "technical_seo/url_inventory": {
+      "parent_service": "technical_seo",
+      "result": "verification/service-p2-remaining-2026-11-09/batch-1/store.json",
+      "assertions": 57,
+      "oracle": "tests/fixtures/p1_input_modes_20261106/extra.json#cases.technical_seo/url_inventory",
+      "status": "PASS_BOUNDED_SAVED_MODE",
+      "full_service_acceptance": false
+    }
+  }
+}

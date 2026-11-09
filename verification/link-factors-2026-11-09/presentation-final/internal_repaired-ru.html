@@ -1,0 +1,538 @@
+<h3>Отчёт #7203 · broken_links</h3><p>Частичный анализ</p><p>Источник: USER_SUPPLIED_HTML · 2026-11-09T15:21:14Z</p><p class="billing-state" role="status"><strong>Оплата: DISABLED_UNPRICED</strong> Для сервиса нет подтверждённой цены. Платный запуск закрыт; локальный отчёт не создаёт списание.</p><h4>Показатели</h4><dl class="metrics"><div><dt>Проверки</dt><dd>5 шт.<small>Период источника не предоставлен · USER_SUPPLIED_HTML · SOURCE_PERIOD_NOT_PROVIDED</small></dd></div><div><dt>Проблемы</dt><dd>1 шт.<small>Период источника не предоставлен · USER_SUPPLIED_HTML · SOURCE_PERIOD_NOT_PROVIDED</small></dd></div><div><dt>Уникальные HTTP-цели ссылок</dt><dd>4 шт.<small>Период источника не предоставлен · USER_SUPPLIED_HTML · SOURCE_PERIOD_NOT_PROVIDED</small></dd></div><div><dt>Цели без HTTP-наблюдений</dt><dd>0 шт.<small>Период источника не предоставлен · USER_SUPPLIED_HTML · SOURCE_PERIOD_NOT_PROVIDED</small></dd></div><div><dt>Наблюдения отсутствующих целей404/410</dt><dd>1 шт.<small>2026-10-20T12:00:00Z - 2026-10-20T12:00:00Z · USER_IMPORTED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Предоставленные HTTP-ответы</dt><dd>4 шт.<small>2026-10-20T12:00:00Z - 2026-10-20T12:00:00Z · USER_IMPORTED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Неподтверждённые HTTP-ответы</dt><dd>1 шт.<small>2026-10-20T12:00:00Z - 2026-10-20T12:00:00Z · USER_IMPORTED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Наблюдения доступных целей</dt><dd>2 шт.<small>2026-10-20T12:00:00Z - 2026-10-20T12:00:00Z · USER_IMPORTED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div></dl><section class="service-evidence"><h4>Доказательства и результаты проверок</h4><article class="evidence-item"><h5>LINK_TARGET_REL</h5><p><strong>Состояние:</strong> NOT_APPLICABLE · <strong>Важность:</strong> low</p><p class="muted">Источник: USER_SUPPLIED_HTML · 2026-11-09T15:21:14Z</p><details><summary>Найдено</summary><pre>{
+    &quot;scope&quot;: &quot;defence_in_depth_modern_browsers_may_imply_noopener&quot;,
+    &quot;blank_targets&quot;: 0,
+    &quot;missing_explicit_rel&quot;: 0
+}</pre></details></article><article class="evidence-item"><h5>EMPTY_ANCHORS</h5><p><strong>Состояние:</strong> PASS · <strong>Важность:</strong> low</p><p class="muted">Источник: USER_SUPPLIED_HTML · 2026-11-09T15:21:14Z</p><details><summary>Найдено</summary><pre>{
+    &quot;scope&quot;: &quot;not_remote_link_health&quot;,
+    &quot;empty_targets&quot;: 0
+}</pre></details></article><article class="evidence-item"><h5>A21</h5><p><strong>Состояние:</strong> Нужна проверка · <strong>Важность:</strong> low</p><p class="muted">Источник: USER_IMPORTED_DATA · 2026-11-09T15:21:14Z</p><details><summary>Найдено</summary><pre>{
+    &quot;scope&quot;: &quot;SUPPLIED_ALL_LINKED_TARGETS&quot;,
+    &quot;page_url&quot;: &quot;https:\/\/example.org\/a&quot;,
+    &quot;html_sha256&quot;: &quot;d9078e6613ad2a8316744a43cec5a91b79edf5bed14788cbb4d108434d1f7c09&quot;,
+    &quot;observations&quot;: [
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/missing&quot;,
+            &quot;status&quot;: 200,
+            &quot;internal&quot;: true,
+            &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;classification&quot;: &quot;AVAILABLE&quot;
+        },
+        {
+            &quot;url&quot;: &quot;https:\/\/other.example\/missing&quot;,
+            &quot;status&quot;: 410,
+            &quot;internal&quot;: false,
+            &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;classification&quot;: &quot;NOT_FOUND&quot;
+        },
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/ok&quot;,
+            &quot;status&quot;: 200,
+            &quot;internal&quot;: true,
+            &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;classification&quot;: &quot;AVAILABLE&quot;
+        },
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/unknown&quot;,
+            &quot;status&quot;: 403,
+            &quot;internal&quot;: true,
+            &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;classification&quot;: &quot;ACCESS_RESTRICTED&quot;
+        }
+    ],
+    &quot;capture_period&quot;: {
+        &quot;end&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+        &quot;kind&quot;: &quot;SUPPLIED_OBSERVATION_RANGE&quot;,
+        &quot;start&quot;: &quot;2026-10-20T12:00:00Z&quot;
+    },
+    &quot;linked_targets&quot;: 4,
+    &quot;provided_responses&quot;: 4,
+    &quot;measurement_version&quot;: &quot;link-response-factors-20261109&quot;,
+    &quot;observations_sha256&quot;: &quot;50ab3c3b7f187cf69a498d93fd4d483267838c0d38fe744c020996746ad7f51a&quot;,
+    &quot;sitewide_conclusion&quot;: false,
+    &quot;available_observations&quot;: 2,
+    &quot;independently_verified&quot;: false,
+    &quot;not_found_observations&quot;: 1,
+    &quot;unresolved_observations&quot;: 1,
+    &quot;targets_without_response&quot;: 0
+}</pre></details><p><strong>Рекомендация:</strong> Проверьте предоставленные 404/410 по актуальным достоверным данным. Уточните исходную ссылку и целевую страницу до изменения.</p><p class="factor-limitation"><strong>Ограничение измерения:</strong> Только предоставленные HTTP-наблюдения, сопоставленные со ссылками этого HTML-снимка. 404/410 означают отсутствие цели в этом наблюдении; 2xx — только предоставленный ответ доступности. Ограничения доступа, редиректы, ошибки сервера и отсутствующие ответы остаются неизвестными. E08 учитывает только цели того же origin. Реальные запросы, soft 404, содержимое, актуальность, подлинность и весь сайт не проверены.</p></article><article class="evidence-item"><h5>E08</h5><p><strong>Состояние:</strong> Наблюдение · <strong>Важность:</strong> low</p><p class="muted">Источник: USER_IMPORTED_DATA · 2026-11-09T15:21:14Z</p><details><summary>Найдено</summary><pre>{
+    &quot;scope&quot;: &quot;SUPPLIED_SAME_ORIGIN_TARGETS&quot;,
+    &quot;page_url&quot;: &quot;https:\/\/example.org\/a&quot;,
+    &quot;html_sha256&quot;: &quot;d9078e6613ad2a8316744a43cec5a91b79edf5bed14788cbb4d108434d1f7c09&quot;,
+    &quot;observations&quot;: [
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/missing&quot;,
+            &quot;status&quot;: 200,
+            &quot;internal&quot;: true,
+            &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;classification&quot;: &quot;AVAILABLE&quot;
+        },
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/ok&quot;,
+            &quot;status&quot;: 200,
+            &quot;internal&quot;: true,
+            &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;classification&quot;: &quot;AVAILABLE&quot;
+        },
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/unknown&quot;,
+            &quot;status&quot;: 403,
+            &quot;internal&quot;: true,
+            &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;classification&quot;: &quot;ACCESS_RESTRICTED&quot;
+        }
+    ],
+    &quot;capture_period&quot;: {
+        &quot;end&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+        &quot;kind&quot;: &quot;SUPPLIED_OBSERVATION_RANGE&quot;,
+        &quot;start&quot;: &quot;2026-10-20T12:00:00Z&quot;
+    },
+    &quot;linked_targets&quot;: 3,
+    &quot;provided_responses&quot;: 3,
+    &quot;measurement_version&quot;: &quot;link-response-factors-20261109&quot;,
+    &quot;observations_sha256&quot;: &quot;50ab3c3b7f187cf69a498d93fd4d483267838c0d38fe744c020996746ad7f51a&quot;,
+    &quot;sitewide_conclusion&quot;: false,
+    &quot;available_observations&quot;: 2,
+    &quot;independently_verified&quot;: false,
+    &quot;not_found_observations&quot;: 0,
+    &quot;unresolved_observations&quot;: 1,
+    &quot;targets_without_response&quot;: 0
+}</pre></details><p><strong>Рекомендация:</strong> Проверьте охват предоставленных ответов доступности: они не доказывают исправность всех ссылок или корректность содержимого.</p><p class="factor-limitation"><strong>Ограничение измерения:</strong> Только предоставленные HTTP-наблюдения, сопоставленные со ссылками этого HTML-снимка. 404/410 означают отсутствие цели в этом наблюдении; 2xx — только предоставленный ответ доступности. Ограничения доступа, редиректы, ошибки сервера и отсутствующие ответы остаются неизвестными. E08 учитывает только цели того же origin. Реальные запросы, soft 404, содержимое, актуальность, подлинность и весь сайт не проверены.</p></article><article class="evidence-item"><h5>BROKEN_LINK_TARGET</h5><p><strong>Состояние:</strong> ISSUE · <strong>Важность:</strong> medium</p><p class="muted">Источник: USER_IMPORTED_DATA · 2026-10-20T12:00:00Z</p><details><summary>Найдено</summary><pre>{
+    &quot;url&quot;: &quot;https:\/\/other.example\/missing&quot;,
+    &quot;status&quot;: 410,
+    &quot;internal&quot;: false,
+    &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+    &quot;classification&quot;: &quot;NOT_FOUND&quot;
+}</pre></details></article></section><p><a class="button secondary" href="/aivisiory/analysis-workspace?project_id=557&amp;lang=ru&amp;service_report_id=7203#service-workbench">Повторить анализ</a> <small>Откроется форма повторной проверки того же сервиса и страницы; запустите её вручную. Исторический отчёт остаётся неизменным.</small></p><h4>Рекомендации</h4><details class="recommendation"><summary>P1 · Предоставленный ответ цели ссылки содержит ошибку</summary><p>Повторно проверьте исходную страницу и ответ цели перед изменением ссылки.</p><dl class="recommendation-contract"><div><dt>Оценочный эффект, не гарантия</dt><dd>{&quot;status&quot;:&quot;NOT_ESTIMATED&quot;,&quot;revenue&quot;:null,&quot;traffic&quot;:null,&quot;conversion&quot;:null}</dd></div><div><dt>Трудозатраты</dt><dd>{&quot;cost&quot;:null,&quot;level&quot;:&quot;REQUIRES_REVIEW&quot;}</dd></div><div><dt>Уверенность и качество данных</dt><dd>{&quot;level&quot;:&quot;CAPTURE_OBSERVATION_ONLY&quot;,&quot;data_quality&quot;:&quot;USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED&quot;}</dd></div><div><dt>Зависимости</dt><dd>{&quot;items&quot;:[],&quot;status&quot;:&quot;NOT_ASSESSED&quot;}</dd></div><div><dt>Оценка стоимости</dt><dd>{&quot;amount&quot;:null,&quot;source&quot;:null,&quot;status&quot;:&quot;UNKNOWN_NOT_ZERO&quot;,&quot;currency&quot;:null}</dd></div><div><dt>Как проверить</dt><dd>Повторите анализ обновлённого HTML и проверьте страницу в браузере.</dd></div><div><dt>Статус</dt><dd>OPEN</dd></div><div><dt>Создано</dt><dd>2026-11-09T15:21:14Z</dd></div><div><dt>Обновлено</dt><dd>2026-11-09T15:21:14Z</dd></div><div><dt>Версия анализа</dt><dd>service-workbench-20261109-link-factors</dd></div><div><dt>Источник данных</dt><dd>USER_IMPORTED_DATA</dd></div></dl><pre>{
+    &quot;rule&quot;: &quot;BROKEN_LINK_TARGET&quot;,
+    &quot;type&quot;: &quot;SUPPLIED_CAPTURE_OBSERVATION&quot;,
+    &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+    &quot;observations&quot;: {
+        &quot;url&quot;: &quot;https:\/\/other.example\/missing&quot;,
+        &quot;status&quot;: 410,
+        &quot;internal&quot;: false,
+        &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+        &quot;classification&quot;: &quot;NOT_FOUND&quot;
+    }
+}</pre><ol><li>Найдите указанные элементы в шаблоне страницы.</li><li>Внесите исправление на тестовой копии, сохранив рабочие функции.</li><li>Повторите анализ обновлённого HTML и проверьте страницу в браузере.</li></ol></details><details><summary>Данные импорта (дополнительно)</summary><pre>{
+    &quot;limits&quot;: [
+        &quot;No remote fetch, no external search, no live rankings or verified broken-link HTTP status. JSON-LD check validates JSON syntax and nonempty structure only, not schema.org semantics. HTML-only heuristic; no performance or mobile usability measurement.&quot;,
+        &quot;Search-intent output, when present, reports exact token overlap only: no stemming, synonyms, semantic model, intent classification, SERP, index, or ranking evidence.&quot;
+    ],
+    &quot;diagnostics&quot;: {
+        &quot;checks&quot;: [
+            {
+                &quot;code&quot;: &quot;LINK_TARGET_REL&quot;,
+                &quot;source&quot;: &quot;USER_SUPPLIED_HTML&quot;,
+                &quot;status&quot;: &quot;NOT_APPLICABLE&quot;,
+                &quot;factors&quot;: [
+                    &quot;A29&quot;
+                ],
+                &quot;evidence&quot;: {
+                    &quot;scope&quot;: &quot;defence_in_depth_modern_browsers_may_imply_noopener&quot;,
+                    &quot;blank_targets&quot;: 0,
+                    &quot;missing_explicit_rel&quot;: 0
+                },
+                &quot;severity&quot;: &quot;low&quot;
+            },
+            {
+                &quot;code&quot;: &quot;EMPTY_ANCHORS&quot;,
+                &quot;source&quot;: &quot;USER_SUPPLIED_HTML&quot;,
+                &quot;status&quot;: &quot;PASS&quot;,
+                &quot;factors&quot;: [
+                    &quot;E08&quot;
+                ],
+                &quot;evidence&quot;: {
+                    &quot;scope&quot;: &quot;not_remote_link_health&quot;,
+                    &quot;empty_targets&quot;: 0
+                },
+                &quot;severity&quot;: &quot;low&quot;
+            }
+        ],
+        &quot;limits&quot;: [
+            &quot;Markup observations only, not rendered accessibility, remote indexing, actual conversion, ranking or measured performance.&quot;,
+            &quot;A passing local rule does not certify the complete factor. JSON-LD profiles are advisory, not Google rich-result eligibility.&quot;
+        ],
+        &quot;source&quot;: &quot;USER_SUPPLIED_HTML&quot;,
+        &quot;summary&quot;: {
+            &quot;issues&quot;: 5,
+            &quot;review&quot;: 0,
+            &quot;checked&quot;: 13,
+            &quot;not_measured&quot;: 4,
+            &quot;not_applicable&quot;: 22
+        },
+        &quot;version&quot;: &quot;diagnostic-report-20261103-metadata&quot;,
+        &quot;language&quot;: &quot;ru&quot;,
+        &quot;comparison&quot;: {
+            &quot;status&quot;: &quot;NO_BASELINE&quot;
+        },
+        &quot;dimensions&quot;: [
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 3,
+                &quot;issues&quot;: 0,
+                &quot;status&quot;: &quot;PARTIAL_MARKUP_ONLY&quot;,
+                &quot;dimension&quot;: &quot;TECHNICAL_HEALTH&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 5,
+                &quot;issues&quot;: 3,
+                &quot;status&quot;: &quot;PARTIAL_MARKUP_ONLY&quot;,
+                &quot;dimension&quot;: &quot;ON_PAGE_SEO&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 0,
+                &quot;issues&quot;: 0,
+                &quot;status&quot;: &quot;NOT_MEASURED&quot;,
+                &quot;dimension&quot;: &quot;CONTENT_QUALITY&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 0,
+                &quot;issues&quot;: 0,
+                &quot;status&quot;: &quot;NOT_MEASURED&quot;,
+                &quot;dimension&quot;: &quot;PERFORMANCE&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 0,
+                &quot;issues&quot;: 0,
+                &quot;status&quot;: &quot;NOT_MEASURED&quot;,
+                &quot;dimension&quot;: &quot;EEAT_READINESS&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 1,
+                &quot;issues&quot;: 0,
+                &quot;status&quot;: &quot;PARTIAL_MARKUP_ONLY&quot;,
+                &quot;dimension&quot;: &quot;INTERNAL_LINKING&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 0,
+                &quot;issues&quot;: 0,
+                &quot;status&quot;: &quot;NOT_MEASURED&quot;,
+                &quot;dimension&quot;: &quot;AI_VISIBILITY_READINESS&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 0,
+                &quot;issues&quot;: 0,
+                &quot;status&quot;: &quot;NOT_MEASURED&quot;,
+                &quot;dimension&quot;: &quot;OBSERVED_AI_VISIBILITY&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 3,
+                &quot;issues&quot;: 1,
+                &quot;status&quot;: &quot;PARTIAL_MARKUP_ONLY&quot;,
+                &quot;dimension&quot;: &quot;CONVERSION_READINESS&quot;
+            },
+            {
+                &quot;score&quot;: null,
+                &quot;checks&quot;: 0,
+                &quot;issues&quot;: 0,
+                &quot;status&quot;: &quot;NOT_MEASURED&quot;,
+                &quot;dimension&quot;: &quot;GROWTH_OPPORTUNITY&quot;
+            }
+        ],
+        &quot;captured_at&quot;: &quot;2026-11-09T15:21:14+00:00&quot;,
+        &quot;rule_version&quot;: &quot;html-diagnostics-v272&quot;,
+        &quot;score_method&quot;: &quot;NO_GLOBAL_SCORE_FROM_INCOMPLETE_DATA&quot;,
+        &quot;http_evidence&quot;: [],
+        &quot;technical_evidence&quot;: [],
+        &quot;automatic_application&quot;: false,
+        &quot;http_metric_provenance&quot;: []
+    },
+    &quot;broken_links&quot;: [
+        {
+            &quot;url&quot;: &quot;https:\/\/other.example\/missing&quot;,
+            &quot;status&quot;: 410,
+            &quot;internal&quot;: false,
+            &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;classification&quot;: &quot;NOT_FOUND&quot;
+        }
+    ],
+    &quot;unmeasured_links&quot;: 0,
+    &quot;link_response_analysis&quot;: {
+        &quot;period&quot;: {
+            &quot;end&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+            &quot;kind&quot;: &quot;SUPPLIED_OBSERVATION_RANGE&quot;,
+            &quot;start&quot;: &quot;2026-10-20T12:00:00Z&quot;
+        },
+        &quot;source&quot;: &quot;USER_IMPORTED_DATA&quot;,
+        &quot;version&quot;: &quot;service-workbench-20261109-link-factors&quot;,
+        &quot;page_url&quot;: &quot;https:\/\/example.org\/a&quot;,
+        &quot;limitation&quot;: &quot;Supplied HTTP observations (USER_IMPORTED_DATA) only; authenticity and freshness are unverified.404\/410 indicate a missing target in this observation; access restrictions,429, server errors and unverified redirects do not prove a broken or healthy link. Missing responses remain unknown.2xx does not establish content, fragment validity, soft404 absence or site-wide link health.&quot;,
+        &quot;html_sha256&quot;: &quot;d9078e6613ad2a8316744a43cec5a91b79edf5bed14788cbb4d108434d1f7c09&quot;,
+        &quot;broken_links&quot;: [
+            {
+                &quot;url&quot;: &quot;https:\/\/other.example\/missing&quot;,
+                &quot;status&quot;: 410,
+                &quot;internal&quot;: false,
+                &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                &quot;classification&quot;: &quot;NOT_FOUND&quot;
+            }
+        ],
+        &quot;observations&quot;: [
+            {
+                &quot;url&quot;: &quot;https:\/\/example.org\/missing&quot;,
+                &quot;status&quot;: 200,
+                &quot;internal&quot;: true,
+                &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                &quot;classification&quot;: &quot;AVAILABLE&quot;
+            },
+            {
+                &quot;url&quot;: &quot;https:\/\/other.example\/missing&quot;,
+                &quot;status&quot;: 410,
+                &quot;internal&quot;: false,
+                &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                &quot;classification&quot;: &quot;NOT_FOUND&quot;
+            },
+            {
+                &quot;url&quot;: &quot;https:\/\/example.org\/ok&quot;,
+                &quot;status&quot;: 200,
+                &quot;internal&quot;: true,
+                &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                &quot;classification&quot;: &quot;AVAILABLE&quot;
+            },
+            {
+                &quot;url&quot;: &quot;https:\/\/example.org\/unknown&quot;,
+                &quot;status&quot;: 403,
+                &quot;internal&quot;: true,
+                &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                &quot;classification&quot;: &quot;ACCESS_RESTRICTED&quot;
+            }
+        ],
+        &quot;linked_targets&quot;: 4,
+        &quot;targets_sha256&quot;: &quot;fca2d452b52eef4c138c7143de5f25d8d4c971a69e1bd31ba7435a6c529095ce&quot;,
+        &quot;unmeasured_links&quot;: 0,
+        &quot;effective_base_url&quot;: &quot;https:\/\/example.org\/a&quot;,
+        &quot;broken_observations&quot;: 1,
+        &quot;observations_sha256&quot;: &quot;50ab3c3b7f187cf69a498d93fd4d483267838c0d38fe744c020996746ad7f51a&quot;,
+        &quot;internal_linked_targets&quot;: 3,
+        &quot;observed_targets_sha256&quot;: &quot;fca2d452b52eef4c138c7143de5f25d8d4c971a69e1bd31ba7435a6c529095ce&quot;,
+        &quot;provided_link_responses&quot;: 4,
+        &quot;internal_unmeasured_links&quot;: 0,
+        &quot;unresolved_link_responses&quot;: 1,
+        &quot;available_link_observations&quot;: 2
+    },
+    &quot;link_response_factor_observations&quot;: {
+        &quot;A21&quot;: {
+            &quot;name&quot;: &quot;Broken links&quot;,
+            &quot;source&quot;: &quot;USER_IMPORTED_DATA&quot;,
+            &quot;status&quot;: &quot;NEEDS_REVIEW&quot;,
+            &quot;category&quot;: &quot;A Technical SEO&quot;,
+            &quot;evidence&quot;: {
+                &quot;scope&quot;: &quot;SUPPLIED_ALL_LINKED_TARGETS&quot;,
+                &quot;page_url&quot;: &quot;https:\/\/example.org\/a&quot;,
+                &quot;html_sha256&quot;: &quot;d9078e6613ad2a8316744a43cec5a91b79edf5bed14788cbb4d108434d1f7c09&quot;,
+                &quot;observations&quot;: [
+                    {
+                        &quot;url&quot;: &quot;https:\/\/example.org\/missing&quot;,
+                        &quot;status&quot;: 200,
+                        &quot;internal&quot;: true,
+                        &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                        &quot;classification&quot;: &quot;AVAILABLE&quot;
+                    },
+                    {
+                        &quot;url&quot;: &quot;https:\/\/other.example\/missing&quot;,
+                        &quot;status&quot;: 410,
+                        &quot;internal&quot;: false,
+                        &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                        &quot;classification&quot;: &quot;NOT_FOUND&quot;
+                    },
+                    {
+                        &quot;url&quot;: &quot;https:\/\/example.org\/ok&quot;,
+                        &quot;status&quot;: 200,
+                        &quot;internal&quot;: true,
+                        &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                        &quot;classification&quot;: &quot;AVAILABLE&quot;
+                    },
+                    {
+                        &quot;url&quot;: &quot;https:\/\/example.org\/unknown&quot;,
+                        &quot;status&quot;: 403,
+                        &quot;internal&quot;: true,
+                        &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                        &quot;classification&quot;: &quot;ACCESS_RESTRICTED&quot;
+                    }
+                ],
+                &quot;capture_period&quot;: {
+                    &quot;end&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                    &quot;kind&quot;: &quot;SUPPLIED_OBSERVATION_RANGE&quot;,
+                    &quot;start&quot;: &quot;2026-10-20T12:00:00Z&quot;
+                },
+                &quot;linked_targets&quot;: 4,
+                &quot;provided_responses&quot;: 4,
+                &quot;measurement_version&quot;: &quot;link-response-factors-20261109&quot;,
+                &quot;observations_sha256&quot;: &quot;50ab3c3b7f187cf69a498d93fd4d483267838c0d38fe744c020996746ad7f51a&quot;,
+                &quot;sitewide_conclusion&quot;: false,
+                &quot;available_observations&quot;: 2,
+                &quot;independently_verified&quot;: false,
+                &quot;not_found_observations&quot;: 1,
+                &quot;unresolved_observations&quot;: 1,
+                &quot;targets_without_response&quot;: 0
+            },
+            &quot;certified&quot;: false,
+            &quot;factor_id&quot;: &quot;A21&quot;,
+            &quot;limitation&quot;: &quot;Only HTTP observations supplied for linked targets in this HTML snapshot.404\/410 mean absent in that capture,2xx means supplied available response only. Restrictions,redirects,server errors andmissing captures remain unknown. E08 includes same-origin targets only. No live,soft404,content,authenticity,freshness orsite-wide verification.&quot;,
+            &quot;recommendation&quot;: {
+                &quot;text&quot;: &quot;Verify supplied404\/410 against current authoritative evidence;review the source link andintended target before correcting it. Access restrictions ormissing captures do notprove a broken link.&quot;,
+                &quot;type&quot;: &quot;EVIDENCE_BASED_REVIEW&quot;,
+                &quot;claim&quot;: &quot;REVIEW_REQUIRED&quot;,
+                &quot;trigger&quot;: {
+                    &quot;count&quot;: 1,
+                    &quot;field&quot;: &quot;not_found_observations&quot;
+                },
+                &quot;priority&quot;: &quot;UNASSESSED&quot;,
+                &quot;confidence&quot;: {
+                    &quot;value&quot;: null,
+                    &quot;status&quot;: &quot;NOT_ASSESSED&quot;
+                },
+                &quot;cost_basis&quot;: {
+                    &quot;amount&quot;: null,
+                    &quot;source&quot;: null,
+                    &quot;status&quot;: &quot;UNKNOWN_NOT_ZERO&quot;,
+                    &quot;currency&quot;: null
+                },
+                &quot;created_at&quot;: null,
+                &quot;updated_at&quot;: null,
+                &quot;data_source&quot;: &quot;USER_IMPORTED_DATA&quot;,
+                &quot;current_status&quot;: &quot;OPEN&quot;,
+                &quot;business_impact&quot;: {
+                    &quot;status&quot;: &quot;NOT_ESTIMATED&quot;,
+                    &quot;revenue&quot;: null,
+                    &quot;traffic&quot;: null,
+                    &quot;conversion&quot;: null
+                },
+                &quot;evidence_source&quot;: {
+                    &quot;scope&quot;: &quot;CANONICAL_FACTOR_OBSERVATION&quot;,
+                    &quot;source&quot;: &quot;USER_IMPORTED_DATA&quot;,
+                    &quot;observed_at&quot;: null
+                },
+                &quot;priority_inputs&quot;: {
+                    &quot;confidence&quot;: &quot;NOT_ASSESSED&quot;,
+                    &quot;dependencies&quot;: {
+                        &quot;items&quot;: [],
+                        &quot;status&quot;: &quot;NOT_ASSESSED&quot;
+                    },
+                    &quot;estimated_cost&quot;: null,
+                    &quot;dependencies_status&quot;: &quot;NOT_ASSESSED&quot;,
+                    &quot;estimated_cost_status&quot;: &quot;NOT_ASSESSED&quot;
+                },
+                &quot;analysis_version&quot;: &quot;canonical-factor-catalog-v313&quot;,
+                &quot;estimated_effort&quot;: {
+                    &quot;cost&quot;: null,
+                    &quot;level&quot;: &quot;NOT_ASSESSED&quot;
+                },
+                &quot;confidence_status&quot;: &quot;NOT_ASSESSED&quot;,
+                &quot;recommendation_id&quot;: &quot;factor-recommendation-A21&quot;,
+                &quot;verification_method&quot;: &quot;RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION&quot;,
+                &quot;recommendation_contract_version&quot;: &quot;recommendation-contract-v505-static&quot;
+            }
+        },
+        &quot;E08&quot;: {
+            &quot;name&quot;: &quot;Broken internal links&quot;,
+            &quot;source&quot;: &quot;USER_IMPORTED_DATA&quot;,
+            &quot;status&quot;: &quot;OBSERVED&quot;,
+            &quot;category&quot;: &quot;E Internal Linking и архитектура сайта&quot;,
+            &quot;evidence&quot;: {
+                &quot;scope&quot;: &quot;SUPPLIED_SAME_ORIGIN_TARGETS&quot;,
+                &quot;page_url&quot;: &quot;https:\/\/example.org\/a&quot;,
+                &quot;html_sha256&quot;: &quot;d9078e6613ad2a8316744a43cec5a91b79edf5bed14788cbb4d108434d1f7c09&quot;,
+                &quot;observations&quot;: [
+                    {
+                        &quot;url&quot;: &quot;https:\/\/example.org\/missing&quot;,
+                        &quot;status&quot;: 200,
+                        &quot;internal&quot;: true,
+                        &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                        &quot;classification&quot;: &quot;AVAILABLE&quot;
+                    },
+                    {
+                        &quot;url&quot;: &quot;https:\/\/example.org\/ok&quot;,
+                        &quot;status&quot;: 200,
+                        &quot;internal&quot;: true,
+                        &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                        &quot;classification&quot;: &quot;AVAILABLE&quot;
+                    },
+                    {
+                        &quot;url&quot;: &quot;https:\/\/example.org\/unknown&quot;,
+                        &quot;status&quot;: 403,
+                        &quot;internal&quot;: true,
+                        &quot;observed_at&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                        &quot;classification&quot;: &quot;ACCESS_RESTRICTED&quot;
+                    }
+                ],
+                &quot;capture_period&quot;: {
+                    &quot;end&quot;: &quot;2026-10-20T12:00:00Z&quot;,
+                    &quot;kind&quot;: &quot;SUPPLIED_OBSERVATION_RANGE&quot;,
+                    &quot;start&quot;: &quot;2026-10-20T12:00:00Z&quot;
+                },
+                &quot;linked_targets&quot;: 3,
+                &quot;provided_responses&quot;: 3,
+                &quot;measurement_version&quot;: &quot;link-response-factors-20261109&quot;,
+                &quot;observations_sha256&quot;: &quot;50ab3c3b7f187cf69a498d93fd4d483267838c0d38fe744c020996746ad7f51a&quot;,
+                &quot;sitewide_conclusion&quot;: false,
+                &quot;available_observations&quot;: 2,
+                &quot;independently_verified&quot;: false,
+                &quot;not_found_observations&quot;: 0,
+                &quot;unresolved_observations&quot;: 1,
+                &quot;targets_without_response&quot;: 0
+            },
+            &quot;certified&quot;: false,
+            &quot;factor_id&quot;: &quot;E08&quot;,
+            &quot;limitation&quot;: &quot;Only HTTP observations supplied for linked targets in this HTML snapshot.404\/410 mean absent in that capture,2xx means supplied available response only. Restrictions,redirects,server errors andmissing captures remain unknown. E08 includes same-origin targets only. No live,soft404,content,authenticity,freshness orsite-wide verification.&quot;,
+            &quot;recommendation&quot;: {
+                &quot;text&quot;: &quot;Check whether the observed signal is sufficient for: Broken internal links.&quot;,
+                &quot;type&quot;: &quot;VERIFY_CONTEXT&quot;,
+                &quot;claim&quot;: &quot;OBSERVATION_ONLY&quot;,
+                &quot;priority&quot;: &quot;UNASSESSED&quot;,
+                &quot;confidence&quot;: {
+                    &quot;value&quot;: null,
+                    &quot;status&quot;: &quot;NOT_ASSESSED&quot;
+                },
+                &quot;cost_basis&quot;: {
+                    &quot;amount&quot;: null,
+                    &quot;source&quot;: null,
+                    &quot;status&quot;: &quot;UNKNOWN_NOT_ZERO&quot;,
+                    &quot;currency&quot;: null
+                },
+                &quot;created_at&quot;: null,
+                &quot;updated_at&quot;: null,
+                &quot;data_source&quot;: &quot;USER_IMPORTED_DATA&quot;,
+                &quot;current_status&quot;: &quot;OPEN&quot;,
+                &quot;business_impact&quot;: {
+                    &quot;status&quot;: &quot;NOT_ESTIMATED&quot;,
+                    &quot;revenue&quot;: null,
+                    &quot;traffic&quot;: null,
+                    &quot;conversion&quot;: null
+                },
+                &quot;evidence_source&quot;: {
+                    &quot;scope&quot;: &quot;CANONICAL_FACTOR_OBSERVATION&quot;,
+                    &quot;source&quot;: &quot;USER_IMPORTED_DATA&quot;,
+                    &quot;observed_at&quot;: null
+                },
+                &quot;priority_inputs&quot;: {
+                    &quot;confidence&quot;: &quot;NOT_ASSESSED&quot;,
+                    &quot;dependencies&quot;: {
+                        &quot;items&quot;: [],
+                        &quot;status&quot;: &quot;NOT_ASSESSED&quot;
+                    },
+                    &quot;estimated_cost&quot;: null,
+                    &quot;dependencies_status&quot;: &quot;NOT_ASSESSED&quot;,
+                    &quot;estimated_cost_status&quot;: &quot;NOT_ASSESSED&quot;
+                },
+                &quot;analysis_version&quot;: &quot;canonical-factor-catalog-v313&quot;,
+                &quot;estimated_effort&quot;: {
+                    &quot;cost&quot;: null,
+                    &quot;level&quot;: &quot;NOT_ASSESSED&quot;
+                },
+                &quot;confidence_status&quot;: &quot;NOT_ASSESSED&quot;,
+                &quot;recommendation_id&quot;: &quot;factor-recommendation-E08&quot;,
+                &quot;verification_method&quot;: &quot;RECHECK_COMPARABLE_SOURCE_SCOPE_AND_VERSION&quot;,
+                &quot;recommendation_contract_version&quot;: &quot;recommendation-contract-v505-static&quot;
+            }
+        }
+    }
+}</pre></details><p class="muted">Только предоставленные HTTP-наблюдения (USER_IMPORTED_DATA): подлинность и актуальность не проверены.404/410 означают отсутствие цели в этом наблюдении; ограничения доступа,429, ошибки сервера и неподтверждённые редиректы не доказывают битую или исправную ссылку. Отсутствующие ответы остаются неизвестными. Статус2xx не подтверждает содержимое, фрагмент, отсутствие soft404 или здоровье ссылок всего сайта.</p><p class="muted">Проверены предоставленные данные; внешние API, модель и браузер не вызывались, изменения не применялись автоматически.</p><p class="muted">Частичный результат относится к измеренной части; полный анализ, платный запуск и проверка внешнего источника ещё не завершены.</p>
