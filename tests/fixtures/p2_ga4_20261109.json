@@ -1,0 +1,192 @@
+{
+  "scope": "Supplied GA4 observations/native/CSV;minor units despite legacy revenue_cents name;not provider verification",
+  "cases": {
+    "ga4/observations": {
+      "input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "rows": [
+          {
+            "date": "2026-10-20",
+            "url": "https://example.org/a",
+            "channel": "organic",
+            "sessions": 20,
+            "converted_sessions": 2,
+            "conversions": 3.5,
+            "revenue_cents": -125
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.sessions": 20,
+        "metrics.conversion_rate": 0.1,
+        "metrics.conversions": 3.5,
+        "metrics.revenue_cents": -125
+      },
+      "counterexample_input": {
+        "start": "2026-10-01",
+        "end": "2026-10-31",
+        "currency": "USD",
+        "rows": [
+          {
+            "date": "2026-10-20",
+            "url": "https://example.org/a",
+            "channel": "organic",
+            "sessions": 20,
+            "conversions": 3.5,
+            "revenue_cents": -125
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.conversion_rate": null
+      },
+      "independent_reason": "2/20=.1;3.5 attributed events must not become converted sessions; signed revenue preserved."
+    },
+    "ga4/native_envelope": {
+      "input": {
+        "provider": "google_ga4",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "properties/123",
+          "timezone": "UTC",
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "metadata": {
+            "currencyCode": "KWD"
+          },
+          "dimensionHeaders": [
+            {
+              "name": "date"
+            },
+            {
+              "name": "pageLocation"
+            },
+            {
+              "name": "sessionDefaultChannelGroup"
+            }
+          ],
+          "metricHeaders": [
+            {
+              "name": "sessions"
+            },
+            {
+              "name": "keyEvents"
+            },
+            {
+              "name": "totalRevenue"
+            }
+          ],
+          "rows": [
+            {
+              "dimensionValues": [
+                {
+                  "value": "20261020"
+                },
+                {
+                  "value": "https://example.org/a"
+                },
+                {
+                  "value": "Organic Search"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "100"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "1.234"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "expected_paths": {
+        "metrics.sessions": 100,
+        "metrics.revenue_cents": 1234,
+        "metrics.conversions": 3,
+        "metrics.conversion_rate": null
+      },
+      "independent_reason": "KWD has three fractional digits:1.234 becomes1234 minor units;3 key events do not establish converted sessions or conversion rate.",
+      "counterexample_input": {
+        "provider": "google_ga4",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "properties/123",
+          "timezone": "UTC",
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "metadata": {
+            "currencyCode": "KWD"
+          },
+          "dimensionHeaders": [
+            {
+              "name": "date"
+            },
+            {
+              "name": "pageLocation"
+            },
+            {
+              "name": "sessionDefaultChannelGroup"
+            }
+          ],
+          "metricHeaders": [
+            {
+              "name": "sessions"
+            },
+            {
+              "name": "keyEvents"
+            },
+            {
+              "name": "totalRevenue"
+            }
+          ],
+          "rows": []
+        }
+      },
+      "counterexample_expected_paths": {
+        "status": "NEEDS_DATA"
+      }
+    },
+    "ga4/csv_envelope": {
+      "input": {
+        "_csv": "date,url,channel,sessions,conversions,revenue,currency\n2026-10-20,https://example.org/a,Direct,10,0.5,-1.25,USD\n"
+      },
+      "expected_paths": {
+        "metrics.sessions": 10,
+        "metrics.conversions": 0.5,
+        "metrics.revenue_cents": -125,
+        "metrics.conversion_rate": null
+      },
+      "independent_reason": "USD -1.25 becomes -125 minor units;fractional0.5 attributed events preserved;missing converted sessions means unknown rate.",
+      "counterexample_input": {
+        "_csv": "date,url,channel,sessions,conversions,revenue,currency\n"
+      },
+      "counterexample_error": "CSV_ROWS_REQUIRED",
+      "negative_cases": [
+        {
+          "name": "currency_precision_loss",
+          "input": {
+            "_csv": "date,url,channel,sessions,conversions,revenue,currency\n2026-10-20,https://example.org/a,Direct,10,0.5,-1.251,USD\n"
+          },
+          "error": "CSV_ROW_2_FIELD_revenue__CSV_MONEY_PRECISION_LOSS"
+        }
+      ]
+    }
+  }
+}

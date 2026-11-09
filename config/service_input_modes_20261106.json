@@ -1038,9 +1038,9 @@
       "modes": [
         {
           "id": "observations",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
-          "case": "ga4",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "fixture": "tests/fixtures/p2_ga4_20261109.json",
+          "case": "ga4/observations",
+          "source": "Independent signed money, fractional events and unknown-rate oracles;P2 persistence",
           "required_business_fields": [
             "start",
             "end",
@@ -1055,9 +1055,9 @@
         },
         {
           "id": "native_envelope",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_ga4_20261109.json",
           "case": "ga4/native_envelope",
-          "source": "authored supplemental oracle",
+          "source": "Independent signed money, fractional events and unknown-rate oracles;P2 persistence",
           "normalization": "NativeImport supplied envelope; not a live API source",
           "required_business_fields": [
             "provider",
@@ -1072,9 +1072,9 @@
         },
         {
           "id": "csv_envelope",
-          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "fixture": "tests/fixtures/p2_ga4_20261109.json",
           "case": "ga4/csv_envelope",
-          "source": "authored supplemental oracle",
+          "source": "Independent signed money, fractional events and unknown-rate oracles;P2 persistence",
           "normalization": "CsvDataset supplied CSV; parser/precision rules unchanged",
           "required_business_fields": [
             "_csv"

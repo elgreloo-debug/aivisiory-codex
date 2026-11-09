@@ -1,0 +1,49 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 180,
+    "selected_modes": [
+        "ga4\/observations",
+        "ga4\/native_envelope",
+        "ga4\/csv_envelope"
+    ],
+    "modes": {
+        "ga4\/observations": {
+            "status": "PASS",
+            "parent": "ga4",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 57,
+            "oracle": "tests\/fixtures\/p2_ga4_20261109.json#cases.ga4\/observations",
+            "saved_context_fixture_only": false
+        },
+        "ga4\/native_envelope": {
+            "status": "PASS",
+            "parent": "ga4",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 57,
+            "oracle": "tests\/fixtures\/p2_ga4_20261109.json#cases.ga4\/native_envelope",
+            "saved_context_fixture_only": false
+        },
+        "ga4\/csv_envelope": {
+            "status": "PASS",
+            "parent": "ga4",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 66,
+            "oracle": "tests\/fixtures\/p2_ga4_20261109.json#cases.ga4\/csv_envelope",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

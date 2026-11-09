@@ -8,15 +8,15 @@
 
 ## Последняя приёмочная проверка
 
-Завершён P2-пакет gsc_queries/observations,gsc_queries/native_envelope,gsc_queries/csv_envelope:177 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA), плюс48 целевых P1 assertions. Независимые fixtures содержат разные query:агрегаты clicks/impressions,CTR иimpression-weighted position5.2/7/6;последние два отличаются от unweighted6/5. Пустые observations/native даютNEEDS_DATA,header-only CSV отклоняется атомарно. Проверены owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history.
+Завершён P2-пакет ga4/observations,ga4/native_envelope,ga4/csv_envelope:180 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA), плюс47 целевых P1 assertions. Независимые ожидания:converted sessions2/20=.1,дробные events3.5/.5,отрицательная USD выручка-125 minor units,KWD1.234→1234 minor units. Events безconverted sessions даютunknown rate. CSV precision loss отклоняется атомарно. Проверены owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history.
 
-Результаты: [runner.json](../verification/service-p2-gsc-queries-2026-11-09/runner.json), [store.json](../verification/service-p2-gsc-queries-2026-11-09/store.json), [P1](../verification/service-p2-gsc-queries-2026-11-09/p1/protocol.json), [receipt.json](../verification/service-p2-gsc-queries-2026-11-09/receipt.json). База Git —fa31228. Изменены только тестовый manifest иновые fixtures. Код приложения идрайвер неизменны;последний функциональный этап —5cee038.
+Результаты: [runner.json](../verification/service-p2-ga4-2026-11-09/runner.json), [store.json](../verification/service-p2-ga4-2026-11-09/store.json), [P1](../verification/service-p2-ga4-2026-11-09/p1/protocol.json), [receipt.json](../verification/service-p2-ga4-2026-11-09/receipt.json). База Git —21b268f. Изменены только тестовый manifest иновые fixtures. Код приложения идрайвер неизменны;последний функциональный этап —5cee038.
 
 ## Переиспользование и ограничения
 
-Предыдущие17 P2-режимов идоказательства связаны через `verification/service-p2-gsc-2026-11-09/receipt.json`. Теперь P2 покрывает20 из59 зарегистрированных режимов в ограниченной области сохранения;39 остаются. Проверены неизменные контрольные суммы драйвера,helper,selection ипродуктовых зависимостей;предыдущие пакеты и10 selection checks не повторялись.
+Предыдущие20 P2-режимов идоказательства связаны через `verification/service-p2-gsc-queries-2026-11-09/receipt.json`. Теперь P2 покрывает23 из59 зарегистрированных режимов в ограниченной области сохранения;36 остаются. Проверены неизменные контрольные суммы драйвера,helper,selection ипродуктовых зависимостей;предыдущие пакеты и10 selection checks не повторялись.
 
-Данные предоставлены тестом,не получены отGoogle. Это проверка агрегатов distinct queries,а не полная приёмка query-level UI/PDF,всех разрезов,OAuth илипровайдера. Полная приёмка0/35 и0/349 не повышена.
+GA4 данные предоставлены тестом,не получены отGoogle. Legacy имяrevenue_cents обозначает minor units сучётом валюты;это не всегдасотые. Не доказаны OAuth,реальныеданные,все валюты/часовые пояса/разрезы иUI/PDF. Полная приёмка0/35 и0/349 не повышена.
 
 Copilot producer flow не реализован:вместо synthetic rewrite выдаётся P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures. Большой59-mode запуск,PDF,1M import иобщая регрессия не повторялись.
 
@@ -29,4 +29,4 @@ Copilot producer flow не реализован:вместо synthetic rewrite �
 
 ## Следующий приоритет
 
-Один P2-пакет GA4 импортов после проверки регистрации,валют иформул. Полный остаток: docs/EXECUTION_QUEUE_RU.md. Не подключать реальные источники иавтоматически следующий крупный этап не начинать.
+Один P2-пакет локальных opportunity-режимов после проверки регистрации иформул. Полный остаток: docs/EXECUTION_QUEUE_RU.md. Не подключать реальные источники иавтоматически следующий крупный этап не начинать.
