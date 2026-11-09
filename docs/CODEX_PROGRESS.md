@@ -8,15 +8,17 @@
 
 ## Последняя приёмочная проверка
 
-Завершён P2-пакет schema/html,images/html,internal_links/html:144 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA). Проверены независимые fixture-oracles/контрпримеры,owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history. Schema проверяет синтаксис JSON-LD,images наличие alt,internal_links наличие destination;rich-result eligibility,качество alt/anchor идоступность цели этим не доказаны.
+Завершён P2-пакет indexability/html,robots_sitemap/html,broken_links/html:294 реальных MySQL assertions PASS в EN/RU/UA (uk — внутренний код UA), плюс95 целевых P1 assertions. Независимые fixtures включают согласованные HTML/HTTP robots directives,robots.txt allow/disallow,sitemap membership и404/200 связанных URL. Неверный HTTP status,чужой robots origin иответ для отсутствующей ссылки отклоняются атомарно во всех трёх локалях. Проверены owner/project/tenant/revocation,replay,конфликт ключа,новый запуск иimmutable history.
 
-Результаты: [runner.json](../verification/service-p2-markup-2026-11-09/runner.json), [store.json](../verification/service-p2-markup-2026-11-09/store.json), [receipt.json](../verification/service-p2-markup-2026-11-09/receipt.json). База Git —0ae3471. Сценарий,helper иLargeDatasetFixture не менялись:их SHA-256 совпадают с предыдущим подтверждённым пакетом,10 selection checks не повторялись. Код приложения не менялся;последний функциональный этап —5cee038.
+Результаты: [runner.json](../verification/service-p2-crawl-2026-11-09/runner.json), [store.json](../verification/service-p2-crawl-2026-11-09/store.json), [P1](../verification/service-p2-crawl-2026-11-09/p1/protocol.json), [receipt.json](../verification/service-p2-crawl-2026-11-09/receipt.json). База Git —3ed79c0. Изменены только тестовый manifest,fixtures инеобязательный negative_cases loop драйвера. Код приложения не менялся;последний функциональный этап —5cee038.
 
 ## Переиспользование и ограничения
 
-Ранее P2-пакет metadata/html,content/html,geo_readiness/html:10 selection+144 MySQL PASS, `verification/service-p2-html-2026-11-09-final/receipt.json`. Теперь P2 покрывает6 из59 зарегистрированных режимов в ограниченной области сохранения;53 остаются для следующих пакетов. Это не полная приёмка услуг:0/35 и0/349 не повышены.
+Ранее подтверждены metadata/html,content/html,geo_readiness/html (10 selection+144 MySQL, `verification/service-p2-html-2026-11-09-final/receipt.json`) иschema/html,images/html,internal_links/html (144 MySQL, `verification/service-p2-markup-2026-11-09/receipt.json`). Теперь P2 покрывает9 из59 зарегистрированных режимов в ограниченной области сохранения;50 остаются. Helper,selection,исходный semantic fixture икод продукта неизменны;старые fixtures не содержат negative_cases,новая ветка для них не выполняется. Предыдущие пакеты не повторялись.
 
-Helper использует композицию final LargeDatasetFixture,отклоняет неизвестный/пустой/повторный/слишком большой выбор иsealed/symlink outputs. Copilot producer flow не реализован:вместо synthetic rewrite выдаётся P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures. Большой59-mode запуск,PDF,1M import иобщая регрессия не повторялись.
+Все captures предоставлены тестом,не получены от реальных сайтов. Отсутствие URL водном sitemap означает REVIEW,не доказательство отсутствия индексации. HTTP404/200 не доказывают текущее состояние сайта. Полная приёмка0/35 и0/349 не повышена.
+
+Helper использует композицию final LargeDatasetFixture. Copilot producer flow не реализован:вместо synthetic rewrite выдаётся P2_COPILOT_REAL_BASELINE_REQUIRED до создания fixtures. Большой59-mode запуск,PDF,1M import иобщая регрессия не повторялись.
 
 ## Оставшиеся проблемы и ограничения
 
@@ -27,4 +29,4 @@ Helper использует композицию final LargeDatasetFixture,от�
 
 ## Следующий приоритет
 
-Только по новому поручению:один P2-пакет indexability/html,robots_sitemap/html,broken_links/html с новым каталогом результатов. Сначалаreview соответствующих fixtures иих source-ограничений,затем целевая MySQL-проверка. Не подключать реальные источники иавтоматически следующий этап не начинать.
+Только по новому поручению:один P2-пакет page_seo/html,mobile/html,mobile/observations после проверки регистрации иoracle-ожиданий. Не подключать реальные источники иавтоматически следующий этап не начинать.

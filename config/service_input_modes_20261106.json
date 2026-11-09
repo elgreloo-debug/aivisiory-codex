@@ -848,9 +848,9 @@
       "modes": [
         {
           "id": "html",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "fixture": "tests/fixtures/p2_crawl_20261109.json",
           "case": "broken_links",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "source": "Independent supplied-capture oracle and counterexample;P2 persistence/atomic rejection",
           "required_business_fields": [
             "html"
           ],
@@ -881,9 +881,9 @@
       "modes": [
         {
           "id": "html",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "fixture": "tests/fixtures/p2_crawl_20261109.json",
           "case": "indexability",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "source": "Independent supplied-capture oracle and counterexample;P2 persistence/atomic rejection",
           "required_business_fields": [
             "html"
           ],
@@ -914,9 +914,9 @@
       "modes": [
         {
           "id": "html",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "fixture": "tests/fixtures/p2_crawl_20261109.json",
           "case": "robots_sitemap",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "source": "Independent supplied-capture oracle and counterexample;P2 persistence/atomic rejection",
           "required_business_fields": [
             "html"
           ],

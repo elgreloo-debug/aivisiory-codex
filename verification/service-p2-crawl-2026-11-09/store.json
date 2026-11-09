@@ -1,0 +1,49 @@
+{
+    "status": "PASS",
+    "scope": "Current saved-mode oracles\/counterexamples,locales,owner\/project\/tenant\/revocation,replay,immutable history. Not all numeric\/source predicates or full acceptance.",
+    "assertions": 294,
+    "selected_modes": [
+        "indexability\/html",
+        "robots_sitemap\/html",
+        "broken_links\/html"
+    ],
+    "modes": {
+        "broken_links\/html": {
+            "status": "PASS",
+            "parent": "broken_links",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 108,
+            "oracle": "tests\/fixtures\/p2_crawl_20261109.json#cases.broken_links",
+            "saved_context_fixture_only": false
+        },
+        "indexability\/html": {
+            "status": "PASS",
+            "parent": "indexability",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 84,
+            "oracle": "tests\/fixtures\/p2_crawl_20261109.json#cases.indexability",
+            "saved_context_fixture_only": false
+        },
+        "robots_sitemap\/html": {
+            "status": "PASS",
+            "parent": "robots_sitemap",
+            "locales": [
+                "en",
+                "ru",
+                "uk"
+            ],
+            "assertions": 102,
+            "oracle": "tests\/fixtures\/p2_crawl_20261109.json#cases.robots_sitemap",
+            "saved_context_fixture_only": false
+        }
+    },
+    "failures": []
+}

@@ -1,0 +1,85 @@
+{
+  "status": "PASS_BOUNDED_P2_PACKAGE",
+  "base_commit": "3ed79c08465cf84ddb6876e4fd0acff9f7b64c41",
+  "selected_modes": [
+    "indexability/html",
+    "robots_sitemap/html",
+    "broken_links/html"
+  ],
+  "mysql_assertions": 294,
+  "p1_assertions": 95,
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "scope": "Independent supplied captures, saved-result oracles and counterexamples, atomic rejection, ACL/revocation/replay/immutable history; no real sources, UI/PDF or full acceptance.",
+  "reuse": {
+    "unchanged_sha256_verified_files": [
+      "src/Audit/DiagnosticReport.php",
+      "src/Audit/HtmlAudit.php",
+      "src/Audit/SchemaAudit.php",
+      "src/Seo/HtmlSignals.php",
+      "src/Seo/MarkupFactorEvidence.php",
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/ServiceInputProtocol.php",
+      "src/ServiceWorkbench/Store.php",
+      "src/Services/LocalPageBundle.php",
+      "tests/fixtures/semantic_acceptance_20261103/services.json",
+      "tests/service_p2_selection_20261109.php",
+      "tests/support/LargeDatasetFixture.php",
+      "tests/support/P2ServiceFixture_20261109.php"
+    ],
+    "previous_modes_not_rerun": 6,
+    "selection_checks_reused": 10,
+    "reason": "Optional negative_cases loop is absent from prior cases; helper,selection and application unchanged."
+  },
+  "cumulative_p2_registered_modes": 9,
+  "registered_modes_total": 59,
+  "not_run": [
+    "remaining50 modes",
+    "previous6 modes",
+    "PDF",
+    "million-row import",
+    "full regression",
+    "real providers"
+  ],
+  "cleanup": "Own disposable fixtures cleaned by successful per-mode and foreign-scope cleanup; working data preserved.",
+  "full_acceptance": {
+    "services": 0,
+    "total_services": 35,
+    "factors": 0,
+    "total_factors": 349
+  },
+  "sha256": {
+    "config/service_input_modes_20261106.json": "41be3ee2dad11b8d0db70da67e56fb1e4dbfa35cc2a0c46cdba3292c5800f634",
+    "docs/CODEX_PROGRESS.md": "a8523296d537287a71dc04bf3514e3d27568e1466793756bbc509ffed53d0309",
+    "src/Audit/CrawlEvidence.php": "470a13aba70bb5445690aa4d66f89898e4807e1bb77abe1e46eccbef8f0ac06d",
+    "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
+    "src/Audit/HtmlAudit.php": "103c49c6fbb6f0452836e622db92dab2a470138e0063c8ee4fb3cb90c8f38723",
+    "src/Audit/HttpEvidence.php": "6441751583082415d2454401859f7bc34c83cbe0a692f4f6c99e9615cebdda5d",
+    "src/Audit/SchemaAudit.php": "2bb2c66227d24d1333ba43cfd7ed7e17141e61a682e1c8cd026fef7bef0cd149",
+    "src/Seo/HtmlSignals.php": "546988dcb66b7d90d3e223835b4c0b1e6e4957ae460b94834a3e1cff005a9883",
+    "src/Seo/MarkupFactorEvidence.php": "07b18a236f4cdbb99c4bfdd5fef67d03fe0d9c46c86ad25c94044973624c323d",
+    "src/ServiceWorkbench/Executor.php": "7873b594dc39a8d798a0ffbff9c10f84e19c3b5e6d3654f1ca51902f29a2ecc9",
+    "src/ServiceWorkbench/LinkResponses.php": "894cad46e5025e3d5dd9a6bd576804d2e744f0f2865d0c8fc01cf9071186535b",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "d97e1a5e00ea61f383d06dc32f5f1afd2305fccfc79cb1094b528c25014c75e3",
+    "src/ServiceWorkbench/Store.php": "9646913b1c7319921432baf5436c291ba39fdf03008f78caea432d4ceb272894",
+    "src/Services/LocalPageBundle.php": "2ee5bd9025f57e6e6a6beb16fac1a4c79be0aa98398e1a5d7fb53a11ec2846b6",
+    "tests/fixtures/p2_crawl_20261109.json": "be790868056c2944383cd5d55cda60aa6250fe19d16488eb1698618eb3d70508",
+    "tests/fixtures/semantic_acceptance_20261103/services.json": "676be16e7e825b4ee0dfa4ba2dc007ca797af393a878fea828f3a3afcfd1f193",
+    "tests/service_p2_selection_20261109.php": "837ada48db28631e76c9584e637f943ea341566f3b7aa1631408b894820f5e58",
+    "tests/service_p2_store_20261109.php": "5518aa3b94fd9601a0b7c2f6ce2853d714735629e5977235500d87615dfe62a5",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "tests/support/P2ServiceFixture_20261109.php": "1aa4fc9fd60db4da258b94b7c95a304305a9d7ab4bbb423e2cf7592618d5c8f9",
+    "verification/service-p2-crawl-2026-11-09/p1-runner-logs/0-p1_service_protocol_20261106.log": "d39c40399a3151277b1bf0ffaa675f610ab67380ea8da2ec09089fb1f62c2602",
+    "verification/service-p2-crawl-2026-11-09/p1-runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/service-p2-crawl-2026-11-09/p1-runner.json": "d906600e4240b3d770dfe6d85963b29bc86c80676939d9e35e74e61582acb527",
+    "verification/service-p2-crawl-2026-11-09/p1/protocol.json": "980126e2adc98192085f2a0f5631c20b10938dba9e087b85718c7794f2203195",
+    "verification/service-p2-crawl-2026-11-09/runner-logs/0-service_p2_store_20261109.log": "e0d3f2e3b2f6bec28496757a211789ac65ac700eacf99be2bbcae079fd10d71f",
+    "verification/service-p2-crawl-2026-11-09/runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/service-p2-crawl-2026-11-09/runner.json": "91582f888914ceb56a93789347e2c1ca524e0880b4f9178138fd16b3170fa53c",
+    "verification/service-p2-crawl-2026-11-09/store.json": "51d08b1315652c880f4cc74ed769a17edbb4abdb8d422c716c5a6b2fd693e0a5",
+    "verification/service-p2-markup-2026-11-09/receipt.json": "72fa1895911b669033ad30ec451c93e5a9fdceab11bdc1606a4f3055f2467c69"
+  }
+}

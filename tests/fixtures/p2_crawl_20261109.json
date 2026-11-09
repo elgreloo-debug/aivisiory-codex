@@ -1,0 +1,205 @@
+{
+  "scope": "Independent supplied HTML/HTTP/robots/sitemap/link-capture expectations;no remote requests or provider verification",
+  "cases": {
+    "indexability": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "http_evidence": {
+          "status": 200,
+          "observed_at": "2026-10-20T12:00:00Z",
+          "headers": {
+            "x-robots-tag": "noindex, follow"
+          }
+        }
+      },
+      "expected_paths": {
+        "checks.@NOINDEX_META.status": "ISSUE",
+        "status": "PARTIAL",
+        "checks.@HTTP_STATUS.status": "PASS",
+        "checks.@HTTP_ROBOTS.status": "ISSUE",
+        "checks.@HTTP_ROBOTS.source": "USER_SUPPLIED_HTTP_CAPTURE",
+        "checks.@HTTP_META_CONFLICT.status": "PASS"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "http_evidence": {
+          "status": 200,
+          "observed_at": "2026-10-20T12:00:00Z",
+          "headers": {
+            "x-robots-tag": "index, follow"
+          }
+        }
+      },
+      "counterexample_expected_paths": {
+        "checks.@NOINDEX_META.status": "PASS",
+        "status": "PARTIAL",
+        "checks.@HTTP_STATUS.status": "PASS",
+        "checks.@HTTP_ROBOTS.status": "PASS",
+        "checks.@HTTP_ROBOTS.source": "USER_SUPPLIED_HTTP_CAPTURE",
+        "checks.@HTTP_META_CONFLICT.status": "PASS"
+      },
+      "independent_reason": "Supplied200 plus matching noindex HTML/header yields HTTP_ROBOTS ISSUE;matching indexable declarations yield PASS,without proving Google indexing.99 is outside supported HTTP statuses.",
+      "negative_cases": [
+        {
+          "name": "invalid_http_status",
+          "input": {
+            "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+            "http_evidence": {
+              "status": 99,
+              "observed_at": "2026-10-20T12:00:00Z",
+              "headers": {
+                "x-robots-tag": "noindex, follow"
+              }
+            }
+          },
+          "error": "INVALID_HTTP_EVIDENCE"
+        }
+      ]
+    },
+    "robots_sitemap": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "crawl_evidence": {
+          "robots": {
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z",
+            "url": "https://example.org/robots.txt",
+            "body": "User-agent: *\nDisallow: /a\nSitemap: https://example.org/sitemap.xml\n"
+          },
+          "sitemap": {
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z",
+            "url": "https://example.org/sitemap.xml",
+            "body": "<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://example.org/a</loc></url></urlset>"
+          }
+        }
+      },
+      "expected_paths": {
+        "checks.@NOINDEX_META.status": "ISSUE",
+        "status": "PARTIAL",
+        "checks.@ROBOTS_FETCH.status": "PASS",
+        "checks.@ROBOTS_ACCESS.status": "ISSUE",
+        "checks.@ROBOTS_ACCESS.source": "USER_SUPPLIED_CRAWL_CAPTURE",
+        "checks.@SITEMAP_FORMAT.status": "PASS",
+        "checks.@SITEMAP_MEMBERSHIP.status": "PASS",
+        "checks.@SITEMAP_MEMBERSHIP.evidence.listed_in_provided_file": true,
+        "checks.@SITEMAP_CONSISTENCY.status": "PASS"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "crawl_evidence": {
+          "robots": {
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z",
+            "url": "https://example.org/robots.txt",
+            "body": "User-agent: *\nDisallow: \nSitemap: https://example.org/sitemap.xml\n"
+          },
+          "sitemap": {
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z",
+            "url": "https://example.org/sitemap.xml",
+            "body": "<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://example.org/b</loc></url></urlset>"
+          }
+        }
+      },
+      "counterexample_expected_paths": {
+        "checks.@NOINDEX_META.status": "PASS",
+        "status": "PARTIAL",
+        "checks.@ROBOTS_FETCH.status": "PASS",
+        "checks.@ROBOTS_ACCESS.status": "PASS",
+        "checks.@ROBOTS_ACCESS.source": "USER_SUPPLIED_CRAWL_CAPTURE",
+        "checks.@SITEMAP_FORMAT.status": "PASS",
+        "checks.@SITEMAP_MEMBERSHIP.status": "REVIEW",
+        "checks.@SITEMAP_MEMBERSHIP.evidence.listed_in_provided_file": false,
+        "checks.@SITEMAP_CONSISTENCY.status": "PASS"
+      },
+      "independent_reason": "Supplied robots200 blocks /a versus empty Disallow allowing it.Parsed urlset lists /a versus /b;absence from one supplied sitemap is REVIEW,not proof of missing Google indexing. Foreign-origin robots capture is rejected.",
+      "negative_cases": [
+        {
+          "name": "foreign_robots_capture",
+          "input": {
+            "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+            "crawl_evidence": {
+              "robots": {
+                "status": 200,
+                "observed_at": "2026-10-20T12:00:00Z",
+                "url": "https://foreign.example/robots.txt",
+                "body": "User-agent: *\nDisallow: /a\nSitemap: https://example.org/sitemap.xml\n"
+              },
+              "sitemap": {
+                "status": 200,
+                "observed_at": "2026-10-20T12:00:00Z",
+                "url": "https://example.org/sitemap.xml",
+                "body": "<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://example.org/a</loc></url></urlset>"
+              }
+            }
+          },
+          "error": "CRAWL_ORIGIN_MISMATCH"
+        }
+      ]
+    },
+    "broken_links": {
+      "input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "link_responses": [
+          {
+            "url": "https://example.org/b",
+            "status": 404,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.broken_observations": 1,
+        "status": "PARTIAL",
+        "metrics.linked_targets": 1,
+        "metrics.provided_link_responses": 1,
+        "metrics.available_link_observations": 0,
+        "metrics.unresolved_link_responses": 0,
+        "metrics.unmeasured_links": 0,
+        "detail.link_response_analysis.observations.0.classification": "NOT_FOUND",
+        "metric_provenance.broken_observations.source": "USER_IMPORTED_DATA",
+        "metric_provenance.broken_observations.reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+      },
+      "counterexample_input": {
+        "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+        "link_responses": [
+          {
+            "url": "https://example.org/b",
+            "status": 200,
+            "observed_at": "2026-10-20T12:00:00Z"
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.broken_observations": 0,
+        "status": "PARTIAL",
+        "metrics.linked_targets": 1,
+        "metrics.provided_link_responses": 1,
+        "metrics.available_link_observations": 1,
+        "metrics.unresolved_link_responses": 0,
+        "metrics.unmeasured_links": 0,
+        "detail.link_response_analysis.observations.0.classification": "AVAILABLE",
+        "metric_provenance.broken_observations.source": "USER_IMPORTED_DATA",
+        "metric_provenance.broken_observations.reliability": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+      },
+      "independent_reason": "One linked URL: supplied404 is broken,200 is not; uncaptured targets remain unknown.",
+      "negative_cases": [
+        {
+          "name": "unlinked_response",
+          "input": {
+            "html": "<html lang=\"en\"><head><title>Atlas parts</title><meta name=\"description\" content=\"Verified parts\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"></head><body><h1>Atlas parts</h1><a href=\"/b\">Parts catalog</a><img src=\"/parts.webp\" alt=\"Parts\" width=\"10\" height=\"10\"></body></html>",
+            "link_responses": [
+              {
+                "url": "https://example.org/not-linked",
+                "status": 404,
+                "observed_at": "2026-10-20T12:00:00Z"
+              }
+            ]
+          },
+          "error": "UNLINKED_OR_DUPLICATE_RESPONSE"
+        }
+      ]
+    }
+  }
+}
