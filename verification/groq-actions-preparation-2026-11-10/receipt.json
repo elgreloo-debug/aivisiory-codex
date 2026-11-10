@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "Offline preparation only; no live Groq calls",
+  "base_commit": "974fb11",
+  "offline_tests": 14,
+  "live_status": "NOT_RUN",
+  "hashes": {
+    ".github/workflows/groq-manual-smoke.yml": "e3f466d8fd800e810c46bbcbe72a793ee52fec39ad33db956b4f4bd2d553d15c",
+    "scripts/groq_actions_smoke_20261110.py": "705ca7d05d79658abf642230b6e545ae80c17aad09952346d14c0f6ce3a1ea29",
+    "tests/test_groq_actions_smoke_20261110.py": "7194668dda28e2b0bc5cc4e01c19e6104af0a4fc6b6b2fe6f16b0bd519803985",
+    "docs/GROQ_ACTIONS_RU.md": "9e889a46eddb6763079a3e4eeae2b58a7d77d186b8f6b511ce2054e195b36cb4",
+    "docs/CODEX_PROGRESS.md": "6435c3e7d8c779f794f2a50ae1e2da7ad08fbbfabd400b0d4d510bd110e3052a",
+    "verification/groq-actions-preparation-2026-11-10/unit-final.log": "c207c605874fd4d328cf7770c0826ad30e38d077f45e70df00b454c4f28edd34",
+    "verification/groq-actions-preparation-2026-11-10/unit.log": "f40be0d29b1a6bbb694296bac446570d6f3874d46f78d5c684c9534123ac8bff",
+    "verification/groq-actions-preparation-2026-11-10/workflow-check.json": "8681122b9b0e845cbf0d1a2d9a3ccb09da723605b9aca0b08672094a921f81d0"
+  }
+}

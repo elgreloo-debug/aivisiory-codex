@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "manual_only": true,
+  "owner_only": true,
+  "permissions": "contents:read",
+  "actions_sha_pinned": true,
+  "live_calls_performed": 0
+}
