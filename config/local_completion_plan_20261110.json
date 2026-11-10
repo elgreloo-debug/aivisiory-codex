@@ -32,10 +32,11 @@
       "id": "imports:native-cli",
       "area": 5,
       "criterion": "Native CLI GSC/GA4 поддерживает streaming/preflight/replay с прежними gates.",
-      "next_action": "Реализовать отдельный native parser/manifest path; проверить поздние metadata и испорченный хвост.",
-      "status": "OPEN",
+      "next_action": "Поддерживать native CLI regression; полные service/factor gates и новые схемы принимаются отдельно.",
+      "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+      "evidence": "docs/NATIVE_CLI_2026_11_10_RU.md; verification/native-cli-2026-11-10/criterion-proof.json",
+      "receipt": "verification/native-cli-2026-11-10/criterion-proof.json"
     },
     {
       "id": "imports:million-json",

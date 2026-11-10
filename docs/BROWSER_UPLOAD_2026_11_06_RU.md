@@ -37,7 +37,7 @@ Reader переиспользует tokenizer BatchImportReader, читает sl
 
 Поддержаны пауза при сканировании/отправке, потеря ответа/reload/resume, отказ при другом файле/настройках и подтверждённое удаление собственного незавершённого импорта. Ошибки и help EN/RU/UA, focus/aria-invalid остаются доступны. Неполнота rowCount/sampling/threshold контекста не становится доказанной полнотой провайдера. Источник USER_IMPORTED/unverified.
 
-[Receipt](../verification/browser-native-upload-2026-11-10/receipt.json): 55 native Chromium checks и 51 малый canonical regression PASS. Большой native профиль — 17 919 159 bytes/7000 строк/91 часть, точный SHA и независимые итоги после потери ответа/перезагрузки. Это не полная ручная доступность, Firefox/Safari, PDF или проверка реального API. CLI native остаётся отдельным неподдержанным путём.
+[Receipt](../verification/browser-native-upload-2026-11-10/receipt.json): 55 native Chromium checks и 51 малый canonical regression PASS. Большой native профиль — 17 919 159 bytes/7000 строк/91 часть, точный SHA и независимые итоги после потери ответа/перезагрузки. Это не полная ручная доступность, Firefox/Safari, PDF или проверка реального API. CLI native теперь поддержан отдельно: [native CLI](NATIVE_CLI_2026_11_10_RU.md).
 
 ## Контекст качества во всех режимах просмотра
 

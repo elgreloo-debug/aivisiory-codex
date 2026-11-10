@@ -1,18 +1,20 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: единый local checklist и D18 evidence guard
+## Последний проверенный этап: native GSC/GA4 CLI
 
-База Git `080288d`. [Единый объём](LOCAL_COMPLETION_RU.md):1779 критериев —350 service full gates,1396 factor full gates и33 cross-cutting. Это пересекающиеся критерии, не количество дефектов/оценка трудозатрат. Полные gates не закрываются по bounded PASS. Статусы:1766 OPEN,4 NEEDS_DECISION,3 NEEDS_MANUAL,1 NEEDS_REAL_DATA,5 DEFERRED_EXTERNAL. Вместо приблизительных процентов сохранены критерии/evidence/следующее действие.
+База Git `55a450d`. [imports:native-cli](NATIVE_CLI_2026_11_10_RU.md) закрыт в локальном scope. Отдельный PHP streaming reader безwhole-file decode;root/response duplicates,syntax,late metadata,header/row/file/record limits проверяются до Db::connect/create. Manifest строится из envelope, service/period/currency/source context проходят существующий NativeBatchImport. CLI auto-detect JSON object;canonical/CSV/NDJSON/JSONL пути сохранены.
 
-[Матрица](../verification/local-completion-matrix-2026-11-10-current/matrix.json), [CSV](../verification/local-completion-matrix-2026-11-10-current/criteria.csv), [варианты решений](../config/local_launch_decisions_20261110.json), [receipt](../verification/local-completion-baseline-2026-11-10/receipt.json). Генератор проверяет receipts/hashes иhash-bound browser reports; runtime drift требует review, docs drift отмечается отдельно. Старый D18 receipt отмечен REVIEW_REQUIRED из-за изменения guard,а новая проверка находится в этом receipt. Ранее созданные диагностические snapshots не выдаются за актуальный.
+Native limits не повышены:64MiB source,50krows,32MiB canonical,1000chunks;64KiB buffer,130000 row bytes/500rows наpayload. Source SHA/count/chunks повторно проверяются передfinish. Semantic append failure может оставить OPEN;автоматического удаления нет. Provider source остаётсяUSER_IMPORTED/unverified/NOT_BILLABLE.
 
-Draft retention/RPO/RTO/performance/refund/roles не имеет утверждённых значений и не читается runtime. Автоматическое удаление не включалось; реальные данные/ручная приёмка/API не добавлялись и не имитировались.
+[Criterion proof](../verification/native-cli-2026-11-10/criterion-proof.json), [runner](../verification/native-cli-2026-11-10/runner.json), [дополнительные границы](../verification/native-cli-2026-11-10/reader-final.json). Новый native источник17954148bytes,7000rows,140chunks;PHP32M peak6291456bytes. Независимые totals7000/14000/.5/3,rawSHA,последняя строка,incomplete rowCount7100 иfactor context совпали. GA4 KWD1234minor/100sessions/3events,missing converted sessions,replay/changedsource/currency conflict иACL проверены.
 
-Реализация: D18 fromSignals проверяет типы/суммы/пределы counts, canonical unique dates, consistency flags/status изапрет claims actual_update_verified/freshness_measured. Противоречие остаётся NOT_MEASURED. Page method page-seo-20261110-dates-guard, evidence guard version отдельная; старые отчёты не переписаны. **38 guard +273 oracle/реальных Store/HTML/PDF checks PASS;63 Chromium checks PASS** послеизмененияметода. Canonical/evidence guards PASS. Planner10 tests PASS,PHP/JS/Python syntax PASS. Числофакторов иполныхприёмок не менялось.
+**30 reader +17 native CLI/MySQL +39 canonical CLI +14 CSV/NDJSON =100 assertions PASS**. Planner12tests PASS: cross-cutting COMPLETE_LOCAL требуетfresh hash-bound criterion claim+PASS report;stale proof становитсяREVIEW_REQUIRED. Синтаксис PHP/Python PASS. Общаярегрессия,1M/PDF/UI/внешниеAPI не запускались;новыйnative reader>16MiB проверен пообоснованной необходимости.
+
+Актуальный[checklist](LOCAL_COMPLETION_RU.md):1779 criteria,1765 OPEN/1 COMPLETE_LOCAL/4 decisions/3manual/1real-data/5external. Service/factor full gates этим не закрываются. [Новыйснимок](../verification/local-completion-matrix-native-cli-2026-11-10/summary.json). Runtime policy иавтоудаление не включались.
 
 ## Предыдущий этап
 
-[CLI preflight](../verification/cli-import-preflight-2026-11-10/receipt.json):98 parser/CLI/MySQL assertions; структурный хвост проверяется до create,JSONL alias,replay/sourceSHA. [D18 declarations](MODIFIED_DATES_2026_11_10_RU.md):23fixtures,толькоявныедаты,неактуальностьсодержания. Общая регрессия,1M import,35-service PDF ивнешние вызовы не повторялись;PDF текущегоD18 перепроверен из-за изменённого evidence adapter.
+[Baseline/guard](../verification/local-completion-baseline-2026-11-10/receipt.json):единый checklist,DRAFT product options,D18 guard38+chain273+browser63. Контракты/source freshness каждойпредыдущей proof оцениваются отдельно;исторические receipts не переписываются.
 
 ## Сохранённые показатели
 

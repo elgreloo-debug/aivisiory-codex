@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/native_large_file_20261110.php",
+      "status": "PASS",
+      "log": "verification/native-cli-2026-11-10/runner-logs/0-native_large_file_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":26,\"scope\":\"Native bounded file parser;late metadata,hash,chunking,limits,duplicates andPHP number fidelity\"}\n",
+      "seconds": 0.368
+    },
+    {
+      "file": "tests/integration/native_large_cli_20261110.php",
+      "status": "PASS",
+      "log": "verification/native-cli-2026-11-10/runner-logs/1-native_large_cli_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":17}\n",
+      "seconds": 13.187
+    },
+    {
+      "file": "tests/integration/large_json_cli_20261109.php",
+      "status": "PASS",
+      "log": "verification/native-cli-2026-11-10/runner-logs/2-large_json_cli_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 39 streaming canonical JSON CLI/MySQL assertions\n",
+      "seconds": 2.116
+    },
+    {
+      "file": "tests/large_import_file_20261105.php",
+      "status": "PASS",
+      "log": "verification/native-cli-2026-11-10/runner-logs/3-large_import_file_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14}\n",
+      "seconds": 0.079
+    }
+  ],
+  "assertions_enabled": true
+}

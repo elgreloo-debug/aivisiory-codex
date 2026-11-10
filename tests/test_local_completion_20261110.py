@@ -31,6 +31,10 @@ class LocalCompletion(unittest.TestCase):
  def test_duplicate_criterion_rejected(self):
   ledger,plan=self.inputs();plan['remaining']=[{'id':'duplicate','status':'OPEN'},{'id':'duplicate','status':'OPEN'}]
   with self.assertRaisesRegex(ValueError,'DUPLICATE_CRITERION'):m.build(self.root,ledger,plan)
+ def test_cross_cutting_completion_requires_fresh_bound_report(self):
+  ledger,plan=self.inputs();self.proof();report={'status':'PASS','assertions':3};(self.root/'report.json').write_text(json.dumps(report));p=json.loads((self.root/'receipt.json').read_text());p.update(completed_local_criteria=['imports:native-cli'],verification_report='report.json');p['sha256']['report.json']=hashlib.sha256((self.root/'report.json').read_bytes()).hexdigest();(self.root/'receipt.json').write_text(json.dumps(p));plan['remaining']=[{'id':'imports:native-cli','status':'COMPLETE_LOCAL','execution':'LOCAL','receipt':'receipt.json'}];self.assertEqual(m.build(self.root,ledger,plan)['criteria'][-1]['status'],'COMPLETE_LOCAL');(self.root/'src/a.php').write_text('changed');self.assertEqual(m.build(self.root,ledger,plan)['criteria'][-1]['status'],'REVIEW_REQUIRED')
+ def test_cross_cutting_label_without_claim_cannot_close(self):
+  ledger,plan=self.inputs();self.proof();plan['remaining']=[{'id':'imports:native-cli','status':'COMPLETE_LOCAL','execution':'LOCAL','receipt':'receipt.json'}];self.assertEqual(m.build(self.root,ledger,plan)['criteria'][-1]['status'],'REVIEW_REQUIRED')
  def test_registry_shape_checked(self):
   ledger,plan=self.inputs();ledger['services'].pop()
   with self.assertRaisesRegex(ValueError,'CARDINALITY'):m.build(self.root,ledger,plan)

@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "base_commit": "55a450da83a95e788769fd5f9e438245fad380c3",
+  "scope": "Native CLI local implementation and criterion closure, not full service/factor/provider acceptance",
+  "criterion_proof": "verification/native-cli-2026-11-10/criterion-proof.json",
+  "checks": {
+    "status": "PASS",
+    "assertions": {
+      "native_reader": 30,
+      "native_cli_mysql": 17,
+      "canonical_cli": 39,
+      "csv_ndjson": 14,
+      "planner_tests": 12
+    },
+    "syntax": "PHP4 files/Python2 files PASS",
+    "criterion": "imports:native-cli COMPLETE_LOCAL;1765 OPEN;full0/35,0/349",
+    "source_profile": {
+      "bytes": 17954148,
+      "rows": 7000,
+      "chunks": 140,
+      "sha256": "14da13414090120de8e86016045777108b310907f316bd662e345552c7a61f22",
+      "peak_allocated_bytes": 6291456
+    },
+    "unchanged": "Native source64MiB/50krows/canonical32MiB/1000chunks,test-only,ACL,billing gates;no real API",
+    "not_repeated": [
+      "million-row import",
+      "PDF",
+      "browser UI",
+      "full regression"
+    ],
+    "cleanup": "Only own temporary files and disposable test DB fixtures removed"
+  },
+  "commands": [
+    "php -l <4 changed/new PHP files>",
+    "run_php_unit_with_environment_report.py --only native_reader --only native_CLI --only canonical_CLI --only legacy_file;see runner.json",
+    "run_php_unit_with_environment_report.py --only native_reader (extra boundaries);see reader-final.json",
+    "python3 tests/test_local_completion_20261110.py",
+    "python3 scripts/build_local_completion_20261110.py --out verification/local-completion-matrix-native-cli-2026-11-10"
+  ],
+  "sha256": {
+    "config/local_completion_plan_20261110.json": "6eb2ff4c7b7feb267f0f77cdebe0dc9aaacc4ba41b47b9ac0500f66c55bdc465",
+    "docs/BROWSER_UPLOAD_2026_11_06_RU.md": "1a14d5ccba7ab6436e38542362a76daef2b3a8d2ba4bcc5a39e18d19e0b0c8b3",
+    "docs/CODEX_PROGRESS.md": "ed3694dfa4254743ef9dc5827d7cb7e4fd4ff010c1e669fdf6a9992dc254c9d7",
+    "docs/CURRENT_STATUS_RU.md": "07fb04220db825391d2435a0216e4a2b533442fea50963aceb20877d0dd318ca",
+    "docs/EXECUTION_QUEUE_RU.md": "8e52c6ad575f07c014ae04bae040cc0ee4c7ec125c9a3f7a06ac6ef3e747ddea",
+    "docs/LARGE_DATASET_CONTRACT_2026_11_06_RU.md": "f76a51b6999d0b391447bb9d3addd7afd4fd61efedffec89efd524cbd45c98db",
+    "docs/LOCAL_COMPLETION_RU.md": "5953156bbd8bdebab7d7fe47cbba42e5cefd33097265bf3a542fdf56186f1a2c",
+    "docs/NATIVE_CLI_2026_11_10_RU.md": "03560d018a28b502c1ddb4c7bf72b294d2bf85faed0d23e6d490c7a764222790",
+    "scripts/build_local_completion_20261110.py": "4397b7c4eca47c679b7db32bb996c092b30b7f2ae5ad5c0c7e6abd125c27d12d",
+    "scripts/import_large_dataset.php": "8b3e2b39498aadc83233215ea8d347b4ec4438d68464c0b9040baf35659762f1",
+    "src/ServiceWorkbench/NativeLargeImportFile.php": "07ef4cca8661ff46da2d6468fe9f189440d6405289c9bf92335849e9f0f41f04",
+    "tests/integration/native_large_cli_20261110.php": "0aa72b63f75bde912bd4d898528f373f9854ac4a9eb042e90e9f993a725d6ad6",
+    "tests/native_large_file_20261110.php": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
+    "tests/test_local_completion_20261110.py": "06a7615d0d28dae41896601eee66d1e30c825e0a15f0836964b56c6a09b900b6",
+    "verification/local-completion-matrix-native-cli-2026-11-10/criteria.csv": "3459e44e6ce6a48cd70a23a02459540aeedd7e5a2632301c95d1fedbae6b6674",
+    "verification/local-completion-matrix-native-cli-2026-11-10/matrix.json": "5bc227d280f84cf9541a35d81a520103fb7daf5335da7dd37599f6651818d53c",
+    "verification/local-completion-matrix-native-cli-2026-11-10/summary.json": "66a121772ce282c7d59d8ed2055f160c0a890a1f1ea7ac3888018124c1a203cb",
+    "verification/native-cli-2026-11-10/canonical-regression/integration.json": "4b87f623243139b426611dd273f24d3b43a66e1f11006a4e078dab10781f0d76",
+    "verification/native-cli-2026-11-10/cli/integration.json": "64373e4e4bc2f81e8fafc17e15dbf2540e215fb4b491a42a8f41dd8caae667de",
+    "verification/native-cli-2026-11-10/criterion-proof.json": "fa20793b4ab85d2916a0ef0056d2e21c1c819878e29a2524b53386437aef71d6",
+    "verification/native-cli-2026-11-10/planner-tests-final.log": "a364559f275923ebfe32c0998d1c7ac5485eef01886a78300b6f9279401f0764",
+    "verification/native-cli-2026-11-10/planner-tests.log": "133dfaabc815af7b648a9005385a176d218920c464403b7e882dd813762efb71",
+    "verification/native-cli-2026-11-10/postflight.json": "eb543f2ef0aeeeae00d954e16df7aa1abfab77f1edd6ff97400b48cfd30b63bd",
+    "verification/native-cli-2026-11-10/reader-final-logs/0-native_large_file_20261110.log": "8de1b31a01773bf683ebeab58b5aac4c9afe7d58321d8c1ca2c356a810ade620",
+    "verification/native-cli-2026-11-10/reader-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/native-cli-2026-11-10/reader-final.json": "23e27a3be0de7eea5813717064467a96fa196461d67bc5f870605d70f875852f",
+    "verification/native-cli-2026-11-10/runner-logs/0-native_large_file_20261110.log": "21af15b75fa53f569b150b13336e3f5f254862202cb46f3f7cf10e57197bb7d1",
+    "verification/native-cli-2026-11-10/runner-logs/1-native_large_cli_20261110.log": "16760943f1eabc370185020b98e721764cbaf18096591b72ebf49228c5207b2e",
+    "verification/native-cli-2026-11-10/runner-logs/2-large_json_cli_20261109.log": "5713c4d8d5f1a177915cf63221c2c3233eff2e37de697b7bec37d149aece6e0d",
+    "verification/native-cli-2026-11-10/runner-logs/3-large_import_file_20261105.log": "a4dfad8871ce9dfde1bf2ec19aba1c69bffa9763b1c7bdf2a6ab25008bcc1ee3",
+    "verification/native-cli-2026-11-10/runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/native-cli-2026-11-10/runner.json": "099cf8e356c1501d9574e888b61cef20a5479d705681a362f86068542e1bf505"
+  }
+}

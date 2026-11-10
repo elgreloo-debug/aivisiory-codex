@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "assertions": {
+    "native_reader": 30,
+    "native_cli_mysql": 17,
+    "canonical_cli": 39,
+    "csv_ndjson": 14,
+    "planner_tests": 12
+  },
+  "syntax": "PHP4 files/Python2 files PASS",
+  "criterion": "imports:native-cli COMPLETE_LOCAL;1765 OPEN;full0/35,0/349",
+  "source_profile": {
+    "bytes": 17954148,
+    "rows": 7000,
+    "chunks": 140,
+    "sha256": "14da13414090120de8e86016045777108b310907f316bd662e345552c7a61f22",
+    "peak_allocated_bytes": 6291456
+  },
+  "unchanged": "Native source64MiB/50krows/canonical32MiB/1000chunks,test-only,ACL,billing gates;no real API",
+  "not_repeated": [
+    "million-row import",
+    "PDF",
+    "browser UI",
+    "full regression"
+  ],
+  "cleanup": "Only own temporary files and disposable test DB fixtures removed"
+}

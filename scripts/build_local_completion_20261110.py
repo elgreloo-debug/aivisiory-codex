@@ -73,7 +73,17 @@ def build(root, ledger, plan):
     if any(s['local_accepted'] or s['full_accepted'] or any(v=='PASS' for v in s['local_gates'].values()) for s in services) or any(f['local_accepted'] or f['full_accepted'] or any(f.get(k)=='PASS' for k in FACTOR_GATES) for f in factors):
         raise ValueError('FULL_GATE_REQUIRES_NEW_BASELINE_REVIEW')
     for item in plan['remaining']:
-        if item['status'] not in ['OPEN','NEEDS_DECISION','NEEDS_MANUAL','NEEDS_REAL_DATA','DEFERRED_EXTERNAL']:raise ValueError('INVALID_PLAN_STATUS')
+        if item['status'] not in ['OPEN','NEEDS_DECISION','NEEDS_MANUAL','NEEDS_REAL_DATA','DEFERRED_EXTERNAL','COMPLETE_LOCAL']:raise ValueError('INVALID_PLAN_STATUS')
+        item=dict(item)
+        if item['status']=='COMPLETE_LOCAL':
+            proof_path=item.get('receipt','');fresh=evidence_state(root,proof_path)
+            try:
+                proof=json.loads(local_path(root,proof_path).read_text());report_path=proof.get('verification_report','')
+                report=json.loads(local_path(root,report_path).read_text())
+                valid=fresh['state']=='VERIFIED_SCOPED' and item['id'] in proof.get('completed_local_criteria',[]) and report_path in proof.get('sha256',{}) and report.get('status')=='PASS' and type(report.get('assertions')) is int and report['assertions']>0 and item.get('execution')=='LOCAL'
+            except (OSError,ValueError,TypeError,AttributeError):valid=False
+            if not valid:item['status']='REVIEW_REQUIRED'
+            item['proof_check']=fresh
         rows.append(item)
     if len({r['id'] for r in rows})!=len(rows):raise ValueError('DUPLICATE_CRITERION_ID')
     milestones=[]
