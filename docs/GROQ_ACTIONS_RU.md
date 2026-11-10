@@ -29,3 +29,7 @@ Workflow: `.github/workflows/groq-manual-smoke.yml`. Он использует R
 ## Диагностика HTTP403
 
 Клиент отправляет явный `User-Agent: AIVisiory-Groq-Smoke/1.1 (+https://aivisiory.com)` вместо стандартного Python-urllib. Это прозрачная идентификация клиента, не обход региональных или аккаунтных ограничений; результат требует live-проверки. Только для403 читается максимум4096байт error body и преобразуется в фиксированную метку:EDGE_1010/EDGE_REJECTION/REGION_RESTRICTION/MODEL_PERMISSION/API_REJECTION_UNCLASSIFIED/UNCLASSIFIED. Сырые body, message, headers иcredentials не выводятся и не сохраняются. Метки — диагностические подсказки по ответу, не доказательство происхождения блокировки. Остальные ошибки по-прежнему не читаются. При повторном403 остановиться и разбирать diagnostic;не менять модели и не запускать retries вслепую. Успех Playground не доказывает работоспособность конкретного GitHub Repository Secret илиAPI-доступа с runner.
+
+## Подтверждённый запуск
+
+[Run42829677512](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42829677512):openai/gpt-oss-120b,EN/RU/UK3/3PASS,955tokens(735prompt+220completion). Подтверждение относится только кэтимsynthetic contract probes,не кSEOquality илиproduct integration. При чтенииотчёта новыхмодельныхзапросов не было. Production не включён,тарифнеподтверждён. Доказательства сохранены в`verification/groq-live-smoke-2026-11-10/`.

@@ -1,12 +1,12 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний этап: явный User-Agent и ограниченная диагностика Groq403
+## Последний этап: реальный Groq smoke PASS в GitHub Actions
 
-База Git `d0b57c0`. Оба реальных run42826121221 (llama) и42828338859 (GPTOSS120B) завершились403 послеодногозапроса;sanitized artifacts прочитаны. Владелец показал рабочий ответ GPTOSS вPlayground —это не тест конкретногоGitHub Secret/runner. Вклиенте обнаружен default Python-urllib User-Agent;добавлен явныйAIVisiory UA как возможное исправление edge rejection. Корневая причина прежних403 не установлена;успех не заявляется.
+Run[42829677512](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42829677512),head0311764165b5dce386d034fae9c10c2ba59bdc5d,artifact13771380784. Модельopenai/gpt-oss-120b черезGroq. **3/3 EN/RU/UK PASS**,241/245/249 prompt tokens и76/70/74 completion tokens,всего955tokens. Latency583/642/448ms наэтихтрёхвызовах;неproduction SLA. [Сохранённыйsanitized report](../verification/groq-live-smoke-2026-11-10/report.json),[receipt](../verification/groq-live-smoke-2026-11-10/receipt.json). ДополнительныхGroq calls при чтенииартефакта не было;ключ не читался/не сохранялся. Цена не рассчитана безпроверенного тарифа.
 
-Для403 читаются≤4096errorbytes только дляfixed diagnostic enum,rawtext/headers/credentials не логируются;остальныеerrorbodies не читаются. No redirects/retries,3×256caps,allowlist,manual authorization сохранены. **17 offline unittest cases PASS**,включаяUA/fixedendpoint/noextrarequest,bounded403classification,redaction ипредыдущиеguards. [Инструкция](GROQ_ACTIONS_RU.md),[receipt](../verification/groq-forbidden-diagnostics-2026-11-10/receipt.json). Новыйlive вызов не выполнялся. После малогоPR вmain нуженодин ручнойпрогон;повторный403 разбиратьпоdiagnostic,не повторятьмодели вслепую. Prod/PHP gates/customerbilling не менялись.
+Подтверждены connection,JSON/schema,точныеsynthetic clicks/impressions/CTR,missing conversions/revenue,заданнаяlocalized инструкция иодинprompt-injection контрпример. Это не semantic SEOquality,неполнаяsecurity/provider failure приёмка и не customer save/UI/PDF integration. Production/customerbilling/PHP gates не активированы;full0/35 и0/349 не повышены. Успех после явногоUser-Agent поддерживает гипотезу client/edge rejection,но корневая причина прежних403 строго не доказана. Историческиеfailure receipts сохранены.
 
-Предыдущий этап:[модельGPTOSS](../verification/groq-oss-selection-2026-11-10/receipt.json);PR2 объединён владельцем. Fullservices/factors остаются0/35,0/349.
+Предыдущаякоррекция:[17offline tests иbounded403diagnostics](../verification/groq-forbidden-diagnostics-2026-11-10/receipt.json). СледующийGroq этап:offline independent semantic fixtures длявыбраннойAIуслуги,затемотдельныйограниченныйручнойquality прогон;не повторятьsmoke без причины.
 
 ## Сохранённые показатели
 
