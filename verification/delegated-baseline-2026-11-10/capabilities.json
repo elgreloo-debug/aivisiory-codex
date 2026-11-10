@@ -1,0 +1,55 @@
+{
+  "status": "INSPECTED_NOT_MANUALLY_ACCEPTED",
+  "actual_safari_available": false,
+  "firefox_binary": false,
+  "orca_binary": false,
+  "playwright_webkit_installed": false,
+  "pdf_samples": [
+    {
+      "path": "verification/decline-quality-2026-11-10/browser/decline-en.pdf",
+      "sha256": "797cef141da9091e1d549dedc2437cd9533023125495d5e858d9a0f2949dc984",
+      "pages": 1,
+      "text_extractable": true,
+      "marked": true,
+      "structure_tree_present": true,
+      "lang": "en",
+      "manual_acceptance": "OPEN",
+      "PDF_UA_certified": false
+    },
+    {
+      "path": "verification/decline-quality-2026-11-10/browser/decline-ru.pdf",
+      "sha256": "e532a4eae12d18abf1a7e9cb36bf4f8749e774eeec1b768b486d202a1e52f05b",
+      "pages": 1,
+      "text_extractable": true,
+      "marked": true,
+      "structure_tree_present": true,
+      "lang": "ru",
+      "manual_acceptance": "OPEN",
+      "PDF_UA_certified": false
+    },
+    {
+      "path": "verification/decline-quality-2026-11-10/browser/decline-uk.pdf",
+      "sha256": "a6bc2bd4735ca7277659d91a8ec798f5a8d3037d9bd4a5c9a7a70bda90a74d73",
+      "pages": 1,
+      "text_extractable": true,
+      "marked": true,
+      "structure_tree_present": true,
+      "lang": "uk",
+      "manual_acceptance": "OPEN",
+      "PDF_UA_certified": false
+    },
+    {
+      "path": "verification/decline-quality-2026-11-10/browser/decline-ua.pdf",
+      "sha256": "13a0585674bb0678b34360dd709285d42ab108e8ef7cf775b2d2642fb3293027",
+      "pages": 1,
+      "text_extractable": true,
+      "marked": true,
+      "structure_tree_present": true,
+      "lang": "uk",
+      "manual_acceptance": "OPEN",
+      "PDF_UA_certified": false
+    }
+  ],
+  "real_customer_examples_available": false,
+  "scope": "Four existing saved decline PDF samples only; no regeneration, no full35-service inspection, no screen-reader or Safari session performed"
+}

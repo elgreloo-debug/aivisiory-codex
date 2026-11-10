@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "Delegated conservative technical baseline selection and environment/PDF sample inspection, not runtime rollout or manual acceptance",
+  "base_commit": "f548707",
+  "execution": "LOCAL",
+  "tests": {
+    "planner": 12,
+    "status": "PASS"
+  },
+  "manual_acceptance": {
+    "actual_safari": "OPEN",
+    "screen_reader": "OPEN",
+    "all_services_visual_pdf": "OPEN",
+    "real_customer_exports": "MISSING"
+  },
+  "visual_sample": "RU decline first page only; no clipping observed",
+  "runtime_activation": false,
+  "hashes": {
+    "config/local_launch_decisions_20261110.json": "c6b212e94c10850e385125221c36591196f1a95b632f0751936a1022e26b9e6f",
+    "docs/CODEX_PROGRESS.md": "b5256552f7b2ae571cefa198a955ea3db1231dc1f44e31e0d80833c12af3eee3",
+    "docs/CURRENT_STATUS_RU.md": "3fb4ab51f4139dc449098bc56f60856dcb0543236dd28c8d797f00c000def330",
+    "docs/EXECUTION_QUEUE_RU.md": "1a29bd52deb119a439973f0683a20dbaf85e6c6f4d392b846addc21b99ec31ff",
+    "docs/LOCAL_COMPLETION_RU.md": "43f0a2e74a18cfd5bae4c3a3cf6c7474d4c61bbd00c97679a7c2fb61625981a6",
+    "tests/test_local_completion_20261110.py": "bff9fc29d0719eee10bb5a4be7613329ee064d5eb11557f92ece50401b09a598",
+    "docs/PILOT_BASELINE_RU.md": "7d626a47aece9de411ba23e698f080cb4647e3255cd9f80f0a493163315aedb3",
+    "verification/delegated-baseline-2026-11-10/capabilities.json": "4f744b94cf5efbeddd68affc277b939fcac8c189a3fe9b072d42664810a6133e",
+    "verification/delegated-baseline-2026-11-10/decline-ru-page1.png": "85d9637a831eee8d0a0a14682722247b08d53c3670768b7f878d90bd0ecd9517",
+    "verification/delegated-baseline-2026-11-10/pdf-render.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/delegated-baseline-2026-11-10/planner-test.log": "f4eb0ff6216c19f8cf8f4942164aa83b9c0b681bbf9b9378ad344e36056d073c",
+    "verification/decline-quality-2026-11-10/browser/decline-en.pdf": "797cef141da9091e1d549dedc2437cd9533023125495d5e858d9a0f2949dc984",
+    "verification/decline-quality-2026-11-10/browser/decline-ru.pdf": "e532a4eae12d18abf1a7e9cb36bf4f8749e774eeec1b768b486d202a1e52f05b",
+    "verification/decline-quality-2026-11-10/browser/decline-uk.pdf": "a6bc2bd4735ca7277659d91a8ec798f5a8d3037d9bd4a5c9a7a70bda90a74d73",
+    "verification/decline-quality-2026-11-10/browser/decline-ua.pdf": "13a0585674bb0678b34360dd709285d42ab108e8ef7cf775b2d2642fb3293027"
+  }
+}

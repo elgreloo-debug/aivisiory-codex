@@ -38,6 +38,8 @@ class LocalCompletion(unittest.TestCase):
  def test_registry_shape_checked(self):
   ledger,plan=self.inputs();ledger['services'].pop()
   with self.assertRaisesRegex(ValueError,'CARDINALITY'):m.build(self.root,ledger,plan)
- def test_policy_draft_has_no_approved_defaults(self):
-  p=json.loads((ROOT/'config/local_launch_decisions_20261110.json').read_text());self.assertFalse(p['automatic_deletion_apply_enabled']);self.assertFalse(p['runtime_consumes_this_file']);self.assertIsNone(p['approved_at']);self.assertIsNone(p['selected_recovery_profile']);self.assertIsNone(p['commercial']['approved_prices'])
+ def test_delegated_baseline_does_not_activate_runtime(self):
+  p=json.loads((ROOT/'config/local_launch_decisions_20261110.json').read_text());self.assertFalse(p['automatic_deletion_apply_enabled']);self.assertFalse(p['runtime_consumes_this_file']);self.assertIsNone(p['approved_at']);self.assertEqual(p['selected_recovery_profile'],'daily-backup');self.assertIsNone(p['commercial']['approved_prices']);self.assertEqual(p['status'],'DELEGATED_BASELINE_SELECTED_NOT_APPLIED')
+  self.assertEqual([p['retention'][k]['selected'] for k in ['preview_days','imports_days','reports_days']],[7,30,90]);self.assertIsNone(p['retention']['financial_audit_legal_days']['selected'])
+  pilot=p['commercial']['pilot'];self.assertEqual(pilot['price_cents'],0);self.assertFalse(pilot['paid_dispatch_enabled']);self.assertFalse(pilot['live_payments_enabled']);self.assertFalse(pilot['launch_authorized_by_this_file']);self.assertFalse(p['operator_policy']['production_accounts_created'])
 if __name__=='__main__':unittest.main()

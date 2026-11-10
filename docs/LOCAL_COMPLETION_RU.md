@@ -6,13 +6,11 @@
 
 Статусы снимка:1765 OPEN,1 COMPLETE_LOCAL (imports:native-cli),4 NEEDS_DECISION,3 NEEDS_MANUAL,1 NEEDS_REAL_DATA,5 DEFERRED_EXTERNAL. OPEN включает задачи с частичными доказательствами; это не отсутствие реализации. Отдельные scoped milestones проверяют hashes и результат прогона. Изменение runtime требует REVIEW_REQUIRED; documentation drift выводится отдельно. Browser proofs без корневого status поддержаны только при hash-bound completed=true, непустых PASS checks иclean cleanup. Устаревшие proofs не переписываются и не повышают полную приёмку. Новая защита D18 проверена отдельно в текущем этапе; старый D18 milestone закономерно требует ревью изменённого source hash.
 
-## Решения продукта без включения операций
+## Решения продукта
 
-[Варианты](../config/local_launch_decisions_20261110.json) имеют статус DRAFT_NOT_APPROVED. Runtime этот файл не читает; применение автоматического удаления не включалось. Default durations, цены, выбранный RPO/RTO иподписи утверждения остаются null.
+По прямому делегированию владельца выбран [консервативный baseline пилота](PILOT_BASELINE_RU.md):7/30/90 дней дляpreview/import/report, целиRPO24ч/RTO4ч, бесплатный режим, минимальные роли и ограниченный профиль обработки. [Конфигурация](../config/local_launch_decisions_20261110.json) имеет DELEGATED_BASELINE_SELECTED_NOT_APPLIED:runtime её не читает, scheduled deletion apply и платные операции не включены. Подпись ручного approval не подделывается; источник выбора — делегирование владельца.
 
-Предложены варианты preview7/30 дней, import30/90, report90/365. Это варианты для рассмотрения, не юридически или коммерчески рекомендованные сроки. Финансовым/audit/legal данным срок не назначен: требуется отдельное решение. Holds блокируют удаление, срок hold не выводится из обычного retention. Архивы/ключи требуют отдельной политики; удаление live data не означает очистку всех backup.
-
-Recovery варианты: daily backup с целями RPO24h/RTO4h либо enhanced RPO15min/RTO1h, который требует PITR/failover. Это цели для обсуждения, не измеренные гарантии. Duration/load profile/SLA и цены не назначены. Refund categories и роли перечислены как варианты, без изменения действующего ACL и без выдачи финансовых write/refund или secret-export полномочий.
+Сроки financial/audit/legal требуют фактической юрисдикции и категорийной политики; blanket TTL не выбран. Holds блокируют удаление; backup expiry иповторное удаление после восстановления должны проверяться отдельно. Performance/RPO/RTO — engineering targets, не измеренные гарантии. Критерии полного завершения не закрываются одним выбором политики. Старый linked snapshot сохраняет исторические decision statuses; новый baseline не выдаётся за их техническую приёмку.
 
 ## Что можно делать автономно
 

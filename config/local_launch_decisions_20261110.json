@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_NOT_APPROVED",
+  "status": "DELEGATED_BASELINE_SELECTED_NOT_APPLIED",
   "approved_at": null,
   "approved_by": null,
   "runtime_consumes_this_file": false,
@@ -10,30 +10,32 @@
         7,
         30
       ],
-      "selected": null
+      "selected": 7
     },
     "imports_days": {
       "choices": [
         30,
         90
       ],
-      "selected": null
+      "selected": 30
     },
     "reports_days": {
       "choices": [
         90,
         365
       ],
-      "selected": null
+      "selected": 90
     },
-    "metadata": "Same lifecycle as corresponding dataset/report; requires inventory review",
+    "metadata": "Expire with corresponding dataset/report unless classified as audit, financial or legal-hold data.",
     "financial_audit_legal_days": {
       "choices": null,
       "selected": null,
-      "requires_legal_and_business_review": true
+      "requires_legal_and_business_review": true,
+      "rule": "Excluded from general expiry. No blanket deletion or indefinite-retention promise; jurisdiction, lawful basis and category schedule must be established before production financial processing."
     },
     "holds": "A legal hold blocks deletion; no expiry inferred from general retention",
-    "backups": "Separate approved archive/key policy; live erasure does not imply backup erasure"
+    "backups": "Target encrypted daily backups;7 daily+4 weekly copies. Holds require segregated preservation; deletion must account for archive expiry and deletion replay after restore. Not enabled by this file.",
+    "deletion_rollout": "Preview only until inventory, holds, ownership, restore/re-deletion and category coverage pass. No existing data deleted by selecting this baseline."
   },
   "recovery_profiles": [
     {
@@ -48,11 +50,27 @@
       "requires": "PITR/failover implementation and measured drill"
     }
   ],
-  "selected_recovery_profile": null,
+  "selected_recovery_profile": "daily-backup",
   "performance": {
-    "approved_max_duration_seconds": null,
-    "approved_load_profile": null,
-    "rule": "Measure CPU/peak memory/disk and p95/p99; no production SLA inferred from five-minute local tests"
+    "approved_max_duration_seconds": 300,
+    "approved_load_profile": {
+      "status": "TEST_TARGET_NOT_RUNTIME_ENFORCEMENT_OR_SLA",
+      "concurrent_analysis_jobs": 1,
+      "max_queued_jobs_per_project": 2,
+      "pilot_max_rows_per_upload": 10000,
+      "pilot_max_source_file_bytes": 16777216,
+      "target_peak_worker_memory_MiB": 256,
+      "existing_limits_are_not_raised": true,
+      "action_on_timeout": "Fail or cancel safely; no fabricated success; preserve retry evidence"
+    },
+    "rule": "Measure CPU/peak memory/disk and p95/p99; no production SLA inferred from five-minute local tests",
+    "runtime_reference": {
+      "batch_native_rows": 50000,
+      "batch_canonical_bytes": 33554432,
+      "large_dataset_rows": 1000000,
+      "large_dataset_canonical_bytes": 268435456,
+      "note": "Different parser paths have distinct bounds. Pilot targets require runtime enforcement before exposure; source and canonical bytes are not interchangeable."
+    }
   },
   "commercial": {
     "approved_prices": null,
@@ -63,7 +81,22 @@
       "CONFIRMED_PROCESSING_ERROR",
       "APPROVED_GOODWILL"
     ],
-    "selected_refund_categories": null
+    "selected_refund_categories": [
+      "DUPLICATE_PAYMENT",
+      "SERVICE_NOT_DELIVERED",
+      "CONFIRMED_PROCESSING_ERROR",
+      "APPROVED_GOODWILL"
+    ],
+    "pilot": {
+      "mode": "FREE_INVITATION_ONLY",
+      "price_cents": 0,
+      "paid_dispatch_enabled": false,
+      "live_payments_enabled": false,
+      "automatic_renewal": false,
+      "launch_authorized_by_this_file": false,
+      "service_limits": "Supplied-data analyses only; no verified-provider, guaranteed SEO uplift or published SLA claims"
+    },
+    "pricing_rule": "No paid offer until measured cost and sustainable pricing are established; do not invent a cost basis."
   },
   "operator_role_options": {
     "viewer": [
@@ -80,5 +113,49 @@
     ]
   },
   "operator_restrictions": "No role gets token/key export or financial write/refund authority merely by being listed here; product ACL remains unchanged.",
-  "real_examples": "No real customer data bundled. Use synthetic fixtures until explicitly supplied anonymized examples have provenance and permitted scope."
+  "real_examples": "No real customer samples are available. Synthetic fixtures remain labelled synthetic. Obtain authorized anonymized exports later; remove credentials, direct identifiers, sensitive query/page values, internal resource IDs and unneeded dimensions, while preserving permitted schema/types/date/currency/timezone relationships. Review re-identification risk; hashes alone are not anonymization.",
+  "decision_authority": {
+    "basis": "Owner explicitly delegated these choices in chat on2026-11-10",
+    "selected_on": "2026-11-10",
+    "selected_by": "Codex under owner delegation",
+    "scope": "Conservative technical and free-pilot baseline; no production activation or legal certification"
+  },
+  "recovery_targets": {
+    "RPO_hours": 24,
+    "RTO_hours": 4,
+    "status": "ENGINEERING_TARGET_NOT_MEASURED_GUARANTEE",
+    "schedule_target": "Daily at02:00 UTC",
+    "offsite": "Encrypted daily copy in a separately controlled location; unavailable until configured",
+    "keys": "Separate access-controlled recovery key; never stored with archive; recovery drill required",
+    "PITR_failover": "Not a first-pilot promise; reconsider when measured loss tolerance requires it"
+  },
+  "selected_operator_roles": {
+    "viewer": [
+      "READ_NON_SENSITIVE_STATUS"
+    ],
+    "support": [
+      "READ_ASSIGNED_SUPPORT_CONTEXT"
+    ],
+    "finance": [
+      "READ_RECONCILIATION"
+    ],
+    "administrator": [
+      "APPROVED_AUDITED_OPERATIONS"
+    ]
+  },
+  "operator_policy": {
+    "status": "TARGET_REQUIRES_RUNTIME_ROLE_MATRIX_REVIEW",
+    "default": "DENY",
+    "assignment": "Named individual accounts only; no shared operators",
+    "support_scope": "Assigned tickets/projects only; minimum necessary masked data",
+    "finance_scope": "Read-only reconciliation; no token/key or raw customer input access",
+    "destructive_or_financial_write": "No routine operator grant. Separate explicit owner-authorized audited workflow required; never implied by this policy file",
+    "privileged_access": "MFA, short-lived access and audit required before production",
+    "production_accounts_created": false
+  },
+  "manual_acceptance": {
+    "Safari": "Actual Safari on macOS/iOS required; Linux WebKit does not close this criterion",
+    "screen_reader": "Actual assistive-technology interaction required; automated labels/ARIA checks are supporting evidence only",
+    "PDF": "Visual review, reading order and accessibility checks required per applicable service/locale; tags alone do not certify PDF/UA"
+  }
 }
