@@ -1,0 +1,42 @@
+{
+  "base_commit": "8e676fa",
+  "scope": "Local native GSC/GA4 LargeDataset server/API only; browser/CLI native unsupported; no real API or full acceptance promotion",
+  "checks": {
+    "php_lint": "PASS (5 files)",
+    "native_mysql": 35,
+    "http": 53,
+    "canonical_mysql": 33,
+    "native_adapter": 26
+  },
+  "limitations": [
+    "50k rows /32MiB canonical/1000 chunks; source authenticity unverified",
+    "Initial invalid empty-row test preserved in runner; corrected test final PASS",
+    "Byte quota exercised with disposable fixture counter, not large file soak"
+  ],
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "3999e31b3bbc1890d46fe7c706d9595bdd4e137aa9ccd777aa531d8673460de0",
+    "docs/EXECUTION_QUEUE_RU.md": "c12ab60d7b704f2c581d59c0b19f49955732167598dac939831fc6210e9c4334",
+    "docs/LARGE_DATASET_CONTRACT_2026_11_06_RU.md": "98a73e81458a5f09b455ab5e9c1c107afbdb5421fda271565db294c1bb01b345",
+    "public/api/large_datasets.php": "56e28cdeccfb3f9ed35c8e5874c1248f642a4a56aafbc5bc2097630243fcd099",
+    "scripts/import_large_dataset.php": "96280e559711aa6a1e61370cb1f309a5451883b70d048195e20412ae9f1409c3",
+    "src/ServiceWorkbench/BatchImport.php": "ff388894a546124703fd2fdf51ac4936bb54863c4fc33c5463856fee7cec2330",
+    "src/ServiceWorkbench/LargeDataset.php": "5f06fc57f4b3782277fb7fb973adc4017f3b99bd2db0a140939609d7e05affaa",
+    "src/ServiceWorkbench/NativeBatchImport.php": "a6452444982fd2cc06eaf2f159a6a8d1dbb126bf45a50da2a393ce004ce90af7",
+    "tests/fixtures/p1_input_modes_20261106/extra.json": "8f883b9eaf5642ff409b6d61b3734fb086f7d0ff70efd62ae85fb27d6e2bd5ee",
+    "tests/integration/large_dataset_http_20261106.php": "ecb53b8d17bc317a2239da4423cd8afa622594ae63e3eeaa927088f52db88187",
+    "tests/integration/large_native_dataset_20261110.php": "68eca3985cc31efa72031714edd8314aa427b3a00aca903a5cea0511f3c0345f",
+    "verification/large-native-dataset-2026-11-10/expanded-final-logs/0-large_native_dataset_20261110.log": "845e01030dba8baf9b3e9bff91d589dcf23c2332fe8a02733040e5ea52e1a780",
+    "verification/large-native-dataset-2026-11-10/expanded-final-logs/1-large_dataset_http_20261106.log": "678223e1ab1fa76875c6d421d103bd812d64bab113d11e83043ca2df9e8c445b",
+    "verification/large-native-dataset-2026-11-10/expanded-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/large-native-dataset-2026-11-10/expanded-final.json": "d6c66e4a0ef054a287da89073a2e6417cd4718d97c46bed57190c7b06ee08f4c",
+    "verification/large-native-dataset-2026-11-10/native-final-logs/0-large_native_dataset_20261110.log": "50c704ce9cb866de4192648554a66892f1121b19dabbbcf1162d4f41edacc445",
+    "verification/large-native-dataset-2026-11-10/native-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/large-native-dataset-2026-11-10/native-final.json": "6af5764794e04b809faf0d1e277132791039d97533b388eb2eccdabdcf12f73f",
+    "verification/large-native-dataset-2026-11-10/runner-logs/0-large_native_dataset_20261110.log": "4d5b3b695e2d180c6dff2daa97787ff1960cb431ab7977ad1259c300196b8eb7",
+    "verification/large-native-dataset-2026-11-10/runner-logs/1-large_dataset_20261105.log": "fcb149443721eb9f605127f840493d35f77d269ebcabfaf187fa12b99a2458cc",
+    "verification/large-native-dataset-2026-11-10/runner-logs/2-large_dataset_http_20261106.log": "08bc3a397f8ade61cc3e4e8c7f8ee2ef6891f34fa9234d0f1111ed3704e93bb0",
+    "verification/large-native-dataset-2026-11-10/runner-logs/3-native_batch_v520.log": "ead729311a14dac1793e885727f0d4e41ef95b3c7a251f8e69d0ece04c9a7e75",
+    "verification/large-native-dataset-2026-11-10/runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/large-native-dataset-2026-11-10/runner.json": "8b0d6794eb4c05e0da85a201af90915411a0884ccd56b7f38fcc7349c65219d3"
+  }
+}

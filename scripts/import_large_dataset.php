@@ -7,7 +7,7 @@ use AIVisiory\ServiceWorkbench\{LargeDataset as D,LargeImportFile};
 try{
  $o=getopt('',['file:','service:','metadata:','tenant:','user:','project:','key:']);if(count($o)!==7||$argc!==8)throw new InvalidArgumentException('LARGE_CLI_ARGUMENTS');
  foreach(['tenant','user','project'] as $field)if(!is_string($o[$field])||!preg_match('/^[1-9][0-9]{0,14}$/D',$o[$field]))throw new InvalidArgumentException('LARGE_CLI_ARGUMENTS');
- if(!is_file($o['metadata'])||filesize($o['metadata'])>16384)throw new InvalidArgumentException('INVALID_LARGE_METADATA');$m=json_decode(file_get_contents($o['metadata']),true,16,JSON_THROW_ON_ERROR);if(!is_array($m)||array_is_list($m))throw new InvalidArgumentException('INVALID_LARGE_METADATA');
+ if(!is_file($o['metadata'])||filesize($o['metadata'])>16384)throw new InvalidArgumentException('INVALID_LARGE_METADATA');$m=json_decode(file_get_contents($o['metadata']),true,16,JSON_THROW_ON_ERROR);if(!is_array($m)||array_is_list($m)||isset($m['native']))throw new InvalidArgumentException('INVALID_LARGE_METADATA');
  if(!is_file($o['file'])||is_link($o['file'])||filesize($o['file'])>D::MAX_BYTES)throw new InvalidArgumentException('LARGE_FILE_SIZE');$digest=hash_file('sha256',$o['file']);if(!is_string($digest))throw new RuntimeException('LARGE_FILE_READ_FAILED');
  $db=AIVisiory\Infrastructure\Db::connect();$t=(int)$o['tenant'];$u=(int)$o['user'];$p=(int)$o['project'];$s=D::create($db,$t,$u,$p,$o['service'],$m,$digest,$o['key']);$generator=LargeImportFile::chunks($o['file'],$o['service'],$m);$sequence=0;
  foreach($generator as $rows){$s=D::append($db,$t,$u,$p,$s['id'],$sequence++,$rows);if($sequence%100===0)fwrite(STDERR,json_encode(['dataset_id'=>$s['id'],'rows'=>$s['rows'],'sequence'=>$sequence]).PHP_EOL);}

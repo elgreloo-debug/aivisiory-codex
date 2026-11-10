@@ -43,6 +43,19 @@ try{
  [$code]=lhRequest($base,$owner,'POST',$common+['action'=>'erase']);lh($code===422,'explicit deletion confirmation required');
  [$code]=lhRequest($base,$owner,'POST',$common+['action'=>'erase','confirmation'=>'DELETE LARGE DATASET']);lh($code===200,'confirmed HTTP erase');
  [$code]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$id,'action'=>'summary']);lh($code===404,'deleted data not readable');
+ $nativeCases=json_decode(file_get_contents(__DIR__.'/../fixtures/p1_input_modes_20261106/extra.json'),true,64,JSON_THROW_ON_ERROR)['cases'];
+ foreach(['gsc','ga4'] as $service){
+  $header=$nativeCases[$service.'/native_envelope']['input'];$nativeRows=$header['response']['rows'];$header['response']['rows']=[];$meta=$header['period']+['native'=>['header'=>$header,'rows'=>count($nativeRows)]];if($service==='ga4')$meta['currency']='KWD';
+  [$code,$s]=lhRequest($base,$owner,'POST',array_replace($create,['service'=>$service,'metadata'=>$meta,'request_key'=>bin2hex(random_bytes(16))]));lh($code===200,'native HTTP create '.$service);$nativeId=$s['id'];$nc=['project_id'=>$p,'csrf'=>$csrf,'id'=>$nativeId];$append=$nc+['action'=>'append','sequence'=>0,'native'=>['header'=>$header,'rows'=>$nativeRows,'file_rows'=>count($nativeRows)]];
+  foreach(['rows'=>[],'csv'=>'','json_rows'=>'[]'] as $field=>$value){[$code]=lhRequest($base,$owner,'POST',$append+[$field=>$value]);lh($code===422,'native mixed transport rejected '.$field);}
+  [$code]=lhRequest($base,$owner,'POST',array_replace($append,['csrf'=>str_repeat('0',64)]));lh($code===403,'native CSRF denied');
+  [$code]=lhRequest($base,$other,'POST',array_replace($append,['csrf'=>$otherCsrf]));lh($code===404,'native foreign owner denied');
+  [$code,$s]=lhRequest($base,$owner,'POST',$append);lh($code===200&&$s['rows']===count($nativeRows),'native HTTP append '.$service);
+  [$code,$s]=lhRequest($base,$owner,'POST',$append);lh($code===200&&$s['replayed'],'native HTTP replay');
+  [$code]=lhRequest($base,$owner,'POST',$nc+['action'=>'finish','rows'=>count($nativeRows),'chunks'=>1,'source_sha256'=>str_repeat('a',64)]);lh($code===200,'native HTTP finish');
+  [$code,$s]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$nativeId,'action'=>'summary']);lh($code===200&&!$s['independently_verified']&&($service==='gsc'?$s['metrics']['clicks']===5:$s['metrics']['revenue_cents']===1234),'native HTTP independent oracle');
+  [$code]=lhRequest($base,$owner,'POST',$nc+['action'=>'erase','confirmation'=>'DELETE LARGE DATASET']);lh($code===200,'native fixture erased');
+ }
  [$code]=lhRequest($base,$owner,'POST','{broken');lh($code===422,'malformed JSON');
  [$code]=lhRequest($base,$owner,'POST',str_repeat('x',600001));lh($code===413,'bounded HTTP body');
  echo json_encode(['status'=>'PASS','assertions'=>$n,'scope'=>'Real local PHP HTTP, persisted sessions, CSRF, project/owner access, retained rows/groups/factors and confirmed erase; no external calls.'])."\n";

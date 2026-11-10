@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/large_native_dataset_20261110.php",
+      "status": "PASS",
+      "log": "verification/large-native-dataset-2026-11-10/native-final-logs/0-large_native_dataset_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":31,\"scope\":\"Native server persistence; synthetic supplied envelopes, no provider verification\"}\n",
+      "seconds": 0.216
+    }
+  ],
+  "assertions_enabled": true
+}

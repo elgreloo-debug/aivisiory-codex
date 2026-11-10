@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":53,"scope":"Real local PHP HTTP, persisted sessions, CSRF, project\/owner access, retained rows\/groups\/factors and confirmed erase; no external calls."}

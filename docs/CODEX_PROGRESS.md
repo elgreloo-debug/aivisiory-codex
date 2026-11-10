@@ -1,6 +1,14 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап
+## Последний проверенный этап: native LargeDataset API
+
+База Git `8e676fa`. Серверное хранение LargeDataset принимает supplied GSC/GA4 native manifest через metadata.native={header,rows}; append.native={header,rows,file_rows}. Применяется существующий NativeBatchImport: неизменяемый header hash, период/валюта/source context, 500 строк на часть, 50 000 строк на файл, 32 MiB canonical bytes и максимум 1000 частей. Прежние квоты, test-only gate, ACL/CSRF, идемпотентность и атомарность сохранены. Finish требует полное заявленное число строк. Неполнота provider rowCount сохраняется в summary и факторных evidence; источник остаётся USER_IMPORTED/unverified.
+
+Проверки: native MySQL 35, расширенный HTTP 53, обычный LargeDataset 33 и прежний native adapter 26 — PASS (147 проверок). Первая попытка нового теста ошибочно подавала пустые canonical rows и получила более ранний INVALID_ROWS; исправлен тестовый ввод, продуктовые проверки не ослаблялись. [Receipt](../verification/large-native-dataset-2026-11-10/receipt.json). Только собственные disposable fixtures и PHP sessions очищены.
+
+Браузерная форма и CLI остаются canonical-only: native UI streaming/resume — следующий отдельный этап. Реальные API, PDF и миллионный импорт не повторялись. Полная приёмка остаётся 0/35 и 0/349; 145 bounded/204 unproven, scoped P2 59/59. Новые серверные тесты эти показатели не повышают.
+
+## Предыдущий проверенный этап
 
 База Gitb405c98. Добавлен canonical JSON-array вlarge-datasets браузерную форму (test-only gate сохранён). Потоковый reader:64KiB slice/record,15 nested containers,500rows/200000UTF-8 bytes наraw JSON chunk. Native envelopes иобъектrows-wrapper не принимаются. API принимает `json_rows` отдельно отrows/csv;PHP декодирует исходные числовые литералы безпересборки вJavaScript. Integer1e0 ислишкомбольшие числа не становятся допустимыми из-заJS rounding. Доменные Analytics/Input продолжают проверять поля/типы/деньги.
 
@@ -26,6 +34,6 @@
 
 ## Продолжение утверждённого плана
 
-Обычная локальная работа уже разрешена владельцем. Следующий содержательный import-блок — native envelopes дляlarge-datasets безповышения прежнихgates;сначала использовать актуальные native-reader proofs,неповторятьвесьпроект. Такжеоткрыты204 factor proofs,полная service semantic/resource/quality приёмка,история/сравнение,интерфейс,данные,нагрузки,backup,операторы иподготовка production по [очереди](EXECUTION_QUEUE_RU.md).
+Обычная локальная работа уже разрешена владельцем. Следующий import-блок — подключение уже принятого native server path к браузерной форме со streaming/resume и сохранением прежних native gates. Такжеоткрыты204 factor proofs,полная service semantic/resource/quality приёмка,история/сравнение,интерфейс,данные,нагрузки,backup,операторы иподготовка production по [очереди](EXECUTION_QUEUE_RU.md).
 
 Не объявлять human screen-reader/PDF-UA/Firefox/Safari,retention/RPO/RTO approval,внешние источники ипилот принятыми наоснованииfixtures. Реальные интеграции/production не подключать. Общую регрессию,1M импорт,PDF всех35,Docker rebuild/ZIP безобоснования не повторять;историческиеreceipts,рабочие данные/.local/backup сохранять.

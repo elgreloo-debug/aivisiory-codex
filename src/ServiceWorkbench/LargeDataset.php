@@ -21,7 +21,7 @@ final class LargeDataset {
  private static function state(array $r,bool $replayed=false):array{return ['id'=>$r['id'],'service'=>$r['service_id'],'state'=>$r['state'],'rows'=>(int)$r['row_count'],'bytes'=>(int)$r['byte_count'],'next_sequence'=>(int)$r['next_sequence'],'source_sha256'=>$r['source_sha256'],'replayed'=>$replayed,'version'=>self::VERSION,'billing_status'=>'NOT_BILLABLE'];}
  private static function add(int $a,int $b):int{if(($b>0&&$a>9007199254740991-$b)||($b<0&&$a< -9007199254740991-$b))throw new \InvalidArgumentException('IMPORT_TOTAL_TOO_LARGE');return $a+$b;}
  public static function create(\PDO $db,int $t,int $u,int $p,string $service,array $metadata,string $sourceHash,string $key):array{
-  if(!preg_match('/^[a-f0-9]{64}$/D',$sourceHash)||!preg_match('/^[a-f0-9]{32}$/D',$key)||isset($metadata['native']))throw new \InvalidArgumentException('INVALID_LARGE_METADATA');
+  if(!preg_match('/^[a-f0-9]{64}$/D',$sourceHash)||!preg_match('/^[a-f0-9]{32}$/D',$key))throw new \InvalidArgumentException('INVALID_LARGE_METADATA');
   $m=BatchImport::metadata($service,$metadata);$json=self::json($m);$digest=hash('sha256',$service.$json.$sourceHash,true);
   try{self::begin($db,$t,$u,$p);$db->prepare('SELECT id FROM users WHERE id=? FOR UPDATE')->execute([$u]);
    $q=$db->prepare('SELECT * FROM large_datasets WHERE tenant_id=? AND project_id=? AND user_id=? AND request_key=?');$q->execute([$t,$p,$u,$key]);$old=$q->fetch(\PDO::FETCH_ASSOC);
@@ -40,14 +40,22 @@ final class LargeDataset {
   self::enabled();if(!Security::projectAccess($db,$t,$u,$p))throw new \RuntimeException('FORBIDDEN');return self::state(self::read($db,$t,$u,$p,$id));
  }
  public static function append(\PDO $db,int $t,int $u,int $p,string $id,int $sequence,array $rows):array{
-  if($sequence<0||$sequence>=self::MAX_CHUNKS||strlen(self::json($rows))>self::CHUNK_BYTES)throw new \InvalidArgumentException('LARGE_CHUNK_LIMIT');Input::clean($rows);Input::rows($rows,self::CHUNK_ROWS);
+  return self::appendChunk($db,$t,$u,$p,$id,$sequence,$rows,null);
+ }
+ public static function appendNative(\PDO $db,int $t,int $u,int $p,string $id,int $sequence,array $payload):array{
+  return self::appendChunk($db,$t,$u,$p,$id,$sequence,[],$payload);
+ }
+ private static function appendChunk(\PDO $db,int $t,int $u,int $p,string $id,int $sequence,array $rows,?array $native):array{
+  if($sequence<0||$sequence>=self::MAX_CHUNKS||strlen(self::json($native??$rows))>self::CHUNK_BYTES)throw new \InvalidArgumentException('LARGE_CHUNK_LIMIT');Input::clean($native??$rows);if($native===null)Input::rows($rows,self::CHUNK_ROWS);
   try{self::begin($db,$t,$u,$p);$s=self::read($db,$t,$u,$p,$id,true);$m=json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR);unset($m['lang'],$m['_reader']);
+   if(isset($m['_native'])){if($sequence>=1000)throw new \InvalidArgumentException('IMPORT_CHUNK_LIMIT');if($native===null)throw new \InvalidArgumentException('NATIVE_CHUNK_REQUIRED');$mapped=NativeBatchImport::normalize($s['service_id'],$m,$native);$rows=$mapped['rows'];Input::rows($rows,self::CHUNK_ROWS);}
+   elseif($native!==null)throw new \InvalidArgumentException('NATIVE_MANIFEST_REQUIRED');
    $allowed=$s['service_id']==='gsc'?['date','query','url','device','country','clicks','impressions','position']:['date','url','channel','sessions','converted_sessions','conversions','revenue_cents','currency'];foreach($rows as $row)if(array_diff(array_keys($row),$allowed))throw new \InvalidArgumentException('UNKNOWN_IMPORT_COLUMNS');
    $input=$m+['rows'=>$rows];$normalized=$s['service_id']==='gsc'?Analytics::gsc($input):Analytics::ga4($input);$rows=$normalized['rows'];$canonical=self::json($rows);$digest=hash('sha256',$canonical,true);
    $q=$db->prepare('SELECT payload_sha256 FROM large_dataset_chunks WHERE dataset_id=? AND sequence_no=?');$q->execute([$id,$sequence]);$old=$q->fetchColumn();
    if($old!==false){if(!hash_equals($old,$digest))throw new \DomainException('LARGE_REPLAY_CONFLICT');$db->commit();return self::state($s,true);}
    if($s['state']!=='OPEN')throw new \DomainException('LARGE_NOT_OPEN');if($sequence!==(int)$s['next_sequence'])throw new \DomainException('LARGE_SEQUENCE_CONFLICT');
-   $count=(int)$s['row_count']+count($rows);$bytes=(int)$s['byte_count']+strlen($canonical);if($count>self::MAX_ROWS||$bytes>self::MAX_BYTES)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');
+   $count=(int)$s['row_count']+count($rows);if(isset($m['_native'])&&$count>$m['_native']['expected_rows'])throw new \DomainException('NATIVE_ROW_COUNT_MISMATCH');$bytes=(int)$s['byte_count']+strlen($canonical);if(isset($m['_native'])&&($count>BatchImport::MAX_ROWS||$bytes>BatchImport::MAX_BYTES))throw new \InvalidArgumentException('IMPORT_TOTAL_LIMIT');if($count>self::MAX_ROWS||$bytes>self::MAX_BYTES)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');
    $agg=json_decode($s['aggregate_json'],true,32,JSON_THROW_ON_ERROR);$values=[];$params=[];
    foreach($rows as $i=>$row){
     $identity=$s['service_id']==='gsc'?[$row['date'],Input::key($row['query']),$row['url'],$row['device'],$row['country']]:[$row['date'],$row['url'],$row['channel']];
@@ -63,6 +71,7 @@ final class LargeDataset {
  public static function finish(\PDO $db,int $t,int $u,int $p,string $id,int $rows,int $chunks,string $verifiedSourceHash):array{
   try{self::begin($db,$t,$u,$p);$s=self::read($db,$t,$u,$p,$id,true);
    if($rows<1||$rows!==(int)$s['row_count']||$chunks!==(int)$s['next_sequence']||!hash_equals($s['source_sha256'],$verifiedSourceHash))throw new \DomainException('LARGE_COMPLETION_MISMATCH');
+   $metadata=json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR);if(isset($metadata['_native'])&&$rows!==$metadata['_native']['expected_rows'])throw new \DomainException('NATIVE_FILE_INCOMPLETE');
    $db->prepare("UPDATE large_datasets SET state='COMPLETED' WHERE id=?")->execute([$id]);$s['state']='COMPLETED';$db->commit();return self::state($s);
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
@@ -70,7 +79,7 @@ final class LargeDataset {
   self::status($db,$t,$u,$p,$id);$s=self::read($db,$t,$u,$p,$id);if($s['state']!=='COMPLETED')throw new \DomainException('LARGE_INCOMPLETE');$a=json_decode($s['aggregate_json'],true,32,JSON_THROW_ON_ERROR);$metrics=$a['totals'];
   if($s['service_id']==='gsc'){$i=$metrics['impressions'];$metrics['ctr']=$i?$metrics['clicks']/$i:null;$metrics['position']=$i?$a['weighted_position']/$i:null;}
   else{$metrics['converted_sessions']=$a['converted_complete']?($metrics['converted_sessions']??0):null;$metrics['conversion_rate']=$metrics['sessions']&&$metrics['converted_sessions']!==null?$metrics['converted_sessions']/$metrics['sessions']:null;}
-  return self::state($s)+['metadata'=>json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR),'metrics'=>$metrics,'source'=>'USER_IMPORTED','independently_verified'=>false,'retained_rows'=>true,'scope'=>'COMPLETE_SUPPLIED_DATASET_NOT_PROVIDER_VERIFIED'];
+  return self::state($s)+['metadata'=>json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR),'metrics'=>$metrics,'source'=>'USER_IMPORTED','independently_verified'=>false,'source_context'=>json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR)['_source_context']??null,'retained_rows'=>true,'scope'=>'COMPLETE_SUPPLIED_DATASET_NOT_PROVIDER_VERIFIED'];
  }
  public static function rows(\PDO $db,int $t,int $u,int $p,string $id,int $after=0,int $limit=100):array{
   self::status($db,$t,$u,$p,$id);if($after<0||$after>self::MAX_ROWS||$limit<1||$limit>500)throw new \InvalidArgumentException('INVALID_DATASET_CURSOR');$s=self::read($db,$t,$u,$p,$id);if($s['state']!=='COMPLETED')throw new \DomainException('LARGE_INCOMPLETE');
@@ -99,7 +108,7 @@ final class LargeDataset {
  /** Existing scalar factors remeasured over the whole retained dataset, not a preview. */
  public static function factors(\PDO $db,int $t,int $u,int $p,string $id):array{
   require_once __DIR__.'/../Seo/CanonicalFactorCatalog.php';$s=self::summary($db,$t,$u,$p,$id);$m=$s['metrics'];$items=[];
-  $add=static function(string $factor,array $evidence,bool $measured)use(&$items,$s):void{$items[$factor]=['factor_id'=>$factor,'status'=>$measured?'OBSERVED':'NOT_MEASURED','source'=>'USER_IMPORTED_DATA','evidence'=>['dataset_id'=>$s['id'],'source_sha256'=>$s['source_sha256'],'rows'=>$s['rows'],'period'=>['start'=>$s['metadata']['start'],'end'=>$s['metadata']['end']],'measurement_version'=>self::VERSION]+$evidence,'limitation'=>'Entire retained supplied dataset, not preview rows. Provider ownership, authenticity, freshness and coverage are unverified. No causal, ranking or business-benefit claim.'];};
+  $add=static function(string $factor,array $evidence,bool $measured)use(&$items,$s):void{$items[$factor]=['factor_id'=>$factor,'status'=>$measured?'OBSERVED':'NOT_MEASURED','source'=>'USER_IMPORTED_DATA','evidence'=>['dataset_id'=>$s['id'],'source_sha256'=>$s['source_sha256'],'rows'=>$s['rows'],'period'=>['start'=>$s['metadata']['start'],'end'=>$s['metadata']['end']],'measurement_version'=>self::VERSION,'source_context'=>$s['source_context'],'provider_independently_verified'=>false]+$evidence,'limitation'=>'Entire retained supplied dataset, not preview rows. Provider ownership, authenticity, freshness and coverage are unverified. No causal, ranking or business-benefit claim.'];};
   if($s['service']==='gsc')foreach(['K01'=>'impressions','K02'=>'clicks','K03'=>'ctr','K04'=>'position'] as $factor=>$metric)$add($factor,[$metric=>$m[$metric]],$m[$metric]!==null);
   else{
    $add('H25',['currency'=>$s['metadata']['currency'],'sessions'=>$m['sessions'],'converted_sessions'=>$m['converted_sessions'],'session_conversion_rate'=>$m['conversion_rate']],$m['conversion_rate']!==null);

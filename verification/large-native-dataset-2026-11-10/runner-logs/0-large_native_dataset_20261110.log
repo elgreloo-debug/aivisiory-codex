@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught RuntimeException: expected NATIVE_CHUNK_REQUIRED got INVALID_ROWS in /var/www/html/tests/integration/large_native_dataset_20261110.php:7
+Stack trace:
+#0 /var/www/html/tests/integration/large_native_dataset_20261110.php(8): ln()
+#1 /var/www/html/tests/integration/large_native_dataset_20261110.php(19): lnDeny()
+#2 {main}
+  thrown in /var/www/html/tests/integration/large_native_dataset_20261110.php on line 7
