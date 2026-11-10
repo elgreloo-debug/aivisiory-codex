@@ -7,8 +7,9 @@
  async function json(file){check(file);if(!jsonCache.has(file))jsonCache.set(file,(async()=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())))());return jsonCache.get(file);}
  // Large datasets are scanned twice: validate the whole document before
  // uploading, then replay rows with bounded token and batch memory.
- async function* datasetStream(file){
-  const reader=file.stream().getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
+ async function* datasetStream(file,options={}){
+  let byteOffset=0,lastRaw='';const rawHeaders=new WeakMap(),stop=options.stop||(()=>false);
+  const reader=options.bounded?{async read(){if(stop())throw Error('paused');if(byteOffset>=file.size)return {done:true};const bytes=new Uint8Array(await file.slice(byteOffset,byteOffset+65536).arrayBuffer());byteOffset+=bytes.length;options.onBytes?.(bytes);return {value:bytes,done:false};},async cancel(){},releaseLock(){}}:file.stream().getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
   let text='',offset=0,ended=false;
   async function peek(){while(offset===text.length&&!ended){const next=await reader.read();text=decoder.decode(next.value||new Uint8Array(),{stream:!next.done});offset=0;ended=next.done;}return text[offset];}
   async function take(){const ch=await peek();if(ch!==undefined)offset++;return ch;}
@@ -23,31 +24,32 @@
     else if(ch==='"')quoted=true;else if(ch==='{'||ch==='['){if(++depth>64)throw Error('IMPORT_RECORD_LIMIT');}else if(ch==='}'||ch===']'){if(--depth<0)throw Error('CANONICAL_JSON_REQUIRED');}
     if(!quoted&&depth===0&&(ch==='"'||ch==='}'||ch===']'))break;
    }
-   try{return JSON.parse(token);}catch{throw Error('CANONICAL_JSON_REQUIRED');}
+   try{lastRaw=token;return JSON.parse(token);}catch{throw Error('CANONICAL_JSON_REQUIRED');}
   }
   let count=0,rowLocation=null;
   const canonicalKeys=['start','end','currency','rows','_source_context'],nativeKeys=['provider','period','request_context','response'];
   async function* object(kind){
-   await expect('{');const keys=new Set(),header={};await space();
-   if(await peek()==='}'){await take();return header;}
-   for(;;){const key=await value();if(typeof key!=='string'||keys.has(key)||(kind==='root'&&![...canonicalKeys,...nativeKeys].includes(key)))throw Error('CANONICAL_JSON_REQUIRED');keys.add(key);await expect(':');let field;
+   await expect('{');const keys=new Set(),header={},rawFields=[];await space();
+   if(await peek()==='}'){await take();rawHeaders.set(header,'{}');return header;}
+   for(;;){const key=await value();if(typeof key!=='string'||keys.has(key)||(kind==='root'&&![...canonicalKeys,...nativeKeys].includes(key)))throw Error('CANONICAL_JSON_REQUIRED');keys.add(key);await expect(':');let field,rawField;
     if(key==='rows'){
      if(rowLocation!==null)throw Error('CANONICAL_JSON_REQUIRED');rowLocation=kind;await expect('[');await space();
-     if(await peek()!==']')for(;;){const row=await value();if(++count>MAX_ROWS)throw Error('IMPORT_TOTAL_LIMIT');yield {row};await space();const sep=await take();if(sep===']')break;if(sep!==',')throw Error('CANONICAL_JSON_REQUIRED');}else await take();
-     field=[];
-    }else if(kind==='root'&&key==='response')field=yield* object('response');else field=await value();
+     if(await peek()!==']')for(;;){if(stop())throw Error('paused');const row=await value(),raw_row=lastRaw;if(++count>MAX_ROWS)throw Error('IMPORT_TOTAL_LIMIT');yield {row,raw_row};await space();const sep=await take();if(sep===']')break;if(sep!==',')throw Error('CANONICAL_JSON_REQUIRED');}else await take();
+     field=[];rawField='[]';
+    }else if(kind==='root'&&key==='response'){field=yield* object('response');rawField=rawHeaders.get(field);}else{field=await value();rawField=lastRaw;}
+    rawFields.push(JSON.stringify(key)+':'+rawField);
     Object.defineProperty(header,key,{value:field,enumerable:true,writable:true,configurable:true});
-    if(encoder.encode(JSON.stringify(header)).length>65536)throw Error('INVALID_NATIVE_MANIFEST');
+    if(encoder.encode(JSON.stringify(header)).length>65536||encoder.encode(rawFields.join(',')).length+2>65536)throw Error('INVALID_NATIVE_MANIFEST');
     await space();const sep=await take();if(sep==='}')break;if(sep!==',')throw Error('CANONICAL_JSON_REQUIRED');
    }
-   return header;
+   rawHeaders.set(header,'{'+rawFields.join(',')+'}');return header;
   }
   try{
    const header=yield* object('root');await space();if(await peek()!==undefined)throw Error('CANONICAL_JSON_REQUIRED');
    const native=Object.hasOwn(header,'provider');
    if(Object.keys(header).some(k=>!(native?nativeKeys:canonicalKeys).includes(k))||rowLocation!==(native?'response':'root'))throw Error('CANONICAL_JSON_REQUIRED');
    if(native&&!['google_gsc','google_ga4'].includes(header.provider))throw Error('NATIVE_PROVIDER_UNSUPPORTED');
-   if(!count)throw Error('IMPORT_EMPTY');yield {header,count,native};
+   if(!count)throw Error('IMPORT_EMPTY');yield {header,count,native,raw_header:rawHeaders.get(header)};
   }finally{await reader.cancel().catch(()=>{});reader.releaseLock();}
  }
  async function largeManifest(file){
@@ -79,5 +81,5 @@
    for(const row of source){const n=encoder.encode(JSON.stringify(row)).length+1;if(n+overhead>budget)throw Error('IMPORT_RECORD_LIMIT');if(rows.length&&(rows.length>=500||bytes+n>budget)){yield {payload:payload(rows),rows:rows.length};rows=[];bytes=overhead;}rows.push(row);bytes+=n;count++;}if(rows.length)yield {payload:payload(rows),rows:rows.length};
   }else throw Error('FILE_FORMAT');if(count===0)throw Error('IMPORT_EMPTY');
  }
- globalThis.BatchImportReader={records,chunks,nativeInfo};
+ globalThis.BatchImportReader={records,chunks,nativeInfo,datasetStream};
 })();

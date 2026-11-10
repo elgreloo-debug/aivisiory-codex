@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: native raw exponent not silently coerced in /var/www/html/tests/integration/large_dataset_http_20261106.php:7
+Stack trace:
+#0 /var/www/html/tests/integration/large_dataset_http_20261106.php(57): lh()
+#1 {main}
+  thrown in /var/www/html/tests/integration/large_dataset_http_20261106.php on line 7

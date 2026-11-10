@@ -1,0 +1,1 @@
+PASS GSC/GA4 >16MiB,19000 exact rows each,replay,byte budgets,global rowCount,late provider,reader cancellation,malformed tails before upload,duplicate rows keys,header/provider limits

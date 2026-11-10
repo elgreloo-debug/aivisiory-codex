@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),crypto=require('node:crypto');
-require('../public/assets/js/large-upload-reader.js');const R=globalThis.LargeUploadReader;let n=0;
+require('../public/assets/js/batch-import-reader.js');require('../public/assets/js/large-upload-reader.js');const R=globalThis.LargeUploadReader;let n=0;
 const check=(actual,expected)=>{assert.deepEqual(actual,expected);n++;};
 const file=data=>new File([data],'rows.json');
 async function chunks(f,stop){const result=[];for await(const part of R.chunks(f,stop))result.push(part);return result;}

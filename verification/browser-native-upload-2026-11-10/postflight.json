@@ -1,0 +1,14 @@
+{
+  "javascript_syntax": "PASS: batch-import-reader.js, large-upload-reader.js, large-upload.js",
+  "php_lint": "PASS: large_datasets page/API, LargeDatasetText and changed PHP tests",
+  "python_compile": "PASS: native browser harness",
+  "translations": "PASS: 112 nonempty matching leaves EN/RU/UK; ua runtime alias unchanged",
+  "diff_check": "PASS: source/docs; generated environment logs preserved verbatim",
+  "proofs": "native 55 and canonical 51 Chromium checks completed; cleanup_errors=[]",
+  "not_repeated": [
+    "PDF",
+    "million-row import",
+    "full regression",
+    "Docker rebuild"
+  ]
+}

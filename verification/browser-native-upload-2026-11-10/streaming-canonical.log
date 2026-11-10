@@ -1,0 +1,1 @@
+PASS >16MiB stream, no whole-file read, 1201 exact rows, replay, bounded batches, metadata, malformed tail before upload, duplicates, empty, row/token limits, UTF8

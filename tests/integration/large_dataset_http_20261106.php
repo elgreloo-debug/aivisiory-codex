@@ -45,12 +45,18 @@ try{
  [$code]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$id,'action'=>'summary']);lh($code===404,'deleted data not readable');
  $nativeCases=json_decode(file_get_contents(__DIR__.'/../fixtures/p1_input_modes_20261106/extra.json'),true,64,JSON_THROW_ON_ERROR)['cases'];
  foreach(['gsc','ga4'] as $service){
-  $header=$nativeCases[$service.'/native_envelope']['input'];$nativeRows=$header['response']['rows'];$header['response']['rows']=[];$meta=$header['period']+['native'=>['header'=>$header,'rows'=>count($nativeRows)]];if($service==='ga4')$meta['currency']='KWD';
+  $header=$nativeCases[$service.'/native_envelope']['input'];$nativeRows=$header['response']['rows'];$header['response']['rows']=[];$header['response']['rowCount']=count($nativeRows);$meta=$header['period']+['native'=>['header'=>$header,'rows'=>count($nativeRows)]];if($service==='ga4')$meta['currency']='KWD';
   [$code,$s]=lhRequest($base,$owner,'POST',array_replace($create,['service'=>$service,'metadata'=>$meta,'request_key'=>bin2hex(random_bytes(16))]));lh($code===200,'native HTTP create '.$service);$nativeId=$s['id'];$nc=['project_id'=>$p,'csrf'=>$csrf,'id'=>$nativeId];$append=$nc+['action'=>'append','sequence'=>0,'native'=>['header'=>$header,'rows'=>$nativeRows,'file_rows'=>count($nativeRows)]];
   foreach(['rows'=>[],'csv'=>'','json_rows'=>'[]'] as $field=>$value){[$code]=lhRequest($base,$owner,'POST',$append+[$field=>$value]);lh($code===422,'native mixed transport rejected '.$field);}
   [$code]=lhRequest($base,$owner,'POST',array_replace($append,['csrf'=>str_repeat('0',64)]));lh($code===403,'native CSRF denied');
   [$code]=lhRequest($base,$other,'POST',array_replace($append,['csrf'=>$otherCsrf]));lh($code===404,'native foreign owner denied');
-  [$code,$s]=lhRequest($base,$owner,'POST',$append);lh($code===200&&$s['rows']===count($nativeRows),'native HTTP append '.$service);
+  $raw=json_encode($append['native'],JSON_THROW_ON_ERROR);$rawAppend=$append;unset($rawAppend['native']);$rawAppend['native_json']=$raw;
+  foreach(['native'=>$append['native'],'rows'=>[],'csv'=>'','json_rows'=>'[]'] as $field=>$value){[$code]=lhRequest($base,$owner,'POST',$rawAppend+[$field=>$value]);lh($code===422,'native raw mixed transport '.$field);}
+  [$code]=lhRequest($base,$owner,'POST',array_replace($rawAppend,['project_id'=>$f->projects[1],'native_json'=>'{broken']));lh($code===404,'native raw foreign project denied before parse');
+  [$code]=lhRequest($base,$owner,'POST',array_replace($rawAppend,['native_json'=>'{broken']));lh($code===422,'native raw malformed denied');
+  if($service==='gsc'){[$code,$body]=lhRequest($base,$owner,'POST',array_replace($rawAppend,['native_json'=>str_replace('"rowCount":2','"rowCount":2e0',$raw)]));lh($code===422&&$body['error']==='INVALID_INTEGER','native raw manifest integer exponent not silently coerced');}
+  [$code,$s]=lhRequest($base,$owner,'POST',$rawAppend);lh($code===200&&$s['rows']===count($nativeRows),'native raw HTTP append '.$service);
+
   [$code,$s]=lhRequest($base,$owner,'POST',$append);lh($code===200&&$s['replayed'],'native HTTP replay');
   [$code]=lhRequest($base,$owner,'POST',$nc+['action'=>'finish','rows'=>count($nativeRows),'chunks'=>1,'source_sha256'=>str_repeat('a',64)]);lh($code===200,'native HTTP finish');
   [$code,$s]=lhRequest($base,$owner,'GET',['project_id'=>$p,'id'=>$nativeId,'action'=>'summary']);lh($code===200&&!$s['independently_verified']&&($service==='gsc'?$s['metrics']['clicks']===5:$s['metrics']['revenue_cents']===1234),'native HTTP independent oracle');

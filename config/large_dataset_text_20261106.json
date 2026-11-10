@@ -97,7 +97,7 @@
       "pause": "Pause",
       "discard": "Discard unfinished import",
       "discard_confirm": "Delete the unfinished import and its accepted rows",
-      "upload_help": "CSV, NDJSON, JSONL or a canonical JSON array of row objects, UTF-8, up to 256 MiB and 1,000,000 rows. Reselect the identical file and settings to resume. Data is supplied by you; provider authenticity is unverified.",
+      "upload_help": "CSV, NDJSON/JSONL or canonical JSON arrays: UTF-8, up to 256 MiB and 1,000,000 rows. Native GSC/GA4 JSON: up to 64 MiB source, 50,000 rows, 32 MiB normalized data and 1,000 chunks; dates/source/currency must match the envelope. Reselect the identical file and settings to resume. Provider authenticity is unverified.",
       "scan": "Checking file",
       "sending": "Accepted rows",
       "paused": "Paused. Reselect the same file and settings to resume.",
@@ -108,14 +108,15 @@
       "mismatch": "The selected file or settings differ from the unfinished import. Select the original file or explicitly discard that import.",
       "storage": "Browser resume storage is unavailable. Keep this page open; after reloading select the unfinished dataset and the same file.",
       "size": "Select a nonempty file up to 256 MiB.",
-      "format": "Use valid CSV, NDJSON/JSONL rows, or a JSON array of row objects. Native provider envelopes are not supported here.",
+      "format": "Use valid CSV, NDJSON/JSONL, a JSON array of row objects, or a native GSC/GA4 envelope.",
       "encoding": "Save the file as UTF-8.",
       "record": "A row or header exceeds the supported size.",
       "limit": "The file exceeds the row or chunk limit.",
       "empty": "The file contains no data rows.",
       "cancel_needed": "Confirm removal of the unfinished import.",
       "no_pending": "There is no unfinished import to discard.",
-      "depth": "A JSON row is nested too deeply. Use at most 15 nested containers per row."
+      "depth": "A JSON row is nested too deeply. Use at most 15 nested containers per row.",
+      "native_size": "Select a native JSON file up to 64 MiB."
     }
   },
   "ru": {
@@ -216,7 +217,7 @@
       "pause": "Приостановить",
       "discard": "Удалить незавершённый импорт",
       "discard_confirm": "Удалить незавершённый импорт и принятые строки",
-      "upload_help": "CSV, NDJSON, JSONL или канонический JSON-массив объектов строк, UTF-8, до 256 MiB и 1 000 000 строк. Для продолжения выберите тот же файл и настройки. Подлинность данных у провайдера не проверена.",
+      "upload_help": "CSV, NDJSON/JSONL или канонический JSON-массив: UTF-8, до 256 MiB и 1 000 000 строк. Native JSON GSC/GA4: исходный файл до 64 MiB, 50 000 строк, 32 MiB нормализованных данных и 1000 частей; даты, источник и валюта должны совпадать с выгрузкой. Для продолжения выберите тот же файл и настройки. Подлинность данных провайдера не проверена.",
       "scan": "Проверка файла",
       "sending": "Принято строк",
       "paused": "Пауза. Для продолжения выберите тот же файл и настройки.",
@@ -227,14 +228,15 @@
       "mismatch": "Файл или настройки отличаются от незавершённого импорта. Выберите исходный файл либо явно удалите этот импорт.",
       "storage": "Хранилище продолжения в браузере недоступно. Держите страницу открытой; после перезагрузки выберите незавершённый набор и тот же файл.",
       "size": "Выберите непустой файл размером до 256 MiB.",
-      "format": "Используйте CSV, строки NDJSON/JSONL или JSON-массив объектов строк. Нативные ответы провайдера здесь не поддержаны.",
+      "format": "Используйте корректный CSV, NDJSON/JSONL, JSON-массив объектов строк или native-выгрузку GSC/GA4.",
       "encoding": "Сохраните файл в UTF-8.",
       "record": "Строка или заголовок превышает допустимый размер.",
       "limit": "Превышен лимит строк или частей файла.",
       "empty": "В файле нет строк данных.",
       "cancel_needed": "Подтвердите удаление незавершённого импорта.",
       "no_pending": "Нет незавершённого импорта для удаления.",
-      "depth": "Слишком глубокая вложенность JSON-строки. Допускается не более 15 вложенных контейнеров."
+      "depth": "Слишком глубокая вложенность JSON-строки. Допускается не более 15 вложенных контейнеров.",
+      "native_size": "Выберите native JSON-файл размером до 64 MiB."
     }
   },
   "uk": {
@@ -335,7 +337,7 @@
       "pause": "Призупинити",
       "discard": "Видалити незавершений імпорт",
       "discard_confirm": "Видалити незавершений імпорт і прийняті рядки",
-      "upload_help": "CSV, NDJSON, JSONL або канонічний JSON-масив об’єктів рядків, UTF-8, до 256 MiB та 1 000 000 рядків. Для продовження виберіть той самий файл і налаштування. Справжність даних у провайдера не перевірено.",
+      "upload_help": "CSV, NDJSON/JSONL або канонічний JSON-масив: UTF-8, до 256 MiB та 1 000 000 рядків. Native JSON GSC/GA4: вихідний файл до 64 MiB, 50 000 рядків, 32 MiB нормалізованих даних і 1000 частин; дати, джерело та валюта мають збігатися з вивантаженням. Для продовження виберіть той самий файл і налаштування. Справжність даних провайдера не перевірено.",
       "scan": "Перевірка файлу",
       "sending": "Прийнято рядків",
       "paused": "Пауза. Для продовження виберіть той самий файл і налаштування.",
@@ -346,14 +348,15 @@
       "mismatch": "Файл або налаштування відрізняються від незавершеного імпорту. Виберіть початковий файл або явно видаліть цей імпорт.",
       "storage": "Сховище продовження у браузері недоступне. Тримайте сторінку відкритою; після перезавантаження виберіть незавершений набір і той самий файл.",
       "size": "Виберіть непорожній файл розміром до 256 MiB.",
-      "format": "Використовуйте CSV, рядки NDJSON/JSONL або JSON-масив об’єктів рядків. Нативні відповіді провайдера тут не підтримано.",
+      "format": "Використовуйте коректний CSV, NDJSON/JSONL, JSON-масив об’єктів рядків або native-вивантаження GSC/GA4.",
       "encoding": "Збережіть файл у UTF-8.",
       "record": "Рядок або заголовок перевищує допустимий розмір.",
       "limit": "Перевищено ліміт рядків або частин файлу.",
       "empty": "Файл не містить рядків даних.",
       "cancel_needed": "Підтвердьте видалення незавершеного імпорту.",
       "no_pending": "Немає незавершеного імпорту для видалення.",
-      "depth": "Занадто глибока вкладеність JSON-рядка. Допустимо не більше 15 вкладених контейнерів."
+      "depth": "Занадто глибока вкладеність JSON-рядка. Допустимо не більше 15 вкладених контейнерів.",
+      "native_size": "Виберіть native JSON-файл розміром до 64 MiB."
     }
   }
 }

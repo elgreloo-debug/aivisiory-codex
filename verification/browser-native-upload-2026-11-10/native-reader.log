@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":41,"scope":"Bounded native scanner, hash, raw lexemes, chunks, pause, malformed and row/header/file limits"}

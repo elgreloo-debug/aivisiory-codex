@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/large_dataset_http_20261106.php",
+      "status": "FAIL",
+      "log": "verification/browser-native-upload-2026-11-10/php-http-logs/0-large_dataset_http_20261106.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: native raw exponent not silently coerced in /var/www/html/tests/integration/large_dataset_http_20261106.php:7\nStack trace:\n#0 /var/www/html/tests/integration/large_dataset_http_20261106.php(57): lh()\n#1 {main}\n  thrown in /var/www/html/tests/integration/large_dataset_http_20261106.php on line 7\n",
+      "seconds": 0.582
+    },
+    {
+      "file": "tests/large_dataset_text_20261106.php",
+      "status": "PASS",
+      "log": "verification/browser-native-upload-2026-11-10/php-http-logs/1-large_dataset_text_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":69}\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/integration/large_native_dataset_20261110.php",
+      "status": "PASS",
+      "log": "verification/browser-native-upload-2026-11-10/php-http-logs/2-large_native_dataset_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":35,\"scope\":\"Native server persistence; synthetic supplied envelopes, no provider verification\"}\n",
+      "seconds": 0.198
+    },
+    {
+      "file": "tests/native_batch_v520.php",
+      "status": "PASS",
+      "log": "verification/browser-native-upload-2026-11-10/php-http-logs/3-native_batch_v520.log",
+      "exit_code": 0,
+      "output": "PASS 26 native batch semantic checks\n",
+      "seconds": 0.055
+    }
+  ],
+  "assertions_enabled": true
+}

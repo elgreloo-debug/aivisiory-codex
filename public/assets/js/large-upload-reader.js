@@ -45,7 +45,19 @@
    rows.push(raw);bytes+=n;
   }if(rows.length)yield {payload:{json_rows:'['+rows.join(',')+']'},rows:rows.length};if(count===0)fail('empty');
  }
- async function* chunks(file,stop,onBytes){if(format(file)==='json'){yield* jsonChunks(file,stop,onBytes);return;}const csv=format(file)==='csv';let header=null,rows=[],bytes=2,count=0;
+ const nativeError=e=>{const codes={FILE_SIZE:'native_size',CANONICAL_JSON_REQUIRED:'format',IMPORT_RECORD_LIMIT:'record',INVALID_NATIVE_MANIFEST:'record',IMPORT_TOTAL_LIMIT:'limit',IMPORT_EMPTY:'empty',NATIVE_PROVIDER_UNSUPPORTED:'format'};if(e instanceof TypeError)fail('encoding');fail(codes[e.message]||e.message);};
+ async function nativeObject(file,stop=()=>false){
+  for(let offset=0;offset<file.size;offset+=65536){if(stop())fail('paused');const bytes=new Uint8Array(await file.slice(offset,offset+65536).arrayBuffer());let i=offset===0&&bytes[0]===239&&bytes[1]===187&&bytes[2]===191?3:0;for(;i<bytes.length;i++){if([32,9,10,13].includes(bytes[i]))continue;return bytes[i]===123;}}fail('empty');
+ }
+ async function* nativeChunks(file,info,stop=()=>false){
+  if(file.size>67108864)fail('native_size');const overhead=encoder.encode(info.raw_header).length+100;let rows=[],bytes=overhead,parts=0;
+  const part=()=>({payload:{native_json:'{"header":'+info.raw_header+',"rows":['+rows.join(',')+'],"file_rows":'+info.native.rows+'}'},rows:rows.length});
+  try{for await(const item of globalThis.BatchImportReader.datasetStream(file,{bounded:true,stop})){
+   if(!Object.hasOwn(item,'raw_row'))continue;const n=encoder.encode(item.raw_row).length+1;if(n+overhead>200000)fail('record');
+   if(rows.length&&(rows.length===500||bytes+n>200000)){if(++parts>1000)fail('limit');yield part();rows=[];bytes=overhead;}rows.push(item.raw_row);bytes+=n;
+  }if(rows.length){if(++parts>1000)fail('limit');yield part();}}catch(e){nativeError(e);}
+ }
+ async function* chunks(file,stop,onBytes,info=null){if(info?.native){yield* nativeChunks(file,info,stop);return;}if(format(file)==='json'){yield* jsonChunks(file,stop,onBytes);return;}const csv=format(file)==='csv';let header=null,rows=[],bytes=2,count=0;
   const part=()=>csv?{csv:header+'\n'+rows.join('\n')+'\n'}:{rows};
   for await(let record of records(file,stop,onBytes)){
    if(header===null){record=record.replace(/^\uFEFF/,'');if(csv){header=record;if(encoder.encode(header).length>8192)fail('record');continue;}header='';}
@@ -57,6 +69,13 @@
   }
   if(rows.length)yield {payload:part(),rows:rows.length};if(count===0)fail('empty');
  }
- async function inspect(file,stop,progress=()=>{}){const hash=new SHA256();let rows=0,parts=0,bytes=0;for await(const chunk of chunks(file,stop,b=>{hash.update(b);bytes+=b.length;progress(bytes/file.size);})){rows+=chunk.rows;parts++;if(parts>4096)fail('limit');}return {hash:hash.hex(),rows,chunks:parts,format:format(file)};}
+ async function inspect(file,stop=()=>false,progress=()=>{}){
+  if(format(file)==='json'&&await nativeObject(file,stop)){
+   if(file.size>67108864)fail('native_size');const hash=new SHA256();let info,bytes=0;
+   try{for await(const item of globalThis.BatchImportReader.datasetStream(file,{bounded:true,stop,onBytes:b=>{hash.update(b);bytes+=b.length;progress(bytes/file.size);}}))if(item.header)info=item;}catch(e){nativeError(e);}
+   if(!info?.native)fail('format');const result={hash:hash.hex(),rows:info.count,chunks:0,format:'native',service:info.header.provider==='google_gsc'?'gsc':'ga4',native:{header:info.header,rows:info.count},raw_header:info.raw_header};
+   for await(const chunk of nativeChunks(file,result,stop))result.chunks++;return result;
+  }
+  const hash=new SHA256();let rows=0,parts=0,bytes=0;for await(const chunk of chunks(file,stop,b=>{hash.update(b);bytes+=b.length;progress(bytes/file.size);})){rows+=chunk.rows;parts++;if(parts>4096)fail('limit');}return {hash:hash.hex(),rows,chunks:parts,format:format(file)};}
  globalThis.LargeUploadReader={SHA256,chunks,inspect,format};
 })();
