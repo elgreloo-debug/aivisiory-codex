@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "effective_results": {
+    "period_assertions": 86,
+    "nested_assertions": 28,
+    "stored_history_assertions": 42,
+    "context_regression": 193,
+    "dataset_regression": 177,
+    "MySQL_dataset_regression": 51,
+    "integrity_regression": 14,
+    "planner_tests": 12,
+    "consumers": "fix_comparison_details PASS;prior top-level reasons54 PASS"
+  },
+  "diagnostics": [
+    "Initial stored-history test exposed real nested metric/provenance incompatibility;runtime fixed,42 checks then PASS.",
+    "Nested oracle initially expected NOT_MEASURED but existing null reliability returns SOURCE_UNIT_OR_MEASUREMENT_MISMATCH;test expectation corrected,product unchanged,28 checks PASS in nested-target-final.",
+    "Original failure logs retained;effective outcome combines seven passing nested-final entries with final corrected-target PASS."
+  ],
+  "syntax": "5PHP files PASS",
+  "comparison_version": "report-comparison-20261110-nested",
+  "scope": "Read-only backend,compound/snapshot integrity andnested scalar paths;not general service comparison UI/API orfull history acceptance",
+  "cleanup": "Own fixture reports/users/projects removed;historical receipts andruntime policy unchanged",
+  "not_repeated": [
+    "Browser UI (unchanged)",
+    "Million-row import",
+    "All-service PDF",
+    "Full regression"
+  ]
+}

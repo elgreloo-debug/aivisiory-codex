@@ -1,20 +1,22 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: сравнение контекстов источника
+## Последний проверенный этап: compound periods иnested metric history
 
-База Git `bff7e9d`. Исправлен scalar comparison integrity gap:matching invalid source contexts больше не считаются сопоставимыми. Оба provenance контекста требуютнепустуюUTF-8 propertyбезcontrol chars,validtimezone иarrayfilters;flags sampled=false/complete=true проверяются с обеих сторон. Missing/invalid/incomplete различаются;новый INVALID_SOURCE_CONTEXT локализован EN/RU/UK/UA идоходитдоUI/PDF. Автоматическогоfilters=[] нет;старыеunknown-context отчёты блокируются до известного контекста.
+База Git `a6f47a9`. ReportComparison проверяетCOMPARISON_RANGE:валидныеdatechildren,точныеparent bounds,непересекающиесяbaseline/current. Snapshot kinds требуютstart=end;реальныеobservationranges иcalendar-day duration сохраняются. Ошибкаотражается существующим PERIOD_SCOPE_MISMATCH EN/RU/UK/UA.
 
-[Контракт](COMPARISON_CONTEXT_2026_11_10_RU.md), [receipt](../verification/comparison-context-2026-11-10/receipt.json), [runner](../verification/comparison-context-2026-11-10/runner.json), [browser](../verification/comparison-context-2026-11-10/browser/browser.json).
+Первый MySQLtest выявилреальныйnested producer bug:post_fix_impact metrics вложены,аprovenance dotted;старыйcomparatorне видел16leafmetrics. Исправлено безизмененияstoredpayload:scalar paths согласованы сMetricContract,коллизии literal/nested dotted names отклоняются,missing/null/provenance неизвестны,limits16depth/10000nodes. Comparison version report-comparison-20261110-nested;DatasetComparison flat version остаётсяcontext.
 
-**193 новых assertions PASS**,177dataset/51MySQL/14integrity ипрежниеcurrency/period/reason suites PASS;client translator8 иplanner12tests PASS. Chromium30PASS:реальносохранённыеmissing-filters vsvalidreports,read-onlyHTTP/UI/PDF EN/RU/UK,focus,390/1280px. PDF текста/newreason проверены адресно;human PDF/UA/Firefox/Safari не заявлены. Новыеcomparison versions report-comparison-20261110-context иdataset-comparison-20261110-context. Исходныеотчёты неизменны,новыхjobs/списанийнет.
+[Контракт](COMPARISON_PERIODS_NESTED_2026_11_10_RU.md), [receipt](../verification/comparison-periods-2026-11-10/receipt.json), [финальнаярегрессия](../verification/comparison-periods-2026-11-10/nested-final.json), [nestedtarget](../verification/comparison-periods-2026-11-10/nested-target-final.json).
 
-Legacyfixturesдляпозитивныхcurrency/sample-scope ветвей уточненыexplicitfilters=[];missing-contextnegativecase сохранён. Dataset invalidcontext теперьотвергается раньше:REPORT_CONTEXT_NOT_COMPARABLE+точный aggregate reason вместоgeneric saved-dataset error. Незатронутые большиеимпорты/PDF всех35/общаярегрессия не повторялись. Собственные DB/session/server fixturesочищены. Runtime policies/внешниеинтеграции не включались.
+**86period +28nested +42actualMySQL assertions PASS**. Реальныеproducer16metrics исохранённыеотчётыEN/RU/UK;искажённыеcompoundparent негенерируютизменений,history/ACL сохранены. Повторно193sourcecontext/177dataset/51MySQLdataset/14integrity иconsumertests PASS. Planner12tests/PHPsyntax PASS. Первыйnestedtest ожидалдругойnull reason;ожиданиеисправлено подсуществующийконтракт,нулём данные не заменены. НачальныеFAILлоги сохранены.
 
-[Текущий checklist](../verification/local-completion-matrix-comparison-context-2026-11-10/summary.json):1779criteria/1765OPEN/1COMPLETE_LOCAL/4decisions/3manual/1realdata/5external. history:identity остаётсяOPEN до полнойматрицыметодик/валют/timezones/старыхданных;этотfix закрываеттолькоsourcecontextподпункт.
+Это backendprimitive:новаяAPI/форма сравнения остальныхсервисов не добавлена,fullhistory gates остаютсяOPEN. Browser/1Mimports/PDF всех35/общаярегрессия не повторялись,толькоадресныеHTML/PDF ветви. Собственныеfixturedata очищены;политики/внешниеинтеграции не включались.
+
+[Checklist](../verification/local-completion-matrix-periods-2026-11-10/summary.json):1779criteria/1765OPEN/1COMPLETE_LOCAL/4decisions/3manual/1realdata/5external. РанееclosednativeCLI не затронут.
 
 ## Предыдущий этап
 
-[NativeGA4](NATIVE_EVENT_METRICS_2026_11_10_RU.md):78 fixtures/17Store-CLI/33Chromiumchecks;dualmetricconflictsотклоняются,noevents sum,falseconverted sessionsневыводятся. [NativeCLI](NATIVE_CLI_2026_11_10_RU.md):17.95MB/7000rows,PHP32Mpeak6MiB;критерийсохранёнчерезscopedGA4revalidation.
+[Sourcecontextcomparison](COMPARISON_CONTEXT_2026_11_10_RU.md):обаисточникапроверяютсянаvalidresource/timezone/filters;193new+30ChromiumHTTP/UI/PDF checks. [NativeGA4](NATIVE_EVENT_METRICS_2026_11_10_RU.md):dualaliasesconsistency,78fixtures/17Store-CLI/33Chromium. Ихsourcefreshness оцениваетсяпозатронутымbranches;историческиеproofsнепереписываются.
 
 ## Сохранённые показатели
 

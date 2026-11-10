@@ -1,5 +1,7 @@
 # Текущее состояние — 10 ноября 2026
 
+Актуальныйbackendэтап: [compound periods иnested metrics](COMPARISON_PERIODS_NESTED_2026_11_10_RU.md),86period/28nested/42MySQL assertions PASS;реальныйpost_fix_impact producer теперьсопоставляет16scalarleaves. Непротиворечивостьистории/ACL сохранены,UI/API остальныхсервисов ещёоткрыты. Полные0/35,0/349 и146bounded/203unproven безизменения. [Журнал](CODEX_PROGRESS.md).
+
 Актуальный этап: [сравнение source contexts](COMPARISON_CONTEXT_2026_11_10_RU.md),193 новых assertions и30Chromium HTTP/UI/PDFchecks PASS;невалидныйконтекст обеихсторон не даётизменений. Сохранённыеотчёты не переписываются. Полные0/35,0/349 и146bounded/203unproven безизменения. [Журнал](CODEX_PROGRESS.md).
 
 Актуальное дополнение: [native GA4 event consistency](NATIVE_EVENT_METRICS_2026_11_10_RU.md),78fixture+17MySQL/Store/CLI и33Chromium checks PASS;конфликт не скрывается,часть атомарно отклоняется,EN/RU/UA errors. Полные0/35,0/349 и146bounded/203unproven безизменения. [Журнал](CODEX_PROGRESS.md).

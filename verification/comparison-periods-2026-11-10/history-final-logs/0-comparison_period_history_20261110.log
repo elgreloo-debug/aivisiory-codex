@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: saved producer periods comparable en in /var/www/html/tests/integration/comparison_period_history_20261110.php:7
+Stack trace:
+#0 /var/www/html/tests/integration/comparison_period_history_20261110.php(10): ph()
+#1 {main}
+  thrown in /var/www/html/tests/integration/comparison_period_history_20261110.php on line 7

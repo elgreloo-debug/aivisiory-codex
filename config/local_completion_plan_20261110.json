@@ -78,7 +78,7 @@
       "id": "history:dimensions",
       "area": 6,
       "criterion": "Сравнение разрезов сохраняет фильтры и точные значения.",
-      "next_action": "Завершить матрицу сравнения и Store/UI/PDF контрпримеры.",
+      "next_action": "Backend dotted scalar metrics поддержаны;остаётся клиентское сравнение остальных сервисов,полная фильтрация/разрезы иприёмка.",
       "status": "OPEN",
       "execution": "LOCAL",
       "evidence": "docs/EXECUTION_QUEUE_RU.md"
@@ -87,10 +87,10 @@
       "id": "history:identity",
       "area": 6,
       "criterion": "Версии/валюты/timezones/неполная история имеют прозрачные причины несопоставимости.",
-      "next_action": "Source-context validation с обеих сторон закрыта в scoped proof; остаётся полная матрица методик/валют/timezones/неполной истории иреальное ревью всехвариантов.",
+      "next_action": "Контекст обеих сторон,compound parent/child/overlap иsnapshot shape проверены;остаются полная матрица методик/валют/timezones/старыхданных иреальное ревью всехвариантов.",
       "status": "OPEN",
       "execution": "LOCAL",
-      "evidence": "docs/COMPARISON_CONTEXT_2026_11_10_RU.md; verification/comparison-context-2026-11-10/receipt.json"
+      "evidence": "docs/COMPARISON_CONTEXT_2026_11_10_RU.md; docs/COMPARISON_PERIODS_NESTED_2026_11_10_RU.md; verification/comparison-periods-2026-11-10/receipt.json"
     },
     {
       "id": "history:presentation",

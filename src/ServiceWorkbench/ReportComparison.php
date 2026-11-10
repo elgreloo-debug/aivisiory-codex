@@ -5,7 +5,7 @@ namespace AIVisiory\ServiceWorkbench;
 /** Conservative comparison for immutable workbench reports. */
 final class ReportComparison {
  public static function reasonText(string $reason,string $lang='en'):string {$en=['INVALID_SOURCE_CONTEXT'=>'Source resource, time zone or filter metadata is missing or invalid.','MISSING_PROJECT_SCOPE'=>'The project is missing from one report.','IDENTITY_MISMATCH'=>'Reports differ in project, page, service, source, scope or method version.','MISSING_METRIC_PROVENANCE'=>'Metric provenance is missing from one report.','NO_COMPARABLE_METRICS'=>'There are no comparable measured metrics.','MISSING_IN_ONE_REPORT'=>'The metric is missing from one report.','INVALID_METRIC_PROVENANCE'=>'Metric provenance is invalid.','CURRENCY_MISMATCH_OR_UNKNOWN'=>'Currency differs or is unknown.','SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED'=>'Source context is incomplete or sampled.','SAMPLE_SCOPE_MISMATCH'=>'Dataset scope or filters differ.','MISSING_SOURCE_CONTEXT'=>'Required source context is missing.','PERIOD_SCOPE_MISMATCH'=>'Periods differ or are not comparable.','SOURCE_UNIT_OR_MEASUREMENT_MISMATCH'=>'Source, unit, or measurement status differs.','NOT_MEASURED'=>'The metric was not measured in one report.'];$ru=['INVALID_SOURCE_CONTEXT'=>'Ресурс, часовой пояс или метаданные фильтров источника отсутствуют либо некорректны.','MISSING_PROJECT_SCOPE'=>'В одном из отчётов не указан проект.','IDENTITY_MISMATCH'=>'Различаются проект, страница, сервис, источник, охват или версия методики.','MISSING_METRIC_PROVENANCE'=>'В одном из отчётов нет данных о происхождении метрик.','NO_COMPARABLE_METRICS'=>'Нет измеренных метрик, пригодных для сравнения.','MISSING_IN_ONE_REPORT'=>'Метрика отсутствует в одном из отчётов.','INVALID_METRIC_PROVENANCE'=>'Метаданные происхождения метрики некорректны.','CURRENCY_MISMATCH_OR_UNKNOWN'=>'Валюта различается или неизвестна.','SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED'=>'Контекст источника неполон либо содержит выборку.','SAMPLE_SCOPE_MISMATCH'=>'Набор данных или фильтры различаются.','MISSING_SOURCE_CONTEXT'=>'Для источника нет обязательного контекста.','PERIOD_SCOPE_MISMATCH'=>'Периоды различаются или несопоставимы.','SOURCE_UNIT_OR_MEASUREMENT_MISMATCH'=>'Источник, единицы или статус измерения различаются.','NOT_MEASURED'=>'Метрика не измерена в одном из отчётов.'];$uk=['INVALID_SOURCE_CONTEXT'=>'Ресурс, часовий пояс або метадані фільтрів джерела відсутні чи некоректні.','MISSING_PROJECT_SCOPE'=>'В одному зі звітів не вказано проєкт.','IDENTITY_MISMATCH'=>'Відрізняються проєкт, сторінка, сервіс, джерело, охоплення або версія методики.','MISSING_METRIC_PROVENANCE'=>'В одному зі звітів немає даних про походження метрик.','NO_COMPARABLE_METRICS'=>'Немає виміряних метрик, придатних для порівняння.','MISSING_IN_ONE_REPORT'=>'Метрика відсутня в одному зі звітів.','INVALID_METRIC_PROVENANCE'=>'Метадані походження метрики некоректні.','CURRENCY_MISMATCH_OR_UNKNOWN'=>'Валюта відрізняється або невідома.','SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED'=>'Контекст джерела неповний або містить вибірку.','SAMPLE_SCOPE_MISMATCH'=>'Набір даних або фільтри відрізняються.','MISSING_SOURCE_CONTEXT'=>'Для джерела немає обов’язкового контексту.','PERIOD_SCOPE_MISMATCH'=>'Періоди відрізняються або непорівнювані.','SOURCE_UNIT_OR_MEASUREMENT_MISMATCH'=>'Джерело, одиниці або статус вимірювання відрізняються.','NOT_MEASURED'=>'Метрику не виміряно в одному зі звітів.'];return ($lang==='ru'?$ru:(in_array($lang,['uk','ua'],true)?$uk:$en))[$reason]??$reason;}
- public const VERSION='report-comparison-20261110-context';
+ public const VERSION='report-comparison-20261110-nested';
  public static function compare(array $baseline,array $current):array {return ['comparison_version'=>self::VERSION]+self::compareValidated($baseline,$current);}
  private static function compareValidated(array $baseline,array $current):array {
   $a=self::identity($baseline);$b=self::identity($current);$mismatches=[];
@@ -13,7 +13,8 @@ final class ReportComparison {
   if(!is_int($a['project_id'])||$a['project_id']<1||!is_int($b['project_id'])||$b['project_id']<1)return ['status'=>'INCOMPARABLE','reason'=>'MISSING_PROJECT_SCOPE','mismatched_fields'=>['project_id'],'changes'=>[],'not_measured'=>[]];
   if($mismatches!==[])return ['status'=>'INCOMPARABLE','reason'=>'IDENTITY_MISMATCH','mismatched_fields'=>$mismatches,'changes'=>[],'not_measured'=>[]];
   foreach([$baseline,$current] as $report)if(!is_array($report['metrics']??null)||!is_array($report['metric_provenance']??null))return ['status'=>'INCOMPARABLE','reason'=>'MISSING_METRIC_PROVENANCE','mismatched_fields'=>[],'changes'=>[],'not_measured'=>[]];
-  $old=$baseline['metrics'];$new=$current['metrics'];$oldProv=$baseline['metric_provenance'];$newProv=$current['metric_provenance'];$changes=[];$notMeasured=[];$keys=array_unique(array_merge(array_keys($old),array_keys($new)));sort($keys,SORT_STRING);
+  try{$old=self::scalarMetrics($baseline['metrics']);$new=self::scalarMetrics($current['metrics']);}catch(\InvalidArgumentException $e){return ['status'=>'INCOMPARABLE','reason'=>'INVALID_METRIC_PROVENANCE','mismatched_fields'=>['metrics'],'changes'=>[],'not_measured'=>[]];}
+  $oldProv=$baseline['metric_provenance'];$newProv=$current['metric_provenance'];$changes=[];$notMeasured=[];$keys=array_unique(array_merge(array_keys($old),array_keys($new),array_keys($oldProv),array_keys($newProv)));sort($keys,SORT_STRING);
   foreach($keys as $key){
    if(!array_key_exists($key,$old)||!array_key_exists($key,$new)||!isset($oldProv[$key],$newProv[$key])){$notMeasured[]=['metric'=>$key,'reason'=>'MISSING_IN_ONE_REPORT'];continue;}
    $left=$oldProv[$key];$right=$newProv[$key];
@@ -38,6 +39,16 @@ final class ReportComparison {
    $changes[]=['metric'=>$key,'before'=>$x,'after'=>$y,'unit'=>$right['unit'],'source'=>$right['source'],'currency'=>$right['currency']??null,'baseline_period'=>$left['period']??null,'current_period'=>$right['period']??null,'change'=>(is_bool($x)||is_bool($y)?$x===$y:$x==$y)?'UNCHANGED':'CHANGED'];
   }
   return ['status'=>$changes===[]?'INCOMPARABLE':($notMeasured===[]?'COMPARABLE':'PARTIAL_COMPARISON'),'reason'=>$changes===[]?'NO_COMPARABLE_METRICS':null,'mismatched_fields'=>[],'baseline_report_id'=>$baseline['id']??null,'current_report_id'=>$current['id']??null,'baseline_analyzed_at'=>$baseline['analyzed_at']??null,'current_analyzed_at'=>$current['analyzed_at']??null,'changes'=>$changes,'not_measured'=>$notMeasured,'limitations'=>['Comparison requires the same service, URL, scope, source and analyzer version.','Periods are disclosed from report provenance; calendar comparability is not inferred.','A missing metric is NOT_MEASURED, never evidence that an issue was fixed.']];
+ }
+ /** Match MetricContract's dotted scalar paths without rewriting stored reports. */
+ private static function scalarMetrics(array $metrics):array {
+  $out=[];$nodes=0;$walk=function(array $items,string $prefix='',int $depth=0)use(&$walk,&$out,&$nodes):void{
+   if($depth>16)throw new \InvalidArgumentException('INVALID_REPORT_METRIC');
+   foreach($items as $key=>$value){if(++$nodes>10000)throw new \InvalidArgumentException('INVALID_REPORT_METRIC');$name=$prefix===''?(string)$key:$prefix.'.'.$key;
+    if(is_array($value)){$walk($value,$name,$depth+1);continue;}
+    if(array_key_exists($name,$out))throw new \InvalidArgumentException('INVALID_REPORT_METRIC');$out[$name]=$value;
+   }
+  };$walk($metrics);return $out;
  }
  /** A matching malformed context is not evidence of comparable source scope. */
  private static function validSourceContext(mixed $context):bool {
@@ -70,8 +81,14 @@ final class ReportComparison {
    }
    return $duration[0]===$duration[1];
   }
-  if($left['kind']==='COMPARISON_RANGE')return self::periodsComparable($left['baseline']??null,$right['baseline']??null)&&self::periodsComparable($left['current']??null,$right['current']??null);
+  if($left['kind']==='COMPARISON_RANGE'){
+   foreach([$left,$right] as $p){$before=$p['baseline']??null;$after=$p['current']??null;
+    if(!is_array($before)||!is_array($after)||($before['kind']??null)!=='SUPPLIED_DATE_RANGE'||($after['kind']??null)!=='SUPPLIED_DATE_RANGE'||!self::periodsComparable($before,$before)||!self::periodsComparable($after,$after)||$p['start']!==$before['start']||$p['end']!==$after['end']||$before['end']>=$after['start'])return false;
+   }
+   return self::periodsComparable($left['baseline'],$right['baseline'])&&self::periodsComparable($left['current'],$right['current']);
+  }
   if(in_array($left['kind'],['SUPPLIED_OBSERVATION_RANGE','SUPPLIED_OBSERVATION_SNAPSHOT','ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'],true)){
+   if($left['kind']!=='SUPPLIED_OBSERVATION_RANGE'&&($left['start']!==$left['end']||$right['start']!==$right['end']))return false;
    $durations=[];foreach([$left,$right] as $p){$times=[];foreach(['start','end'] as $key){$d=\DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s\Z',$p[$key],new \DateTimeZone('UTC'));if(!$d||$d->format('Y-m-d\TH:i:s\Z')!==$p[$key])return false;$times[]=$d->getTimestamp();}$durations[]=$times[1]-$times[0];}
    return $durations[0]===$durations[1];
   }

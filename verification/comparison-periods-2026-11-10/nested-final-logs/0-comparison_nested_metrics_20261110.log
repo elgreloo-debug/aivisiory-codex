@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: null leaf never zero in /var/www/html/tests/comparison_nested_metrics_20261110.php:5
+Stack trace:
+#0 /var/www/html/tests/comparison_nested_metrics_20261110.php(7): nm()
+#1 {main}
+  thrown in /var/www/html/tests/comparison_nested_metrics_20261110.php on line 5

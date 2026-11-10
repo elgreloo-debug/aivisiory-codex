@@ -1,0 +1,78 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/comparison_nested_metrics_20261110.php",
+      "status": "FAIL",
+      "log": "verification/comparison-periods-2026-11-10/nested-final-logs/0-comparison_nested_metrics_20261110.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: null leaf never zero in /var/www/html/tests/comparison_nested_metrics_20261110.php:5\nStack trace:\n#0 /var/www/html/tests/comparison_nested_metrics_20261110.php(7): nm()\n#1 {main}\n  thrown in /var/www/html/tests/comparison_nested_metrics_20261110.php on line 5\n",
+      "seconds": 0.033
+    },
+    {
+      "file": "tests/integration/comparison_period_history_20261110.php",
+      "status": "PASS",
+      "log": "verification/comparison-periods-2026-11-10/nested-final-logs/1-comparison_period_history_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":42,\"scope\":\"Actual stored post_fix_impact producers,valid andcorrupted-copy period comparisons,immutable history andACL inthree locales\"}\n",
+      "seconds": 0.134
+    },
+    {
+      "file": "tests/comparison_periods_20261110.php",
+      "status": "PASS",
+      "log": "verification/comparison-periods-2026-11-10/nested-final-logs/2-comparison_periods_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":86,\"producer_metrics\":16,\"scope\":\"Compound parent\\/child consistency,overlap,snapshot shape,calendar boundaries,actual producers andHTML\\/PDF reasons\"}\n",
+      "seconds": 0.241
+    },
+    {
+      "file": "tests/comparison_source_context_20261110.php",
+      "status": "PASS",
+      "log": "verification/comparison-periods-2026-11-10/nested-final-logs/3-comparison_source_context_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}\n",
+      "seconds": 0.375
+    },
+    {
+      "file": "tests/comparison_integrity_20261105.php",
+      "status": "PASS",
+      "log": "verification/comparison-periods-2026-11-10/nested-final-logs/4-comparison_integrity_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 14 comparison integrity and independent Unicode assertions\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/dataset_comparison_20261105.php",
+      "status": "PASS",
+      "log": "verification/comparison-periods-2026-11-10/nested-final-logs/5-dataset_comparison_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 177 dataset comparison assertions\n",
+      "seconds": 0.815
+    },
+    {
+      "file": "tests/integration/dataset_comparison_20261105.php",
+      "status": "PASS",
+      "log": "verification/comparison-periods-2026-11-10/nested-final-logs/6-dataset_comparison_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 51 MySQL comparison assertions\n",
+      "seconds": 0.241
+    },
+    {
+      "file": "tests/fix_comparison_details_v214.php",
+      "status": "PASS",
+      "log": "verification/comparison-periods-2026-11-10/nested-final-logs/7-fix_comparison_details_v214.log",
+      "exit_code": 0,
+      "output": "PASS detailed comparison and missing-check integrity\n",
+      "seconds": 0.017
+    }
+  ],
+  "assertions_enabled": true
+}
