@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/fix_comparison_details_v214.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/consumers-final-logs/0-fix_comparison_details_v214.log",
+      "exit_code": 0,
+      "output": "PASS detailed comparison and missing-check integrity\n",
+      "seconds": 0.023
+    },
+    {
+      "file": "tests/comparison_top_level_reasons.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/consumers-final-logs/1-comparison_top_level_reasons.log",
+      "exit_code": 0,
+      "output": "PASS 54 top-level comparison branch/HTML/PDF/immutability checks\n",
+      "seconds": 0.628
+    }
+  ],
+  "assertions_enabled": true
+}

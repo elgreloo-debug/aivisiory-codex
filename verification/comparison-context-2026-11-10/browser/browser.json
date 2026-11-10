@@ -1,0 +1,129 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "read-only comparison HTTP200 en missing_filters",
+      "status": "PASS"
+    },
+    {
+      "name": "context rejected en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized reason en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF reason en",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200 en valid",
+      "status": "PASS"
+    },
+    {
+      "name": "valid comparison unaffected en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200 ru missing_filters",
+      "status": "PASS"
+    },
+    {
+      "name": "context rejected ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized reason ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF reason ru",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200 ru valid",
+      "status": "PASS"
+    },
+    {
+      "name": "valid comparison unaffected ru",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200 uk missing_filters",
+      "status": "PASS"
+    },
+    {
+      "name": "context rejected uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized reason uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF reason uk",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200 uk valid",
+      "status": "PASS"
+    },
+    {
+      "name": "valid comparison unaffected uk",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "profile": "comparison context",
+  "scope": "Read-only saved comparison UI/HTTP/PDF for missing source filters vs valid reports EN/RU/UK,focus,responsive;not all browsers/full accessibility."
+}

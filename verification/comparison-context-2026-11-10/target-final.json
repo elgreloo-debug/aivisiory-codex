@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/comparison_source_context_20261110.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/target-final-logs/0-comparison_source_context_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}\n",
+      "seconds": 0.326
+    }
+  ],
+  "assertions_enabled": true
+}

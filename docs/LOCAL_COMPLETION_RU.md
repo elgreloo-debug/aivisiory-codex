@@ -1,6 +1,6 @@
 # Единый локальный объём и критерии завершения
 
-Актуальный снимок: [summary](../verification/local-completion-matrix-native-events-2026-11-10/summary.json), [1779 критериев JSON](../verification/local-completion-matrix-native-events-2026-11-10/matrix.json), [полный список CSV](../verification/local-completion-matrix-native-events-2026-11-10/criteria.csv). Это декомпозиция требований, а не1779 независимых дефектов или оценка времени: сервисные/факторные и общие критерии пересекаются. Приблизительные проценты из переписки не заменяют эти статусы.
+Актуальный снимок: [summary](../verification/local-completion-matrix-comparison-context-2026-11-10/summary.json), [1779 критериев JSON](../verification/local-completion-matrix-comparison-context-2026-11-10/matrix.json), [полный список CSV](../verification/local-completion-matrix-comparison-context-2026-11-10/criteria.csv). Это декомпозиция требований, а не1779 независимых дефектов или оценка времени: сервисные/факторные и общие критерии пересекаются. Приблизительные проценты из переписки не заменяют эти статусы.
 
 350 критериев =35 сервисов×10 полных локальных gates;1396 =349 факторов×4 группы: смысл, контракт источника, расчёт/контрпримеры, сквозная цепочка. Ещё33 пункта охватывают общие направления плана. Для каждого указаны id, область, проверяемое условие завершения, evidence иследующее действие. Полные gates остаются OPEN при наличии bounded PASS. Реестр r22 используется как исторический baseline:146 bounded/203 unproven,полные0/35 и0/349.
 
@@ -29,3 +29,5 @@ Recovery варианты: daily backup с целями RPO24h/RTO4h либо en
 Дополнение native CLI: cross-cutting COMPLETE_LOCAL допускается только при актуальном hash-bound proof, явном id закрытого критерия иуспешном сохранённом verification report сassertions. Runtime drift возвращает REVIEW_REQUIRED. Это не закрывает service/factor full gates. [Критерий и proof](NATIVE_CLI_2026_11_10_RU.md).
 
 Native schemas: [dual event consistency](NATIVE_EVENT_METRICS_2026_11_10_RU.md) закрыта как ограниченный подпункт; imports:schemas остаётсяOPEN. imports:native-cli повторно подтверждён scoped GA4 regression безповторного большогоGSC прогона.
+
+История: [контексты источника обеих сторон](COMPARISON_CONTEXT_2026_11_10_RU.md) теперь валидируются до сравнения;missingfilters не приравниваются к[];старые отчёты не переписываются. history:identity остаётсяOPEN для полнойматрицы.

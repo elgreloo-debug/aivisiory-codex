@@ -1,20 +1,20 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: native GA4 dual-event consistency
+## Последний проверенный этап: сравнение контекстов источника
 
-База Git `db8b3c2`. Закрыт silent fallback: keyEvents больше не скрывает конфликтующее/невалидное conversions в тойже строке. Оба значения нормализуются существующим AttributedCount;равные учитываются одинраз,разные дают NATIVE_EVENT_METRIC_CONFLICT. Одиночные метрики,GSC,currency scaling иформулы не менялись. Дляdualheader добавлен source_context.event_metric_contract=native-ga4-events-20261110; старыеdualOPEN manifests безэтого контракта не возобновляются молча,старыеотчёты не переписываются.
+База Git `bff7e9d`. Исправлен scalar comparison integrity gap:matching invalid source contexts больше не считаются сопоставимыми. Оба provenance контекста требуютнепустуюUTF-8 propertyбезcontrol chars,validtimezone иarrayfilters;flags sampled=false/complete=true проверяются с обеих сторон. Missing/invalid/incomplete различаются;новый INVALID_SOURCE_CONTEXT локализован EN/RU/UK/UA идоходитдоUI/PDF. Автоматическогоfilters=[] нет;старыеunknown-context отчёты блокируются до известного контекста.
 
-[Контракт](NATIVE_EVENT_METRICS_2026_11_10_RU.md), [receipt](../verification/native-event-metrics-2026-11-10/receipt.json), [runner](../verification/native-event-metrics-2026-11-10/runner.json), [CLI/atomicity](../verification/native-event-metrics-2026-11-10/cli-final.json), [browser](../verification/native-event-metrics-2026-11-10/browser/browser.json).
+[Контракт](COMPARISON_CONTEXT_2026_11_10_RU.md), [receipt](../verification/comparison-context-2026-11-10/receipt.json), [runner](../verification/comparison-context-2026-11-10/runner.json), [browser](../verification/comparison-context-2026-11-10/browser/browser.json).
 
--10 независимых fixtures,78 single/batch/header-order/locale assertions PASS;17 actual MySQL/Store/CLI checks PASS: conflict rollback безизменения row/byte/sequence,prior-chunk replay,correction,exact events/signed KWD,Store no-save иsingle/dual CLI compatibility.
--33 Chromium checks PASS: реальный Workbench API422+localizedfocus,исправленныйupload,LargeDataset localizederror/emptyOPEN/explicitdiscard/corrected totals EN/RU/UK. Ошибка не содержитrawinput; runtime/API/JS сообщения согласованы.
--Прежние native persistence41 иnative reader30 PASS; native/csv suites PASS. Planner12tests PASS. Новый scoped criterion-proof сохраняет imports:native-cli COMPLETE_LOCAL послеGA4 изменения;старый17.95MB GSC profile переиспользован,т.к.fileparser/CLI/GSC ветвь не менялись. Большойпрогон,1M/PDF/общаярегрессия не повторялись.
+**193 новых assertions PASS**,177dataset/51MySQL/14integrity ипрежниеcurrency/period/reason suites PASS;client translator8 иplanner12tests PASS. Chromium30PASS:реальносохранённыеmissing-filters vsvalidreports,read-onlyHTTP/UI/PDF EN/RU/UK,focus,390/1280px. PDF текста/newreason проверены адресно;human PDF/UA/Firefox/Safari не заявлены. Новыеcomparison versions report-comparison-20261110-context иdataset-comparison-20261110-context. Исходныеотчёты неизменны,новыхjobs/списанийнет.
 
-Матрица остаётся1779критериев/1765OPEN/1COMPLETE_LOCAL/4decisions/3manual/1realdata/5external. Группа imports:schemas остаётсяOPEN,этотfix еёне закрывает: [текущийснимок](../verification/local-completion-matrix-native-events-2026-11-10/summary.json). Retention/runtime policies,реальныеAPI/live не включались. Собственные fixture files/DB/sessions/server очищены.
+Legacyfixturesдляпозитивныхcurrency/sample-scope ветвей уточненыexplicitfilters=[];missing-contextnegativecase сохранён. Dataset invalidcontext теперьотвергается раньше:REPORT_CONTEXT_NOT_COMPARABLE+точный aggregate reason вместоgeneric saved-dataset error. Незатронутые большиеимпорты/PDF всех35/общаярегрессия не повторялись. Собственные DB/session/server fixturesочищены. Runtime policies/внешниеинтеграции не включались.
+
+[Текущий checklist](../verification/local-completion-matrix-comparison-context-2026-11-10/summary.json):1779criteria/1765OPEN/1COMPLETE_LOCAL/4decisions/3manual/1realdata/5external. history:identity остаётсяOPEN до полнойматрицыметодик/валют/timezones/старыхданных;этотfix закрываеттолькоsourcecontextподпункт.
 
 ## Предыдущий этап
 
-[NativeCLI](NATIVE_CLI_2026_11_10_RU.md):17.95MB/7000rows/140chunks,PHP32M peak6MiB,100targetedassertions и12planner tests. [Baseline/guard](../verification/local-completion-baseline-2026-11-10/receipt.json):единыйчек-лист,DRAFT decisions,D18guard38+chain273+browser63. Историческиеproofs не переписываются.
+[NativeGA4](NATIVE_EVENT_METRICS_2026_11_10_RU.md):78 fixtures/17Store-CLI/33Chromiumchecks;dualmetricconflictsотклоняются,noevents sum,falseconverted sessionsневыводятся. [NativeCLI](NATIVE_CLI_2026_11_10_RU.md):17.95MB/7000rows,PHP32Mpeak6MiB;критерийсохранёнчерезscopedGA4revalidation.
 
 ## Сохранённые показатели
 

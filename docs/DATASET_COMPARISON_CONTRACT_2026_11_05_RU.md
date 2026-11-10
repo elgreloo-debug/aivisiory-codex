@@ -35,3 +35,5 @@ PDF формируется существующим tagged Unicode renderer. Э�
 ## Остаток
 
 Большие batch-наборы, где сохранены только итоги/preview, сознательно не сравниваются как полные строки. Расширение на миллионные данные требует отдельного хранилища/индексов/ресурсной приёмки. Не завершены сравнение остальных сервисов, все исторические версии, все варианты фильтров источника, Firefox/Safari и человеческая приёмка PDF/screen-reader. Нет миграции БД, автоматического запуска scheduler, Google OAuth или production.
+
+Дополнение10ноября: [ReportComparison теперь проверяет source context обеих сторон](COMPARISON_CONTEXT_2026_11_10_RU.md). Совпадающие пустые property,невалидные timezone илиотсутствующиеfilters отклоняются до rowvalidation сINVALID_SOURCE_CONTEXT. Этислучаи теперьимеют root REPORT_CONTEXT_NOT_COMPARABLE;повреждения самихrows/aggregate по-прежнему INCOMPLETE_OR_INVALID_SAVED_DATASET. Comparator versions обновлены;исторические отчёты не изменяются.

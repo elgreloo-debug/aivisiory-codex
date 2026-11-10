@@ -6,7 +6,7 @@ require_once __DIR__.'/Analytics.php';
 
 /** Read-only comparison of complete, bounded saved datasets. Missing rows never mean zero. */
 final class DatasetComparison {
- public const VERSION='dataset-comparison-20261105';
+ public const VERSION='dataset-comparison-20261110-context';
  public const PAGE_SIZE=25;
  public const DIMENSIONS=['gsc'=>['query','url','device','country'],'gsc_queries'=>['query','url','device','country'],'ga4'=>['url','channel']];
  public static function compare(array $before,array $after,array $dimensions,array $filters=[],int $page=1):array {

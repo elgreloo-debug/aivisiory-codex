@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/comparison_source_context_20261110.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/runner-logs/0-comparison_source_context_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}\n",
+      "seconds": 0.407
+    },
+    {
+      "file": "tests/report_comparison_v514.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/runner-logs/1-report_comparison_v514.log",
+      "exit_code": 0,
+      "output": "PASS currency/project/period/provenance comparison boundaries\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/import_comparison_v515.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/runner-logs/2-import_comparison_v515.log",
+      "exit_code": 0,
+      "output": "PASS sample scope, unknown period, methods, invalid calendar date, stable comparison\n",
+      "seconds": 0.043
+    },
+    {
+      "file": "tests/comparison_integrity_20261105.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/runner-logs/3-comparison_integrity_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 14 comparison integrity and independent Unicode assertions\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/report_comparison_reason_text_v522.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/runner-logs/4-report_comparison_reason_text_v522.log",
+      "exit_code": 0,
+      "output": "PASS localized comparison reasons\n",
+      "seconds": 0.079
+    },
+    {
+      "file": "tests/dataset_comparison_20261105.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/runner-logs/5-dataset_comparison_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 177 dataset comparison assertions\n",
+      "seconds": 0.792
+    },
+    {
+      "file": "tests/integration/dataset_comparison_20261105.php",
+      "status": "PASS",
+      "log": "verification/comparison-context-2026-11-10/runner-logs/6-dataset_comparison_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 51 MySQL comparison assertions\n",
+      "seconds": 0.339
+    }
+  ],
+  "assertions_enabled": true
+}

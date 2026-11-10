@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "new_assertions": 193,
+  "dataset_regression": 177,
+  "MySQL_regression": 51,
+  "integrity_regression": 14,
+  "client_reason_assertions": 8,
+  "planner_tests": 12,
+  "browser_checks": 30,
+  "other_regressions": [
+    "report_comparison_v514",
+    "import_comparison_v515",
+    "report_comparison_reason_text_v522",
+    "fix_comparison_details_v214",
+    "comparison_top_level_reasons"
+  ],
+  "syntax": "PHP6/JS1/Python1 PASS",
+  "versions": [
+    "report-comparison-20261110-context",
+    "dataset-comparison-20261110-context"
+  ],
+  "scope": "Both source contexts checked before scalar/breakdown changes;missing filters never default to[];legacy reports remain immutable",
+  "not_claimed": [
+    "Full history matrix",
+    "All services/factors acceptance",
+    "Human PDF/UA/screen reader",
+    "Firefox/Safari",
+    "Provider authenticity"
+  ],
+  "cleanup": "Own DB/session/server fixtures removed;historical receipts preserved"
+}
