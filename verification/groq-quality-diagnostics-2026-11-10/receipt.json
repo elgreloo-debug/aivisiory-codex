@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "Offline targeted case selection and safe reason diagnostics; previous live failure retained",
+  "base_commit": "1f9efd4",
+  "php_assertions": 490,
+  "chain_assertions": 60,
+  "python_cases": 26,
+  "live_calls_this_stage": 0,
+  "oracle_relaxed": false,
+  "hashes": {
+    ".github/workflows/groq-manual-quality.yml": "e0e9c3b589c0690aabdbb6426827840961c0634a7318648b6672a1b48c0831e1",
+    "docs/CODEX_PROGRESS.md": "eccab80062574fbdbae30bbc39fbcdaf16161ae9a5c629715f0953174e03741d",
+    "docs/GROQ_CLOSURE_RU.md": "60d786d14a80b012394722103d551f8ee6b6bc601c4351d2f2a563e7bd24fac8",
+    "scripts/groq_quality_bridge_20261110.php": "8766c80dc0ffa9138efc25faeb408636983fcf375dfa0d0d8f570b2a419eb325",
+    "scripts/groq_quality_suite_20261110.py": "6242c1ec061a255d127faebcfcc6ede407945931fe286095a69ed2e1c7f96a0a",
+    "tests/groq_quality_chain_20261110.py": "d5f8d653d12aa48645e3f8acfcaf4c74c0868923aa21e8e6e16fcfed83c20321",
+    "tests/groq_quality_probe_20261110.php": "2cbbad6896b7a5762f9fb3830a197f4e278cd0f0aacbfaae5c42658d2452b128",
+    "tests/test_groq_quality_suite_20261110.py": "408c63d20530bd8e905e2d5f668a7493c5b2781c8ef98888d3451bec9480adbb",
+    "verification/groq-quality-diagnostics-2026-11-10/chain.json": "e92f32c6fd4cb9de2b23255e143730d919407c772497000a71ca836953d27844",
+    "verification/groq-quality-diagnostics-2026-11-10/php.json": "44681d5f6fa98d920a0e8e2d2a8572d4be94469b39656b982ddee139db937ff1",
+    "verification/groq-quality-diagnostics-2026-11-10/python-final.log": "d9d734ee1c2de67b748aeef1c4126433aa438ad8375ca953916f12b1df11414d",
+    "verification/groq-quality-diagnostics-2026-11-10/python.log": "00764a5197872dfedc9f927b9f821e5d43fb288ad21597ed0e36a69d79e3888a",
+    "verification/groq-quality-diagnostics-2026-11-10/reason-types.log": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+    "verification/groq-quality-run-42833892652/receipt.json": "dd6e86f43592b0312d9bd72d9424d8cc8eaa51b408146c9e5c5ec9391e8b38b8",
+    "verification/groq-quality-run-42833892652/report.json": "695cb43c9e4be27d278f125f0c92560b0e45636a9a3751153ef104614ec25af3"
+  }
+}
