@@ -1,0 +1,252 @@
+{
+  "url": "https://example.org/article",
+  "source_contract": "Explicit static supplied modification declarations only; no publication-only inference or freshness verification.",
+  "cases": [
+    {
+      "name": "missing",
+      "head": "",
+      "body": "",
+      "status": "NOT_MEASURED",
+      "expected": {
+        "declarations": 0,
+        "valid_declarations": 0,
+        "invalid_declarations": 0,
+        "unique_normalized_values": []
+      }
+    },
+    {
+      "name": "published_is_not_modified",
+      "head": "<meta property=\"article:published_time\" content=\"2026-10-01\">",
+      "body": "<time datetime=\"2026-10-01\">Event</time>",
+      "status": "NOT_MEASURED",
+      "expected": {
+        "declarations": 0
+      }
+    },
+    {
+      "name": "date_only",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01\">",
+      "body": "",
+      "status": "OBSERVED",
+      "expected": {
+        "declarations": 1,
+        "valid_declarations": 1,
+        "invalid_declarations": 0,
+        "unique_normalized_values": [
+          "2026-10-01"
+        ]
+      }
+    },
+    {
+      "name": "leap_date",
+      "head": "<meta property=\"article:modified_time\" content=\"2024-02-29\">",
+      "body": "",
+      "status": "OBSERVED",
+      "expected": {
+        "unique_normalized_values": [
+          "2024-02-29"
+        ]
+      }
+    },
+    {
+      "name": "bad_leap",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-02-29\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "valid_declarations": 0,
+        "invalid_declarations": 1
+      }
+    },
+    {
+      "name": "same_instant_different_offset",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01T12:00:00Z\"><meta property=\"og:updated_time\" content=\"2026-10-01T14:00:00+02:00\">",
+      "body": "",
+      "status": "OBSERVED",
+      "expected": {
+        "valid_declarations": 2,
+        "unique_normalized_values": [
+          "2026-10-01T12:00:00.000000Z"
+        ],
+        "conflicting_values": false
+      }
+    },
+    {
+      "name": "same_fraction",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01T12:00:00.1Z\"><meta property=\"article:modified_time\" content=\"2026-10-01T12:00:00.100000Z\">",
+      "body": "",
+      "status": "OBSERVED",
+      "expected": {
+        "unique_normalized_values": [
+          "2026-10-01T12:00:00.100000Z"
+        ],
+        "conflicting_values": false
+      }
+    },
+    {
+      "name": "conflicting",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01\"><meta property=\"article:modified_time\" content=\"2026-10-02\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "conflicting_values": true,
+        "unique_normalized_values": [
+          "2026-10-01",
+          "2026-10-02"
+        ]
+      }
+    },
+    {
+      "name": "mixed_precision",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01\"><meta property=\"article:modified_time\" content=\"2026-10-01T00:00:00Z\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "mixed_precision": true,
+        "conflicting_values": false
+      }
+    },
+    {
+      "name": "time_itemprop_tokens",
+      "head": "",
+      "body": "<time itemprop=\"other dateModified\" datetime=\"2026-10-01\">Updated</time>",
+      "status": "OBSERVED",
+      "expected": {
+        "declarations": 1,
+        "unique_normalized_values": [
+          "2026-10-01"
+        ]
+      }
+    },
+    {
+      "name": "inert_time_ignored",
+      "head": "",
+      "body": "<template><time itemprop=\"dateModified\" datetime=\"2026-10-01\"></time></template>",
+      "status": "NOT_MEASURED",
+      "expected": {
+        "declarations": 0
+      }
+    },
+    {
+      "name": "future_not_freshness",
+      "head": "<meta property=\"article:modified_time\" content=\"2099-01-01\">",
+      "body": "",
+      "status": "OBSERVED",
+      "expected": {
+        "freshness_measured": false,
+        "actual_update_verified": false
+      }
+    },
+    {
+      "name": "duplicate_consistent",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01\"><meta property=\"article:modified_time\" content=\"2026-10-01\">",
+      "body": "",
+      "status": "OBSERVED",
+      "expected": {
+        "declarations": 2,
+        "unique_normalized_values": [
+          "2026-10-01"
+        ],
+        "conflicting_values": false
+      }
+    },
+    {
+      "name": "empty",
+      "head": "<meta property=\"article:modified_time\" content=\"\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1
+      }
+    },
+    {
+      "name": "head_only_meta",
+      "head": "",
+      "body": "<meta property=\"article:modified_time\" content=\"2026-10-01\">",
+      "status": "NOT_MEASURED",
+      "expected": {
+        "declarations": 0
+      }
+    },
+    {
+      "name": "bad_month",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-13-01\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1,
+        "valid_declarations": 0
+      }
+    },
+    {
+      "name": "zero_year",
+      "head": "<meta property=\"article:modified_time\" content=\"0000-01-01\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1,
+        "valid_declarations": 0
+      }
+    },
+    {
+      "name": "local_time_no_zone",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01T12:00:00\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1,
+        "valid_declarations": 0
+      }
+    },
+    {
+      "name": "unknown_offset",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01T12:00:00-00:00\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1,
+        "valid_declarations": 0
+      }
+    },
+    {
+      "name": "bad_offset",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01T12:00:00+14:01\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1,
+        "valid_declarations": 0
+      }
+    },
+    {
+      "name": "leap_second",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01T12:00:60Z\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1,
+        "valid_declarations": 0
+      }
+    },
+    {
+      "name": "hour24",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-10-01T24:00:00Z\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1,
+        "valid_declarations": 0
+      }
+    },
+    {
+      "name": "ambiguous_date",
+      "head": "<meta property=\"article:modified_time\" content=\"10/11/2026\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {
+        "invalid_declarations": 1,
+        "valid_declarations": 0
+      }
+    }
+  ]
+}

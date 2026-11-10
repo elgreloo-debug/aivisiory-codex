@@ -16,9 +16,14 @@ final class FactorPresentation {
   static $schema=null;$schema??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/schema_factor_display_20261104.json'),true,512,JSON_THROW_ON_ERROR);
   static $html=null;$html??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/html_factor_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
   static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);$graphLimits=[];foreach($graph as $id=>$locales)$graphLimits[$id]=$locales[$lang];
-  return ['site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+  static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);
+  return ['html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
+  if(($check['code']??null)==='D18'&&($check['source']??null)==='HTML_ONLY'&&($check['evidence']['measurement_version']??null)==='modified-dates-20261110'&&in_array($check['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
+   static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);$locale=$lang==='ua'?'uk':(in_array($lang,['en','ru','uk'],true)?$lang:'en');$check['limitation']=$dates[$locale]['limitation'];$check['recommendation']=$dates[$locale][$check['status']];$check['display_status']=self::dictionary($locale)['states'][$check['status']];return $check;
+  }
+
   if(in_array($check['code']??null,['A21','E08'],true)&&($check['source']??null)==='USER_IMPORTED_DATA'&&($check['evidence']['measurement_version']??null)==='link-response-factors-20261109'&&in_array($check['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
    static $links=null;$links??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/link_response_factor_display_20261109.json'),true,32,JSON_THROW_ON_ERROR);$locale=$lang==='ua'?'uk':(in_array($lang,['en','ru','uk'],true)?$lang:'en');$check['limitation']=$links[$locale]['limitation'];$check['recommendation']=$links[$locale][$check['status']];$check['display_status']=self::dictionary($locale)['states'][$check['status']];return $check;
   }

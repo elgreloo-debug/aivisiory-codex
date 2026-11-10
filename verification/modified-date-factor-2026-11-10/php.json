@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/modified_date_factor_20261110.php",
+      "status": "FAIL",
+      "log": "verification/modified-date-factor-2026-11-10/php-logs/0-modified_date_factor_20261110.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: repeat deterministic in /var/www/html/tests/modified_date_factor_20261110.php:8\nStack trace:\n#0 /var/www/html/tests/modified_date_factor_20261110.php(29): md()\n#1 {main}\n  thrown in /var/www/html/tests/modified_date_factor_20261110.php on line 8\n",
+      "seconds": 0.509
+    },
+    {
+      "file": "tests/declaration_factor_oracles_20261106.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/php-logs/1-declaration_factor_oracles_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":149,\"cases\":18,\"scope\":\"Independent supplied-HTML declaration expectations and counterexamples; no live or indexing claims.\"}\n",
+      "seconds": 0.083
+    },
+    {
+      "file": "tests/declaration_factor_chain_20261106.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/php-logs/2-declaration_factor_chain_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":164,\"pdf\":9}\n",
+      "seconds": 1.455
+    },
+    {
+      "file": "tests/integration/declaration_factor_persistence_20261106.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/php-logs/3-declaration_factor_persistence_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":24,\"scope\":\"Real disposable MySQL persistence, replay, owner\\/project isolation, repaired reanalysis and immutable history in three locales.\"}\n",
+      "seconds": 0.575
+    }
+  ],
+  "assertions_enabled": true
+}

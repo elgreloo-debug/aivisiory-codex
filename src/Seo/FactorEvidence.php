@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
-require_once __DIR__.'/DeclarationFactorEvidence.php';require_once __DIR__.'/MarkupFactorEvidence.php';
+require_once __DIR__.'/ModifiedDateEvidence.php';require_once __DIR__.'/DeclarationFactorEvidence.php';require_once __DIR__.'/MarkupFactorEvidence.php';
 /** Typed page-local evidence for the bounded HTML-observable subset of canonical factors.
  * No Google ranking, uniqueness, page speed or live target claims.
  */
 final class FactorEvidence {
- public const VERSION='factor-evidence-20261106-declarations';
- public const WORKBENCH_PAGE_FACTORS=['A22','B19','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','I06','I07','N10'];
+ public const VERSION='factor-evidence-20261110-dates';
+ public const WORKBENCH_PAGE_FACTORS=['D18','A22','B19','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','I06','I07','N10'];
  public static function fromSignals(array $signals):array {
   if(($signals['source']??null)!=='HTML_ONLY')throw new \InvalidArgumentException('HTML_EVIDENCE_REQUIRED');
   $on=self::obj($signals,'on_page');$head=self::obj($signals,'headings');
@@ -230,6 +230,7 @@ final class FactorEvidence {
    $items[$id]=$observation;
   }
   foreach(DeclarationFactorEvidence::fromSignals($signals) as $id=>$observation){if(isset($items[$id]))throw new \DomainException('DUPLICATE_HTML_FACTOR_EVIDENCE');$items[$id]=$observation;}
+  $items['D18']=ModifiedDateEvidence::fromSignals($signals);
   return ['version'=>self::VERSION,'source'=>'HTML_ONLY','coverage'=>['evidenced'=>count($items),'canonical_total'=>349,'certified'=>0],'factors'=>$items];
  }
  private static function safeHttpHref(string $href):bool {

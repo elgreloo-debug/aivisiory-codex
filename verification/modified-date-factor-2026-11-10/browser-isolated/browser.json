@@ -1,0 +1,286 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "actual HTTP save en conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation en conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation en conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status en conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable en conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en conflicting 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en conflicting 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP save en date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation en date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation en date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status en date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable en date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en date_only 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en date_only 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP save en missing",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation en missing",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation en missing",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status en missing",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable en missing",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en missing 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en missing 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP save ru conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation ru conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation ru conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status ru conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable ru conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru conflicting 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru conflicting 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP save ru date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation ru date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation ru date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status ru date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable ru date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru date_only 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru date_only 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP save ru missing",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation ru missing",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation ru missing",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status ru missing",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable ru missing",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru missing 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru missing 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP save uk conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation uk conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation uk conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status uk conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable uk conflicting",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk conflicting 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk conflicting 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP save uk date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation uk date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation uk date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status uk date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable uk date_only",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk date_only 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk date_only 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "actual HTTP save uk missing",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic limitation uk missing",
+      "status": "PASS"
+    },
+    {
+      "name": "dynamic recommendation uk missing",
+      "status": "PASS"
+    },
+    {
+      "name": "saved factor status uk missing",
+      "status": "PASS"
+    },
+    {
+      "name": "SSR stable uk missing",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk missing 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk missing 1280",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "en": {
+      "states": [
+        "NEEDS_REVIEW",
+        "OBSERVED",
+        "NOT_MEASURED"
+      ],
+      "own_reports": 3
+    },
+    "ru": {
+      "states": [
+        "NEEDS_REVIEW",
+        "OBSERVED",
+        "NOT_MEASURED"
+      ],
+      "own_reports": 3
+    },
+    "uk": {
+      "states": [
+        "NEEDS_REVIEW",
+        "OBSERVED",
+        "NOT_MEASURED"
+      ],
+      "own_reports": 3
+    }
+  },
+  "cleanup_errors": [],
+  "profile": "D18 targeted",
+  "scope": "D18 actual saved HTML form, dynamic localization, persisted SSR reload and responsive EN/RU/UK; not freshness or full accessibility acceptance."
+}

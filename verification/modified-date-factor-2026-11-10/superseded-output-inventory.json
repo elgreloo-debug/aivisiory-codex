@@ -1,0 +1,150 @@
+{
+  "items": [
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final/conflicting-en.pdf",
+      "bytes": 588511,
+      "sha256": "80e6de1da7e7e83c729631598de3d0c222b37d5622d8b5f2672c162822e6b021",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final/date_only-en.pdf",
+      "bytes": 588116,
+      "sha256": "01037ef74e468a3b2fb5ce8284a6677c78a971c8937ede2deb834280cde07475",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final/date_only-en.html",
+      "bytes": 175178,
+      "sha256": "080578fa1e63103fd85d1bfb04c1386a5e4eedbd6e5ea5a770212ceb5f812455",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final/conflicting-en.html",
+      "bytes": 175610,
+      "sha256": "46d318f59b05ec5b487621230753498615cbf4ca5c535ef137f24d4eb604d9c9",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final/missing-en.pdf",
+      "bytes": 588252,
+      "sha256": "8454a9670229d3bbae9fb8d9326abfeea2e061eff4388fced6ff3084b8abb6ce",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final/missing-en.html",
+      "bytes": 175111,
+      "sha256": "45337c65a6639434365253824f94342c2dc55521721c978acd788f27f4950e8f",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/missing-uk.html",
+      "bytes": 188340,
+      "sha256": "949a3a282e75dabaabf6d96874cb8a0591cac92a15d855a38bc667adf3e1f7e2",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/missing-ru.html",
+      "bytes": 190358,
+      "sha256": "eb9a15fd0afefa61cca7b571e571e1bc0c1c0417faf77ffdea07065462ba783b",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/conflicting-en.pdf",
+      "bytes": 588511,
+      "sha256": "8a557f85057e8a8b44afa21feef98dddf67125c837d86c3d4e23f7cc7018e126",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/date_only-en.pdf",
+      "bytes": 588116,
+      "sha256": "c47b3085e3f4d1359b086a3c5592c7715c2841e75d948dc4331214bae66a5b3a",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/date_only-ru.html",
+      "bytes": 190401,
+      "sha256": "56521290132c9ce9561ffbf957d8f6207f349a95d9e13fd8eacfe8aeb5d1e6ff",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/date_only-en.html",
+      "bytes": 175178,
+      "sha256": "c646895767065119aa29e0dcf7e56954373558f5fc2b9e41993c0c2a63d3090d",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/conflicting-ru.pdf",
+      "bytes": 600457,
+      "sha256": "4796aa11ee7a2577054c6aa8169cdc785f6ac35b64390432d6d11ca5af1b2f79",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/date_only-ru.pdf",
+      "bytes": 600134,
+      "sha256": "9547144fb12b641b65fa4fc6225cc8303ac867a58a21f1823ce0e6282e00ea69",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/conflicting-uk.html",
+      "bytes": 188829,
+      "sha256": "afec21733d8a8fdc1bee84d4d15dc338a62ca9c7f5ede4c92ec3fba52c16bd6d",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/conflicting-en.html",
+      "bytes": 175610,
+      "sha256": "a4365aea81268b0644772ea3821f50fe452133197d3f41d2f64988346d86c809",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/missing-ru.pdf",
+      "bytes": 600250,
+      "sha256": "2935b52e33d6bb9f599f59aaffc325a12eaadbf2ee687827584685279456844b",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/missing-en.pdf",
+      "bytes": 588252,
+      "sha256": "4c693357dab81e3deb26c2800636718f8a7a17b0b9efe9b1e6e0c44c67aa3014",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/missing-uk.pdf",
+      "bytes": 592800,
+      "sha256": "a3f0da25cbb8983f14b7c4c96c6d4ac47284ce9328ecb1a3cf0fe47efb0f7cb6",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/date_only-uk.pdf",
+      "bytes": 592647,
+      "sha256": "d04f85471ecbc8e8b09b8fc789ea9ab78063c0572d034f276ece51aad06988b7",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/conflicting-ru.html",
+      "bytes": 190811,
+      "sha256": "d544f88ecbe4c252e4dc09376bb82499b2310e3b93e1cbaf58cbe4779dfd6c22",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/date_only-uk.html",
+      "bytes": 188403,
+      "sha256": "b1a16daede1f7c9e2ae27119bc5a1dafecf0932b72268f9feefbdf8ff0a1dc97",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/conflicting-uk.pdf",
+      "bytes": 593002,
+      "sha256": "a515bf40c5b51ce186679c8b1e0348e480669141b402d1e360081c9c542cac2c",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    },
+    {
+      "path": "verification/modified-date-factor-2026-11-10/chain-final-2/missing-en.html",
+      "bytes": 175111,
+      "sha256": "efa86a4c1c58eaad7ed6f9258889a1ff6aef411de623529c5570bb0e6fd81174",
+      "reason": "Own unsealed superseded diagnostic output; final chain-isolated artifacts retained"
+    }
+  ],
+  "bytes_freed": 9297988,
+  "preserved": "All runner logs/failure diagnostics/chain summaries, final chain-isolated PDFs/HTML, existing historical receipts unchanged"
+}

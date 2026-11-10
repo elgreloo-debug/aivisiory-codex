@@ -1,0 +1,20 @@
+{
+  "en": {
+    "limitation": "Only explicit modification dates declared in supplied HTML. Dates may be false or future-dated; actual changes, content freshness and accuracy are unverified.",
+    "OBSERVED": "Compare the declared update date with the real editorial change history. A valid date alone does not establish fresh or accurate content.",
+    "NEEDS_REVIEW": "Review invalid dates, conflicting timestamps or mixed date precision. Confirm the editorial history before correcting declarations, then reanalyze.",
+    "NOT_MEASURED": "Supply applicable modification-date declarations if they exist. Publication dates and unrelated time elements do not establish an update; absence alone is not an error."
+  },
+  "ru": {
+    "limitation": "Только явно заявленные даты изменения в переданном HTML. Даты могут быть ложными или будущими; реальные изменения, свежесть и точность содержания не проверены.",
+    "OBSERVED": "Сопоставьте заявленную дату обновления с реальной историей редакционных изменений. Корректная дата сама по себе не доказывает свежесть или точность содержания.",
+    "NEEDS_REVIEW": "Проверьте некорректные даты, противоречивые моменты времени и разную точность дат. Перед исправлением подтвердите историю изменений и повторите анализ.",
+    "NOT_MEASURED": "Предоставьте применимые декларации даты изменения, если они существуют. Дата публикации и посторонние элементы time не доказывают обновление; отсутствие само по себе не ошибка."
+  },
+  "uk": {
+    "limitation": "Лише явно заявлені дати зміни в наданому HTML. Дати можуть бути хибними або майбутніми; реальні зміни, свіжість і точність вмісту не перевірено.",
+    "OBSERVED": "Зіставте заявлену дату оновлення з реальною історією редакційних змін. Коректна дата сама по собі не доводить свіжість або точність вмісту.",
+    "NEEDS_REVIEW": "Перевірте некоректні дати, суперечливі моменти часу та різну точність дат. Перед виправленням підтвердьте історію змін і повторіть аналіз.",
+    "NOT_MEASURED": "Надайте застосовні декларації дати зміни, якщо вони існують. Дата публікації та сторонні елементи time не доводять оновлення; відсутність сама по собі не помилка."
+  }
+}

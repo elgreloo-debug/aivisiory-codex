@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: localized PDF limitation in /var/www/html/tests/modified_date_factor_20261110.php:8
+Stack trace:
+#0 /var/www/html/tests/modified_date_factor_20261110.php(29): md()
+#1 {main}
+  thrown in /var/www/html/tests/modified_date_factor_20261110.php on line 8

@@ -1,0 +1,62 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/modified_date_factor_20261110.php",
+      "status": "FAIL",
+      "log": "verification/modified-date-factor-2026-11-10/expanded-logs/0-modified_date_factor_20261110.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: localized PDF limitation in /var/www/html/tests/modified_date_factor_20261110.php:8\nStack trace:\n#0 /var/www/html/tests/modified_date_factor_20261110.php(29): md()\n#1 {main}\n  thrown in /var/www/html/tests/modified_date_factor_20261110.php on line 8\n",
+      "seconds": 0.6
+    },
+    {
+      "file": "tests/html_factor_oracles_20261105.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/expanded-logs/1-html_factor_oracles_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":143,\"failures\":[],\"factor_ids\":[\"A22\",\"B19\",\"D06\",\"G09\",\"G14\",\"G15\",\"G16\",\"G18\",\"D07\",\"H10\",\"D08\",\"D09\",\"E03\",\"E04\",\"E17\",\"H02\",\"H05\",\"H18\",\"I06\",\"I07\",\"N10\"],\"scope\":\"Supplied static HTML declarations only. No business\\/legal validity, rendered usability, identity, factual freshness, search eligibility or ranking claims.\",\"fully_accepted\":false}\n",
+      "seconds": 0.06
+    },
+    {
+      "file": "tests/html_factor_chain_20261105.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/expanded-logs/2-html_factor_chain_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 1291 HTML chain assertions\n",
+      "seconds": 1.108
+    },
+    {
+      "file": "tests/integration/html_factor_persistence_20261105.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/expanded-logs/3-html_factor_persistence_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 93 MySQL assertions across4 HTML cases\n",
+      "seconds": 1.073
+    },
+    {
+      "file": "tests/test_canonical_factor_semantics_v373.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/expanded-logs/4-test_canonical_factor_semantics_v373.log",
+      "exit_code": 0,
+      "output": "PASS canonical factor semantics v373\n",
+      "seconds": 0.034
+    },
+    {
+      "file": "tests/test_canonical_factor_catalog_v313.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/expanded-logs/5-test_canonical_factor_catalog_v313.log",
+      "exit_code": 0,
+      "output": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks\n",
+      "seconds": 0.026
+    }
+  ],
+  "assertions_enabled": true
+}

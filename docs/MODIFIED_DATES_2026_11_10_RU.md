@@ -1,0 +1,13 @@
+# D18 — ограниченная проверка заявленных дат изменения
+
+Область: supplied static HTML в page_seo; D18 не считается полностью принятым. B11/content freshness, достоверность даты, фактическое обновление текста, ранжирование и реальные источники этим не доказываются. Часы системы и внешняя сеть не используются.
+
+Источник: head meta с property/name/itemprop article:modified_time, og:updated_time, dateModified, dcterms.modified или lastmod; time[datetime] с токеном itemprop=dateModified вне template/noscript/svg. Даты публикации, произвольные time и meta в body исключены. Максимум100 деклараций,64 bytes на значение; превышение отклоняется. Анализ включён явно для page_seo, новые лимиты не применяются к metadata/content и прочим прежним callers.
+
+Алгоритм: поддержаны валидные календарные YYYY-MM-DD (годы0001–9999) и timestamp с T, секундами, дробью1–6 знаков и известным Z/±HH:MM offset до14:00. Нет автоматической правки невозможных дат, ambiguous local formats, локального времени без offset, leap second,24:00 и unknown offset -00:00. Timestamps приводятся к UTC с шестью знаками микросекунд. Эквивалентные instants считаются одним значением. Date-only не приравнивается к midnight UTC: смешанная точность требует проверки. Разные значения одной точности — конфликт. Дубликат одного значения не объявляется дефектом.
+
+Статусы: отсутствуют применимые декларации → NOT_MEASURED; invalid/conflict/mixed precision → NEEDS_REVIEW с привязанным trigger; согласованные валидные декларации → OBSERVED. Любая будущая дата остаётся лишь заявлением, не измеренной свежестью. Recommendations/limitations локализованы EN/RU/UK с alias ua. Новая page_seo методика page-seo-20261110-modified-dates; сравнение со старой declaration-factors-20261106 отклоняется. Сохранённые отчёты не мигрируются и не переписываются.
+
+[Доказательства](../verification/modified-date-factor-2026-11-10/receipt.json): 23 независимых authored fixtures;273 новых oracle/Store/HTML/PDF checks;63 Chromium checks реального сохранения, динамического UI и SSR reload вEN/RU/UK,390/1280px. Старые21 HTML-факторы и A31/A35 проверены адресно; прежний hardcoded21 в chain test расширен до21+D18. PDF: Unicode/content checks для9 образцов,9 финальных PDF сохранены. Визуальная приёмка, reading order и human PDF/UA не заявляются.
+
+Диагностика: сравнение associative arrays из MySQL JSON потребовало canonical key order при сохранении типов; PDF text oracle удаляет только известные page-footer/header tokens перед проверкой целого текста, потому что абзац может пересекать страницу. Эти изменения теста не меняют runtime. Собственные superseded unsealed PDF/HTML диагностических запусков удалены после фиксации их hashes; все логи, финальные proofs и исторические receipts сохранены.

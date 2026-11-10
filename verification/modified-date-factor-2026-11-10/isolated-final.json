@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/modified_date_factor_20261110.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/isolated-final-logs/0-modified_date_factor_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":273,\"independent_cases\":23}\n",
+      "seconds": 1.86
+    },
+    {
+      "file": "tests/html_factor_oracles_20261105.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/isolated-final-logs/1-html_factor_oracles_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":143,\"failures\":[],\"factor_ids\":[\"A22\",\"B19\",\"D06\",\"G09\",\"G14\",\"G15\",\"G16\",\"G18\",\"D07\",\"H10\",\"D08\",\"D09\",\"E03\",\"E04\",\"E17\",\"H02\",\"H05\",\"H18\",\"I06\",\"I07\",\"N10\"],\"scope\":\"Supplied static HTML declarations only. No business\\/legal validity, rendered usability, identity, factual freshness, search eligibility or ranking claims.\",\"fully_accepted\":false}\n",
+      "seconds": 0.071
+    },
+    {
+      "file": "tests/html_factor_chain_20261105.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/isolated-final-logs/2-html_factor_chain_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 1291 HTML chain assertions\n",
+      "seconds": 1.241
+    },
+    {
+      "file": "tests/integration/html_factor_persistence_20261105.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/isolated-final-logs/3-html_factor_persistence_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 93 MySQL assertions across4 HTML cases\n",
+      "seconds": 18.245
+    },
+    {
+      "file": "tests/declaration_factor_oracles_20261106.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/isolated-final-logs/4-declaration_factor_oracles_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":149,\"cases\":18,\"scope\":\"Independent supplied-HTML declaration expectations and counterexamples; no live or indexing claims.\"}\n",
+      "seconds": 0.251
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":24,"scope":"Real disposable MySQL persistence, replay, owner\/project isolation, repaired reanalysis and immutable history in three locales."}

@@ -1,0 +1,41 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Seo/HtmlSignals.php';require_once __DIR__.'/../src/Seo/FactorEvidence.php';require_once __DIR__.'/../src/Seo/CanonicalFactorCatalog.php';
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';require_once __DIR__.'/../src/ServiceWorkbench/View.php';require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';require_once __DIR__.'/support/PdfUnicodeText.php';
+use AIVisiory\Seo\{HtmlSignals,FactorEvidence,ModifiedDateEvidence as M,CanonicalFactorCatalog,FactorPresentation};
+use AIVisiory\ServiceWorkbench\{Executor,View,Pdf,Store,ReportComparison};
+$f=json_decode(file_get_contents(__DIR__.'/fixtures/modified_dates_20261110.json'),true,32,JSON_THROW_ON_ERROR);$n=0;
+function md(bool $v,string $why):void{global $n;$n++;if(!$v)throw new RuntimeException($why);}
+function mdError(callable $f,string $code):void{try{$f();throw new LogicException('expected failure '.$code);}catch(InvalidArgumentException $e){md($e->getMessage()===$code,'expected '.$code.' got '.$e->getMessage());}}
+function mdCanonical(array $v):array{foreach($v as &$x)if(is_array($x))$x=mdCanonical($x);unset($x);if(!array_is_list($v))ksort($v,SORT_STRING);return $v;}
+function mdSignals(string $html,string $url):array{return HtmlSignals::inspect($html,$url,null,null,true);}
+function mdInput(array $c):array{return ['html'=>'<!doctype html><html><head>'.$c['head'].'</head><body><h1>Article</h1><p>Supplied content.</p>'.$c['body'].'</body></html>'];}
+$catalog=CanonicalFactorCatalog::load(__DIR__.'/../config/factors.json');$byName=[];
+foreach($f['cases'] as $case){$byName[$case['name']]=$case;$input=mdInput($case);$signals=mdSignals($input['html'],$f['url']);$raw=FactorEvidence::fromSignals($signals);$item=CanonicalFactorCatalog::report($catalog,$raw)['factors']['D18'];md($item['status']===$case['status'],$case['name'].' status');foreach($case['expected'] as $key=>$value)md(($item['evidence'][$key]??null)===$value,$case['name'].' '.$key);md($item['source']==='HTML_ONLY'&&!$item['certified'],'bounded source');if($case['status']==='NEEDS_REVIEW')md($item['recommendation']['type']==='EVIDENCE_BASED_REVIEW'&&in_array($item['recommendation']['trigger']['field'],['invalid_declarations','conflicting_values','mixed_precision'],true),'specific evidence-bound recommendation');md($item['evidence']['measurement_version']===M::VERSION&&$item['evidence']['freshness_measured']===false&&$item['evidence']['actual_update_verified']===false,'no freshness promotion');}
+md(M::fromSignals(['source'=>'HTML_ONLY'])['status']==='NOT_MEASURED','missing extractor stays unknown');
+mdError(fn()=>mdSignals('<html><head>'.str_repeat('<meta property="article:modified_time" content="2026-10-01">',101).'</head></html>',$f['url']),'DECLARATION_LIMIT');
+mdError(fn()=>mdSignals('<html><head><meta property="article:modified_time" content="'.str_repeat('x',65).'"></head></html>',$f['url']),'MODIFICATION_DATE_LIMIT');
+$many='<html><head>'.str_repeat('<meta property="article:modified_time" content="2026-10-01">',101).'</head><body><h1>Article</h1></body></html>';
+md(HtmlSignals::inspect($many,$f['url'])['modified_date_evidence']===null,'date inspection opt-in preserves other callers');
+$unrelated=Executor::run('metadata',['html'=>$many],7,'en',['url'=>$f['url']]);md($unrelated['version']!==M::PAGE_VERSION,'unrelated metadata retains prior input behavior');
+$out=getenv('AIVISIORY_MODIFIED_DATE_OUT');if(!$out||!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$out)||str_contains($out,'..'))throw new RuntimeException('NEW_PROOF_REQUIRED');$out=dirname(__DIR__).'/'.$out;for($p=$out;$p!==dirname(__DIR__);$p=dirname($p))if(is_link($p)||is_file($p.'/receipt.json'))throw new RuntimeException('SEALED_PROOF');if(file_exists($out.'/chain.json'))throw new RuntimeException('NEW_PROOF_REQUIRED');if(!is_dir($out))mkdir($out,0755,true);
+$fixture=null;$uid=null;$artifacts=[];
+if(getenv('AIVISIORY_DISPOSABLE_DB')==='YES'){require_once __DIR__.'/support/LargeDatasetFixture.php';$fixture=new LargeDatasetFixture();$db=$fixture->db;$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$fixture->tenant,$fixture->projects[0],$f['url'],hash('sha256',$f['url'],true)]);$uid=(int)$db->lastInsertId();}
+try{
+ $words=json_decode(file_get_contents(__DIR__.'/../config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);
+ foreach(['en','ru','uk'] as $lang){$history=null;$historyFactors=null;
+  foreach(['conflicting','date_only','missing'] as $name){$input=mdInput($byName[$name]);$r=Executor::run('page_seo',$input,7,$lang,['url'=>$f['url']]);$saved=['id'=>1,'created_at'=>'2026-11-10 00:00:00','result'=>$r];
+   if($fixture){$d=$fixture;$key=bin2hex(random_bytes(16));$state=Store::save($db,$d->tenant,$d->user,$d->projects[0],'page_seo',$input,$key,$lang,$uid);$saved=Store::get($db,$d->tenant,$d->user,$d->projects[0],$state['report_id']);md(Store::save($db,$d->tenant,$d->user,$d->projects[0],'page_seo',$input,$key,$lang,$uid)['replayed'],'Store idempotency');
+    foreach([[$d->other,$d->projects[0]],[$d->user,$d->projects[1]]] as [$actor,$project]){try{Store::get($db,$d->tenant,$actor,$project,$state['report_id']);throw new LogicException('cross scope read');}catch(RuntimeException $e){md(in_array($e->getMessage(),['FORBIDDEN','LOCAL_REPORT_NOT_FOUND'],true),'owner/project isolation');}}
+    if($history)md(Store::get($db,$d->tenant,$d->user,$d->projects[0],$history)['result']['detail']['html_factor_observations']===$historyFactors,'reanalysis history immutable');$history=$state['report_id'];$historyFactors=$saved['result']['detail']['html_factor_observations'];
+   }
+   $r=$saved['result'];$item=$r['detail']['html_factor_observations']['D18'];md($item['status']===$byName[$name]['status'],'persisted D18 status');md($r['version']===M::PAGE_VERSION&&strlen($r['version'])<=40,'isolated storage safe page version');$checks=array_values(array_filter($r['checks'],fn($c)=>($c['code']??null)==='D18'));md(count($checks)===1&&$checks[0]['evidence']===$item['evidence'],'factor bound to unique check');
+   $before=serialize($saved);$html=View::render($saved,$lang);$pdf=Pdf::render($saved,$lang);$text=PdfUnicodeText::extract($pdf);$text=preg_replace('/(?:Page|Страница|Сторінка) \d+ \/ \d+ AIVisiory\.com/u',' ',$text);$text=preg_replace('/\s+/u',' ',$text);foreach(['limitation',$item['status']] as $key){md(str_contains($html,htmlspecialchars($words[$lang][$key],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')),'localized HTML '.$key);md(str_contains($text,$words[$lang][$key]),'localized PDF '.$key);}md(serialize($saved)===$before,'presentation immutable');
+   $repeat=Executor::run('page_seo',$input,7,$lang,['url'=>$f['url']]);md(mdCanonical($repeat['detail']['html_factor_observations']['D18'])===mdCanonical($item),'repeat deterministic');$old=$r;$old['version']='declaration-factors-20261106';md(ReportComparison::compare($old,$r)['reason']==='IDENTITY_MISMATCH','old method incomparable');
+   file_put_contents($out.'/'.$name.'-'.$lang.'.html',$html);file_put_contents($out.'/'.$name.'-'.$lang.'.pdf',$pdf);$artifacts[]=$name.'-'.$lang.'.pdf';
+  }
+  md(array_keys($words[$lang])===array_keys($words['en']),'locale key parity');foreach($words[$lang] as $s)md(trim($s)!=='','nonempty localization');
+ }
+ $alias=FactorPresentation::check(['code'=>'D18','source'=>'HTML_ONLY','status'=>'OBSERVED','evidence'=>['measurement_version'=>M::VERSION]],'ua');md($alias['limitation']===$words['uk']['limitation'],'UA alias');md(Executor::version('gsc')===Executor::VERSION,'unrelated method unchanged');
+}finally{if($fixture){$db->prepare('DELETE FROM service_runs WHERE project_id=?')->execute([$fixture->projects[0]]);$db->prepare('DELETE FROM project_urls WHERE project_id=?')->execute([$fixture->projects[0]]);$fixture->cleanup();}}
+file_put_contents($out.'/chain.json',json_encode(['status'=>'PASS','assertions'=>$n,'independent_cases'=>count($f['cases']),'bounded_factor_ids'=>['D18'],'actual_mysql'=>$fixture!==null,'artifacts'=>$artifacts,'scope'=>'Supplied update-date declarations only;not freshness,full factor,visual PDF orprovider acceptance'],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE)."\n");echo json_encode(['status'=>'PASS','assertions'=>$n,'independent_cases'=>count($f['cases'])])."\n";

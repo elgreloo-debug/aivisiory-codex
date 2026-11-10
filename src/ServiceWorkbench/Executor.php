@@ -6,7 +6,7 @@ require_once __DIR__.'/Catalog.php';require_once __DIR__.'/MetricContract.php';r
 /** Full registry dispatch of bounded supplied-data processing. Capability gaps never become fabricated success. */
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
- public static function version(string $service):string {return match($service){'revenue_attribution'=>Analytics::ATTRIBUTION_VERSION,'metadata'=>MetadataCanonical::VERSION,'page_seo'=>\AIVisiory\Seo\DeclarationFactorEvidence::VERSION,'mobile'=>'mobile-20261106-input-modes','broken_links'=>LinkResponses::VERSION,'technical_seo','keyword_recommendations','fix_verification'=>ServiceBranchContracts::profiles()['services'][$service]['method_version'],default=>self::VERSION};}
+ public static function version(string $service):string {return match($service){'revenue_attribution'=>Analytics::ATTRIBUTION_VERSION,'metadata'=>MetadataCanonical::VERSION,'page_seo'=>\AIVisiory\Seo\ModifiedDateEvidence::PAGE_VERSION,'mobile'=>'mobile-20261106-input-modes','broken_links'=>LinkResponses::VERSION,'technical_seo','keyword_recommendations','fix_verification'=>ServiceBranchContracts::profiles()['services'][$service]['method_version'],default=>self::VERSION};}
  public static function run(string $service,array $data,int $project,string $lang='en',array $context=[]):array {
   $version=self::version($service);$definition=Catalog::get($service);if($project<1)throw new \InvalidArgumentException('INVALID_PROJECT');$data=ServiceInputProtocol::normalize($service,$data);
   if(array_key_exists('url_inventory',$data)&&($service!=='technical_seo'||array_diff(array_keys($data),['url_inventory','_input_origin'])))throw new \InvalidArgumentException('URL_INVENTORY_BRANCH_CONFLICT');
@@ -24,7 +24,7 @@ final class Executor {
    $htmlIds=$service==='page_seo'?\AIVisiory\Seo\FactorEvidence::WORKBENCH_PAGE_FACTORS:[];
    if($metadataIds||$schemaIds||$htmlIds){
     $brandReference=$service==='page_seo'&&isset($data['brand_reference'])?Input::text($data['brand_reference'],200):null;
-    $signals=\AIVisiory\Seo\HtmlSignals::inspect($data['html'],$url,$brandReference);$observations=\AIVisiory\Seo\FactorEvidence::fromSignals($signals);
+    $signals=\AIVisiory\Seo\HtmlSignals::inspect($data['html'],$url,$brandReference,null,$service==='page_seo');$observations=\AIVisiory\Seo\FactorEvidence::fromSignals($signals);
     $registry=\AIVisiory\Seo\CanonicalFactorCatalog::load(dirname(__DIR__,2).'/config/factors.json');$canonical=\AIVisiory\Seo\CanonicalFactorCatalog::report($registry,$observations);
     $detail['metadata_factor_observations']=array_intersect_key($canonical['factors'],array_flip($metadataIds));$detail['metadata_factor_version']=\AIVisiory\Seo\OnPageMetadata::VERSION;$detail['metadata_input_sha256']=hash('sha256',$data['html']);
     foreach($detail['metadata_factor_observations'] as $factor)$checks[]=['presentation_key'=>\AIVisiory\Seo\MetadataFactorPresentation::key($factor['factor_id'],$factor['status'],$factor['evidence']),'code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];

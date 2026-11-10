@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/test_factor_evidence_boundary_v418.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/guards-final-logs/0-test_factor_evidence_boundary_v418.log",
+      "exit_code": 0,
+      "output": "PASS factor evidence boundary v418\n",
+      "seconds": 0.034
+    },
+    {
+      "file": "tests/test_factor_evidence_guard_v431.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/guards-final-logs/1-test_factor_evidence_guard_v431.log",
+      "exit_code": 0,
+      "output": "PASS factor evidence guard v431 (8 cases)\n",
+      "seconds": 0.029
+    },
+    {
+      "file": "tests/test_canonical_factor_semantics_v373.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/guards-final-logs/2-test_canonical_factor_semantics_v373.log",
+      "exit_code": 0,
+      "output": "PASS canonical factor semantics v373\n",
+      "seconds": 0.028
+    },
+    {
+      "file": "tests/test_canonical_factor_catalog_v313.php",
+      "status": "PASS",
+      "log": "verification/modified-date-factor-2026-11-10/guards-final-logs/3-test_canonical_factor_catalog_v313.log",
+      "exit_code": 0,
+      "output": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks\n",
+      "seconds": 0.029
+    }
+  ],
+  "assertions_enabled": true
+}

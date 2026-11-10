@@ -1,31 +1,29 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: контекст качества источника во всех LargeDataset views
+## Последний проверенный этап: D18, даты изменения в supplied HTML
 
-База Git `e695e50`. Исправлен пробел UI: сервер сохранял неполноту/sampling, но просмотр их не показывал. Теперь summary/rows/groups/factors показывают заявленные resource/timezone/coverage/sampling и локализованное ограничение. Неполнота или sampling дают предупреждение; отсутствующий контекст остаётся неизвестным. Даже complete=true/sample=false показываются как заявления файла, не независимая проверка провайдера. Нормализация, формулы, статусы факторов, квоты и схема не менялись.
+База Git `74b4f83`. Добавлен отдельный D18 declaration analyzer для page_seo: строгие календарные даты/timestamps, UTC equivalence, conflict/mixed precision/invalid evidence. Отсутствие — NOT_MEASURED, валидная декларация — OBSERVED, а не доказанная свежесть. Будущие даты не превращаются в актуальность текста. Limit100 деклараций/64bytes применяется opt-in только для page_seo; metadata/content и прочие callers сохраняют прежнее поведение.
 
-В rows/groups/factors API добавлен source_context; summary уже его передавал. Контекст берётся из сохранённых metadata в том же ACL-пути, без дополнительных HTTP-запросов для UI. Значения выводятся через textContent, таблицы сохраняют caption/scope; note не выдаётся за human accessibility acceptance. EN/RU/UA ключи и сообщения согласованы.
+[Контракт](MODIFIED_DATES_2026_11_10_RU.md), [receipt](../verification/modified-date-factor-2026-11-10/receipt.json), [финальный PHP](../verification/modified-date-factor-2026-11-10/isolated-final.json), [Chromium](../verification/modified-date-factor-2026-11-10/browser-isolated/browser.json).
 
-## Проверки и доказательства
+- 23 независимых fixtures,273 новых oracle/реальных MySQL/ACL/replay/HTML/PDF/immutable reanalysis checks PASS.
+- 63 Chromium checks PASS: реальная форма/HTTP/Store, dynamic иSSR reload для conflict/repaired/missing, EN/RU/UK,390/1280px. JS/PHP syntax иlocale parity PASS.
+- Адресная регрессия:21 прежний HTML factor oracle143, HTML chain1291, MySQL93, A31/A35 oracle149, declaration chain164/MySQL24, четыре canonical/boundary guards PASS. Page method отделён новой версией; старые отчёты не переписываются. Переход21→22 HTML observations отражён в старом chain test.
+- Первые тестовые ошибки: MySQL JSON переставляет object keys; сравнение canonicalized с сохранением типов. Footer/header пересекал проверяемый PDF абзац; удаляются только известные служебные tokens перед text assertion. Product logic не подгонялась под PASS. После opt-in isolation повторён только затронутый профиль.
+- Все9 финальных PDF сохранены; superseded unsealed диагностические PDF/HTML удалены по inventory сhashes (9.3MB); runner logs иисторические receipts сохранены. Собственные DB/session/temporary-server fixtures очищены. Визуальная PDF/PDF-UA/Firefox/Safari/реальные источники не приняты.
 
-[Receipt](../verification/dataset-source-quality-2026-11-10/receipt.json), [PHP/MySQL/HTTP](../verification/dataset-source-quality-2026-11-10/php-final.json), [Chromium](../verification/dataset-source-quality-2026-11-10/browser-final/browser.json).
+## Предыдущий этап
 
-- Native persistence 41 + canonical persistence 34 + HTTP 66 + translations69 = **210** assertions PASS. Rows/groups/factors получают одинаковый контекст; отсутствие canonical контекста не превращается в полноту.
-- Chromium **139 checks PASS**: неполный GSC, sampled GA4, unknown canonical и supplied-complete/unverified контекст во всех четырёх views; EN/RU/UK, 390/1280 px, маленький fixture. Повторяется только адресный малый browser regression. Первая попытка дошла до source views, затем проверка maxSlice ошибочно выполнялась после reload, сбросившего счётчик; проверка перенесена до reload. Продуктовое ограничение чтения не ослаблялось; первый лог сохранён.
-- JS/PHP syntax, Python compile, matching125 translation leaves, receipt SHA/secret/local-link/runtime-permission checks PASS. Собственные disposable fixtures, sessions и временный server очищены.
-
-## Предыдущий проверенный этап
-
-[Native browser proof](../verification/browser-native-upload-2026-11-10/receipt.json): GSC/GA4 stream upload, pause/resume/lost-ack/reload, SHA, EN/RU/UA; 17 919 159 bytes/7000rows/91chunks и55 checks; canonical малый regression51. Native gates: source64MiB (браузер), 50k rows/32MiB canonical/1000chunks; 64KiB slices, 200000 raw bytes/500rows на часть; `native_json` сохраняет numeric literals до PHP. LocalStorage не хранит native header/строки. Эти большие профили повторно не запускались.
+[Source-quality](../verification/dataset-source-quality-2026-11-10/receipt.json):139 Chromium/210 PHP-MySQL-HTTP checks; четыре LargeDataset views показывают полноту/sampling/timezone как непроверенные заявления. [Native browser](../verification/browser-native-upload-2026-11-10/receipt.json):17.9MB/7000rows/91chunks,55checks; localstorage не хранит строки/header. Большие импорты, PDF всех35 иобщая регрессия повторно не запускались.
 
 ## Сохранённые показатели
 
-[r21](../verification/acceptance-control-2026-11-09-r21/summary.json): 145 bounded/204 unproven из 349; полные **0/35 сервисов и 0/349 факторов**, Production NO-GO. Scoped Workbench saved-mode P2 остаётся 59/59. Новый upload этим не сертифицирует полную услугу или провайдера. Native источник — USER_IMPORTED/unverified, в том числе после успешной загрузки.
+[r22](../verification/acceptance-control-2026-11-10-r22/summary.json): 146 bounded/203 unproven из 349; полные **0/35 сервисов и 0/349 факторов**, Production NO-GO. Scoped Workbench saved-mode P2 остаётся 59/59. Новый upload этим не сертифицирует полную услугу или провайдера. Native источник — USER_IMPORTED/unverified, в том числе после успешной загрузки.
 
 Предыдущие доказательства: [native server](../verification/large-native-dataset-2026-11-10/receipt.json), [canonical browser](../verification/browser-json-upload-2026-11-10/receipt.json), [CLI JSON>16MiB/32M PHP](../verification/large-json-array-2026-11-09/receipt.json), [signed attribution+A21/E08](../verification/attribution-signed-2026-11-09/receipt.json). Расчётные методики, DataSet/Analytics/Store/schema не менялись; P2, PDF и 1M NDJSON повторно не запускались.
 
 ## Продолжение утверждённого плана
 
-Следующий ограниченный этап выбирать по [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 204 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
+Следующий ограниченный этап выбирать по [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
 
-Реальные API/OAuth/платежи/production не подключать. Не объявлять ручную доступность/PDF-UA, retention/RPO/RTO approvals и пилот принятыми по fixtures. Исторические receipts, .local, ключи, backup и рабочие данные сохранять. Один push на этап; следующий крупный этап автоматически не начинать.
+Реальные API/OAuth/платежи/production не подключать. Не объявлять ручную доступность/PDF-UA, retention/RPO/RTO approvals и пилот принятыми по fixtures. Исторические receipts, .local, ключи, backup и рабочие данные сохранять. Один push на завершённый этап. Владелец поручил выполнять весь доступный локальный список; обычные следующие локальные этапы уже разрешены, внешние/live/pilot ограничения сохраняются.

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "new_D18_assertions": 273,
+  "independent_fixtures": 23,
+  "browser_checks": 63,
+  "browser_completed": true,
+  "old_html_oracles": 143,
+  "old_html_chain": 1291,
+  "old_html_mysql": 93,
+  "old_declaration_oracles": 149,
+  "declaration_chain": 164,
+  "declaration_mysql": 24,
+  "canonical_boundary_guard_suites": 4,
+  "syntax": "PHP8 files/JS1/Python1 PASS",
+  "locale_keys": "en/ru/uk nonempty parity; ua alias tested",
+  "limits": "D18 opt-in page_seo only,100 declarations/64 bytes; metadata behavior regression PASS",
+  "full_acceptance": "0/35,0/349 unchanged"
+}
