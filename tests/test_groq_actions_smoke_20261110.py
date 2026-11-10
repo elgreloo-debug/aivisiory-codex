@@ -36,6 +36,15 @@ class GroqSmoke(unittest.TestCase):
             self.assertEqual(body['max_tokens'], 256)
             self.assertFalse(body['stream'])
             self.assertLess(len(json.dumps(body).encode()), 4096)
+    def test_requested_gpt_oss_uses_same_caps_and_low_reasoning(self):
+        body = m.template('openai/gpt-oss-120b', 'en')
+        self.assertEqual(body['model'], 'openai/gpt-oss-120b')
+        self.assertEqual(body['reasoning_effort'], 'low')
+        self.assertEqual(body['max_tokens'], 256)
+        self.assertNotIn('reasoning_effort', m.template(m.MODELS[0], 'en'))
+        report = m.run(KEY, 'openai/gpt-oss-120b', lambda body, key: response(json.loads(body['messages'][0]['content'].split('contract: ')[1].split('. Only clicks')[0])['language']))
+        self.assertEqual(report['status'], 'PASS')
+        self.assertEqual(report['calls_attempted'], 3)
     def test_no_retry_fail_fast(self):
         calls = []
         def transport(body, key):
