@@ -1,0 +1,52 @@
+name: Groq manual smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      authorize_requests:
+        description: 'Authorize up to 3 real Groq requests, 256 output tokens each; provider charges may apply'
+        required: true
+        type: boolean
+        default: false
+      model:
+        description: Groq model (availability must be verified by the probe)
+        required: true
+        type: choice
+        default: llama-3.1-8b-instant
+        options:
+          - llama-3.1-8b-instant
+          - llama-3.3-70b-versatile
+
+permissions:
+  contents: read
+
+concurrency:
+  group: groq-manual-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    if: ${{ inputs.authorize_requests && github.actor == github.repository_owner }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Offline guards
+        run: python3 -m unittest tests/test_groq_actions_smoke_20261110.py
+      - name: Three bounded synthetic requests
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_TEST_MODEL: ${{ inputs.model }}
+          GROQ_LIVE_TEST_AUTHORIZED: 'YES'
+        run: python3 scripts/groq_actions_smoke_20261110.py
+      - name: Upload sanitized report only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: groq-smoke-${{ github.run_id }}-${{ github.run_attempt }}
+          path: verification/groq-actions-smoke/report.json
+          if-no-files-found: ignore
+          retention-days: 7
