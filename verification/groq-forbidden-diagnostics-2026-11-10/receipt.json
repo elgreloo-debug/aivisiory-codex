@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Offline UA and bounded403 diagnostic correction;not proof of live access",
+  "offline_tests": 17,
+  "live_calls_this_stage": 0,
+  "previous_runs": [
+    42826121221,
+    42828338859
+  ],
+  "previous_error": "FORBIDDEN;root cause unknown",
+  "hashes": {
+    "scripts/groq_actions_smoke_20261110.py": "803a1694ae70998d8718cd894e2f3a236ba276da507c12f40ee43c98b74daef3",
+    "tests/test_groq_actions_smoke_20261110.py": "5916b42149ed7e25b3cc0f34aaf46aa00dc5442a91d835cf3406f3a17befdc4d",
+    "docs/GROQ_ACTIONS_RU.md": "45fcf7510a0208a9f8d0333f9084d765cb3f228f4cf6926875d9b30d4db0d080",
+    "docs/CODEX_PROGRESS.md": "ee3fa1b9f1abd6f62a1e73a7ddccd620629d05cbd403994baf0707311606e70d",
+    "verification/groq-forbidden-diagnostics-2026-11-10/unit.log": "09ee71d8ebc23841d215d2ce35ccfa66312bcff689bdb12c3589de0130a76e45"
+  }
+}

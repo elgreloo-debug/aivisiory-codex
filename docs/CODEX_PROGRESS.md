@@ -1,12 +1,12 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний этап: выбор openai/gpt-oss-120b в ручном Groq тесте
+## Последний этап: явный User-Agent и ограниченная диагностика Groq403
 
-База Git `df51c3d`. По запросу владельца модель `openai/gpt-oss-120b` добавлена в allowlist иRun workflow options. Endpoint/Secret остаются Groq, не OpenAI API. Для модели reasoning_effort=low;caps3requests×256outputtokens,body/response bounds,fail-fast/no-retry иmanual authorization сохранены. **15 offline unittest cases PASS**;live requests в этомэтапе не выполнялись. [Инструкция](GROQ_ACTIONS_RU.md),[receipt](../verification/groq-oss-selection-2026-11-10/receipt.json).
+База Git `d0b57c0`. Оба реальных run42826121221 (llama) и42828338859 (GPTOSS120B) завершились403 послеодногозапроса;sanitized artifacts прочитаны. Владелец показал рабочий ответ GPTOSS вPlayground —это не тест конкретногоGitHub Secret/runner. Вклиенте обнаружен default Python-urllib User-Agent;добавлен явныйAIVisiory UA как возможное исправление edge rejection. Корневая причина прежних403 не установлена;успех не заявляется.
 
-PR1 был объединён владельцем;первый реальный run42826121221 вернул HTTP403/FORBIDDEN после одного запроса EN,затем остановился. Sanitized artifact прочитан;точная причина отказа(account/model/region/IP) неизвестна. PASS подключения/качества не заявляется. Смена модели не гарантирует устранение403;на reasoning model256tokens могут дать truncation,бюджет автоматически не повышается. Отдельный малыйPR добавляет выбор модели вmain,безслияния всейветки. Повторный live запуск только вручную владельцем.
+Для403 читаются≤4096errorbytes только дляfixed diagnostic enum,rawtext/headers/credentials не логируются;остальныеerrorbodies не читаются. No redirects/retries,3×256caps,allowlist,manual authorization сохранены. **17 offline unittest cases PASS**,включаяUA/fixedendpoint/noextrarequest,bounded403classification,redaction ипредыдущиеguards. [Инструкция](GROQ_ACTIONS_RU.md),[receipt](../verification/groq-forbidden-diagnostics-2026-11-10/receipt.json). Новыйlive вызов не выполнялся. После малогоPR вmain нуженодин ручнойпрогон;повторный403 разбиратьпоdiagnostic,не повторятьмодели вслепую. Prod/PHP gates/customerbilling не менялись.
 
-Предыдущая подготовка:[Groq Actions proof](../verification/groq-actions-preparation-2026-11-10/receipt.json). Customer/production integration,PHP gates,данные иbilling не менялись.
+Предыдущий этап:[модельGPTOSS](../verification/groq-oss-selection-2026-11-10/receipt.json);PR2 объединён владельцем. Fullservices/factors остаются0/35,0/349.
 
 ## Сохранённые показатели
 

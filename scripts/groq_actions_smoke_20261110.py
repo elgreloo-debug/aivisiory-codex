@@ -17,8 +17,13 @@ MESSAGES = {
     'uk': 'Перевірте заголовок сторінки за наданими даними.',
 }
 
+DIAGNOSTICS = {'EDGE_1010', 'EDGE_REJECTION', 'REGION_RESTRICTION', 'MODEL_PERMISSION',
+               'API_REJECTION_UNCLASSIFIED', 'UNCLASSIFIED'}
+
 class ProbeError(Exception):
-    pass
+    def __init__(self, code, diagnostic=None):
+        super().__init__(code)
+        self.diagnostic = diagnostic if diagnostic in DIAGNOSTICS else None
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -43,12 +48,38 @@ def template(model, lang):
         body['reasoning_effort'] = 'low'
     return body
 
+def forbidden_hint(error):
+    """Only classify bounded403 bytes into fixed hints; never retain response text."""
+    try:
+        raw = error.read(4096)
+        text = raw.decode('utf-8', errors='replace').lower()
+        if 'error code: 1010' in text:
+            return 'EDGE_1010'
+        if 'cloudflare' in text and ('<html' in text or '<!doctype html' in text):
+            return 'EDGE_REJECTION'
+        try:
+            data = json.loads(raw)
+        except (ValueError, UnicodeError):
+            return 'UNCLASSIFIED'
+        error_object = data.get('error') if isinstance(data, dict) else None
+        if not isinstance(error_object, dict):
+            return 'UNCLASSIFIED'
+        code = error_object.get('code')
+        if code in ('unsupported_country', 'country_blocked', 'region_restricted'):
+            return 'REGION_RESTRICTION'
+        if code in ('model_permission_blocked', 'model_access_denied'):
+            return 'MODEL_PERMISSION'
+        return 'API_REJECTION_UNCLASSIFIED'
+    except Exception:
+        return 'UNCLASSIFIED'
+
 def send(body, key):
     payload = json.dumps(body).encode('utf-8')
     if len(payload) > MAX_REQUEST_BYTES:
         raise ProbeError('REQUEST_TOO_LARGE')
     request = urllib.request.Request(ENDPOINT, data=payload, method='POST',
-        headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json', 'Accept': 'application/json'})
+        headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json', 'Accept': 'application/json',
+                 'User-Agent': 'AIVisiory-Groq-Smoke/1.1 (+https://aivisiory.com)'})
     try:
         with urllib.request.build_opener(NoRedirect()).open(request, timeout=25) as response:
             raw = response.read(MAX_RESPONSE_BYTES + 1)
@@ -57,10 +88,13 @@ def send(body, key):
             if response.status != 200:
                 raise ProbeError('HTTP_ERROR')
     except urllib.error.HTTPError as error:
-        # Never read/print provider error bodies, URLs, headers, request data or credentials.
-        error.close()
+        # Only fixed classification of up to4096 forbidden-response bytes; no raw logging.
+        try:
+            hint = forbidden_hint(error) if error.code == 403 else None
+        finally:
+            error.close()
         raise ProbeError({400: 'BAD_REQUEST', 401: 'AUTH_ERROR', 402: 'PAYMENT_REQUIRED',
-            403: 'FORBIDDEN', 404: 'MODEL_OR_ROUTE_UNAVAILABLE', 429: 'RATE_LIMITED'}.get(error.code, 'HTTP_ERROR')) from None
+            403: 'FORBIDDEN', 404: 'MODEL_OR_ROUTE_UNAVAILABLE', 429: 'RATE_LIMITED'}.get(error.code, 'HTTP_ERROR'), hint) from None
     except (urllib.error.URLError, TimeoutError, OSError):
         raise ProbeError('NETWORK_OR_TIMEOUT') from None
     try:
@@ -129,7 +163,10 @@ def run(key, model, transport=send):
                        'FORBIDDEN', 'MODEL_OR_ROUTE_UNAVAILABLE', 'RATE_LIMITED', 'NETWORK_OR_TIMEOUT',
                        'INVALID_RESPONSE_JSON', 'OUTPUT_CONTRACT_FAILED'}
             code = str(error) if str(error) in allowed else 'PROBE_FAILED'
-            report['checks'].append({'language': lang, 'status': 'FAIL', 'code': code})
+            failure = {'language': lang, 'status': 'FAIL', 'code': code}
+            if error.diagnostic in DIAGNOSTICS:
+                failure['diagnostic'] = error.diagnostic
+            report['checks'].append(failure)
             report['status'] = 'FAIL'
             break
     return report
