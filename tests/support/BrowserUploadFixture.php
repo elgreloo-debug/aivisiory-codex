@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/LargeDatasetFixture.php';require_once __DIR__.'/../../src/Security.php';
 use AIVisiory\ServiceWorkbench\LargeDataset as D;
-$path='/tmp/aivisiory-browser-upload-fixture.json';$action=$argv[1]??'';
+$path=getenv('AIVISIORY_BROWSER_FIXTURE_PATH')?:'/tmp/aivisiory-browser-upload-fixture.json';if(!preg_match('~^/tmp/aivisiory-browser-upload-[a-z0-9-]+\.json$~D',$path)||is_link($path))throw new RuntimeException('INVALID_FIXTURE_PATH');$action=$argv[1]??'';
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||!str_contains((string)getenv('AIVISIORY_DSN'),'dbname=aivisiory_integration_test;'))exit(77);
 if($action==='create'){
  if(file_exists($path))throw new RuntimeException('FIXTURE_ALREADY_EXISTS');$f=new LargeDatasetFixture();

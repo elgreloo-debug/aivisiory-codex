@@ -1,0 +1,122 @@
+{
+  "status": "PASS_SCOPED_BROWSER_CANONICAL_JSON_UPLOAD",
+  "base_commit": "b405c984e1b30d87f9b1042b717327cd6dd31bbf",
+  "scope": "Canonical JSON row arrays inexisting test-only large-datasets form,raw numeric fidelity,preflight/hash,bounded reads/resume/pause/discard,localized errors andAPI gates. Not native envelopes,all browser/accessibility/scale/provider acceptance.",
+  "authoritative_results": [
+    "large-phase-review.json",
+    "browser-regression/browser.json",
+    "final-unit-http-runner.json",
+    "node-observed-results.json"
+  ],
+  "large_source_phase": {
+    "bytes": 18002894,
+    "rows": 7000,
+    "chunks": 91,
+    "sha256": "1dbdf7735bb261f33bad0b6bb11afcdb473f525a72975fbbaf56141167395439"
+  },
+  "large_phase_provenance": "Original browser-final completed=false becausea laterCSRF code expectation failed;selected upload/resume/hash/totals phase PASS isreused afteronlyCSRF errorcatch changed. Originaldiagnostic reports retained,not relabelledwholePASS.",
+  "assertions": {
+    "new_json_reader": 50,
+    "old_csv_ndjson_reader": 26,
+    "php_raw_chunk": 15,
+    "translation": 45,
+    "legacy_http_acl_csrf_erase": 31,
+    "final_small_browser": 51
+  },
+  "numeric_contract": "Raw json_rows preserves numeric lexemes untilPHP/Analytics;clicks1e0 remainsfloat andisrejected,not silentlyconverted tointeger. Large integers neverbrowser-reserialized.",
+  "limits": {
+    "file_bytes": 268435456,
+    "file_rows": 1000000,
+    "raw_json_record_bytes": 65536,
+    "row_containers": 15,
+    "raw_json_chunk_bytes": 200000,
+    "rows_per_chunk": 500,
+    "http_body_bytes": 600000,
+    "normalized_server_chunk_bytes": 524288
+  },
+  "api_change": "append json_rows ismutuallyexclusive withrows/csv;existingAuth/ACL/CSRF gates retained. CSRF errorsnowemitCSRF_INVALID withsame403 andexistinglocalizedreloadmessage.",
+  "accessibility_scope": "Reader errorsfocusfile input witharia-invalid andbothhelp/error references;EN/RU/UK and390/1280 widthschecked. No fullscreenreader/WCAG claim.",
+  "reuse": {
+    "unchanged_sha256_verified_files": {
+      "src/ServiceWorkbench/LargeDataset.php": "077b4fcfe86a674133315c1ac1044682b2512e3716ea22704c406d128f4e7295",
+      "src/ServiceWorkbench/Analytics.php": "d7e774f3bd958a21c98fad5508aedcca1aa85b993253f1fcde704f98a3a1dbd7",
+      "src/ServiceWorkbench/Store.php": "9646913b1c7319921432baf5436c291ba39fdf03008f78caea432d4ceb272894",
+      "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+      "scripts/import_large_dataset.php": "7f074ed9d81d7f1b0de20750d2b5e3cc8c6d30d22f95d4fc608050a48be1c741"
+    },
+    "previous_saved_mode_P2": 59,
+    "bounded_factors": 145,
+    "unproven_factors": 204,
+    "full_services": 0,
+    "full_factors": 0,
+    "reason": "Large-upload transport only;Workbench Store/Analytics andcomputationalmethods unchanged. No global/PDF/million rerun."
+  },
+  "runtime_permissions": {
+    "status": "PASS",
+    "runtime_files": 529,
+    "runtime_directories": 43,
+    "changes": 0,
+    "private_files_modified": false
+  },
+  "environment": "ExistingstoppedMySQL andscheduler recovered withsamevolumes/config;bothhealthy aftertests. Not infrastructurefaultacceptance.",
+  "cleanup": "Allthree browserattempt cleanup_errors empty;ownfixture rows/session/temp files/server removed. Diagnostic logs andownpycache cleaned. .local/keys/backups/userdata/historical receipts untouched.",
+  "remaining": [
+    "Native provider envelopes inlargeform",
+    "Million-scale JSON andallnegative/resource branches",
+    "Allremaining factor/service/UI/PDF/lifecycle/ops/production preparation tasks"
+  ],
+  "not_run": [
+    "million-row NDJSON",
+    "full regression",
+    "PDF",
+    "Firefox/Safari",
+    "real APIs",
+    "production"
+  ],
+  "sha256": {
+    "config/large_dataset_text_20261106.json": "b9f53e4f891ef7528c8c65b6aaad51fa5c8cb9626567737972682c93834b120d",
+    "docs/BROWSER_UPLOAD_2026_11_06_RU.md": "2c34c546460b975e04ebe0cabbd22fb9703cb281d71d9b0a9a2113549ea6bbbc",
+    "docs/CODEX_PROGRESS.md": "32be730460cd002f5df147fcd1011c06cb6872e2badd446aab4fd419ab9231a2",
+    "docs/CURRENT_STATUS_RU.md": "df1edbe673238d7bd092b149ed178a554d520c20679d45bd202ba844a908a577",
+    "docs/EXECUTION_QUEUE_RU.md": "3ddbb8823ce4d9c44fec56d9f9cecd38dc62611aaf3a6ff90b88c7e52aedb3fe",
+    "docs/LARGE_DATASET_CONTRACT_2026_11_06_RU.md": "8c87d304a44ece5ca8fe4a6f193a7eb2a6e43422b2b088068c8fd3b565dde69a",
+    "public/api/large_datasets.php": "14dd8eafc25b7ac9e95ab69bb75aa7fe25a2c2bdc5078a6e7c8ae41b3f76326a",
+    "public/assets/js/large-upload-reader.js": "a4ce24b1fcd9fae622b4034b6821552e34398a3e6599ba3ac47f43ce6334f44b",
+    "public/assets/js/large-upload.js": "d3dd19f40001a017fe738cc6b3913a0eb4bf8f2190c17e1f8521f625f52f7afe",
+    "public/large_datasets.php": "1e8b01edc464abc55a9b8a48b98ddc6370882bb4f797add6529068d1c838fe7c",
+    "scripts/import_large_dataset.php": "7f074ed9d81d7f1b0de20750d2b5e3cc8c6d30d22f95d4fc608050a48be1c741",
+    "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+    "src/ServiceWorkbench/Analytics.php": "d7e774f3bd958a21c98fad5508aedcca1aa85b993253f1fcde704f98a3a1dbd7",
+    "src/ServiceWorkbench/JsonDatasetChunk.php": "60f53e30689ededa566ef64de297c9a6c7f56cf673face88ad98759503e4773a",
+    "src/ServiceWorkbench/LargeDataset.php": "077b4fcfe86a674133315c1ac1044682b2512e3716ea22704c406d128f4e7295",
+    "src/ServiceWorkbench/LargeDatasetText.php": "e1b016f325580933974c41a7c35076910394ac75452a6032e7d34dcca58bad05",
+    "src/ServiceWorkbench/Store.php": "9646913b1c7319921432baf5436c291ba39fdf03008f78caea432d4ceb272894",
+    "tests/browser_json_upload_20261110.py": "4294264432c8929382766e8680fce008a166eab54ebda9983008b6fa61d2cca9",
+    "tests/integration/large_dataset_http_20261106.php": "91916cc96f5e2e62ba869025dc05c0c6434d200ee2a902fb0869d583fb9898be",
+    "tests/json_dataset_chunk_20261110.php": "dd7aa716548b7cf4bef50d7ce52bcb5b8b1c5e1fd0e581bd834dbc3deda113f5",
+    "tests/large_dataset_text_20261106.php": "27907eda5e89bb6f94223849b8d53a2ade1be184e9a5f83b9b28034266ae1250",
+    "tests/large_upload_json_20261110.cjs": "0375e2b2eff7c8b9efc71f962caff77e9892361e340a1cbd16479da145247dd3",
+    "tests/large_upload_reader_20261106.cjs": "2e9c710b2ac73b3a9169f36c85c75f435033602c66d3a839df0f846395103f2f",
+    "tests/support/BrowserUploadFixture.php": "33a1d235e000ba0206d39d6021baa2d94e6258442106d3d790ff151beb212d30",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "verification/browser-json-upload-2026-11-10/browser-final/browser.json": "0d0c1f624203c20bd1246dae9d51bac5604ff27f1982a233e2a602d140448be7",
+    "verification/browser-json-upload-2026-11-10/browser-regression/browser.json": "46de9c7550d19bf6619222ee4b080122d204ba6823eb01369a5837cbdf09fc39",
+    "verification/browser-json-upload-2026-11-10/browser-regression/form-en.png": "40ffe6a8df6572d6d8270f741573c942ffabd892c0ac77c29316ba5713333cb3",
+    "verification/browser-json-upload-2026-11-10/browser-regression/form-ru.png": "116046180e2fc9785fedf20d01efd3b661004181bfa208aec1b5580a337e7b29",
+    "verification/browser-json-upload-2026-11-10/browser-regression/form-uk.png": "1a88476e7279d4ed988039f36960150dae8a4f2ca4c29b10088fd743b40d6888",
+    "verification/browser-json-upload-2026-11-10/browser/browser.json": "eb4c873344b2b4248a798b36db3c8acd9a00beb03123a948b3db6c1e0c51d431",
+    "verification/browser-json-upload-2026-11-10/cleanup.json": "95e47bc996c2a070abaffc2c774c885dc11b99fbc8ca3ff1c4185ff57cda3db8",
+    "verification/browser-json-upload-2026-11-10/commands.json": "e2461819e941e983505ae84aae9405c2eabed0942af93731b002535def8b6c94",
+    "verification/browser-json-upload-2026-11-10/environment-recovery.json": "45b3bc427921d13c24255b6bd631806c367e5fd2dd00a717e1bbeab68a1617ef",
+    "verification/browser-json-upload-2026-11-10/final-unit-http-runner-logs/0-json_dataset_chunk_20261110.log": "5bce7027772b4fa6a246cc5a916c81c6ce630afc09ddcdc4bbad0bd5008ca60b",
+    "verification/browser-json-upload-2026-11-10/final-unit-http-runner-logs/1-large_dataset_http_20261106.log": "08bc3a397f8ade61cc3e4e8c7f8ee2ef6891f34fa9234d0f1111ed3704e93bb0",
+    "verification/browser-json-upload-2026-11-10/final-unit-http-runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/browser-json-upload-2026-11-10/final-unit-http-runner.json": "d5f073330dafca2072127ccf23b03e295e4ad98813470a3cc58f97a7c1567198",
+    "verification/browser-json-upload-2026-11-10/large-phase-review.json": "e07ee46414dfec7990cc3f5444cd16e9039ea656e0e8fc26f9530d41069e7264",
+    "verification/browser-json-upload-2026-11-10/node-observed-results.json": "eba085b04108775a8222b67b28428a5efee38e80eb3405a6d4b62fc3dd09f8bb",
+    "verification/browser-json-upload-2026-11-10/unit-runner-logs/0-json_dataset_chunk_20261110.log": "c6df9e1cf55fb214a7e255818e5c42a14641c21ddeea18761a526bbb9178936c",
+    "verification/browser-json-upload-2026-11-10/unit-runner-logs/1-large_dataset_text_20261106.log": "cdccd9c6585974ddddfb1b04d7120be647effdf948f23534ad21cd553c18a8b4",
+    "verification/browser-json-upload-2026-11-10/unit-runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/browser-json-upload-2026-11-10/unit-runner.json": "d19d47ab0f4506f1b5725436ea2aaf11f0c086afbd21b263b5b963ac8441fe73"
+  }
+}

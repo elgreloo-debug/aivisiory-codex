@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/json_dataset_chunk_20261110.php",
+      "status": "PASS",
+      "log": "verification/browser-json-upload-2026-11-10/unit-runner-logs/0-json_dataset_chunk_20261110.log",
+      "exit_code": 0,
+      "output": "PASS 13 raw JSON dataset chunk assertions\n",
+      "seconds": 0.033
+    },
+    {
+      "file": "tests/large_dataset_text_20261106.php",
+      "status": "PASS",
+      "log": "verification/browser-json-upload-2026-11-10/unit-runner-logs/1-large_dataset_text_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":45}\n",
+      "seconds": 0.031
+    }
+  ],
+  "assertions_enabled": true
+}

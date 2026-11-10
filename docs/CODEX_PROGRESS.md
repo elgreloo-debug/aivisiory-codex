@@ -1,30 +1,31 @@
-# Краткий журнал Codex — 9 ноября 2026
+# Краткий журнал Codex — 10 ноября 2026
 
 ## Последний проверенный этап
 
-База Git09a02c1. Закрыт конкретный локальный пробел:LargeImportFile теперь потоково читает canonical JSON array,вдобавок кCSV/NDJSON. Только массив непустых объектов,не native Google envelope.64KiB raw record,15 nested containers,500rows/~400000serialized bytes perchunk,прежние1Mrows/256MiB gates. Hash учитывает все исходные байты,BOM иwhitespace;строки/escapes/Unicode могут пересекать64KiB read boundary. Повреждённый хвост иtrailing comma не завершают импорт.
+База Gitb405c98. Добавлен canonical JSON-array вlarge-datasets браузерную форму (test-only gate сохранён). Потоковый reader:64KiB slice/record,15 nested containers,500rows/200000UTF-8 bytes наraw JSON chunk. Native envelopes иобъектrows-wrapper не принимаются. API принимает `json_rows` отдельно отrows/csv;PHP декодирует исходные числовые литералы безпересборки вJavaScript. Integer1e0 ислишкомбольшие числа не становятся допустимыми из-заJS rounding. Доменные Analytics/Input продолжают проверять поля/типы/деньги.
 
-Контракт: [LARGE_DATASET_CONTRACT_2026_11_06_RU.md](LARGE_DATASET_CONTRACT_2026_11_06_RU.md). Браузерная large-datasets форма по-прежнемуCSV/NDJSON/JSONL;поддержкаCLI JSON не означает поддержкиJSON вформе.
+Сохранены source SHA,inspect-before-create,pause,local resume/replay,подтверждённый discard,CSRF,owner/project checks,600kHTTP ипрежние dataset quotas. Новые errors/help EN/RU/UA;file errors получаютfocus,aria-invalid иhelp/error association. CSRF403 теперь возвращаетточныйCSRF_INVALID вместообщегоFORBIDDEN. Схема ирасчётные методики неизменны.
+
+Контракт: [BROWSER_UPLOAD_2026_11_06_RU.md](BROWSER_UPLOAD_2026_11_06_RU.md), [LargeDataset](LARGE_DATASET_CONTRACT_2026_11_06_RU.md).
 
 ## Проверки и доказательства
 
-- PHP lint PASS. Новыйparser45 assertions;CSV/NDJSON regression14 PASS.
-- Реальный CLI→MySQL:19 assertions PASS. Canonical JSON18009896bytes,7000допустимых строк,46chunks. Приmemory_limit32M peak_allocated8MiB;SHA иожидания7000clicks/14000impressions/CTR.5/position3 совпали.
-- Проверены первая/последняя полные строки,completed chunk replay,owner/project ACL,GA4 signed money/six-decimal conversions/unknown converted sessions,unknown-field rejection.
-- Ошибочный хвост после501rows оставляет500 ранее принятых строкOPEN,summary запрещён какLARGE_INCOMPLETE;нет автоматического удаления данных илиложногоfinish.
-- Послеосновного интеграционного прогона уточнён толькоdepth error для16-го nested container;дополнены15/16 boundary assertions иповторён тольконовыйparser suite. Плоские данные большогоCLI прогона этойветкой не затронуты,большой прогон повторно не запускался.
+- JS syntax PASS;JSON-reader50,прежнийCSV/NDJSON-reader26 assertions PASS. PHP chunk15,translation45,прежняя HTTP/ACL/CSRF/groups/factors/erase regression31 PASS.
+- Большаяфаза Chromium→HTTP→MySQL:18002894bytes,7000rows,91chunks,lost-ack→reload/resume,sourceSHA иитоги7000clicks/14000impressions/CTR.5/position3 совпали. Далееэтот harness остановился настаромобщемCSRF коде;completed=false сохранён и не выдан заfullPASS. Успешная upload/hash/metrics фаза переиспользована,т.к.посленеё меняласьтолькосоответствующаяветвьошибки.
+- Финальный малый browser regression:51checks PASS;EN/RU/UK,390/1280px,pause,confirm/discard,wrong-file conflict,числовойliteral1e0,CSRF,foreign project,mutually exclusive/unknown transport fields. Whole-file File.text/arrayBuffer запрещены harness;bounded slice guard активен. CSP приложения неослаблялся:unsafe-eval проблема исходногоwaitForFunction исправлена polling вharness.
 
-[Receipt](../verification/large-json-array-2026-11-09/receipt.json), [финальный parser](../verification/large-json-array-2026-11-09/final-unit-runner.json), [CLI/MySQL](../verification/large-json-array-2026-11-09/integration.json). Store/Analytics/LargeDataset,CLI orchestrator,схема иметодики расчётов не менялись;расширен только файловыйreader. Поэтому прежние нормализованные отчёты иP2 не перепроверялись. Собственные temporary files/disposable fixtures очищены;рабочие данные/.local/backup не затронуты.
+[Receipt](../verification/browser-json-upload-2026-11-10/receipt.json), [большаяфаза/диагностика](../verification/browser-json-upload-2026-11-10/browser-final/browser.json), [финальная регрессия](../verification/browser-json-upload-2026-11-10/browser-regression/browser.json), [PHP/HTTP](../verification/browser-json-upload-2026-11-10/final-unit-http-runner.json).
 
-## Текущее состояние
+Вначале окружение было нарушено:MySQL stopped(exit255,неOOM),scheduler restart/BACKUP_CONNECTION_FAILED. Запущен прежнийMySQL иснятbackoff прежнегоscheduler,том/секреты/конфигурация не пересоздавались. Этоне полнаяfault/RPO приёмка. Собственные browser datasets/projects/session/tempPHP server очищены,чужие данные не удалялись.
 
-- [r21](../verification/acceptance-control-2026-11-09-r21/summary.json):145 bounded/204 unproven из349. Полные0/35 сервисов и0/349 факторов;Production NO-GO.
-- Scoped saved-mode P2:59/59;это не полная приёмка numerical/quality/resource/concurrency/UI/PDF/source.
-- Предыдущий этап09a02c1: [signed attribution+A21/E08](../verification/attribution-signed-2026-11-09/receipt.json), [контракт](SIGNED_ATTRIBUTION_LINK_FACTORS_2026_11_09_RU.md).78 Chromium checks,15PDF/34pages ицелевые MySQL/unit proofs сохранены,не повторялись.
-- Lifecycle/queue5cee038: [receipt](../verification/queue-lifecycle-2026-11-09/receipt.json),300с/960jobs/4workers,111fault checks;retention толькоpreview.
+## Сохранённые показатели
 
-## Остаток и продолжение
+[r21](../verification/acceptance-control-2026-11-09-r21/summary.json):145 bounded/204 unproven из349;полные0/35 и0/349,Production NO-GO. Scoped Workbench saved-mode P2 остаётся59/59;новый large-upload transport этимне сертифицируется. DataSet/Analytics/Store/schema неизменны;общиеP2 и1M NDJSON не повторялись.
 
-Владелец поручил весь локальный список;обычные технические действия не требуют повторного разрешения. Следующий конкретный import-шаг — потоковый canonical JSON вlarge-datasets браузерной форме сreuse reader,локализованными ошибками,resume/cancel иbounded browser tests;не повторять1M NDJSON безизменений. Далее204 factor proofs,полные service criteria,история/сравнение,интерфейс,данные,нагрузки,backup,операторы иproduction preparation по [очереди](EXECUTION_QUEUE_RU.md).
+Предыдущие этапы: [CLI JSON>16MiB/32M PHP](../verification/large-json-array-2026-11-09/receipt.json), [signed attribution+A21/E08](../verification/attribution-signed-2026-11-09/receipt.json). Ихрасчётные доказательства сохранены.
 
-Не закрывать human screen-reader/PDF-UA/все браузеры,retention/RPO/RTO approval,длительные нагрузки,внешние источники,live-платежи ипилот наоснованииfixtures. Реальные интеграции/production не подключать. Общую регрессию,PDF всех35 иDocker build/ZIP безоснований не повторять;сохранятьисторическиеreceipts иудалять только собственные подтверждённые временные файлы.
+## Продолжение утверждённого плана
+
+Обычная локальная работа уже разрешена владельцем. Следующий содержательный import-блок — native envelopes дляlarge-datasets безповышения прежнихgates;сначала использовать актуальные native-reader proofs,неповторятьвесьпроект. Такжеоткрыты204 factor proofs,полная service semantic/resource/quality приёмка,история/сравнение,интерфейс,данные,нагрузки,backup,операторы иподготовка production по [очереди](EXECUTION_QUEUE_RU.md).
+
+Не объявлять human screen-reader/PDF-UA/Firefox/Safari,retention/RPO/RTO approval,внешние источники ипилот принятыми наоснованииfixtures. Реальные интеграции/production не подключать. Общую регрессию,1M импорт,PDF всех35,Docker rebuild/ZIP безобоснования не повторять;историческиеreceipts,рабочие данные/.local/backup сохранять.

@@ -1,6 +1,8 @@
-# Текущее состояние — 9 ноября 2026
+# Текущее состояние — 10 ноября 2026
 
-Последнее дополнение: потоковый canonical JSON-array CLI,проверен18MB/7000rows при32M PHP (peak8MiB). Browser JSON large-upload ещё не реализован. Актуальные проверки иостаток: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Расчёты/схема/счётчики приёмки неизменны.
+Текущее дополнение10ноября: canonical JSON-array browser upload/resume/pause/discard EN/RU/UA. Большаяфаза18MB/7000rows и51малыйbrowser checks подтверждены вобозначенном scope;native envelope не поддержан. Полные статусы не повышены;актуальный [журнал](CODEX_PROGRESS.md). Ниже — предыдущие этапы.
+
+Предыдущее дополнение: потоковый canonical JSON-array CLI,проверен18MB/7000rows при32M PHP (peak8MiB). Browser JSON large-upload ещё не реализован. Актуальные проверки иостаток: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Расчёты/схема/счётчики приёмки неизменны.
 
 Актуальное дополнение: signed revenue attribution иA21/E08 supplied HTTP factors. Новыйr21: **145 bounded/204 unproven**,полные0/35 и0/349. ScopedP2 остаётся59/59,4 изменённых режима проверены заново. Доказательства иследующий шаг: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Остальные разделы ниже — исторические этапы сдатированными показателями.
 

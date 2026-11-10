@@ -11,7 +11,7 @@ catch(Throwable $error){$code=in_array($error->getMessage(),['LARGE_DATASET_DISA
 
 <form id="dataset-upload" novalidate aria-describedby="upload-help"><fieldset id="upload-controls"><legend><?=$e($up['upload'])?></legend>
 <p id="upload-help"><?=$e($up['upload_help'])?></p>
-<label for="upload-file"><?=$e($up['file'])?></label><input id="upload-file" type="file" accept=".csv,.ndjson,.jsonl" required aria-describedby="upload-help">
+<label for="upload-file"><?=$e($up['file'])?></label><input id="upload-file" type="file" accept=".csv,.ndjson,.jsonl,.json" required aria-describedby="upload-help">
 <label for="upload-service"><?=$e($up['service'])?></label><select id="upload-service"><option value="gsc">GSC</option><option value="ga4">GA4</option></select>
 <label for="upload-start"><?=$e($up['start'])?></label><input id="upload-start" type="date" required>
 <label for="upload-end"><?=$e($up['end'])?></label><input id="upload-end" type="date" required>

@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/../../src/Security.php';
 require_once __DIR__.'/../../src/SessionGuard.php';
 require_once __DIR__.'/../../src/Db.php';
-require_once __DIR__.'/../../src/ServiceWorkbench/LargeDataset.php';require_once __DIR__.'/../../src/ServiceWorkbench/LargeDatasetText.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/LargeDataset.php';require_once __DIR__.'/../../src/ServiceWorkbench/LargeDatasetText.php';require_once __DIR__.'/../../src/ServiceWorkbench/JsonDatasetChunk.php';
 use AIVisiory\Security\{Security,SessionGuard};
 use AIVisiory\Infrastructure\Db;
 use AIVisiory\ServiceWorkbench\LargeDataset as D;use AIVisiory\ServiceWorkbench\LargeDatasetText as T;
@@ -20,7 +20,7 @@ try{
  }
  session_write_close();$project=filter_var($r['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
  $action=$r['action']??'summary';$id=$r['id']??'';if(!is_string($action)||!is_string($id))throw new InvalidArgumentException('INVALID_BODY');
- $base=['csrf','project_id','action','id','lang'];$fields=match($action){'create'=>['service','metadata','source_sha256','request_key'],'append'=>['sequence','rows','csv'],'finish'=>['rows','chunks','source_sha256'],'rows'=>['after','limit'],'groups'=>['dimension','after','limit'],'erase'=>['confirmation'],'status','summary','factors','list'=>[],default=>throw new InvalidArgumentException('INVALID_ACTION')};
+ $base=['csrf','project_id','action','id','lang'];$fields=match($action){'create'=>['service','metadata','source_sha256','request_key'],'append'=>['sequence','rows','csv','json_rows'],'finish'=>['rows','chunks','source_sha256'],'rows'=>['after','limit'],'groups'=>['dimension','after','limit'],'erase'=>['confirmation'],'status','summary','factors','list'=>[],default=>throw new InvalidArgumentException('INVALID_ACTION')};
  if(array_diff(array_keys($r),array_merge($base,$fields)))throw new InvalidArgumentException('UNKNOWN_DATASET_FIELD');
  $db=Db::connect();$t=$who['tenant_id'];$u=$who['user_id'];
  $integer=static function(string $field,int $default,int $min,int $max)use($r):int{$v=filter_var($r[$field]??$default,FILTER_VALIDATE_INT,['options'=>['min_range'=>$min,'max_range'=>$max]]);if($v===false)throw new InvalidArgumentException('INVALID_DATASET_INTEGER');return $v;};
@@ -35,7 +35,7 @@ try{
   default=>throw new InvalidArgumentException('INVALID_READ_ACTION')};
  else{
   if($action==='create'){if(!is_array($r['metadata']??null)||array_is_list($r['metadata']))throw new InvalidArgumentException('INVALID_BODY');$result=D::create($db,$t,$u,$project,$text('service'),$r['metadata'],$text('source_sha256'),$text('request_key'));}
-  elseif($action==='append'){if(!is_int($r['sequence']??null))throw new InvalidArgumentException('INVALID_BODY');if(array_key_exists('csv',$r)){if(array_key_exists('rows',$r)||!is_string($r['csv'])||strlen($r['csv'])>400000)throw new InvalidArgumentException('INVALID_BODY');$state=D::status($db,$t,$u,$project,$id);$r['rows']=AIVisiory\ServiceWorkbench\CsvDataset::parse($state['service'],$r['csv'])['rows'];}if(!is_array($r['rows']??null))throw new InvalidArgumentException('INVALID_BODY');$result=D::append($db,$t,$u,$project,$id,$r['sequence'],$r['rows']);}
+  elseif($action==='append'){if(!is_int($r['sequence']??null))throw new InvalidArgumentException('INVALID_BODY');if(array_key_exists('json_rows',$r)){if(array_key_exists('rows',$r)||array_key_exists('csv',$r))throw new InvalidArgumentException('INVALID_BODY');D::status($db,$t,$u,$project,$id);$r['rows']=AIVisiory\ServiceWorkbench\JsonDatasetChunk::decode($r['json_rows']);}elseif(array_key_exists('csv',$r)){if(array_key_exists('rows',$r)||!is_string($r['csv'])||strlen($r['csv'])>400000)throw new InvalidArgumentException('INVALID_BODY');$state=D::status($db,$t,$u,$project,$id);$r['rows']=AIVisiory\ServiceWorkbench\CsvDataset::parse($state['service'],$r['csv'])['rows'];}if(!is_array($r['rows']??null))throw new InvalidArgumentException('INVALID_BODY');$result=D::append($db,$t,$u,$project,$id,$r['sequence'],$r['rows']);}
   elseif($action==='finish'){if(!is_int($r['rows']??null)||!is_int($r['chunks']??null))throw new InvalidArgumentException('INVALID_BODY');$result=D::finish($db,$t,$u,$project,$id,$r['rows'],$r['chunks'],$text('source_sha256'));}
   elseif($action==='erase'){if(($r['confirmation']??null)!=='DELETE LARGE DATASET')throw new InvalidArgumentException('CONFIRMATION_REQUIRED');D::erase($db,$t,$u,$project,$id);$result=['deleted'=>true];}
   else throw new InvalidArgumentException('INVALID_WRITE_ACTION');
@@ -44,4 +44,4 @@ try{
 }catch(LengthException $e){$send('REQUEST_TOO_LARGE',413);}
 catch(InvalidArgumentException|JsonException $e){$error=$e instanceof JsonException?'INVALID_JSON':(preg_match('/^[A-Z][A-Z0-9_]{2,79}$/D',$e->getMessage())?$e->getMessage():'INVALID_DATA');$send($error,$error==='UNSUPPORTED_CONTENT_TYPE'?415:422);}
 catch(DomainException $e){$error=preg_match('/^[A-Z][A-Z0-9_]{2,79}$/D',$e->getMessage())?$e->getMessage():'OPERATION_CONFLICT';$send($error,409);}
-catch(Throwable $e){$code=in_array($e->getMessage(),['LARGE_DATASET_NOT_FOUND','LARGE_DATASET_DISABLED'],true)?404:Security::errorCode($e);$send(match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',default=>'SERVICE_UNAVAILABLE'},$code===500?503:$code);}
+catch(Throwable $e){if($e->getMessage()==='CSRF_INVALID'){$send('CSRF_INVALID',403);exit;}$code=in_array($e->getMessage(),['LARGE_DATASET_NOT_FOUND','LARGE_DATASET_DISABLED'],true)?404:Security::errorCode($e);$send(match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',default=>'SERVICE_UNAVAILABLE'},$code===500?503:$code);}

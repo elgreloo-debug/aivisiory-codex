@@ -1,0 +1,24 @@
+{
+  "status": "PASS_SELECTED_LARGE_UPLOAD_PHASE",
+  "source_report": "browser-final/browser.json",
+  "source_report_completed": false,
+  "selected_passed_checks": [
+    "JSON chunk commits before lostresponse",
+    "lost response exercised",
+    "partial dataset retained",
+    "wrongfile refused withoutwrite",
+    "upload completes en",
+    "one completed dataset en",
+    "7000 rows afterresume",
+    "independent GSC totals",
+    "source SHA exact"
+  ],
+  "large_source": {
+    "bytes": 18002894,
+    "rows": 7000,
+    "chunks": 91,
+    "sha256": "1dbdf7735bb261f33bad0b6bb11afcdb473f525a72975fbbaf56141167395439"
+  },
+  "later_failure": "Expected precise CSRF_INVALID,butAPI previouslycollapsed ittoFORBIDDEN. Updatedonlyerror classification;HTTP403 retained. Full smallregression afterfix51PASS.",
+  "reuse_review": "JSON reader/raw chunk decoder/successful append unchanged afterlarge-phase pass;no secondlarge run. Originalfailed report preserved,not relabelledwholePASS."
+}

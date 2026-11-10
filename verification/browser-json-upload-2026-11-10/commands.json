@@ -1,0 +1,51 @@
+{
+  "node": [
+    "node --check public/assets/js/large-upload-reader.js",
+    "node --check public/assets/js/large-upload.js",
+    "node tests/large_upload_reader_20261106.cjs",
+    "node tests/large_upload_json_20261110.cjs"
+  ],
+  "php": {
+    "runner": "scripts/run_php_unit_with_environment_report.py",
+    "tests": [
+      "tests/json_dataset_chunk_20261110.php",
+      "tests/large_dataset_text_20261106.php",
+      "tests/integration/large_dataset_http_20261106.php"
+    ],
+    "env": {
+      "AIVISIORY_DISPOSABLE_DB": "YES",
+      "AIVISIORY_LARGE_DATASET_ENABLED": "YES"
+    },
+    "timeout_seconds": 60
+  },
+  "large_browser_phase": {
+    "command": [
+      "python3",
+      "tests/browser_json_upload_20261110.py"
+    ],
+    "env": {
+      "AIVISIORY_BROWSER_JSON_OUT": "verification/browser-json-upload-2026-11-10/browser-final"
+    },
+    "result": "large-phase-review.json",
+    "note": "Overalloldharness report fails laterCSRF expectation;onlyexplicit passinglargephase reused."
+  },
+  "final_browser": {
+    "command": [
+      "python3",
+      "tests/browser_json_upload_20261110.py"
+    ],
+    "env": {
+      "AIVISIORY_BROWSER_JSON_SMALL": "YES",
+      "AIVISIORY_BROWSER_JSON_OUT": "verification/browser-json-upload-2026-11-10/browser-regression"
+    },
+    "result": "browser-regression/browser.json"
+  },
+  "not_run": [
+    "million-row NDJSON",
+    "full regression",
+    "PDF",
+    "Firefox/Safari",
+    "real APIs",
+    "production"
+  ]
+}

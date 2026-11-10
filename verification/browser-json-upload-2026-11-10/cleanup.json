@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "browser_reports_cleanup_errors": [],
+  "removed_own_temporary_paths": [
+    "/tmp/aivisiory-audit-20261103-mysql-1-diag-20261110.log",
+    "/tmp/aivisiory-audit-20261103-scheduler-1-diag-20261110.log",
+    "/tmp/aivisiory-browser-json-pycache"
+  ],
+  "own_fixture_cleanup": "Each browserattempt finally removedown datasets/projects/users/session/statefile,temp sourcefiles andPHP server/log. Existing user data andhistorical receipts preserved.",
+  "private_files_modified": false
+}

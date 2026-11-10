@@ -1,0 +1,25 @@
+{
+  "provenance": "Transcribed from executed stdout;not an additionalrun",
+  "results": [
+    {
+      "command": [
+        "node",
+        "tests/large_upload_reader_20261106.cjs"
+      ],
+      "status": "PASS",
+      "assertions": 26
+    },
+    {
+      "command": [
+        "node",
+        "tests/large_upload_json_20261110.cjs"
+      ],
+      "status": "PASS",
+      "assertions": 50
+    }
+  ],
+  "syntax": [
+    "public/assets/js/large-upload-reader.js",
+    "public/assets/js/large-upload.js"
+  ]
+}

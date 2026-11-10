@@ -1,0 +1,16 @@
+{
+  "initial": {
+    "mysql": "stopped exit255,OOM=false",
+    "scheduler": "restart loop withBACKUP_CONNECTION_FAILED",
+    "cause_of_mysql_stop": "not established"
+  },
+  "actions": [
+    "start existingMySQL container withsame persistentvolume",
+    "restart existingscheduler afterMySQL healthy"
+  ],
+  "after": {
+    "mysql": "healthy",
+    "scheduler": "healthy"
+  },
+  "scope": "Local environment recovery only;not full fault/RPO/RTO acceptance. No image rebuild,volume/container recreation,secret/config replacement ordata deletion."
+}

@@ -1,0 +1,157 @@
+"""Local Playwright acceptance of raw canonical JSON upload, resume and errors; no external API."""
+from pathlib import Path
+import hashlib, json, os, secrets, subprocess, tempfile, time, urllib.request
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/os.getenv('AIVISIORY_BROWSER_JSON_OUT','verification/browser-json-upload-2026-11-10/browser')
+if not OUT.resolve().is_relative_to((ROOT/'verification').resolve()) or OUT.exists():
+    raise SystemExit('NEW_PROOF_REQUIRED')
+for parent in OUT.parents:
+    if parent==ROOT: break
+    if parent.is_symlink() or (parent/'receipt.json').exists(): raise SystemExit('REFUSE_SEALED_OUTPUT')
+OUT.mkdir(parents=True)
+ENV=os.environ.copy()
+for key in ['DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH']: ENV.pop(key,None)
+DOCKER=['docker','--host=unix:///var/run/docker.sock']
+CONTAINER='aivisiory-audit-20261103-scheduler-1'
+fixture_path='/tmp/aivisiory-browser-upload-json-'+secrets.token_hex(8)+'.json'
+EXEC=['exec','-e','AIVISIORY_DISPOSABLE_DB=YES','-e','AIVISIORY_LARGE_DATASET_ENABLED=YES','-e','AIVISIORY_ENV=test','-e','AIVISIORY_BROWSER_FIXTURE_PATH='+fixture_path,CONTAINER]
+texts=json.loads((ROOT/'config/large_dataset_text_20261106.json').read_text())
+checks=[];ids=None;pid=None;browser=None;completed=False;lost=False;lose_next=False;pause_next=False;writes=0
+small_regression=os.getenv('AIVISIORY_BROWSER_JSON_SMALL')=='YES';source_rows=1001 if small_regression else 7000
+temporary=tempfile.TemporaryDirectory(prefix='aivisiory-browser-json-')
+temp=Path(temporary.name);details={};cleanup_errors=[]
+
+def command(args):
+    run=subprocess.run(DOCKER+args,env=ENV,text=True,capture_output=True,timeout=45)
+    if run.returncode: raise RuntimeError('LOCAL_TEST_COMMAND_FAILED: '+run.stderr[-600:])
+    return run.stdout.strip()
+def fixture(action): return json.loads(command(EXEC+['php','tests/support/BrowserUploadFixture.php',action]))
+def check(name,ok):
+    checks.append({'name':name,'status':'PASS' if ok else 'FAIL'})
+    if not ok: raise AssertionError(name)
+
+try:
+    networks=json.loads(command(['inspect','--format','{{json .NetworkSettings.Networks}}',CONTAINER]))
+    addresses=[item['IPAddress'] for item in networks.values() if item.get('IPAddress')]
+    if len(addresses)!=1: raise RuntimeError('ONE_LOCAL_CONTAINER_ADDRESS_REQUIRED')
+    address=addresses[0]
+    port=command(EXEC+['php','-r','$s=stream_socket_server("tcp://0.0.0.0:0");echo parse_url("tcp://".stream_socket_get_name($s,false),PHP_URL_PORT);'])
+    if not port.isdigit(): raise RuntimeError('INVALID_LOCAL_PORT')
+    log='/tmp/aivisiory-browser-json-'+secrets.token_hex(8)+'.log'
+    pid=command(EXEC+['sh','-c','php -S 0.0.0.0:'+port+' -t public scripts/dev_router.php >'+log+' 2>&1 & echo $!'])
+    if not pid.isdigit() or int(pid)<2: raise RuntimeError('INVALID_OWN_SERVER_PID')
+    base='http://'+address+':'+port+'/aivisiory'
+    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    for _ in range(40):
+        try: opener.open(base+'/login?lang=en',timeout=1).close();break
+        except OSError: time.sleep(.1)
+    else: raise RuntimeError('LOCAL_SERVER_UNAVAILABLE')
+    ids=fixture('create')
+    large=temp/'large.json'
+    with large.open('w',encoding='utf-8') as stream:
+        stream.write('\ufeff[')
+        for index in range(source_rows):
+            row={'date':'2026-10-20','query':('q'*480 if not small_regression else 'q')+f'{index:05d}','url':'https://example.org/'+('p'*1980+'/' if not small_regression else '')+str(index),'clicks':1,'impressions':2,'position':3}
+            stream.write((',' if index else '')+json.dumps(row,separators=(',',':')))
+        stream.write(']')
+    with large.open('rb') as stream: source_hash=hashlib.file_digest(stream,'sha256').hexdigest()
+    check('source profile byte bound',large.stat().st_size<16*1024*1024 if small_regression else large.stat().st_size>16*1024*1024)
+    small=temp/'gsc.json';small.write_text('[{"date":"2026-10-20","query":"small","url":"https://example.org/a","clicks":1,"impressions":2,"position":3}]')
+    malformed=temp/'invalid.json';malformed.write_text(small.read_text()+' trailing')
+    exponent=temp/'exponent.json';exponent.write_text(small.read_text().replace('"clicks":1,','"clicks":1e0,'))
+    ga=temp/'ga.json';ga.write_text(json.dumps([{'date':'2026-10-20','url':'https://example.org/a','channel':'organic','sessions':3,'converted_sessions':1,'conversions':0.125001,'revenue_cents':-125},{'date':'2026-10-20','url':'https://example.org/b','channel':'email','sessions':2,'conversions':0.874999,'revenue_cents':25}]))
+    with sync_playwright() as playwright:
+        launch={'executable_path':'/usr/bin/chromium','args':['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking']}
+        if ENV.get('HTTP_PROXY'): launch['proxy']={'server':ENV['HTTP_PROXY'],'bypass':'localhost,127.0.0.1,'+address}
+        browser=playwright.chromium.launch(**launch);context=browser.new_context(viewport={'width':1280,'height':900})
+        context.add_cookies([{'name':'PHPSESSID','value':ids['session'],'url':base,'httpOnly':True,'sameSite':'Lax'}])
+        page=context.new_page();page.set_default_timeout(30000)
+        page.add_init_script('''window.__maxSlice=0;File.prototype.text=function(){throw Error('WHOLE_FILE_READ');};File.prototype.arrayBuffer=function(){throw Error('WHOLE_FILE_READ');};File.prototype.slice=function(a,b){window.__maxSlice=Math.max(window.__maxSlice,b-a);return Blob.prototype.slice.call(this,a,b);};''')
+        def intercept(route):
+            global writes,lost,lose_next,pause_next
+            request=route.request
+            if request.method=='POST':
+                body=json.loads(request.post_data);writes+=1
+                if body.get('action')=='append' and lose_next:
+                    lose_next=False;response=route.fetch();check('JSON chunk commits before lostresponse',response.status==200);lost=True;route.abort('failed');return
+                if body.get('action')=='append' and pause_next:
+                    pause_next=False;response=route.fetch();check('JSON chunk commits beforepause',response.status==200);page.evaluate("()=>document.getElementById('upload-pause').click()");route.fulfill(response=response);return
+            route.continue_()
+        page.route('**/api/large-datasets',intercept)
+        def wait(predicate,arg=None,timeout=120):
+            deadline=time.monotonic()+timeout
+            while time.monotonic()<deadline:
+                if page.evaluate(predicate,arg): return
+                page.wait_for_timeout(80)
+            raise RuntimeError('LOCAL_BROWSER_STATE_TIMEOUT')
+        def open_page(lang,service='gsc'):
+            page.goto(base+'/large-datasets?project_id='+str(ids['projects'][0])+'&lang='+lang)
+            wait("()=>!!window.LargeUploadReader&&document.readyState==='complete'")
+            page.locator('#upload-start').fill('2026-10-01');page.locator('#upload-end').fill('2026-10-31');page.locator('#upload-service').select_option(service)
+        def start(path):
+            page.locator('#upload-file').set_input_files(str(path));page.locator('#upload-begin').click()
+            wait("()=>document.getElementById('dataset-upload').getAttribute('aria-busy')!=='true'")
+        def api(action,extra=None,post=False):
+            return page.evaluate('''async args=>{const c=JSON.parse(document.getElementById('large-dataset-config').textContent);const data={project_id:c.project_id,lang:c.lang,action:args.action,...args.extra};let url='/aivisiory/api/large-datasets';let options={};if(args.post){options={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf:c.csrf,...data})};}else url+='?'+new URLSearchParams(data);const r=await fetch(url,options);return {status:r.status,body:await r.json()};}''',{'action':action,'extra':extra or {},'post':post})
+        def erase_complete(dataset_id):
+            page.locator('#dataset-select').select_option(dataset_id);page.locator('#dataset-confirm').check();page.locator('#dataset-erase').click()
+            wait("id=>![...document.querySelectorAll('#dataset-select option')].some(x=>x.value===id)",dataset_id)
+        for lang in ['en','ru','uk']:
+            open_page(lang)
+            check('JSON selectable '+lang,'.json' in page.locator('#upload-file').get_attribute('accept'))
+            check('source help localized '+lang,'JSON' in page.locator('#upload-help').inner_text())
+            before=writes;start(malformed)
+            check('malformed source rejected beforewrite '+lang,writes==before)
+            check('localized syntax error '+lang,page.locator('#upload-error').inner_text()==texts[lang]['upload']['format'])
+            check('file error focus andassociation '+lang,page.locator('#upload-file').get_attribute('aria-invalid')=='true' and page.locator('#upload-file').evaluate('(e)=>e===document.activeElement') and 'upload-error' in page.locator('#upload-file').get_attribute('aria-describedby'))
+            if lang=='en':
+                lose_next=True;start(large);check('lost response exercised',lost)
+                current=api('list')['body']['items'];check('partial dataset retained',len(current)==1 and current[0]['state']=='OPEN' and current[0]['rows']>0)
+                before=writes;start(small);check('wrongfile refused withoutwrite',writes==before and page.locator('#upload-error').inner_text()==texts[lang]['upload']['mismatch'])
+                open_page(lang);start(large)
+            else:
+                page.locator('#upload-service').select_option('ga4');start(ga)
+            check('upload completes '+lang,page.locator('#upload-status').inner_text()==texts[lang]['upload']['done'])
+            current=api('list')['body']['items'];check('one completed dataset '+lang,len(current)==1 and current[0]['state']=='COMPLETED');dataset_id=current[0]['id'];summary=api('summary',{'id':dataset_id})['body']
+            if lang=='en':
+                check('all rows afterresume',summary['rows']==source_rows);check('independent GSC totals',summary['metrics']=={'clicks':source_rows,'impressions':2*source_rows,'ctr':.5,'position':3});check('source SHA exact',summary['source_sha256']==source_hash)
+                details['large_source']={'bytes':large.stat().st_size,'rows':source_rows,'chunks':summary['next_sequence'],'sha256':source_hash}
+                for extra,code in [({'json_rows':'[]','rows':[]},'INVALID_BODY'),({'json_rows':'[]','csv':'x'},'INVALID_BODY'),({'json_rows':'[]','unexpected':1},'UNKNOWN_DATASET_FIELD')]:
+                    response=api('append',{'id':dataset_id,'sequence':0,**extra},True);check('conflicting/unknown transport '+code,response['status']==422 and response['body']['error']==code)
+                response=api('append',{'id':dataset_id,'sequence':0,'json_rows':'[]','csrf':'invalid'},True);check('raw JSON CSRF retained',response['status']==403 and response['body']['error']=='CSRF_INVALID')
+                response=api('append',{'project_id':ids['projects'][1],'id':dataset_id,'sequence':0,'json_rows':'[}'},True);check('foreign project rejected beforedecode',response['status']==404)
+            else:
+                check('GA4 exactsigned andfractional totals '+lang,summary['metrics']['sessions']==5 and summary['metrics']['conversions']==1 and summary['metrics']['revenue_cents']==-100 and summary['metrics']['conversion_rate'] is None)
+            check('bounded browser reads '+lang,page.evaluate('window.__maxSlice===65536'))
+            for width in [390,1280]:
+                page.set_viewport_size({'width':width,'height':900});check('responsive '+lang+' '+str(width),page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+            erase_complete(dataset_id)
+            if lang=='ru':
+                open_page(lang);pause_next=True;start(small);check('pause keepsunfinished JSON',page.locator('#upload-status').inner_text()==texts[lang]['upload']['paused']);page.locator('#upload-discard').click()
+                check('discard requiresconfirmation',page.locator('#upload-error').inner_text()==texts[lang]['upload']['cancel_needed'])
+                page.locator('#upload-confirm').check();page.locator('#upload-discard').click();wait("()=>document.getElementById('dataset-upload').getAttribute('aria-busy')!=='true'")
+                check('own unfinished dataset discarded',not api('list')['body']['items'])
+            if lang=='uk':
+                open_page(lang);start(exponent)
+                check('exponent notsilently coerced',page.locator('#upload-error').inner_text()==texts[lang]['errors']['numeric'])
+                states=api('list')['body']['items'];check('invalid numeric source nevercompleted',len(states)==1 and all(x['state']=='OPEN' and x['rows']==0 for x in states))
+                page.locator('#upload-confirm').check();page.locator('#upload-discard').click();wait("()=>document.getElementById('dataset-upload').getAttribute('aria-busy')!=='true'")
+            page.screenshot(path=str(OUT/('form-'+lang+'.png')))
+        browser.close();browser=None
+    completed=True
+finally:
+    if browser:
+        try: browser.close()
+        except Exception: pass
+    if ids:
+        try: fixture('cleanup')
+        except Exception as error: cleanup_errors.append(type(error).__name__)
+    if pid and pid.isdigit():
+        try: command(['exec',CONTAINER,'kill',pid]);command(['exec',CONTAINER,'rm','-f',log])
+        except Exception as error: cleanup_errors.append(type(error).__name__)
+    temporary.cleanup()
+    (OUT/'browser.json').write_text(json.dumps({'completed':completed,'checks':checks,'details':details,'cleanup_errors':cleanup_errors,'profile':'small-regression' if small_regression else 'large-source','scope':'Actual local Chromium→HTTP→MySQL JSON upload,lost-ack reload/resume,wrongfile,EN/RU/UK,390/1280px,discard,raw numeric fidelity andAPI gates;not all browsers/full accessibility/provider acceptance.'},ensure_ascii=False,indent=2)+'\n')
+    if cleanup_errors: raise RuntimeError('OWN_FIXTURE_CLEANUP_FAILED')
+print('PASS',len(checks),'browser JSON upload checks')
