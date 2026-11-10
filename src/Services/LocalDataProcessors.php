@@ -6,7 +6,7 @@ require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclaredQuality.php';
 /** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
 final class LocalDataProcessors {
- public const DECLINE_VERSION='decline-quality-20261110';
+ public const DECLINE_VERSION='decline-decimal-threshold-20261110';
  public const VERSION='local-data-series-20261104';
  public const SUPPORTED=['action_plan','decline_detection','post_fix_impact','ctr_opportunities','ranking_opportunities','growth_opportunities'];
  private static function numeric($value):float {
@@ -29,6 +29,24 @@ final class LocalDataProcessors {
    $result[]=['date'=>$date,'value'=>self::numeric($point['value']??null)];$last=$date;
   }
   return $result;
+ }
+ /** Exact 5*current <= 4*previous for canonical JSON decimals; no epsilon band. */
+ private static function declineThreshold(float $previous,float $current):bool {
+  $precision=ini_get('serialize_precision');
+  try {ini_set('serialize_precision','-1');$left=self::decimalProduct($current,5);$right=self::decimalProduct($previous,4);}
+  finally {if($precision!==false)ini_set('serialize_precision',$precision);}
+  $power=min($left[1],$right[1]);$a=$left[0].str_repeat('0',$left[1]-$power);$b=$right[0].str_repeat('0',$right[1]-$power);$a=ltrim($a,'0')?:'0';$b=ltrim($b,'0')?:'0';
+  return strlen($a)<strlen($b)||(strlen($a)===strlen($b)&&strcmp($a,$b)<=0);
+ }
+ /** Bounded finite doubles have at most 17 significant digits and exponent -324..308. */
+ private static function decimalProduct(float $value,int $factor):array {
+  if($value==0.0)return ['0',0];
+  $text=json_encode($value,JSON_THROW_ON_ERROR);preg_match('/^([0-9]+)(?:\.([0-9]+))?(?:[eE]([+-]?[0-9]+))?$/D',$text,$m);
+  if(!$m)throw new \InvalidArgumentException('INVALID_NUMERIC_METRIC');
+  $digits=ltrim($m[1].($m[2]??''),'0');$power=(int)($m[3]??0)-strlen($m[2]??'');$carry=0;$out='';
+  for($i=strlen($digits)-1;$i>=0;$i--){$v=((int)$digits[$i])*$factor+$carry;$out=($v%10).$out;$carry=intdiv($v,10);}
+  if($carry)$out=$carry.$out;
+  return [$out===''?'0':$out,$power];
  }
  public static function run(string $service,array $input):array {
   if(!in_array($service,self::SUPPORTED,true))throw new \InvalidArgumentException('LOCAL_PROCESSOR_UNAVAILABLE');
@@ -87,7 +105,7 @@ final class LocalDataProcessors {
    $history=self::series($input['history']??null);$quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);$alerts=[];
    for($i=1;$i<count($history);$i++){
     $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
-    if($previous>0&&$current<$previous&&($previous-$current)/$previous>=0.2){
+    if($previous>0&&$current<$previous&&self::declineThreshold($previous,$current)){
      $alerts[]=['date'=>$history[$i]['date'],'previous'=>$previous,'current'=>$current,'change_percent'=>round(($current-$previous)/$previous*100,2),'severity'=>'high'];
     }
    }

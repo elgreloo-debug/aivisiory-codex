@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "base_commit": "68cfcb6",
+  "execution": "LOCAL",
+  "scope": "Exact decimal decline threshold within normalized float input contract; independent boundary and stored counterexamples",
+  "assertions": {
+    "boundaries": 67,
+    "mysql": 42,
+    "regression": 772
+  },
+  "primary_reports": [
+    "final.json",
+    "decimal-store.json"
+  ],
+  "reproduction": "reproduction.json; FAIL before implementation",
+  "hashes": {
+    "docs/CODEX_PROGRESS.md": "ae7d6c604cdc0ad2ffea6e9a35a1c9d008abda11fed97fc61035fda00b08540e",
+    "docs/CURRENT_STATUS_RU.md": "5f3b7c96d0dcbb1f60fa008afd00ea1f52c788f9e520e173ae9bbf7ecec24a1b",
+    "docs/EXECUTION_QUEUE_RU.md": "a5a828d1efb29616a21ff6f31f470046eba196861d0b808a24224cd4fc204cf7",
+    "src/Services/LocalDataProcessors.php": "aa1489365e38dfeb0d7e003eef2d18887bd19b81e2bfe3a428ddcfcbd99d10cf",
+    "tests/decline_quality_20261110.php": "4cdd06622495750f71f3e471c9a10c8fe28ffea0f113b203276bd9179bdc97be",
+    "tests/integration/decline_quality_20261110.php": "53b243e087ab8f80c0d7566a5cc827953d9ca9692c38c2e93095e5a70c7d9c3d",
+    "tests/decline_boundaries_20261110.php": "1dbff756f0a89c81fc502cfaa5157082e46c93302cade3192570c0b6da73dda0",
+    "verification/decline-boundaries-2026-11-10/decimal-store-logs/0-decline_quality_20261110.log": "38ca16cd60c2604b2c037276e0466d44f65c9c1fb1f4fde276ae05c82b2df298",
+    "verification/decline-boundaries-2026-11-10/decimal-store-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-boundaries-2026-11-10/decimal-store.json": "56b024d20e08ad24a84a2cf18a77d0b6465653836f46576625b6508513017cef",
+    "verification/decline-boundaries-2026-11-10/final-logs/0-decline_boundaries_20261110.log": "3a5abe739cfc5c39f0aa725d851f7b4c4be818f1bac3f26d3bff05964b21a468",
+    "verification/decline-boundaries-2026-11-10/final-logs/1-decline_quality_20261110.log": "c762a14e3f3651a4c3d7392bbe86f12410bc927ac24b2582f7c9143d80f757e0",
+    "verification/decline-boundaries-2026-11-10/final-logs/2-decline_quality_20261110.log": "134a016ecc1c47c6c18580c352a6d2cc7773ecff8d9bd0d50b40997bd8df10c3",
+    "verification/decline-boundaries-2026-11-10/final-logs/3-local_data_v238.log": "9bd7b879a98bdc66eb9956cfef0d699f69d5a946148c347e82c7bd64f358313a",
+    "verification/decline-boundaries-2026-11-10/final-logs/4-saved_metric_comparison_20261110.log": "550ab99144fe25e557de5ad3d6fa3610c2b986247afaf92328870fe4489f491c",
+    "verification/decline-boundaries-2026-11-10/final-logs/5-saved_metric_comparison_20261110.log": "87b6e5e5e3e8034836c7ce5fcb4f8c5f6910572328dfe7024be646d206289f17",
+    "verification/decline-boundaries-2026-11-10/final-logs/6-service_workbench_v276.log": "66fc3285f112ecd55b4652450bdedaee6a38735d55c2a2d26cb85b4709d7b504",
+    "verification/decline-boundaries-2026-11-10/final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-boundaries-2026-11-10/final.json": "72d2d955c1e995a24d09cfdfc7aff6c584786cc160fa8b60074a60799fbc71a4",
+    "verification/decline-boundaries-2026-11-10/reproduction-logs/0-decline_boundaries_20261110.log": "7de4214d2ed0111296a3915e7e2307bfd11b491e10399108e61a194b25816f32",
+    "verification/decline-boundaries-2026-11-10/reproduction-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-boundaries-2026-11-10/reproduction.json": "7127876dcdbea14c733364cff1eff145079028e1b7b7633377b9c7e4079a30f1",
+    "verification/decline-boundaries-2026-11-10/target-logs/0-decline_boundaries_20261110.log": "d5aea5130ee0b5f8d6e4800fe853ef66f035441dc7eef41cf169ac699cff82f5",
+    "verification/decline-boundaries-2026-11-10/target-logs/1-decline_quality_20261110.log": "c762a14e3f3651a4c3d7392bbe86f12410bc927ac24b2582f7c9143d80f757e0",
+    "verification/decline-boundaries-2026-11-10/target-logs/2-decline_quality_20261110.log": "134a016ecc1c47c6c18580c352a6d2cc7773ecff8d9bd0d50b40997bd8df10c3",
+    "verification/decline-boundaries-2026-11-10/target-logs/3-local_data_v238.log": "9bd7b879a98bdc66eb9956cfef0d699f69d5a946148c347e82c7bd64f358313a",
+    "verification/decline-boundaries-2026-11-10/target-logs/4-saved_metric_comparison_20261110.log": "550ab99144fe25e557de5ad3d6fa3610c2b986247afaf92328870fe4489f491c",
+    "verification/decline-boundaries-2026-11-10/target-logs/5-saved_metric_comparison_20261110.log": "87b6e5e5e3e8034836c7ce5fcb4f8c5f6910572328dfe7024be646d206289f17",
+    "verification/decline-boundaries-2026-11-10/target-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-boundaries-2026-11-10/target.json": "693b724df5a04778bb0a17c3e450688d2eeccc6af2a14905183b9ca850574040"
+  },
+  "limits": [
+    "No arbitrary-precision decimal input guarantee",
+    "Sparse observation gaps are not interpolated or daily-normalized",
+    "No new browser/visual/PDF-UA claim; renderers unchanged",
+    "Full acceptance remains0/35,0/349"
+  ]
+}
