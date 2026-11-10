@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "scope": "Requested Groq model selection;offline only",
+  "offline_tests": 15,
+  "live_calls_this_stage": 0,
+  "previous_run": {
+    "id": 42826121221,
+    "attempted_requests": 1,
+    "status": "FAIL",
+    "code": "FORBIDDEN"
+  },
+  "hashes": {
+    "scripts/groq_actions_smoke_20261110.py": "8b13fca7ca34b7c274ba526c827eff64efe7021f72d05b33e70268b797389644",
+    ".github/workflows/groq-manual-smoke.yml": "ae901c0d3101481a9720b0a14358f2749dfb18de56866d035fab371ef67be705",
+    "tests/test_groq_actions_smoke_20261110.py": "30a8807ea299f66f8d70f612b096f17fe7e109d31a99cc06a6afd1eea5c5b415",
+    "docs/GROQ_ACTIONS_RU.md": "b3309e1f578673a1fd4e843d468eecac189b620f9c19da5fb30b083c2590c1f7",
+    "docs/CODEX_PROGRESS.md": "30e479871d5bbe1e868590415d04135f2bd49ee6d12d9c61e806efc9b710a909",
+    "verification/groq-oss-selection-2026-11-10/unit.log": "7fae9788afb5ad7289217b4679bf3f5e3680e060e7ae68145924ef0392187327"
+  }
+}

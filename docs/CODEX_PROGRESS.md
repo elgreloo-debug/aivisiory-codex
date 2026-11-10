@@ -1,12 +1,12 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний этап: подготовлен ограниченный ручной Groq smoke в GitHub Actions
+## Последний этап: выбор openai/gpt-oss-120b в ручном Groq тесте
 
-База Git `974fb11`. Владелец сообщил о добавлении GROQ_API_KEY вGitHub Repository Secrets. Его наличие/валидность не читались и не подтверждались изчата. Подготовлены manual-only workflow иstandalone Python standard-library probe:3 requests×256output tokens,body≤4096bytes,response≤64KiB,no redirects/no retries,stop on error. Secret только вenv сетевого шага;sanitized artifact безraw text/headers/errors. Нет реальных customer data,customer billing,production activation илиизменения общихPHP gates.
+База Git `df51c3d`. По запросу владельца модель `openai/gpt-oss-120b` добавлена в allowlist иRun workflow options. Endpoint/Secret остаются Groq, не OpenAI API. Для модели reasoning_effort=low;caps3requests×256outputtokens,body/response bounds,fail-fast/no-retry иmanual authorization сохранены. **15 offline unittest cases PASS**;live requests в этомэтапе не выполнялись. [Инструкция](GROQ_ACTIONS_RU.md),[receipt](../verification/groq-oss-selection-2026-11-10/receipt.json).
 
-[Инструкция](GROQ_ACTIONS_RU.md),[receipt](../verification/groq-actions-preparation-2026-11-10/receipt.json). **14 offline unittest cases PASS**, YAML manual-only/minimal permissions проверены. Это подготовка кlive тесту, не live PASS и неquality acceptance. Модель allowlist, схема/порогusage/duplicatefields/finishreason, fail-fast/no-retry, error redaction, no-redirect иpre-network input/authorization guards проверены. Денежнаястоимость не рассчитана;token caps неmoney cap. Live запускается только явнымworkflow_dispatch authorization владельца после попаданияworkflow вmain.
+PR1 был объединён владельцем;первый реальный run42826121221 вернул HTTP403/FORBIDDEN после одного запроса EN,затем остановился. Sanitized artifact прочитан;точная причина отказа(account/model/region/IP) неизвестна. PASS подключения/качества не заявляется. Смена модели не гарантирует устранение403;на reasoning model256tokens могут дать truncation,бюджет автоматически не повышается. Отдельный малыйPR добавляет выбор модели вmain,безслияния всейветки. Повторный live запуск только вручную владельцем.
 
-Для Actions defaultbranch main нужен отдельный малый PR;без слияния всейнакопленнойветки. Слияние/production/liveзапуск автоматически не выполняются. Предыдущий delegatedpilot baseline иего неактивныйruntime статус сохранены ([решения](PILOT_BASELINE_RU.md)).
+Предыдущая подготовка:[Groq Actions proof](../verification/groq-actions-preparation-2026-11-10/receipt.json). Customer/production integration,PHP gates,данные иbilling не менялись.
 
 ## Сохранённые показатели
 
