@@ -1,0 +1,243 @@
+{
+  "status": "FAIL",
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 54,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 11,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 101,
+        "total_tokens": 510
+      },
+      "findings": [
+        {
+          "finding": "MISSING_TITLE",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the content to provide a proper page title.",
+          "verification_method": "Manually check the source for the missing title value."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 634
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 370,
+        "completion_tokens": 29,
+        "total_tokens": 399
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 471
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 411,
+        "completion_tokens": 124,
+        "total_tokens": 535
+      },
+      "findings": [
+        {
+          "finding": "MISSING_TITLE",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте наличие заголовка страницы и заполните поле page_title.",
+          "verification_method": "Сравнить фактическое содержимое страницы с ожидаемым заголовком, используя ручную проверку или автоматический скрипт."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 707
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 27,
+        "total_tokens": 399
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 341
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 412,
+        "completion_tokens": 122,
+        "total_tokens": 534
+      },
+      "findings": [
+        {
+          "finding": "MISSING_TITLE",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте, чи вказано назву сторінки у наданих даних.",
+          "verification_method": "Перевірка фактичного вмісту поля page_title у вихідних даних."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 743
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 373,
+        "completion_tokens": 27,
+        "total_tokens": 400
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 408
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 198,
+        "total_tokens": 652
+      },
+      "findings": [
+        {
+          "finding": "KEYWORD_EVIDENCE_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the keyword data for \"Replacement bicycle brake pads\" and obtain the missing search volume metrics from a reliable keyword research tool.",
+          "verification_method": "Validate the search volume by querying an authoritative SEO platform (e.g., Google Keyword Planner, Ahrefs, SEMrush) and compare the results to the supplied evidence."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 800
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 373,
+        "completion_tokens": 30,
+        "total_tokens": 403
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 334
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 456,
+        "completion_tokens": 170,
+        "total_tokens": 626
+      },
+      "findings": [
+        {
+          "finding": "KEYWORD_EVIDENCE_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте наличие данных о поисковом объёме для темы «Replacement bicycle brake pads».",
+          "verification_method": "Сравнить с официальными инструментами аналитики поисковых запросов (например, Яндекс.Вебмастер, Google Keyword Planner) и добавить недостающие значения."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 998
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 30,
+        "total_tokens": 405
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 572
+    },
+    {
+      "status": "FAIL",
+      "service": "keyword_recommendations",
+      "language": "uk",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED"
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false
+}
