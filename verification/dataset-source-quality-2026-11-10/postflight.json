@@ -1,0 +1,18 @@
+{
+  "syntax": "PASS: JS large-datasets, PHP LargeDataset and changed integration tests, Python browser harness",
+  "translations": "PASS: 125 matching nonempty leaves EN/RU/UK; runtime ua alias unchanged",
+  "targeted_php": {
+    "native_mysql": 41,
+    "canonical_mysql": 34,
+    "http": 66,
+    "translations": 69
+  },
+  "browser": {
+    "checks": 139,
+    "completed": true,
+    "cleanup_errors": [],
+    "profile": "small GSC/GA4/canonical only"
+  },
+  "scope": "Four data views: limited, sampled, unknown and supplied-complete remain unverified; no formula/status/version/schema changes",
+  "reused": "Prior large-native upload and million-row/ PDF proofs; no heavy rerun"
+}

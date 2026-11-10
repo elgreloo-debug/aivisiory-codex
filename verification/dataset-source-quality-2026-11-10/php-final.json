@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/large_native_dataset_20261110.php",
+      "status": "PASS",
+      "log": "verification/dataset-source-quality-2026-11-10/php-final-logs/0-large_native_dataset_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":41,\"scope\":\"Native server persistence; synthetic supplied envelopes, no provider verification\"}\n",
+      "seconds": 6.03
+    },
+    {
+      "file": "tests/integration/large_dataset_20261105.php",
+      "status": "PASS",
+      "log": "verification/dataset-source-quality-2026-11-10/php-final-logs/1-large_dataset_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":34}\n",
+      "seconds": 0.505
+    },
+    {
+      "file": "tests/integration/large_dataset_http_20261106.php",
+      "status": "PASS",
+      "log": "verification/dataset-source-quality-2026-11-10/php-final-logs/2-large_dataset_http_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":66,\"scope\":\"Real local PHP HTTP, persisted sessions, CSRF, project\\/owner access, retained rows\\/groups\\/factors and confirmed erase; no external calls.\"}\n",
+      "seconds": 1.671
+    },
+    {
+      "file": "tests/large_dataset_text_20261106.php",
+      "status": "PASS",
+      "log": "verification/dataset-source-quality-2026-11-10/php-final-logs/3-large_dataset_text_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":69}\n",
+      "seconds": 0.018
+    }
+  ],
+  "assertions_enabled": true
+}

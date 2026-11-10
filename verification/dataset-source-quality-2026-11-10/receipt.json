@@ -1,0 +1,59 @@
+{
+  "base_commit": "e695e508714a525e3a2d9f632649b31f91d284f3",
+  "scope": "Four data views: limited, sampled, unknown and supplied-complete remain unverified; no formula/status/version/schema changes",
+  "results": {
+    "native_mysql": 41,
+    "canonical_mysql": 34,
+    "http": 66,
+    "translations": 69,
+    "browser": 139,
+    "translation_leaves": 125
+  },
+  "commands": [
+    "node --check public/assets/js/large-datasets.js",
+    "php -l <LargeDataset and two changed integration tests>",
+    "run_php_unit_with_environment_report.py --only native_mysql --only canonical_mysql --only http --only translations (see php-final.json)",
+    "AIVISIORY_BROWSER_QUALITY_OUT=verification/dataset-source-quality-2026-11-10/browser-final python3 tests/browser_dataset_quality_20261110.py",
+    "python3 -m py_compile tests/browser_dataset_quality_20261110.py"
+  ],
+  "diagnostic": "First browser attempt correctly passed source views; then maxSlice guard was checked after reload reset it to0. Guard moved before reload, product unchanged. Initial failure/cleanup report retained.",
+  "acceptance": {
+    "fully_accepted_services": 0,
+    "fully_accepted_factors": 0,
+    "bounded_factors": 145,
+    "unproven_factors": 204,
+    "production": "NO-GO"
+  },
+  "limitations": [
+    "No real API/provider ownership or freshness verification",
+    "No full manual accessibility, Firefox/Safari, PDF/UA",
+    "No new semantic factor certification",
+    "No measured global project completion percentage or approved effort weights"
+  ],
+  "sha256": {
+    "config/large_dataset_text_20261106.json": "bdc966719a14b7a58260679ac283b744b99a5e3608790756867327f6f9737c5a",
+    "docs/BROWSER_UPLOAD_2026_11_06_RU.md": "8ecd3a7d0ad79e9e9d4b6c472103baa687dce79808763cdb1604a9ac21cfe757",
+    "docs/CODEX_PROGRESS.md": "453ecbe2a39ad3470428c82070d359c0b05fc697073fd33859539022b729d7de",
+    "docs/CURRENT_STATUS_RU.md": "991d454b8721ddc9927c4ceff0a30ef78f45cbea7900c31b30cd7a7b5febbf95",
+    "docs/EXECUTION_QUEUE_RU.md": "211361cadca39c950d641aafdd8b7baa6d28015fb4855b63c572a87cd9ba43f6",
+    "public/assets/js/large-datasets.js": "e125c8cb94bb0b74767b1f850ca52b9e00ab6eda349be3591ce9bdadd5753611",
+    "src/ServiceWorkbench/LargeDataset.php": "3eecaf2c8ac35dbc3d381e07adc1db4989eb978c217656b009b67c1829bec898",
+    "tests/browser_dataset_quality_20261110.py": "d5e6831b966d58b5964e8476618df9eaef9268295a392ff73365384ae44abdba",
+    "tests/fixtures/p1_input_modes_20261106/extra.json": "8f883b9eaf5642ff409b6d61b3734fb086f7d0ff70efd62ae85fb27d6e2bd5ee",
+    "tests/integration/large_dataset_20261105.php": "df5a873c870f189360cd253a2a1c009b82ddea67c010a77656f8a0b3531eb0e6",
+    "tests/integration/large_native_dataset_20261110.php": "0362e21fb97b82dd633221de5d5a1ae2f27e4441b40e585907a8a19b6ac316ae",
+    "tests/support/BrowserUploadFixture.php": "33a1d235e000ba0206d39d6021baa2d94e6258442106d3d790ff151beb212d30",
+    "verification/dataset-source-quality-2026-11-10/browser-final/browser.json": "fffa22ec9ac0bced13e0a1dbbc3f17aa2cebacc6b12c9e8a6099e629315b658a",
+    "verification/dataset-source-quality-2026-11-10/browser-final/form-en.png": "c0c51437fedbe7e98a1772c44727199a1205757f787999c575fb38f9fd355940",
+    "verification/dataset-source-quality-2026-11-10/browser-final/form-ru.png": "79a098335dba72182fa8633701762839a54ebdf55bcea9e713442789dbcf4a3b",
+    "verification/dataset-source-quality-2026-11-10/browser-final/form-uk.png": "14dee73fac35d92db5defdda276c03fc0d93dc9218870e009019dbdacabef3ab",
+    "verification/dataset-source-quality-2026-11-10/browser/browser.json": "5db77d8adf57734798c243f67f3c1aadce3cfdb0e51f621f736f38d383def6a3",
+    "verification/dataset-source-quality-2026-11-10/php-final-logs/0-large_native_dataset_20261110.log": "1760f2d2da37ae6670a60c3f665a2158ec48771e598b9521a70293f27ffafe5b",
+    "verification/dataset-source-quality-2026-11-10/php-final-logs/1-large_dataset_20261105.log": "0549746359b6cb2b38140a2513a13c207c38f7a93a132c0fddb47e7874653b76",
+    "verification/dataset-source-quality-2026-11-10/php-final-logs/2-large_dataset_http_20261106.log": "e35595d2f6d08583779a58faaba60a468248c158b5af7ad8dd198c0620734559",
+    "verification/dataset-source-quality-2026-11-10/php-final-logs/3-large_dataset_text_20261106.log": "654ec3faee5924363f9297798416dd386ab8046ef1a03b03efd13c7321bd0699",
+    "verification/dataset-source-quality-2026-11-10/php-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/dataset-source-quality-2026-11-10/php-final.json": "826dd5cef250b60b4e88d58494a568ae6587fb64d43f30d20782af0bbe6b75ef",
+    "verification/dataset-source-quality-2026-11-10/postflight.json": "68fad9e23f305d41ad1d366a34a92d8b48953dbdeb5c1c08568b49c51087f25a"
+  }
+}

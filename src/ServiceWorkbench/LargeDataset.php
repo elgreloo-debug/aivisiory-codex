@@ -83,7 +83,7 @@ final class LargeDataset {
  }
  public static function rows(\PDO $db,int $t,int $u,int $p,string $id,int $after=0,int $limit=100):array{
   self::status($db,$t,$u,$p,$id);if($after<0||$after>self::MAX_ROWS||$limit<1||$limit>500)throw new \InvalidArgumentException('INVALID_DATASET_CURSOR');$s=self::read($db,$t,$u,$p,$id);if($s['state']!=='COMPLETED')throw new \DomainException('LARGE_INCOMPLETE');
-  $q=$db->prepare('SELECT row_no,row_json FROM large_dataset_rows WHERE dataset_id=? AND row_no>? ORDER BY row_no LIMIT '.$limit);$q->execute([$id,$after]);$rows=[];$next=$after;foreach($q as $row){$next=(int)$row['row_no'];$rows[]=json_decode($row['row_json'],true,32,JSON_THROW_ON_ERROR);}return ['rows'=>$rows,'next_cursor'=>$next,'has_more'=>$next<(int)$s['row_count']];
+  $q=$db->prepare('SELECT row_no,row_json FROM large_dataset_rows WHERE dataset_id=? AND row_no>? ORDER BY row_no LIMIT '.$limit);$q->execute([$id,$after]);$rows=[];$next=$after;foreach($q as $row){$next=(int)$row['row_no'];$rows[]=json_decode($row['row_json'],true,32,JSON_THROW_ON_ERROR);}return ['rows'=>$rows,'next_cursor'=>$next,'has_more'=>$next<(int)$s['row_count'],'source_context'=>json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR)['_source_context']??null];
  }
  /** Bounded output and query timeout; exact decimal strings preserve large financial totals. */
  public static function groups(\PDO $db,int $t,int $u,int $p,string $id,string $dimension,string $after='',int $limit=25):array{
@@ -103,7 +103,7 @@ final class LargeDataset {
   $sql='SELECT /*+ MAX_EXECUTION_TIME(10000) */ '.$key.' AS group_key,COUNT(*) AS row_count,'.$columns.' FROM large_dataset_rows WHERE dataset_id=? AND '.$key.'>CONVERT(? USING utf8mb4) COLLATE utf8mb4_bin GROUP BY group_key ORDER BY group_key LIMIT '.($limit+1);
   $q=$db->prepare($sql);$q->execute([$id,$after]);$items=$q->fetchAll(\PDO::FETCH_ASSOC);$more=count($items)>$limit;if($more)array_pop($items);
   foreach($items as &$item){$item['row_count']=(int)$item['row_count'];}unset($item);
-  return ['dimension'=>$dimension,'items'=>$items,'next_cursor'=>$items?$items[array_key_last($items)]['group_key']:$after,'has_more'=>$more,'numeric_encoding'=>'EXACT_DECIMAL_STRINGS','source'=>'USER_IMPORTED','independently_verified'=>false,'scope'=>'PROVIDED_DIMENSION_VALUES_NOT_PROVIDER_COMPLETENESS'];
+  return ['source_context'=>$summary['source_context'],'dimension'=>$dimension,'items'=>$items,'next_cursor'=>$items?$items[array_key_last($items)]['group_key']:$after,'has_more'=>$more,'numeric_encoding'=>'EXACT_DECIMAL_STRINGS','source'=>'USER_IMPORTED','independently_verified'=>false,'scope'=>'PROVIDED_DIMENSION_VALUES_NOT_PROVIDER_COMPLETENESS'];
  }
  /** Existing scalar factors remeasured over the whole retained dataset, not a preview. */
  public static function factors(\PDO $db,int $t,int $u,int $p,string $id):array{
@@ -115,7 +115,7 @@ final class LargeDataset {
    $add('H27',['currency'=>$s['metadata']['currency'],'sessions'=>$m['sessions'],'revenue_cents'=>$m['revenue_cents'],'revenue_minor_units_per_session'=>$m['sessions']?$m['revenue_cents']/$m['sessions']:null],$m['sessions']>0);
    foreach(['H31','O13'] as $factor)$add($factor,['currency'=>$s['metadata']['currency'],'revenue_cents'=>$m['revenue_cents']],true);
   }
-  $catalog=\AIVisiory\Seo\CanonicalFactorCatalog::load(dirname(__DIR__,2).'/config/factors.json');$report=\AIVisiory\Seo\CanonicalFactorCatalog::report($catalog,['factors'=>$items]);return ['version'=>self::VERSION,'factors'=>array_intersect_key($report['factors'],$items),'fully_accepted'=>false];
+  $catalog=\AIVisiory\Seo\CanonicalFactorCatalog::load(dirname(__DIR__,2).'/config/factors.json');$report=\AIVisiory\Seo\CanonicalFactorCatalog::report($catalog,['factors'=>$items]);return ['source_context'=>$s['source_context'],'version'=>self::VERSION,'factors'=>array_intersect_key($report['factors'],$items),'fully_accepted'=>false];
  }
  public static function erase(\PDO $db,int $t,int $u,int $p,string $id):void{
   try{self::begin($db,$t,$u,$p);LegalHold::assertUnheld($db,$t,$p);$s=self::read($db,$t,$u,$p,$id,true);$plan=['dataset_id'=>$id,'rows'=>(int)$s['row_count'],'bytes'=>(int)$s['byte_count']];

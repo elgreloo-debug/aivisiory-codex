@@ -38,3 +38,7 @@ Reader переиспользует tokenizer BatchImportReader, читает sl
 Поддержаны пауза при сканировании/отправке, потеря ответа/reload/resume, отказ при другом файле/настройках и подтверждённое удаление собственного незавершённого импорта. Ошибки и help EN/RU/UA, focus/aria-invalid остаются доступны. Неполнота rowCount/sampling/threshold контекста не становится доказанной полнотой провайдера. Источник USER_IMPORTED/unverified.
 
 [Receipt](../verification/browser-native-upload-2026-11-10/receipt.json): 55 native Chromium checks и 51 малый canonical regression PASS. Большой native профиль — 17 919 159 bytes/7000 строк/91 часть, точный SHA и независимые итоги после потери ответа/перезагрузки. Это не полная ручная доступность, Firefox/Safari, PDF или проверка реального API. CLI native остаётся отдельным неподдержанным путём.
+
+## Контекст качества во всех режимах просмотра
+
+Summary, rows, groups и factors теперь показывают сохранённые resource/timezone/coverage/sampling на EN/RU/UA. Incomplete/sampled выгрузка сопровождается предупреждением; отсутствующий контекст остаётся unknown. Заявления complete=true/sample=false не объявляются независимой проверкой провайдера. Rows/groups/factors API возвращают source_context так же, как summary; UI не делает дополнительный HTTP-запрос. [139 Chromium /210 PHP-MySQL-HTTP checks](../verification/dataset-source-quality-2026-11-10/receipt.json). Это ограниченная функциональная проверка, не полная доступность/PDF или приёмка источников.

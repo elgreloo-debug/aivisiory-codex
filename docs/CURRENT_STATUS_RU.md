@@ -1,6 +1,8 @@
 # Текущее состояние — 10 ноября 2026
 
-Текущее дополнение10ноября: canonical JSON-array browser upload/resume/pause/discard EN/RU/UA. Большаяфаза18MB/7000rows и51малыйbrowser checks подтверждены вобозначенном scope;native envelope не поддержан. Полные статусы не повышены;актуальный [журнал](CODEX_PROGRESS.md). Ниже — предыдущие этапы.
+Актуальный этап: native GSC/GA4 browser upload/resume и отображение source-quality во всех четырёх LargeDataset views. 139 новых Chromium и210 PHP/MySQL/HTTP/translation checks PASS. Полная приёмка остаётся0/35 и0/349;145 bounded/204 unproven. Проверки и ограничения: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Старые формулировки ниже относятся к прежним этапам.
+
+Предыдущий этап10ноября: canonical JSON-array browser upload/resume/pause/discard EN/RU/UA. Большаяфаза18MB/7000rows и51малыйbrowser checks подтверждены вобозначенном scope;native envelope не поддержан. Полные статусы не повышены;актуальный [журнал](CODEX_PROGRESS.md). Ниже — предыдущие этапы.
 
 Предыдущее дополнение: потоковый canonical JSON-array CLI,проверен18MB/7000rows при32M PHP (peak8MiB). Browser JSON large-upload ещё не реализован. Актуальные проверки иостаток: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Расчёты/схема/счётчики приёмки неизменны.
 

@@ -35,6 +35,10 @@ try{
   D::finish($db,$t,$u,$p,$id,count($rows),count($rows),$hash);$sum=D::summary($db,$t,$u,$p,$id);$m=$sum['metrics'];
   ln($sum['source_context']['complete']===false&&!$sum['independently_verified'],'incomplete source and provenance retained');
   ln(count(D::rows($db,$t,$u,$p,$id)['rows'])===count($rows),'all native rows retained');
+  ln(D::rows($db,$t,$u,$p,$id)['source_context']===$sum['source_context'],'row view source context retained');
+  ln(D::groups($db,$t,$u,$p,$id,$service==='gsc'?'query':'channel')['source_context']===$sum['source_context'],'group view source context retained');
+  ln(D::factors($db,$t,$u,$p,$id)['source_context']===$sum['source_context'],'factor view source context retained');
+
   $factors=D::factors($db,$t,$u,$p,$id)['factors'];$factor=$factors[$service==='gsc'?'K01':'H31'];ln($factor['evidence']['source_context']['complete']===false&&!$factor['evidence']['provider_independently_verified'],'factor source limitations retained');
   if($service==='gsc')ln($m['clicks']===5&&$m['impressions']===400&&$m['ctr']===0.0125&&$m['position']===7.0,'independent GSC oracle');
   else ln($m['sessions']===100&&$m['conversions']===3&&$m['revenue_cents']===1234&&$m['conversion_rate']===null,'independent KWD oracle; events are not sessions');

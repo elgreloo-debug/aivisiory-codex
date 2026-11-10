@@ -1,0 +1,228 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "source profile byte bound",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON selectable en",
+      "status": "PASS"
+    },
+    {
+      "name": "source help localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "malformed source rejected beforewrite en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized syntax error en",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus andassociation en",
+      "status": "PASS"
+    },
+    {
+      "name": "native wrong service rejected before write",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON chunk commits before lostresponse",
+      "status": "PASS"
+    },
+    {
+      "name": "lost response exercised",
+      "status": "PASS"
+    },
+    {
+      "name": "native header not stored in browser resume metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "partial dataset retained",
+      "status": "PASS"
+    },
+    {
+      "name": "wrongfile refused withoutwrite",
+      "status": "PASS"
+    },
+    {
+      "name": "upload completes en",
+      "status": "PASS"
+    },
+    {
+      "name": "one completed dataset en",
+      "status": "PASS"
+    },
+    {
+      "name": "all rows afterresume",
+      "status": "PASS"
+    },
+    {
+      "name": "independent GSC totals",
+      "status": "PASS"
+    },
+    {
+      "name": "source SHA exact",
+      "status": "PASS"
+    },
+    {
+      "name": "native source incompleteness preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "native factor context preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting/unknown transport INVALID_BODY",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting/unknown transport INVALID_BODY",
+      "status": "PASS"
+    },
+    {
+      "name": "conflicting/unknown transport UNKNOWN_DATASET_FIELD",
+      "status": "PASS"
+    },
+    {
+      "name": "raw JSON CSRF retained",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project rejected beforedecode",
+      "status": "PASS"
+    },
+    {
+      "name": "source warning visible en summary",
+      "status": "PASS"
+    },
+    {
+      "name": "source resource visible en summary",
+      "status": "PASS"
+    },
+    {
+      "name": "source timezone visible en summary",
+      "status": "PASS"
+    },
+    {
+      "name": "source flag rendered en summary",
+      "status": "PASS"
+    },
+    {
+      "name": "view source matches summary en summary",
+      "status": "PASS"
+    },
+    {
+      "name": "source warning visible en rows",
+      "status": "PASS"
+    },
+    {
+      "name": "source resource visible en rows",
+      "status": "PASS"
+    },
+    {
+      "name": "source timezone visible en rows",
+      "status": "PASS"
+    },
+    {
+      "name": "source flag rendered en rows",
+      "status": "PASS"
+    },
+    {
+      "name": "view source matches summary en rows",
+      "status": "PASS"
+    },
+    {
+      "name": "source warning visible en groups",
+      "status": "PASS"
+    },
+    {
+      "name": "source resource visible en groups",
+      "status": "PASS"
+    },
+    {
+      "name": "source timezone visible en groups",
+      "status": "PASS"
+    },
+    {
+      "name": "source flag rendered en groups",
+      "status": "PASS"
+    },
+    {
+      "name": "view source matches summary en groups",
+      "status": "PASS"
+    },
+    {
+      "name": "source warning visible en factors",
+      "status": "PASS"
+    },
+    {
+      "name": "source resource visible en factors",
+      "status": "PASS"
+    },
+    {
+      "name": "source timezone visible en factors",
+      "status": "PASS"
+    },
+    {
+      "name": "source flag rendered en factors",
+      "status": "PASS"
+    },
+    {
+      "name": "view source matches summary en factors",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown source visible en summary",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown source visible en rows",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown source visible en groups",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown source visible en factors",
+      "status": "PASS"
+    },
+    {
+      "name": "complete remains unverified en summary",
+      "status": "PASS"
+    },
+    {
+      "name": "complete remains unverified en rows",
+      "status": "PASS"
+    },
+    {
+      "name": "complete remains unverified en groups",
+      "status": "PASS"
+    },
+    {
+      "name": "complete remains unverified en factors",
+      "status": "PASS"
+    },
+    {
+      "name": "bounded browser reads en",
+      "status": "FAIL"
+    }
+  ],
+  "details": {
+    "large_source": {
+      "bytes": 559,
+      "rows": 3,
+      "chunks": 1,
+      "sha256": "fca42b1c9ae0527358cc86734d570e59879e77a997df0f78f908ba12b9d5fc70"
+    }
+  },
+  "cleanup_errors": [],
+  "profile": "small-regression",
+  "scope": "Local Chromium source-quality warnings in four views, incomplete GSC, sampled GA4 and unknown canonical context, EN/RU/UK; small regression only, not provider acceptance."
+}
