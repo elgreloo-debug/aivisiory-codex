@@ -1,0 +1,161 @@
+{
+  "version": "groq-quality-fixtures-20261110",
+  "scope": "Synthetic independent bounded task oracles, not complete SEO quality certification",
+  "languages": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "cases": {
+    "content": {
+      "expected_finding": "MISSING_TITLE",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "page_title",
+          "value": ""
+        }
+      ],
+      "empty_expected_findings": 0
+    },
+    "keyword_recommendations": {
+      "expected_finding": "KEYWORD_EVIDENCE_GAP",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "topic",
+          "value": "Replacement bicycle brake pads"
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "search_volume_available",
+          "value": "not supplied"
+        }
+      ],
+      "empty_expected_findings": 0
+    },
+    "content_gaps": {
+      "expected_finding": "SUPPLIED_CONTENT_GAP",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "own_topics",
+          "value": "brake pad installation"
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "supplied_competitor_topics",
+          "value": "brake pad installation; brake pad compatibility"
+        }
+      ],
+      "empty_expected_findings": 0
+    },
+    "search_intent": {
+      "expected_finding": "TRANSACTIONAL_QUERY_REVIEW",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "query",
+          "value": "buy bicycle brake pads"
+        }
+      ],
+      "empty_expected_findings": 0
+    },
+    "ai_page_analysis": {
+      "expected_finding": "MISSING_DESCRIPTION",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "page_description",
+          "value": ""
+        }
+      ],
+      "empty_expected_findings": 0
+    },
+    "geo_readiness": {
+      "expected_finding": "ENTITY_CLARITY_REVIEW",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "brand_name",
+          "value": "Atlas Cycles"
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "visible_entity_name",
+          "value": ""
+        }
+      ],
+      "empty_expected_findings": 0
+    },
+    "ai_mentions": {
+      "expected_finding": "SUPPLIED_CITATIONS_REVIEW",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "supplied_ai_response",
+          "value": "Atlas Cycles offers bicycle parts."
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "supplied_citations",
+          "value": "none provided"
+        }
+      ],
+      "empty_expected_findings": 0
+    },
+    "ctr_opportunities": {
+      "expected_finding": "SUPPLIED_LOW_CTR_REVIEW",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "clicks",
+          "value": 1
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "impressions",
+          "value": 200
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "position",
+          "value": 7
+        }
+      ],
+      "empty_expected_findings": 0
+    },
+    "action_plan": {
+      "expected_finding": "HIGH_PRIORITY_REVIEW",
+      "facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "finding_code",
+          "value": "MISSING_TITLE"
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "severity",
+          "value": "high"
+        }
+      ],
+      "empty_expected_findings": 0
+    }
+  }
+}

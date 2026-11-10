@@ -7,6 +7,7 @@ final class AIInputPrivacy {
   if(strlen($value)>2000)throw new \InvalidArgumentException('Input too large');
   $warnings=[];
   $patterns=[
+   'provider_key'=>'/\bgsk_[A-Za-z0-9_-]{20,}(?![A-Za-z0-9_-])/',
    'private_key'=>'/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/i',
    'bearer_token'=>'/\bBearer\s+[A-Za-z0-9._~+\/-]{12,}=?=?/i',
    'credential'=>'/\b(?:api[_-]?key|client[_-]?secret|access[_-]?token|password)\s*[:=]\s*[\x22\x27]?[^\s\x22\x27,;]{6,}/i',

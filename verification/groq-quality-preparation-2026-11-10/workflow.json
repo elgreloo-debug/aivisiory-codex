@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "manual_only": true,
+  "authorization_default": false,
+  "owner_only": true,
+  "single_service_calls": 6,
+  "all_services_calls": 54,
+  "output_tokens_per_call": 512,
+  "token_cap_is_not_money_cap": true,
+  "live_calls_this_stage": 0
+}

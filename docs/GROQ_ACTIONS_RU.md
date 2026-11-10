@@ -33,3 +33,5 @@ Workflow: `.github/workflows/groq-manual-smoke.yml`. Он использует R
 ## Подтверждённый запуск
 
 [Run42829677512](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42829677512):openai/gpt-oss-120b,EN/RU/UK3/3PASS,955tokens(735prompt+220completion). Подтверждение относится только кэтимsynthetic contract probes,не кSEOquality илиproduct integration. При чтенииотчёта новыхмодельныхзапросов не было. Production не включён,тарифнеподтверждён. Доказательства сохранены в`verification/groq-live-smoke-2026-11-10/`.
+
+Следующий отдельный этап: [Groq manual quality и полный остаток](GROQ_CLOSURE_RU.md). Этот workflow не заменяет smoke и не запускается автоматически.

@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../scripts/groq_quality_bridge_20261110.php';
+$n=0;function gq(bool $ok,string $why):void{global $n;$n++;if(!$ok)throw new RuntimeException($why);}
+function gqReject(callable $fn):void{try{$fn();throw new LogicException('invalid benchmark accepted');}catch(InvalidArgumentException $e){gq(true,'rejected');}}
+foreach(GroqQualityProbe::cases() as $service=>$case)foreach(['en','ru','uk'] as $lang)foreach(['positive','no_evidence'] as $scenario){
+ $request=GroqQualityProbe::prepare($service,$lang,$scenario);$body=$request['body'];gq($body['model']==='openai/gpt-oss-120b'&&$body['max_tokens']===512&&$body['reasoning_effort']==='low'&&$body['stream']===false,'bounded model request');gq(strlen(json_encode($body))<=4096,'request size');gq($request['prepared']['provider_called']===false,'no model called');
+ $f=['finding'=>$case['expected_finding'],'evidence_refs'=>array_map(fn($i)=>'fact_'.$i,array_keys($case['facts'])),'confidence'=>'LOW','recommendation'=>['en'=>'Review supplied fields','ru'=>'Проверьте предоставленные поля','uk'=>'Перевірте надані поля'][$lang],'verification_method'=>'Repeat against same supplied fields'];
+ $envelope=['object'=>'chat.completion','model'=>'openai/gpt-oss-120b','choices'=>[['index'=>0,'finish_reason'=>'stop','message'=>['role'=>'assistant','content'=>json_encode(['findings'=>$scenario==='positive'?[$f]:[]])]]],'usage'=>['prompt_tokens'=>100,'completion_tokens'=>100,'total_tokens'=>200]];
+ $out=GroqQualityProbe::evaluate($service,$lang,$scenario,$envelope);gq($out['status']==='PASS'&&$out['manual_semantic_review_required']===true,'bounded oracle not human acceptance');gq($out['product_integration_accepted']===false,'no product acceptance');
+ if($scenario==='positive')foreach(['wrong_rule','wrong_refs','high_confidence','wrong_locale','unknown_field','truncated','wrong_model','missing_usage'] as $mutation){$bad=$envelope;$row=$f;if($mutation==='wrong_rule')$row['finding']='UNKNOWN_RULE';if($mutation==='wrong_refs')$row['evidence_refs']=['fact_999'];if($mutation==='high_confidence')$row['confidence']='HIGH';if($mutation==='wrong_locale')$row['recommendation']='Other language';if($mutation==='unknown_field')$row['revenue']=999999;$bad['choices'][0]['message']['content']=json_encode(['findings'=>[$row]]);if($mutation==='truncated')$bad['choices'][0]['finish_reason']='length';if($mutation==='wrong_model')$bad['model']='other';if($mutation==='missing_usage')unset($bad['usage']);gqReject(fn()=>GroqQualityProbe::evaluate($service,$lang,$scenario,$bad));}
+}
+gqReject(fn()=>GroqQualityProbe::prepare('unknown','en','positive'));gqReject(fn()=>GroqQualityProbe::prepare('content','xx','positive'));
+echo json_encode(['status'=>'PASS','assertions'=>$n,'scope'=>'Nine services x three languages x positive/empty synthetic cases; request bounds and eight independent response counterexamples; offline only'])."\n";
