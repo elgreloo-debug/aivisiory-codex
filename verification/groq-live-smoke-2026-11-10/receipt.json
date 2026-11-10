@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "Actual Groq connection and three synthetic contract probes only",
+  "run_id": 42829677512,
+  "run_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42829677512",
+  "head_sha": "0311764165b5dce386d034fae9c10c2ba59bdc5d",
+  "artifact_id": 13771380784,
+  "model": "openai/gpt-oss-120b",
+  "prompt_tokens": 735,
+  "completion_tokens": 220,
+  "total_tokens": 955,
+  "new_calls_for_verification": 0,
+  "price": "NOT_CALCULATED_NO_VERIFIED_TARIFF",
+  "quality_acceptance": "NOT_ESTABLISHED",
+  "production_enabled": false,
+  "hashes": {
+    "verification/groq-live-smoke-2026-11-10/report.json": "72d2f53d3bf7c3a093e88a1fd5910329429cccb9818e3724e5405549c2a55ed1"
+  }
+}
