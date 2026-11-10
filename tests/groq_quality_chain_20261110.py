@@ -24,4 +24,5 @@ def bad_send(body,key):
     return response
 bad=m.run_suite('gsk_'+'x'*24,'all',send=bad_send)
 check(bad['status']=='FAIL' and bad['calls_attempted']==1 and bad['checks'][0]['code']=='QUALITY_CONTRACT_REJECTED')
+check(bad['checks'][0]['reason']=='INVALID_FINDING')
 print(json.dumps({'status':'PASS','assertions':n,'scope':'Actual Python→PHP prepare→synthetic transport→PHP Groq validator→sanitized report for54 service/locale/scenario cases, fail-fast invalid answer. No network.'}))

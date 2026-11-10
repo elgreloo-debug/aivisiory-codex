@@ -1,0 +1,18 @@
+{
+  "status": "RECORDED_FAILURE",
+  "run_id": 42833892652,
+  "head_sha": "8392ccd98b74f78b989f775a6062cc3fce7afe9c",
+  "artifact_id": 13772896940,
+  "planned_cases": 54,
+  "passed_cases": 10,
+  "failed_cases": 1,
+  "not_run_cases": 43,
+  "requests_attempted": 11,
+  "reported_passed_case_tokens": 4863,
+  "failed_case_usage": "NOT_RECORDED_BY_OLD_RUNNER",
+  "failure_reason": "Unknown beyond QUALITY_CONTRACT_REJECTED; raw failing response was not retained",
+  "new_provider_calls_for_diagnosis": 0,
+  "hashes": {
+    "verification/groq-quality-run-42833892652/report.json": "695cb43c9e4be27d278f125f0c92560b0e45636a9a3751153ef104614ec25af3"
+  }
+}

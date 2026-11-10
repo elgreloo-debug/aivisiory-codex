@@ -1,12 +1,12 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний этап: Groq hardening иbenchmark всех9 AI-контрактов
+## Последний этап: первый live quality FAIL и адресная диагностика
 
-База Git `d20c0fb`. По поручению закрыватьGroqзадачи исправленыbare-key privacy leak,unknownfindingfields,invalid timestamps/NaN/UTF8/NUL иnon-listfacts. ВалидныеRFC3339 offsets/fractions сохранены;невозможные даты иunknownoffset-00:00 отклоняются. Validatorversionai-evidence-contract-20261110. **235hardening +488benchmarkPHP +59actualPython→PHPchain assertions PASS**,23Python unittests PASS;расширеннаярегрессия16AI/PHP suites PASS. Толькоsynthetic/fake transport;новыхAPIcalls0.
+База Git `1f9efd4`. [Run42833892652](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42833892652),head8392ccd:10PASS/1FAIL/43NOT_RUN,11requests;остановкаkeyword_recommendations/uk/positive сQUALITY_CONTRACT_REJECTED. [Исходныйreport](../verification/groq-quality-run-42833892652/report.json),[receipt](../verification/groq-quality-run-42833892652/receipt.json). 4863tokens известныдля10PASS;usageнеудачногозапроса старыйrunner не сохранил. Точнаяпричина недоступна,сыройотклонённыйответ не сохранялся. Полныйquality PASS не заявлен.
 
-[Полный отчёт иостаток](GROQ_CLOSURE_RU.md),[receipt](../verification/groq-quality-preparation-2026-11-10/receipt.json). Все9контрактов×EN/RU/UK×positive/empty=54offlinecombinations. Подготовлен manual Groq quality workflow сservicechoice:6requests/one service или54/all,512outputtokens each;явноеподтверждение,owneronly,failfast,noretries,customerdata/billing/productionoff. Safe synthetic findings сохраняютсядлясемантическогоревью;refs/schema/locale-prefixнеполнаяqualityacceptance. ExistingPHPexecutiongatesнеослаблены;невыдуманыцены/бюджет/DBsettlement. CustomerE2E иполныеуслугиOPEN.
+Добавленыfixed reason enums иsafe usage дляFAIL;filterslanguage/scenario позволяютодинцелевойrequest вместо54. Оракулы/schema/refs/confidence/locale-checksнеослаблены;нет retries/fallback/budgetincrease. **490PHP/60actualPython→PHP assertions и26Python unittest cases PASS**;последнийtargetguardtypes отдельноPASS. [Диагностическийreceipt](../verification/groq-quality-diagnostics-2026-11-10/receipt.json),[инструкция](GROQ_CLOSURE_RU.md). НовыхGroqcallsприразборе0.
 
-Предыдущийliveconnection:[run42829677512](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42829677512),3/3PASS,955tokens. Передновымlive benchmark нуженмалыйPR вmain иручнойзапусквладельца. Ожидаемыйотчёт—not yetavailable;необъявлятьзадачиGroqполностьюзакрытыми.
+СледующийконкретныйшагпослемалогоPR:одинmanualcase service=keyword_recommendations,language=uk,scenario=positive. Проверитьreason;неповторятьуспешные10случаев иневидаватьнестабильныйповторзаотменуисторическогоFAIL. Остальные43случаяпоканеисполнялись. Customer/prod/billingнеподключены.
 
 ## Сохранённые показатели
 
