@@ -117,6 +117,44 @@ class GroqSmoke(unittest.TestCase):
             report = m.run(KEY, m.MODELS[0])
         self.assertEqual(report['checks'][0]['code'], 'AUTH_ERROR')
         self.assertNotIn(KEY, json.dumps(report))
+    def test_explicit_user_agent_and_no_extra_requests(self):
+        calls = []
+        class Reply:
+            status = 200
+            def __enter__(self): return self
+            def __exit__(self, *args): pass
+            def read(self, limit): return json.dumps(response()).encode()
+        class Opener:
+            def open(self, request, timeout):
+                calls.append(request)
+                return Reply()
+        with patch.object(m.urllib.request, 'build_opener', return_value=Opener()):
+            m.send(m.template(m.MODELS[0], 'en'), KEY)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0].get_header('User-agent'), 'AIVisiory-Groq-Smoke/1.1 (+https://aivisiory.com)')
+        self.assertEqual(calls[0].full_url, m.ENDPOINT)
+    def test_forbidden_classification_is_bounded_and_redacted(self):
+        import io
+        for raw, expected in [(b'error code: 1010', 'EDGE_1010'),
+            (b'<html>cloudflare</html>', 'EDGE_REJECTION'),
+            (json.dumps({'error':{'code':'unsupported_country','message':KEY}}).encode(), 'REGION_RESTRICTION'),
+            (json.dumps({'error':{'code':'model_permission_blocked','message':KEY}}).encode(), 'MODEL_PERMISSION'),
+            (json.dumps({'error':{'message':KEY}}).encode(), 'API_REJECTION_UNCLASSIFIED'),
+            (KEY.encode(), 'UNCLASSIFIED')]:
+            reads = []
+            class Body(io.BytesIO):
+                def read(self, n=-1):
+                    reads.append(n)
+                    return super().read(n)
+            error = m.urllib.error.HTTPError(m.ENDPOINT, 403, KEY, {}, Body(raw))
+            class Opener:
+                def open(self, *args, **kwargs): raise error
+            with patch.object(m.urllib.request, 'build_opener', return_value=Opener()):
+                result = m.run(KEY, m.MODELS[0])
+            self.assertEqual(reads, [4096])
+            self.assertEqual(result['checks'][0]['diagnostic'], expected)
+            self.assertEqual(result['calls_attempted'], 1)
+            self.assertNotIn(KEY, json.dumps(result))
     def test_missing_authorization_does_not_call_provider(self):
         with patch.dict(m.os.environ, {}, clear=True), patch.object(m, 'run', side_effect=AssertionError('network')):
             self.assertEqual(m.main(), 2)
