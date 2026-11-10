@@ -1,20 +1,19 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: D18, даты изменения в supplied HTML
+## Последний проверенный этап: CLI structural preflight и JSONL
 
-База Git `74b4f83`. Добавлен отдельный D18 declaration analyzer для page_seo: строгие календарные даты/timestamps, UTC equivalence, conflict/mixed precision/invalid evidence. Отсутствие — NOT_MEASURED, валидная декларация — OBSERVED, а не доказанная свежесть. Будущие даты не превращаются в актуальность текста. Limit100 деклараций/64bytes применяется opt-in только для page_seo; metadata/content и прочие callers сохраняют прежнее поведение.
+База Git `8f0b0aa`. Закрыт локальный пробел: import_large_dataset создавал OPEN до чтения хвоста файла. Теперь metadata и весь синтаксис файла проверяются до Db::connect/create. SHA-256 считается существующим bounded reader вместо прежнего hash_file прохода; затем hash/rows/chunks повторно сверяются после отправки. Число проходов остаётся2, весь файл в память не загружается. Добавлен alias .jsonl для NDJSON.
 
-[Контракт](MODIFIED_DATES_2026_11_10_RU.md), [receipt](../verification/modified-date-factor-2026-11-10/receipt.json), [финальный PHP](../verification/modified-date-factor-2026-11-10/isolated-final.json), [Chromium](../verification/modified-date-factor-2026-11-10/browser-isolated/browser.json).
+[Контракт](LARGE_DATASET_CONTRACT_2026_11_06_RU.md), [receipt](../verification/cli-import-preflight-2026-11-10/receipt.json), [runner](../verification/cli-import-preflight-2026-11-10/runner.json).
 
-- 23 независимых fixtures,273 новых oracle/реальных MySQL/ACL/replay/HTML/PDF/immutable reanalysis checks PASS.
-- 63 Chromium checks PASS: реальная форма/HTTP/Store, dynamic иSSR reload для conflict/repaired/missing, EN/RU/UK,390/1280px. JS/PHP syntax иlocale parity PASS.
-- Адресная регрессия:21 прежний HTML factor oracle143, HTML chain1291, MySQL93, A31/A35 oracle149, declaration chain164/MySQL24, четыре canonical/boundary guards PASS. Page method отделён новой версией; старые отчёты не переписываются. Переход21→22 HTML observations отражён в старом chain test.
-- Первые тестовые ошибки: MySQL JSON переставляет object keys; сравнение canonicalized с сохранением типов. Footer/header пересекал проверяемый PDF абзац; удаляются только известные служебные tokens перед text assertion. Product logic не подгонялась под PASS. После opt-in isolation повторён только затронутый профиль.
-- Все9 финальных PDF сохранены; superseded unsealed диагностические PDF/HTML удалены по inventory сhashes (9.3MB); runner logs иисторические receipts сохранены. Собственные DB/session/temporary-server fixtures очищены. Визуальная PDF/PDF-UA/Firefox/Safari/реальные источники не приняты.
+- **39 CLI/MySQL +45 JSON reader +14 CSV/NDJSON =98 assertions PASS**. Малый профиль1001 длинная canonical строка,1001 JSONL строка,32M PHP; SHA/BOM/CRLF/EOF, независимые итоги, completed replay, changed-source conflict, ACL иGA4 signed/fractional values.
+- Invalid tail после501 валидной строки, broken NDJSON/CSV quote, empty/native wrapper/unsupported extension, record/depth limits иошибочные metadata не создают dataset; прежние результаты не изменяются. Семантические unknown columns по-прежнему отклоняются append, который при ошибке может оставить OPEN. Автоматического удаления нет.
+- Старый CLI regression сделан параметризуемым по fresh output ималому профилю; старые sealed outputs не переписаны. Прежняя проверка OPEN/500rows после invalid tail заменена новым no-create поведением.
+- JS/UI/PDF,1M/18MB иобщая регрессия не повторялись:этот этап ихне меняет. Сохранены test-only gate,quotas,server validation иисторические proofs. Собственные fixture files/DB rows очищены.
 
 ## Предыдущий этап
 
-[Source-quality](../verification/dataset-source-quality-2026-11-10/receipt.json):139 Chromium/210 PHP-MySQL-HTTP checks; четыре LargeDataset views показывают полноту/sampling/timezone как непроверенные заявления. [Native browser](../verification/browser-native-upload-2026-11-10/receipt.json):17.9MB/7000rows/91chunks,55checks; localstorage не хранит строки/header. Большие импорты, PDF всех35 иобщая регрессия повторно не запускались.
+[D18 proof](../verification/modified-date-factor-2026-11-10/receipt.json):23 независимых fixtures,273 новых oracle/Store/HTML/PDF checks и63 Chromium checks. D18 описывает только modification-date declarations, не актуальность содержания. Page method page-seo-20261110-modified-dates, opt-in100 declarations/64bytes, metadata/content прежние gates. [Контракт D18](MODIFIED_DATES_2026_11_10_RU.md).
 
 ## Сохранённые показатели
 

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "php_lint": "3 changed PHP files",
+  "assertions": {
+    "CLI_MySQL": 39,
+    "JSON_reader": 45,
+    "CSV_NDJSON": 14
+  },
+  "profile": "small canonical1001+JSONL1001; no 18MB/million/PDF/UI rerun",
+  "source_sha": "inspect hash of consumed bytes; compared again before completion",
+  "full_acceptance": "0/35,0/349;146bounded/203unproven unchanged",
+  "cleanup": "test finally removes only own files and disposable fixture rows"
+}

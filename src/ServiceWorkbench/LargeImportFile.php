@@ -7,9 +7,15 @@ require_once __DIR__.'/LargeDataset.php';
 final class LargeImportFile {
  public const RECORD_BYTES=65536;
  private const JSON_ROW_DEPTH=15; // json_decode(depth16) accepts at most15 nested containers.
+ /** Structural validation before dataset creation; server append still validates row semantics. */
+ public static function inspect(string $path,string $service,array $metadata):array {
+  $reader=self::chunks($path,$service,$metadata);$parts=0;
+  foreach($reader as $batch)if(++$parts>LargeDataset::MAX_CHUNKS)throw new \InvalidArgumentException('LARGE_CHUNK_LIMIT');
+  return $reader->getReturn()+['chunks'=>$parts];
+ }
  public static function chunks(string $path,string $service,array $metadata):\Generator{
   $type=strtolower(pathinfo($path,PATHINFO_EXTENSION));
-  if(!in_array($type,['csv','ndjson','json'],true)||is_link($path)||!is_file($path))throw new \InvalidArgumentException('LARGE_FILE_FORMAT');
+  if(!in_array($type,['csv','ndjson','jsonl','json'],true)||is_link($path)||!is_file($path))throw new \InvalidArgumentException('LARGE_FILE_FORMAT');
   $size=filesize($path);if($size===false||$size<1||$size>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');
   if($type==='json'){$reader=self::jsonChunks($path);yield from $reader;return $reader->getReturn();}
   $stream=fopen($path,'rb');if(!$stream)throw new \RuntimeException('LARGE_FILE_UNREADABLE');$hash=hash_init('sha256');$bytes=0;$rows=0;$batch=[];$budget=2;$record='';$quoted=false;$header=null;$first=true;

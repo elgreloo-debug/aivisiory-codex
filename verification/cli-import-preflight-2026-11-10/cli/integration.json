@@ -1,0 +1,26 @@
+{
+    "status": "PASS",
+    "assertions": 39,
+    "profile": "small-regression",
+    "scope": "Actual CLI→stream reader→disposable MySQL;Selected canonical JSON profile,32M PHP limit,hash,retention,ACL,replay,GA4 signed\/fractional values andinvalid-tail\/unknown-field rejection. Not browser JSON\/native envelopes orfull factor analysis.",
+    "details": {
+        "large_source": {
+            "bytes": 2574469,
+            "rows": 1001,
+            "sha256": "78fdf94436d91682303d223d557b4f4972b5f661449d4e29d703d4ef5622172d",
+            "chunks": 7,
+            "php_memory_limit": "32M",
+            "peak_allocated_bytes": 8388608,
+            "metrics": {
+                "clicks": 1001,
+                "impressions": 2002,
+                "ctr": 0.5,
+                "position": 3
+            }
+        },
+        "bad_tail": {
+            "datasets_created": 0,
+            "existing_datasets_unchanged": true
+        }
+    }
+}

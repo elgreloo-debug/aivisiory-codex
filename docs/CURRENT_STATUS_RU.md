@@ -1,5 +1,7 @@
 # Текущее состояние — 10 ноября 2026
 
+Актуальное дополнение: CLI structural preflight до создания dataset иJSONL alias;98 адресных parser/CLI/MySQL checks PASS. Синтаксическая ошибка в конце файла больше не создаёт OPEN. Полная приёмка и146 bounded/203 unproven не изменились; [журнал](CODEX_PROGRESS.md).
+
 Последний подтверждённый этап: D18 supplied update-date declarations —273 новых chain/oracle checks и63 Chromium checks. r22:146 bounded/203 unproven;полные0/35 и0/349. Актуальные доказательства: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Процентные диапазоны из переписки являются предварительными оценками, не приёмочными статусами.
 
 Актуальный этап: native GSC/GA4 browser upload/resume и отображение source-quality во всех четырёх LargeDataset views. 139 новых Chromium и210 PHP/MySQL/HTTP/translation checks PASS. Полная приёмка остаётся0/35 и0/349;145 bounded/204 unproven. Проверки и ограничения: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Старые формулировки ниже относятся к прежним этапам.
