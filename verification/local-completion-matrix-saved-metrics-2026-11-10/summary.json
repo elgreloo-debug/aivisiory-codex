@@ -1,0 +1,19 @@
+{
+  "service_full_local_criteria": 350,
+  "factor_full_local_criteria": 1396,
+  "cross_cutting_criteria": 33,
+  "total": 1779,
+  "status_counts": {
+    "OPEN": 1765,
+    "DEFERRED_EXTERNAL": 5,
+    "NEEDS_DECISION": 4,
+    "COMPLETE_LOCAL": 1,
+    "NEEDS_REAL_DATA": 1,
+    "NEEDS_MANUAL": 3
+  },
+  "historical_bounded_factors": 146,
+  "full_services": 0,
+  "full_factors": 0,
+  "production": "NO-GO",
+  "overall_percentage": null
+}

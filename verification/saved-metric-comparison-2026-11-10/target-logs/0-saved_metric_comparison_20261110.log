@@ -1,0 +1,6 @@
+PHP Warning:  Trying to access array offset on null in /var/www/html/tests/saved_metric_comparison_20261110.php on line 13
+PHP Fatal error:  Uncaught RuntimeException: independent scalar expectation in /var/www/html/tests/saved_metric_comparison_20261110.php:5
+Stack trace:
+#0 /var/www/html/tests/saved_metric_comparison_20261110.php(13): sm()
+#1 {main}
+  thrown in /var/www/html/tests/saved_metric_comparison_20261110.php on line 5

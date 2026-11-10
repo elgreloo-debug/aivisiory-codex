@@ -1,22 +1,16 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: compound periods иnested metric history
+## Последний проверенный этап: scalar history UI/API/PDF
 
-База Git `a6f47a9`. ReportComparison проверяетCOMPARISON_RANGE:валидныеdatechildren,точныеparent bounds,непересекающиесяbaseline/current. Snapshot kinds требуютstart=end;реальныеobservationranges иcalendar-day duration сохраняются. Ошибкаотражается существующим PERIOD_SCOPE_MISMATCH EN/RU/UK/UA.
+База Git `f571a2f`. Добавлено сравнение сохранённых показателей `post_fix_impact`, `growth_opportunities`, `decline_detection`: оба ID проходят Store ACL, exact metric filter, 25/page, локализованные причины и читаемые периоды, PDF выбранной страницы, сброс устаревшей ссылки. GSC/GA4 row-integrity путь сохранён; обход через scalar mode отклоняется. Сохранения/методики/схема/биллинг не менялись.
 
-Первый MySQLtest выявилреальныйnested producer bug:post_fix_impact metrics вложены,аprovenance dotted;старыйcomparatorне видел16leafmetrics. Исправлено безизмененияstoredpayload:scalar paths согласованы сMetricContract,коллизии literal/nested dotted names отклоняются,missing/null/provenance неизвестны,limits16depth/10000nodes. Comparison version report-comparison-20261110-nested;DatasetComparison flat version остаётсяcontext.
+[Контракт и ограничения](SAVED_METRIC_COMPARISON_2026_11_10_RU.md), [receipt](../verification/saved-metric-comparison-2026-11-10/receipt.json), [target](../verification/saved-metric-comparison-2026-11-10/presentation.json), [регрессия](../verification/saved-metric-comparison-2026-11-10/regression.json), [Chromium](../verification/saved-metric-comparison-2026-11-10/browser-presentation/browser.json).
 
-[Контракт](COMPARISON_PERIODS_NESTED_2026_11_10_RU.md), [receipt](../verification/comparison-periods-2026-11-10/receipt.json), [финальнаярегрессия](../verification/comparison-periods-2026-11-10/nested-final.json), [nestedtarget](../verification/comparison-periods-2026-11-10/nested-target-final.json).
+**222 PHP +51 MySQL +126 Chromium checks PASS**; регрессия 177 dataset/51 MySQL/193 source-context/28 nested/42 stored-period PASS. Проверены три actual producers, nested16, независимый scalar, пагинация51, missing/null, identity, обе стороны ACL и membership revocation, локали EN/RU/UK/UA, HTTP/PDF, focus и ширина390/1280. Собственные данные/сессия/server очищены. Первые harness/fixture FAIL сохранены и объяснены в контракте; CSP не ослаблена. После просмотра UI исправлены сырые JSON-периоды, повторены только целевые проверки.
 
-**86period +28nested +42actualMySQL assertions PASS**. Реальныеproducer16metrics исохранённыеотчётыEN/RU/UK;искажённыеcompoundparent негенерируютизменений,history/ACL сохранены. Повторно193sourcecontext/177dataset/51MySQLdataset/14integrity иconsumertests PASS. Planner12tests/PHPsyntax PASS. Первыйnestedtest ожидалдругойnull reason;ожиданиеисправлено подсуществующийконтракт,нулём данные не заменены. НачальныеFAILлоги сохранены.
+Полные history gates остаются OPEN: другие сервисы и полная матрица ещё не приняты. Общая регрессия/PDF35/миллионный импорт не повторялись; внешние интеграции не подключались. Один push после завершения этапа.
 
-Это backendprimitive:новаяAPI/форма сравнения остальныхсервисов не добавлена,fullhistory gates остаютсяOPEN. Browser/1Mimports/PDF всех35/общаярегрессия не повторялись,толькоадресныеHTML/PDF ветви. Собственныеfixturedata очищены;политики/внешниеинтеграции не включались.
-
-[Checklist](../verification/local-completion-matrix-periods-2026-11-10/summary.json):1779criteria/1765OPEN/1COMPLETE_LOCAL/4decisions/3manual/1realdata/5external. РанееclosednativeCLI не затронут.
-
-## Предыдущий этап
-
-[Sourcecontextcomparison](COMPARISON_CONTEXT_2026_11_10_RU.md):обаисточникапроверяютсянаvalidresource/timezone/filters;193new+30ChromiumHTTP/UI/PDF checks. [NativeGA4](NATIVE_EVENT_METRICS_2026_11_10_RU.md):dualaliasesconsistency,78fixtures/17Store-CLI/33Chromium. Ихsourcefreshness оцениваетсяпозатронутымbranches;историческиеproofsнепереписываются.
+Предыдущий этап: [compound periods иnested backend](COMPARISON_PERIODS_NESTED_2026_11_10_RU.md), 86 period/28 nested/42 MySQL assertions; source context иnative proofs сохранены без переписывания.
 
 ## Сохранённые показатели
 
@@ -26,6 +20,6 @@
 
 ## Продолжение утверждённого плана
 
-Следующие этапы брать из [единого списка](LOCAL_COMPLETION_RU.md) и [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
+Следующий отдельный этап: расширить сравнение других сервисов с независимыми ожиданиями либо доказательства оставшихся факторов. Задачи брать из [единого списка](LOCAL_COMPLETION_RU.md) и [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
 
 Реальные API/OAuth/платежи/production не подключать. Не объявлять ручную доступность/PDF-UA, retention/RPO/RTO approvals и пилот принятыми по fixtures. Исторические receipts, .local, ключи, backup и рабочие данные сохранять. Один push на завершённый этап. Владелец поручил выполнять весь доступный локальный список; обычные следующие локальные этапы уже разрешены, внешние/live/pilot ограничения сохраняются.

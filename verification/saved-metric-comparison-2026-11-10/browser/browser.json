@@ -1,0 +1,89 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable en postfix_fractional",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result en",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility en",
+      "status": "PASS"
+    },
+    {
+      "name": "sixteen retained nested metrics en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF heading en",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "stale PDF cleared en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "exact filter HTTP en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "empty localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable en growth_normalized",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result en",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility en",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "profile": "saved scalar comparison",
+  "scope": "Three actual saved producers and GSC legacy route; EN/RU/UK/UA; HTTP, localized PDF text, focus, responsive, filters, immutability, request rejection. Chromium only; not manual accessibility/PDF-UA."
+}

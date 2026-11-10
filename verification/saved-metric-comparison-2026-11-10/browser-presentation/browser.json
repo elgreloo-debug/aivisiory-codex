@@ -1,0 +1,513 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable en postfix_fractional",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result en",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility en",
+      "status": "PASS"
+    },
+    {
+      "name": "sixteen retained nested metrics en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF heading en",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "stale PDF cleared en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "exact filter HTTP en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "empty localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable en growth_normalized",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result en",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable en decline_boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result en",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility en",
+      "status": "PASS"
+    },
+    {
+      "name": "select change invalidates PDF en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "GSC route preserved en",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown scalar filter rejected en",
+      "status": "PASS"
+    },
+    {
+      "name": "native integrity bypass rejected en",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project rejected en",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable ru postfix_fractional",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result ru",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility ru",
+      "status": "PASS"
+    },
+    {
+      "name": "sixteen retained nested metrics ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF heading ru",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "stale PDF cleared ru",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "exact filter HTTP ru",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "empty localized ru",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable ru growth_normalized",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result ru",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility ru",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable ru decline_boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result ru",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility ru",
+      "status": "PASS"
+    },
+    {
+      "name": "select change invalidates PDF ru",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "GSC route preserved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown scalar filter rejected ru",
+      "status": "PASS"
+    },
+    {
+      "name": "native integrity bypass rejected ru",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project rejected ru",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable uk postfix_fractional",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result uk",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility uk",
+      "status": "PASS"
+    },
+    {
+      "name": "sixteen retained nested metrics uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF heading uk",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "stale PDF cleared uk",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "exact filter HTTP uk",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "empty localized uk",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable uk growth_normalized",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result uk",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility uk",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable uk decline_boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result uk",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility uk",
+      "status": "PASS"
+    },
+    {
+      "name": "select change invalidates PDF uk",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "GSC route preserved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown scalar filter rejected uk",
+      "status": "PASS"
+    },
+    {
+      "name": "native integrity bypass rejected uk",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project rejected uk",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable ua postfix_fractional",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading ua",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result ua",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility ua",
+      "status": "PASS"
+    },
+    {
+      "name": "sixteen retained nested metrics ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF heading ua",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ua 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ua 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "stale PDF cleared ua",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "exact filter HTTP ua",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "empty localized ua",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable ua growth_normalized",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading ua",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result ua",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility ua",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "scalar producer comparable ua decline_boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "localized heading ua",
+      "status": "PASS"
+    },
+    {
+      "name": "focus result ua",
+      "status": "PASS"
+    },
+    {
+      "name": "mode filter visibility ua",
+      "status": "PASS"
+    },
+    {
+      "name": "select change invalidates PDF ua",
+      "status": "PASS"
+    },
+    {
+      "name": "read-only comparison HTTP200",
+      "status": "PASS"
+    },
+    {
+      "name": "GSC route preserved ua",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown scalar filter rejected ua",
+      "status": "PASS"
+    },
+    {
+      "name": "native integrity bypass rejected ua",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project rejected ua",
+      "status": "PASS"
+    },
+    {
+      "name": "reports unchanged and no new reports",
+      "status": "PASS"
+    },
+    {
+      "name": "anonymous HTTP denied",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "profile": "saved scalar comparison",
+  "scope": "Three actual saved producers and GSC legacy route; EN/RU/UK/UA; HTTP, localized PDF text, focus, responsive, filters, immutability, request rejection. Chromium only; not manual accessibility/PDF-UA."
+}

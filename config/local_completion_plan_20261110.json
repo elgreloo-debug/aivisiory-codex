@@ -78,10 +78,10 @@
       "id": "history:dimensions",
       "area": 6,
       "criterion": "Сравнение разрезов сохраняет фильтры и точные значения.",
-      "next_action": "Backend dotted scalar metrics поддержаны;остаётся клиентское сравнение остальных сервисов,полная фильтрация/разрезы иприёмка.",
+      "next_action": "Клиент/API/PDF сравнения scalar показателей трёх сервисов проверены; остаются остальные сервисы, полная фильтрация/разрезы и приёмка.",
       "status": "OPEN",
       "execution": "LOCAL",
-      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+      "evidence": "docs/SAVED_METRIC_COMPARISON_2026_11_10_RU.md"
     },
     {
       "id": "history:identity",
@@ -96,10 +96,10 @@
       "id": "history:presentation",
       "area": 6,
       "criterion": "Причины и разрезы правильно выводятся UI/PDF EN/RU/UA.",
-      "next_action": "Завершить матрицу сравнения и Store/UI/PDF контрпримеры.",
+      "next_action": "Три scalar сервиса EN/RU/UK/UA проверены в Chromium и PDF; завершить остальные сервисы и полную матрицу контрпримеров, ручную доступность.",
       "status": "OPEN",
       "execution": "LOCAL",
-      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+      "evidence": "docs/SAVED_METRIC_COMPARISON_2026_11_10_RU.md"
     },
     {
       "id": "ui:pages",

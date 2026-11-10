@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/saved_metric_comparison_20261110.php",
+      "status": "PASS",
+      "log": "verification/saved-metric-comparison-2026-11-10/regression-logs/0-saved_metric_comparison_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":198,\"scope\":\"Three real producers; exact scalar filters, paging, identity, missing\\/null, invalid requests, locale dictionaries and selected-page PDF rendering\"}\n",
+      "seconds": 0.55
+    },
+    {
+      "file": "tests/integration/saved_metric_comparison_20261110.php",
+      "status": "PASS",
+      "log": "verification/saved-metric-comparison-2026-11-10/regression-logs/1-saved_metric_comparison_20261110.log",
+      "exit_code": 0,
+      "output": "PASS 51 MySQL scalar comparison assertions\n",
+      "seconds": 0.551
+    },
+    {
+      "file": "tests/dataset_comparison_20261105.php",
+      "status": "PASS",
+      "log": "verification/saved-metric-comparison-2026-11-10/regression-logs/2-dataset_comparison_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 177 dataset comparison assertions\n",
+      "seconds": 0.814
+    },
+    {
+      "file": "tests/integration/dataset_comparison_20261105.php",
+      "status": "PASS",
+      "log": "verification/saved-metric-comparison-2026-11-10/regression-logs/3-dataset_comparison_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 51 MySQL comparison assertions\n",
+      "seconds": 0.265
+    },
+    {
+      "file": "tests/comparison_source_context_20261110.php",
+      "status": "PASS",
+      "log": "verification/saved-metric-comparison-2026-11-10/regression-logs/4-comparison_source_context_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}\n",
+      "seconds": 0.214
+    },
+    {
+      "file": "tests/comparison_nested_metrics_20261110.php",
+      "status": "PASS",
+      "log": "verification/saved-metric-comparison-2026-11-10/regression-logs/5-comparison_nested_metrics_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":28,\"scope\":\"Actual nested producer leaves,dotted collision guard,missing\\/null\\/provenance integrity andresource caps\"}\n",
+      "seconds": 0.034
+    },
+    {
+      "file": "tests/integration/comparison_period_history_20261110.php",
+      "status": "PASS",
+      "log": "verification/saved-metric-comparison-2026-11-10/regression-logs/6-comparison_period_history_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":42,\"scope\":\"Actual stored post_fix_impact producers,valid andcorrupted-copy period comparisons,immutable history andACL inthree locales\"}\n",
+      "seconds": 0.129
+    }
+  ],
+  "assertions_enabled": true
+}

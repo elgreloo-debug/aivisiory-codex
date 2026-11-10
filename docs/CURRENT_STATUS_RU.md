@@ -1,5 +1,7 @@
 # Текущее состояние — 10 ноября 2026
 
+Последний локальный этап: [сравнение сохранённых показателей трёх сервисов](SAVED_METRIC_COMPARISON_2026_11_10_RU.md): UI/API/PDF EN/RU/UK/UA, 222 PHP +51 MySQL +126 Chromium checks PASS; регрессия прежних сравнений PASS. Полные 0/35 и0/349, 146 bounded/203 unproven без изменения. Ниже сохранены предыдущие этапы.
+
 Актуальныйbackendэтап: [compound periods иnested metrics](COMPARISON_PERIODS_NESTED_2026_11_10_RU.md),86period/28nested/42MySQL assertions PASS;реальныйpost_fix_impact producer теперьсопоставляет16scalarleaves. Непротиворечивостьистории/ACL сохранены,UI/API остальныхсервисов ещёоткрыты. Полные0/35,0/349 и146bounded/203unproven безизменения. [Журнал](CODEX_PROGRESS.md).
 
 Актуальный этап: [сравнение source contexts](COMPARISON_CONTEXT_2026_11_10_RU.md),193 новых assertions и30Chromium HTTP/UI/PDFchecks PASS;невалидныйконтекст обеихсторон не даётизменений. Сохранённыеотчёты не переписываются. Полные0/35,0/349 и146bounded/203unproven безизменения. [Журнал](CODEX_PROGRESS.md).
