@@ -21,3 +21,7 @@ Workflow: `.github/workflows/groq-manual-smoke.yml`. Он использует R
 `python3 -m unittest tests/test_groq_actions_smoke_20261110.py`
 
 Только стандартная библиотека Python; mock transport не делает сеть. Workflow запускает offline guards до шага с секретом. HTTPS использует стандартную проверку сертификата; redirects запрещены, response≤64KiB, timeout25sec наоперацию, job≤5min. API credential находится только в Authorization заголовке fixed Groq endpoint. GITHUB_TOKEN имеет contents:read, checkout credentials не сохраняются, Actions pinned by commit SHA. Нельзя расширять artifact path до всего workspace или печатать env/raw provider output.
+
+## Дополнительная модель по запросу владельца
+
+В списке Run workflow также доступна `openai/gpt-oss-120b`, обслуживаемая Groq. Это не OpenAI API: остаются Groq endpoint иGROQ_API_KEY. Для этой модели выбран reasoning_effort=low, caps прежние3×256 output tokens, без retries/fallback. Reasoning model может не уложиться в256токенов — тогда тест завершится ошибкой контракта/truncation, а не скрытым увеличением бюджета. Доступность ицена модели не подтверждены локальными тестами. Предыдущий live run42826121221 остановился наHTTP403 после одного запроса;смена модели не доказывает устранение account/region/IP restriction. Не запускать многократно приповторном403.
