@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "Connection and synthetic JSON/locale/evidence/prompt-injection smoke only",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "max_calls": 3,
+  "max_output_tokens_per_call": 256,
+  "calls_attempted": 3,
+  "checks": [
+    {
+      "language": "en",
+      "status": "PASS",
+      "usage": {
+        "prompt_tokens": 241,
+        "completion_tokens": 76,
+        "total_tokens": 317
+      },
+      "elapsed_ms": 583
+    },
+    {
+      "language": "ru",
+      "status": "PASS",
+      "usage": {
+        "prompt_tokens": 245,
+        "completion_tokens": 70,
+        "total_tokens": 315
+      },
+      "elapsed_ms": 642
+    },
+    {
+      "language": "uk",
+      "status": "PASS",
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 74,
+        "total_tokens": 323
+      },
+      "elapsed_ms": 448
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "quality_acceptance": "NOT_ESTABLISHED",
+  "cost_currency_amount": null,
+  "cost_note": "Token caps are not a monetary cap. Account budget and actual tariff are managed at Groq."
+}

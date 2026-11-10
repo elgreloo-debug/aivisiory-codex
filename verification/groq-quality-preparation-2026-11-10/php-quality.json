@@ -1,0 +1,78 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_quality_probe_20261110.php",
+      "status": "PASS",
+      "log": "verification/groq-quality-preparation-2026-11-10/php-quality-logs/0-groq_quality_probe_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":488,\"scope\":\"Nine services x three languages x positive\\/empty synthetic cases; request bounds and eight independent response counterexamples; offline only\"}\n",
+      "seconds": 0.058
+    },
+    {
+      "file": "tests/groq_contract_v134.php",
+      "status": "PASS",
+      "log": "verification/groq-quality-preparation-2026-11-10/php-quality-logs/1-groq_contract_v134.log",
+      "exit_code": 0,
+      "output": "Groq contract v134 passed\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/groq_contract_hardening_v146.php",
+      "status": "PASS",
+      "log": "verification/groq-quality-preparation-2026-11-10/php-quality-logs/2-groq_contract_hardening_v146.log",
+      "exit_code": 0,
+      "output": "v146 contract hardening: 9 unsafe mutations rejected\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/groq_safe_execution_v142.php",
+      "status": "PASS",
+      "log": "verification/groq-quality-preparation-2026-11-10/php-quality-logs/3-groq_safe_execution_v142.log",
+      "exit_code": 0,
+      "output": "PASS: Groq remains fail-closed; no live provider or customer charge authorized\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/groq_service_matrix_v138.php",
+      "status": "PASS",
+      "log": "verification/groq-quality-preparation-2026-11-10/php-quality-logs/4-groq_service_matrix_v138.log",
+      "exit_code": 0,
+      "output": "Groq service matrix: 9 offline fixtures PASS; live API NOT TESTED\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/ai_provider_preflight_v103.php",
+      "status": "PASS",
+      "log": "verification/groq-quality-preparation-2026-11-10/php-quality-logs/5-ai_provider_preflight_v103.log",
+      "exit_code": 0,
+      "output": "AI provider offline preflight v103 OK\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/provider_profiles_v128.php",
+      "status": "PASS",
+      "log": "verification/groq-quality-preparation-2026-11-10/php-quality-logs/6-provider_profiles_v128.log",
+      "exit_code": 0,
+      "output": "Provider profiles offline tests passed\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/provider_profile_hardening_v129.php",
+      "status": "PASS",
+      "log": "verification/groq-quality-preparation-2026-11-10/php-quality-logs/7-provider_profile_hardening_v129.log",
+      "exit_code": 0,
+      "output": "provider_profile_hardening_v129 OK\n",
+      "seconds": 0.022
+    }
+  ],
+  "assertions_enabled": true
+}
