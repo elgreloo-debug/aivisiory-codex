@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":17,"scope":"Real disposable MySQL chunk atomicity,replay,correction,totals andStore rejection"}

@@ -1,0 +1,2 @@
+PASS BOM/semicolon/tab/quoted headers,GA4 minor units,unknown context and malformed CSV
+PASS1000row boundary/1001reject,duplicates,dates,JPY/USD/KWD and timezone context

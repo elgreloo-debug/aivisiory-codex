@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/native_event_atomicity_20261110.php",
+      "status": "PASS",
+      "log": "verification/native-event-metrics-2026-11-10/cli-final-logs/0-native_event_atomicity_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":17,\"scope\":\"Real disposable MySQL chunk atomicity,replay,correction,totals andStore rejection\"}\n",
+      "seconds": 0.313
+    },
+    {
+      "file": "tests/native_large_file_20261110.php",
+      "status": "PASS",
+      "log": "verification/native-event-metrics-2026-11-10/cli-final-logs/1-native_large_file_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":30,\"scope\":\"Native bounded file parser;late metadata,hash,chunking,limits,duplicates andPHP number fidelity\"}\n",
+      "seconds": 0.401
+    }
+  ],
+  "assertions_enabled": true
+}

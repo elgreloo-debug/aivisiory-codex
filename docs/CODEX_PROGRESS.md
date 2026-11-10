@@ -1,20 +1,20 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: native GSC/GA4 CLI
+## Последний проверенный этап: native GA4 dual-event consistency
 
-База Git `55a450d`. [imports:native-cli](NATIVE_CLI_2026_11_10_RU.md) закрыт в локальном scope. Отдельный PHP streaming reader безwhole-file decode;root/response duplicates,syntax,late metadata,header/row/file/record limits проверяются до Db::connect/create. Manifest строится из envelope, service/period/currency/source context проходят существующий NativeBatchImport. CLI auto-detect JSON object;canonical/CSV/NDJSON/JSONL пути сохранены.
+База Git `db8b3c2`. Закрыт silent fallback: keyEvents больше не скрывает конфликтующее/невалидное conversions в тойже строке. Оба значения нормализуются существующим AttributedCount;равные учитываются одинраз,разные дают NATIVE_EVENT_METRIC_CONFLICT. Одиночные метрики,GSC,currency scaling иформулы не менялись. Дляdualheader добавлен source_context.event_metric_contract=native-ga4-events-20261110; старыеdualOPEN manifests безэтого контракта не возобновляются молча,старыеотчёты не переписываются.
 
-Native limits не повышены:64MiB source,50krows,32MiB canonical,1000chunks;64KiB buffer,130000 row bytes/500rows наpayload. Source SHA/count/chunks повторно проверяются передfinish. Semantic append failure может оставить OPEN;автоматического удаления нет. Provider source остаётсяUSER_IMPORTED/unverified/NOT_BILLABLE.
+[Контракт](NATIVE_EVENT_METRICS_2026_11_10_RU.md), [receipt](../verification/native-event-metrics-2026-11-10/receipt.json), [runner](../verification/native-event-metrics-2026-11-10/runner.json), [CLI/atomicity](../verification/native-event-metrics-2026-11-10/cli-final.json), [browser](../verification/native-event-metrics-2026-11-10/browser/browser.json).
 
-[Criterion proof](../verification/native-cli-2026-11-10/criterion-proof.json), [runner](../verification/native-cli-2026-11-10/runner.json), [дополнительные границы](../verification/native-cli-2026-11-10/reader-final.json). Новый native источник17954148bytes,7000rows,140chunks;PHP32M peak6291456bytes. Независимые totals7000/14000/.5/3,rawSHA,последняя строка,incomplete rowCount7100 иfactor context совпали. GA4 KWD1234minor/100sessions/3events,missing converted sessions,replay/changedsource/currency conflict иACL проверены.
+-10 независимых fixtures,78 single/batch/header-order/locale assertions PASS;17 actual MySQL/Store/CLI checks PASS: conflict rollback безизменения row/byte/sequence,prior-chunk replay,correction,exact events/signed KWD,Store no-save иsingle/dual CLI compatibility.
+-33 Chromium checks PASS: реальный Workbench API422+localizedfocus,исправленныйupload,LargeDataset localizederror/emptyOPEN/explicitdiscard/corrected totals EN/RU/UK. Ошибка не содержитrawinput; runtime/API/JS сообщения согласованы.
+-Прежние native persistence41 иnative reader30 PASS; native/csv suites PASS. Planner12tests PASS. Новый scoped criterion-proof сохраняет imports:native-cli COMPLETE_LOCAL послеGA4 изменения;старый17.95MB GSC profile переиспользован,т.к.fileparser/CLI/GSC ветвь не менялись. Большойпрогон,1M/PDF/общаярегрессия не повторялись.
 
-**30 reader +17 native CLI/MySQL +39 canonical CLI +14 CSV/NDJSON =100 assertions PASS**. Planner12tests PASS: cross-cutting COMPLETE_LOCAL требуетfresh hash-bound criterion claim+PASS report;stale proof становитсяREVIEW_REQUIRED. Синтаксис PHP/Python PASS. Общаярегрессия,1M/PDF/UI/внешниеAPI не запускались;новыйnative reader>16MiB проверен пообоснованной необходимости.
-
-Актуальный[checklist](LOCAL_COMPLETION_RU.md):1779 criteria,1765 OPEN/1 COMPLETE_LOCAL/4 decisions/3manual/1real-data/5external. Service/factor full gates этим не закрываются. [Новыйснимок](../verification/local-completion-matrix-native-cli-2026-11-10/summary.json). Runtime policy иавтоудаление не включались.
+Матрица остаётся1779критериев/1765OPEN/1COMPLETE_LOCAL/4decisions/3manual/1realdata/5external. Группа imports:schemas остаётсяOPEN,этотfix еёне закрывает: [текущийснимок](../verification/local-completion-matrix-native-events-2026-11-10/summary.json). Retention/runtime policies,реальныеAPI/live не включались. Собственные fixture files/DB/sessions/server очищены.
 
 ## Предыдущий этап
 
-[Baseline/guard](../verification/local-completion-baseline-2026-11-10/receipt.json):единый checklist,DRAFT product options,D18 guard38+chain273+browser63. Контракты/source freshness каждойпредыдущей proof оцениваются отдельно;исторические receipts не переписываются.
+[NativeCLI](NATIVE_CLI_2026_11_10_RU.md):17.95MB/7000rows/140chunks,PHP32M peak6MiB,100targetedassertions и12planner tests. [Baseline/guard](../verification/local-completion-baseline-2026-11-10/receipt.json):единыйчек-лист,DRAFT decisions,D18guard38+chain273+browser63. Историческиеproofs не переписываются.
 
 ## Сохранённые показатели
 

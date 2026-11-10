@@ -22,7 +22,8 @@
       "numeric": "Check the numeric values and their permitted precision.",
       "secret": "Remove passwords, tokens and other secret fields from the data.",
       "unavailable": "The service is temporarily unavailable. Try again later.",
-      "rows": "Check the row structure and required fields."
+      "rows": "Check the row structure and required fields.",
+      "native_event_conflict": "GA4 keyEvents and conversions disagree in the same row. Supply one event metric or verify matching values; they are not added together."
     },
     "ui": {
       "title": "Large datasets",
@@ -155,7 +156,8 @@
       "numeric": "Проверьте числовые значения и допустимую точность.",
       "secret": "Удалите из данных пароли, токены и другие секретные поля.",
       "unavailable": "Сервис временно недоступен. Повторите действие позже.",
-      "rows": "Проверьте структуру строк и обязательные поля."
+      "rows": "Проверьте структуру строк и обязательные поля.",
+      "native_event_conflict": "Значения GA4 keyEvents и conversions в одной строке различаются. Передайте одну метрику событий или проверьте совпадение значений; они не суммируются."
     },
     "ui": {
       "title": "Большие наборы данных",
@@ -288,7 +290,8 @@
       "numeric": "Перевірте числові значення та допустиму точність.",
       "secret": "Видаліть із даних паролі, токени та інші секретні поля.",
       "unavailable": "Сервіс тимчасово недоступний. Повторіть дію пізніше.",
-      "rows": "Перевірте структуру рядків та обов’язкові поля."
+      "rows": "Перевірте структуру рядків та обов’язкові поля.",
+      "native_event_conflict": "Значення GA4 keyEvents і conversions в одному рядку відрізняються. Надайте одну метрику подій або перевірте збіг значень; вони не підсумовуються."
     },
     "ui": {
       "title": "Великі набори даних",

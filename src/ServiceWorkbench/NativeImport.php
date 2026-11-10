@@ -5,6 +5,7 @@ require_once __DIR__.'/AttributedCount.php';
 require_once __DIR__.'/Input.php';
 /** Normalize supplied Google API JSON only. No API calls or source verification. */
 final class NativeImport {
+ public const EVENT_METRIC_CONTRACT='native-ga4-events-20261110';
  public static function context(array $context):array {
   if(count($context)>20)throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');Input::clean($context);
   foreach(['property','timezone','search_type','provider'] as $key)if(isset($context[$key]))$context[$key]=Input::text($context[$key],500);
@@ -48,9 +49,10 @@ final class NativeImport {
    if(array_diff(['date','pageLocation','sessionDefaultChannelGroup'],$dims)||array_diff($dims,['date','pageLocation','sessionDefaultChannelGroup'])||count(array_unique($dims))!==count($dims)||array_diff(['sessions','totalRevenue'],$metrics)||!array_intersect(['conversions','keyEvents'],$metrics)||array_diff($metrics,['sessions','totalRevenue','conversions','keyEvents','sessionsWithKeyEvents'])||count(array_unique($metrics))!==count($metrics))throw new \InvalidArgumentException('NATIVE_HEADERS_REQUIRED');
    $currency=$response['metadata']['currencyCode']??null;$digits=match($currency){'USD','EUR','UAH','GBP','CAD','AUD','CHF','CNY'=>2,'JPY','KRW'=>0,'KWD','BHD'=>3,default=>throw new \InvalidArgumentException('UNSUPPORTED_CURRENCY_MINOR_UNIT')};
    foreach(Input::rows($response['rows']??[],1000,true) as $row){$dv=Input::rows($row['dimensionValues']??null,10);$mv=Input::rows($row['metricValues']??null,10);if(count($dv)!==count($dims)||count($mv)!==count($metrics))throw new \InvalidArgumentException('NATIVE_KEYS_MISMATCH');$d=array_combine($dims,array_map(static fn($r)=>Input::text($r['value']??null,2048),$dv));$m=array_combine($metrics,array_map(static fn($r)=>Input::text($r['value']??null,100),$mv));$date=$d['date'];if(preg_match('/^\d{8}$/D',$date))$date=substr($date,0,4).'-'.substr($date,4,2).'-'.substr($date,6,2);
-    $item=['date'=>$date,'url'=>$d['pageLocation'],'channel'=>$d['sessionDefaultChannelGroup'],'sessions'=>self::integer($m['sessions']),'conversions'=>AttributedCount::normalize($m['keyEvents']??$m['conversions']),'revenue_cents'=>self::minor($m['totalRevenue'],$digits)];if(isset($m['sessionsWithKeyEvents']))$item['converted_sessions']=self::integer($m['sessionsWithKeyEvents']);$rows[]=$item;
+    $events=AttributedCount::normalize($m['keyEvents']??$m['conversions']);if(isset($m['keyEvents'],$m['conversions'])&&AttributedCount::normalize($m['conversions'])!==$events)throw new \InvalidArgumentException('NATIVE_EVENT_METRIC_CONFLICT');
+    $item=['date'=>$date,'url'=>$d['pageLocation'],'channel'=>$d['sessionDefaultChannelGroup'],'sessions'=>self::integer($m['sessions']),'conversions'=>$events,'revenue_cents'=>self::minor($m['totalRevenue'],$digits)];if(isset($m['sessionsWithKeyEvents']))$item['converted_sessions']=self::integer($m['sessionsWithKeyEvents']);$rows[]=$item;
    }
-   $context['dimensions']=$dims;$context['metrics']=$metrics;$context['currency_minor_digits']=$digits;
+   $context['dimensions']=$dims;$context['metrics']=$metrics;if(in_array('keyEvents',$metrics,true)&&in_array('conversions',$metrics,true))$context['event_metric_contract']=self::EVENT_METRIC_CONTRACT;$context['currency_minor_digits']=$digits;
    $out=['start'=>$period['start'],'end'=>$period['end'],'currency'=>$currency,'rows'=>$rows];
   }
   if(isset($response['rowCount'])&&$response['rowCount']<count($rows))throw new \InvalidArgumentException('NATIVE_ROW_COUNT_MISMATCH');

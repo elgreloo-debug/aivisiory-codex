@@ -1,0 +1,65 @@
+{
+  "scope": "Supplied same-grain native GA4 event counts; do not sum or infer converted sessions.",
+  "cases": [
+    {
+      "name": "equal-integer",
+      "keyEvents": "3",
+      "conversions": "3.000000",
+      "expected": 3
+    },
+    {
+      "name": "equal-fraction",
+      "keyEvents": "0.125001",
+      "conversions": "0.1250010",
+      "expected": 0.125001
+    },
+    {
+      "name": "equal-zero",
+      "keyEvents": "0.000000",
+      "conversions": "0",
+      "expected": 0
+    },
+    {
+      "name": "max-integer",
+      "keyEvents": "1000000000000",
+      "conversions": "1000000000000.0",
+      "expected": 1000000000000
+    },
+    {
+      "name": "conflict",
+      "keyEvents": "3",
+      "conversions": "4",
+      "error": "NATIVE_EVENT_METRIC_CONFLICT"
+    },
+    {
+      "name": "invalid-secondary",
+      "keyEvents": "3",
+      "conversions": "nan",
+      "error": "INVALID_ATTRIBUTED_COUNT"
+    },
+    {
+      "name": "negative-secondary",
+      "keyEvents": "3",
+      "conversions": "-1",
+      "error": "INVALID_ATTRIBUTED_COUNT"
+    },
+    {
+      "name": "invalid-primary",
+      "keyEvents": "nan",
+      "conversions": "3",
+      "error": "INVALID_ATTRIBUTED_COUNT"
+    },
+    {
+      "name": "precision-loss",
+      "keyEvents": "3",
+      "conversions": "3.0000001",
+      "error": "ATTRIBUTION_PRECISION_LOSS"
+    },
+    {
+      "name": "range",
+      "keyEvents": "1000000000000",
+      "conversions": "1000000000000.000001",
+      "error": "ATTRIBUTION_TOTAL_TOO_LARGE"
+    }
+  ]
+}

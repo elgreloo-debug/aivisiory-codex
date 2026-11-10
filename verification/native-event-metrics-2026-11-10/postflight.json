@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": {
+    "independent_native_alias_assertions": 78,
+    "MySQL_Store_CLI": 17,
+    "browser": 33,
+    "native_persistence_regression": 41,
+    "native_reader_regression": 30,
+    "planner": 12,
+    "legacy_suites": "native_import_v516,csv_formats_v517 PASS"
+  },
+  "syntax": "PHP6/JS1/Python1 PASS",
+  "translations": "126 leaves EN/RU/UK parity;ua alias andAPI/workbench message equality tested",
+  "compatibility": "Single event metrics unchanged;dual context version explicit,old dual OPEN manifest requires corrected new import;old saved reports unchanged",
+  "reused_large_proof": "17.95MB native GSC file parser/CLI path unchanged;scoped GA4 CLI revalidated without another large run",
+  "not_repeated": [
+    "million-row import",
+    "PDF",
+    "full regression"
+  ],
+  "cleanup": "Own DB/files/sessions/server fixtures cleaned;no real API/billing/policy changes"
+}

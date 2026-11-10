@@ -35,8 +35,8 @@
       "next_action": "Поддерживать native CLI regression; полные service/factor gates и новые схемы принимаются отдельно.",
       "status": "COMPLETE_LOCAL",
       "execution": "LOCAL",
-      "evidence": "docs/NATIVE_CLI_2026_11_10_RU.md; verification/native-cli-2026-11-10/criterion-proof.json",
-      "receipt": "verification/native-cli-2026-11-10/criterion-proof.json"
+      "evidence": "docs/NATIVE_CLI_2026_11_10_RU.md; verification/native-event-metrics-2026-11-10/criterion-proof.json",
+      "receipt": "verification/native-event-metrics-2026-11-10/criterion-proof.json"
     },
     {
       "id": "imports:million-json",
@@ -51,10 +51,10 @@
       "id": "imports:schemas",
       "area": 5,
       "criterion": "Утверждённые дополнительные dimensions/metrics/currencies/timezones/corrections обработаны.",
-      "next_action": "Зафиксировать поддерживаемые схемы и независимые граничные fixtures.",
+      "next_action": "Native GA4 dual-event consistency закрыта в scoped proof; остаются дополнительные dimensions/metrics/currency/timezone схемы иполная независимая матрица.",
       "status": "OPEN",
       "execution": "LOCAL",
-      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+      "evidence": "docs/NATIVE_EVENT_METRICS_2026_11_10_RU.md; verification/native-event-metrics-2026-11-10/receipt.json"
     },
     {
       "id": "imports:factor-chain",

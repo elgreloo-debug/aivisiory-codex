@@ -1,0 +1,141 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "workbench422 en",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench corrected accepted en",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench no summing en",
+      "status": "PASS"
+    },
+    {
+      "name": "large localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "large conflict retains empty OPEN en",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit discard en",
+      "status": "PASS"
+    },
+    {
+      "name": "large corrected completed en",
+      "status": "PASS"
+    },
+    {
+      "name": "large no summing en",
+      "status": "PASS"
+    },
+    {
+      "name": "own complete cleanup en",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench422 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench localized ru",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench corrected accepted ru",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench no summing ru",
+      "status": "PASS"
+    },
+    {
+      "name": "large localized ru",
+      "status": "PASS"
+    },
+    {
+      "name": "large conflict retains empty OPEN ru",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit discard ru",
+      "status": "PASS"
+    },
+    {
+      "name": "large corrected completed ru",
+      "status": "PASS"
+    },
+    {
+      "name": "large no summing ru",
+      "status": "PASS"
+    },
+    {
+      "name": "own complete cleanup ru",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench422 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench localized uk",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench corrected accepted uk",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench no summing uk",
+      "status": "PASS"
+    },
+    {
+      "name": "large localized uk",
+      "status": "PASS"
+    },
+    {
+      "name": "large conflict retains empty OPEN uk",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit discard uk",
+      "status": "PASS"
+    },
+    {
+      "name": "large corrected completed uk",
+      "status": "PASS"
+    },
+    {
+      "name": "large no summing uk",
+      "status": "PASS"
+    },
+    {
+      "name": "own complete cleanup uk",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "profile": "native event conflicts",
+  "scope": "Native dual-event conflicts and correction in real local Workbench/LargeDataset forms EN/RU/UK;not live API or full accessibility."
+}

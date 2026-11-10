@@ -1,5 +1,7 @@
 # Текущее состояние — 10 ноября 2026
 
+Актуальное дополнение: [native GA4 event consistency](NATIVE_EVENT_METRICS_2026_11_10_RU.md),78fixture+17MySQL/Store/CLI и33Chromium checks PASS;конфликт не скрывается,часть атомарно отклоняется,EN/RU/UA errors. Полные0/35,0/349 и146bounded/203unproven безизменения. [Журнал](CODEX_PROGRESS.md).
+
 Актуальное дополнение: [native GSC/GA4 CLI](NATIVE_CLI_2026_11_10_RU.md),100 адресных assertions PASS;17.95MB/7000rows/PHP32M peak6MiB. Вединомчек-листе закрыт imports:native-cli (1COMPLETE_LOCAL),1765OPEN. Полные35/349 и146bounded/203unproven не изменились. [Журнал](CODEX_PROGRESS.md).
 
 Актуальный этап: [единый local checklist](LOCAL_COMPLETION_RU.md),1779 критериев без приблизительных процентов; draft product decisions не применяются runtime. D18 evidence guard:38 адресных проверок,повторная chain273 иChromium63 PASS. Полная приёмка0/35 и0/349,146 bounded/203 unproven без изменения. [Журнал](CODEX_PROGRESS.md).

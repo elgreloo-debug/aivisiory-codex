@@ -1,0 +1,13 @@
+# Native GA4: согласованность двух метрик событий
+
+Исправлен silent fallback: при одновременных keyEvents иconversions прежний mapper использовал keyEvents и не проверял второе значение. Теперь оба значения независимо проходят существующую нормализацию AttributedCount. Численно равные значения принимаются один раз, не суммируются; разные →NATIVE_EVENT_METRIC_CONFLICT. Невалидное второе значение не игнорируется. Дробные значения сохраняют прежний six-decimal контракт. Совпадение чисел не доказывает одинаковый бизнес-смысл двух метрик; при неизвестном смысле следует передавать одну выбранную метрику.
+
+Одиночный keyEvents илиconversions, GSC, currency scaling иформулы session conversion rate не изменены. События не превращаются в converted sessions. Два согласованных события добавляют source_context.event_metric_contract=native-ga4-events-20261110. Контракт присутствует уже при describe manifest и сохраняется доsummary/evidence. Старый dual-metric OPEN manifest безэтойверсии не возобновляется молча: NativeBatchImport отклоняет несовместимый контекст. Старые сохранённые отчёты не переписываются. Одиночные metric manifests сохраняют прежнюю форму.
+
+Workbench API возвращает только разрешённый машинный код; UI выводит понятный текст EN/RU/UK (ua alias) ифокусирует исходный JSON. LargeDataset API имеет тотже локализованный текст. CLI выводит фиксированный код, без raw input. Это серверная проверка: клиентский preview не считается достоверной валидацией источника.
+
+Если конфликт обнаружен в append, транзакция не меняет rows/bytes/sequence иуже принятые части. Исправленная часть с темже manifest может быть принята. При изменении исходного файла вбраузере требуется обычное подтверждённое discard/new upload, ане неявная подмена source SHA. Продукт не удаляет данные автоматически.
+
+[Proof](../verification/native-event-metrics-2026-11-10/receipt.json):10 independent fixtures,78 single/batch/header-order/locale assertions;17 real MySQL/Store/CLI atomicity/correction/compatibility checks;33 Chromium checks Workbench иLargeDataset EN/RU/UK;прежний native persistence41 иreader30 PASS, прежние native/CSV suites PASS. KWD corrections иevents exact sums проверены независимо. Внешние API ивсеобщая service/factor/PDF-UA приёмка не выполнялись.
+
+Native CLI локальный критерий повторно подтверждён в затронутой GA4 области малым CLI regression. Предыдущий17.95MB GSC proof переиспользован: native file parser/CLI/GSC ветвь не менялись. Большой запуск, миллионный импорт,PDF иобщая регрессия повторно не выполнялись. Дополнительные schemas/dimensions/metrics остаются открытой группой imports:schemas, исправление этой неоднозначности не закрывает всю группу.

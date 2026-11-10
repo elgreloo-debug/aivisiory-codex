@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "completed_local_criteria": [
+    "imports:native-cli"
+  ],
+  "verification_report": "verification/native-event-metrics-2026-11-10/cli-verification.json",
+  "scope": "Native CLI scoped GA4 revalidation after event consistency check;file parser/CLI/GSC branches unchanged",
+  "retained_large_source": "verification/native-cli-2026-11-10/cli/integration.json",
+  "sha256": {
+    "docs/NATIVE_EVENT_METRICS_2026_11_10_RU.md": "7ecda7fdb0493b828b2c7e49346017100eefec2a71a84b510e9bd714ef93c24c",
+    "scripts/import_large_dataset.php": "8b3e2b39498aadc83233215ea8d347b4ec4438d68464c0b9040baf35659762f1",
+    "src/ServiceWorkbench/LargeDataset.php": "3eecaf2c8ac35dbc3d381e07adc1db4989eb978c217656b009b67c1829bec898",
+    "src/ServiceWorkbench/NativeBatchImport.php": "a6452444982fd2cc06eaf2f159a6a8d1dbb126bf45a50da2a393ce004ce90af7",
+    "src/ServiceWorkbench/NativeImport.php": "6063bf88813ebf57ff1650ca23cc5ab8de02e3ee1bcac3afc7124ab24b67c738",
+    "src/ServiceWorkbench/NativeLargeImportFile.php": "07ef4cca8661ff46da2d6468fe9f189440d6405289c9bf92335849e9f0f41f04",
+    "tests/fixtures/native_event_metrics_20261110.json": "a2d132cbc125e8fa81b6a3db4804ab586abb00336477f87b17dde5deff70b80f",
+    "tests/integration/native_event_atomicity_20261110.php": "915c405c7d5da9bed0244b6f50cc9fbef430f3e298e5eb9ac4f2c0ed5f256e76",
+    "tests/native_event_metrics_20261110.php": "3f20d49fafa113402ea85fc9b40cddb9c8796153ed14a1c3b5decc4ac5ca3446",
+    "tests/native_large_file_20261110.php": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
+    "verification/native-cli-2026-11-10/cli/integration.json": "64373e4e4bc2f81e8fafc17e15dbf2540e215fb4b491a42a8f41dd8caae667de",
+    "verification/native-event-metrics-2026-11-10/browser/browser.json": "69cf2f0713e4ff395eada6494406a14825426b074361190a1ec952ab45953922",
+    "verification/native-event-metrics-2026-11-10/cli-final-logs/0-native_event_atomicity_20261110.log": "3ec14dd363340f6a4fe78adae210003a679c1a486e7fb62b642c0fa5cd119791",
+    "verification/native-event-metrics-2026-11-10/cli-final-logs/1-native_large_file_20261110.log": "8de1b31a01773bf683ebeab58b5aac4c9afe7d58321d8c1ca2c356a810ade620",
+    "verification/native-event-metrics-2026-11-10/cli-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/native-event-metrics-2026-11-10/cli-final.json": "53cb134cf9a185c356df8027dfe11dc2d1f4b18e31ef5dd4e8933c20b1d166a8",
+    "verification/native-event-metrics-2026-11-10/cli-verification.json": "476724e43e738a17f21854705b592e46a75817378d790068f945d4348dfa3366",
+    "verification/native-event-metrics-2026-11-10/runner-logs/0-native_event_metrics_20261110.log": "29c40d637984c06715d740bce6fe19c4a0c5ef058378fed386dbead62060efdd",
+    "verification/native-event-metrics-2026-11-10/runner-logs/1-native_event_atomicity_20261110.log": "fe5a719f3f2c2e4136f93463aff729cbee9ed1816898609475c56cd35748f11a",
+    "verification/native-event-metrics-2026-11-10/runner-logs/2-native_import_v516.log": "da3b7de1835bdf0fabe773418bac982ebfacd1824e009bbbe6c7573ed5780135",
+    "verification/native-event-metrics-2026-11-10/runner-logs/3-large_native_dataset_20261110.log": "1760f2d2da37ae6670a60c3f665a2158ec48771e598b9521a70293f27ffafe5b",
+    "verification/native-event-metrics-2026-11-10/runner-logs/4-csv_formats_v517.log": "369eb882bbbc0a2268263311a6e5ae7607d44e7da4deaed6637bb29970495f82",
+    "verification/native-event-metrics-2026-11-10/runner-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/native-event-metrics-2026-11-10/runner.json": "ede9b3b057f5cccdd4cd9aa364c8244f71fa6596df8f17573151283f60031e15"
+  }
+}

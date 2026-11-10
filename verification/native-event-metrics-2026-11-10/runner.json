@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/native_event_metrics_20261110.php",
+      "status": "PASS",
+      "log": "verification/native-event-metrics-2026-11-10/runner-logs/0-native_event_metrics_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":78,\"fixture_cases\":10,\"scope\":\"Independent dual event metric counts\\/errors,header ordering,single metric compatibility andlocale parity\"}\n",
+      "seconds": 0.057
+    },
+    {
+      "file": "tests/integration/native_event_atomicity_20261110.php",
+      "status": "PASS",
+      "log": "verification/native-event-metrics-2026-11-10/runner-logs/1-native_event_atomicity_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":9,\"scope\":\"Real disposable MySQL chunk atomicity,replay,correction,totals andStore rejection\"}\n",
+      "seconds": 0.193
+    },
+    {
+      "file": "tests/native_import_v516.php",
+      "status": "PASS",
+      "log": "verification/native-event-metrics-2026-11-10/runner-logs/2-native_import_v516.log",
+      "exit_code": 0,
+      "output": "PASS native GSC/GA4 weighted results, minor units, timezone, sampling/completeness safeguards\n",
+      "seconds": 0.045
+    },
+    {
+      "file": "tests/integration/large_native_dataset_20261110.php",
+      "status": "PASS",
+      "log": "verification/native-event-metrics-2026-11-10/runner-logs/3-large_native_dataset_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":41,\"scope\":\"Native server persistence; synthetic supplied envelopes, no provider verification\"}\n",
+      "seconds": 0.201
+    },
+    {
+      "file": "tests/csv_formats_v517.php",
+      "status": "PASS",
+      "log": "verification/native-event-metrics-2026-11-10/runner-logs/4-csv_formats_v517.log",
+      "exit_code": 0,
+      "output": "PASS BOM/semicolon/tab/quoted headers,GA4 minor units,unknown context and malformed CSV\nPASS1000row boundary/1001reject,duplicates,dates,JPY/USD/KWD and timezone context\n",
+      "seconds": 0.098
+    }
+  ],
+  "assertions_enabled": true
+}
