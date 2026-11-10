@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/modified_date_guard_20261110.php",
+      "status": "PASS",
+      "log": "verification/local-completion-baseline-2026-11-10/php-final-logs/0-modified_date_guard_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":38,\"scope\":\"Malformed\\/contradictory internal evidence stays unknown;not freshness certification\"}\n",
+      "seconds": 0.038
+    },
+    {
+      "file": "tests/modified_date_factor_20261110.php",
+      "status": "PASS",
+      "log": "verification/local-completion-baseline-2026-11-10/php-final-logs/1-modified_date_factor_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":273,\"independent_cases\":23}\n",
+      "seconds": 1.281
+    },
+    {
+      "file": "tests/test_factor_evidence_guard_v431.php",
+      "status": "PASS",
+      "log": "verification/local-completion-baseline-2026-11-10/php-final-logs/2-test_factor_evidence_guard_v431.log",
+      "exit_code": 0,
+      "output": "PASS factor evidence guard v431 (8 cases)\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/test_canonical_factor_catalog_v313.php",
+      "status": "PASS",
+      "log": "verification/local-completion-baseline-2026-11-10/php-final-logs/3-test_canonical_factor_catalog_v313.log",
+      "exit_code": 0,
+      "output": "PASS canonical catalog 349 factors; missing-data and invalid-evidence checks\n",
+      "seconds": 0.027
+    }
+  ],
+  "assertions_enabled": true
+}

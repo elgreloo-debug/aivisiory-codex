@@ -1,0 +1,36 @@
+{
+  "reason": "Own unsealed intermediate generator snapshots; current matrix preserved",
+  "items": [
+    {
+      "path": "verification/local-completion-matrix-2026-11-10/matrix.json",
+      "bytes": 1070673,
+      "sha256": "3c17a96ece011476a512665ade1eadb56c0471a19df87c43450906b5ee58a524"
+    },
+    {
+      "path": "verification/local-completion-matrix-2026-11-10/summary.json",
+      "bytes": 408,
+      "sha256": "2ad1ea914caca99e26b54f9be0935b5e41df7c4c8a29f5d950e859645d9cb62f"
+    },
+    {
+      "path": "verification/local-completion-matrix-2026-11-10/criteria.csv",
+      "bytes": 758768,
+      "sha256": "1e2d3963c65920cc2bd0eae9d26236b4e401aacb51f933a1b45a1e202990fe65"
+    },
+    {
+      "path": "verification/local-completion-matrix-2026-11-10-final/matrix.json",
+      "bytes": 1071375,
+      "sha256": "60eb8018b6ba2264a48099d809abc4d216fcf5b8774e9fa892e1407c87ac4d29"
+    },
+    {
+      "path": "verification/local-completion-matrix-2026-11-10-final/summary.json",
+      "bytes": 408,
+      "sha256": "2ad1ea914caca99e26b54f9be0935b5e41df7c4c8a29f5d950e859645d9cb62f"
+    },
+    {
+      "path": "verification/local-completion-matrix-2026-11-10-final/criteria.csv",
+      "bytes": 758768,
+      "sha256": "1e2d3963c65920cc2bd0eae9d26236b4e401aacb51f933a1b45a1e202990fe65"
+    }
+  ],
+  "bytes_freed": 3660400
+}

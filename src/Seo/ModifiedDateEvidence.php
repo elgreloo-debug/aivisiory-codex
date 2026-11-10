@@ -4,7 +4,8 @@ namespace AIVisiory\Seo;
 /** Explicit supplied modification-date declarations, not actual content freshness. */
 final class ModifiedDateEvidence {
  public const VERSION='modified-dates-20261110';
- public const PAGE_VERSION='page-seo-20261110-modified-dates';
+ public const PAGE_VERSION='page-seo-20261110-dates-guard';
+ public const GUARD_VERSION='modified-date-guard-20261110';
  public static function inspect(\DOMXPath $xp):array {
   $values=[];$invalid=0;$normalized=[];$precisions=[];
   foreach($xp->query('//head/meta[@property or @name or @itemprop] | //time[@itemprop and @datetime and not(ancestor::template) and not(ancestor::noscript) and not(ancestor::svg)]') as $node){
@@ -28,8 +29,19 @@ final class ModifiedDateEvidence {
   $date=$date->setTimezone(new \DateTimeZone('UTC'));if((int)$date->format('Y')<1||(int)$date->format('Y')>9999)return null;
   return ['value'=>$date->format('Y-m-d\TH:i:s.u\Z'),'precision'=>'INSTANT'];
  }
+ private static function validObservation(mixed $r):bool {
+  if(!is_array($r)||($r['version']??null)!==self::VERSION||!is_array($e=$r['evidence']??null)||($e['measurement_version']??null)!==self::VERSION)return false;
+  foreach(['declarations','valid_declarations','invalid_declarations'] as $key)if(!is_int($e[$key]??null)||$e[$key]<0||$e[$key]>100)return false;
+  if($e['valid_declarations']+$e['invalid_declarations']!==$e['declarations']||($e['actual_update_verified']??null)!==false||($e['freshness_measured']??null)!==false)return false;
+  $values=$e['unique_normalized_values']??null;if(!is_array($values)||!array_is_list($values)||count($values)>$e['valid_declarations']||(($e['valid_declarations']===0)!==($values===[])))return false;
+  $precisions=[];$seen=[];foreach($values as $value){if(!is_string($value)||strlen($value)>64||isset($seen[$value]))return false;$date=self::normalize($value);if($date===null||$date['value']!==$value)return false;$precisions[$date['precision']]=true;$seen[$value]=true;}
+  $mixed=count($precisions)>1;$conflict=!$mixed&&count($values)>1;
+  if(($e['mixed_precision']??null)!==$mixed||($e['conflicting_values']??null)!==$conflict)return false;
+  $status=$e['invalid_declarations']||$mixed||$conflict?'NEEDS_REVIEW':($e['declarations']?'OBSERVED':'NOT_MEASURED');
+  return ($r['status']??null)===$status;
+ }
  public static function fromSignals(array $signals):array {
-  $r=$signals['modified_date_evidence']??null;$valid=is_array($r)&&($r['version']??null)===self::VERSION&&in_array($r['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)&&is_array($r['evidence']??null);
-  return ['factor_id'=>'D18','source'=>'HTML_ONLY','status'=>$valid?$r['status']:'NOT_MEASURED','evidence'=>['measurement_version'=>self::VERSION]+($valid?$r['evidence']:[]),'limitation'=>'Explicit modification-date declarations in supplied static head metadata or time[itemprop=dateModified] only. Dates may be false or future-dated. Publication dates and arbitrary time elements are excluded. Actual content changes, recency, accuracy and freshness are not verified.'];
+  $r=$signals['modified_date_evidence']??null;$valid=($signals['source']??null)==='HTML_ONLY'&&self::validObservation($r);
+  return ['factor_id'=>'D18','source'=>'HTML_ONLY','status'=>$valid?$r['status']:'NOT_MEASURED','evidence'=>['measurement_version'=>self::VERSION,'evidence_guard_version'=>self::GUARD_VERSION,'actual_update_verified'=>false,'freshness_measured'=>false]+($valid?$r['evidence']:[]),'limitation'=>'Explicit modification-date declarations in supplied static head metadata or time[itemprop=dateModified] only. Dates may be false or future-dated. Publication dates and arbitrary time elements are excluded. Actual content changes, recency, accuracy and freshness are not verified.'];
  }
 }

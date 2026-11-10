@@ -1,0 +1,322 @@
+{
+  "version": 1,
+  "remaining": [
+    {
+      "id": "integration:google",
+      "area": 3,
+      "criterion": "Реальные GSC/GA4 OAuth/scopes/ownership/quotas/revocation приняты.",
+      "next_action": "Требуются разрешённые внешние ресурсы; локальные сценарии не заменяют провайдера.",
+      "status": "DEFERRED_EXTERNAL",
+      "execution": "EXTERNAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "payments:sandbox",
+      "area": 4,
+      "criterion": "PayPal Sandbox payment/webhook/refund/reconciliation приняты.",
+      "next_action": "Реальные вызовы не подключать без разрешения.",
+      "status": "DEFERRED_EXTERNAL",
+      "execution": "EXTERNAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "payments:commercial",
+      "area": 4,
+      "criterion": "Себестоимость, цены и условия утверждены.",
+      "next_action": "Выбрать и утвердить коммерческие правила; цены не выдумывать.",
+      "status": "NEEDS_DECISION",
+      "execution": "OWNER",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "imports:native-cli",
+      "area": 5,
+      "criterion": "Native CLI GSC/GA4 поддерживает streaming/preflight/replay с прежними gates.",
+      "next_action": "Реализовать отдельный native parser/manifest path; проверить поздние metadata и испорченный хвост.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "imports:million-json",
+      "area": 5,
+      "criterion": "Canonical/native JSON масштаб проверен в пределах согласованных лимитов.",
+      "next_action": "Canonical проверить на1M без повышения native50k gate; измерить CPU/peak/disk.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "imports:schemas",
+      "area": 5,
+      "criterion": "Утверждённые дополнительные dimensions/metrics/currencies/timezones/corrections обработаны.",
+      "next_action": "Зафиксировать поддерживаемые схемы и независимые граничные fixtures.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "imports:factor-chain",
+      "area": 5,
+      "criterion": "Полный применимый факторный анализ больших импортов и рекомендации проверены.",
+      "next_action": "Расширять только доказанные источники/формулы; не выводить все349 из любого файла.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "imports:real-examples",
+      "area": 5,
+      "criterion": "Реальные обезличенные CSV/JSON проверены с согласованным происхождением.",
+      "next_action": "Получить обезличенные данные через безопасный канал; синтетические файлы так не обозначать.",
+      "status": "NEEDS_REAL_DATA",
+      "execution": "DATA_PROVIDER",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "history:dimensions",
+      "area": 6,
+      "criterion": "Сравнение разрезов сохраняет фильтры и точные значения.",
+      "next_action": "Завершить матрицу сравнения и Store/UI/PDF контрпримеры.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "history:identity",
+      "area": 6,
+      "criterion": "Версии/валюты/timezones/неполная история имеют прозрачные причины несопоставимости.",
+      "next_action": "Завершить матрицу сравнения и Store/UI/PDF контрпримеры.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "history:presentation",
+      "area": 6,
+      "criterion": "Причины и разрезы правильно выводятся UI/PDF EN/RU/UA.",
+      "next_action": "Завершить матрицу сравнения и Store/UI/PDF контрпримеры.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "ui:pages",
+      "area": 7,
+      "criterion": "Все согласованные страницы V8.13 клиента/админки/блога реализованы.",
+      "next_action": "Инвентаризировать конкретные страницы и закрывать по адресной матрице.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "ui:states",
+      "area": 7,
+      "criterion": "Loading/error/empty/offline, mobile, EN/RU/UA проверены.",
+      "next_action": "Инвентаризировать конкретные страницы и закрывать по адресной матрице.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "ui:accessibility",
+      "area": 7,
+      "criterion": "Формы/таблицы/графики/errors поддерживают клавиатуру/focus/контраст.",
+      "next_action": "Инвентаризировать конкретные страницы и закрывать по адресной матрице.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "ui:manual",
+      "area": 7,
+      "criterion": "Firefox/Safari и screen-reader сценарии приняты.",
+      "next_action": "Провести в подходящем браузере/assistive technology; не засчитывать Chromium за Safari.",
+      "status": "NEEDS_MANUAL",
+      "execution": "MANUAL_ENVIRONMENT",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "pdf:visual",
+      "area": 8,
+      "criterion": "Все35 сервисов/локали/таблицы/переносы/Unicode визуально приняты.",
+      "next_action": "Заполнить результат по каждому образцу; автоматические проверки только вспомогательные.",
+      "status": "NEEDS_MANUAL",
+      "execution": "MANUAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "pdf:ua",
+      "area": 8,
+      "criterion": "Reading order/tagged PDF/PDF-UA подтверждены применимыми машинными и ручными проверками.",
+      "next_action": "Проверить структуру и реальный screen-reader порядок.",
+      "status": "NEEDS_MANUAL",
+      "execution": "MANUAL_ENVIRONMENT",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "data:retention-approval",
+      "area": 9,
+      "criterion": "Утверждены сроки/исключения/финансовые и audit категории.",
+      "next_action": "Рассмотреть DRAFT policy options; default null, применение выключено.",
+      "status": "NEEDS_DECISION",
+      "execution": "OWNER",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "data:cleanup",
+      "area": 9,
+      "criterion": "Полный retention apply/holds/audit/restore/scheduled cleanup проверен.",
+      "next_action": "Код/fixtures можно готовить; apply только после утверждения сроков.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "data:account",
+      "area": 9,
+      "criterion": "Все применимые account/project data категории имеют завершённый lifecycle.",
+      "next_action": "Проверить общие/финансовые/support/audit связи и допустимые исключения.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "resilience:faults",
+      "area": 10,
+      "criterion": "Пройдены изолированные worker/MySQL/network/container fault scenarios.",
+      "next_action": "Создать безопасный воспроизводимый профиль с восстановлением собственных fixtures.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "resilience:soak",
+      "area": 10,
+      "criterion": "Пройдена длительная нагрузка и CPU/memory/disk ограничения.",
+      "next_action": "Определить профиль и пороги; сохранить измерения, не обещать production SLA.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "resilience:observability",
+      "area": 10,
+      "criterion": "Health/logs/локальные alerts охватывают обязательные отказы.",
+      "next_action": "Проверить полноту сигналов и отсутствие секретов.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "backup:local",
+      "area": 11,
+      "criterion": "Локальные rotation/schedule/integrity/notifications/restore drills приняты.",
+      "next_action": "Расширить применимые существующие backup proofs без пересоздания ключей.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "backup:objectives",
+      "area": 11,
+      "criterion": "RPO/RTO, ключи и сроки архивов утверждены.",
+      "next_action": "Выбрать операционный профиль; DRAFT не означает принятие.",
+      "status": "NEEDS_DECISION",
+      "execution": "OWNER",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "backup:recovery",
+      "area": 11,
+      "criterion": "PITR/failover и production-like restore приняты локально в согласованном профиле.",
+      "next_action": "Подготовить изолированный drill и проверить фактические RPO/RTO.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "backup:offsite",
+      "area": 11,
+      "criterion": "Offsite/key escrow действительно доступны и восстановление принято.",
+      "next_action": "Требуется утверждённое внешнее хранилище.",
+      "status": "DEFERRED_EXTERNAL",
+      "execution": "EXTERNAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "operators:archives",
+      "area": 12,
+      "criterion": "Поиск/фильтры/pagination/indexes больших архивов прошли нагрузку.",
+      "next_action": "Создать изолированный большой архив и измерить запросы/индексы.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "operators:finance",
+      "area": 12,
+      "criterion": "Права/audit/финансовые отчёты/сверка приняты на тестовых данных.",
+      "next_action": "Проверить role matrix, спорные операции и независимые ожидаемые итоги.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "operators:refund-policy",
+      "area": 12,
+      "criterion": "Категории возврата и полномочия операторов утверждены.",
+      "next_action": "Рассмотреть предлагаемые роли/категории до изменения product runtime.",
+      "status": "NEEDS_DECISION",
+      "execution": "OWNER",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "production:local",
+      "area": 13,
+      "criterion": "Threat model/security review/runbooks/policy drafts/Go-No-Go завершены локально.",
+      "next_action": "Проверить текущие артефакты по реализации; не объявлять внешний security audit выполненным.",
+      "status": "OPEN",
+      "execution": "LOCAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "production:infrastructure",
+      "area": 13,
+      "criterion": "Домен/HTTPS/почта/секреты/централизованные внешние alerts настроены.",
+      "next_action": "Требуются реальные ресурсы и отдельная разрешённая настройка.",
+      "status": "DEFERRED_EXTERNAL",
+      "execution": "EXTERNAL",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    },
+    {
+      "id": "pilot:real",
+      "area": 14,
+      "criterion": "Реальные клиенты/затраты/support/feedback и финальное Go-No-Go приняты.",
+      "next_action": "Требуются разрешение и реальный пилот.",
+      "status": "DEFERRED_EXTERNAL",
+      "execution": "EXTERNAL_AND_OWNER",
+      "evidence": "docs/EXECUTION_QUEUE_RU.md"
+    }
+  ],
+  "bounded_milestones": [
+    {
+      "id": "cli-structural-preflight",
+      "receipt": "verification/cli-import-preflight-2026-11-10/receipt.json"
+    },
+    {
+      "id": "D18-declarations",
+      "receipt": "verification/modified-date-factor-2026-11-10/receipt.json"
+    },
+    {
+      "id": "native-browser-upload",
+      "receipt": "verification/browser-native-upload-2026-11-10/receipt.json",
+      "success_report": "verification/browser-native-upload-2026-11-10/browser/browser.json"
+    },
+    {
+      "id": "dataset-source-context",
+      "receipt": "verification/dataset-source-quality-2026-11-10/receipt.json",
+      "success_report": "verification/dataset-source-quality-2026-11-10/browser-final/browser.json"
+    }
+  ]
+}

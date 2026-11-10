@@ -1,19 +1,18 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: CLI structural preflight и JSONL
+## Последний проверенный этап: единый local checklist и D18 evidence guard
 
-База Git `8f0b0aa`. Закрыт локальный пробел: import_large_dataset создавал OPEN до чтения хвоста файла. Теперь metadata и весь синтаксис файла проверяются до Db::connect/create. SHA-256 считается существующим bounded reader вместо прежнего hash_file прохода; затем hash/rows/chunks повторно сверяются после отправки. Число проходов остаётся2, весь файл в память не загружается. Добавлен alias .jsonl для NDJSON.
+База Git `080288d`. [Единый объём](LOCAL_COMPLETION_RU.md):1779 критериев —350 service full gates,1396 factor full gates и33 cross-cutting. Это пересекающиеся критерии, не количество дефектов/оценка трудозатрат. Полные gates не закрываются по bounded PASS. Статусы:1766 OPEN,4 NEEDS_DECISION,3 NEEDS_MANUAL,1 NEEDS_REAL_DATA,5 DEFERRED_EXTERNAL. Вместо приблизительных процентов сохранены критерии/evidence/следующее действие.
 
-[Контракт](LARGE_DATASET_CONTRACT_2026_11_06_RU.md), [receipt](../verification/cli-import-preflight-2026-11-10/receipt.json), [runner](../verification/cli-import-preflight-2026-11-10/runner.json).
+[Матрица](../verification/local-completion-matrix-2026-11-10-current/matrix.json), [CSV](../verification/local-completion-matrix-2026-11-10-current/criteria.csv), [варианты решений](../config/local_launch_decisions_20261110.json), [receipt](../verification/local-completion-baseline-2026-11-10/receipt.json). Генератор проверяет receipts/hashes иhash-bound browser reports; runtime drift требует review, docs drift отмечается отдельно. Старый D18 receipt отмечен REVIEW_REQUIRED из-за изменения guard,а новая проверка находится в этом receipt. Ранее созданные диагностические snapshots не выдаются за актуальный.
 
-- **39 CLI/MySQL +45 JSON reader +14 CSV/NDJSON =98 assertions PASS**. Малый профиль1001 длинная canonical строка,1001 JSONL строка,32M PHP; SHA/BOM/CRLF/EOF, независимые итоги, completed replay, changed-source conflict, ACL иGA4 signed/fractional values.
-- Invalid tail после501 валидной строки, broken NDJSON/CSV quote, empty/native wrapper/unsupported extension, record/depth limits иошибочные metadata не создают dataset; прежние результаты не изменяются. Семантические unknown columns по-прежнему отклоняются append, который при ошибке может оставить OPEN. Автоматического удаления нет.
-- Старый CLI regression сделан параметризуемым по fresh output ималому профилю; старые sealed outputs не переписаны. Прежняя проверка OPEN/500rows после invalid tail заменена новым no-create поведением.
-- JS/UI/PDF,1M/18MB иобщая регрессия не повторялись:этот этап ихне меняет. Сохранены test-only gate,quotas,server validation иисторические proofs. Собственные fixture files/DB rows очищены.
+Draft retention/RPO/RTO/performance/refund/roles не имеет утверждённых значений и не читается runtime. Автоматическое удаление не включалось; реальные данные/ручная приёмка/API не добавлялись и не имитировались.
+
+Реализация: D18 fromSignals проверяет типы/суммы/пределы counts, canonical unique dates, consistency flags/status изапрет claims actual_update_verified/freshness_measured. Противоречие остаётся NOT_MEASURED. Page method page-seo-20261110-dates-guard, evidence guard version отдельная; старые отчёты не переписаны. **38 guard +273 oracle/реальных Store/HTML/PDF checks PASS;63 Chromium checks PASS** послеизмененияметода. Canonical/evidence guards PASS. Planner10 tests PASS,PHP/JS/Python syntax PASS. Числофакторов иполныхприёмок не менялось.
 
 ## Предыдущий этап
 
-[D18 proof](../verification/modified-date-factor-2026-11-10/receipt.json):23 независимых fixtures,273 новых oracle/Store/HTML/PDF checks и63 Chromium checks. D18 описывает только modification-date declarations, не актуальность содержания. Page method page-seo-20261110-modified-dates, opt-in100 declarations/64bytes, metadata/content прежние gates. [Контракт D18](MODIFIED_DATES_2026_11_10_RU.md).
+[CLI preflight](../verification/cli-import-preflight-2026-11-10/receipt.json):98 parser/CLI/MySQL assertions; структурный хвост проверяется до create,JSONL alias,replay/sourceSHA. [D18 declarations](MODIFIED_DATES_2026_11_10_RU.md):23fixtures,толькоявныедаты,неактуальностьсодержания. Общая регрессия,1M import,35-service PDF ивнешние вызовы не повторялись;PDF текущегоD18 перепроверен из-за изменённого evidence adapter.
 
 ## Сохранённые показатели
 
@@ -23,6 +22,6 @@
 
 ## Продолжение утверждённого плана
 
-Следующий ограниченный этап выбирать по [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
+Следующие этапы брать из [единого списка](LOCAL_COMPLETION_RU.md) и [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
 
 Реальные API/OAuth/платежи/production не подключать. Не объявлять ручную доступность/PDF-UA, retention/RPO/RTO approvals и пилот принятыми по fixtures. Исторические receipts, .local, ключи, backup и рабочие данные сохранять. Один push на завершённый этап. Владелец поручил выполнять весь доступный локальный список; обычные следующие локальные этапы уже разрешены, внешние/live/pilot ограничения сохраняются.

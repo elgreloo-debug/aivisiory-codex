@@ -1,0 +1,84 @@
+{
+  "status": "DRAFT_NOT_APPROVED",
+  "approved_at": null,
+  "approved_by": null,
+  "runtime_consumes_this_file": false,
+  "automatic_deletion_apply_enabled": false,
+  "retention": {
+    "preview_days": {
+      "choices": [
+        7,
+        30
+      ],
+      "selected": null
+    },
+    "imports_days": {
+      "choices": [
+        30,
+        90
+      ],
+      "selected": null
+    },
+    "reports_days": {
+      "choices": [
+        90,
+        365
+      ],
+      "selected": null
+    },
+    "metadata": "Same lifecycle as corresponding dataset/report; requires inventory review",
+    "financial_audit_legal_days": {
+      "choices": null,
+      "selected": null,
+      "requires_legal_and_business_review": true
+    },
+    "holds": "A legal hold blocks deletion; no expiry inferred from general retention",
+    "backups": "Separate approved archive/key policy; live erasure does not imply backup erasure"
+  },
+  "recovery_profiles": [
+    {
+      "id": "daily-backup",
+      "proposed_RPO_hours": 24,
+      "proposed_RTO_hours": 4
+    },
+    {
+      "id": "enhanced",
+      "proposed_RPO_minutes": 15,
+      "proposed_RTO_hours": 1,
+      "requires": "PITR/failover implementation and measured drill"
+    }
+  ],
+  "selected_recovery_profile": null,
+  "performance": {
+    "approved_max_duration_seconds": null,
+    "approved_load_profile": null,
+    "rule": "Measure CPU/peak memory/disk and p95/p99; no production SLA inferred from five-minute local tests"
+  },
+  "commercial": {
+    "approved_prices": null,
+    "approved_cost_basis": null,
+    "refund_category_options": [
+      "DUPLICATE_PAYMENT",
+      "SERVICE_NOT_DELIVERED",
+      "CONFIRMED_PROCESSING_ERROR",
+      "APPROVED_GOODWILL"
+    ],
+    "selected_refund_categories": null
+  },
+  "operator_role_options": {
+    "viewer": [
+      "READ_NON_SENSITIVE_STATUS"
+    ],
+    "support": [
+      "READ_ASSIGNED_SUPPORT_CONTEXT"
+    ],
+    "finance": [
+      "READ_RECONCILIATION"
+    ],
+    "administrator": [
+      "APPROVED_AUDITED_OPERATIONS"
+    ]
+  },
+  "operator_restrictions": "No role gets token/key export or financial write/refund authority merely by being listed here; product ACL remains unchanged.",
+  "real_examples": "No real customer data bundled. Use synthetic fixtures until explicitly supplied anonymized examples have provenance and permitted scope."
+}

@@ -1,0 +1,13 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Seo/ModifiedDateEvidence.php';require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';require_once __DIR__.'/../src/ServiceWorkbench/ReportComparison.php';
+use AIVisiory\Seo\ModifiedDateEvidence as M;use AIVisiory\ServiceWorkbench\{Executor,ReportComparison};
+$n=0;function dg(bool $ok,string $why):void{global $n;$n++;if(!$ok)throw new RuntimeException($why);}
+$doc=new DOMDocument();$doc->loadHTML('<html><head><meta property="article:modified_time" content="2026-10-01"></head></html>');$good=M::inspect(new DOMXPath($doc));
+$read=fn($r,$source='HTML_ONLY')=>M::fromSignals(['source'=>$source,'modified_date_evidence'=>$r]);dg($read($good)['status']==='OBSERVED','valid extractor accepted');
+$mutations=[['declarations',-1],['declarations',101],['declarations',1.0],['declarations','1'],['valid_declarations',0],['invalid_declarations',1],['freshness_measured',true],['actual_update_verified',true],['mixed_precision',true],['conflicting_values',true],['unique_normalized_values',[]],['unique_normalized_values',['bad-date']],['unique_normalized_values',['2026-10-01','2026-10-01']],['unique_normalized_values',['2026-10-01T12:00:00+02:00']],['measurement_version','other']];
+foreach($mutations as [$field,$value]){$bad=$good;$bad['evidence'][$field]=$value;$r=$read($bad);dg($r['status']==='NOT_MEASURED','contradictory '.$field.' rejected');dg($r['evidence']['freshness_measured']===false&&$r['evidence']['actual_update_verified']===false,'rejected evidence cannot promote freshness');}
+foreach(['NEEDS_REVIEW','NOT_MEASURED','PASS'] as $status){$bad=$good;$bad['status']=$status;dg($read($bad)['status']==='NOT_MEASURED','inconsistent claimed status rejected');}
+dg($read($good,'PROVIDER_VERIFIED')['status']==='NOT_MEASURED','wrong source rejected');$bad=$good;unset($bad['evidence']['conflicting_values']);dg($read($bad)['status']==='NOT_MEASURED','missing flag is not false');
+$input=['html'=>'<html><head><meta property="article:modified_time" content="2026-10-01"></head><body><h1>Article</h1></body></html>'];$r=Executor::run('page_seo',$input,7,'en',['url'=>'https://example.org/article']);$f=$r['detail']['html_factor_observations']['D18'];dg($f['evidence']['evidence_guard_version']===M::GUARD_VERSION&&$f['status']==='OBSERVED','guard version in actual report');$old=$r;$old['version']='page-seo-20261110-modified-dates';dg(ReportComparison::compare($old,$r)['reason']==='IDENTITY_MISMATCH','old adapter method is incomparable');
+echo json_encode(['status'=>'PASS','assertions'=>$n,'scope'=>'Malformed/contradictory internal evidence stays unknown;not freshness certification'])."\n";

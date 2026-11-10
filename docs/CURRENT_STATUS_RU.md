@@ -1,5 +1,7 @@
 # Текущее состояние — 10 ноября 2026
 
+Актуальный этап: [единый local checklist](LOCAL_COMPLETION_RU.md),1779 критериев без приблизительных процентов; draft product decisions не применяются runtime. D18 evidence guard:38 адресных проверок,повторная chain273 иChromium63 PASS. Полная приёмка0/35 и0/349,146 bounded/203 unproven без изменения. [Журнал](CODEX_PROGRESS.md).
+
 Актуальное дополнение: CLI structural preflight до создания dataset иJSONL alias;98 адресных parser/CLI/MySQL checks PASS. Синтаксическая ошибка в конце файла больше не создаёт OPEN. Полная приёмка и146 bounded/203 unproven не изменились; [журнал](CODEX_PROGRESS.md).
 
 Последний подтверждённый этап: D18 supplied update-date declarations —273 новых chain/oracle checks и63 Chromium checks. r22:146 bounded/203 unproven;полные0/35 и0/349. Актуальные доказательства: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Процентные диапазоны из переписки являются предварительными оценками, не приёмочными статусами.
