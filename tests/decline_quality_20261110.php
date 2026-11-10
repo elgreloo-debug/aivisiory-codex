@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';require_once __DIR__.'/../src/ServiceWorkbench/View.php';require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
+use AIVisiory\ServiceWorkbench\{Executor,View,Pdf,ReportComparison};
+$n=0;function dq(bool $ok,string $why):void{global $n;$n++;if(!$ok)throw new RuntimeException($why);}
+$base=['history'=>[['date'=>'2026-10-01','value'=>100],['date'=>'2026-10-02','value'=>80],['date'=>'2026-10-03','value'=>79]]];
+foreach(['en','ru','uk','ua'] as $lang)foreach(['absent'=>null,'empty'=>[],'complete'=>['complete'=>true,'sampled'=>false],'incomplete'=>['complete'=>false],'sampled'=>['sampled'=>true],'both'=>['complete'=>false,'sampled'=>true]] as $name=>$ctx){
+ $input=$base;if($ctx!==null)$input['_source_context']=$ctx;$before=serialize($input);$r=Executor::run('decline_detection',$input,7,$lang);$blocked=in_array($name,['incomplete','sampled','both'],true);
+ dq($r['version']==='decline-quality-20261110','dedicated method version');dq($r['detail']['data_quality']['recommendations_suppressed']===$blocked,'explicit quality gate');dq($r['detail']['data_quality']['independently_verified']===false,'claims remain unverified');dq($r['metrics']===['points_checked'=>3,'alerts'=>1],'raw observations retained, not false zero');dq($r['detail']['alerts']===[['date'=>'2026-10-02','previous'=>100.0,'current'=>80.0,'change_percent'=>-20.0,'severity'=>'high']],'independent threshold and below-threshold oracle');dq(count($r['recommendations'])===($blocked?0:1),'recommendations suppressed only when explicitly declared');dq(count($r['checks'])===($blocked?0:1),'suppressed signals not disguised as factor findings');dq(serialize($input)===$before,'input immutable');dq(count($r['limits'])===($blocked?3:2),'localized warning');
+ $saved=['id'=>1,'created_at'=>'2026-11-10 12:00:00','result'=>$r];$html=View::render($saved,$lang);dq(!$blocked||str_contains($html,htmlspecialchars($r['limits'][0],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')),'SSR contains quality warning');dq(str_starts_with(Pdf::render($saved,$lang),'%PDF-'),'localized PDF render');
+ if($blocked){$old=$r;$old['version']='service-workbench-20261105-html';dq(ReportComparison::compare($old,$r)['reason']==='IDENTITY_MISMATCH','old method cannot silently compare');}
+}
+foreach([null,'false',0,[true],['complete'=>0],['sampled'=>'false']] as $ctx){$input=$base;$input['_source_context']=$ctx;try{Executor::run('decline_detection',$input,7);throw new LogicException('invalid context accepted');}catch(InvalidArgumentException $e){dq($e->getMessage()==='INVALID_SOURCE_CONTEXT','invalid declared quality');}}
+echo json_encode(['status'=>'PASS','assertions'=>$n,'scope'=>'Decline threshold, preserved observations, suppressed recommendations, invalid quality, method identity, immutable input, SSR and PDF EN/RU/UK/UA'])."\n";

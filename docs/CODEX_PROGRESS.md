@@ -1,16 +1,14 @@
 # Краткий журнал Codex — 10 ноября 2026
 
-## Последний проверенный этап: scalar history UI/API/PDF
+## Последний проверенный этап: качество данных decline_detection
 
-База Git `f571a2f`. Добавлено сравнение сохранённых показателей `post_fix_impact`, `growth_opportunities`, `decline_detection`: оба ID проходят Store ACL, exact metric filter, 25/page, локализованные причины и читаемые периоды, PDF выбранной страницы, сброс устаревшей ссылки. GSC/GA4 row-integrity путь сохранён; обход через scalar mode отклоняется. Сохранения/методики/схема/биллинг не менялись.
+База Git `97fd764`. Исправлен реальный пробел: явные `_source_context.complete=false` / `sampled=true` больше не порождают рекомендации по снижению. Расчёт соседних наблюдений, включительная граница20%, raw alerts и их count сохранены. Нулевое число рекомендаций не означает отсутствие снижения. DeclaredQuality сохраняет причины иindependently_verified=false; неизвестное качество не повышается до подтверждённого. Некорректные флаги отклоняются до сохранения. Методика `decline-quality-20261110` отделяет новые отчёты от старой версии при сравнении; старые записи не переписываются.
 
-[Контракт и ограничения](SAVED_METRIC_COMPARISON_2026_11_10_RU.md), [receipt](../verification/saved-metric-comparison-2026-11-10/receipt.json), [target](../verification/saved-metric-comparison-2026-11-10/presentation.json), [регрессия](../verification/saved-metric-comparison-2026-11-10/regression.json), [Chromium](../verification/saved-metric-comparison-2026-11-10/browser-presentation/browser.json).
+[Receipt и hashes](../verification/decline-quality-2026-11-10/receipt.json), [282 целевых assertions](../verification/decline-quality-2026-11-10/target.json), [36 MySQL и регрессия](../verification/decline-quality-2026-11-10/regression.json), [64 Chromium checks](../verification/decline-quality-2026-11-10/browser/browser.json). PASS: независимый 100→80→79 oracle, incomplete/sampled/both/complete/unknown, invalid flags, raw evidence, suppressed signals/recommendations, SSR/PDF EN/RU/UK/UA, method identity, immutable input/history, replay/ACL/atomic invalid save иблокировка сравнения неполных данных. Chromium проверил12 actual saved reports, HTTP, предупреждения/PDF-text иширины390/1280. Собственные fixtures/server/session очищены.
 
-**222 PHP +51 MySQL +126 Chromium checks PASS**; регрессия 177 dataset/51 MySQL/193 source-context/28 nested/42 stored-period PASS. Проверены три actual producers, nested16, независимый scalar, пагинация51, missing/null, identity, обе стороны ACL и membership revocation, локали EN/RU/UK/UA, HTTP/PDF, focus и ширина390/1280. Собственные данные/сессия/server очищены. Первые harness/fixture FAIL сохранены и объяснены в контракте; CSP не ослаблена. После просмотра UI исправлены сырые JSON-периоды, повторены только целевые проверки.
+Расширенная адресная регрессия PASS:222 scalar-comparison,51 MySQLcomparison,201 workbench,16 local-data,1176 P1/59 modes,43 MySQLprotocol assertions. Общий PDF35/миллионный импорт/полная регрессия не повторялись. Полная приёмка услуги/фактораP05 не заявляется. Schema, внешниеAPI иbilling не менялись.
 
-Полные history gates остаются OPEN: другие сервисы и полная матрица ещё не приняты. Общая регрессия/PDF35/миллионный импорт не повторялись; внешние интеграции не подключались. Один push после завершения этапа.
-
-Предыдущий этап: [compound periods иnested backend](COMPARISON_PERIODS_NESTED_2026_11_10_RU.md), 86 period/28 nested/42 MySQL assertions; source context иnative proofs сохранены без переписывания.
+Предыдущий этап: [scalar history UI/API/PDF трёх сервисов](SAVED_METRIC_COMPARISON_2026_11_10_RU.md),222 PHP/51 MySQL/126 Chromium;исторические proofs сохранены.
 
 ## Сохранённые показатели
 
@@ -20,6 +18,6 @@
 
 ## Продолжение утверждённого плана
 
-Следующий отдельный этап: расширить сравнение других сервисов с независимыми ожиданиями либо доказательства оставшихся факторов. Задачи брать из [единого списка](LOCAL_COMPLETION_RU.md) и [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
+Следующий отдельный этап: расширить независимую матрицу decline_detection (периоды, разрывы наблюдений, границы и resource limits), затем ревью полного локального scope. Задачи брать из [единого списка](LOCAL_COMPLETION_RU.md) и [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
 
 Реальные API/OAuth/платежи/production не подключать. Не объявлять ручную доступность/PDF-UA, retention/RPO/RTO approvals и пилот принятыми по fixtures. Исторические receipts, .local, ключи, backup и рабочие данные сохранять. Один push на завершённый этап. Владелец поручил выполнять весь доступный локальный список; обычные следующие локальные этапы уже разрешены, внешние/live/pilot ограничения сохраняются.

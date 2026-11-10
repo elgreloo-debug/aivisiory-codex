@@ -6,6 +6,7 @@ require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclaredQuality.php';
 /** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
 final class LocalDataProcessors {
+ public const DECLINE_VERSION='decline-quality-20261110';
  public const VERSION='local-data-series-20261104';
  public const SUPPORTED=['action_plan','decline_detection','post_fix_impact','ctr_opportunities','ranking_opportunities','growth_opportunities'];
  private static function numeric($value):float {
@@ -83,14 +84,14 @@ final class LocalDataProcessors {
    usort($actions,static fn($a,$b)=>($priority[$a['severity']]<=>$priority[$b['severity']])?:($a['source_index']<=>$b['source_index']));
    $result['result']=['actions'=>$actions,'count'=>count($actions),'metrics'=>['findings_count'=>count($findings),'actions_count'=>count($actions)]];
   } elseif($service==='decline_detection'){
-   $history=self::series($input['history']??null);$alerts=[];
+   $history=self::series($input['history']??null);$quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);$alerts=[];
    for($i=1;$i<count($history);$i++){
     $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
     if($previous>0&&$current<$previous&&($previous-$current)/$previous>=0.2){
      $alerts[]=['date'=>$history[$i]['date'],'previous'=>$previous,'current'=>$current,'change_percent'=>round(($current-$previous)/$previous*100,2),'severity'=>'high'];
     }
    }
-   $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20,'metrics'=>['points_checked'=>count($history),'alerts'=>count($alerts)]];
+   $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'data_quality'=>$quality,'alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20,'metrics'=>['points_checked'=>count($history),'alerts'=>count($alerts)]];
   } else {
    $baseline=$input['baseline']??null;$gsc=$input['gsc']??null;$ga4=$input['ga4']??null;
    if(!is_array($baseline)||!is_array($gsc)||!is_array($ga4)||!is_array($baseline['gsc']??null)||!is_array($baseline['ga4']??null))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');

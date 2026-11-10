@@ -1,0 +1,265 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "saved report HTTP200 en incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report en incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF warning en",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 en sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report en sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 en complete",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report en complete",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline complete",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate complete",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ru incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report ru incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF warning ru",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ru sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report ru sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ru complete",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report ru complete",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline complete",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate complete",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 uk incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report uk incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF warning uk",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 uk sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report uk sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 uk complete",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report uk complete",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline complete",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate complete",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ua incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report ua incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF warning ua",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ua 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ua 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ua sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report ua sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate sampled",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ua complete",
+      "status": "PASS"
+    },
+    {
+      "name": "quality warning in saved report ua complete",
+      "status": "PASS"
+    },
+    {
+      "name": "retained one observed decline complete",
+      "status": "PASS"
+    },
+    {
+      "name": "recommendation gate complete",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "profile": "decline quality saved reports",
+  "scope": "Saved decline reports for incomplete/sampled/complete declarations; HTTP, SSR warnings and PDF text EN/RU/UK/UA; Chromium only, not manual accessibility/PDF-UA."
+}
