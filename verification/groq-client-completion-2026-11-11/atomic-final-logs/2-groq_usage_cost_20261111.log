@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":46,"scope":"Synthetic tariff fixtures,integer costs,freshness,caps,usage overrun,request-reservation binding;no network,DB write,invoice or charge"}

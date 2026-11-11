@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "worker exit",
+      "status": "PASS"
+    },
+    {
+      "name": "worker exit",
+      "status": "PASS"
+    },
+    {
+      "name": "one injected transport dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "states charged or already in progress",
+      "status": "PASS"
+    },
+    {
+      "name": "replay exit",
+      "status": "PASS"
+    },
+    {
+      "name": "completed replay",
+      "status": "PASS"
+    },
+    {
+      "name": "replay no extra dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "one report",
+      "status": "PASS"
+    },
+    {
+      "name": "one reserve and one settlement",
+      "status": "PASS"
+    },
+    {
+      "name": "exact wallet balance",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Two independent PHP workers with same request;fake transport and fake key;disposable DB;no production/provider execution"
+}

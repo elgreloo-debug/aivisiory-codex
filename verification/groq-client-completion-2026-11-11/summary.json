@@ -1,0 +1,31 @@
+{
+  "status": "BOUNDED_CLIENT_AND_DISPOSABLE_ACCEPTANCE_PASS",
+  "services": [
+    "content",
+    "keyword_recommendations",
+    "content_gaps",
+    "search_intent",
+    "ai_page_analysis",
+    "geo_readiness",
+    "ai_mentions",
+    "ctr_opportunities",
+    "action_plan"
+  ],
+  "browser_checks": 517,
+  "adapter_unit_assertions": 436,
+  "adapter_mysql_assertions": 432,
+  "native_protocol_assertions": 1176,
+  "workbench_assertions": 201,
+  "import_boundary_assertions": 81,
+  "runtime_invoice_assertions": 27,
+  "sandbox_assertions": 41,
+  "cli_assertions": 7,
+  "race_checks": 10,
+  "real_provider_calls": 0,
+  "real_invoice_verified": false,
+  "runtime_secret_configured": false,
+  "full_semantic_acceptance": false,
+  "production_calls_enabled": false,
+  "production_billing_enabled": false,
+  "scope": "Nine unverified imported-advice adapters. Automatic dispatch/atomic wallet settlement tested only in disposable DB with injected fake transport and fake key. Report save and wallet settlement are separate transactions. Runtime secret/invoice/full semantic acceptance remain open."
+}

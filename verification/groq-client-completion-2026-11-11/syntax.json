@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "file": "scripts/groq_reconcile_invoice.php",
+      "status": "PASS"
+    },
+    {
+      "file": "scripts/groq_runtime_check.php",
+      "status": "PASS"
+    },
+    {
+      "file": "scripts/groq_sandbox_run.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/AI/GroqImportReceipt.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/AI/GroqImportView.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/AI/GroqInvoiceReconciler.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/AI/GroqRuntimeSecret.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/AI/GroqSandboxExecution.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/AI/GroqWorkbenchAdapter.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/ServiceWorkbench/Analyses.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/ServiceWorkbench/Executor.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/ServiceWorkbench/ImportedAIAnalysis.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/ServiceWorkbench/ServiceInputProtocol.php",
+      "status": "PASS"
+    },
+    {
+      "file": "src/ServiceWorkbench/Store.php",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/browser_groq_import_ui_20261111.py",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/groq_import_boundaries_20261111.php",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/groq_runtime_invoice_20261111.php",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/groq_workbench_adapter_20261111.php",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/integration/groq_sandbox_cli_20261111.php",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/integration/groq_sandbox_execution_20261111.php",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/integration/groq_sandbox_race_20261111.py",
+      "status": "PASS"
+    },
+    {
+      "file": "tests/integration/groq_workbench_adapter_20261111.php",
+      "status": "PASS"
+    }
+  ]
+}
