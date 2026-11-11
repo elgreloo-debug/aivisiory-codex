@@ -1,0 +1,270 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "PASS",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "client_chain_validation": true,
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 410,
+        "completion_tokens": 114,
+        "total_tokens": 524
+      },
+      "findings": [
+        {
+          "finding": "MISSING_TITLE",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the page title field to ensure it contains a valid, non‑empty title before proceeding.",
+          "verification_method": "Check the page_title value in the source data; it should be a non‑empty string."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 647
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 145,
+        "total_tokens": 611
+      },
+      "findings": [
+        {
+          "finding": "KEYWORD_EVIDENCE_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the missing search volume data for the topic \"Replacement bicycle brake pads\" before proceeding with keyword recommendations.",
+          "verification_method": "Verify by consulting authoritative keyword research tools or databases to obtain the actual search volume."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 749
+    },
+    {
+      "status": "PASS",
+      "service": "content_gaps",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 166,
+        "total_tokens": 637
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_CONTENT_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the competitor topic list to add missing content on brake pad compatibility.",
+          "verification_method": "Manually compare own_topics and supplied_competitor_topics for discrepancies."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 724
+    },
+    {
+      "status": "PASS",
+      "service": "search_intent",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 425,
+        "completion_tokens": 127,
+        "total_tokens": 552
+      },
+      "findings": [
+        {
+          "finding": "TRANSACTIONAL_QUERY_REVIEW",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the query for transactional intent due to explicit purchase wording (buy).",
+          "verification_method": "Manual review of query semantics"
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 642
+    },
+    {
+      "status": "PASS",
+      "service": "ai_page_analysis",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 126,
+        "total_tokens": 535
+      },
+      "findings": [
+        {
+          "finding": "MISSING_DESCRIPTION",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the page description field and provide a non‑empty description.",
+          "verification_method": "Inspect the page_description value in the supplied evidence to confirm it is empty."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 846
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 468,
+        "completion_tokens": 154,
+        "total_tokens": 622
+      },
+      "findings": [
+        {
+          "finding": "ENTITY_CLARITY_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the entity information because a brand name is provided (Atlas Cycles) while the visible entity name is empty, which may cause ambiguity for users.",
+          "verification_method": "Manual verification of the original input data to confirm the presence or absence of a visible entity name."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 704
+    },
+    {
+      "status": "PASS",
+      "service": "ai_mentions",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 537,
+        "completion_tokens": 154,
+        "total_tokens": 691
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_CITATIONS_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the response to ensure citations are provided where required.",
+          "verification_method": "Manual check of the supplied_citations field against the evidence entries."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 667
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 201,
+        "total_tokens": 714
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_LOW_CTR_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1",
+            "fact_2"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the campaign as it shows a low click‑through rate (1 click / 200 impressions = 0.5%) despite sufficient impressions and a favorable position.",
+          "verification_method": "Recalculate the CTR using the supplied clicks and impressions values and confirm the position is within the 1‑10 range."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 833
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 132,
+        "total_tokens": 594
+      },
+      "findings": [
+        {
+          "finding": "HIGH_PRIORITY_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the finding with code MISSING_TITLE due to its high severity.",
+          "verification_method": "Cross‑check the original user input and confirm the severity classification."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 773
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

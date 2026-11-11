@@ -1,0 +1,25 @@
+{
+  "source_commit": "acfbedbc3416410653e9b8575a84c54862a98677",
+  "service": "all",
+  "language": "en",
+  "scenario": "positive",
+  "max_calls": 9,
+  "max_output_tokens_per_call": 512,
+  "retries": 0,
+  "client_chain_validation": true,
+  "previous_runs": [
+    42981117108,
+    42978768671,
+    42978694479,
+    42978619192,
+    42978548383,
+    42977721771,
+    42977621767,
+    42977540280,
+    42977467755,
+    42977398560
+  ],
+  "run_id": 43015849243,
+  "artifact_id": 13851968404,
+  "conclusion": "success"
+}

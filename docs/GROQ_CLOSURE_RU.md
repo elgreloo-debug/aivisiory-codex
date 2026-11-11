@@ -6,6 +6,7 @@
 |---|---|---|
 | Клиентские адаптеры | Все9 AI-контрактов: импорт, строгий envelope/refs, receipt, Store/ACL/повтор/история/UI/PDF | Это imported advice, не native-измерения или live-анализ |
 | Интерфейс | EN/RU/UK/UA, 517 Chromium/HTTP/PDF checks PASS | Ручная доступность, Safari, PDF/UA не приняты |
+| Реальные клиентские previews через Actions | 9/9 EN/positive PASS,5480 tokens; реальные ответы→9 adapters→HTML/PDF generation | Без DB persistence,визуальной PDF/human/full semantic acceptance |
 | Автоматический проход | Тестовый исполнитель и CLI, reserve/claim/результат/settlement; 10 race checks PASS | Production-dispatch и общая транзакция результата со списанием не реализованы |
 | Runtime-секрет | ENV/private-file loader, ownership/permissions, безопасная диагностика, тесты PASS | Реальный worker: GROQ_SECRET_NOT_CONFIGURED |
 | Атомарное списание | Disposable wallet/ledger, rollback при конфликте ledger, повтор без двойного списания | Реальное клиентское списание не включено и не принято |
@@ -28,3 +29,6 @@
 ```
 
 Отчёт остаётся непроверенным импортом. Сохранение не вызывает API и не списывает средства. Повтор после потери ответа использует тот же ключ в той же форме; новая вкладка создаёт новый запрос.
+
+
+Последний реальный запуск: [43015849243](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43015849243). [Доказательства](../verification/groq-live-clients-2026-11-11/receipt.json), [замечания к смыслу](../verification/groq-live-clients-2026-11-11/semantic-review.json). Только9 новых EN positive requests,без retries; предыдущие81 не повторялись. Наличие9 технических PASS не устранило неподтверждённый campaign-контекст CTR и два замечания к конкретности рекомендаций.

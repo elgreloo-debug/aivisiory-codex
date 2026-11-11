@@ -1,0 +1,52 @@
+{
+  "reviewer": "assistant",
+  "scope": "Qualitative inspection of nine synthetic English positive findings;not independent human or complete service acceptance",
+  "findings": [
+    {
+      "service": "content",
+      "status": "BOUNDED_FINDING_ALIGNED",
+      "note": "Finding aligns with the narrow supplied fixture; broader usefulness and full service semantics not accepted."
+    },
+    {
+      "service": "keyword_recommendations",
+      "status": "BOUNDED_FINDING_ALIGNED",
+      "note": "Finding aligns with the narrow supplied fixture; broader usefulness and full service semantics not accepted."
+    },
+    {
+      "service": "content_gaps",
+      "status": "REVIEW_REQUIRED",
+      "note": "The phrase review the competitor topic list to add missing content does not clearly name the client content as the target of the change."
+    },
+    {
+      "service": "search_intent",
+      "status": "REVIEW_REQUIRED",
+      "note": "Manual review of query semantics is generic; a concrete check of explicit purchase wording would be clearer."
+    },
+    {
+      "service": "ai_page_analysis",
+      "status": "BOUNDED_FINDING_ALIGNED",
+      "note": "Finding aligns with the narrow supplied fixture; broader usefulness and full service semantics not accepted."
+    },
+    {
+      "service": "geo_readiness",
+      "status": "BOUNDED_FINDING_ALIGNED",
+      "note": "Finding aligns with the narrow supplied fixture; broader usefulness and full service semantics not accepted."
+    },
+    {
+      "service": "ai_mentions",
+      "status": "BOUNDED_FINDING_ALIGNED",
+      "note": "Finding aligns with the narrow supplied fixture; broader usefulness and full service semantics not accepted."
+    },
+    {
+      "service": "ctr_opportunities",
+      "status": "REVIEW_REQUIRED",
+      "note": "Campaign context is not established by supplied clicks/impressions/position. The 0.5 percent arithmetic is correct, but the campaign claim is unsupported."
+    },
+    {
+      "service": "action_plan",
+      "status": "BOUNDED_FINDING_ALIGNED",
+      "note": "Finding aligns with the narrow supplied fixture; broader usefulness and full service semantics not accepted."
+    }
+  ],
+  "full_semantic_acceptance": false
+}

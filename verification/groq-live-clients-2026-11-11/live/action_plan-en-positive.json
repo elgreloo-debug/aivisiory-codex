@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "service": "action_plan",
+  "language": "en",
+  "scenario": "positive",
+  "input_sha256": "9f4521e2038b7060c61dbbfcbd2235125c5e1fef9d7e4cffc0a6cc4cf0f30f26",
+  "response_sha256": "8d109feb9d975d5da4107b3926a3324fda43b7bbd96761dae040985c72d4cb52",
+  "provider_request_id_sha256": "327bc2da6afaa14d9fd5ea63375fd9d9bb4795c74477a50559c4442d3d4a3de1",
+  "recommendations": 1,
+  "source": "USER_IMPORTED_AI_OBSERVATIONS",
+  "html_checked": true,
+  "pdf_sha256": "933747612ac15d575640896f2ea32b21beee9fd6e806646cccfd75d80020296c",
+  "pdf_bytes": 410560,
+  "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+  "database_saved": false,
+  "source_verified": false,
+  "customer_charge_allowed": false,
+  "manual_pdf_acceptance": false
+}
