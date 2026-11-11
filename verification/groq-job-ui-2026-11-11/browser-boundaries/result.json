@@ -1,0 +1,227 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "confirm initially disabled en",
+      "pass": true
+    },
+    {
+      "name": "validation announced and focused en",
+      "pass": true
+    },
+    {
+      "name": "lost quote locks source en",
+      "pass": true
+    },
+    {
+      "name": "lost quote replay same job en",
+      "pass": true
+    },
+    {
+      "name": "lost confirmation recovered by status en",
+      "pass": true
+    },
+    {
+      "name": "cancel prevents confirmation en",
+      "pass": true
+    },
+    {
+      "name": "lookup does not invent consent en",
+      "pass": true
+    },
+    {
+      "name": "accessible label enservice",
+      "pass": true
+    },
+    {
+      "name": "accessible label enfacts",
+      "pass": true
+    },
+    {
+      "name": "accessible label enid",
+      "pass": true
+    },
+    {
+      "name": "accessible label enconsent",
+      "pass": true
+    },
+    {
+      "name": "responsive en390",
+      "pass": true
+    },
+    {
+      "name": "responsive en1280",
+      "pass": true
+    },
+    {
+      "name": "confirm initially disabled ru",
+      "pass": true
+    },
+    {
+      "name": "validation announced and focused ru",
+      "pass": true
+    },
+    {
+      "name": "lost quote locks source ru",
+      "pass": true
+    },
+    {
+      "name": "lost quote replay same job ru",
+      "pass": true
+    },
+    {
+      "name": "lost confirmation recovered by status ru",
+      "pass": true
+    },
+    {
+      "name": "cancel prevents confirmation ru",
+      "pass": true
+    },
+    {
+      "name": "lookup does not invent consent ru",
+      "pass": true
+    },
+    {
+      "name": "accessible label ruservice",
+      "pass": true
+    },
+    {
+      "name": "accessible label rufacts",
+      "pass": true
+    },
+    {
+      "name": "accessible label ruid",
+      "pass": true
+    },
+    {
+      "name": "accessible label ruconsent",
+      "pass": true
+    },
+    {
+      "name": "responsive ru390",
+      "pass": true
+    },
+    {
+      "name": "responsive ru1280",
+      "pass": true
+    },
+    {
+      "name": "confirm initially disabled uk",
+      "pass": true
+    },
+    {
+      "name": "validation announced and focused uk",
+      "pass": true
+    },
+    {
+      "name": "lost quote locks source uk",
+      "pass": true
+    },
+    {
+      "name": "lost quote replay same job uk",
+      "pass": true
+    },
+    {
+      "name": "lost confirmation recovered by status uk",
+      "pass": true
+    },
+    {
+      "name": "cancel prevents confirmation uk",
+      "pass": true
+    },
+    {
+      "name": "lookup does not invent consent uk",
+      "pass": true
+    },
+    {
+      "name": "accessible label ukservice",
+      "pass": true
+    },
+    {
+      "name": "accessible label ukfacts",
+      "pass": true
+    },
+    {
+      "name": "accessible label ukid",
+      "pass": true
+    },
+    {
+      "name": "accessible label ukconsent",
+      "pass": true
+    },
+    {
+      "name": "responsive uk390",
+      "pass": true
+    },
+    {
+      "name": "responsive uk1280",
+      "pass": true
+    },
+    {
+      "name": "confirm initially disabled ua",
+      "pass": true
+    },
+    {
+      "name": "validation announced and focused ua",
+      "pass": true
+    },
+    {
+      "name": "lost quote locks source ua",
+      "pass": true
+    },
+    {
+      "name": "lost quote replay same job ua",
+      "pass": true
+    },
+    {
+      "name": "lost confirmation recovered by status ua",
+      "pass": true
+    },
+    {
+      "name": "cancel prevents confirmation ua",
+      "pass": true
+    },
+    {
+      "name": "lookup does not invent consent ua",
+      "pass": true
+    },
+    {
+      "name": "accessible label uaservice",
+      "pass": true
+    },
+    {
+      "name": "accessible label uafacts",
+      "pass": true
+    },
+    {
+      "name": "accessible label uaid",
+      "pass": true
+    },
+    {
+      "name": "accessible label uaconsent",
+      "pass": true
+    },
+    {
+      "name": "responsive ua390",
+      "pass": true
+    },
+    {
+      "name": "responsive ua1280",
+      "pass": true
+    },
+    {
+      "name": "CSRF denied",
+      "pass": true
+    },
+    {
+      "name": "client price rejected",
+      "pass": true
+    },
+    {
+      "name": "no browser JS errors",
+      "pass": true
+    }
+  ],
+  "real_provider_calls": 0,
+  "scope": "36 synthetic UI-to-HTTP-to-DB-to-injected-worker executions;not live model quality or manual accessibility"
+}

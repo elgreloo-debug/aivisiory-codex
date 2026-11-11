@@ -491,6 +491,11 @@
       "path": "/large-datasets",
       "script": "public/large_datasets.php",
       "zone": "customer_or_api"
+    },
+    {
+      "path": "/admin/groq-review",
+      "script": "public/platform-admin/groq_review.php",
+      "zone": "platform_owner"
     }
   ]
 }

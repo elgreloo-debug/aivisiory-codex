@@ -1,0 +1,86 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/groq_job_review_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/0-groq_job_review_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":15,\"scope\":\"Operator waiver with active 2FA session\\/DB role,acknowledgement,evidence hash,audit failure rollback,idempotency;zero charge only;no provider refund claim\"}\n",
+      "seconds": 0.443
+    },
+    {
+      "file": "tests/groq_job_view_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/1-groq_job_view_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":148,\"scope\":\"Locale completeness,disabled view,labels and initial consent\"}\n",
+      "seconds": 0.057
+    },
+    {
+      "file": "tests/integration/wallet_mysql_v142.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/2-wallet_mysql_v142.log",
+      "exit_code": 0,
+      "output": "PASS: MySQL wallet reserve, replay, conflicts, dispatch claim, settle, overcharge, ledger, cancel\n",
+      "seconds": 0.084
+    },
+    {
+      "file": "tests/integration/wallet_reconciliation_mysql_v143.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/3-wallet_reconciliation_mysql_v143.log",
+      "exit_code": 0,
+      "output": "PASS: manual reconciliation atomicity and replay\n",
+      "seconds": 0.069
+    },
+    {
+      "file": "tests/test_quote_confirmation_v359.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/4-test_quote_confirmation_v359.log",
+      "exit_code": 0,
+      "output": "PASS quote confirmation v359\n",
+      "seconds": 0.033
+    },
+    {
+      "file": "tests/test_linked_wallet_guards_v353.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/5-test_linked_wallet_guards_v353.log",
+      "exit_code": 0,
+      "output": "PASS linked wallet guards v353 (static and validation only)\n",
+      "seconds": 0.066
+    },
+    {
+      "file": "tests/wallet_integrity_hardening_v145.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/6-wallet_integrity_hardening_v145.log",
+      "exit_code": 0,
+      "output": "PASS: 7 wallet integrity hardening fixtures\n",
+      "seconds": 0.074
+    },
+    {
+      "file": "tests/wallet_reservation_v137.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/7-wallet_reservation_v137.log",
+      "exit_code": 0,
+      "output": "Wallet reservation repository v137 contract passed (no MySQL runtime)\n",
+      "seconds": 0.065
+    },
+    {
+      "file": "tests/wallet_settlement_v140.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/finance-view-health-logs/8-wallet_settlement_v140.log",
+      "exit_code": 0,
+      "output": "Wallet settlement v140 contract passed (no MySQL runtime)\n",
+      "seconds": 0.036
+    }
+  ],
+  "assertions_enabled": true
+}

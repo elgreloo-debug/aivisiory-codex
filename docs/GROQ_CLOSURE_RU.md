@@ -7,9 +7,9 @@
 | Клиентские адаптеры | Все9 AI-контрактов: импорт, строгий envelope/refs, receipt, Store/ACL/повтор/история/UI/PDF | Это imported advice, не native-измерения или live-анализ |
 | Интерфейс | EN/RU/UK/UA, 517 Chromium/HTTP/PDF checks PASS | Ручная доступность, Safari, PDF/UA не приняты |
 | Реальные клиентские previews через Actions | 9/9 EN/positive PASS,5480 tokens; реальные ответы→9 adapters→HTML/PDF generation | Без DB persistence,визуальной PDF/human/full semantic acceptance |
-| Автоматический проход | Durable MySQL queue, API quote/confirm/status/cancel, CLI worker, один claim, восстановление; синтетическая проверка | Реальный runtime-dispatch, клиентская форма quote/consent, supervisor и production-приёмка не завершены |
+| Автоматический проход | Durable MySQL queue, API quote/confirm/status/cancel, CLI worker, один claim, восстановление; синтетическая проверка | Реальный runtime-dispatch, клиентская форма и операторский waiver локально проверены; supervisor deployment и production-приёмка не завершены |
 | Runtime-секрет | ENV/private-file loader, ownership/permissions, безопасная диагностика, тесты PASS | Реальный worker: GROQ_SECRET_NOT_CONFIGURED |
-| Атомарное списание | Новый GroqJobService сохраняет отчёт, wallet/ledger и SUCCEEDED в одной транзакции; подписанный снимок серверной цены; rollback и дубликат provider ID проверены | Только синтетический тариф; реальные условия и ручное разрешение REVIEW_REQUIRED не приняты; списания выключены |
+| Атомарное списание | Новый GroqJobService сохраняет отчёт, wallet/ledger и SUCCEEDED в одной транзакции; подписанный снимок серверной цены; rollback и дубликат provider ID проверены | Только синтетический тариф; реализован ручной waiver клиентского списания, без утверждения возврата Groq; реальные условия и списания не приняты |
 | Счёт провайдера | Canonical matcher/CLI: raw или hashed request ID, суммы/токены/дубликаты/пропуски | Нет настоящего счёта/usage-export; реальная сверка не выполнена |
 | Стоимость | Integer microUSD, строгий снимок/лимиты/request binding; публичный reference90 calls=$0.010889 | Не invoice, не активный клиентский тариф; cache-discount в оценке не применялся |
 | Три конкретных замечания | По последним применимым r3/r4/r5:27/27 EN/RU/UK positive/negative/empty PASS | Только bounded benchmark, не универсальная проверка импортов |
@@ -48,9 +48,20 @@
 
 ### Что остаётся по шести блокам
 
-1. Исполнитель: реальная проверка worker с Groq, клиентская форма подтверждения/статуса/отмены, supervisor/health/alert; отдельный процесс ручного разрешения REVIEW_REQUIRED с аудитом и доказательствами. API и CLI реализованы, это не приёмка клиентского запуска.
+1. Исполнитель: форма quote/consent/status/cancel и операторский waiver реализованы и проверены локально через HTTP/Chromium. Ещё нужны реальная проверка worker с Groq и deployment supervisor. Recovery не делает автоматический повтор неопределённого вызова.
 2. Runtime: настоящий ключ процессу worker не предоставлен; текущая диагностика GROQ_SECRET_NOT_CONFIGURED. GitHub Secret не извлекается из Actions.
-3. Финансы: утверждённые коммерческие условия и действительный серверный тариф отсутствуют. В тестах20центов — fixture. Production и списания выключены.
+3. Финансы: UI согласия, атомарное сохранение/списание и waiver с аудитом проверены локально. Утверждённые коммерческие условия и действительный серверный тариф отсутствуют. В тестах20центов — fixture. Production и списания выключены.
 4. Сверка: нужен подлинный счёт и полный соответствующий usage-export. Cache, налоги и округления реального документа не приняты.
 5. Качество: независимые примеры по полному смыслу девяти контрактов, редактура UA и human-приёмка. Прежние27/27 — ограниченная историческая выборка.
 6. Эксплуатация: реальные квоты, отзыв/ротация, timeout/429/5xx, длительная нагрузка и ручные UI/PDF/Safari/screen-reader. Новый тест двух worker не заменяет эти проверки.
+
+
+## Клиентский и операторский интерфейс, health — следующий локальный пакет
+
+[Доказательства](../verification/groq-job-ui-2026-11-11/receipt.json). Форма Analysis Workspace показывает серверную цену и срок, требует отдельное согласие, блокирует изменение фактов до завершения/отмены, поддерживает проверку ID после перезагрузки. При потере ответа quote повторяет тот же request_key; потеря confirm разрешается status, а не созданием нового задания. Факты и consent token в localStorage не сохраняются. По умолчанию показано сообщение о выключенном запуске.
+
+Проверено179Chromium/HTTP/MySQL checks для9контрактов×EN/RU/UK/UA;59checks границ/потери quote/confirm/lookup/отмены;34checks операторского HTTP. Это синтетические ответы и тарифы, не смысловая/языковая приёмка модели. Дополнительно148view/locale checks,17operator/health/alert assertions,7CLI checks и7проверок фактического SIGKILL собственного PHP worker;300с ожидания recovery в последнем тесте моделировались изменением timestamp. Shared finance7suites и очередное core155 PASS,99routes согласованы.
+
+Оператор owner/operator с действующей2FA-сессией и повторной проверкой роли в БД: `/aivisiory/admin/groq-review` (ссылка из admin/jobs). Только REVIEW_REQUIRED без отчёта. После расследования вводятся SHA256 сохранённых доказательств, reason и явное признание возможных расходов Groq за нами. Операция атомарно освобождает клиентский резерв, создаёт wallet reconciliation audit и platform audit, переводит job в CANCELLED/GROQ_CUSTOMER_CHARGE_WAIVED. Wallet хранит reconciliation с charged_cents=0. Это **не** доказательство provider nonexecution/refund и не способ вручную списать деньги без отчёта. Hash — ссылка на доказательства, не проверка их подлинности. Полный provider-side reconciliation остаётся открытым. Waiver доступен при выключенном dispatch после инцидента.
+
+Groq RUNNING/review/backlog включены в существующий QueueHealth; health-задача OperationsSchedule/AlertSpool создаёт локальное очищенное уведомление. Внешняя доставка уведомлений не подключалась. Подготовлен `infra/systemd/aivisiory-groq-worker.service` с restart/resource limits, но unit не установлен/не включён и не проверен на production-host. Runtime-key и настоящий invoice не появились. Автоматические production-вызовы и списания выключены.

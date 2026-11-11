@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":15,"scope":"Operator waiver with active 2FA session\/DB role,acknowledgement,evidence hash,audit failure rollback,idempotency;zero charge only;no provider refund claim"}

@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":14,"scope":"Authenticated route helper contract,strict fields,server prices,UA alias,consent,status,cancel,production and transaction guards;HTTP session\/CSRF not exercised"}

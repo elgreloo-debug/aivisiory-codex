@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/clean_app_routes_v119.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/routes-logs/0-clean_app_routes_v119.log",
+      "exit_code": 0,
+      "output": "v119 clean app route contract OK: 99 routes\n",
+      "seconds": 0.031
+    },
+    {
+      "file": "tests/public_documentroot_routes_v120.php",
+      "status": "PASS",
+      "log": "verification/groq-job-ui-2026-11-11/routes-logs/1-public_documentroot_routes_v120.log",
+      "exit_code": 0,
+      "output": "v120 public DocumentRoot route parity OK: 99 routes\n",
+      "seconds": 0.03
+    }
+  ],
+  "assertions_enabled": true
+}

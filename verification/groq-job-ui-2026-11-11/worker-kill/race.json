@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "worker entered injected transport",
+      "status": "PASS"
+    },
+    {
+      "name": "own worker actually killed",
+      "status": "PASS"
+    },
+    {
+      "name": "crash leaves RUNNING before recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "recovery requires review",
+      "status": "PASS"
+    },
+    {
+      "name": "replay cannot dispatch",
+      "status": "PASS"
+    },
+    {
+      "name": "one provider attempt marker",
+      "status": "PASS"
+    },
+    {
+      "name": "no report or debit after kill",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Actual SIGKILL of own PHP worker during injected transport;elapsed recovery interval simulated by timestamp;reservation retained;no external requests"
+}

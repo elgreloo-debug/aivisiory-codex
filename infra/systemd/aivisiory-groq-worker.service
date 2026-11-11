@@ -1,0 +1,35 @@
+# Deployment template only. Do not enable before runtime, financial and quality acceptance.
+[Unit]
+Description=AIVisiory guarded Groq worker
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/aivisiory
+EnvironmentFile=/etc/aivisiory/groq-worker.env
+ExecStart=/usr/bin/php /opt/aivisiory/scripts/groq_worker.php --loop
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=35
+KillSignal=SIGTERM
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/aivisiory /etc/aivisiory
+ReadWritePaths=/opt/aivisiory/.local
+UMask=0077
+MemoryMax=256M
+CPUQuota=100%
+TasksMax=32
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

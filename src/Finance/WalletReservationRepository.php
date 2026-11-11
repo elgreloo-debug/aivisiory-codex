@@ -130,14 +130,16 @@ final class WalletReservationRepository {
  }
 
  /** Manual, evidence-backed resolution of uncertain provider execution. No automatic retry. */
- public static function reconcile(\PDO $db,int $userId,int $operationId,int $chargeCents,string $reviewer,string $evidence):array {
+ public static function reconcile(\PDO $db,int $userId,int $operationId,int $chargeCents,string $reviewer,string $evidence):array {return self::reconcileInternal($db,$userId,$operationId,$chargeCents,$reviewer,$evidence,false);}
+ public static function reconcileWithinTransaction(\PDO $db,int $userId,int $operationId,int $chargeCents,string $reviewer,string $evidence):array {return self::reconcileInternal($db,$userId,$operationId,$chargeCents,$reviewer,$evidence,true);}
+ private static function reconcileInternal(\PDO $db,int $userId,int $operationId,int $chargeCents,string $reviewer,string $evidence,bool $join):array {
   if($userId<1||$operationId<1||$chargeCents<0||!preg_match('/^[A-Za-z0-9._@-]{3,100}$/D',$reviewer)||strlen(trim($evidence))<12||strlen($evidence)>4000)throw new \InvalidArgumentException('INVALID_RECONCILIATION');
-  return self::transaction($db,static function()use($db,$userId,$operationId,$chargeCents,$reviewer,$evidence){
+  return self::transaction($db,static function()use($join,$db,$userId,$operationId,$chargeCents,$reviewer,$evidence){
    $wallet=self::one($db,'SELECT id FROM wallet_accounts WHERE user_id=? AND currency=? FOR UPDATE',[$userId,'USD']);
    if(!$wallet)throw new \DomainException('WALLET_NOT_FOUND');
    $wid=(int)$wallet['id'];
    $op=self::one($db,'SELECT state,reserved_cents,quote_cents,charged_cents FROM billable_operations WHERE id=? AND wallet_id=? FOR UPDATE',[$operationId,$wid]);
-   if(!$op)throw new \DomainException('OPERATION_NOT_FOUND');if(self::groqBound($db,$operationId))throw new \DomainException('GROQ_JOB_REQUIRES_ATOMIC_RECONCILIATION');
+   if(!$op)throw new \DomainException('OPERATION_NOT_FOUND');if(!$join&&self::groqBound($db,$operationId))throw new \DomainException('GROQ_JOB_REQUIRES_ATOMIC_RECONCILIATION');
    if($op['state']==='CHARGED'&&(int)$op['charged_cents']===$chargeCents)return ['operation_id'=>$operationId,'state'=>'CHARGED','replayed'=>true];
    // Manual reconciliation must not bypass verified settlement for a linked offline job.
    $linked=self::one($db,'SELECT operation_id FROM offline_job_billing_links WHERE operation_id=? FOR UPDATE',[$operationId]);
@@ -151,7 +153,7 @@ final class WalletReservationRepository {
    self::write($db,'INSERT INTO wallet_ledger(wallet_id,operation_id,event_key,event_type,available_delta_cents,reserved_delta_cents) VALUES(?,?,?,?,?,?)',[$wid,$operationId,'reconcile:'.$operationId,'CHARGE_AND_RELEASE',$release,-$reserved]);
    self::write($db,'INSERT INTO wallet_reconciliation_audit(wallet_id,operation_id,reviewer,evidence,charged_cents) VALUES(?,?,?,?,?)',[$wid,$operationId,$reviewer,$evidence,$chargeCents]);
    return ['operation_id'=>$operationId,'state'=>'CHARGED','charged_cents'=>$chargeCents,'released_cents'=>$release,'replayed'=>false];
-  });
+  },$join);
  }
 
 }

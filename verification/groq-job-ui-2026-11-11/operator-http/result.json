@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "quote HTTP200 en",
+      "pass": true
+    },
+    {
+      "name": "confirm HTTP200 en",
+      "pass": true
+    },
+    {
+      "name": "auditor denied en",
+      "pass": true
+    },
+    {
+      "name": "operator form HTTP200 en",
+      "pass": true
+    },
+    {
+      "name": "review CSRF denied en",
+      "pass": true
+    },
+    {
+      "name": "review acknowledgement required en",
+      "pass": true
+    },
+    {
+      "name": "review success announced en",
+      "pass": true
+    },
+    {
+      "name": "customer sees waived terminal job en",
+      "pass": true
+    },
+    {
+      "name": "quote HTTP200 ru",
+      "pass": true
+    },
+    {
+      "name": "confirm HTTP200 ru",
+      "pass": true
+    },
+    {
+      "name": "auditor denied ru",
+      "pass": true
+    },
+    {
+      "name": "operator form HTTP200 ru",
+      "pass": true
+    },
+    {
+      "name": "review CSRF denied ru",
+      "pass": true
+    },
+    {
+      "name": "review acknowledgement required ru",
+      "pass": true
+    },
+    {
+      "name": "review success announced ru",
+      "pass": true
+    },
+    {
+      "name": "customer sees waived terminal job ru",
+      "pass": true
+    },
+    {
+      "name": "quote HTTP200 uk",
+      "pass": true
+    },
+    {
+      "name": "confirm HTTP200 uk",
+      "pass": true
+    },
+    {
+      "name": "auditor denied uk",
+      "pass": true
+    },
+    {
+      "name": "operator form HTTP200 uk",
+      "pass": true
+    },
+    {
+      "name": "review CSRF denied uk",
+      "pass": true
+    },
+    {
+      "name": "review acknowledgement required uk",
+      "pass": true
+    },
+    {
+      "name": "review success announced uk",
+      "pass": true
+    },
+    {
+      "name": "customer sees waived terminal job uk",
+      "pass": true
+    },
+    {
+      "name": "quote HTTP200 ua",
+      "pass": true
+    },
+    {
+      "name": "confirm HTTP200 ua",
+      "pass": true
+    },
+    {
+      "name": "auditor denied ua",
+      "pass": true
+    },
+    {
+      "name": "operator form HTTP200 ua",
+      "pass": true
+    },
+    {
+      "name": "review CSRF denied ua",
+      "pass": true
+    },
+    {
+      "name": "review acknowledgement required ua",
+      "pass": true
+    },
+    {
+      "name": "review success announced ua",
+      "pass": true
+    },
+    {
+      "name": "customer sees waived terminal job ua",
+      "pass": true
+    },
+    {
+      "name": "no customer debit after four waivers",
+      "pass": true
+    },
+    {
+      "name": "no browser JS errors",
+      "pass": true
+    }
+  ],
+  "real_provider_calls": 0,
+  "scope": "Operator HTTP session fixtures,CSRF,role/acknowledgement,manual waiver and customer status in four locales;no real provider"
+}
