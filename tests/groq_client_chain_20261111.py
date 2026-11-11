@@ -14,6 +14,9 @@ def fake(body,key):
  global calls
  calls+=1;payload=json.loads(body['messages'][1]['content']);service=payload['service_id'];refs=[row['ref'] for row in payload['evidence']]
  finding={'finding':m.CASES[service]['expected_finding'],'evidence_refs':refs,'confidence':'LOW','recommendation':'Review supplied fields','verification_method':'Compare the supplied fields'}
+ if service=='content_gaps':finding.update(recommendation='Review your content for the missing topic',verification_method='Compare own_topics with supplied_competitor_topics')
+ if service=='search_intent':finding['verification_method']='Check query for purchase word buy'
+ if service=='ctr_opportunities':finding['verification_method']='Recompute clicks / impressions and check position in range 1-10'
  return {'id':'chatcmpl-synthetic-'+service,'object':'chat.completion','model':'openai/gpt-oss-120b','choices':[{'index':0,'finish_reason':'stop','message':{'role':'assistant','content':json.dumps({'findings':[finding]})}}],'usage':{'prompt_tokens':100,'completion_tokens':50,'total_tokens':150}}
 try:
  report=m.run_suite('gsk_'+'x'*32,'all',send=fake,language='en',scenario='positive')

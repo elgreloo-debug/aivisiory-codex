@@ -23,6 +23,7 @@ on:
           - ctr_opportunities
           - action_plan
           - all
+          - review_findings
       language:
         description: Language filter (uk is Ukrainian)
         type: choice
@@ -66,6 +67,7 @@ jobs:
           php tests/groq_quality_probe_20261110.php
           php tests/groq_mentions_regression_20261111.php
           php tests/groq_live_client_bridge_20261111.php
+          php tests/groq_recommendation_detail_20261111.php
           python3 tests/groq_client_chain_20261111.py
           python3 tests/groq_quality_chain_20261110.py
           python3 -m unittest tests/test_groq_actions_smoke_20261110.py tests/test_groq_quality_suite_20261110.py

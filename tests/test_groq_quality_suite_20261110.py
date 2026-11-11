@@ -54,6 +54,9 @@ class QualitySuite(unittest.TestCase):
         r=m.run_suite(KEY,'all',lambda *_:{},fake_php,scenario='all')
         self.assertEqual(r['calls_attempted'],81);self.assertEqual(len([c for c in r['checks'] if c['scenario']=='negative']),27)
         self.assertEqual(r['suite_version'],'groq-quality-scoped-20261111')
+        detail=m.run_suite(KEY,'review_findings',lambda *_:{},fake_php,language='all',scenario='all')
+        self.assertEqual(detail['max_calls'],27)
+        self.assertEqual({c['service'] for c in detail['checks']},set(m.DETAIL_SERVICES))
     def test_distinct_contract_failure_can_continue_but_http_cannot(self):
         cases={('content','en','positive'),('content','en','no_evidence')}
         def php(*args):

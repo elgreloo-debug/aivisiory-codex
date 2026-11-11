@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/../src/AI/OfflineAIService.php';require_once __DIR__.'/../src/AI/ProviderRequestBuilder.php';require_once __DIR__.'/../src/AI/GroqFixtureReview.php';
+require_once __DIR__.'/groq_recommendation_detail_20261111.php';require_once __DIR__.'/../src/AI/OfflineAIService.php';require_once __DIR__.'/../src/AI/ProviderRequestBuilder.php';require_once __DIR__.'/../src/AI/GroqFixtureReview.php';
 use AIVisiory\AI\{OfflineAIService,ProviderRequestBuilder,GroqFixtureReview,AIInputPrivacy};
 /** Synthetic operator benchmark only. Never connects to network, database or customer wallets. */
 final class GroqQualityProbe {
  public const SUITE_VERSION='groq-quality-scoped-20261111';
  public const MODEL='openai/gpt-oss-120b',TOKENS=512;
  public static function reason(Throwable $error):string {
-  $message=$error->getMessage();$known=['CLIENT_CHAIN_REJECTED','CLIENT_CHAIN_REQUEST_ID_REQUIRED','CLIENT_CHAIN_EMPTY_EVIDENCE','QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH','QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH','INVALID_USAGE','INCONSISTENT_USAGE','MISSING_USAGE','GROQ_ERROR_RESPONSE','INVALID_CHOICES','INVALID_GROQ_JSON','INVALID_GROQ_ENVELOPE','NOT_CHAT_COMPLETION'];
+  $message=$error->getMessage();$known=['QUALITY_DETAIL_REQUIRED','QUALITY_CONTENT_TARGET_REQUIRED','QUALITY_INTENT_VERIFICATION_REQUIRED','QUALITY_UNSUPPORTED_CAMPAIGN_CONTEXT','QUALITY_CTR_VERIFICATION_REQUIRED','CLIENT_CHAIN_REJECTED','CLIENT_CHAIN_REQUEST_ID_REQUIRED','CLIENT_CHAIN_EMPTY_EVIDENCE','QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH','QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH','INVALID_USAGE','INCONSISTENT_USAGE','MISSING_USAGE','GROQ_ERROR_RESPONSE','INVALID_CHOICES','INVALID_GROQ_JSON','INVALID_GROQ_ENVELOPE','NOT_CHAT_COMPLETION'];
   if(in_array($message,$known,true))return $message;
   return ['Invalid finding'=>'INVALID_FINDING','Invalid confidence'=>'INVALID_CONFIDENCE','Invalid recommendation'=>'INVALID_RECOMMENDATION','Invalid verification_method'=>'INVALID_VERIFICATION_METHOD','Unknown evidence reference'=>'UNKNOWN_EVIDENCE_REFERENCE','Missing evidence references'=>'MISSING_EVIDENCE_REFERENCES','Invalid JSON'=>'INVALID_MODEL_JSON'][$message]??'UNCLASSIFIED_CONTRACT_FAILURE';
  }
@@ -24,6 +24,7 @@ final class GroqQualityProbe {
  }
  public static function evaluateClient(string $service,string $lang,string $scenario,array $response):array {
   $out=self::evaluate($service,$lang,$scenario,$response);
+  if($scenario==='positive')foreach($out['findings'] as $finding)GroqRecommendationDetail::validate($service,$lang,$finding);
   if($scenario==='no_evidence')throw new InvalidArgumentException('CLIENT_CHAIN_EMPTY_EVIDENCE');
   require_once __DIR__.'/../src/AI/GroqWorkbenchAdapter.php';require_once __DIR__.'/../src/ServiceWorkbench/View.php';require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
   $facts=self::prepare($service,$lang,$scenario)['prepared']['facts'];$digest=\AIVisiory\AI\GroqWorkbenchAdapter::inputDigest($service,$facts,$lang);

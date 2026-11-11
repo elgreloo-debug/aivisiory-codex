@@ -16,7 +16,8 @@ SERVICES = tuple(CASES)
 SUITE_VERSION = 'groq-quality-scoped-20261111'
 RULE_LABELS = {row['expected_finding'] for row in CASES.values()}
 
-QUALITY_REASONS = {'CLIENT_CHAIN_REJECTED','CLIENT_CHAIN_REQUEST_ID_REQUIRED','CLIENT_CHAIN_EMPTY_EVIDENCE','QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH',
+DETAIL_SERVICES = ('content_gaps','search_intent','ctr_opportunities')
+QUALITY_REASONS = {'QUALITY_DETAIL_REQUIRED','QUALITY_CONTENT_TARGET_REQUIRED','QUALITY_INTENT_VERIFICATION_REQUIRED','QUALITY_UNSUPPORTED_CAMPAIGN_CONTEXT','QUALITY_CTR_VERIFICATION_REQUIRED','CLIENT_CHAIN_REJECTED','CLIENT_CHAIN_REQUEST_ID_REQUIRED','CLIENT_CHAIN_EMPTY_EVIDENCE','QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH',
     'QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH',
     'INVALID_USAGE','INCONSISTENT_USAGE','MISSING_USAGE','GROQ_ERROR_RESPONSE','INVALID_CHOICES',
     'INVALID_GROQ_JSON','INVALID_GROQ_ENVELOPE','NOT_CHAT_COMPLETION','INVALID_FINDING',
@@ -86,10 +87,10 @@ def pending_cases(root=ROOT):
     return all_cases-seen
 
 def run_suite(key, selected, send=transport.send, php=bridge, language='all', scenario='both', only_cases=None, continue_quality_failures=False, on_progress=None):
-    if selected not in SERVICES + ('all',): raise ValueError('INVALID_SUITE_SCOPE')
+    if selected not in SERVICES + ('all','review_findings'): raise ValueError('INVALID_SUITE_SCOPE')
     if not isinstance(key,str) or not transport.re.fullmatch(r'gsk_[A-Za-z0-9_-]{20,160}',key): raise ValueError('SECRET_CONFIGURATION')
     if language not in ('all','en','ru','uk') or scenario not in ('all','both','positive','negative','no_evidence'): raise ValueError('INVALID_CASE_FILTER')
-    services = SERVICES if selected=='all' else (selected,)
+    services = SERVICES if selected=='all' else (DETAIL_SERVICES if selected=='review_findings' else (selected,))
     languages = ('en','ru','uk') if language=='all' else (language,)
     scenarios = ('positive','negative','no_evidence') if scenario=='all' else (('positive','no_evidence') if scenario=='both' else (scenario,))
     plan=[(s,l,c) for s in services for l in languages for c in scenarios if only_cases is None or (s,l,c) in only_cases]

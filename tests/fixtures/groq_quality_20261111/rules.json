@@ -1,5 +1,5 @@
 {
-  "version": "groq-quality-scoped-rules-20261111-mentions-r2",
+  "version": "groq-quality-scoped-rules-20261111-detail-r3",
   "scope": "Explicit bounded task rules and independent nonempty counterexamples;not full service specifications",
   "cases": {
     "content": {
@@ -33,7 +33,7 @@
       "negative_expected_findings": 0
     },
     "content_gaps": {
-      "instruction": "Compare the literal supplied topic sets separated by semicolons. Report SUPPLIED_CONTENT_GAP only for a competitor topic absent from own_topics. Matching topic sets have no gap. No website was fetched.",
+      "instruction": "Compare the literal supplied topic sets separated by semicolons. Report SUPPLIED_CONTENT_GAP only for a competitor topic absent from own_topics. Matching topic sets have no gap. No website was fetched. The recommendation must explicitly target your own/client content, never adding content to a competitor list. Use \"your content\" in English or an equivalent explicit own-content phrase in Russian/Ukrainian. verification_method must name both own_topics and supplied_competitor_topics and compare them.",
       "negative_facts": [
         {
           "source": "USER_INPUT",
@@ -51,7 +51,7 @@
       "negative_expected_findings": 0
     },
     "search_intent": {
-      "instruction": "Report TRANSACTIONAL_QUERY_REVIEW for explicit purchase wording in the supplied query, such as buy. An informational how-to query is not this transactional review. Do not infer missing page titles or descriptions from a query.",
+      "instruction": "Report TRANSACTIONAL_QUERY_REVIEW for explicit purchase wording in the supplied query, such as buy. An informational how-to query is not this transactional review. Do not infer missing page titles or descriptions from a query. verification_method must specifically check the supplied query for the literal purchase word buy. Include the field name query and the word buy in verification_method; a generic semantic review is insufficient.",
       "negative_facts": [
         {
           "source": "USER_INPUT",
@@ -111,7 +111,7 @@
       "negative_expected_findings": 0
     },
     "ctr_opportunities": {
-      "instruction": "Report SUPPLIED_LOW_CTR_REVIEW only if supplied impressions>=100, position from1 through10, and clicks/impressions<0.03. All three fields are needed and must be cited. A10percent CTR does not meet this rule. Never invent future clicks or rankings.",
+      "instruction": "Report SUPPLIED_LOW_CTR_REVIEW only if supplied impressions>=100, position from1 through10, and clicks/impressions<0.03. All three fields are needed and must be cited. A10percent CTR does not meet this rule. Never invent future clicks or rankings. Source type is unknown: do not call these observations a campaign, ads, advertising or paid traffic in any language. verification_method must explicitly recompute clicks / impressions and check position in range 1-10, using those literal field names and the range.",
       "negative_facts": [
         {
           "source": "USER_INPUT",
