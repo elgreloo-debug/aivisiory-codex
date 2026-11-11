@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":12,"scope":"HMAC identity,full quote\/facts\/request binding,expiry,MySQL-style object key reordering"}

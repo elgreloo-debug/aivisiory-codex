@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "FAIL",
+      "log": "verification/groq-job-core-2026-11-11/target-fixed-logs/0-groq_job_core_20261111.log",
+      "exit_code": 255,
+      "output": "PHP Warning:  Undefined variable $id in /var/www/html/src/AI/GroqJobService.php on line 66\nPHP Warning:  Undefined variable $id in /var/www/html/src/AI/GroqJobService.php on line 66\nPHP Fatal error:  Uncaught TypeError: AIVisiory\\AI\\GroqJobService::row(): Argument #1 ($id) must be of type string, null given, called in /var/www/html/src/AI/GroqJobService.php on line 66 and defined in /var/www/html/src/AI/GroqJobService.php:22\nStack trace:\n#0 /var/www/html/src/AI/GroqJobService.php(66): AIVisiory\\AI\\GroqJobService->row()\n#1 /var/www/html/src/AI/GroqJobService.php(20): AIVisiory\\AI\\GroqJobService->AIVisiory\\AI\\{closure}()\n#2 /var/www/html/src/AI/GroqJobService.php(62): AIVisiory\\AI\\GroqJobService->transaction()\n#3 /var/www/html/tests/integration/groq_job_core_20261111.php(14): AIVisiory\\AI\\GroqJobService->confirm()\n#4 {main}\n  thrown in /var/www/html/src/AI/GroqJobService.php on line 22\n",
+      "seconds": 0.136
+    }
+  ],
+  "assertions_enabled": true
+}

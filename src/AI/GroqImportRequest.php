@@ -6,6 +6,7 @@ require_once __DIR__.'/GroqWorkbenchAdapter.php';
 final class GroqImportRequest {
  public static function handle(\PDO $db,int $tenant,int $user,int $project,array $request):array {
   \AIVisiory\LocalAnalysis\LocalReportStore::project($db,$tenant,$user,$project);
+  if(in_array($request['groq_action']??null,['job_quote','job_confirm','job_status','job_cancel'],true)){require_once __DIR__.'/GroqJobRequest.php';return GroqJobRequest::handle($db,$tenant,$user,$project,$request);}
   $allowed=['csrf','project_id','report_kind','groq_action','service','facts','observed_at','response','input_digest','request_key','lang'];
   if(array_diff(array_keys($request),$allowed))throw new \InvalidArgumentException('INVALID_GROQ_IMPORT');
   $action=$request['groq_action']??null;$service=$request['service']??null;$facts=$request['facts']??null;$lang=$request['lang']??'en';

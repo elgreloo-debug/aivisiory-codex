@@ -1,7 +1,8 @@
 {
-  "version": "data-lifecycle-local-20261103",
+  "version": "data-lifecycle-groq-20261111",
   "scope": "Explicit confirmed manual removal; no automatic retention period is implied",
   "project_delete_order": [
+    "groq_execution_jobs",
     "service_alerts",
     "service_monitor_rules",
     "large_datasets",

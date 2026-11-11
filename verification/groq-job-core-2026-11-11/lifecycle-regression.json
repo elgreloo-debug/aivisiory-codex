@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/groq_job_request_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/lifecycle-regression-logs/0-groq_job_request_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14,\"scope\":\"Authenticated route helper contract,strict fields,server prices,UA alias,consent,status,cancel,production and transaction guards;HTTP session\\/CSRF not exercised\"}\n",
+      "seconds": 0.285
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/lifecycle-regression-logs/1-groq_job_core_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":155,\"scope\":\"Nine durable jobs,complete-snapshot consent,atomic report+wallet+job completion,scope\\/replay\\/cancel\\/revocation\\/recovery and ledger fault;fake transport only;production disabled\"}\n",
+      "seconds": 1.051
+    },
+    {
+      "file": "tests/integration/data_lifecycle.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/lifecycle-regression-logs/2-data_lifecycle.log",
+      "exit_code": 0,
+      "output": "PASS 66 data lifecycle integration checks\n",
+      "seconds": 1.109
+    },
+    {
+      "file": "tests/data_lifecycle_ui.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/lifecycle-regression-logs/3-data_lifecycle_ui.log",
+      "exit_code": 0,
+      "output": "PASS 17 lifecycle UI/policy checks\n",
+      "seconds": 0.025
+    },
+    {
+      "file": "tests/retention_inventory_20261109.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/lifecycle-regression-logs/4-retention_inventory_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 86 retention inventory/read-only/new-schema checks; probe table and fixtures removed\n",
+      "seconds": 0.217
+    }
+  ],
+  "assertions_enabled": true
+}

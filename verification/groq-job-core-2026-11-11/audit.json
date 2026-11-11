@@ -1,0 +1,31 @@
+{
+  "status": "BOUNDED_LOCAL_PASS",
+  "production_dispatch": false,
+  "customer_billing": false,
+  "new_real_provider_requests": 0,
+  "runtime_secret": "GROQ_SECRET_NOT_CONFIGURED",
+  "genuine_invoice": "NOT_PROVIDED",
+  "core_assertions": 155,
+  "consent_assertions": 12,
+  "request_helper_assertions": 14,
+  "race_checks": 10,
+  "lifecycle_integration_checks": 66,
+  "coverage_limits": [
+    "Injected transport and synthetic prices only",
+    "New job HTTP session/CSRF and browser UI not exercised; route helper only",
+    "Manual uncertain-outcome reconciliation still required",
+    "No actual MySQL/network/container kill during provider call",
+    "Real provider key, quotas, invoice, full semantic and manual UI/PDF acceptance open"
+  ],
+  "security": {
+    "changed_files_scanned": 76,
+    "secret_hits": [],
+    "private_directory_ignored": true,
+    "tracked_private_files": []
+  },
+  "historical_failures_preserved": [
+    "target.json: undefined id in reservation key",
+    "target-fixed.json: undefined id in confirm update"
+  ],
+  "retest_reason": "Added missing closure capture, provider identity rollback, pre-reserve request guard and lifecycle read-lock; only affected tests repeated"
+}

@@ -16,6 +16,7 @@ final class AccountErasure {
   $active=self::count($db,"SELECT COUNT(*) FROM offline_analysis_jobs WHERE user_id=? AND status NOT IN ('SUCCEEDED','FAILED','REJECTED')",[$user])+self::count($db,"SELECT COUNT(*) FROM seo_jobs WHERE user_id=? AND status IN ('queued','running')",[$user])+self::count($db,"SELECT COUNT(*) FROM network_analysis_runs WHERE user_id=? AND state='CAPTURING'",[$user]);
   $q=$db->prepare('SELECT id,available_cents,reserved_cents FROM wallet_accounts WHERE user_id=? ORDER BY id FOR UPDATE');$q->execute([$user]);$wallets=$q->fetchAll(\PDO::FETCH_ASSOC);$balance=0;foreach($wallets as $w)if((int)$w['available_cents']!==0||(int)$w['reserved_cents']!==0)$balance++;
   $pending=self::count($db,"SELECT COUNT(*) FROM wallet_topups t JOIN wallet_accounts w ON w.id=t.wallet_id WHERE w.user_id=? AND t.state='PENDING'",[$user])+self::count($db,"SELECT COUNT(*) FROM billable_operations o JOIN wallet_accounts w ON w.id=o.wallet_id WHERE w.user_id=? AND o.state NOT IN ('CHARGED','REFUNDED','CANCELLED','FAILED')",[$user]);
+  $active+=self::count($db,"SELECT COUNT(*) FROM groq_execution_jobs WHERE user_id=? AND state IN ('QUOTED','QUEUED','RUNNING','REVIEW_REQUIRED')",[$user]);
   $active+=self::count($db,"SELECT COUNT(*) FROM large_datasets WHERE user_id=? AND state='OPEN'",[$user]);
   $active+=self::count($db,"SELECT COUNT(*) FROM service_import_sessions WHERE user_id=? AND state='OPEN'",[$user]);
   $monitoring=self::count($db,'SELECT COUNT(*) FROM service_monitor_rules WHERE user_id=? AND is_active=1',[$user]);

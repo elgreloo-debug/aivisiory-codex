@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/wallet_mysql_v142.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/finance-regression-logs/0-wallet_mysql_v142.log",
+      "exit_code": 0,
+      "output": "PASS: MySQL wallet reserve, replay, conflicts, dispatch claim, settle, overcharge, ledger, cancel\n",
+      "seconds": 0.134
+    },
+    {
+      "file": "tests/integration/wallet_reconciliation_mysql_v143.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/finance-regression-logs/1-wallet_reconciliation_mysql_v143.log",
+      "exit_code": 0,
+      "output": "PASS: manual reconciliation atomicity and replay\n",
+      "seconds": 0.111
+    },
+    {
+      "file": "tests/test_quote_confirmation_v359.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/finance-regression-logs/2-test_quote_confirmation_v359.log",
+      "exit_code": 0,
+      "output": "PASS quote confirmation v359\n",
+      "seconds": 0.029
+    },
+    {
+      "file": "tests/test_linked_wallet_guards_v353.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/finance-regression-logs/3-test_linked_wallet_guards_v353.log",
+      "exit_code": 0,
+      "output": "PASS linked wallet guards v353 (static and validation only)\n",
+      "seconds": 0.042
+    },
+    {
+      "file": "tests/wallet_integrity_hardening_v145.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/finance-regression-logs/4-wallet_integrity_hardening_v145.log",
+      "exit_code": 0,
+      "output": "PASS: 7 wallet integrity hardening fixtures\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/wallet_reservation_v137.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/finance-regression-logs/5-wallet_reservation_v137.log",
+      "exit_code": 0,
+      "output": "Wallet reservation repository v137 contract passed (no MySQL runtime)\n",
+      "seconds": 0.036
+    },
+    {
+      "file": "tests/wallet_settlement_v140.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/finance-regression-logs/6-wallet_settlement_v140.log",
+      "exit_code": 0,
+      "output": "Wallet settlement v140 contract passed (no MySQL runtime)\n",
+      "seconds": 0.019
+    }
+  ],
+  "assertions_enabled": true
+}
