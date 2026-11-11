@@ -1,5 +1,5 @@
 {
-  "version": "provider-readiness-20261111-groq-cost",
+  "version": "provider-readiness-20261111-groq-nine-clients",
   "external_calls": "PRODUCT_DISABLED_MANUAL_GROQ_TESTS_EXPLICIT_ONLY",
   "providers": {
     "groq": {
@@ -25,15 +25,22 @@
       "scoped_evidence": "verification/groq-mentions-r2-2026-11-11/summary.json",
       "import_adapter": {
         "services": [
+          "content",
+          "keyword_recommendations",
+          "content_gaps",
           "search_intent",
-          "ai_page_analysis"
+          "ai_page_analysis",
+          "geo_readiness",
+          "ai_mentions",
+          "ctr_opportunities",
+          "action_plan"
         ],
         "source": "USER_IMPORTED_UNVERIFIED",
         "live_dispatch": false,
         "customer_billing": false,
         "evidence": "verification/groq-workbench-2026-11-11/receipt.json",
         "authenticated_form": true,
-        "ui_evidence": "verification/groq-import-ui-2026-11-11/receipt.json"
+        "ui_evidence": "verification/groq-client-completion-2026-11-11/receipt.json"
       },
       "historical_scoped_counts": {
         "PASS": 75,
@@ -48,7 +55,11 @@
         "invoice_reconciled": false,
         "atomic_customer_settlement": false,
         "evidence": "verification/groq-cost-2026-11-11/receipt.json"
-      }
+      },
+      "automation": "DISPOSABLE_ONLY_INJECTED_TRANSPORT",
+      "runtime_secret_status": "NOT_CONFIGURED_IN_OBSERVED_WORKER",
+      "invoice_reconciliation": "CANONICAL_MATCHER_TESTED_REAL_INVOICE_ABSENT",
+      "semantic_acceptance": "BOUNDED_ONLY_FULL_ACCEPTANCE_OPEN"
     },
     "claude": {
       "mode": "MOCK_OR_DISABLED",

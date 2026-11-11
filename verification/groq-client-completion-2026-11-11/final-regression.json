@@ -1,0 +1,62 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/groq_sandbox_execution_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/final-regression-logs/0-groq_sandbox_execution_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":41,\"transport_calls\":11,\"scope\":\"Disposable MySQL nine service reports,reserve\\/start\\/atomic wallet settlement,replay and uncertain outcomes;injected fake transport and fake runtime key;production disabled\"}\n",
+      "seconds": 0.589
+    },
+    {
+      "file": "tests/integration/groq_sandbox_cli_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/final-regression-logs/1-groq_sandbox_cli_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":7,\"scope\":\"Three CLI entry points,disposable simulated wallet and synthetic invoice;no real credentials\\/provider\\/invoice\"}\n",
+      "seconds": 0.553
+    },
+    {
+      "file": "tests/groq_workbench_adapter_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/final-regression-logs/2-groq_workbench_adapter_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":436,\"scope\":\"Nine actual imported-AI producers EN\\/RU\\/UK\\/UA,digest\\/model\\/evidence binding,receipt,privacy,unsafe drafts,SSR\\/PDF;no network\"}\n",
+      "seconds": 1.999
+    },
+    {
+      "file": "tests/integration/groq_workbench_adapter_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/final-regression-logs/3-groq_workbench_adapter_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":432,\"scope\":\"Nine imported Groq modes x EN\\/RU\\/UK\\/UA,real MySQL receipts\\/evidence\\/replay\\/history\\/ACL\\/revocation and invalid-input atomicity;no network\"}\n",
+      "seconds": 0.702
+    },
+    {
+      "file": "tests/p1_service_protocol_20261106.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/final-regression-logs/4-p1_service_protocol_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":1176,\"covered_modes\":59,\"failures\":[]}\n",
+      "seconds": 0.36
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/final-regression-logs/5-service_workbench_v276.log",
+      "exit_code": 0,
+      "output": "PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate\n",
+      "seconds": 0.09
+    }
+  ],
+  "assertions_enabled": true
+}

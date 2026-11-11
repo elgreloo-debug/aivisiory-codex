@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/groq_sandbox_execution_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/atomic-final-logs/0-groq_sandbox_execution_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":40,\"transport_calls\":11,\"scope\":\"Disposable MySQL nine service reports,reserve\\/start\\/atomic wallet settlement,replay and uncertain outcomes;injected fake transport and fake runtime key;production disabled\"}\n",
+      "seconds": 0.756
+    },
+    {
+      "file": "tests/groq_import_boundaries_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/atomic-final-logs/1-groq_import_boundaries_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":72,\"scope\":\"Nine explicit imported advice branches;native conflict rejection,empty replies,unsupported service and hashed provider request ID;no network\"}\n",
+      "seconds": 0.078
+    },
+    {
+      "file": "tests/groq_usage_cost_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-client-completion-2026-11-11/atomic-final-logs/2-groq_usage_cost_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":46,\"scope\":\"Synthetic tariff fixtures,integer costs,freshness,caps,usage overrun,request-reservation binding;no network,DB write,invoice or charge\"}\n",
+      "seconds": 0.061
+    }
+  ],
+  "assertions_enabled": true
+}

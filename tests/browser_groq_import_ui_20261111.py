@@ -59,7 +59,7 @@ try:
         browser=playwright.chromium.launch(**launch);context=browser.new_context(viewport={'width':1280,'height':900});context.add_cookies([{'name':'PHPSESSID','value':ids['session'],'url':base,'httpOnly':True,'sameSite':'Lax'}]);page=context.new_page();page.set_default_timeout(20000)
         facts=[{'source':'USER_INPUT','observed_at':'2026-11-11T00:00:00Z','field':'page_title','value':'Atlas parts'}]
         csrf=None
-        for service in ['search_intent','ai_page_analysis']:
+        for service in json.loads(os.getenv('AIVISIORY_GROQ_UI_SERVICES','["search_intent","ai_page_analysis"]')):
             for lang in ['en','ru','uk','ua']:
                 page.goto(base+'/analysis-workspace?project_id='+str(ids['projects'][0])+'&lang='+lang)
                 page.locator('#groq-import').evaluate('(x)=>x.open=true')
@@ -104,7 +104,7 @@ try:
         first=context.request.post(api,data=payload);again=context.request.post(api,data=payload);check('HTTP replay',first.status==201 and again.status==200 and first.json()['report_id']==again.json()['report_id'] and again.json()['replayed'])
         changed=json.loads(json.dumps(payload));changed['facts'][0]['value']='changed';changed['request_key']=secrets.token_hex(16);r=context.request.post(api,data=changed);check('changed input binding rejected',r.status==422 and r.json()['error']=='GROQ_INPUT_BINDING_MISMATCH')
         command(EXEC+['php','-r',"require 'src/Db.php';$db=AIVisiory\\Infrastructure\\Db::connect();$db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=? AND user_id=?')->execute(["+str(ids['projects'][1])+","+str(ids['user'])+"]);"])
-        for mutation,status in [({'csrf':'wrong'},403),({'project_id':ids['projects'][1]},403),({'groq_action':'unknown'},422),({'facts':[]},422),({'facts':facts*21},422),({'service':'content'},422),({'unexpected':True},422)]:
+        for mutation,status in [({'csrf':'wrong'},403),({'project_id':ids['projects'][1]},403),({'groq_action':'unknown'},422),({'facts':[]},422),({'facts':facts*21},422),({'service':'metadata'},422),({'unexpected':True},422)]:
             r=context.request.post(api,data=dict(body,**mutation));check('negative HTTP '+str(list(mutation)),r.status==status)
         anonymous=browser.new_context();check('anonymous denied',anonymous.request.post(api,data=body).status==401);anonymous.close()
         browser.close();browser=None
@@ -123,6 +123,6 @@ finally:
         try: command(['exec',CONTAINER,'kill',pid]);command(['exec',CONTAINER,'rm','-f',log])
         except Exception as error: cleanup_errors.append(type(error).__name__)
     temporary.cleanup()
-    (OUT/'browser.json').write_text(json.dumps({'completed':completed,'checks':checks,'details':details,'cleanup_errors':cleanup_errors,'profile':'Groq import form and authenticated HTTP','scope':'Two Groq modes imported through real form/HTTP;synthetic envelopes;MySQL/ACL/CSRF/replay/errors/labels/focus/mobile/PDF EN/RU/UK/UA;no external calls or manual accessibility acceptance.'},ensure_ascii=False,indent=2)+'\n')
+    (OUT/'browser.json').write_text(json.dumps({'completed':completed,'checks':checks,'details':details,'cleanup_errors':cleanup_errors,'profile':'Groq import form and authenticated HTTP','scope':'Selected Groq modes imported through real form/HTTP;synthetic envelopes;MySQL/ACL/CSRF/replay/errors/labels/focus/mobile/PDF EN/RU/UK/UA;no external calls or manual accessibility acceptance.'},ensure_ascii=False,indent=2)+'\n')
     if cleanup_errors: raise RuntimeError('OWN_FIXTURE_CLEANUP_FAILED')
 print('PASS',len(checks),'Groq import browser checks')

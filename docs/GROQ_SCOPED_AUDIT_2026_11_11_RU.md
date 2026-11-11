@@ -78,3 +78,18 @@ Production/customer billing выключены. Полная приёмка пр
 Общая pricing-страница была доступна HTTP200, но не содержала строки модели; поэтому отдельно прочитана официальная [страница модели](https://console.groq.com/docs/model/openai/gpt-oss-120b), HTTP200: input$0.15, cached input$0.075, output$0.60 за1M. Сохранены время, hash HTML и выдержки. Это публичное наблюдение, не договорный тариф аккаунта. Расчёт по90 сохранённым scoped usage (включая6 исторических failures), без скидок за cache —10889microUSD=$0.010889; независимый Decimal cross-check PASS. 47860tokens, новых paid calls0, invoices не проверялись, клиентских списаний0. Старый legacy54/smoke в эти90 не входят.
 
 [Receipt](../verification/groq-cost-2026-11-11/receipt.json). Остаток: применение доверенного тарифа runtime, client price/quote, DB-backed dispatch/reservation/atomic settlement и invoice reconciliation. Нельзя использовать этот estimator как готовый биллинг. Цена cached input зафиксирована как reference, скидка не рассчитывается без подтверждённого cache usage.
+
+
+## Девять клиентских адаптеров и завершение после восстановления окружения
+
+Актуальная сводка: [GROQ_CLOSURE_RU](GROQ_CLOSURE_RU.md). Все9 импортных контрактов поддержаны отдельной веткой: общий валидатор reviewable suggestions, собственная версия методики и строгий отказ при смешении с html/rows/topic. Native-счётчики/факторы из текста AI не выводятся. Receipt проверяет фиксированную модель и при наличии ID envelope сохраняет только SHA256 ID для будущего сопоставления.
+
+517 Chromium/HTTP/PDF checks PASS, включая9 услуг и EN/RU/UK/UA;436 unit/432 MySQL assertions, native1176+201 assertions PASS. 81 boundary assertion проверяет mixed inputs, пустые findings и подмену модели даже с пересчитанным payload hash. Часть старых меток scope в первоначальных логах унаследована от теста двух услуг; фактические9 услуг подтверждены names проверок и расширенным списком SERVICES.
+
+Runtime loader проверяет ENV/private mount, owner/0400–0600/symlink/inode и не раскрывает ключ. 27 runtime/invoice assertions PASS. Canonical invoice matcher допускает исходный ID в invoice и hash ID в receipt, проверяет дубликаты/суммы/токены/пропуски, не подтверждает подлинность импортированных файлов. Реального invoice или usage export здесь нет; старые Actions без provider IDs нельзя достоверно сопоставить.
+
+Автоматический runner/CLI работает только с physical disposable MySQL и fake injected transport;41 sandbox assertion и7 CLI assertions PASS. Уникальный dispatch claim, replay после удаления ключа, insufficient funds и отсутствие секрета до резерва проверены. Конфликт ledger намеренно вызвал ошибку settlement: обновления кошелька/операции откатились, резерв остался в REVIEW_REQUIRED. Отчёт сохраняется отдельной транзакцией раньше settlement — общей атомарности «отчёт+списание» нет. Это тестовый путь, а не live customer dispatcher.
+
+Два независимых worker:10 race checks PASS на финальном коде; один вызов fake transport, один отчёт, один reserve/settlement, повтор без дополнительного debit. Новых real provider calls0. Рабочая среда временно стала unavailable; после восстановления код и старые логи сохранились, только прерванная race-проверка завершена. Начальные ошибки скобки тестового envelope и пути fixture исправлены без обхода защит.
+
+Фактический runtime checker вернул GROQ_SECRET_NOT_CONFIGURED. GitHub Secret не скопирован/не извлекался. Production-вызовы и списания выключены. Настоящий runtime secret, аутентичная сверка invoice, полный смысл услуг/рекомендаций и production-dispatch остаются открытыми. [Инструкция](GROQ_RUNTIME_AND_RECONCILIATION_RU.md), [receipt](../verification/groq-client-completion-2026-11-11/receipt.json).

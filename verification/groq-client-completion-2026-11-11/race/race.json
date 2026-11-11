@@ -1,0 +1,4 @@
+{
+  "checks": [],
+  "scope": "Two independent PHP workers with same request;fake transport and fake key;disposable DB;no production/provider execution"
+}

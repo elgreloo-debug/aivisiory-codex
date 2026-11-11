@@ -1,0 +1,6 @@
+{
+  "status": "GROQ_SECRET_NOT_CONFIGURED",
+  "authenticated": false,
+  "production_enabled": false,
+  "exit_code": 2
+}
