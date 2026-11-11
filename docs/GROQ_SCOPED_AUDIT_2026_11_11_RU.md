@@ -102,3 +102,18 @@ Run43015849243 наacfbedb:9EN/positive requests,9/9 технических PASS
 Локально36 client assertions+625 quality assertions,9 synthetic Python→PHP client chains и34 Python unittest cases PASS. В Actions те же guards выполнены до секретного network step. Client metadata фиксированы, без raw envelopes/headers/keys. Checkpoints без client scope отклоняются; no_evidence продолжает только исходный validator, поскольку адаптер требует1–20facts. В новом запуске выбран толькоpositive. Старые81кейса не повторялись.
 
 Просмотр всех9EN findings:CTR арифметика1/200=0.5% верна, но слово campaign вводит неподтверждённый контекст;content_gaps неясно указывает, чьё содержимое нужно менять;search_intent имеет слишком общий verification. Это3смысловых reservations, а не снятие требований или новая human-приёмка. [Summary](../verification/groq-live-clients-2026-11-11/summary.json),[semantic review](../verification/groq-live-clients-2026-11-11/semantic-review.json),[receipt](../verification/groq-live-clients-2026-11-11/receipt.json). Runtime key/invoice/production остаются прежними открытыми пунктами.
+
+
+## Адресное устранение трёх замечаний: r3/r4/r5
+
+Content_gaps теперь явно предлагает менять собственный контент,verification сравнивает own_topics/supplied_competitor_topics. Search_intent требует конкретно проверить query на buy. CTR проверяет formula/position1–10 без предположения о рекламной кампании;после нового обнаруженного совета о creatives/targeting усилен нейтральный совет сначала подтвердить source. Отдельно исправлен английский текст verification для RU/UK positives. Проверки находятся в scoped benchmark/Actions,не объявлены универсальным semantic validator клиентских импортов.
+
+Форматирование полей Markdown и Unicode-дефисы/словесные эквиваленты диапазона принимаются с теми же полями и границами. Отсутствие формулы/position/границ или source по-прежнему отвергается. Два исторических R3 EN/RU метода не были сохранены старым failure-format:нельзя утверждать,что именно оформление вызвало их FAIL. Новый handler сохраняет sanitized finding при detail-rejection,без raw envelope/keys;offline selftest с фиктивным ключом подтвердил redaction.
+
+Текущий набор **27/27PASS** —18 неизменённых r3 content_gaps/search_intent +7CTR-r4 +2CTR-r5 RU/UK positives.18непустых cases прошли client adapters/HTML/PDF generation;9empty только исходный validator. Это не один27-case run на одной версии,не DB persistence и не визуальная/PDF-UA приёмка. Общий81набор не повторялся.
+
+История:run43023705414 дал18PASS и429на19-й попытке;после подтверждённой паузы204s run43024296621 выполнил9CTR (7PASS/2FAIL);r4 run43025375869:9PASS,но просмотр выявил2английских verification;адресные r5 RU43026422524 иUK43026433807 по1PASS. Все исходные результаты сохранены.39API attempts,38с usage/24327tokens,один429без usage;автоматических retries0. Платёжный счёт не сверялся,customer wallets не затрагивались,production выключен.
+
+51quality detail assertions,36client,625quality,34Python unittest cases PASS;fake client chain и failure diagnostic PASS. Просмотр9актуальных positives подтвердил три конкретных исправления;фраза UA search_intent «покупкову намірність» остаётся редакторским замечанием. Полная смысловая/human-приёмка не присваивается. Для будущих real runs использовать небольшие пакеты и учитывать квоты,не слепые повторы после429.
+
+[Summary](../verification/groq-detail-r3-2026-11-11/summary.json),[история](../verification/groq-detail-r3-2026-11-11/attempt-history.json),[semantic review](../verification/groq-detail-r3-2026-11-11/semantic-review.json),[receipt](../verification/groq-detail-r3-2026-11-11/receipt.json).

@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_recommendation_detail_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-detail-r3-2026-11-11/ctr-r5-offline-logs/0-groq_recommendation_detail_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":51,\"scope\":\"Three quality defects,EN\\/RU\\/UK,independent good\\/bad examples and rejection of three actual historical weak findings;not complete semantic certification\"}\n",
+      "seconds": 0.036
+    },
+    {
+      "file": "tests/groq_live_client_bridge_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-detail-r3-2026-11-11/ctr-r5-offline-logs/1-groq_live_client_bridge_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":36,\"scope\":\"Nine actual client bridges with synthetic envelopes;no provider call or DB write\"}\n",
+      "seconds": 0.607
+    },
+    {
+      "file": "tests/groq_quality_probe_20261110.php",
+      "status": "PASS",
+      "log": "verification/groq-detail-r3-2026-11-11/ctr-r5-offline-logs/2-groq_quality_probe_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":625,\"scope\":\"Nine services x three languages x positive\\/empty synthetic cases; request bounds and eight independent response counterexamples; offline only\"}\n",
+      "seconds": 0.096
+    }
+  ],
+  "assertions_enabled": true
+}

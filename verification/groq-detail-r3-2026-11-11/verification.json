@@ -1,0 +1,12 @@
+{
+  "syntax": "PASS",
+  "detail_assertions": 51,
+  "client_assertions": 36,
+  "quality_assertions": 625,
+  "python_unittest_cases": 34,
+  "localized_old_live_cases_rejected": 2,
+  "synthetic_client_chain": "PASS",
+  "sanitized_failure_diagnostic": "PASS",
+  "content_gaps_search_intent_check_reuse": "Identical check source prefix and unchanged task rules confirmed",
+  "real_request_history": "Preserved including HTTP429 and historical quality/locale defects"
+}

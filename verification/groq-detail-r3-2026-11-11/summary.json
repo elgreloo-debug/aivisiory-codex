@@ -1,0 +1,26 @@
+{
+  "status": "BOUNDED_TARGETED_27_PASS",
+  "current_pass": 27,
+  "current_fail": 0,
+  "unique_cases": 27,
+  "provider_attempts": 39,
+  "automatic_retries": 0,
+  "historical_rate_limits": 1,
+  "historical_automated_quality_failures": 2,
+  "historical_untranslated_verification_cases": 2,
+  "reported_tokens_known": 24327,
+  "attempts_without_usage": 1,
+  "known_usage_attempts": 38,
+  "client_previews_current": 18,
+  "no_evidence_contract_only": 9,
+  "languages": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "scope": "Last applicable results across r3/r4/r5 for three changed tasks;not a single27-case run or full service acceptance.18 unchanged r3 cases,7 ctr-r4 cases,2 ctr-r5 localized positives.",
+  "production_enabled": false,
+  "customer_billing_touched": false,
+  "full_semantic_acceptance": false,
+  "source_reuse": "Other two service instructions unchanged;new locale prompt branch applies only to CTR positive RU/UK."
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "fake_calls": 9,
+  "real_calls": 0,
+  "client_records": 9,
+  "scope": "Actual Python/PHP client action,synthetic envelopes,HTML/PDF hashes;no real provider request"
+}

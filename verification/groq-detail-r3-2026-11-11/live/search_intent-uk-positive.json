@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "service": "search_intent",
+  "language": "uk",
+  "scenario": "positive",
+  "input_sha256": "95d0e2cb78572761ea72075352fe71062291da658ab01e06159f8865aadbde0a",
+  "response_sha256": "bf2c2f629097adbdce46a1642b251cdec7b4a86ed8a33bbd0ede8224905818fc",
+  "provider_request_id_sha256": "d4b928c5039cbbd78174332c44705f69b2f72367f49da1bd2d6fdd4eab9eaa06",
+  "recommendations": 1,
+  "source": "USER_IMPORTED_AI_OBSERVATIONS",
+  "html_checked": true,
+  "pdf_sha256": "e2025563a7e03c1ac8b64b4ba62f78e8f3455126c128e8a551e4e8a5c05b5b4e",
+  "pdf_bytes": 412228,
+  "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+  "database_saved": false,
+  "source_verified": false,
+  "customer_charge_allowed": false,
+  "manual_pdf_acceptance": false
+}

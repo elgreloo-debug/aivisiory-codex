@@ -1,5 +1,5 @@
 {
-  "version": "provider-readiness-20261111-groq-live-client-preview",
+  "version": "provider-readiness-20261111-groq-detail-r5",
   "external_calls": "PRODUCT_DISABLED_MANUAL_GROQ_TESTS_EXPLICIT_ONLY",
   "providers": {
     "groq": {
@@ -71,6 +71,24 @@
         "full_semantic_acceptance": false,
         "visual_pdf_accepted": false,
         "evidence": "verification/groq-live-clients-2026-11-11/receipt.json"
+      },
+      "targeted_quality": {
+        "services": [
+          "content_gaps",
+          "search_intent",
+          "ctr_opportunities"
+        ],
+        "latest_applicable_cases_pass": 27,
+        "languages": [
+          "en",
+          "ru",
+          "uk"
+        ],
+        "provider_attempts_including_history": 39,
+        "automatic_retries": 0,
+        "full_semantic_acceptance": false,
+        "scope": "Bounded Actions prompts/oracles;not universal imported-output validation",
+        "evidence": "verification/groq-detail-r3-2026-11-11/receipt.json"
       }
     },
     "claude": {

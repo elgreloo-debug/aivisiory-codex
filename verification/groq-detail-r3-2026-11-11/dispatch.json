@@ -1,0 +1,39 @@
+{
+  "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a",
+  "services": [
+    "content_gaps",
+    "search_intent",
+    "ctr_opportunities"
+  ],
+  "languages": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "scenarios": [
+    "positive",
+    "negative",
+    "no_evidence"
+  ],
+  "max_calls": 27,
+  "max_output_tokens_per_call": 512,
+  "retries": 0,
+  "previous_runs": [
+    43015849243,
+    42981117108,
+    42978768671,
+    42978694479,
+    42978619192,
+    42978548383,
+    42977721771,
+    42977621767,
+    42977540280,
+    42977467755
+  ],
+  "run_id": 43023705414,
+  "conclusion": "failure",
+  "reason": "RATE_LIMITED",
+  "calls_attempted": 19,
+  "passed": 18,
+  "unattempted": 8
+}

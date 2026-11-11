@@ -1,0 +1,614 @@
+[
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "en",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 531,
+      "completion_tokens": 31,
+      "total_tokens": 562
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 577,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "en",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 436,
+      "completion_tokens": 30,
+      "total_tokens": 466
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 368,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "en",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 527,
+      "completion_tokens": 227,
+      "total_tokens": 754
+    },
+    "findings": [
+      {
+        "finding": "SUPPLIED_CONTENT_GAP",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Review your content to add coverage of brake pad compatibility.",
+        "verification_method": "Compare the own_topics list (brake pad installation) with the supplied_competitor_topics list (brake pad installation; brake pad compatibility) and identify that brake pad compatibility is present only in the competitor set."
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 927,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "ru",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 533,
+      "completion_tokens": 33,
+      "total_tokens": 566
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 494,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "ru",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 438,
+      "completion_tokens": 29,
+      "total_tokens": 467
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 385,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "ru",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 529,
+      "completion_tokens": 288,
+      "total_tokens": 817
+    },
+    "findings": [
+      {
+        "finding": "SUPPLIED_CONTENT_GAP",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Проверьте, чтобы ваш контент включал тему совместимости тормозных колодок.",
+        "verification_method": "Сравнение own_topics (brake pad installation) с supplied_competitor_topics (brake pad installation; brake pad compatibility) показывает отсутствие темы \"brake pad compatibility\" в вашем контенте."
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 834,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "uk",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 534,
+      "completion_tokens": 33,
+      "total_tokens": 567
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 465,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "uk",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 439,
+      "completion_tokens": 27,
+      "total_tokens": 466
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 1883,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "content_gaps",
+    "language": "uk",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 530,
+      "completion_tokens": 285,
+      "total_tokens": 815
+    },
+    "findings": [
+      {
+        "finding": "SUPPLIED_CONTENT_GAP",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Перевірте, чи ваш контент включає тему сумісності гальмівних колодок, щоб заповнити виявлений пробіл.",
+        "verification_method": "Порівняти список own_topics (brake pad installation) з supplied_competitor_topics (brake pad installation; brake pad compatibility) і виявити відсутню у власному наборі тему \"brake pad compatibility\"."
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 818,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "en",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 81,
+      "total_tokens": 710
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 476,
+    "run_id": 43025375869,
+    "source_commit": "be7f5eaee171751e7350000c296f2077182b019a"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "en",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 515,
+      "completion_tokens": 34,
+      "total_tokens": 549
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 435,
+    "run_id": 43025375869,
+    "source_commit": "be7f5eaee171751e7350000c296f2077182b019a"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "en",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 629,
+      "completion_tokens": 295,
+      "total_tokens": 924
+    },
+    "findings": [
+      {
+        "finding": "SUPPLIED_LOW_CTR_REVIEW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1",
+          "fact_2"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Review the data and confirm the source before deciding on any changes.",
+        "verification_method": "Recompute clicks / impressions using the literal fields: clicks / impressions = 1 / 200 = 0.005 (< 0.03) and verify position using the literal field: position = 7 is within 1-10."
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 1074,
+    "run_id": 43025375869,
+    "source_commit": "be7f5eaee171751e7350000c296f2077182b019a"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "ru",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 631,
+      "completion_tokens": 81,
+      "total_tokens": 712
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 433,
+    "run_id": 43025375869,
+    "source_commit": "be7f5eaee171751e7350000c296f2077182b019a"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "ru",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 517,
+      "completion_tokens": 30,
+      "total_tokens": 547
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 237,
+    "run_id": 43025375869,
+    "source_commit": "be7f5eaee171751e7350000c296f2077182b019a"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "ru",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 663,
+      "completion_tokens": 213,
+      "total_tokens": 876
+    },
+    "findings": [
+      {
+        "finding": "SUPPLIED_LOW_CTR_REVIEW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1",
+          "fact_2"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Проверьте источник данных перед тем как принимать решения о дальнейших изменениях.",
+        "verification_method": "Повторно проверьте clicks / impressions < 0.03 и position 1-10, используя поля clicks, impressions и position."
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 814,
+    "run_id": 43026422524,
+    "source_commit": "c6d4ae9e90c660eba47e16077c2d3605eca97d9f"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "uk",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 632,
+      "completion_tokens": 81,
+      "total_tokens": 713
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 448,
+    "run_id": 43025375869,
+    "source_commit": "be7f5eaee171751e7350000c296f2077182b019a"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "uk",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 518,
+      "completion_tokens": 30,
+      "total_tokens": 548
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 362,
+    "run_id": 43025375869,
+    "source_commit": "be7f5eaee171751e7350000c296f2077182b019a"
+  },
+  {
+    "status": "PASS",
+    "service": "ctr_opportunities",
+    "language": "uk",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 664,
+      "completion_tokens": 235,
+      "total_tokens": 899
+    },
+    "findings": [
+      {
+        "finding": "SUPPLIED_LOW_CTR_REVIEW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1",
+          "fact_2"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Перевірте, чи дані про кліки, покази та позицію походять з надійного джерела, перш ніж розглядати будь‑які зміни.",
+        "verification_method": "Повторно перевірте clicks / impressions < 0.03 і position 1-10, використовуючи поля clicks, impressions та position."
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 1187,
+    "run_id": 43026433807,
+    "source_commit": "c6d4ae9e90c660eba47e16077c2d3605eca97d9f"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "en",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 462,
+      "completion_tokens": 53,
+      "total_tokens": 515
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 532,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "en",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 419,
+      "completion_tokens": 29,
+      "total_tokens": 448
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 362,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "en",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 460,
+      "completion_tokens": 171,
+      "total_tokens": 631
+    },
+    "findings": [
+      {
+        "finding": "TRANSACTIONAL_QUERY_REVIEW",
+        "evidence_refs": [
+          "fact_0"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Review the query for potential transactional intent due to the presence of the purchase word.",
+        "verification_method": "Check the 'query' field for the literal word 'buy'."
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 766,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "ru",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 464,
+      "completion_tokens": 53,
+      "total_tokens": 517
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 344,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "ru",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 421,
+      "completion_tokens": 29,
+      "total_tokens": 450
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 247,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "ru",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 462,
+      "completion_tokens": 178,
+      "total_tokens": 640
+    },
+    "findings": [
+      {
+        "finding": "TRANSACTIONAL_QUERY_REVIEW",
+        "evidence_refs": [
+          "fact_0"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Проверьте, соответствует ли запрос коммерческому намерению покупки.",
+        "verification_method": "Проверить, что в поле query присутствует слово 'buy'."
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 965,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "uk",
+    "scenario": "negative",
+    "usage": {
+      "prompt_tokens": 465,
+      "completion_tokens": 53,
+      "total_tokens": 518
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 429,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "uk",
+    "scenario": "no_evidence",
+    "usage": {
+      "prompt_tokens": 422,
+      "completion_tokens": 29,
+      "total_tokens": 451
+    },
+    "findings": [],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 540,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  },
+  {
+    "status": "PASS",
+    "service": "search_intent",
+    "language": "uk",
+    "scenario": "positive",
+    "usage": {
+      "prompt_tokens": 463,
+      "completion_tokens": 160,
+      "total_tokens": 623
+    },
+    "findings": [
+      {
+        "finding": "TRANSACTIONAL_QUERY_REVIEW",
+        "evidence_refs": [
+          "fact_0"
+        ],
+        "confidence": "LOW",
+        "recommendation": "Перевірте, чи містить запит слово \"buy\" у полі query, оскільки це вказує на явну покупкову намірність.",
+        "verification_method": "Перевірити поле query у наданих даних на наявність буквального слова buy"
+      }
+    ],
+    "redactions": [],
+    "manual_semantic_review_required": true,
+    "source_truth_verified": false,
+    "product_integration_accepted": false,
+    "elapsed_ms": 647,
+    "run_id": 43023705414,
+    "source_commit": "a4e58b0ad51e2623d5ce2aec7992262b33bc807a"
+  }
+]

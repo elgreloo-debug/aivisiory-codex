@@ -1,0 +1,19 @@
+{
+  "source_commit": "c6d4ae9e90c660eba47e16077c2d3605eca97d9f",
+  "max_calls": 2,
+  "max_output_tokens_per_call": 512,
+  "scope": "Only CTR positive RU/UK localization;no other cases repeated",
+  "automatic_retries": 0,
+  "jobs": [
+    {
+      "language": "ru",
+      "status": "DISPATCHED",
+      "run_id": 43026422524
+    },
+    {
+      "language": "uk",
+      "status": "DISPATCHED",
+      "run_id": 43026433807
+    }
+  ]
+}
