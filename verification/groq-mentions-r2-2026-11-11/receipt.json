@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-11",
+  "scope": "ai_mentions prompt-r2:9 real synthetic calls,9PASS;current81-case results reuse72 unchanged requests;not full product acceptance",
+  "live_source_commit": "afad937e7966ac5e034297474c2b8b66c47a19d7",
+  "run_id": 42981117108,
+  "files": {
+    ".github/workflows/groq-manual-quality.yml": "2bc54815766da3d1c9b9b3a41c25ce81cc6d9f10f12091067585fc62142bd9ae",
+    "config/provider_integration_readiness_v511.json": "66f039143beba2be8bc9bd8e25274e1e5b3bd81c1bf417b77a759c29182dcbbc",
+    "docs/CODEX_PROGRESS.md": "9e66757fbe608bbada84fc8540856f5543c38526e89241c07d335b5e533a5b58",
+    "docs/GROQ_CLOSURE_RU.md": "bccad87445497461c1b5990059e3b47b08552a24b562ad0486805768a9d97359",
+    "docs/GROQ_SCOPED_AUDIT_2026_11_11_RU.md": "1082d71dd628b9a37c2f2efb28a6bc711b5b47417ecb0f30a036c44a93d7f9fe",
+    "scripts/groq_quality_bridge_20261110.php": "fc585a2646d7768d575981c99b30a6f7aad736010dc32147bd9538cb5212ce21",
+    "scripts/groq_quality_suite_20261110.py": "a671fd918159ba0bc3214fad93801904baf39bcc6fef01f2969a125db080211f",
+    "tests/fixtures/groq_quality_20261111/rules.json": "d2330c526030ed9a8dce063d4b9143037a3ec96853334f03635c1b2bd5074bed",
+    "tests/groq_mentions_regression_20261111.php": "778299e933d098422bcb3ca63dd0f5ef2df29da42fba927a7dbce6fe41f84e48",
+    "verification/groq-mentions-r2-2026-11-11/chain-observation.json": "4a06bcd3b20a446e113eaa692e03cbf7fe370a16c39dd3f94caa9d7c2e387016",
+    "verification/groq-mentions-r2-2026-11-11/dispatch.json": "45bc7a682b3b7f87b6979c445ed2d416e5cb1cead5506cdc571159910a384efc",
+    "verification/groq-mentions-r2-2026-11-11/matrix-current.json": "e2e8585ade07602e995e6ed37e2df2670e69dba2dbdd82b60893bdbc17d17c82",
+    "verification/groq-mentions-r2-2026-11-11/offline-logs/0-groq_mentions_regression_20261111.log": "f8e3566676676b83f25e2bc8eb20b367929ec438c26aa231ca8561a06b0471ab",
+    "verification/groq-mentions-r2-2026-11-11/offline-logs/1-groq_quality_probe_20261110.log": "33a2cd389a52a49927ad2b41b5fdf154558fd5cb4e6540d526f1da1fd3310660",
+    "verification/groq-mentions-r2-2026-11-11/offline-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/groq-mentions-r2-2026-11-11/offline.json": "2e8c11f57fd896cee39a10976060b2136a3d6a0e5c9de9a2216e0a15f724e039",
+    "verification/groq-mentions-r2-2026-11-11/report.json": "d7eb34211bf86e2a6bd26289fb126cb33f3fc3bdec28c95edd150d6da8f2d0f7",
+    "verification/groq-mentions-r2-2026-11-11/summary.json": "4b0620e7f37308e9b880e47258b92a521d9b51ee7bc5661d115f8e6b6308811a"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "head": "afad937e7966ac5e034297474c2b8b66c47a19d7",
+  "max_calls": 9,
+  "max_output_tokens_per_call": 512,
+  "service": "ai_mentions",
+  "language": "all",
+  "scenario": "all",
+  "retries": 0,
+  "before": [
+    42978768671,
+    42978694479,
+    42978619192,
+    42978548383,
+    42977721771,
+    42977621767,
+    42977540280,
+    42977467755,
+    42977398560,
+    42977316788
+  ],
+  "run_id": 42981117108,
+  "conclusion": "success",
+  "artifact_id": 13837013516
+}

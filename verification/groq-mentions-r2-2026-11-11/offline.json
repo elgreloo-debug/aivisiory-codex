@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_mentions_regression_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-mentions-r2-2026-11-11/offline-logs/0-groq_mentions_regression_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":21,\"scope\":\"Three locales,unchanged independent oracle;historical six failures remain rejected;synthetic envelopes,no network\"}\n",
+      "seconds": 0.027
+    },
+    {
+      "file": "tests/groq_quality_probe_20261110.php",
+      "status": "PASS",
+      "log": "verification/groq-mentions-r2-2026-11-11/offline-logs/1-groq_quality_probe_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":625,\"scope\":\"Nine services x three languages x positive\\/empty synthetic cases; request bounds and eight independent response counterexamples; offline only\"}\n",
+      "seconds": 0.063
+    }
+  ],
+  "assertions_enabled": true
+}

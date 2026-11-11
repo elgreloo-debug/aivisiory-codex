@@ -1,0 +1,22 @@
+{
+  "status": "BOUNDED_CURRENT_CASE_RESULTS_PASS_NOT_FULL_ACCEPTANCE",
+  "current_cases": 81,
+  "PASS": 81,
+  "FAIL": 0,
+  "new_calls": 9,
+  "new_reported_tokens": 5431,
+  "all_scoped_calls_including_old_revision": 90,
+  "all_scoped_reported_tokens": 47860,
+  "historical_failures_preserved": 6,
+  "new_run_id": 42981117108,
+  "new_head": "afad937e7966ac5e034297474c2b8b66c47a19d7",
+  "no_request_changes_for_other_eight_services": true,
+  "other_services_retested": false,
+  "single_revision_81_live_run": false,
+  "production_enabled": false,
+  "billing_enabled": false,
+  "semantic_service_acceptance": false,
+  "full_services_accepted": 0,
+  "full_factors_accepted": 0,
+  "scope": "Latest applicable result per case;72 unchanged r1 requests plus9 revised ai_mentions requests. This is not one81-case run on r2 or general model-quality acceptance."
+}

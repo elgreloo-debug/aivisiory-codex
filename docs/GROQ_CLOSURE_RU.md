@@ -6,9 +6,10 @@
 |---|---|
 | Реальное подключение | Исторический smoke: 3/3 PASS, 955 токенов |
 | Исходный benchmark | 38 PASS / 15 FAIL / 1 UNSTABLE; не принят |
-| Новый scoped benchmark | 75 PASS / 6 FAIL из 81, без retries, 42 429 reported tokens |
+| Scoped benchmark r1 | 75 PASS / 6 FAIL из 81, без retries, 42 429 reported tokens; история сохранена |
+| Последние применимые результаты | 81/81 PASS: 72 неизменённых r1 + 9 исправленных ai_mentions r2; не один запуск81 на r2 |
 | Шесть явно связанных с Groq услуг | По 9/9 PASS в узком синтетическом benchmark |
-| Дополнительный ai_mentions | 3/9 PASS; ошибки evidence и вывода без facts остаются |
+| Дополнительный ai_mentions | r2: 9/9 PASS, 5431 reported tokens; старые шесть FAIL сохранены и отклоняются regression-тестом |
 | Privacy, контракт, transport и output budget | Адресные проверки PASS; гарантия полной анонимизации не предоставляется |
 | Импорт search_intent и ai_page_analysis | Серверный адаптер, binding, receipt, Store/ACL/replay/history, SSR/PDF; источник unverified |
 | Проверки импорта | 100 unit + 96 MySQL assertions + 72 Chromium/HTTP/PDF checks PASS; синтетические envelope |
@@ -21,4 +22,4 @@
 
 Workflow `.github/workflows/groq-manual-quality.yml` запускается вручную владельцем. `scenario=all` означает positive + negative + no_evidence; `both` — только positive + no_evidence. Новый suite несовместим со старыми checkpoints. Все 81 случая уже исполнены: не запускать весь набор повторно без изменения затронутого контракта или иных оснований. Секрет не помещать в чат, код или артефакты.
 
-Следующий шаг — исправить `ai_mentions` и проверить только изменённые случаи с отдельным ограниченным бюджетом. Production не включён; полная приёмка проекта **0/35 и 0/349**.
+Исправление `ai_mentions` проверено ровно девятью запросами: [receipt](../verification/groq-mentions-r2-2026-11-11/receipt.json). Следующий шаг — расширенная смысловая приёмка, остальные customer adapters и фактический dispatch/стоимость/settlement. Production не включён; полная приёмка проекта **0/35 и 0/349**.
