@@ -1,5 +1,5 @@
 {
-  "version": "groq-quality-scoped-rules-20261111-ctr-r4",
+  "version": "groq-quality-scoped-rules-20261111-ctr-locale-r5",
   "scope": "Explicit bounded task rules and independent nonempty counterexamples;not full service specifications",
   "cases": {
     "content": {
