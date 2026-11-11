@@ -1,0 +1,5 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/AI/GroqJobView.php';
+use AIVisiory\AI\GroqJobView;
+$n=0;$base=array_keys(GroqJobView::texts('en'));foreach(['en','ru','uk','ua'] as $lang){$t=GroqJobView::texts($lang);if(array_keys($t)!==$base)throw new RuntimeException('locale keys differ');$n++;foreach($t as $v){if(!is_string($v)||trim($v)==='')throw new RuntimeException('empty message');$n++;}$off=GroqJobView::render($lang,false);if(str_contains($off,'<form')||!str_contains($off,$t['disabled']))throw new RuntimeException('disabled view permits execution');$n++;$on=GroqJobView::render($lang,true);foreach(['facts','service','consent','id'] as $id){if(!str_contains($on,'for="groq-job-'.$id.'"'))throw new RuntimeException('label missing');$n++;}if(!str_contains($on,'aria-live="polite"')||!str_contains($on,'id="groq-job-confirm" disabled'))throw new RuntimeException('initial confirmation or live region');$n++;}echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Locale completeness,disabled view,labels and initial consent'])."\n";

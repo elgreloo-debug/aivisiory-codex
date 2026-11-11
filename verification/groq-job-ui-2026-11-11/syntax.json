@@ -1,0 +1,46 @@
+[
+  {
+    "file": "src/AI/GroqJobView.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/AI/GroqJobService.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/Finance/WalletReservationRepository.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/Services/QueueHealth.php",
+    "exit_code": 0
+  },
+  {
+    "file": "scripts/groq_worker.php",
+    "exit_code": 0
+  },
+  {
+    "file": "public/analysis_workspace.php",
+    "exit_code": 0
+  },
+  {
+    "file": "public/platform-admin/groq_review.php",
+    "exit_code": 0
+  },
+  {
+    "file": "public/platform-admin/operations.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/groq_worker_cli_20261111.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/groq_job_view_20261111.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/groq_job_review_20261111.php",
+    "exit_code": 0
+  }
+]

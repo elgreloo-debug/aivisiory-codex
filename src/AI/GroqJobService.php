@@ -92,6 +92,18 @@ final class GroqJobService {
    });
   }catch(\Throwable $e){return $this->review($r,'GROQ_EXECUTION_UNCERTAIN')+['dispatched'=>true];}
  }
+ /** Explicit operator waiver of the customer charge, not proof of provider refund/nonexecution. */
+ public function releaseReview(array $session,string $id,string $evidenceSha256,string $reason,bool $acknowledgeProviderCost):array {
+  require_once __DIR__.'/../Platform/PlatformAuth.php';$admin=\AIVisiory\Platform\PlatformAuth::requireSession($session);
+  if(!preg_match('/^[a-f0-9]{64}$/D',$evidenceSha256)||!in_array($reason,['NO_DELIVERABLE','CUSTOMER_PROTECTION'],true)||!$acknowledgeProviderCost)throw new \InvalidArgumentException('INVALID_GROQ_REVIEW');
+  $initial=$this->row($id);$evidence=json_encode(['action'=>'GROQ_CUSTOMER_CHARGE_WAIVED','job_id'=>$id,'evidence_sha256'=>$evidenceSha256,'reason'=>$reason,'provider_outcome'=>'UNCONFIRMED','provider_cost_may_remain'=>true],JSON_THROW_ON_ERROR);
+  return $this->transaction(function()use($admin,$initial,$evidence){$a=$this->db->prepare('SELECT role,enabled FROM platform_administrators WHERE id=? FOR UPDATE');$a->execute([$admin['id']]);$role=$a->fetch(\PDO::FETCH_ASSOC);if(!$role||!(bool)$role['enabled']||$role['role']!==$admin['role']||!in_array($role['role'],['owner','operator'],true))throw new \RuntimeException('FORBIDDEN');$r=$this->lockFinancial($initial);
+   if($r['state']==='CANCELLED'&&$r['error_code']==='GROQ_CUSTOMER_CHARGE_WAIVED'){$a=$this->db->prepare('SELECT reviewer,evidence FROM wallet_reconciliation_audit WHERE operation_id=?');$a->execute([$r['operation_id']]);$old=$a->fetch(\PDO::FETCH_ASSOC);if(!$old||!hash_equals($old['evidence'],$evidence)||$old['reviewer']!=='platform-'.$admin['id'])throw new \DomainException('GROQ_REVIEW_REPLAY_CONFLICT');return self::publicRow($r)+['replayed'=>true];}
+   if($r['state']!=='REVIEW_REQUIRED'||$r['report_id']!==null)throw new \DomainException('GROQ_REVIEW_STATE_CONFLICT');
+   Wallet::reconcileWithinTransaction($this->db,(int)$r['user_id'],(int)$r['operation_id'],0,'platform-'.$admin['id'],$evidence);
+   $a=$this->db->prepare("UPDATE groq_execution_jobs SET state='CANCELLED',completed_at=UTC_TIMESTAMP(),error_code='GROQ_CUSTOMER_CHARGE_WAIVED' WHERE id=?");$a->execute([$r['id']]);$a=$this->db->prepare('INSERT INTO platform_admin_audit(admin_id,event) VALUES(?,?)');$a->execute([$admin['id'],'GROQ_CUSTOMER_CHARGE_WAIVED']);return self::publicRow($this->row($r['id']))+['replayed'=>false];
+  });
+ }
  public function workNext(?callable $testTransport=null):array{$this->enabled();$s=$this->db->query("SELECT id FROM groq_execution_jobs WHERE state='QUEUED' ORDER BY created_at,id LIMIT 1");$id=$s->fetchColumn();return $id?$this->execute($id,$testTransport):['state'=>'IDLE'];}
  public function recover(int $staleSeconds=300):array {
   $this->enabled();if($staleSeconds<60||$staleSeconds>86400)throw new \InvalidArgumentException('INVALID_GROQ_RECOVERY_INTERVAL');$s=$this->db->prepare("SELECT id FROM groq_execution_jobs WHERE (state IN('QUOTED','QUEUED') AND expires_at<=?) OR(state='RUNNING' AND started_at<=?) ORDER BY created_at,id LIMIT 50");$s->execute([self::stamp(time()),self::stamp(time()-$staleSeconds)]);$out=[];

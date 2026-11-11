@@ -1,0 +1,723 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "confirm initially disabled en",
+      "pass": true
+    },
+    {
+      "name": "validation announced and focused en",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent encontent",
+      "pass": true
+    },
+    {
+      "name": "input frozen encontent",
+      "pass": true
+    },
+    {
+      "name": "atomic completion encontent",
+      "pass": true
+    },
+    {
+      "name": "report same origin encontent",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent enkeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "input frozen enkeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "atomic completion enkeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "report same origin enkeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent encontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "input frozen encontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "atomic completion encontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "report same origin encontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ensearch_intent",
+      "pass": true
+    },
+    {
+      "name": "input frozen ensearch_intent",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ensearch_intent",
+      "pass": true
+    },
+    {
+      "name": "report same origin ensearch_intent",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent enai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "input frozen enai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "atomic completion enai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "report same origin enai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent engeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "input frozen engeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "atomic completion engeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "report same origin engeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent enai_mentions",
+      "pass": true
+    },
+    {
+      "name": "input frozen enai_mentions",
+      "pass": true
+    },
+    {
+      "name": "atomic completion enai_mentions",
+      "pass": true
+    },
+    {
+      "name": "report same origin enai_mentions",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent enctr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "input frozen enctr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "atomic completion enctr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "report same origin enctr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent enaction_plan",
+      "pass": true
+    },
+    {
+      "name": "input frozen enaction_plan",
+      "pass": true
+    },
+    {
+      "name": "atomic completion enaction_plan",
+      "pass": true
+    },
+    {
+      "name": "report same origin enaction_plan",
+      "pass": true
+    },
+    {
+      "name": "accessible label enservice",
+      "pass": true
+    },
+    {
+      "name": "accessible label enfacts",
+      "pass": true
+    },
+    {
+      "name": "accessible label enid",
+      "pass": true
+    },
+    {
+      "name": "accessible label enconsent",
+      "pass": true
+    },
+    {
+      "name": "responsive en390",
+      "pass": true
+    },
+    {
+      "name": "responsive en1280",
+      "pass": true
+    },
+    {
+      "name": "confirm initially disabled ru",
+      "pass": true
+    },
+    {
+      "name": "validation announced and focused ru",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent rucontent",
+      "pass": true
+    },
+    {
+      "name": "input frozen rucontent",
+      "pass": true
+    },
+    {
+      "name": "atomic completion rucontent",
+      "pass": true
+    },
+    {
+      "name": "report same origin rucontent",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent rukeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "input frozen rukeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "atomic completion rukeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "report same origin rukeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent rucontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "input frozen rucontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "atomic completion rucontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "report same origin rucontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent rusearch_intent",
+      "pass": true
+    },
+    {
+      "name": "input frozen rusearch_intent",
+      "pass": true
+    },
+    {
+      "name": "atomic completion rusearch_intent",
+      "pass": true
+    },
+    {
+      "name": "report same origin rusearch_intent",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ruai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "input frozen ruai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ruai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "report same origin ruai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent rugeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "input frozen rugeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "atomic completion rugeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "report same origin rugeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ruai_mentions",
+      "pass": true
+    },
+    {
+      "name": "input frozen ruai_mentions",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ruai_mentions",
+      "pass": true
+    },
+    {
+      "name": "report same origin ruai_mentions",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ructr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "input frozen ructr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ructr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "report same origin ructr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ruaction_plan",
+      "pass": true
+    },
+    {
+      "name": "input frozen ruaction_plan",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ruaction_plan",
+      "pass": true
+    },
+    {
+      "name": "report same origin ruaction_plan",
+      "pass": true
+    },
+    {
+      "name": "accessible label ruservice",
+      "pass": true
+    },
+    {
+      "name": "accessible label rufacts",
+      "pass": true
+    },
+    {
+      "name": "accessible label ruid",
+      "pass": true
+    },
+    {
+      "name": "accessible label ruconsent",
+      "pass": true
+    },
+    {
+      "name": "responsive ru390",
+      "pass": true
+    },
+    {
+      "name": "responsive ru1280",
+      "pass": true
+    },
+    {
+      "name": "confirm initially disabled uk",
+      "pass": true
+    },
+    {
+      "name": "validation announced and focused uk",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ukcontent",
+      "pass": true
+    },
+    {
+      "name": "input frozen ukcontent",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ukcontent",
+      "pass": true
+    },
+    {
+      "name": "report same origin ukcontent",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ukkeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "input frozen ukkeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ukkeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "report same origin ukkeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ukcontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "input frozen ukcontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ukcontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "report same origin ukcontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uksearch_intent",
+      "pass": true
+    },
+    {
+      "name": "input frozen uksearch_intent",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uksearch_intent",
+      "pass": true
+    },
+    {
+      "name": "report same origin uksearch_intent",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ukai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "input frozen ukai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ukai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "report same origin ukai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ukgeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "input frozen ukgeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ukgeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "report same origin ukgeo_readiness",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ukai_mentions",
+      "pass": true
+    },
+    {
+      "name": "input frozen ukai_mentions",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ukai_mentions",
+      "pass": true
+    },
+    {
+      "name": "report same origin ukai_mentions",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ukctr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "input frozen ukctr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ukctr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "report same origin ukctr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent ukaction_plan",
+      "pass": true
+    },
+    {
+      "name": "input frozen ukaction_plan",
+      "pass": true
+    },
+    {
+      "name": "atomic completion ukaction_plan",
+      "pass": true
+    },
+    {
+      "name": "report same origin ukaction_plan",
+      "pass": true
+    },
+    {
+      "name": "accessible label ukservice",
+      "pass": true
+    },
+    {
+      "name": "accessible label ukfacts",
+      "pass": true
+    },
+    {
+      "name": "accessible label ukid",
+      "pass": true
+    },
+    {
+      "name": "accessible label ukconsent",
+      "pass": true
+    },
+    {
+      "name": "responsive uk390",
+      "pass": true
+    },
+    {
+      "name": "responsive uk1280",
+      "pass": true
+    },
+    {
+      "name": "confirm initially disabled ua",
+      "pass": true
+    },
+    {
+      "name": "validation announced and focused ua",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uacontent",
+      "pass": true
+    },
+    {
+      "name": "input frozen uacontent",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uacontent",
+      "pass": true
+    },
+    {
+      "name": "report same origin uacontent",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uakeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "input frozen uakeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uakeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "report same origin uakeyword_recommendations",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uacontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "input frozen uacontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uacontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "report same origin uacontent_gaps",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uasearch_intent",
+      "pass": true
+    },
+    {
+      "name": "input frozen uasearch_intent",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uasearch_intent",
+      "pass": true
+    },
+    {
+      "name": "report same origin uasearch_intent",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uaai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "input frozen uaai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uaai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "report same origin uaai_page_analysis",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uageo_readiness",
+      "pass": true
+    },
+    {
+      "name": "input frozen uageo_readiness",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uageo_readiness",
+      "pass": true
+    },
+    {
+      "name": "report same origin uageo_readiness",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uaai_mentions",
+      "pass": true
+    },
+    {
+      "name": "input frozen uaai_mentions",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uaai_mentions",
+      "pass": true
+    },
+    {
+      "name": "report same origin uaai_mentions",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uactr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "input frozen uactr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uactr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "report same origin uactr_opportunities",
+      "pass": true
+    },
+    {
+      "name": "price precedes consent uaaction_plan",
+      "pass": true
+    },
+    {
+      "name": "input frozen uaaction_plan",
+      "pass": true
+    },
+    {
+      "name": "atomic completion uaaction_plan",
+      "pass": true
+    },
+    {
+      "name": "report same origin uaaction_plan",
+      "pass": true
+    },
+    {
+      "name": "accessible label uaservice",
+      "pass": true
+    },
+    {
+      "name": "accessible label uafacts",
+      "pass": true
+    },
+    {
+      "name": "accessible label uaid",
+      "pass": true
+    },
+    {
+      "name": "accessible label uaconsent",
+      "pass": true
+    },
+    {
+      "name": "responsive ua390",
+      "pass": true
+    },
+    {
+      "name": "responsive ua1280",
+      "pass": true
+    },
+    {
+      "name": "CSRF denied",
+      "pass": true
+    },
+    {
+      "name": "client price rejected",
+      "pass": true
+    },
+    {
+      "name": "no browser JS errors",
+      "pass": true
+    }
+  ],
+  "real_provider_calls": 0,
+  "scope": "36 synthetic UI-to-HTTP-to-DB-to-injected-worker executions;not live model quality or manual accessibility"
+}

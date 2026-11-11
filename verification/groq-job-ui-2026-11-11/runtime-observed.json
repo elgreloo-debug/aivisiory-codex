@@ -1,0 +1,5 @@
+{
+  "exit_code": 2,
+  "output": "{\"status\":\"GROQ_SECRET_NOT_CONFIGURED\",\"authenticated\":false,\"production_enabled\":false}\n",
+  "error": ""
+}

@@ -4,7 +4,7 @@ namespace AIVisiory\AI;
 use AIVisiory\Integration\ExternalIntegrationPolicy;
 require_once __DIR__.'/GroqIntegrationContract.php';
 require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
-/** Network adapter, deliberately not wired to customer workflows until DB settlement is ready. */
+/** Guarded HTTPS transport; live customer dispatch remains disabled by integration policy. */
 final class GroqTransport {
  public static function request(array $template,string $apiKey, bool $financiallyAuthorized=false):array {
   GroqIntegrationContract::inspectRequest($template);
