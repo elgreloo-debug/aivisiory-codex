@@ -64,6 +64,7 @@ jobs:
           php -r 'if(!extension_loaded("mbstring"))exit(1);'
           php tests/groq_evidence_hardening_20261110.php
           php tests/groq_quality_probe_20261110.php
+          php tests/groq_mentions_regression_20261111.php
           python3 tests/groq_quality_chain_20261110.py
           python3 -m unittest tests/test_groq_actions_smoke_20261110.py tests/test_groq_quality_suite_20261110.py
       - name: Bounded synthetic service benchmark
