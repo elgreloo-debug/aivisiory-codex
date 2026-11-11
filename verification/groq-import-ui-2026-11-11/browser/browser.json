@@ -1,0 +1,13 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "save disabled before snapshot search_intent en",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "profile": "Groq import form and authenticated HTTP",
+  "scope": "Two Groq modes imported through real form/HTTP;synthetic envelopes;MySQL/ACL/CSRF/replay/errors/labels/focus/mobile/PDF EN/RU/UK/UA;no external calls or manual accessibility acceptance."
+}

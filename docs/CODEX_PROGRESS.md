@@ -1,7 +1,12 @@
 # Краткий журнал Codex — 11 ноября 2026
 
-## Последний этап: исправление промпта ai_mentions и адресная live-приёмка
+## Последний этап: клиентская форма импорта Groq
 
+В Analysis Workspace добавлена отдельная форма для `search_intent` и `ai_page_analysis`: подготовка снимка исходных facts, импорт полного chat-completion envelope и сохранение через существующий Store. HTTP использует действующие identity/CSRF/ACL; проверяет поля запроса, модель/refs/лимиты и привязку facts. EN/RU/UK/UA, loading/error/offline, подписи и focus ошибок. Ключ повторного запроса сохраняется после потери соединения; проверена потеря ответа после фактической записи, повтор вернул тот же отчёт.
+
+**125 Chromium/HTTP/MySQL/PDF checks PASS**, четыре связанные PHP/MySQL suites PASS (100+96+1176+201 assertions), 17 непустых ключей переводов в четырёх языковых маршрутах; PHP/JS syntax PASS. [Receipt](../verification/groq-import-ui-2026-11-11/receipt.json). Начальные ошибки теста (CSP eval в ожидании и неверное предположение, что второй доступный проект закрыт) сохранены, тест исправлен без ослабления CSP/ACL. Новых Groq calls:0. Полные screen-reader/PDF-UA/Safari не заявляются. Источник остаётся unverified; сеть провайдера и списания не включены.
+
+## Предыдущая live-проверка
 
 Уточнён `ai_mentions`: отсутствие evidence отличается от явно переданного отсутствия цитат; для finding нужны оба поля и обе ссылки. Новый [run 42981117108](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42981117108) на `afad937`: **9/9 PASS**, 5431 reported tokens, без retries. 21 новый regression assertion подтверждает сохранение строгого oracle и отклонение прежних шести FAIL; 625 связанных assertions и 87 Python→PHP chain checks PASS. Другие восемь промптов не менялись и повторно live не запускались. [Текущая матрица](../verification/groq-mentions-r2-2026-11-11/matrix-current.json): **81/81 PASS** по последней применимой версии каждого случая (72 r1 + 9 r2), не единый запуск 81 на r2. [Receipt](../verification/groq-mentions-r2-2026-11-11/receipt.json). Общие рекомендации и текст UK ещё требуют смысловой приёмки; production и списания выключены.
 
