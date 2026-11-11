@@ -1,0 +1,57 @@
+{
+  "syntax": [
+    {
+      "file": "public/api/local_reports.php",
+      "returncode": 0
+    },
+    {
+      "file": "src/AI/GroqImportRequest.php",
+      "returncode": 0
+    },
+    {
+      "file": "src/Finance/CanonicalJson.php",
+      "returncode": 0
+    },
+    {
+      "file": "src/Finance/WalletReservationRepository.php",
+      "returncode": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Store.php",
+      "returncode": 0
+    },
+    {
+      "file": "scripts/groq_worker.php",
+      "returncode": 0
+    },
+    {
+      "file": "src/AI/GroqJobRequest.php",
+      "returncode": 0
+    },
+    {
+      "file": "src/AI/GroqJobRuntime.php",
+      "returncode": 0
+    },
+    {
+      "file": "src/AI/GroqJobService.php",
+      "returncode": 0
+    },
+    {
+      "file": "src/AI/GroqQuoteConsent.php",
+      "returncode": 0
+    },
+    {
+      "file": "tests/groq_quote_consent_20261111.php",
+      "returncode": 0
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "returncode": 0
+    }
+  ],
+  "disabled_worker": {
+    "exit_code": 0,
+    "output": "{\"state\":\"DISABLED\",\"production_enabled\":false}\n",
+    "error": ""
+  }
+}

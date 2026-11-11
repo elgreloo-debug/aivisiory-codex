@@ -1,0 +1,30 @@
+[
+  {
+    "file": "src/AI/GroqJobService.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/DataLifecycle/Policy.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/DataLifecycle/ProjectErasure.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/DataLifecycle/AccountErasure.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/DataLifecycle/View.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/data_lifecycle_ui.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/groq_job_request_20261111.php",
+    "exit_code": 0
+  }
+]

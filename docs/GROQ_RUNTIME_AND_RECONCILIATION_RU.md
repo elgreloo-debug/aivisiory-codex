@@ -1,6 +1,6 @@
 # Groq: runtime, тестовый исполнитель и сверка
 
-11 ноября 2026. Production-вызовы и клиентские списания выключены. Автоматический исполнитель ниже предназначен только для disposable MySQL и внедрённого тестового транспорта; это не включённая клиентская интеграция.
+11 ноября 2026. Production-вызовы и клиентские списания выключены. Старый SandboxExecution предназначен для disposable MySQL. Новый постоянный исполнитель реализован под выключенными production-флагами; реальный runtime ещё не принят.
 
 ## Runtime-секрет
 
@@ -48,3 +48,24 @@ php scripts/groq_reconcile_invoice.php /private/receipts.json /private/invoice.j
 Все9 адаптеров сохраняют импорт как unverified и отделяют его от native-расчётов. Проверены 517 Chromium/HTTP/PDF сценариев, 436 unit/432 MySQL assertions для адаптеров, 81 проверка границ, 27 runtime/invoice assertions, 41 sandbox assertion, 7 CLI assertions и10 race checks. Envelope, ключи и строки счёта в этих новых тестах синтетические. Production и полная смысловая приёмка этим не сертифицируются.
 
 [Receipt этапа](../verification/groq-client-completion-2026-11-11/receipt.json).
+
+
+## Постоянная очередь под выключенными флагами
+
+`GroqJobService` использует миграции055 и056. При развёртывании сначала штатно проверить/применить миграции, затем обновить приложение. Синтетические проверки допустимы только одновременно с `AIVISIORY_ENV=test`, `AIVISIORY_DISPOSABLE_DB=YES`, `AIVISIORY_GROQ_TEST_MODE=YES` и фактической MySQL БД `aivisiory_integration_test`. Нельзя включать TEST_MODE в production. Внедрённый транспорт требует явного callback/fixture; тестовый режим не делает настоящие запросы.
+
+Сервер читает `AIVISIORY_GROQ_CLIENT_PRICES_FILE` и `AIVISIORY_GROQ_PROVIDER_PRICES_FILE` (по умолчанию `.local/groq/client-prices.json` и `.local/groq/provider-prices.json`). Не принимать эти пути или цены от клиента. Файлы вне public, без symlink и без group/world-write, до64KiB. Клиентский формат — существующий FixedJobQuoteRegistry: `services.<service> = {verified:true,billing_model:"FIXED_PRICE",currency:"USD",client_price_cents:<integer>}`. Не устанавливать verified=true для неутверждённого тарифа. Provider pricing — строгий формат GroqUsageCost, актуальность до24ч; публичная оценка не подтверждает invoice. Consent использует отдельный HMAC-ключ, производный от приватного `AIVISIORY_RATE_SECRET` (минимум32символа).
+
+API: POST существующего `/aivisiory/api/local-reports` с действующей сессией, CSRF, project_id, report_kind=service. Операции: `groq_action=job_quote` (+service,facts,request_key,lang), `job_confirm` (+job_id,confirmation_token), `job_status`/`job_cancel` (+job_id). Quote показывает цену и срок15минут; confirm допустим только после явного согласия пользователя с этим снимком. Цена и тестовые флаги из запроса отклоняются. Статус не возвращает token, input или provider envelope. Клиентская форма этих новых операций пока не подключена; старый интерфейс импорта не делает платных вызовов.
+
+```sh
+php scripts/groq_worker.php --once
+php scripts/groq_worker.php --recover
+php scripts/groq_worker.php --loop
+```
+
+При выключенных флагах CLI возвращает DISABLED до подключения к БД. Реальный путь требует одновременно `AIVISIORY_GROQ_PRODUCTION_DISPATCH=ENABLED`, `AIVISIORY_GROQ_CUSTOMER_BILLING=ENABLED` и отдельного разрешения Groq в центральной ExternalIntegrationPolicy. Последняя сейчас запрещает Groq: изменение env само по себе запуск не разрешает. Не менять эти защиты ради теста. Штатный scheduler/production supervisor не подключён.
+
+В disposable-тесте можно передать `--fixture-response=/absolute/private/reply.json`: это полный синтетический envelope с уникальным provider ID; реального HTTP нет. Не использовать один ID для разных работ. Восстановление каждые5с в loop: незапущенное истёкшее задание отменяется, RUNNING старше300с переводится в REVIEW_REQUIRED. Предел восстановления50заданий за проход, максимум8активных/неразрешённых работ пользователя. REVIEW_REQUIRED удерживает резерв до отдельной доказательной процедуры; общего wallet reconcile для Groq недостаточно и он заблокирован.
+
+Для нового пути отчёт + wallet/ledger + итог job действительно коммитятся вместе. Отметка INJECTED_TEST сохраняется в синтетических отчётах; invoice_verified=false. SUCCEEDED означает завершение выполнения и структурной проверки, не полную смысловую приёмку или подтверждённую истинность входов. [Текущий scope и остаток](GROQ_CLOSURE_RU.md).

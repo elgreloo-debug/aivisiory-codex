@@ -1,0 +1,59 @@
+{
+  "version": "data-lifecycle-groq-20261111",
+  "scope": "Explicit confirmed manual removal; no automatic retention period is implied",
+  "project_delete_order": [
+    "groq_execution_jobs",
+    "service_alerts",
+    "service_monitor_rules",
+    "large_datasets",
+    "service_import_sessions",
+    "recommendation_events",
+    "recommendations",
+    "seo_action_progress",
+    "google_resource_bindings",
+    "google_connections",
+    "network_analysis_runs",
+    "local_page_reports",
+    "page_set_reports",
+    "project_comparison_reports",
+    "seo_page_text_snapshots",
+    "seo_page_link_snapshots",
+    "impact_daily_metrics",
+    "seo_jobs",
+    "seo_page_checks",
+    "growth_actions",
+    "offline_analysis_job_results",
+    "offline_analysis_job_large_inputs",
+    "offline_analysis_job_inputs",
+    "offline_analysis_jobs",
+    "service_runs",
+    "project_memberships",
+    "project_urls"
+  ],
+  "project_id_only": [
+    "offline_analysis_job_results",
+    "offline_analysis_job_large_inputs",
+    "offline_analysis_job_inputs",
+    "offline_analysis_jobs"
+  ],
+  "protected_project_tables": [
+    "offline_job_billing_links",
+    "project_lifecycle_events"
+  ],
+  "derived_children": [
+    "service_import_chunks",
+    "service_import_row_keys",
+    "user_notifications(report_ready for local_page_reports)",
+    "large_dataset_rows",
+    "large_dataset_chunks"
+  ],
+  "retained_categories": [
+    "PROJECT_LIFECYCLE_AUDIT",
+    "DATA_DELETION_AUDIT",
+    "RELEASED_LEGAL_HOLD_METADATA",
+    "ANONYMOUS_SECURITY_RATE_LIMITS"
+  ],
+  "financial_links": "BLOCK_PURGE_UNTIL_SEPARATE_FINANCIAL_RETENTION_PROCEDURE",
+  "legal_hold": "BLOCK_MANUAL_AND_AUTOMATIC_ERASURE",
+  "account_closure": "Anonymize login/profile, erase local auth artifacts, revoke memberships. Shared workspace/support/financial/audit records retained and disclosed. Owned projects/last shared owner/active jobs/open batch or large imports/active monitoring/wallet balance block closure."
+}

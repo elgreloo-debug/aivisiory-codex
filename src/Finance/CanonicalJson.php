@@ -15,6 +15,10 @@ final class CanonicalJson {
    throw new \DomainException('INVALID_QUOTE_JSON',0,$e);
   }
  }
+ public static function digest(array $value):string {
+  $object=json_decode(json_encode($value,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE),false,64,JSON_THROW_ON_ERROR);
+  return hash('sha256',json_encode(self::normalize($object),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE));
+ }
  private static function normalize(mixed $value):mixed {
   if($value instanceof \stdClass) {
    $properties=get_object_vars($value);ksort($properties,SORT_STRING);$normalized=new \stdClass();

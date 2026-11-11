@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_quote_consent_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-job-core-2026-11-11/target-logs/0-groq_quote_consent_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":12,\"scope\":\"HMAC identity,full quote\\/facts\\/request binding,expiry,MySQL-style object key reordering\"}\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "FAIL",
+      "log": "verification/groq-job-core-2026-11-11/target-logs/1-groq_job_core_20261111.log",
+      "exit_code": 255,
+      "output": "PHP Warning:  Undefined variable $id in /var/www/html/src/AI/GroqJobService.php on line 65\nPHP Fatal error:  Uncaught InvalidArgumentException: INVALID_RESERVATION_REQUEST in /var/www/html/src/Finance/WalletReservationRepository.php:29\nStack trace:\n#0 /var/www/html/src/Finance/WalletReservationRepository.php(27): AIVisiory\\Finance\\WalletReservationRepository::reserveInternal()\n#1 /var/www/html/src/AI/GroqJobService.php(65): AIVisiory\\Finance\\WalletReservationRepository::reserveWithinTransaction()\n#2 /var/www/html/src/AI/GroqJobService.php(20): AIVisiory\\AI\\GroqJobService->AIVisiory\\AI\\{closure}()\n#3 /var/www/html/src/AI/GroqJobService.php(62): AIVisiory\\AI\\GroqJobService->transaction()\n#4 /var/www/html/tests/integration/groq_job_core_20261111.php(14): AIVisiory\\AI\\GroqJobService->confirm()\n#5 {main}\n  thrown in /var/www/html/src/Finance/WalletReservationRepository.php on line 29\n",
+      "seconds": 0.195
+    }
+  ],
+  "assertions_enabled": true
+}
