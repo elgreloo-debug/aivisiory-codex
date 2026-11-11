@@ -1,0 +1,45 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "counts": {
+    "PASS": 75,
+    "FAIL": 6
+  },
+  "services": {
+    "action_plan": {
+      "PASS": 9
+    },
+    "ai_mentions": {
+      "FAIL": 6,
+      "PASS": 3
+    },
+    "ai_page_analysis": {
+      "PASS": 9
+    },
+    "content": {
+      "PASS": 9
+    },
+    "content_gaps": {
+      "PASS": 9
+    },
+    "ctr_opportunities": {
+      "PASS": 9
+    },
+    "geo_readiness": {
+      "PASS": 9
+    },
+    "keyword_recommendations": {
+      "PASS": 9
+    },
+    "search_intent": {
+      "PASS": 9
+    }
+  },
+  "calls": 81,
+  "retries": 0,
+  "known_tokens": 42429,
+  "usage_known_cases": 81,
+  "fully_accepted_services": 0,
+  "fully_accepted_factors": 0,
+  "production_enabled": false,
+  "scope": "Synthetic fixtures; automated contract, independent task oracles and evidence coverage. No general semantic or provider/customer acceptance."
+}

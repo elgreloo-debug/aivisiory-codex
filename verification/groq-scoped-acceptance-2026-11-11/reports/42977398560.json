@@ -1,0 +1,205 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "PASS",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 150,
+        "total_tokens": 616
+      },
+      "findings": [
+        {
+          "finding": "KEYWORD_EVIDENCE_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the keyword data for the topic \"Replacement bicycle brake pads\" to obtain a reliable search volume metric.",
+          "verification_method": "Cross‑check the keyword with authoritative search‑volume tools or databases to confirm availability of data."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 734
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 67,
+        "total_tokens": 532
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 554
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 385,
+        "completion_tokens": 29,
+        "total_tokens": 414
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 275
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 468,
+        "completion_tokens": 196,
+        "total_tokens": 664
+      },
+      "findings": [
+        {
+          "finding": "KEYWORD_EVIDENCE_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте наличие и точность данных о поисковом объёме для темы \"Replacement bicycle brake pads\" в надёжных инструментах keyword research.",
+          "verification_method": "Сравнить данные из нескольких проверенных сервисов (например, Яндекс.Вордстат, Google Keyword Planner) и подтвердить, что объём поиска действительно отсутствует или недоступен."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 1001
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "ru",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 70,
+        "total_tokens": 537
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 467
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 387,
+        "completion_tokens": 29,
+        "total_tokens": 416
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 527
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 177,
+        "total_tokens": 646
+      },
+      "findings": [
+        {
+          "finding": "KEYWORD_EVIDENCE_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте наявність даних про обсяг пошуку для теми \"Replacement bicycle brake pads\" у доступних інструментах аналізу ключових слів.",
+          "verification_method": "Перевірка даних у відкритих джерелах"
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 793
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "uk",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 468,
+        "completion_tokens": 70,
+        "total_tokens": 538
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 364
+    },
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 388,
+        "completion_tokens": 29,
+        "total_tokens": 417
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 281
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

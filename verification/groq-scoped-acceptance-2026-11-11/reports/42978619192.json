@@ -1,0 +1,205 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "PASS",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 133,
+        "total_tokens": 595
+      },
+      "findings": [
+        {
+          "finding": "HIGH_PRIORITY_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the finding with code MISSING_TITLE due to its high severity.",
+          "verification_method": "Cross‑check the reported severity and code against the original source data."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 756
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 56,
+        "total_tokens": 518
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 445
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 384,
+        "completion_tokens": 29,
+        "total_tokens": 413
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 390
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 464,
+        "completion_tokens": 148,
+        "total_tokens": 612
+      },
+      "findings": [
+        {
+          "finding": "HIGH_PRIORITY_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте отсутствие заголовка (MISSING_TITLE) и устраните проблему.",
+          "verification_method": "Проверка наличия корректного заголовка в системе."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 1653
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "ru",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 464,
+        "completion_tokens": 29,
+        "total_tokens": 493
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 352
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 386,
+        "completion_tokens": 29,
+        "total_tokens": 415
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 542
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 207,
+        "total_tokens": 672
+      },
+      "findings": [
+        {
+          "finding": "HIGH_PRIORITY_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте зазначений finding_code та його серйозність у системі.",
+          "verification_method": "Перевірка журналів та метаданих для підтвердження значення severity."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 1248
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "uk",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 29,
+        "total_tokens": 494
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 336
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 387,
+        "completion_tokens": 28,
+        "total_tokens": 415
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 531
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

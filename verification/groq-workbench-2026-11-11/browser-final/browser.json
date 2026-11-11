@@ -1,0 +1,297 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "saved report HTTP200 search_intent en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized draft and verification search_intent en",
+      "status": "PASS"
+    },
+    {
+      "name": "API HTTP200 search_intent en",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified model and usage search_intent en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 search_intent en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF draft verification model search_intent en",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project denied search_intent en",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive search_intent en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive search_intent en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 search_intent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized draft and verification search_intent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API HTTP200 search_intent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified model and usage search_intent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 search_intent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF draft verification model search_intent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project denied search_intent ru",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive search_intent ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive search_intent ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 search_intent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized draft and verification search_intent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API HTTP200 search_intent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified model and usage search_intent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 search_intent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF draft verification model search_intent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project denied search_intent uk",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive search_intent uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive search_intent uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 search_intent ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized draft and verification search_intent ua",
+      "status": "PASS"
+    },
+    {
+      "name": "API HTTP200 search_intent ua",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified model and usage search_intent ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 search_intent ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF draft verification model search_intent ua",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project denied search_intent ua",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive search_intent ua 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive search_intent ua 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ai_page_analysis en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized draft and verification ai_page_analysis en",
+      "status": "PASS"
+    },
+    {
+      "name": "API HTTP200 ai_page_analysis en",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified model and usage ai_page_analysis en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ai_page_analysis en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF draft verification model ai_page_analysis en",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project denied ai_page_analysis en",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ai_page_analysis en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ai_page_analysis en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ai_page_analysis ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized draft and verification ai_page_analysis ru",
+      "status": "PASS"
+    },
+    {
+      "name": "API HTTP200 ai_page_analysis ru",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified model and usage ai_page_analysis ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ai_page_analysis ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF draft verification model ai_page_analysis ru",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project denied ai_page_analysis ru",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ai_page_analysis ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ai_page_analysis ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ai_page_analysis uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized draft and verification ai_page_analysis uk",
+      "status": "PASS"
+    },
+    {
+      "name": "API HTTP200 ai_page_analysis uk",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified model and usage ai_page_analysis uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ai_page_analysis uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF draft verification model ai_page_analysis uk",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project denied ai_page_analysis uk",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ai_page_analysis uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ai_page_analysis uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report HTTP200 ai_page_analysis ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized draft and verification ai_page_analysis ua",
+      "status": "PASS"
+    },
+    {
+      "name": "API HTTP200 ai_page_analysis ua",
+      "status": "PASS"
+    },
+    {
+      "name": "unverified model and usage ai_page_analysis ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ai_page_analysis ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF draft verification model ai_page_analysis ua",
+      "status": "PASS"
+    },
+    {
+      "name": "foreign project denied ai_page_analysis ua",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ai_page_analysis ua 390",
+      "status": "PASS"
+    },
+    {
+      "name": "responsive ai_page_analysis ua 1280",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "profile": "Groq imported synthetic envelopes",
+  "scope": "Two imported Groq modes, synthetic envelopes; real MySQL/HTTP/SSR/PDF text, model, reported usage, isolation, responsive Chromium EN/RU/UK/UA; no external calls or manual accessibility/PDF-UA."
+}

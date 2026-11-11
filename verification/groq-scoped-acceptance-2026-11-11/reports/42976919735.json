@@ -1,0 +1,80 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "PASS",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 3,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 3,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "search_intent",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 425,
+        "completion_tokens": 134,
+        "total_tokens": 559
+      },
+      "findings": [
+        {
+          "finding": "TRANSACTIONAL_QUERY_REVIEW",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the query for transactional intent as it contains explicit purchase wording (buy).",
+          "verification_method": "Manual review of the query text to confirm purchase intent."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 423
+    },
+    {
+      "status": "PASS",
+      "service": "search_intent",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 427,
+        "completion_tokens": 54,
+        "total_tokens": 481
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 344
+    },
+    {
+      "status": "PASS",
+      "service": "search_intent",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 384,
+        "completion_tokens": 27,
+        "total_tokens": 411
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 322
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

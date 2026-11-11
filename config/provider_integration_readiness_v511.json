@@ -1,5 +1,5 @@
 {
-  "version": "provider-readiness-20261111-groq-audit",
+  "version": "provider-readiness-20261111-groq-scoped-live",
   "external_calls": "PRODUCT_DISABLED_MANUAL_GROQ_TESTS_EXPLICIT_ONLY",
   "providers": {
     "groq": {
@@ -15,8 +15,24 @@
         "UNSTABLE": 1,
         "NOT_RUN": 0
       },
-      "scoped_suite": "OFFLINE81_PASS_LIVE_NOT_RUN",
-      "audit": "docs/GROQ_AUDIT_2026_11_11_RU.md"
+      "scoped_suite": "LIVE81_EXECUTED_75_PASS_6_FAIL",
+      "audit": "docs/GROQ_AUDIT_2026_11_11_RU.md",
+      "scoped_counts": {
+        "PASS": 75,
+        "FAIL": 6,
+        "NOT_RUN": 0
+      },
+      "scoped_evidence": "verification/groq-scoped-acceptance-2026-11-11/summary.json",
+      "import_adapter": {
+        "services": [
+          "search_intent",
+          "ai_page_analysis"
+        ],
+        "source": "USER_IMPORTED_UNVERIFIED",
+        "live_dispatch": false,
+        "customer_billing": false,
+        "evidence": "verification/groq-workbench-2026-11-11/receipt.json"
+      }
     },
     "claude": {
       "mode": "MOCK_OR_DISABLED",

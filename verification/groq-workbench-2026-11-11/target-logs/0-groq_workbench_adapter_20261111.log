@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: model preserved in recommendation evidence in /var/www/html/tests/groq_workbench_adapter_20261111.php:5
+Stack trace:
+#0 /var/www/html/tests/groq_workbench_adapter_20261111.php(8): wa()
+#1 {main}
+  thrown in /var/www/html/tests/groq_workbench_adapter_20261111.php on line 5

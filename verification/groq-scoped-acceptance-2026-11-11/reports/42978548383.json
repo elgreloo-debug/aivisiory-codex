@@ -1,0 +1,208 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "PASS",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 201,
+        "total_tokens": 714
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_LOW_CTR_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1",
+            "fact_2"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the campaign as it shows a low click‑through rate (1 click / 200 impressions = 0.5%) despite sufficient impressions and a favorable position.",
+          "verification_method": "Recalculate the CTR using the supplied clicks and impressions values and confirm the position is within the 1‑10 range."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 831
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 75,
+        "total_tokens": 588
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 448
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 399,
+        "completion_tokens": 29,
+        "total_tokens": 428
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 376
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 189,
+        "total_tokens": 704
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_LOW_CTR_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1",
+            "fact_2"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте причины низкого CTR и оптимизируйте рекламные материалы для повышения эффективности.",
+          "verification_method": "Проверьте данные в системе аналитики, сравнив показатели кликов, показов и позиции с историческими данными."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 730
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 78,
+        "total_tokens": 593
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 496
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 401,
+        "completion_tokens": 29,
+        "total_tokens": 430
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 368
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 516,
+        "completion_tokens": 199,
+        "total_tokens": 715
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_LOW_CTR_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1",
+            "fact_2"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте дані про кліки, покази та позицію у вашій аналітичній системі, щоб підтвердити низький CTR та розглянути можливі оптимізації.",
+          "verification_method": "Перевірка даних у системі аналітики"
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 709
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 516,
+        "completion_tokens": 82,
+        "total_tokens": 598
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 334
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 402,
+        "completion_tokens": 29,
+        "total_tokens": 431
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 330
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}
