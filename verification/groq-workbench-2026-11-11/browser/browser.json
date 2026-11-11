@@ -1,0 +1,8 @@
+{
+  "completed": false,
+  "checks": [],
+  "details": {},
+  "cleanup_errors": [],
+  "profile": "Groq imported synthetic envelopes",
+  "scope": "Two imported Groq modes, synthetic envelopes; real MySQL/HTTP/SSR/PDF text, model, reported usage, isolation, responsive Chromium EN/RU/UK/UA; no external calls or manual accessibility/PDF-UA."
+}

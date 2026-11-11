@@ -1,0 +1,202 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "PASS",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 410,
+        "completion_tokens": 103,
+        "total_tokens": 513
+      },
+      "findings": [
+        {
+          "finding": "MISSING_TITLE",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the page title field to ensure it is populated with appropriate content.",
+          "verification_method": "Check the page_title value in the source data for non‑empty content."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 560
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 30,
+        "total_tokens": 445
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 688
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 82,
+        "total_tokens": 453
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 536
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 412,
+        "completion_tokens": 121,
+        "total_tokens": 533
+      },
+      "findings": [
+        {
+          "finding": "MISSING_TITLE",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте наличие заголовка страницы в предоставленных данных.",
+          "verification_method": "Проверка поля page_title в исходных данных"
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 596
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "ru",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 417,
+        "completion_tokens": 45,
+        "total_tokens": 462
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 516
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 373,
+        "completion_tokens": 45,
+        "total_tokens": 418
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 516
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 413,
+        "completion_tokens": 121,
+        "total_tokens": 534
+      },
+      "findings": [
+        {
+          "finding": "MISSING_TITLE",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте, чи заповнено поле page_title у наданих даних.",
+          "verification_method": "Перевірка значення поля page_title у вихідному JSON‑вхідному файлі."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 658
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "uk",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 418,
+        "completion_tokens": 30,
+        "total_tokens": 448
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 330
+    },
+    {
+      "status": "PASS",
+      "service": "content",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 42,
+        "total_tokens": 416
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 417
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

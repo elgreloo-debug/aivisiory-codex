@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_evidence_hardening_20261110.php",
+      "status": "PASS",
+      "log": "verification/groq-workbench-2026-11-11/related-logs/0-groq_evidence_hardening_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":235,\"scope\":\"Nine AI routes x three locales; schema\\/refs\\/empty evidence, raw-key redaction, UTC timestamps, finite values and text hygiene; offline only\"}\n",
+      "seconds": 0.037
+    },
+    {
+      "file": "tests/groq_budget_audit_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-workbench-2026-11-11/related-logs/1-groq_budget_audit_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Quoted vs requested token caps, safe provider parameters, reservation binding;no real prices or network\"}\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/groq_contract_v134.php",
+      "status": "PASS",
+      "log": "verification/groq-workbench-2026-11-11/related-logs/2-groq_contract_v134.log",
+      "exit_code": 0,
+      "output": "Groq contract v134 passed\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/groq_execution_gate_v136.php",
+      "status": "PASS",
+      "log": "verification/groq-workbench-2026-11-11/related-logs/3-groq_execution_gate_v136.log",
+      "exit_code": 0,
+      "output": "Groq execution gate v136 passed\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/ai_provider_request_v104.php",
+      "status": "PASS",
+      "log": "verification/groq-workbench-2026-11-11/related-logs/4-ai_provider_request_v104.log",
+      "exit_code": 0,
+      "output": "AI provider request templates v104 OK\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/groq_service_integration_v141.php",
+      "status": "PASS",
+      "log": "verification/groq-workbench-2026-11-11/related-logs/5-groq_service_integration_v141.log",
+      "exit_code": 0,
+      "output": "Groq service integration: 9/9 offline pipelines pass; live execution disabled\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/groq_safe_execution_v142.php",
+      "status": "PASS",
+      "log": "verification/groq-workbench-2026-11-11/related-logs/6-groq_safe_execution_v142.log",
+      "exit_code": 0,
+      "output": "PASS: Groq remains fail-closed; no live provider or customer charge authorized\n",
+      "seconds": 0.016
+    }
+  ],
+  "assertions_enabled": true
+}

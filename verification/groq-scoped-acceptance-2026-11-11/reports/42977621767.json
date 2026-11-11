@@ -1,0 +1,205 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "PASS",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 468,
+        "completion_tokens": 146,
+        "total_tokens": 614
+      },
+      "findings": [
+        {
+          "finding": "ENTITY_CLARITY_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the entry because a brand name is provided (Atlas Cycles) while the visible entity name is empty, indicating a potential clarity issue.",
+          "verification_method": "Manual verification of the original data source to confirm the intended visible entity name."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 673
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 69,
+        "total_tokens": 539
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 366
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 388,
+        "completion_tokens": 30,
+        "total_tokens": 418
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 319
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 166,
+        "total_tokens": 636
+      },
+      "findings": [
+        {
+          "finding": "ENTITY_CLARITY_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте, что отображаемое название сущности (visible_entity_name) заполнено и соответствует бренду Atlas Cycles, чтобы избежать неясности для пользователей.",
+          "verification_method": "Сравнить значение поля visible_entity_name с ожидаемым названием бренда в базе данных или в официальных источниках."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 592
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "ru",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 472,
+        "completion_tokens": 74,
+        "total_tokens": 546
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 1365
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 390,
+        "completion_tokens": 30,
+        "total_tokens": 420
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 245
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 169,
+        "total_tokens": 640
+      },
+      "findings": [
+        {
+          "finding": "ENTITY_CLARITY_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте, чи слід вказати назву сутності у полі visible_entity_name, оскільки бренд Atlas Cycles надано, а назва сутності порожня.",
+          "verification_method": "Переглянути вихідні дані користувача та уточнити відсутню назву сутності."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 630
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "uk",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 473,
+        "completion_tokens": 69,
+        "total_tokens": 542
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 966
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 391,
+        "completion_tokens": 30,
+        "total_tokens": 421
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 297
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

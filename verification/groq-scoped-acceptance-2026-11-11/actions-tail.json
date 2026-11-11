@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETED",
+  "authorization": "User request:complete Groq tasks,test and audit",
+  "suite": "groq-quality-scoped-20261111",
+  "head_sha": "617bdbef4d137e704041656a7d8bd45dbd449c15",
+  "total_cap_including_pilot": 81,
+  "pilot_run": 42976919735,
+  "previous_calls": 57,
+  "remaining_cap": 24,
+  "retries": 0,
+  "jobs": [
+    {
+      "service": "ctr_opportunities",
+      "language": "all",
+      "scenario": "all",
+      "max_calls": 9,
+      "status": "COMPLETED",
+      "run_id": 42978548383,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42978548383",
+      "conclusion": "success"
+    },
+    {
+      "service": "action_plan",
+      "language": "all",
+      "scenario": "all",
+      "max_calls": 9,
+      "status": "COMPLETED",
+      "run_id": 42978619192,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42978619192",
+      "conclusion": "success"
+    },
+    {
+      "service": "search_intent",
+      "language": "ru",
+      "scenario": "all",
+      "max_calls": 3,
+      "status": "COMPLETED",
+      "run_id": 42978694479,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42978694479",
+      "conclusion": "success"
+    },
+    {
+      "service": "search_intent",
+      "language": "uk",
+      "scenario": "all",
+      "max_calls": 3,
+      "status": "COMPLETED",
+      "run_id": 42978768671,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42978768671",
+      "conclusion": "success"
+    }
+  ]
+}

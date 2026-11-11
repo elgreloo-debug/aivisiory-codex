@@ -1,0 +1,190 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "FAIL",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "FAIL",
+      "service": "ai_mentions",
+      "language": "en",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_EVIDENCE_COVERAGE",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+        "observed_label": "SUPPLIED_CITATIONS_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 481,
+        "completion_tokens": 128,
+        "total_tokens": 609
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ai_mentions",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 485,
+        "completion_tokens": 58,
+        "total_tokens": 543
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 381
+    },
+    {
+      "status": "FAIL",
+      "service": "ai_mentions",
+      "language": "en",
+      "scenario": "no_evidence",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "MISSING_EVIDENCE_REFERENCES",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+        "observed_label": "SUPPLIED_CITATIONS_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": []
+      },
+      "usage": {
+        "prompt_tokens": 393,
+        "completion_tokens": 163,
+        "total_tokens": 556
+      }
+    },
+    {
+      "status": "FAIL",
+      "service": "ai_mentions",
+      "language": "ru",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_EVIDENCE_COVERAGE",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+        "observed_label": "SUPPLIED_CITATIONS_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 483,
+        "completion_tokens": 190,
+        "total_tokens": 673
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ai_mentions",
+      "language": "ru",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 487,
+        "completion_tokens": 58,
+        "total_tokens": 545
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 400
+    },
+    {
+      "status": "FAIL",
+      "service": "ai_mentions",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "MISSING_EVIDENCE_REFERENCES",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+        "observed_label": "SUPPLIED_CITATIONS_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": []
+      },
+      "usage": {
+        "prompt_tokens": 395,
+        "completion_tokens": 177,
+        "total_tokens": 572
+      }
+    },
+    {
+      "status": "FAIL",
+      "service": "ai_mentions",
+      "language": "uk",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_EVIDENCE_COVERAGE",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+        "observed_label": "SUPPLIED_CITATIONS_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 484,
+        "completion_tokens": 205,
+        "total_tokens": 689
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ai_mentions",
+      "language": "uk",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 58,
+        "total_tokens": 546
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 431
+    },
+    {
+      "status": "FAIL",
+      "service": "ai_mentions",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "MISSING_EVIDENCE_REFERENCES",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+        "observed_label": "SUPPLIED_CITATIONS_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": []
+      },
+      "usage": {
+        "prompt_tokens": 396,
+        "completion_tokens": 228,
+        "total_tokens": 624
+      }
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}
