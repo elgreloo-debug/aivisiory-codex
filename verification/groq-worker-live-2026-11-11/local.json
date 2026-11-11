@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_actions_acceptance_guard_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/local-logs/0-groq_actions_acceptance_guard_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":6,\"scope\":\"Explicit isolated Actions acceptance guards;read-only DB;no transport call or production enablement\"}\n",
+      "seconds": 0.236
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/local-logs/1-groq_job_core_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":155,\"scope\":\"Nine durable jobs,complete-snapshot consent,atomic report+wallet+job completion,scope\\/replay\\/cancel\\/revocation\\/recovery and ledger fault;fake transport only;production disabled\"}\n",
+      "seconds": 3.084
+    },
+    {
+      "file": "tests/integration/groq_job_review_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/local-logs/2-groq_job_review_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":17,\"scope\":\"Operator waiver with active 2FA session\\/DB role,acknowledgement,evidence hash,audit failure rollback,idempotency;zero charge only;no provider refund claim\"}\n",
+      "seconds": 0.218
+    }
+  ],
+  "assertions_enabled": true
+}
