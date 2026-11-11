@@ -16,7 +16,7 @@ SERVICES = tuple(CASES)
 SUITE_VERSION = 'groq-quality-scoped-20261111'
 RULE_LABELS = {row['expected_finding'] for row in CASES.values()}
 
-QUALITY_REASONS = {'QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH',
+QUALITY_REASONS = {'CLIENT_CHAIN_REJECTED','CLIENT_CHAIN_REQUEST_ID_REQUIRED','CLIENT_CHAIN_EMPTY_EVIDENCE','QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH',
     'QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH',
     'INVALID_USAGE','INCONSISTENT_USAGE','MISSING_USAGE','GROQ_ERROR_RESPONSE','INVALID_CHOICES',
     'INVALID_GROQ_JSON','INVALID_GROQ_ENVELOPE','NOT_CHAT_COMPLETION','INVALID_FINDING',
@@ -30,6 +30,7 @@ class QualityRejected(transport.ProbeError):
         self.reason = reason if isinstance(reason,str) and reason in QUALITY_REASONS else 'UNCLASSIFIED_CONTRACT_FAILURE'
 
 def bridge(action, service, language, scenario, response=None):
+    if action=='evaluate' and scenario!='no_evidence' and os.getenv('GROQ_VALIDATE_CLIENT_CHAIN')=='YES': action='evaluate_client'
     data = {'action':action,'service':service,'language':language,'scenario':scenario}
     if response is not None: data['response'] = response
     run = subprocess.run(['php',str(ROOT/'scripts/groq_quality_bridge_20261110.php')],
@@ -75,6 +76,7 @@ def pending_cases(root=ROOT):
         report=json.loads(raw)
         if report.get('model')!='openai/gpt-oss-120b':raise ValueError('CHECKPOINT_MODEL_MISMATCH')
         if report.get('suite_version')!=SUITE_VERSION:raise ValueError('CHECKPOINT_SUITE_DRIFT')
+        if os.getenv('GROQ_VALIDATE_CLIENT_CHAIN')=='YES' and report.get('client_chain_validation') is not True:raise ValueError('CHECKPOINT_CLIENT_SCOPE_DRIFT')
         if report.get('execution_complete') is not True:raise ValueError('CHECKPOINT_INCOMPLETE_REPORT')
         for case in report['checks']:
             key=(case['service'],case['language'],case['scenario'])
@@ -93,7 +95,7 @@ def run_suite(key, selected, send=transport.send, php=bridge, language='all', sc
     plan=[(s,l,c) for s in services for l in languages for c in scenarios if only_cases is None or (s,l,c) in only_cases]
     if not plan:raise ValueError('NO_UNATTEMPTED_CASES')
     report = {'suite_version':SUITE_VERSION,'status':'RUNNING','execution_complete':False,'model':'openai/gpt-oss-120b','scope':'Synthetic task oracles and product PHP validators; manual semantic review still required',
-        'max_calls':len(plan),'previous_cases_skipped':len(services)*len(languages)*len(scenarios)-len(plan),'continue_quality_failures':continue_quality_failures,'max_output_tokens_per_call':512,'calls_attempted':0,'checks':[],
+        'client_chain_validation':os.getenv('GROQ_VALIDATE_CLIENT_CHAIN')=='YES','max_calls':len(plan),'previous_cases_skipped':len(services)*len(languages)*len(scenarios)-len(plan),'continue_quality_failures':continue_quality_failures,'max_output_tokens_per_call':512,'calls_attempted':0,'checks':[],
         'customer_data_sent':False,'customer_billing_touched':False,'production_enabled':False,'full_service_acceptance':False}
     if on_progress:on_progress(report)
     for service in services:
