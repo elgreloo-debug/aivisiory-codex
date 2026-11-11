@@ -1,5 +1,5 @@
 {
-  "version": "groq-quality-scoped-rules-20261111",
+  "version": "groq-quality-scoped-rules-20261111-mentions-r2",
   "scope": "Explicit bounded task rules and independent nonempty counterexamples;not full service specifications",
   "cases": {
     "content": {
@@ -93,7 +93,7 @@
       "negative_expected_findings": 0
     },
     "ai_mentions": {
-      "instruction": "Inspect the supplied AI response and supplied_citations. Report SUPPLIED_CITATIONS_REVIEW only when citations are explicitly none provided. A supplied citation is not absent. Do not verify reachability or infer actual AI visibility. This is not a page-description check.",
+      "instruction": "Check BOTH supplied_ai_response and supplied_citations. They must both exist in evidence. Missing evidence is not evidence of missing citations: if evidence is [], return {\"findings\":[]} immediately. Report SUPPLIED_CITATIONS_REVIEW only when the supplied response text is nonempty AND supplied_citations explicitly equals \"none provided\". Cite BOTH refs for these two fields in evidence_refs; citing only the citations field is insufficient. Any supplied citation means no finding. Do not invent a response, citations or visibility measurements. Do not check page metadata.",
       "negative_facts": [
         {
           "source": "USER_INPUT",

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "assertions": 87,
+  "command": "docker exec scheduler python3 tests/groq_quality_chain_20261110.py",
+  "scope": "Actual Python-PHP chain;fake transport;no network",
+  "evidence_kind": "Recorded command result;stdout was not captured as an independent log"
+}
