@@ -65,3 +65,16 @@ Production/customer billing выключены. Полная приёмка пр
 125 Chromium/HTTP/MySQL/PDF проверок PASS: реальное прохождение формы, фиксирование/инвалидация снимка, локализованная ошибка и focus, подписи, мобильная ширина, импорт/replay/PDF, CSRF, anonymous и отозванный доступ. Потеря ответа сымитирована ПОСЛЕ фактической записи сервером: повтор через ту же форму вернул тот же report_id. Все envelope синтетические; не заявляется сохранение raw live-ответа. Четыре связанные PHP/MySQL suites PASS:100+96+1176+201 assertions; 17 непустых ключей EN/RU/UK/UA совпадают. Новых Groq calls:0.
 
 Два начальных сбоя относились к тесту: строковый eval в Playwright ожидании блокировался CSP; второй fixture-проект действительно был доступен пользователю. Исправлены ожидание и настройка отозванного доступа, защиты приложения не ослаблялись. [Receipt](../verification/groq-import-ui-2026-11-11/receipt.json). Это ограниченная машинная проверка Chromium и текста PDF, не ручная доступность/Safari/PDF-UA.
+
+
+## Стоимость и привязка резерва
+
+Выявлена слабая проверка pricing в GroqExecutionGate: раньше достаточно было `status=VERIFIED` и любой непустой даты. Теперь нужны согласованные provider/model/USD, положительные целые ставки, допустимый официальный источник, корректная UTC-дата не старше24h и не из будущего. Это проверка серверных метаданных; доверенный источник загрузки всё равно обязателен и одним флагом не доказывается.
+
+Добавлен GroqUsageCost: без float, суммы в microUSD; округление вверх отдельно для input/output. Input/output caps ограничены, usage должен быть целочисленным и согласованным. Превышение отправляется в REVIEW_REQUIRED, не разрешает списание. Gate требует input cap, денежный cap не ниже рассчитанного потолка и request_sha256, соответствующий точным endpoint/method/body. Новый prompt нельзя обслужить прежним резервом. Даже полностью корректные метаданные оставляют LIVE_DISPATCH_NOT_IMPLEMENTED; DB-backed ownership и settlement этим не реализованы.
+
+46 новых assertions PASS, семь связанных PHP suites PASS. Legacy test усилен: прежний неполный тариф теперь обязан выдавать PRICE_NOT_VERIFIED и ошибки отсутствующих input/request bindings. Ожидания не ослаблены.
+
+Общая pricing-страница была доступна HTTP200, но не содержала строки модели; поэтому отдельно прочитана официальная [страница модели](https://console.groq.com/docs/model/openai/gpt-oss-120b), HTTP200: input$0.15, cached input$0.075, output$0.60 за1M. Сохранены время, hash HTML и выдержки. Это публичное наблюдение, не договорный тариф аккаунта. Расчёт по90 сохранённым scoped usage (включая6 исторических failures), без скидок за cache —10889microUSD=$0.010889; независимый Decimal cross-check PASS. 47860tokens, новых paid calls0, invoices не проверялись, клиентских списаний0. Старый legacy54/smoke в эти90 не входят.
+
+[Receipt](../verification/groq-cost-2026-11-11/receipt.json). Остаток: применение доверенного тарифа runtime, client price/quote, DB-backed dispatch/reservation/atomic settlement и invoice reconciliation. Нельзя использовать этот estimator как готовый биллинг. Цена cached input зафиксирована как reference, скидка не рассчитывается без подтверждённого cache usage.

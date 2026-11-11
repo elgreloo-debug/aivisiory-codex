@@ -1,6 +1,12 @@
 # Краткий журнал Codex — 11 ноября 2026
 
-## Последний этап: клиентская форма импорта Groq
+## Последний этап: финансовая защита Groq
+
+Добавлен `GroqUsageCost`: целочисленный расчёт microUSD, строгий тарифный снимок (USD/model/source/rates/UTC/давность≤24h), потолки input/output, проверка usage и REVIEW_REQUIRED при превышении. `GroqExecutionGate` теперь отклоняет legacy VERIFIED+непустая дата, недостаточный денежный резерв, отсутствие input cap и неверную привязку к точному запросу. LIVE_DISPATCH_NOT_IMPLEMENTED сохраняется; DB/кошелёк/списания не меняются. 46 новых assertions и 7 связанных suites PASS; отдельный прогон расчёта90 сохранённых usage PASS, независимая сверка Decimal PASS. [Receipt](../verification/groq-cost-2026-11-11/receipt.json).
+
+Официальная страница модели HTTP200: стандартные input$0.15/output$0.60 за1M, cached input$0.075. По текущему публичному reference для90 scoped requests (47860tokens) расчёт без cache-discount —10889microUSD=$0.010889. Это не invoice reconciliation и не утверждённая клиентская цена; runtime tariff не включён. Новый платный Groq call:0. Секрет runtime отсутствует в наблюдаемой конфигурации; доступен только ранее настроенный GitHub Secret для ручных тестов.
+
+## Предыдущий этап: клиентская форма импорта Groq
 
 В Analysis Workspace добавлена отдельная форма для `search_intent` и `ai_page_analysis`: подготовка снимка исходных facts, импорт полного chat-completion envelope и сохранение через существующий Store. HTTP использует действующие identity/CSRF/ACL; проверяет поля запроса, модель/refs/лимиты и привязку facts. EN/RU/UK/UA, loading/error/offline, подписи и focus ошибок. Ключ повторного запроса сохраняется после потери соединения; проверена потеря ответа после фактической записи, повтор вернул тот же отчёт.
 

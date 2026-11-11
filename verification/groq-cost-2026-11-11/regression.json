@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_usage_cost_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/regression-logs/0-groq_usage_cost_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":46,\"scope\":\"Synthetic tariff fixtures,integer costs,freshness,caps,usage overrun,request-reservation binding;no network,DB write,invoice or charge\"}\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/groq_execution_gate_v136.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/regression-logs/1-groq_execution_gate_v136.log",
+      "exit_code": 0,
+      "output": "Groq execution gate v136 passed\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/groq_budget_audit_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/regression-logs/2-groq_budget_audit_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Quoted vs requested token caps, safe provider parameters, reservation binding;no real prices or network\"}\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/groq_safe_execution_v142.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/regression-logs/3-groq_safe_execution_v142.log",
+      "exit_code": 0,
+      "output": "PASS: Groq remains fail-closed; no live provider or customer charge authorized\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/groq_service_integration_v141.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/regression-logs/4-groq_service_integration_v141.log",
+      "exit_code": 0,
+      "output": "Groq service integration: 9/9 offline pipelines pass; live execution disabled\n",
+      "seconds": 0.019
+    },
+    {
+      "file": "tests/ai_provider_request_v104.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/regression-logs/5-ai_provider_request_v104.log",
+      "exit_code": 0,
+      "output": "AI provider request templates v104 OK\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/groq_transport_boundary_v139.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/regression-logs/6-groq_transport_boundary_v139.log",
+      "exit_code": 0,
+      "output": "Groq transport boundary v139 passed\n",
+      "seconds": 0.014
+    }
+  ],
+  "assertions_enabled": true
+}

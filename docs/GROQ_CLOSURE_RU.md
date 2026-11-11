@@ -15,7 +15,9 @@
 | Проверки импорта | 100 unit + 96 MySQL assertions + 72 Chromium/HTTP/PDF checks PASS; синтетические envelope |
 | UX импорта двух режимов | 125 Chromium/HTTP/MySQL/PDF checks PASS; loading/error/offline, EN/RU/UK/UA, повтор после потери ответа |
 | Остальные customer adapters и live dispatch | Открыто |
-| Тарифы, settlement и финансовая сверка | Открыто; списания выключены |
+| Расчёт и бюджетная защита | Integer microUSD, строгий снимок, input/output cap, request binding, 46 новых assertions PASS |
+| Публичный тариф | Проверена официальная страница модели; reference estimate90 calls=$0.010889 без cache-discount |
+| Atomic settlement и финансовая сверка | Открыто; reference usage estimate не является сверкой invoice, списания выключены |
 | Реальные эксплуатационные отказы и runtime secrets | Открыто; GitHub Secret не означает настройку production |
 | Ручная доступность и PDF/UA | Не приняты |
 
@@ -38,3 +40,10 @@ Workflow `.github/workflows/groq-manual-quality.yml` запускается вр
 ```
 
 [Доказательства формы](../verification/groq-import-ui-2026-11-11/receipt.json). Новых внешних запросов для этого этапа не было.
+
+
+## Расходы и ограничения
+
+[Финансовая проверка](../verification/groq-cost-2026-11-11/receipt.json): публичные ставки взяты с [официальной страницы GPT-OSS120B](https://console.groq.com/docs/model/openai/gpt-oss-120b). Стандартный input$0.15, cached input$0.075, output$0.60 за1M tokens. Расчёт90 исторических scoped-вызовов по текущим стандартным ставкам, с округлением каждой строки вверх до microUSD, даёт$0.010889. Кэш, account credits, налоги и invoice rounding не сверены. Это не подтверждённый расход по счёту и не клиентский тариф.
+
+Резерв должен содержать input/output limits, достаточный денежный cap и SHA256 точного запроса. Даже при полных метаданных gate сохраняет запрет live dispatch: DB-backed ownership, idempotent dispatch/settlement, runtime secret и сверка с provider invoice ещё не приняты. Публичная страница не превращается автоматически в активную тарифную конфигурацию.
