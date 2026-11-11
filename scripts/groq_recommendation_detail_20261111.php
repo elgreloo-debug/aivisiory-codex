@@ -13,8 +13,11 @@ final class GroqRecommendationDetail {
   }
   if($service==='search_intent'&&(!preg_match('/\bquery\b/i',$method)||!preg_match('/\bbuy\b/i',$method)))throw new InvalidArgumentException('QUALITY_INTENT_VERIFICATION_REQUIRED');
   if($service==='ctr_opportunities'){
-   if(preg_match('/campaign|advertis|\bads?\b|кампан|реклам/iu',$recommendation))throw new InvalidArgumentException('QUALITY_UNSUPPORTED_CAMPAIGN_CONTEXT');
-   if(!preg_match('/clicks\s*\/\s*impressions/i',$method)||!preg_match('/\bposition\b/i',$method)||!preg_match('/\b1\s*[-–—]\s*10\b/u',$method))throw new InvalidArgumentException('QUALITY_CTR_VERIFICATION_REQUIRED');
+   if(preg_match('/campaign|advertis|\bads?\b|creatives?|targeting|кампан|реклам|креатив|таргет/iu',$recommendation))throw new InvalidArgumentException('QUALITY_UNSUPPORTED_CAMPAIGN_CONTEXT');
+   $source=$lang==='en'?'/\bsource\b/i':($lang==='ru'?'/источник/iu':'/джерел/iu');
+   if(!preg_match($source,$recommendation))throw new InvalidArgumentException('QUALITY_CTR_SOURCE_CONFIRMATION_REQUIRED');
+   $method=str_replace(['`','*',"\u{2010}","\u{2011}","\u{2012}","\u{2013}","\u{2014}","\u{2212}"],['','','-','-','-','-','-','-'],$method);
+   if(!preg_match('/clicks\s*\/\s*impressions/i',$method)||!preg_match('/\bposition\b/i',$method)||!preg_match('/\b1\s*(?:-|to|through|and|и|та|до)\s*10\b/iu',$method))throw new InvalidArgumentException('QUALITY_CTR_VERIFICATION_REQUIRED');
   }
  }
 }
