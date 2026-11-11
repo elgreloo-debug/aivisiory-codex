@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_job_view_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/view-logs/0-groq_job_view_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":148,\"scope\":\"Locale completeness,disabled view,labels and initial consent\"}\n",
+      "seconds": 1.125
+    }
+  ],
+  "assertions_enabled": true
+}

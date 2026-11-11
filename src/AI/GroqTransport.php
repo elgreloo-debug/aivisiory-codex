@@ -11,6 +11,15 @@ final class GroqTransport {
   if(!$financiallyAuthorized)throw new \LogicException('GROQ_FINANCIAL_AUTHORIZATION_REQUIRED');
   if(!preg_match('/^gsk_[A-Za-z0-9_-]{20,160}$/D',$apiKey))throw new \InvalidArgumentException('INVALID_API_KEY_FORMAT');
   ExternalIntegrationPolicy::assertApproved('groq');
+  return self::send($template,$apiKey);
+ }
+ public static function assertAcceptanceContext(\PDO $db):void {
+  if(getenv('GITHUB_ACTIONS')!=='true'||getenv('GITHUB_REPOSITORY')!=='elgreloo-debug/aivisiory-codex'||getenv('AIVISIORY_GROQ_ACCEPTANCE_REQUESTS')!=='AUTHORIZED'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||$db->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql'||$db->query('SELECT DATABASE()')->fetchColumn()!=='aivisiory_integration_test')throw new \LogicException('GROQ_ACTIONS_ACCEPTANCE_REQUIRED');
+ }
+ public static function acceptanceRequest(\PDO $db,array $template,string $apiKey):array {
+  self::assertAcceptanceContext($db);GroqIntegrationContract::inspectRequest($template);if(!preg_match('/^gsk_[A-Za-z0-9_-]{20,160}$/D',$apiKey))throw new \InvalidArgumentException('INVALID_API_KEY_FORMAT');return self::send($template,$apiKey);
+ }
+ private static function send(array $template,string $apiKey):array {
   if(!function_exists('curl_init'))throw new \RuntimeException('CURL_EXTENSION_REQUIRED');
   $json=json_encode($template['body'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
   if(strlen($json)>65536)throw new \InvalidArgumentException('REQUEST_TOO_LARGE');
