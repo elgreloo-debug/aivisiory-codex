@@ -1,0 +1,50 @@
+{
+  "version": "groq-benchmark-checkpoint-20261111",
+  "model": "openai/gpt-oss-120b",
+  "fixture_sha256": "ba9ffd3c453d86dfa25c9cc1f282014b5d52e7972061e51d25e1e3ec5aab62a7",
+  "reports": [
+    {
+      "path": "verification/groq-quality-run-42833892652/report.json",
+      "sha256": "695cb43c9e4be27d278f125f0c92560b0e45636a9a3751153ef104614ec25af3"
+    },
+    {
+      "path": "verification/groq-quality-run-42835244625/report.json",
+      "sha256": "2f3a1b4d3e798fc6dbd817305fd64f3d90492cdba25ef89298d57ac9a85f001c"
+    },
+    {
+      "path": "verification/groq-completion-2026-11-11/reports/42972124584.json",
+      "sha256": "e0dead7aa34bd859effc2e7d1fc66b148a0d1128b4acd825e2e75dac4e2052e8"
+    },
+    {
+      "path": "verification/groq-completion-2026-11-11/reports/42972170765.json",
+      "sha256": "19aa62d3e5204faefb1015393d2b97778a3dfebeab9ebf870158492dfe95fcc5"
+    },
+    {
+      "path": "verification/groq-completion-2026-11-11/reports/42972215116.json",
+      "sha256": "950a1d6dd787da639d7cf1797e4c4771920a2eaff58e4f7fe7950fd29c8a337b"
+    },
+    {
+      "path": "verification/groq-completion-2026-11-11/reports/42972258614.json",
+      "sha256": "f081674b3c869d747b24fc34f0d76eb7df6d1179ca3656595f60d5321b06b7db"
+    },
+    {
+      "path": "verification/groq-completion-2026-11-11/reports/42972318554.json",
+      "sha256": "0f5c6ee0c1acad1fe25ed42c11bdd5f9305c5375db2a4e40151079447256e56a"
+    },
+    {
+      "path": "verification/groq-completion-2026-11-11/reports/42972374086.json",
+      "sha256": "a8fe766d9d028e17dca709816b2580ac81e18eab9c9a69eaaea6e35b831237c9"
+    },
+    {
+      "path": "verification/groq-completion-2026-11-11/reports/42972420248.json",
+      "sha256": "78e931fe312548a0d9433220f8da2f598793eabe3a1b88a9c8a60f109ab50bc9"
+    },
+    {
+      "path": "verification/groq-completion-2026-11-11/reports/42972462674.json",
+      "sha256": "129da377bd8a911145b896bae6f86230726976a1c844baa0fc1d386effbffa26"
+    }
+  ],
+  "seen_cases": 29,
+  "remaining_cases": 25,
+  "rule": "Skip all previously attempted cases, PASS and FAIL;never reinterpret prior failures as passed."
+}

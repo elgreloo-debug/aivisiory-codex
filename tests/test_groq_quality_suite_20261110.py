@@ -48,4 +48,43 @@ class QualitySuite(unittest.TestCase):
     def test_bad_filter_before_network(self):
         for language,scenario in [('invalid','positive'),('en','invalid')]:
             with self.assertRaises(ValueError):m.run_suite(KEY,'content',lambda *_:self.fail('network'),fake_php,language=language,scenario=scenario)
+    def test_pending_skips_pass_and_fail(self):
+        pending=m.pending_cases()
+        self.assertEqual(len(pending),25)
+        self.assertNotIn(('content','en','positive'),pending)
+        self.assertNotIn(('search_intent','en','positive'),pending)
+        r=m.run_suite(KEY,'all',lambda *_:{},fake_php,only_cases=pending)
+        self.assertEqual(r['calls_attempted'],25);self.assertEqual(r['previous_cases_skipped'],29)
+    def test_distinct_contract_failure_can_continue_but_http_cannot(self):
+        cases={('content','en','positive'),('content','en','no_evidence')}
+        def php(*args):
+            if args[0]=='evaluate' and args[3]=='positive':raise m.QualityRejected('QUALITY_ORACLE_MISMATCH')
+            return fake_php(*args)
+        r=m.run_suite(KEY,'content',lambda *_:{},php,only_cases=cases,continue_quality_failures=True)
+        self.assertEqual(r['calls_attempted'],2);self.assertEqual(r['status'],'FAIL');self.assertEqual(r['checks'][1]['status'],'PASS')
+        def send(*args):raise m.transport.ProbeError('RATE_LIMITED')
+        r=m.run_suite(KEY,'content',send,php,only_cases=cases,continue_quality_failures=True)
+        self.assertEqual(r['calls_attempted'],1);self.assertEqual(r['checks'][0]['code'],'RATE_LIMITED')
+    def test_checkpoint_drift_and_path_escape_rejected(self):
+        import tempfile,hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'config').mkdir();(root/'verification').mkdir();(root/'tests/fixtures/groq_quality_20261110').mkdir(parents=True)
+            fixture=root/'tests/fixtures/groq_quality_20261110/cases.json';fixture.write_text('{}')
+            report=root/'verification/report.json';report.write_text(json.dumps({'model':'openai/gpt-oss-120b','checks':[{'service':'content','language':'en','scenario':'positive','status':'PASS'},{'service':'content','language':'en','scenario':'no_evidence','status':'FAIL'}]}))
+            row={'path':'verification/report.json','sha256':hashlib.sha256(report.read_bytes()).hexdigest()}
+            checkpoint={'model':'openai/gpt-oss-120b','fixture_sha256':hashlib.sha256(fixture.read_bytes()).hexdigest(),'reports':[row],'seen_cases':2,'remaining_cases':52}
+            cp=root/'config/groq_benchmark_checkpoint_20261111.json';cp.write_text(json.dumps(checkpoint))
+            self.assertEqual(len(m.pending_cases(root)),52)
+            report.write_text('changed')
+            with self.assertRaisesRegex(ValueError,'REPORT_DRIFT'):m.pending_cases(root)
+            row['path']='../escape';cp.write_text(json.dumps(checkpoint))
+            with self.assertRaisesRegex(ValueError,'UNSAFE_PATH'):m.pending_cases(root)
+    def test_empty_pending_is_not_full_acceptance(self):
+        with self.assertRaisesRegex(ValueError,'NO_UNATTEMPTED_CASES'):m.run_suite(KEY,'content',lambda *_:self.fail('network'),fake_php,only_cases=set())
+    def test_rejection_summary_has_no_free_text_or_secret(self):
+        response={'choices':[{'message':{'content':json.dumps({'findings':[{'finding':KEY,'confidence':KEY,'evidence_refs':['fact_0',KEY],'recommendation':KEY}]})}}]}
+        summary=m.safe_rejection_summary(response,'content')
+        self.assertNotIn(KEY,json.dumps(summary));self.assertEqual(summary['observed_label'],'UNKNOWN_LABEL');self.assertEqual(summary['evidence_refs'],['fact_0'])
+        response['choices'][0]['message']['content']=json.dumps({'findings':[{'finding':'MISSING_TITLE','confidence':'HIGH','evidence_refs':[]}]})
+        self.assertEqual(m.safe_rejection_summary(response,'content')['confidence'],'HIGH')
 if __name__=='__main__':unittest.main()

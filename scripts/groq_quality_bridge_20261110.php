@@ -14,7 +14,7 @@ final class GroqQualityProbe {
  public static function prepare(string $service,string $lang,string $scenario):array {
   $cases=self::cases();if(!isset($cases[$service])||!in_array($lang,['en','ru','uk'],true)||!in_array($scenario,['positive','no_evidence'],true))throw new InvalidArgumentException('INVALID_QUALITY_CASE');
   $prepared=OfflineAIService::prepare($service,$scenario==='positive'?$cases[$service]['facts']:[],['language'=>$lang,'objective'=>'Review synthetic observations only; source is not independently verified.']);
-  $request=ProviderRequestBuilder::build($prepared,['status'=>'OFFLINE_PREFLIGHT_ONLY','can_execute'=>false,'service_id'=>$service,'provider'=>'groq','model'=>self::MODEL]);
+  $request=ProviderRequestBuilder::build($prepared,['status'=>'OFFLINE_PREFLIGHT_ONLY','can_execute'=>false,'service_id'=>$service,'provider'=>'groq','model'=>self::MODEL,'max_output_tokens'=>self::TOKENS]);
   $body=$request['body'];$body['max_tokens']=self::TOKENS;$body['reasoning_effort']='low';$body['stream']=false;
   $body['messages'][0]['content'].=' This is a synthetic review, not a forecast. If facts exist, return one finding using the most applicable literal label from: '.implode(', ',array_column($cases,'expected_finding')).'. Use LOW confidence because source authenticity is not verified. If facts are absent return an empty findings list. Cite every supplied fact needed for your conclusion. Never invent metrics, rankings, revenue, citations or third-party results. Recommendation and verification_method must use the requested language; start recommendation with '.(['en'=>'Review','ru'=>'Проверьте','uk'=>'Перевірте'][$lang]).'.';
   return ['prepared'=>$prepared,'body'=>$body];

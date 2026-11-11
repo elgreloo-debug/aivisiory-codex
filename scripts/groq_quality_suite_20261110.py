@@ -1,5 +1,6 @@
 """Manual synthetic task benchmark using PHP product validators; no customer data or DB."""
 import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('groq_transport', ROOT/'scripts/groq_actions_smoke_20261110.py')
 transport = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(transport)
-SERVICES = tuple(json.loads((ROOT/'tests/fixtures/groq_quality_20261110/cases.json').read_text())['cases'])
+CASES = json.loads((ROOT/'tests/fixtures/groq_quality_20261110/cases.json').read_text())['cases']
+SERVICES = tuple(CASES)
+RULE_LABELS = {row['expected_finding'] for row in CASES.values()}
 
 QUALITY_REASONS = {'QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH',
     'QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH',
@@ -38,19 +41,58 @@ def bridge(action, service, language, scenario, response=None):
         raise QualityRejected(reason)
     return json.loads(run.stdout)
 
-def run_suite(key, selected, send=transport.send, php=bridge, language='all', scenario='both'):
+def safe_rejection_summary(response, service):
+    try:
+        content=response['choices'][0]['message']['content']
+        if not isinstance(content,str) or len(content)>131072:return {}
+        findings=json.loads(content)['findings']
+        if not isinstance(findings,list) or len(findings)!=1 or not isinstance(findings[0],dict):return {}
+        row=findings[0];label=row.get('finding');confidence=row.get('confidence');refs=row.get('evidence_refs')
+        return {'expected_label':CASES[service]['expected_finding'],
+                'observed_label':label if isinstance(label,str) and label in RULE_LABELS else 'UNKNOWN_LABEL',
+                'confidence':confidence if isinstance(confidence,str) and confidence in ('LOW','MEDIUM','HIGH') else 'UNKNOWN',
+                'evidence_refs':[r for r in refs[:20] if isinstance(r,str) and transport.re.fullmatch(r'fact_[0-9]{1,3}',r)] if isinstance(refs,list) else []}
+    except (ValueError,KeyError,TypeError,IndexError):return {}
+
+def pending_cases(root=ROOT):
+    checkpoint = json.loads((root/'config/groq_benchmark_checkpoint_20261111.json').read_text())
+    fixture = root/'tests/fixtures/groq_quality_20261110/cases.json'
+    if checkpoint.get('model')!='openai/gpt-oss-120b' or hashlib.sha256(fixture.read_bytes()).hexdigest()!=checkpoint.get('fixture_sha256'):
+        raise ValueError('CHECKPOINT_FIXTURE_DRIFT')
+    all_cases={(service,lang,scenario) for service in SERVICES for lang in ('en','ru','uk') for scenario in ('positive','no_evidence')}
+    seen=set()
+    for row in checkpoint['reports']:
+        rel=Path(row['path'])
+        path=root/rel
+        if rel.is_absolute() or '..' in rel.parts or not rel.parts or rel.parts[0]!='verification' or any(p.is_symlink() for p in [path,*path.parents]):
+            raise ValueError('CHECKPOINT_UNSAFE_PATH')
+        raw=path.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=row['sha256']:raise ValueError('CHECKPOINT_REPORT_DRIFT')
+        report=json.loads(raw)
+        if report.get('model')!='openai/gpt-oss-120b':raise ValueError('CHECKPOINT_MODEL_MISMATCH')
+        for case in report['checks']:
+            key=(case['service'],case['language'],case['scenario'])
+            if key not in all_cases or case.get('status') not in ('PASS','FAIL'):raise ValueError('CHECKPOINT_INVALID_CASE')
+            seen.add(key)
+    if len(seen)!=checkpoint['seen_cases'] or len(all_cases-seen)!=checkpoint['remaining_cases']:raise ValueError('CHECKPOINT_COUNT_MISMATCH')
+    return all_cases-seen
+
+def run_suite(key, selected, send=transport.send, php=bridge, language='all', scenario='both', only_cases=None, continue_quality_failures=False):
     if selected not in SERVICES + ('all',): raise ValueError('INVALID_SUITE_SCOPE')
     if not isinstance(key,str) or not transport.re.fullmatch(r'gsk_[A-Za-z0-9_-]{20,160}',key): raise ValueError('SECRET_CONFIGURATION')
     if language not in ('all','en','ru','uk') or scenario not in ('both','positive','no_evidence'): raise ValueError('INVALID_CASE_FILTER')
     services = SERVICES if selected=='all' else (selected,)
     languages = ('en','ru','uk') if language=='all' else (language,)
     scenarios = ('positive','no_evidence') if scenario=='both' else (scenario,)
+    plan=[(s,l,c) for s in services for l in languages for c in scenarios if only_cases is None or (s,l,c) in only_cases]
+    if not plan:raise ValueError('NO_UNATTEMPTED_CASES')
     report = {'status':'PASS','model':'openai/gpt-oss-120b','scope':'Synthetic task oracles and product PHP validators; manual semantic review still required',
-        'max_calls':len(services)*len(languages)*len(scenarios),'max_output_tokens_per_call':512,'calls_attempted':0,'checks':[],
+        'max_calls':len(plan),'previous_cases_skipped':len(services)*len(languages)*len(scenarios)-len(plan),'continue_quality_failures':continue_quality_failures,'max_output_tokens_per_call':512,'calls_attempted':0,'checks':[],
         'customer_data_sent':False,'customer_billing_touched':False,'production_enabled':False,'full_service_acceptance':False}
     for service in services:
         for language in languages:
             for scenario in scenarios:
+                if (service,language,scenario) not in plan:continue
                 response = None
                 try:
                     body = php('prepare',service,language,scenario)
@@ -70,6 +112,9 @@ def run_suite(key, selected, send=transport.send, php=bridge, language='all', sc
                     failure = {'status':'FAIL','service':service,'language':language,'scenario':scenario,'code':code}
                     reason = getattr(error,'reason',None)
                     if isinstance(reason,str) and reason in QUALITY_REASONS: failure['reason'] = reason
+                    if isinstance(error,QualityRejected):
+                        summary = safe_rejection_summary(response,service)
+                        if summary:failure['contract_summary'] = summary
                     usage = response.get('usage') if isinstance(response,dict) else None
                     if isinstance(usage,dict) and all(type(usage.get(k)) is int and 0<=usage[k]<=1000000 for k in ('prompt_tokens','completion_tokens','total_tokens')) and usage['total_tokens']==usage['prompt_tokens']+usage['completion_tokens']:
                         failure['usage'] = {k:usage[k] for k in ('prompt_tokens','completion_tokens','total_tokens')}
@@ -77,6 +122,7 @@ def run_suite(key, selected, send=transport.send, php=bridge, language='all', sc
                     if diagnostic in transport.DIAGNOSTICS: failure['diagnostic'] = diagnostic
                     report['checks'].append(failure);report['status']='FAIL'
                     report['requests_not_attempted'] = report['max_calls']-report['calls_attempted']
+                    if continue_quality_failures and isinstance(error,QualityRejected):continue
                     return report
     report['requests_not_attempted'] = report['max_calls']-report['calls_attempted']
     return report
@@ -87,7 +133,7 @@ def main():
         print('BLOCKED: NEW_SAFE_OUTPUT_REQUIRED');return 2
     if os.getenv('GROQ_QUALITY_AUTHORIZED')!='YES':
         print('BLOCKED: QUALITY_MANUAL_AUTHORIZATION_REQUIRED');return 2
-    try: report = run_suite(os.getenv('GROQ_API_KEY'),os.getenv('GROQ_QUALITY_SERVICE','content'),language=os.getenv('GROQ_QUALITY_LANGUAGE','all'),scenario=os.getenv('GROQ_QUALITY_SCENARIO','both'))
+    try: report = run_suite(os.getenv('GROQ_API_KEY'),os.getenv('GROQ_QUALITY_SERVICE','content'),language=os.getenv('GROQ_QUALITY_LANGUAGE','all'),scenario=os.getenv('GROQ_QUALITY_SCENARIO','both'),only_cases=pending_cases() if os.getenv('GROQ_QUALITY_PENDING_ONLY')=='YES' else None,continue_quality_failures=os.getenv('GROQ_CONTINUE_QUALITY_FAILURES')=='YES')
     except Exception:
         print('BLOCKED: QUALITY_CONFIGURATION');return 2
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

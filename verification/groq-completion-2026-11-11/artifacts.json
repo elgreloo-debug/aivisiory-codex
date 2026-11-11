@@ -1,0 +1,82 @@
+[
+  {
+    "run_id": 42972124584,
+    "service": "keyword_recommendations",
+    "artifacts": [
+      {
+        "id": 13833288825,
+        "name": "groq-quality-42972124584-1"
+      }
+    ]
+  },
+  {
+    "run_id": 42972170765,
+    "service": "content_gaps",
+    "artifacts": [
+      {
+        "id": 13834180702,
+        "name": "groq-quality-42972170765-1"
+      }
+    ]
+  },
+  {
+    "run_id": 42972215116,
+    "service": "search_intent",
+    "artifacts": [
+      {
+        "id": 13834315259,
+        "name": "groq-quality-42972215116-1"
+      }
+    ]
+  },
+  {
+    "run_id": 42972258614,
+    "service": "ai_page_analysis",
+    "artifacts": [
+      {
+        "id": 13833264119,
+        "name": "groq-quality-42972258614-1"
+      }
+    ]
+  },
+  {
+    "run_id": 42972318554,
+    "service": "geo_readiness",
+    "artifacts": [
+      {
+        "id": 13833329587,
+        "name": "groq-quality-42972318554-1"
+      }
+    ]
+  },
+  {
+    "run_id": 42972374086,
+    "service": "ai_mentions",
+    "artifacts": [
+      {
+        "id": 13834320401,
+        "name": "groq-quality-42972374086-1"
+      }
+    ]
+  },
+  {
+    "run_id": 42972420248,
+    "service": "ctr_opportunities",
+    "artifacts": [
+      {
+        "id": 13834305477,
+        "name": "groq-quality-42972420248-1"
+      }
+    ]
+  },
+  {
+    "run_id": 42972462674,
+    "service": "action_plan",
+    "artifacts": [
+      {
+        "id": 13833444462,
+        "name": "groq-quality-42972462674-1"
+      }
+    ]
+  }
+]

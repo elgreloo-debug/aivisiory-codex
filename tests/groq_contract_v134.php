@@ -11,6 +11,6 @@ assert(!str_contains(file_get_contents(__DIR__.'/../src/AI/GroqIntegrationContra
 echo "Groq contract v134 passed\n";
 require_once __DIR__.'/../src/AI/ProviderRequestBuilder.php';
 $prepared=['execution_mode'=>'OFFLINE_PREPARATION','requires_human_privacy_review'=>true,'service_id'=>'test-service','facts'=>[]];
-$preflight=['status'=>'OFFLINE_PREFLIGHT_ONLY','can_execute'=>false,'service_id'=>'test-service','provider'=>'groq','model'=>'openai/gpt-oss-120b'];
+$preflight=['status'=>'OFFLINE_PREFLIGHT_ONLY','can_execute'=>false,'service_id'=>'test-service','provider'=>'groq','model'=>'openai/gpt-oss-120b','max_output_tokens'=>2048];
 $built=AIVisiory\AI\ProviderRequestBuilder::build($prepared,$preflight);
 assert(G::inspectRequest($built)['model']==='openai/gpt-oss-120b');

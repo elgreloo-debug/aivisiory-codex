@@ -1,0 +1,90 @@
+[
+  {
+    "run": 42972124584,
+    "status": "PASS",
+    "calls": 1,
+    "failures": []
+  },
+  {
+    "run": 42972170765,
+    "status": "PASS",
+    "calls": 6,
+    "failures": []
+  },
+  {
+    "run": 42972215116,
+    "status": "FAIL",
+    "calls": 1,
+    "failures": [
+      {
+        "service": "search_intent",
+        "language": "en",
+        "scenario": "positive",
+        "code": "QUALITY_CONTRACT_REJECTED",
+        "reason": "QUALITY_ORACLE_MISMATCH"
+      }
+    ]
+  },
+  {
+    "run": 42972258614,
+    "status": "PASS",
+    "calls": 6,
+    "failures": []
+  },
+  {
+    "run": 42972318554,
+    "status": "FAIL",
+    "calls": 1,
+    "failures": [
+      {
+        "service": "geo_readiness",
+        "language": "en",
+        "scenario": "positive",
+        "code": "QUALITY_CONTRACT_REJECTED",
+        "reason": "QUALITY_ORACLE_MISMATCH"
+      }
+    ]
+  },
+  {
+    "run": 42972374086,
+    "status": "FAIL",
+    "calls": 1,
+    "failures": [
+      {
+        "service": "ai_mentions",
+        "language": "en",
+        "scenario": "positive",
+        "code": "QUALITY_CONTRACT_REJECTED",
+        "reason": "QUALITY_ORACLE_MISMATCH"
+      }
+    ]
+  },
+  {
+    "run": 42972420248,
+    "status": "FAIL",
+    "calls": 1,
+    "failures": [
+      {
+        "service": "ctr_opportunities",
+        "language": "en",
+        "scenario": "positive",
+        "code": "QUALITY_CONTRACT_REJECTED",
+        "reason": "MISSING_EVIDENCE_REFERENCES"
+      }
+    ]
+  },
+  {
+    "run": 42972462674,
+    "status": "FAIL",
+    "calls": 1,
+    "failures": [
+      {
+        "service": "action_plan",
+        "language": "en",
+        "scenario": "positive",
+        "code": "QUALITY_CONTRACT_REJECTED",
+        "reason": "QUALITY_ORACLE_MISMATCH"
+      }
+    ]
+  }
+]

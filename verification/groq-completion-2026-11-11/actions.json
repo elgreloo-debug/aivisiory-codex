@@ -1,0 +1,90 @@
+{
+  "status": "COMPLETED",
+  "authorized_scope": "User request2026-11-11:continue Groq tasks and test;remaining synthetic cases only",
+  "max_new_calls": 43,
+  "max_output_tokens_per_call": 512,
+  "retries": 0,
+  "head_sha": "25123b0648ef3630aac7d600eac2c9cc6efb711d",
+  "jobs": [
+    {
+      "service": "keyword_recommendations",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "max_calls": 1,
+      "status": "COMPLETED",
+      "run_id": 42972124584,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42972124584",
+      "conclusion": "success"
+    },
+    {
+      "service": "content_gaps",
+      "language": "all",
+      "scenario": "both",
+      "max_calls": 6,
+      "status": "COMPLETED",
+      "run_id": 42972170765,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42972170765",
+      "conclusion": "success"
+    },
+    {
+      "service": "search_intent",
+      "language": "all",
+      "scenario": "both",
+      "max_calls": 6,
+      "status": "COMPLETED",
+      "run_id": 42972215116,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42972215116",
+      "conclusion": "failure"
+    },
+    {
+      "service": "ai_page_analysis",
+      "language": "all",
+      "scenario": "both",
+      "max_calls": 6,
+      "status": "COMPLETED",
+      "run_id": 42972258614,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42972258614",
+      "conclusion": "success"
+    },
+    {
+      "service": "geo_readiness",
+      "language": "all",
+      "scenario": "both",
+      "max_calls": 6,
+      "status": "COMPLETED",
+      "run_id": 42972318554,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42972318554",
+      "conclusion": "failure"
+    },
+    {
+      "service": "ai_mentions",
+      "language": "all",
+      "scenario": "both",
+      "max_calls": 6,
+      "status": "COMPLETED",
+      "run_id": 42972374086,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42972374086",
+      "conclusion": "failure"
+    },
+    {
+      "service": "ctr_opportunities",
+      "language": "all",
+      "scenario": "both",
+      "max_calls": 6,
+      "status": "COMPLETED",
+      "run_id": 42972420248,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42972420248",
+      "conclusion": "failure"
+    },
+    {
+      "service": "action_plan",
+      "language": "all",
+      "scenario": "both",
+      "max_calls": 6,
+      "status": "COMPLETED",
+      "run_id": 42972462674,
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42972462674",
+      "conclusion": "failure"
+    }
+  ]
+}

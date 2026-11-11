@@ -35,6 +35,16 @@ on:
         required: true
         default: both
         options: [both, positive, no_evidence]
+      pending_only:
+        description: Skip every attempted case from the hash-bound checkpoint, including failures
+        type: boolean
+        required: true
+        default: false
+      continue_quality_failures:
+        description: Continue distinct cases after contract failures (never retry;HTTP errors still stop)
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -62,6 +72,8 @@ jobs:
           GROQ_QUALITY_SERVICE: ${{ inputs.service }}
           GROQ_QUALITY_LANGUAGE: ${{ inputs.language }}
           GROQ_QUALITY_SCENARIO: ${{ inputs.scenario }}
+          GROQ_QUALITY_PENDING_ONLY: ${{ inputs.pending_only && 'YES' || 'NO' }}
+          GROQ_CONTINUE_QUALITY_FAILURES: ${{ inputs.continue_quality_failures && 'YES' || 'NO' }}
           GROQ_QUALITY_AUTHORIZED: 'YES'
         run: python3 scripts/groq_quality_suite_20261110.py
       - name: Synthetic findings for manual review (sanitized)

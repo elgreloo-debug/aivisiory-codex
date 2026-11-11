@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 6,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 6,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "ai_page_analysis",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 411,
+        "completion_tokens": 119,
+        "total_tokens": 530
+      },
+      "findings": [
+        {
+          "finding": "MISSING_DESCRIPTION",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the page to ensure a description is provided in the metadata or visible content.",
+          "verification_method": "Check the page metadata and visible content for a description field."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 506
+    },
+    {
+      "status": "PASS",
+      "service": "ai_page_analysis",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 27,
+        "total_tokens": 399
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 353
+    },
+    {
+      "status": "PASS",
+      "service": "ai_page_analysis",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 413,
+        "completion_tokens": 103,
+        "total_tokens": 516
+      },
+      "findings": [
+        {
+          "finding": "MISSING_DESCRIPTION",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте наличие описания страницы в предоставленных данных.",
+          "verification_method": "Сравнить поле page_description с ожидаемым заполненным значением в исходных данных."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 492
+    },
+    {
+      "status": "PASS",
+      "service": "ai_page_analysis",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 27,
+        "total_tokens": 401
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 312
+    },
+    {
+      "status": "PASS",
+      "service": "ai_page_analysis",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 414,
+        "completion_tokens": 135,
+        "total_tokens": 549
+      },
+      "findings": [
+        {
+          "finding": "MISSING_DESCRIPTION",
+          "evidence_refs": [
+            "fact_0"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте, чи заповнено поле опису сторінки у вихідних даних.",
+          "verification_method": "Перевірка даних у оригінальному джерелі"
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 567
+    },
+    {
+      "status": "PASS",
+      "service": "ai_page_analysis",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 27,
+        "total_tokens": 402
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 404
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "scope": "One targeted diagnostic repeat, not stability or full-service acceptance",
+  "run_id": 42835244625,
+  "total_tokens": 657,
+  "prior_failure_retained": true,
+  "hashes": {
+    "verification/groq-quality-run-42835244625/report.json": "2f3a1b4d3e798fc6dbd817305fd64f3d90492cdba25ef89298d57ac9a85f001c"
+  }
+}

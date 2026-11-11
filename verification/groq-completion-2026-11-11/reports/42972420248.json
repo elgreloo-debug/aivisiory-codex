@@ -1,0 +1,28 @@
+{
+  "status": "FAIL",
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 6,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 1,
+  "checks": [
+    {
+      "status": "FAIL",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "MISSING_EVIDENCE_REFERENCES",
+      "usage": {
+        "prompt_tokens": 486,
+        "completion_tokens": 119,
+        "total_tokens": 605
+      }
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 5
+}
