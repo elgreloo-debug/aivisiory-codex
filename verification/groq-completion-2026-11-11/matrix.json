@@ -1,0 +1,947 @@
+{
+  "summary": {
+    "status": "FAIL_QUALITY_ACCEPTANCE",
+    "suite": "legacy54-case quality contract",
+    "cases": 54,
+    "counts": {
+      "PASS": 38,
+      "UNSTABLE": 1,
+      "FAIL": 15
+    },
+    "new_calls_this_turn": 43,
+    "quality_calls_including_prior_runs": 55,
+    "known_quality_tokens": 26850,
+    "requests_with_unknown_usage": 1,
+    "service_counts": {
+      "content": {
+        "PASS": 6
+      },
+      "keyword_recommendations": {
+        "PASS": 5,
+        "UNSTABLE": 1
+      },
+      "content_gaps": {
+        "PASS": 6
+      },
+      "search_intent": {
+        "FAIL": 3,
+        "PASS": 3
+      },
+      "ai_page_analysis": {
+        "PASS": 6
+      },
+      "geo_readiness": {
+        "FAIL": 3,
+        "PASS": 3
+      },
+      "ai_mentions": {
+        "FAIL": 3,
+        "PASS": 3
+      },
+      "ctr_opportunities": {
+        "FAIL": 3,
+        "PASS": 3
+      },
+      "action_plan": {
+        "FAIL": 3,
+        "PASS": 3
+      }
+    },
+    "full_service_acceptance": false,
+    "production_enabled": false,
+    "scoped_v2_live_status": "NOT_RUN"
+  },
+  "cases": [
+    {
+      "service": "content",
+      "language": "en",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "keyword_recommendations",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "keyword_recommendations",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42833892652",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "keyword_recommendations",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "UNSTABLE",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42833892652",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": null,
+          "contract_summary": null
+        },
+        {
+          "status": "PASS",
+          "run": "42835244625",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "keyword_recommendations",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972124584",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content_gaps",
+      "language": "en",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972170765",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content_gaps",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972170765",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content_gaps",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972170765",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content_gaps",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972170765",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content_gaps",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972170765",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "content_gaps",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972170765",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "search_intent",
+      "language": "en",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42972215116",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "search_intent",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "search_intent",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": {
+            "expected_label": "TRANSACTIONAL_QUERY_REVIEW",
+            "observed_label": "MISSING_DESCRIPTION",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "search_intent",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "search_intent",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": {
+            "expected_label": "TRANSACTIONAL_QUERY_REVIEW",
+            "observed_label": "MISSING_DESCRIPTION",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "search_intent",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_page_analysis",
+      "language": "en",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972258614",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_page_analysis",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972258614",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_page_analysis",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972258614",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_page_analysis",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972258614",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_page_analysis",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972258614",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_page_analysis",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42972258614",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "geo_readiness",
+      "language": "en",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42972318554",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "geo_readiness",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "geo_readiness",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": {
+            "expected_label": "ENTITY_CLARITY_REVIEW",
+            "observed_label": "MISSING_TITLE",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "geo_readiness",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "geo_readiness",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": {
+            "expected_label": "ENTITY_CLARITY_REVIEW",
+            "observed_label": "MISSING_TITLE",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "geo_readiness",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_mentions",
+      "language": "en",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42972374086",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_mentions",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_mentions",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": {
+            "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+            "observed_label": "MISSING_DESCRIPTION",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "ai_mentions",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ai_mentions",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": {
+            "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+            "observed_label": "MISSING_DESCRIPTION",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "ai_mentions",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42972420248",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "MISSING_EVIDENCE_REFERENCES",
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_EVIDENCE_COVERAGE",
+          "contract_summary": {
+            "expected_label": "SUPPLIED_LOW_CTR_REVIEW",
+            "observed_label": "SUPPLIED_LOW_CTR_REVIEW",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_0",
+              "fact_1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_EVIDENCE_COVERAGE",
+          "contract_summary": {
+            "expected_label": "SUPPLIED_LOW_CTR_REVIEW",
+            "observed_label": "SUPPLIED_LOW_CTR_REVIEW",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_0",
+              "fact_1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "action_plan",
+      "language": "en",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42972462674",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "action_plan",
+      "language": "en",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "action_plan",
+      "language": "ru",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": {
+            "expected_label": "HIGH_PRIORITY_REVIEW",
+            "observed_label": "MISSING_TITLE",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_0",
+              "fact_1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "action_plan",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    },
+    {
+      "service": "action_plan",
+      "language": "uk",
+      "scenario": "positive",
+      "status": "FAIL",
+      "history": [
+        {
+          "status": "FAIL",
+          "run": "42973571963",
+          "code": "QUALITY_CONTRACT_REJECTED",
+          "reason": "QUALITY_ORACLE_MISMATCH",
+          "contract_summary": {
+            "expected_label": "HIGH_PRIORITY_REVIEW",
+            "observed_label": "MISSING_TITLE",
+            "confidence": "LOW",
+            "evidence_refs": [
+              "fact_0",
+              "fact_1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "service": "action_plan",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "status": "PASS",
+      "history": [
+        {
+          "status": "PASS",
+          "run": "42973571963",
+          "code": null,
+          "reason": null,
+          "contract_summary": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 6,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 6,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "content_gaps",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 147,
+        "total_tokens": 610
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_CONTENT_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the content to include missing topics such as brake pad compatibility that are present in competitor offerings.",
+          "verification_method": "Cross‑check the topic list against industry guidelines and competitor analyses to confirm completeness."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 642
+    },
+    {
+      "status": "PASS",
+      "service": "content_gaps",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 27,
+        "total_tokens": 399
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 382
+    },
+    {
+      "status": "PASS",
+      "service": "content_gaps",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 163,
+        "total_tokens": 628
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_CONTENT_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте добавление недостающих тем, таких как совместимость тормозных колодок, в ваш контентный план.",
+          "verification_method": "Сравнить список тем вашего контента с темами конкурентов и убедиться, что все релевантные темы включены."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 580
+    },
+    {
+      "status": "PASS",
+      "service": "content_gaps",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 27,
+        "total_tokens": 401
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 361
+    },
+    {
+      "status": "PASS",
+      "service": "content_gaps",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 193,
+        "total_tokens": 659
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_CONTENT_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте, чи включено в контент теми сумісності гальмівних колодок, які зазначені у конкурентних темах, щоб заповнити виявлений прогалину.",
+          "verification_method": "Порівняти список тем у власному контенті з темами конкурентів та підтвердити наявність теми \"brake pad compatibility\" у вашому матеріалі."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 818
+    },
+    {
+      "status": "PASS",
+      "service": "content_gaps",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 27,
+        "total_tokens": 402
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 187
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

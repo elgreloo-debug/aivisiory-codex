@@ -1,0 +1,86 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_budget_audit_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/0-groq_budget_audit_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":17,\"scope\":\"Quoted vs requested token caps, safe provider parameters, reservation binding;no real prices or network\"}\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/ai_provider_request_v104.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/1-ai_provider_request_v104.log",
+      "exit_code": 0,
+      "output": "AI provider request templates v104 OK\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/ai_provider_preflight_v103.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/2-ai_provider_preflight_v103.log",
+      "exit_code": 0,
+      "output": "AI provider offline preflight v103 OK\n",
+      "seconds": 0.014
+    },
+    {
+      "file": "tests/groq_contract_v134.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/3-groq_contract_v134.log",
+      "exit_code": 0,
+      "output": "Groq contract v134 passed\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/groq_contract_hardening_v146.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/4-groq_contract_hardening_v146.log",
+      "exit_code": 0,
+      "output": "v146 contract hardening: 9 unsafe mutations rejected\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/groq_execution_gate_v136.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/5-groq_execution_gate_v136.log",
+      "exit_code": 0,
+      "output": "Groq execution gate v136 passed\n",
+      "seconds": 0.025
+    },
+    {
+      "file": "tests/groq_service_integration_v141.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/6-groq_service_integration_v141.log",
+      "exit_code": 0,
+      "output": "Groq service integration: 9/9 offline pipelines pass; live execution disabled\n",
+      "seconds": 0.032
+    },
+    {
+      "file": "tests/ai_offline_pipeline_v106.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/7-ai_offline_pipeline_v106.log",
+      "exit_code": 0,
+      "output": "Offline AI pipeline v106 OK\n",
+      "seconds": 0.03
+    },
+    {
+      "file": "tests/groq_quality_probe_20261110.php",
+      "status": "PASS",
+      "log": "verification/groq-completion-2026-11-11/budget-target-logs/8-groq_quality_probe_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":490,\"scope\":\"Nine services x three languages x positive\\/empty synthetic cases; request bounds and eight independent response counterexamples; offline only\"}\n",
+      "seconds": 0.056
+    }
+  ],
+  "assertions_enabled": true
+}

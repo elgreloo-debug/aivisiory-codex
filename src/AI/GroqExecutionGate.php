@@ -15,6 +15,9 @@ final class GroqExecutionGate {
   if(($reservation['status']??null)!=='RESERVED'||!is_string($reservation['reservation_id']??null)||$reservation['reservation_id']==='')$blockers[]='WALLET_RESERVATION_REQUIRED';
   if(($reservation['service_id']??null)!==($approval['service_id']??null))$blockers[]='RESERVATION_SCOPE_MISMATCH';
   if(($reservation['model']??null)!==$contract['model'])$blockers[]='RESERVATION_MODEL_MISMATCH';
+  $outputCap=$reservation['max_output_tokens']??null;
+  if(!is_int($outputCap)||$outputCap<1||$outputCap>2048)$blockers[]='RESERVATION_TOKEN_LIMIT_REQUIRED';
+  elseif($template['body']['max_tokens']>$outputCap)$blockers[]='RESERVATION_TOKEN_LIMIT_MISMATCH';
   // No external call is authorized here. Real dispatch requires verified DB-backed
   // reservation ownership, idempotency, atomic settlement and provider pricing.
   $blockers[]='LIVE_DISPATCH_NOT_IMPLEMENTED';

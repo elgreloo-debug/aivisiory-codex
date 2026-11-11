@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 1,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 1,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "keyword_recommendations",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 457,
+        "completion_tokens": 200,
+        "total_tokens": 657
+      },
+      "findings": [
+        {
+          "finding": "KEYWORD_EVIDENCE_GAP",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте наявність повних даних про обсяг пошуку та інші релевантні метрики для ключового запиту \"Replacement bicycle brake pads\".",
+          "verification_method": "Перегляньте оригінальні джерела даних або запитайте у замовника про відсутню інформацію щодо обсягу пошуку."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 1038
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

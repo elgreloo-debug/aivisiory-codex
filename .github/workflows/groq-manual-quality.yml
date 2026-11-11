@@ -3,12 +3,12 @@ on:
   workflow_dispatch:
     inputs:
       authorize_requests:
-        description: 'Authorize6 Groq requests for one service, or54 for all;512 output tokens each; provider charges may apply'
+        description: 'Authorize up to81 Groq requests; filters reduce count;512 output tokens each; charges may apply'
         required: true
         type: boolean
         default: false
       service:
-        description: Synthetic service benchmark (all is54 requests maximum)
+        description: Synthetic service benchmark (all services and all scenarios is81 requests maximum)
         type: choice
         required: true
         default: content
@@ -23,6 +23,28 @@ on:
           - ctr_opportunities
           - action_plan
           - all
+      language:
+        description: Language filter (uk is Ukrainian)
+        type: choice
+        required: true
+        default: all
+        options: [all, en, ru, uk]
+      scenario:
+        description: Scenario filter
+        type: choice
+        required: true
+        default: all
+        options: [all, both, positive, negative, no_evidence]
+      pending_only:
+        description: Skip every attempted case from the hash-bound checkpoint, including failures
+        type: boolean
+        required: true
+        default: false
+      continue_quality_failures:
+        description: Continue distinct cases after contract failures (never retry;HTTP errors still stop)
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -48,6 +70,10 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_QUALITY_SERVICE: ${{ inputs.service }}
+          GROQ_QUALITY_LANGUAGE: ${{ inputs.language }}
+          GROQ_QUALITY_SCENARIO: ${{ inputs.scenario }}
+          GROQ_QUALITY_PENDING_ONLY: ${{ inputs.pending_only && 'YES' || 'NO' }}
+          GROQ_CONTINUE_QUALITY_FAILURES: ${{ inputs.continue_quality_failures && 'YES' || 'NO' }}
           GROQ_QUALITY_AUTHORIZED: 'YES'
         run: python3 scripts/groq_quality_suite_20261110.py
       - name: Synthetic findings for manual review (sanitized)

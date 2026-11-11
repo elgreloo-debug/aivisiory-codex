@@ -25,6 +25,6 @@ final class ProviderExecutionPlan {
   if($cost>$maxSpendMicroUsd-$reservedMicroUsd)$reasons[]='BUDGET_EXCEEDED';
   $reasons[]='HUMAN_PRIVACY_REVIEW_REQUIRED';
   $reasons[]='LIVE_PROVIDER_AND_WALLET_NOT_CONNECTED';
-  return ['status'=>'OFFLINE_PREFLIGHT_ONLY','service_id'=>$prepared['service_id'],'provider'=>$provider,'model'=>$model,'estimated_upper_cost_micro_usd'=>$cost,'budget_micro_usd'=>$maxSpendMicroUsd,'available_micro_usd'=>$maxSpendMicroUsd-$reservedMicroUsd,'price_status'=>$priceStatus,'can_execute'=>false,'provider_called'=>false,'wallet_reserved'=>false,'charged_micro_usd'=>0,'blockers'=>$reasons,'note'=>'Estimated ceiling is not a quote or charge. Server-side verified pricing, wallet reservation, privacy approval and live provider checks are required before execution.'];
+  return ['status'=>'OFFLINE_PREFLIGHT_ONLY','service_id'=>$prepared['service_id'],'provider'=>$provider,'model'=>$model,'max_output_tokens'=>$output,'estimated_input_tokens'=>$input,'estimated_upper_cost_micro_usd'=>$cost,'budget_micro_usd'=>$maxSpendMicroUsd,'available_micro_usd'=>$maxSpendMicroUsd-$reservedMicroUsd,'price_status'=>$priceStatus,'can_execute'=>false,'provider_called'=>false,'wallet_reserved'=>false,'charged_micro_usd'=>0,'blockers'=>$reasons,'note'=>'Estimated ceiling is not a quote or charge. Server-side verified pricing, wallet reservation, privacy approval and live provider checks are required before execution.'];
  }
 }

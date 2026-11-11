@@ -1,5 +1,5 @@
 {
-  "version": "provider-readiness-20261110-groq-smoke",
+  "version": "provider-readiness-20261111-groq-audit",
   "external_calls": "PRODUCT_DISABLED_MANUAL_GROQ_TESTS_EXPLICIT_ONLY",
   "providers": {
     "groq": {
@@ -7,8 +7,16 @@
       "credentials_mean_ready": false,
       "acceptance": "LIVE_SMOKE_PASS_SERVICE_ACCEPTANCE_OPEN",
       "evidence": "verification/groq-live-smoke-2026-11-10/receipt.json",
-      "quality_benchmark": "PREPARED_NOT_RUN",
-      "runtime_activation": false
+      "quality_benchmark": "LEGACY54_EXECUTED_NOT_ACCEPTED",
+      "runtime_activation": false,
+      "quality_counts": {
+        "PASS": 38,
+        "FAIL": 15,
+        "UNSTABLE": 1,
+        "NOT_RUN": 0
+      },
+      "scoped_suite": "OFFLINE81_PASS_LIVE_NOT_RUN",
+      "audit": "docs/GROQ_AUDIT_2026_11_11_RU.md"
     },
     "claude": {
       "mode": "MOCK_OR_DISABLED",
