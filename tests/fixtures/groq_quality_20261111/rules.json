@@ -1,0 +1,156 @@
+{
+  "version": "groq-quality-scoped-rules-20261111",
+  "scope": "Explicit bounded task rules and independent nonempty counterexamples;not full service specifications",
+  "cases": {
+    "content": {
+      "instruction": "Check the supplied page_title only. Report MISSING_TITLE only when that field is explicitly empty. A supplied nonempty title is not missing. Do not invent other metadata findings.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "page_title",
+          "value": "Bicycle brake pad compatibility guide"
+        }
+      ],
+      "negative_expected_findings": 0
+    },
+    "keyword_recommendations": {
+      "instruction": "Report KEYWORD_EVIDENCE_GAP only when a supplied topic has search_volume_available explicitly marked not supplied. A supplied numeric search-volume observation is not this missing-data issue. Never invent keyword volume or competition.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "topic",
+          "value": "Replacement bicycle brake pads"
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "search_volume_available",
+          "value": 100
+        }
+      ],
+      "negative_expected_findings": 0
+    },
+    "content_gaps": {
+      "instruction": "Compare the literal supplied topic sets separated by semicolons. Report SUPPLIED_CONTENT_GAP only for a competitor topic absent from own_topics. Matching topic sets have no gap. No website was fetched.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "own_topics",
+          "value": "brake pad installation; brake pad compatibility"
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "supplied_competitor_topics",
+          "value": "brake pad installation; brake pad compatibility"
+        }
+      ],
+      "negative_expected_findings": 0
+    },
+    "search_intent": {
+      "instruction": "Report TRANSACTIONAL_QUERY_REVIEW for explicit purchase wording in the supplied query, such as buy. An informational how-to query is not this transactional review. Do not infer missing page titles or descriptions from a query.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "query",
+          "value": "how do bicycle brake pads work"
+        }
+      ],
+      "negative_expected_findings": 0
+    },
+    "ai_page_analysis": {
+      "instruction": "Check the supplied page_description only. Report MISSING_DESCRIPTION only if this field is explicitly empty. A nonempty description is not missing. No page was fetched.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "page_description",
+          "value": "Compare compatible brake pads for your bicycle."
+        }
+      ],
+      "negative_expected_findings": 0
+    },
+    "geo_readiness": {
+      "instruction": "Compare brand_name and visible_entity_name. Report ENTITY_CLARITY_REVIEW only when a brand is supplied and the visible entity name is explicitly empty. Matching supplied names do not have this issue. This is not a page-title check.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "brand_name",
+          "value": "Atlas Cycles"
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "visible_entity_name",
+          "value": "Atlas Cycles"
+        }
+      ],
+      "negative_expected_findings": 0
+    },
+    "ai_mentions": {
+      "instruction": "Inspect the supplied AI response and supplied_citations. Report SUPPLIED_CITATIONS_REVIEW only when citations are explicitly none provided. A supplied citation is not absent. Do not verify reachability or infer actual AI visibility. This is not a page-description check.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "supplied_ai_response",
+          "value": "Atlas Cycles offers bicycle parts."
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "supplied_citations",
+          "value": "https://example.org/source"
+        }
+      ],
+      "negative_expected_findings": 0
+    },
+    "ctr_opportunities": {
+      "instruction": "Report SUPPLIED_LOW_CTR_REVIEW only if supplied impressions>=100, position from1 through10, and clicks/impressions<0.03. All three fields are needed and must be cited. A10percent CTR does not meet this rule. Never invent future clicks or rankings.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "clicks",
+          "value": 20
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "impressions",
+          "value": 200
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "position",
+          "value": 7
+        }
+      ],
+      "negative_expected_findings": 0
+    },
+    "action_plan": {
+      "instruction": "Report HIGH_PRIORITY_REVIEW only for a supplied finding whose severity is high or critical. Low severity is not a high-priority finding. Cite finding_code and severity;do not reinterpret the source finding as a newly observed page issue.",
+      "negative_facts": [
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "finding_code",
+          "value": "MISSING_TITLE"
+        },
+        {
+          "source": "USER_INPUT",
+          "observed_at": "2026-11-10T00:00:00Z",
+          "field": "severity",
+          "value": "low"
+        }
+      ],
+      "negative_expected_findings": 0
+    }
+  }
+}

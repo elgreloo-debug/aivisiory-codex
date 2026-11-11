@@ -1,0 +1,486 @@
+{
+  "status": "FAIL",
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "max_calls": 25,
+  "previous_cases_skipped": 29,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 25,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "search_intent",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 27,
+        "total_tokens": 399
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 2099
+    },
+    {
+      "status": "FAIL",
+      "service": "search_intent",
+      "language": "ru",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_ORACLE_MISMATCH",
+      "contract_summary": {
+        "expected_label": "TRANSACTIONAL_QUERY_REVIEW",
+        "observed_label": "MISSING_DESCRIPTION",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 128,
+        "total_tokens": 543
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "search_intent",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 27,
+        "total_tokens": 401
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 270
+    },
+    {
+      "status": "FAIL",
+      "service": "search_intent",
+      "language": "uk",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_ORACLE_MISMATCH",
+      "contract_summary": {
+        "expected_label": "TRANSACTIONAL_QUERY_REVIEW",
+        "observed_label": "MISSING_DESCRIPTION",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 416,
+        "completion_tokens": 133,
+        "total_tokens": 549
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "search_intent",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 27,
+        "total_tokens": 402
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 283
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 28,
+        "total_tokens": 400
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 384
+    },
+    {
+      "status": "FAIL",
+      "service": "geo_readiness",
+      "language": "ru",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_ORACLE_MISMATCH",
+      "contract_summary": {
+        "expected_label": "ENTITY_CLARITY_REVIEW",
+        "observed_label": "MISSING_TITLE",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 454,
+        "completion_tokens": 149,
+        "total_tokens": 603
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 27,
+        "total_tokens": 401
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 175
+    },
+    {
+      "status": "FAIL",
+      "service": "geo_readiness",
+      "language": "uk",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_ORACLE_MISMATCH",
+      "contract_summary": {
+        "expected_label": "ENTITY_CLARITY_REVIEW",
+        "observed_label": "MISSING_TITLE",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 455,
+        "completion_tokens": 143,
+        "total_tokens": 598
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "geo_readiness",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 27,
+        "total_tokens": 402
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 310
+    },
+    {
+      "status": "PASS",
+      "service": "ai_mentions",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 27,
+        "total_tokens": 398
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 186
+    },
+    {
+      "status": "FAIL",
+      "service": "ai_mentions",
+      "language": "ru",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_ORACLE_MISMATCH",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+        "observed_label": "MISSING_DESCRIPTION",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 461,
+        "completion_tokens": 143,
+        "total_tokens": 604
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ai_mentions",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 373,
+        "completion_tokens": 27,
+        "total_tokens": 400
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 269
+    },
+    {
+      "status": "FAIL",
+      "service": "ai_mentions",
+      "language": "uk",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_ORACLE_MISMATCH",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_CITATIONS_REVIEW",
+        "observed_label": "MISSING_DESCRIPTION",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 462,
+        "completion_tokens": 169,
+        "total_tokens": 631
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ai_mentions",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 27,
+        "total_tokens": 401
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 420
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 27,
+        "total_tokens": 399
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 375
+    },
+    {
+      "status": "FAIL",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_EVIDENCE_COVERAGE",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_LOW_CTR_REVIEW",
+        "observed_label": "SUPPLIED_LOW_CTR_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 488,
+        "completion_tokens": 189,
+        "total_tokens": 677
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 27,
+        "total_tokens": 401
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 324
+    },
+    {
+      "status": "FAIL",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_EVIDENCE_COVERAGE",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_LOW_CTR_REVIEW",
+        "observed_label": "SUPPLIED_LOW_CTR_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 489,
+        "completion_tokens": 197,
+        "total_tokens": 686
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 375,
+        "completion_tokens": 27,
+        "total_tokens": 402
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 273
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 28,
+        "total_tokens": 399
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 191
+    },
+    {
+      "status": "FAIL",
+      "service": "action_plan",
+      "language": "ru",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_ORACLE_MISMATCH",
+      "contract_summary": {
+        "expected_label": "HIGH_PRIORITY_REVIEW",
+        "observed_label": "MISSING_TITLE",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 451,
+        "completion_tokens": 151,
+        "total_tokens": 602
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 373,
+        "completion_tokens": 27,
+        "total_tokens": 400
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 288
+    },
+    {
+      "status": "FAIL",
+      "service": "action_plan",
+      "language": "uk",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_ORACLE_MISMATCH",
+      "contract_summary": {
+        "expected_label": "HIGH_PRIORITY_REVIEW",
+        "observed_label": "MISSING_TITLE",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 452,
+        "completion_tokens": 176,
+        "total_tokens": 628
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "action_plan",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 27,
+        "total_tokens": 401
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 266
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

@@ -1,0 +1,52 @@
+{
+  "status": "FAIL_QUALITY_ACCEPTANCE",
+  "suite": "legacy54-case quality contract",
+  "cases": 54,
+  "counts": {
+    "PASS": 38,
+    "UNSTABLE": 1,
+    "FAIL": 15
+  },
+  "new_calls_this_turn": 43,
+  "quality_calls_including_prior_runs": 55,
+  "known_quality_tokens": 26850,
+  "requests_with_unknown_usage": 1,
+  "service_counts": {
+    "content": {
+      "PASS": 6
+    },
+    "keyword_recommendations": {
+      "PASS": 5,
+      "UNSTABLE": 1
+    },
+    "content_gaps": {
+      "PASS": 6
+    },
+    "search_intent": {
+      "FAIL": 3,
+      "PASS": 3
+    },
+    "ai_page_analysis": {
+      "PASS": 6
+    },
+    "geo_readiness": {
+      "FAIL": 3,
+      "PASS": 3
+    },
+    "ai_mentions": {
+      "FAIL": 3,
+      "PASS": 3
+    },
+    "ctr_opportunities": {
+      "FAIL": 3,
+      "PASS": 3
+    },
+    "action_plan": {
+      "FAIL": 3,
+      "PASS": 3
+    }
+  },
+  "full_service_acceptance": false,
+  "production_enabled": false,
+  "scoped_v2_live_status": "NOT_RUN"
+}

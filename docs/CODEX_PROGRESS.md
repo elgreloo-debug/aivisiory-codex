@@ -1,12 +1,14 @@
-# Краткий журнал Codex — 10 ноября 2026
+# Краткий журнал Codex — 11 ноября 2026
 
-## Последний этап: первый live quality FAIL и адресная диагностика
+## Последний этап: полный исходный Groq benchmark и адресный аудит
 
-База Git `1f9efd4`. [Run42833892652](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/42833892652),head8392ccd:10PASS/1FAIL/43NOT_RUN,11requests;остановкаkeyword_recommendations/uk/positive сQUALITY_CONTRACT_REJECTED. [Исходныйreport](../verification/groq-quality-run-42833892652/report.json),[receipt](../verification/groq-quality-run-42833892652/receipt.json). 4863tokens известныдля10PASS;usageнеудачногозапроса старыйrunner не сохранил. Точнаяпричина недоступна,сыройотклонённыйответ не сохранялся. Полныйquality PASS не заявлен.
+Код до новых live-тестов73183a9. По поручению владельца Actions запущены отего аккаунта:ровно43 новыхrequests×≤512outputtokens,безповторов ранееисполненныхкейсов. Исходныйнабор54 выполненполностью: **38PASS/15FAIL/1UNSTABLE/0NOT_RUN**. [Матрица](../verification/groq-completion-2026-11-11/matrix.json),[summary](../verification/groq-completion-2026-11-11/summary.json),[аудит](GROQ_AUDIT_2026_11_11_RU.md). 26850tokens известныдля54из55qualityrequests;usageодногостарогоFAIL неизвестен. Цена нерассчитана. Триlive-smoke запроса —отдельныйисторическийscope,неповторялись.
 
-Добавленыfixed reason enums иsafe usage дляFAIL;filterslanguage/scenario позволяютодинцелевойrequest вместо54. Оракулы/schema/refs/confidence/locale-checksнеослаблены;нет retries/fallback/budgetincrease. **490PHP/60actualPython→PHP assertions и26Python unittest cases PASS**;последнийtargetguardtypes отдельноPASS. [Диагностическийreceipt](../verification/groq-quality-diagnostics-2026-11-10/receipt.json),[инструкция](GROQ_CLOSURE_RU.md). НовыхGroqcallsприразборе0.
+Исправлены найденные дефекты:оценка200outputtokens→шаблон2048 (воспроизведён наархивномsource),outputcapпередаётсяbuilderиreservationgate;отсутствиеcap/обходныеn,tools,max_completion_tokens/null/неправильныеmessages блокируются. Executiongate/customerbillingостаютсяfalse;стоимостьinput всёещёestimate,неinvoice.
 
-СледующийконкретныйшагпослемалогоPR:одинmanualcase service=keyword_recommendations,language=uk,scenario=positive. Проверитьreason;неповторятьуспешные10случаев иневидаватьнестабильныйповторзаотменуисторическогоFAIL. Остальные43случаяпоканеисполнялись. Customer/prod/billingнеподключены.
+Реальныеfailuresвыявили дефектbenchmarkprompt:смешение9меток иfindingпри любыхfacts. Scopedversion `groq-quality-scoped-20261111` разделяетусловияуслуг;добавлены непустые корректныеконтрпримеры. **81 локальныйcase,625PHP/87actualPython→PHPchain/22budgetassertions и34Python unittest cases PASS**,14relatedPHP suitesPASS. Новыеscopedпромпты live **NOT_RUN**;старые54неповышаются до новойприёмки,checkpointдрейфблокируется. [Receipt](../verification/groq-completion-2026-11-11/receipt.json).
+
+Среда:existingdisposableMySQL былаstopped,запущена с прежнимтомом;schedulerвосстановился. Customerdata/keys/backup нечитались/неудалялись. Все43networkcallsсинтетические,secretтолькоGitHubActions,productionнеподключён. СледующийliveшагпослеPRreview:search_intent/en/all(3case),нетавтоматического81-run.
 
 ## Сохранённые показатели
 
@@ -16,6 +18,6 @@
 
 ## Продолжение утверждённого плана
 
-СледующийGroqэтап: получитьновыйmanual benchmark report,разобратьsemanticfailures итолько затемcustomerpersistence/ACL/UI/PDF integration. Параллельнаяочередь: реализовать fail-closed pilot limits в фактических путях импорта/очереди, с адресной проверкой до записи; затем runtime roles/retention coverage. Продолжение decline matrix остаётся в очереди. Задачи брать из [единого списка](LOCAL_COMPLETION_RU.md) и [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
+СледующийGroqэтап:реально принять scoped-промпты малымипакетами,содержательно проверитьязык/рекомендации,затемcustomerpersistence/ACL/UI/PDF integration. Параллельнаяочередь: реализовать fail-closed pilot limits в фактических путях импорта/очереди, с адресной проверкой до записи; затем runtime roles/retention coverage. Продолжение decline matrix остаётся в очереди. Задачи брать из [единого списка](LOCAL_COMPLETION_RU.md) и [очереди](EXECUTION_QUEUE_RU.md): независимые доказательства для оставшихся 203 факторов или оставшиеся semantic/quality контрпримеры native-импортов. Отображение source-quality во всех четырёх views в описанном scope завершено. Native browser upload/resume в описанной области завершён; дополнительные схемы, полный факторный анализ и масштабирование JSON до миллиона остаются открытыми.
 
 Разрешён ограниченный ручной Groq test через Actions по описанному workflow; остальные реальные API/OAuth/платежи/production не подключать. Не объявлять ручную доступность/PDF-UA, измеренные RPO/RTO и пилот принятыми по fixtures. Выбранный delegated baseline не означает runtime enforcement или юридическую сертификацию. Исторические receipts, .local, ключи, backup и рабочие данные сохранять. Один push на завершённый этап. Владелец поручил выполнять весь доступный локальный список; обычные следующие локальные этапы уже разрешены, внешние/live/pilot ограничения сохраняются.

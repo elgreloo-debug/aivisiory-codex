@@ -48,13 +48,12 @@ class QualitySuite(unittest.TestCase):
     def test_bad_filter_before_network(self):
         for language,scenario in [('invalid','positive'),('en','invalid')]:
             with self.assertRaises(ValueError):m.run_suite(KEY,'content',lambda *_:self.fail('network'),fake_php,language=language,scenario=scenario)
-    def test_pending_skips_pass_and_fail(self):
-        pending=m.pending_cases()
-        self.assertEqual(len(pending),25)
-        self.assertNotIn(('content','en','positive'),pending)
-        self.assertNotIn(('search_intent','en','positive'),pending)
-        r=m.run_suite(KEY,'all',lambda *_:{},fake_php,only_cases=pending)
-        self.assertEqual(r['calls_attempted'],25);self.assertEqual(r['previous_cases_skipped'],29)
+    def test_prior_suite_checkpoint_cannot_skip_new_prompt_cases(self):
+        with self.assertRaisesRegex(ValueError,'CHECKPOINT_SUITE_DRIFT'):m.pending_cases()
+    def test_all_scoped_cases_include_nonempty_counterexamples(self):
+        r=m.run_suite(KEY,'all',lambda *_:{},fake_php,scenario='all')
+        self.assertEqual(r['calls_attempted'],81);self.assertEqual(len([c for c in r['checks'] if c['scenario']=='negative']),27)
+        self.assertEqual(r['suite_version'],'groq-quality-scoped-20261111')
     def test_distinct_contract_failure_can_continue_but_http_cannot(self):
         cases={('content','en','positive'),('content','en','no_evidence')}
         def php(*args):
@@ -70,11 +69,12 @@ class QualitySuite(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);(root/'config').mkdir();(root/'verification').mkdir();(root/'tests/fixtures/groq_quality_20261110').mkdir(parents=True)
             fixture=root/'tests/fixtures/groq_quality_20261110/cases.json';fixture.write_text('{}')
-            report=root/'verification/report.json';report.write_text(json.dumps({'model':'openai/gpt-oss-120b','checks':[{'service':'content','language':'en','scenario':'positive','status':'PASS'},{'service':'content','language':'en','scenario':'no_evidence','status':'FAIL'}]}))
+            report=root/'verification/report.json';report.write_text(json.dumps({'suite_version':m.SUITE_VERSION,'execution_complete':True,'model':'openai/gpt-oss-120b','checks':[{'service':'content','language':'en','scenario':'positive','status':'PASS'},{'service':'content','language':'en','scenario':'no_evidence','status':'FAIL'}]}))
+            rules=root/'tests/fixtures/groq_quality_20261111/rules.json';rules.parent.mkdir(parents=True);rules.write_text('{}')
             row={'path':'verification/report.json','sha256':hashlib.sha256(report.read_bytes()).hexdigest()}
-            checkpoint={'model':'openai/gpt-oss-120b','fixture_sha256':hashlib.sha256(fixture.read_bytes()).hexdigest(),'reports':[row],'seen_cases':2,'remaining_cases':52}
+            checkpoint={'suite_version':m.SUITE_VERSION,'execution_complete':True,'model':'openai/gpt-oss-120b','fixture_sha256':hashlib.sha256(fixture.read_bytes()).hexdigest(),'semantic_fixture_sha256':hashlib.sha256(rules.read_bytes()).hexdigest(),'reports':[row],'seen_cases':2,'remaining_cases':79}
             cp=root/'config/groq_benchmark_checkpoint_20261111.json';cp.write_text(json.dumps(checkpoint))
-            self.assertEqual(len(m.pending_cases(root)),52)
+            self.assertEqual(len(m.pending_cases(root)),79)
             report.write_text('changed')
             with self.assertRaisesRegex(ValueError,'REPORT_DRIFT'):m.pending_cases(root)
             row['path']='../escape';cp.write_text(json.dumps(checkpoint))
@@ -87,4 +87,21 @@ class QualitySuite(unittest.TestCase):
         self.assertNotIn(KEY,json.dumps(summary));self.assertEqual(summary['observed_label'],'UNKNOWN_LABEL');self.assertEqual(summary['evidence_refs'],['fact_0'])
         response['choices'][0]['message']['content']=json.dumps({'findings':[{'finding':'MISSING_TITLE','confidence':'HIGH','evidence_refs':[]}]})
         self.assertEqual(m.safe_rejection_summary(response,'content')['confidence'],'HIGH')
+    def test_partial_progress_never_claims_pass_or_loses_inflight_count(self):
+        snapshots=[]
+        def record(report):snapshots.append(json.loads(json.dumps(report)))
+        result=m.run_suite(KEY,'content',lambda *_:{},fake_php,language='en',scenario='positive',on_progress=record)
+        self.assertEqual(result['status'],'PASS');self.assertTrue(result['execution_complete'])
+        self.assertEqual(snapshots[0]['status'],'RUNNING');self.assertFalse(snapshots[0]['execution_complete'])
+        self.assertEqual(snapshots[1]['calls_attempted'],1);self.assertEqual(snapshots[1]['case_in_progress']['service'],'content')
+        self.assertTrue(snapshots[-1]['execution_complete']);self.assertNotIn(KEY,json.dumps(snapshots))
+    def test_main_persists_atomic_sanitized_report(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            report={'status':'PASS','calls_attempted':1,'execution_complete':True,'checks':[]}
+            with patch.object(m,'ROOT',Path(directory)),patch.object(m,'run_suite',return_value=report),patch.dict(m.os.environ,{'GROQ_QUALITY_AUTHORIZED':'YES','GROQ_API_KEY':KEY},clear=True):
+                self.assertEqual(m.main(),0)
+            path=Path(directory)/'verification/groq-quality-actions/report.json'
+            self.assertEqual(json.loads(path.read_text()),report);self.assertNotIn(KEY,path.read_text());self.assertEqual(list(path.parent.glob('.groq-progress-*')),[])
 if __name__=='__main__':unittest.main()

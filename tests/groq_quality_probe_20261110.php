@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/../scripts/groq_quality_bridge_20261110.php';
 $n=0;function gq(bool $ok,string $why):void{global $n;$n++;if(!$ok)throw new RuntimeException($why);}
 function gqReject(callable $fn):void{try{$fn();throw new LogicException('invalid benchmark accepted');}catch(InvalidArgumentException $e){gq(true,'rejected');}}
-foreach(GroqQualityProbe::cases() as $service=>$case)foreach(['en','ru','uk'] as $lang)foreach(['positive','no_evidence'] as $scenario){
+foreach(GroqQualityProbe::cases() as $service=>$case)foreach(['en','ru','uk'] as $lang)foreach(['positive','negative','no_evidence'] as $scenario){
  $request=GroqQualityProbe::prepare($service,$lang,$scenario);$body=$request['body'];gq($body['model']==='openai/gpt-oss-120b'&&$body['max_tokens']===512&&$body['reasoning_effort']==='low'&&$body['stream']===false,'bounded model request');gq(strlen(json_encode($body))<=4096,'request size');gq($request['prepared']['provider_called']===false,'no model called');
  $f=['finding'=>$case['expected_finding'],'evidence_refs'=>array_map(fn($i)=>'fact_'.$i,array_keys($case['facts'])),'confidence'=>'LOW','recommendation'=>['en'=>'Review supplied fields','ru'=>'Проверьте предоставленные поля','uk'=>'Перевірте надані поля'][$lang],'verification_method'=>'Repeat against same supplied fields'];
  $envelope=['object'=>'chat.completion','model'=>'openai/gpt-oss-120b','choices'=>[['index'=>0,'finish_reason'=>'stop','message'=>['role'=>'assistant','content'=>json_encode(['findings'=>$scenario==='positive'?[$f]:[]])]]],'usage'=>['prompt_tokens'=>100,'completion_tokens'=>100,'total_tokens'=>200]];

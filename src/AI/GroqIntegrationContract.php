@@ -17,8 +17,8 @@ final class GroqIntegrationContract {
   self::model($body['model']);
   if(array_key_exists('temperature',$body)&&((!is_int($body['temperature'])&&!is_float($body['temperature']))||!is_finite((float)$body['temperature'])||$body['temperature']<0||$body['temperature']>2))throw new \InvalidArgumentException('INVALID_TEMPERATURE');
   if(array_key_exists('reasoning_effort',$body)&&!in_array($body['reasoning_effort'],['low','medium','high'],true))throw new \InvalidArgumentException('INVALID_REASONING_EFFORT');
-  if(($body['response_format']['type']??null)!=='json_object')throw new \InvalidArgumentException('JSON_MODE_REQUIRED');
-  if(!is_array($body['messages']??null)||count($body['messages'])!==2||($body['messages'][0]['role']??null)!=='system'||($body['messages'][1]['role']??null)!=='user')throw new \InvalidArgumentException('INVALID_MESSAGES');
+  if(!is_array($body['response_format']??null)||array_keys($body['response_format'])!==['type']||($body['response_format']['type']??null)!=='json_object')throw new \InvalidArgumentException('JSON_MODE_REQUIRED');
+  if(!is_array($body['messages']??null)||!array_is_list($body['messages'])||count($body['messages'])!==2||($body['messages'][0]['role']??null)!=='system'||($body['messages'][1]['role']??null)!=='user')throw new \InvalidArgumentException('INVALID_MESSAGES');
   if(!is_int($body['max_tokens']??null) || $body['max_tokens']>2048 || $body['max_tokens']<1)throw new \InvalidArgumentException('TOKEN_LIMIT_REQUIRED');
   foreach($body['messages'] as $message){if(!is_array($message)||count($message)!==2||array_diff(array_keys($message),['role','content']))throw new \InvalidArgumentException('INVALID_MESSAGES');if(!is_string($message['content']??null)||trim($message['content'])===''||strlen($message['content'])>32768||!preg_match('//u',$message['content'])||str_contains($message['content'],"\0"))throw new \InvalidArgumentException('INVALID_MESSAGE_CONTENT');}
   if(array_key_exists('stream',$body) && $body['stream']!==false)throw new \InvalidArgumentException('STREAMING_NOT_ALLOWED');
