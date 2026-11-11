@@ -1,5 +1,5 @@
 {
-  "version": "provider-readiness-20261111-groq-mentions-r2",
+  "version": "provider-readiness-20261111-groq-import-ui",
   "external_calls": "PRODUCT_DISABLED_MANUAL_GROQ_TESTS_EXPLICIT_ONLY",
   "providers": {
     "groq": {
@@ -31,7 +31,9 @@
         "source": "USER_IMPORTED_UNVERIFIED",
         "live_dispatch": false,
         "customer_billing": false,
-        "evidence": "verification/groq-workbench-2026-11-11/receipt.json"
+        "evidence": "verification/groq-workbench-2026-11-11/receipt.json",
+        "authenticated_form": true,
+        "ui_evidence": "verification/groq-import-ui-2026-11-11/receipt.json"
       },
       "historical_scoped_counts": {
         "PASS": 75,

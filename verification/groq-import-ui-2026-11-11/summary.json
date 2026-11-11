@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "browser_checks": 125,
+  "php_mysql_suites": 4,
+  "related_assertions": 1573,
+  "new_groq_calls": 0,
+  "translations": {
+    "keys_per_locale": 17,
+    "locales": [
+      "en",
+      "ru",
+      "uk",
+      "ua"
+    ],
+    "status": "PASS",
+    "evidence": "Observed PHP comparison of equal keys and nonempty strings"
+  },
+  "php_syntax": "PASS",
+  "js_syntax": "PASS",
+  "scope": "Authenticated imported envelopes for two modes;no live dispatch,billing or manual accessibility acceptance"
+}
