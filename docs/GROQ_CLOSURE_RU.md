@@ -12,7 +12,8 @@
 | Атомарное списание | Disposable wallet/ledger, rollback при конфликте ledger, повтор без двойного списания | Реальное клиентское списание не включено и не принято |
 | Счёт провайдера | Canonical matcher/CLI: raw или hashed request ID, суммы/токены/дубликаты/пропуски | Нет настоящего счёта/usage-export; реальная сверка не выполнена |
 | Стоимость | Integer microUSD, строгий снимок/лимиты/request binding; публичный reference90 calls=$0.010889 | Не invoice, не активный клиентский тариф; cache-discount в оценке не применялся |
-| Смысловое качество | Последняя применимая bounded-матрица81/81 PASS (72r1+9r2); старые6FAIL сохранены | Полный смысл услуг, естественность текста и независимая пользовательская приёмка открыты |
+| Три конкретных замечания | По последним применимым r3/r4/r5:27/27 EN/RU/UK positive/negative/empty PASS | Только bounded benchmark, не универсальная проверка импортов |
+| Смысловое качество | Старый81-case benchmark сохранён;новые критерии target/source/verification проверены адресно | Полный смысл услуг и независимая human-приёмка открыты |
 
 Девять контрактов: content, keyword_recommendations, content_gaps, search_intent, ai_page_analysis, geo_readiness, ai_mentions, ctr_opportunities, action_plan. Новая импортная ветка имеет собственную версию методики и не создаёт native-factor evidence. Прежние native-режимы и история не переписываются. Из9 контрактов только6 ранее явно назначены Groq; общая поддержка кандидатов не означает production-маршрут.
 
@@ -32,3 +33,6 @@
 
 
 Последний реальный запуск: [43015849243](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43015849243). [Доказательства](../verification/groq-live-clients-2026-11-11/receipt.json), [замечания к смыслу](../verification/groq-live-clients-2026-11-11/semantic-review.json). Только9 новых EN positive requests,без retries; предыдущие81 не повторялись. Наличие9 технических PASS не устранило неподтверждённый campaign-контекст CTR и два замечания к конкретности рекомендаций.
+
+
+Адресный пакет качества: [матрица27](../verification/groq-detail-r3-2026-11-11/matrix-current.json),[receipt](../verification/groq-detail-r3-2026-11-11/receipt.json). История39attempts включает1HTTP429,2старых automated quality FAIL и дальнейшие исправления;24327reported tokens известны для38ответов. Неизменённые успешные группы не повторялись. В RU/UK исправлен обнаруженный английский verification;осталось редакторское замечание к UA search_intent,не полная смысловая приёмка. Критерии применяются к scoped Actions-промптам;произвольные импорты остаются unverified/human review required.

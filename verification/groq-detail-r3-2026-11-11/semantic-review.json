@@ -1,0 +1,13 @@
+{
+  "reviewer": "assistant",
+  "scope": "Nine latest positive findings inspected for the three specific defects;not independent human/full-service acceptance",
+  "specific_defects": {
+    "content_gaps": "Own/client content explicitly targeted;both topic fields used in verification.",
+    "search_intent": "Verification checks query and literal buy.",
+    "ctr_opportunities": "Source-neutral recommendation;formula/position range checked;RU/UK verification localized."
+  },
+  "editorial_reservations": [
+    "Ukrainian search_intent phrase покупкову намірність is awkward;broader style review remains open."
+  ],
+  "full_semantic_acceptance": false
+}

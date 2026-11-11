@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "service": "ctr_opportunities",
+  "language": "ru",
+  "scenario": "negative",
+  "input_sha256": "a4beadaa6f1fa0c450b5db06a6dbf8e963d9199cb1ee017a1c32905a775b68b3",
+  "response_sha256": "fb4c9ad0112dcd6af01b13860f8070e54209538f4c3d137a6cdd31c0c83edb0c",
+  "provider_request_id_sha256": "4f226d33f96e9c8ba4af62619ad347304b0e689920127fb03e757817d4706a0c",
+  "recommendations": 0,
+  "source": "USER_IMPORTED_AI_OBSERVATIONS",
+  "html_checked": true,
+  "pdf_sha256": "327695a82e0bd8e5dc7b86bc71e579e2eec4564102b23289c5228e4b7f8a6feb",
+  "pdf_bytes": 393912,
+  "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+  "database_saved": false,
+  "source_verified": false,
+  "customer_charge_allowed": false,
+  "manual_pdf_acceptance": false
+}

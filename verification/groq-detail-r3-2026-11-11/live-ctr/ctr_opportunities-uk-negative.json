@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "service": "ctr_opportunities",
+  "language": "uk",
+  "scenario": "negative",
+  "input_sha256": "5a3d0cda4f8d99c6745d126cfddc43dbc4c0318da6354e2d698b3ef885ae884f",
+  "response_sha256": "9234031f59d20b23e4886958f0d7b3227f6cd22bb7a9848e54c100b35e0fa388",
+  "provider_request_id_sha256": "3b2ea72f6131f1ad22b31df7d693a186b07dc893f4b2aae2bec89687d77b0386",
+  "recommendations": 0,
+  "source": "USER_IMPORTED_AI_OBSERVATIONS",
+  "html_checked": true,
+  "pdf_sha256": "89ff61d2177d29f8c9f950903513f5705f32e3d1a6f60e1c0cd70f205712b985",
+  "pdf_bytes": 393745,
+  "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+  "database_saved": false,
+  "source_verified": false,
+  "customer_charge_allowed": false,
+  "manual_pdf_acceptance": false
+}

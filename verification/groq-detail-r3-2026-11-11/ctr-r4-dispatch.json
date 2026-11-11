@@ -1,0 +1,21 @@
+{
+  "source_commit": "be7f5eaee171751e7350000c296f2077182b019a",
+  "service": "ctr_opportunities",
+  "max_calls": 9,
+  "max_output_tokens_per_call": 512,
+  "automatic_retries": 0,
+  "quota_window_elapsed_seconds": 421,
+  "prior_completed_services_repeated": false,
+  "previous_runs": [
+    43024296621,
+    43023705414,
+    43015849243,
+    42981117108,
+    42978768671,
+    42978694479,
+    42978619192,
+    42978548383,
+    42977721771,
+    42977621767
+  ]
+}

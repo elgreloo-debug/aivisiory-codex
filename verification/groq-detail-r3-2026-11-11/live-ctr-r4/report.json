@@ -1,0 +1,209 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "PASS",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "client_chain_validation": true,
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 295,
+        "total_tokens": 924
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_LOW_CTR_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1",
+            "fact_2"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Review the data and confirm the source before deciding on any changes.",
+          "verification_method": "Recompute clicks / impressions using the literal fields: clicks / impressions = 1 / 200 = 0.005 (< 0.03) and verify position using the literal field: position = 7 is within 1-10."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 1074
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 629,
+        "completion_tokens": 81,
+        "total_tokens": 710
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 476
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 34,
+        "total_tokens": 549
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 435
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 631,
+        "completion_tokens": 262,
+        "total_tokens": 893
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_LOW_CTR_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1",
+            "fact_2"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Проверьте источник данных и подтвердите, что предоставленные значения кликов, показов и позиции корректны, прежде чем рассматривать какие‑либо изменения.",
+          "verification_method": "Recompute clicks / impressions using the fields clicks and impressions (1 / 200 = 0.005) and verify that position is in the range 1-10 (position = 7)."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 1113
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 631,
+        "completion_tokens": 81,
+        "total_tokens": 712
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 433
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 517,
+        "completion_tokens": 30,
+        "total_tokens": 547
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 237
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 632,
+        "completion_tokens": 231,
+        "total_tokens": 863
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_LOW_CTR_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1",
+            "fact_2"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте, чи правильне джерело даних, перш ніж розглядати будь‑які зміни.",
+          "verification_method": "Recompute clicks / impressions using fields clicks and impressions (1/200 = 0.005) and verify position is in the range 1-10 (position=7)."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 929
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 632,
+        "completion_tokens": 81,
+        "total_tokens": 713
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 448
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 30,
+        "total_tokens": 548
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 362
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

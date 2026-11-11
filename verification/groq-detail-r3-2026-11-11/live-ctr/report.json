@@ -1,0 +1,197 @@
+{
+  "suite_version": "groq-quality-scoped-20261111",
+  "status": "FAIL",
+  "execution_complete": true,
+  "model": "openai/gpt-oss-120b",
+  "scope": "Synthetic task oracles and product PHP validators; manual semantic review still required",
+  "client_chain_validation": true,
+  "max_calls": 9,
+  "previous_cases_skipped": 0,
+  "continue_quality_failures": true,
+  "max_output_tokens_per_call": 512,
+  "calls_attempted": 9,
+  "checks": [
+    {
+      "status": "FAIL",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_CTR_VERIFICATION_REQUIRED",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_LOW_CTR_REVIEW",
+        "observed_label": "SUPPLIED_LOW_CTR_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1",
+          "fact_2"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 232,
+        "total_tokens": 796
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 564,
+        "completion_tokens": 102,
+        "total_tokens": 666
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 484
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 450,
+        "completion_tokens": 29,
+        "total_tokens": 479
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 397
+    },
+    {
+      "status": "FAIL",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "positive",
+      "code": "QUALITY_CONTRACT_REJECTED",
+      "reason": "QUALITY_CTR_VERIFICATION_REQUIRED",
+      "contract_summary": {
+        "expected_label": "SUPPLIED_LOW_CTR_REVIEW",
+        "observed_label": "SUPPLIED_LOW_CTR_REVIEW",
+        "confidence": "LOW",
+        "evidence_refs": [
+          "fact_0",
+          "fact_1",
+          "fact_2"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 566,
+        "completion_tokens": 216,
+        "total_tokens": 782
+      }
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 566,
+        "completion_tokens": 76,
+        "total_tokens": 642
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 576
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "ru",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 452,
+        "completion_tokens": 29,
+        "total_tokens": 481
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 268
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "positive",
+      "usage": {
+        "prompt_tokens": 567,
+        "completion_tokens": 262,
+        "total_tokens": 829
+      },
+      "findings": [
+        {
+          "finding": "SUPPLIED_LOW_CTR_REVIEW",
+          "evidence_refs": [
+            "fact_0",
+            "fact_1",
+            "fact_2"
+          ],
+          "confidence": "LOW",
+          "recommendation": "Перевірте, чи можна підвищити CTR, оптимізувавши креативи та таргетинг, оскільки поточний CTR (clicks/impressions) нижчий за 3 % при достатній кількості показів і позиції в діапазоні 1‑10.",
+          "verification_method": "Перерахувати clicks / impressions і перевірити, що position знаходиться в діапазоні 1-10, використовуючи поля clicks, impressions та position."
+        }
+      ],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 1025
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "negative",
+      "usage": {
+        "prompt_tokens": 567,
+        "completion_tokens": 96,
+        "total_tokens": 663
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 683
+    },
+    {
+      "status": "PASS",
+      "service": "ctr_opportunities",
+      "language": "uk",
+      "scenario": "no_evidence",
+      "usage": {
+        "prompt_tokens": 453,
+        "completion_tokens": 29,
+        "total_tokens": 482
+      },
+      "findings": [],
+      "redactions": [],
+      "manual_semantic_review_required": true,
+      "source_truth_verified": false,
+      "product_integration_accepted": false,
+      "elapsed_ms": 273
+    }
+  ],
+  "customer_data_sent": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_service_acceptance": false,
+  "requests_not_attempted": 0
+}

@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__.'/../src/AI/OfflineAIService.php';require_once __DIR__.'/../src/AI/ProviderRequestBuilder.php';require_once __DIR__.'/../src/AI/GroqFixtureReview.php';
+require_once __DIR__.'/groq_recommendation_detail_20261111.php';require_once __DIR__.'/../src/AI/OfflineAIService.php';require_once __DIR__.'/../src/AI/ProviderRequestBuilder.php';require_once __DIR__.'/../src/AI/GroqFixtureReview.php';
 use AIVisiory\AI\{OfflineAIService,ProviderRequestBuilder,GroqFixtureReview,AIInputPrivacy};
 /** Synthetic operator benchmark only. Never connects to network, database or customer wallets. */
 final class GroqQualityProbe {
  public const SUITE_VERSION='groq-quality-scoped-20261111';
  public const MODEL='openai/gpt-oss-120b',TOKENS=512;
  public static function reason(Throwable $error):string {
-  $message=$error->getMessage();$known=['CLIENT_CHAIN_REJECTED','CLIENT_CHAIN_REQUEST_ID_REQUIRED','CLIENT_CHAIN_EMPTY_EVIDENCE','QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH','QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH','INVALID_USAGE','INCONSISTENT_USAGE','MISSING_USAGE','GROQ_ERROR_RESPONSE','INVALID_CHOICES','INVALID_GROQ_JSON','INVALID_GROQ_ENVELOPE','NOT_CHAT_COMPLETION'];
+  $message=$error->getMessage();$known=['QUALITY_DETAIL_REQUIRED','QUALITY_CONTENT_TARGET_REQUIRED','QUALITY_INTENT_VERIFICATION_REQUIRED','QUALITY_UNSUPPORTED_CAMPAIGN_CONTEXT','QUALITY_CTR_VERIFICATION_REQUIRED','QUALITY_CTR_SOURCE_CONFIRMATION_REQUIRED','QUALITY_VERIFICATION_LOCALE_REQUIRED','CLIENT_CHAIN_REJECTED','CLIENT_CHAIN_REQUEST_ID_REQUIRED','CLIENT_CHAIN_EMPTY_EVIDENCE','QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH','QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH','INVALID_USAGE','INCONSISTENT_USAGE','MISSING_USAGE','GROQ_ERROR_RESPONSE','INVALID_CHOICES','INVALID_GROQ_JSON','INVALID_GROQ_ENVELOPE','NOT_CHAT_COMPLETION'];
   if(in_array($message,$known,true))return $message;
   return ['Invalid finding'=>'INVALID_FINDING','Invalid confidence'=>'INVALID_CONFIDENCE','Invalid recommendation'=>'INVALID_RECOMMENDATION','Invalid verification_method'=>'INVALID_VERIFICATION_METHOD','Unknown evidence reference'=>'UNKNOWN_EVIDENCE_REFERENCE','Missing evidence references'=>'MISSING_EVIDENCE_REFERENCES','Invalid JSON'=>'INVALID_MODEL_JSON'][$message]??'UNCLASSIFIED_CONTRACT_FAILURE';
  }
@@ -20,10 +20,12 @@ final class GroqQualityProbe {
   $body=$request['body'];$body['max_tokens']=self::TOKENS;$body['reasoning_effort']='low';$body['stream']=false;
   $prefix=['en'=>'Review','ru'=>'Проверьте','uk'=>'Перевірте'][$lang];
   $body['messages'][0]['content'].=' Service task: '.self::rules()[$service]['instruction'].' This is a synthetic evidence review, not a forecast. Return at most one finding and only if the stated condition holds. The only permitted finding label for this task is '.$cases[$service]['expected_finding'].'. If facts are absent or the condition does not hold, return {"findings":[]}. Use LOW confidence because source authenticity is not verified. Cite all supplied fields required by the task condition. Never invent metrics, rankings, revenue, citations or third-party results. Recommendation and verification_method must use the requested language; start recommendation with '.$prefix.'.';
+  if($service==='ctr_opportunities'&&$scenario==='positive'&&$lang!=='en'){$v=$lang==='ru'?'Повторно проверьте':'Повторно перевірте';$body['messages'][0]['content'].=' Start verification_method with '.$v.'. Write its narrative in the requested language; keep only field names and arithmetic in English, never English sentences.';}
   return ['prepared'=>$prepared,'body'=>$body];
  }
  public static function evaluateClient(string $service,string $lang,string $scenario,array $response):array {
   $out=self::evaluate($service,$lang,$scenario,$response);
+  if($scenario==='positive')foreach($out['findings'] as $finding)GroqRecommendationDetail::validate($service,$lang,$finding);
   if($scenario==='no_evidence')throw new InvalidArgumentException('CLIENT_CHAIN_EMPTY_EVIDENCE');
   require_once __DIR__.'/../src/AI/GroqWorkbenchAdapter.php';require_once __DIR__.'/../src/ServiceWorkbench/View.php';require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
   $facts=self::prepare($service,$lang,$scenario)['prepared']['facts'];$digest=\AIVisiory\AI\GroqWorkbenchAdapter::inputDigest($service,$facts,$lang);
@@ -62,5 +64,9 @@ if(realpath($_SERVER['SCRIPT_FILENAME']??'')===__FILE__){
    if(!is_dir($dir)&&!mkdir($dir,0755,true))throw new RuntimeException('CLIENT_CHAIN_REJECTED');
    $file=$dir.'/'.$service.'-'.$lang.'-'.$scenario.'.json';$handle=fopen($file,'x');if(!$handle)throw new RuntimeException('CLIENT_CHAIN_REJECTED');try{fwrite($handle,json_encode($out['client_chain'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)."\n");}finally{fclose($handle);}
   }elseif($r['action']==='evaluate'&&is_array($r['response']??null))$out=GroqQualityProbe::evaluate($service,$lang,$scenario,$r['response']);else throw new InvalidArgumentException('INVALID_QUALITY_ACTION');echo json_encode($out,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
- }catch(Throwable $e){echo json_encode(['status'=>'FAIL','code'=>'QUALITY_CONTRACT_REJECTED','reason'=>GroqQualityProbe::reason($e)],JSON_THROW_ON_ERROR);exit(1);}
+ }catch(Throwable $e){
+  if(($r['action']??null)==='evaluate_client'&&in_array(GroqQualityProbe::reason($e),['QUALITY_DETAIL_REQUIRED','QUALITY_CONTENT_TARGET_REQUIRED','QUALITY_INTENT_VERIFICATION_REQUIRED','QUALITY_UNSUPPORTED_CAMPAIGN_CONTEXT','QUALITY_CTR_VERIFICATION_REQUIRED','QUALITY_CTR_SOURCE_CONFIRMATION_REQUIRED'],true)){
+   try{$review=GroqQualityProbe::evaluate($service,$lang,$scenario,$r['response']);$dir=__DIR__.'/../verification/groq-client-actions';if(is_link($dir)||is_file(dirname($dir).'/receipt.json'))throw new RuntimeException('SEALED_OUTPUT');if(!is_dir($dir)&&!mkdir($dir,0755,true))throw new RuntimeException('OUTPUT_UNAVAILABLE');$file=$dir.'/'.$service.'-'.$lang.'-'.$scenario.'-quality-failure.json';$h=fopen($file,'x');if(!$h)throw new RuntimeException('OUTPUT_EXISTS');try{fwrite($h,json_encode(['status'=>'FAIL','service'=>$service,'language'=>$lang,'scenario'=>$scenario,'reason'=>GroqQualityProbe::reason($e),'findings'=>$review['findings'],'scope'=>'Sanitized finding for bounded quality review,not raw provider envelope'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)."\n");}finally{fclose($h);}}catch(Throwable $ignored){}
+  }
+  echo json_encode(['status'=>'FAIL','code'=>'QUALITY_CONTRACT_REJECTED','reason'=>GroqQualityProbe::reason($e)],JSON_THROW_ON_ERROR);exit(1);}
 }
