@@ -65,6 +65,8 @@ jobs:
           php tests/groq_evidence_hardening_20261110.php
           php tests/groq_quality_probe_20261110.php
           php tests/groq_mentions_regression_20261111.php
+          php tests/groq_live_client_bridge_20261111.php
+          python3 tests/groq_client_chain_20261111.py
           python3 tests/groq_quality_chain_20261110.py
           python3 -m unittest tests/test_groq_actions_smoke_20261110.py tests/test_groq_quality_suite_20261110.py
       - name: Bounded synthetic service benchmark
@@ -76,12 +78,15 @@ jobs:
           GROQ_QUALITY_PENDING_ONLY: ${{ inputs.pending_only && 'YES' || 'NO' }}
           GROQ_CONTINUE_QUALITY_FAILURES: ${{ inputs.continue_quality_failures && 'YES' || 'NO' }}
           GROQ_QUALITY_AUTHORIZED: 'YES'
+          GROQ_VALIDATE_CLIENT_CHAIN: 'YES'
         run: python3 scripts/groq_quality_suite_20261110.py
       - name: Synthetic findings for manual review (sanitized)
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: groq-quality-${{ github.run_id }}-${{ github.run_attempt }}
-          path: verification/groq-quality-actions/report.json
+          path: |
+            verification/groq-quality-actions/report.json
+            verification/groq-client-actions/*.json
           if-no-files-found: ignore
           retention-days: 7

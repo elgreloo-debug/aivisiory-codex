@@ -1,0 +1,8 @@
+{
+  "syntax": "PASS",
+  "python_unittest_cases": 34,
+  "client_php_assertions": 36,
+  "related_php_assertions": 625,
+  "synthetic_client_action_chains": 9,
+  "scope": "Offline only;networkjob results stored separately in live/"
+}

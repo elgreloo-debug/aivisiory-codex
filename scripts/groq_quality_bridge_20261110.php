@@ -7,7 +7,7 @@ final class GroqQualityProbe {
  public const SUITE_VERSION='groq-quality-scoped-20261111';
  public const MODEL='openai/gpt-oss-120b',TOKENS=512;
  public static function reason(Throwable $error):string {
-  $message=$error->getMessage();$known=['QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH','QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH','INVALID_USAGE','INCONSISTENT_USAGE','MISSING_USAGE','GROQ_ERROR_RESPONSE','INVALID_CHOICES','INVALID_GROQ_JSON','INVALID_GROQ_ENVELOPE','NOT_CHAT_COMPLETION'];
+  $message=$error->getMessage();$known=['CLIENT_CHAIN_REJECTED','CLIENT_CHAIN_REQUEST_ID_REQUIRED','CLIENT_CHAIN_EMPTY_EVIDENCE','QUALITY_TOKEN_CAP_EXCEEDED','QUALITY_FINDING_COUNT','QUALITY_ORACLE_MISMATCH','QUALITY_EVIDENCE_COVERAGE','QUALITY_LOCALE_INSTRUCTION','INCOMPLETE_RESPONSE','MODEL_MISMATCH','INVALID_USAGE','INCONSISTENT_USAGE','MISSING_USAGE','GROQ_ERROR_RESPONSE','INVALID_CHOICES','INVALID_GROQ_JSON','INVALID_GROQ_ENVELOPE','NOT_CHAT_COMPLETION'];
   if(in_array($message,$known,true))return $message;
   return ['Invalid finding'=>'INVALID_FINDING','Invalid confidence'=>'INVALID_CONFIDENCE','Invalid recommendation'=>'INVALID_RECOMMENDATION','Invalid verification_method'=>'INVALID_VERIFICATION_METHOD','Unknown evidence reference'=>'UNKNOWN_EVIDENCE_REFERENCE','Missing evidence references'=>'MISSING_EVIDENCE_REFERENCES','Invalid JSON'=>'INVALID_MODEL_JSON'][$message]??'UNCLASSIFIED_CONTRACT_FAILURE';
  }
@@ -21,6 +21,23 @@ final class GroqQualityProbe {
   $prefix=['en'=>'Review','ru'=>'Проверьте','uk'=>'Перевірте'][$lang];
   $body['messages'][0]['content'].=' Service task: '.self::rules()[$service]['instruction'].' This is a synthetic evidence review, not a forecast. Return at most one finding and only if the stated condition holds. The only permitted finding label for this task is '.$cases[$service]['expected_finding'].'. If facts are absent or the condition does not hold, return {"findings":[]}. Use LOW confidence because source authenticity is not verified. Cite all supplied fields required by the task condition. Never invent metrics, rankings, revenue, citations or third-party results. Recommendation and verification_method must use the requested language; start recommendation with '.$prefix.'.';
   return ['prepared'=>$prepared,'body'=>$body];
+ }
+ public static function evaluateClient(string $service,string $lang,string $scenario,array $response):array {
+  $out=self::evaluate($service,$lang,$scenario,$response);
+  if($scenario==='no_evidence')throw new InvalidArgumentException('CLIENT_CHAIN_EMPTY_EVIDENCE');
+  require_once __DIR__.'/../src/AI/GroqWorkbenchAdapter.php';require_once __DIR__.'/../src/ServiceWorkbench/View.php';require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
+  $facts=self::prepare($service,$lang,$scenario)['prepared']['facts'];$digest=\AIVisiory\AI\GroqWorkbenchAdapter::inputDigest($service,$facts,$lang);
+  $raw=json_encode($response,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+  $import=\AIVisiory\AI\GroqWorkbenchAdapter::fromEnvelope($service,$facts,gmdate('Y-m-d\TH:i:s\Z'),$raw,$digest,$lang);
+  $result=\AIVisiory\ServiceWorkbench\Executor::run($service,$import['data'],7,$lang);
+  $receipt=$result['detail']['groq_import_receipt'];$expected=$scenario==='positive'?1:0;
+  if(count($result['recommendations'])!==$expected||$result['source']!=='USER_IMPORTED_AI_OBSERVATIONS'||$import['source_verified']||$import['billing_enabled']||$import['provider_called']||$receipt['input_sha256']!==$digest)throw new InvalidArgumentException('CLIENT_CHAIN_REJECTED');
+  $saved=['id'=>7,'created_at'=>gmdate('Y-m-d H:i:s'),'result'=>$result];$html=\AIVisiory\ServiceWorkbench\View::render($saved,$lang);
+  foreach($out['findings'] as $finding)foreach(['recommendation','verification_method'] as $field)if(!str_contains($html,htmlspecialchars($finding[$field],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8')))throw new InvalidArgumentException('CLIENT_CHAIN_REJECTED');
+  $pdf=\AIVisiory\ServiceWorkbench\Pdf::render($saved,$lang);if(!str_starts_with($pdf,'%PDF-'))throw new InvalidArgumentException('CLIENT_CHAIN_REJECTED');
+  $requestId=$receipt['provider_request_id_sha256']??null;if(!is_string($requestId)||!preg_match('/^[a-f0-9]{64}$/D',$requestId))throw new InvalidArgumentException('CLIENT_CHAIN_REQUEST_ID_REQUIRED');
+  $out['client_chain']=['status'=>'PASS','service'=>$service,'language'=>$lang,'scenario'=>$scenario,'input_sha256'=>$digest,'response_sha256'=>$receipt['response_sha256'],'provider_request_id_sha256'=>$requestId,'recommendations'=>$expected,'source'=>$result['source'],'html_checked'=>true,'pdf_sha256'=>hash('sha256',$pdf),'pdf_bytes'=>strlen($pdf),'response_representation'=>'DECODED_PROVIDER_JSON_REENCODED','database_saved'=>false,'source_verified'=>false,'customer_charge_allowed'=>false,'manual_pdf_acceptance'=>false];
+  return $out;
  }
  public static function evaluate(string $service,string $lang,string $scenario,array $response):array {
   $case=self::cases()[$service]??throw new InvalidArgumentException('INVALID_QUALITY_CASE');$prepared=self::prepare($service,$lang,$scenario)['prepared'];
@@ -39,6 +56,11 @@ final class GroqQualityProbe {
 if(realpath($_SERVER['SCRIPT_FILENAME']??'')===__FILE__){
  try{$raw=stream_get_contents(STDIN,262145);if(strlen($raw)>262144)throw new InvalidArgumentException('QUALITY_INPUT_LIMIT');$r=json_decode($raw,true,64,JSON_THROW_ON_ERROR);if(!is_array($r)||!is_string($r['action']??null))throw new InvalidArgumentException('INVALID_QUALITY_REQUEST');
   $service=$r['service']??'';$lang=$r['language']??'';$scenario=$r['scenario']??'';if(!is_string($service)||!is_string($lang)||!is_string($scenario))throw new InvalidArgumentException('INVALID_QUALITY_REQUEST');
-  if($r['action']==='prepare')$out=GroqQualityProbe::prepare($service,$lang,$scenario)['body'];elseif($r['action']==='evaluate'&&is_array($r['response']??null))$out=GroqQualityProbe::evaluate($service,$lang,$scenario,$r['response']);else throw new InvalidArgumentException('INVALID_QUALITY_ACTION');echo json_encode($out,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+  if($r['action']==='prepare')$out=GroqQualityProbe::prepare($service,$lang,$scenario)['body'];elseif($r['action']==='evaluate_client'&&is_array($r['response']??null)){
+   $out=GroqQualityProbe::evaluateClient($service,$lang,$scenario,$r['response']);$dir=__DIR__.'/../verification/groq-client-actions';
+   if(is_link($dir)||is_file(dirname($dir).'/receipt.json'))throw new InvalidArgumentException('CLIENT_CHAIN_REJECTED');
+   if(!is_dir($dir)&&!mkdir($dir,0755,true))throw new RuntimeException('CLIENT_CHAIN_REJECTED');
+   $file=$dir.'/'.$service.'-'.$lang.'-'.$scenario.'.json';$handle=fopen($file,'x');if(!$handle)throw new RuntimeException('CLIENT_CHAIN_REJECTED');try{fwrite($handle,json_encode($out['client_chain'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)."\n");}finally{fclose($handle);}
+  }elseif($r['action']==='evaluate'&&is_array($r['response']??null))$out=GroqQualityProbe::evaluate($service,$lang,$scenario,$r['response']);else throw new InvalidArgumentException('INVALID_QUALITY_ACTION');echo json_encode($out,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
  }catch(Throwable $e){echo json_encode(['status'=>'FAIL','code'=>'QUALITY_CONTRACT_REJECTED','reason'=>GroqQualityProbe::reason($e)],JSON_THROW_ON_ERROR);exit(1);}
 }

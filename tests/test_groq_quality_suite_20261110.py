@@ -75,6 +75,9 @@ class QualitySuite(unittest.TestCase):
             checkpoint={'suite_version':m.SUITE_VERSION,'execution_complete':True,'model':'openai/gpt-oss-120b','fixture_sha256':hashlib.sha256(fixture.read_bytes()).hexdigest(),'semantic_fixture_sha256':hashlib.sha256(rules.read_bytes()).hexdigest(),'reports':[row],'seen_cases':2,'remaining_cases':79}
             cp=root/'config/groq_benchmark_checkpoint_20261111.json';cp.write_text(json.dumps(checkpoint))
             self.assertEqual(len(m.pending_cases(root)),79)
+            from unittest.mock import patch
+            with patch.dict(m.os.environ,{'GROQ_VALIDATE_CLIENT_CHAIN':'YES'}):
+                with self.assertRaisesRegex(ValueError,'CHECKPOINT_CLIENT_SCOPE_DRIFT'):m.pending_cases(root)
             report.write_text('changed')
             with self.assertRaisesRegex(ValueError,'REPORT_DRIFT'):m.pending_cases(root)
             row['path']='../escape';cp.write_text(json.dumps(checkpoint))

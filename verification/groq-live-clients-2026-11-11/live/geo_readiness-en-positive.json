@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "service": "geo_readiness",
+  "language": "en",
+  "scenario": "positive",
+  "input_sha256": "91cc19845b43e785fba014dfa3b31da57b30bda6f0db90871dc6c7b1357311cd",
+  "response_sha256": "7df37258e8cfeb735587b58b5065cbb87a552ab47f00b2c37600880755a62b7a",
+  "provider_request_id_sha256": "c98e4890a2929223f3c8afe4983085f0a8f85bf7003cbcb7f69f8a6e1359b9ae",
+  "recommendations": 1,
+  "source": "USER_IMPORTED_AI_OBSERVATIONS",
+  "html_checked": true,
+  "pdf_sha256": "d19ece724eb60f789576a2d1f12ba72da1894fbc77ed0f5bd25f77ccf37c6d70",
+  "pdf_bytes": 411943,
+  "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+  "database_saved": false,
+  "source_verified": false,
+  "customer_charge_allowed": false,
+  "manual_pdf_acceptance": false
+}

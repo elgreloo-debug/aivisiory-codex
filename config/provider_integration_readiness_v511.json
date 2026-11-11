@@ -1,5 +1,5 @@
 {
-  "version": "provider-readiness-20261111-groq-nine-clients",
+  "version": "provider-readiness-20261111-groq-live-client-preview",
   "external_calls": "PRODUCT_DISABLED_MANUAL_GROQ_TESTS_EXPLICIT_ONLY",
   "providers": {
     "groq": {
@@ -59,7 +59,19 @@
       "automation": "DISPOSABLE_ONLY_INJECTED_TRANSPORT",
       "runtime_secret_status": "NOT_CONFIGURED_IN_OBSERVED_WORKER",
       "invoice_reconciliation": "CANONICAL_MATCHER_TESTED_REAL_INVOICE_ABSENT",
-      "semantic_acceptance": "BOUNDED_ONLY_FULL_ACCEPTANCE_OPEN"
+      "semantic_acceptance": "BOUNDED_ONLY_FULL_ACCEPTANCE_OPEN",
+      "live_client_preview": {
+        "run_id": 43015849243,
+        "technical_pass": 9,
+        "technical_fail": 0,
+        "language": "en",
+        "scenario": "positive",
+        "reported_tokens": 5480,
+        "database_saved": false,
+        "full_semantic_acceptance": false,
+        "visual_pdf_accepted": false,
+        "evidence": "verification/groq-live-clients-2026-11-11/receipt.json"
+      }
     },
     "claude": {
       "mode": "MOCK_OR_DISABLED",

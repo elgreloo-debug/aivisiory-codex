@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_live_client_bridge_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-live-clients-2026-11-11/offline-logs/0-groq_live_client_bridge_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":36,\"scope\":\"Nine actual client bridges with synthetic envelopes;no provider call or DB write\"}\n",
+      "seconds": 0.477
+    },
+    {
+      "file": "tests/groq_quality_probe_20261110.php",
+      "status": "PASS",
+      "log": "verification/groq-live-clients-2026-11-11/offline-logs/1-groq_quality_probe_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":625,\"scope\":\"Nine services x three languages x positive\\/empty synthetic cases; request bounds and eight independent response counterexamples; offline only\"}\n",
+      "seconds": 0.065
+    }
+  ],
+  "assertions_enabled": true
+}

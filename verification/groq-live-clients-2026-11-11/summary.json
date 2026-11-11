@@ -1,0 +1,31 @@
+{
+  "run_id": 43015849243,
+  "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43015849243",
+  "source_commit": "acfbedbc3416410653e9b8575a84c54862a98677",
+  "technical_status": "PASS",
+  "live_calls": 9,
+  "retries": 0,
+  "reported_tokens": 5480,
+  "language": "en",
+  "scenario": "positive",
+  "services": [
+    "content",
+    "keyword_recommendations",
+    "content_gaps",
+    "search_intent",
+    "ai_page_analysis",
+    "geo_readiness",
+    "ai_mentions",
+    "ctr_opportunities",
+    "action_plan"
+  ],
+  "client_chain_records": 9,
+  "unique_hashed_provider_ids": 9,
+  "pdf_check": "GENERATED_PREFIX_SIZE_AND_HASH_NOT_VISUAL_ACCEPTANCE",
+  "html_check": "RECOMMENDATION_AND_VERIFICATION_TEXT_PRESENT",
+  "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+  "database_saved": false,
+  "customer_billing_touched": false,
+  "production_enabled": false,
+  "full_semantic_acceptance": false
+}

@@ -1,6 +1,12 @@
 # Краткий журнал Codex — 11 ноября 2026
 
-## Последний этап: девять клиентских адаптеров и тестовый исполнитель
+## Последний этап: реальные Groq previews через Actions
+
+[Run43015849243](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43015849243), source`acfbedb`: **9/9 PASS**, EN/positive,5480reported tokens,9unique hashed provider IDs,0retries. Реальный ответ→строгий oracle→9 клиентских адаптеров→рекомендация/verification вHTML→генерация PDF (prefix/size/hash,не визуальная приёмка). Новые вызовы нужны, потому что старые отчёты не содержат полного envelope для этой цепочки. API-key только GitHub Actions; worker не перенастроен, DB persistence и customer billing не затрагивались. Response hash относится к декодированному и повторно сериализованному JSON, не к исходным wire-bytes. [Summary](../verification/groq-live-clients-2026-11-11/summary.json),[receipt](../verification/groq-live-clients-2026-11-11/receipt.json).
+
+36 offline client assertions+625 quality assertions,9 actual Python→PHP synthetic client-action chains и34 Python unittest cases PASS. Старые checkpoints без client scope не засчитываются для новой цепочки. 81-case benchmark не повторялся. Просмотр9 EN findings выявил3 reservations: неподтверждённый campaign-контекст CTR, неясная цель изменения content_gaps и общий verification search_intent. [Смысловой разбор](../verification/groq-live-clients-2026-11-11/semantic-review.json): это не полная смысловая или независимая human-приёмка. Production-вызовы приложения и списания выключены.
+
+## Предыдущий этап: девять клиентских адаптеров и тестовый исполнитель
 
 Все9 Groq imported-advice branches поддержаны в Store/UI/PDF; отделены от native-расчётов/факторов, собственная method version, строгая проверка mixed inputs и модели. Hash provider request ID сохраняется при наличии. 517 Chromium/HTTP/PDF checks PASS; 436 unit+432 MySQL assertions PASS; native P1 1176 и Workbench201 PASS; 81 boundary checks PASS. Новых real Groq calls0.
 

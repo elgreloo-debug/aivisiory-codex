@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "service": "ai_mentions",
+  "language": "en",
+  "scenario": "positive",
+  "input_sha256": "c305003f567d89fe3014ae9b75f4ed7464b291c9f7efd5f88674b16a9b1a843b",
+  "response_sha256": "0fc8af212b83f7ceef06b6f90d1c5861b328039f6d0a87be9d9f31f033efa5e6",
+  "provider_request_id_sha256": "6138e6749486f2d15163a448ec5535cfd42736bb19b7e90c072b6b6fd99f1276",
+  "recommendations": 1,
+  "source": "USER_IMPORTED_AI_OBSERVATIONS",
+  "html_checked": true,
+  "pdf_sha256": "e797eca31597052245a838ce115d6f97eb88bfda371c07dcef8811e291aa447f",
+  "pdf_bytes": 410557,
+  "response_representation": "DECODED_PROVIDER_JSON_REENCODED",
+  "database_saved": false,
+  "source_verified": false,
+  "customer_charge_allowed": false,
+  "manual_pdf_acceptance": false
+}
