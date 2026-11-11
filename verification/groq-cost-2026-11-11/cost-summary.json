@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "calls": 90,
+  "reported_tokens": 47860,
+  "reference_estimate_micro_usd": 10889,
+  "currency": "USD",
+  "invoice_reconciled": false,
+  "cache_discount_applied": false,
+  "customer_charged_cents": 0,
+  "scope": "90 recorded scoped requests incl6 historical failures;current public standard rates,ceil each line to microUSD;cache discounts not applied;not historical invoice reconciliation",
+  "independent_decimal_crosscheck": "PASS"
+}

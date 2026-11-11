@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_usage_cost_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/target-logs/0-groq_usage_cost_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":46,\"scope\":\"Synthetic tariff fixtures,integer costs,freshness,caps,usage overrun,request-reservation binding;no network,DB write,invoice or charge\"}\n",
+      "seconds": 0.025
+    },
+    {
+      "file": "tests/groq_execution_gate_v136.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/target-logs/1-groq_execution_gate_v136.log",
+      "exit_code": 0,
+      "output": "Groq execution gate v136 passed\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/groq_budget_audit_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-cost-2026-11-11/target-logs/2-groq_budget_audit_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Quoted vs requested token caps, safe provider parameters, reservation binding;no real prices or network\"}\n",
+      "seconds": 0.02
+    }
+  ],
+  "assertions_enabled": true
+}
