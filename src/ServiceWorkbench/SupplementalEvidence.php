@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
-require_once __DIR__.'/MetricText.php';
+require_once __DIR__.'/MetricText.php';require_once __DIR__.'/GroqExecutionPresentation.php';
 /** Presentation of persisted evidence only; never promotes source trust or changes results. */
 final class SupplementalEvidence {
  public const MAX_OBSERVATIONS=5;
  public const MAX_CITATIONS=10;
  public static function sections(string $service,array $detail,string $lang):array {
-  $t=MetricText::labels($lang);$sections=[];
+  $t=MetricText::labels($lang);$sections=[];$execution=GroqExecutionPresentation::section($detail,$lang);if($execution!==null)$sections[]=$execution;
   if($service==='ai_mentions'&&!empty($detail['observations'])&&is_array($detail['observations'])){
    $lines=[$t['entity'].': '.($detail['entity']??$t['missing'])];$omitted=count($detail['observations'])>self::MAX_OBSERVATIONS;
    foreach(array_slice($detail['observations'],0,self::MAX_OBSERVATIONS) as $i=>$row){

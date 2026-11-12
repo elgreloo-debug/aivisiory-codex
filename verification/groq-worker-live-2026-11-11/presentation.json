@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_execution_presentation_20261112.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/presentation-logs/0-groq_execution_presentation_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":25,\"scope\":\"Live versus injected provenance,unknown versus recorded settlement,empty-result model disclosure;EN\\/RU\\/UK\\/UA;unrelated limitations preserved\"}\n",
+      "seconds": 0.034
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/presentation-logs/1-groq_job_core_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":155,\"scope\":\"Nine durable jobs,complete-snapshot consent,atomic report+wallet+job completion,scope\\/replay\\/cancel\\/revocation\\/recovery and ledger fault;fake transport only;production disabled\"}\n",
+      "seconds": 2.416
+    },
+    {
+      "file": "tests/groq_workbench_adapter_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/presentation-logs/2-groq_workbench_adapter_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":436,\"scope\":\"Nine actual imported-AI producers EN\\/RU\\/UK\\/UA,digest\\/model\\/evidence binding,receipt,privacy,unsafe drafts,SSR\\/PDF;no network\"}\n",
+      "seconds": 7.364
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/presentation-logs/3-service_workbench_v276.log",
+      "exit_code": 0,
+      "output": "PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate\n",
+      "seconds": 1.23
+    }
+  ],
+  "assertions_enabled": true
+}

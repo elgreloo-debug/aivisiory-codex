@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "assertions": 164,
+  "source_tree": "dce86ed44a007758cbd933d6ec10718c519e10dd",
+  "scope": "Actual PHP integration execution from sparse review archive;fake transport,own disposable fixtures;no API calls"
+}
