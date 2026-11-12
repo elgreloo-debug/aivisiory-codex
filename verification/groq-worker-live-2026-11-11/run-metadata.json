@@ -1,0 +1,62 @@
+[
+  {
+    "id": 43039922502,
+    "head_sha": "f93fcc0cdabbda69e06be210eeb11912ecc85cc9",
+    "head_branch": "codex/groq-audit-scoped-20261111",
+    "event": "workflow_dispatch",
+    "conclusion": "failure",
+    "created_at": "2026-11-11T14:35:21Z",
+    "updated_at": "2026-11-11T15:03:40Z",
+    "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43039922502"
+  },
+  {
+    "id": 43040310141,
+    "head_sha": "32e7a7e80424685cfcf1e3b7d8635fd1c6d1e12d",
+    "head_branch": "codex/aivisiory-r8-2026-11-04",
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "created_at": "2026-11-11T14:37:47Z",
+    "updated_at": "2026-11-11T14:39:53Z",
+    "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43040310141"
+  },
+  {
+    "id": 43171980553,
+    "head_sha": "8d154626adfc0ead1b0b730f43363ef51fff3fb6",
+    "head_branch": "codex/groq-audit-scoped-20261111",
+    "event": "workflow_dispatch",
+    "conclusion": "failure",
+    "created_at": "2026-11-12T06:59:36Z",
+    "updated_at": "2026-11-12T07:00:42Z",
+    "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43171980553"
+  },
+  {
+    "id": 43172932517,
+    "head_sha": "4fa1578924cb3b8c39a255533eb27238a39486ba",
+    "head_branch": "codex/groq-audit-scoped-20261111",
+    "event": "workflow_dispatch",
+    "conclusion": "failure",
+    "created_at": "2026-11-12T07:07:22Z",
+    "updated_at": "2026-11-12T07:08:26Z",
+    "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43172932517"
+  },
+  {
+    "id": 43173594802,
+    "head_sha": "df0f1c6782c2cda1edb5f0e7ac71828cd9c32dc4",
+    "head_branch": "codex/groq-audit-scoped-20261111",
+    "event": "workflow_dispatch",
+    "conclusion": "failure",
+    "created_at": "2026-11-12T07:12:51Z",
+    "updated_at": "2026-11-12T07:14:29Z",
+    "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43173594802"
+  },
+  {
+    "id": 43174339581,
+    "head_sha": "4feea0009bcf59fb3c9cb1eefbcbc20b5875dee3",
+    "head_branch": "codex/groq-audit-scoped-20261111",
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "created_at": "2026-11-12T07:18:56Z",
+    "updated_at": "2026-11-12T07:20:22Z",
+    "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/43174339581"
+  }
+]

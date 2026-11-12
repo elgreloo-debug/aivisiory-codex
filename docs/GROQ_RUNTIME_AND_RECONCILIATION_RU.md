@@ -1,6 +1,6 @@
 # Groq: runtime, тестовый исполнитель и сверка
 
-11 ноября 2026. Production-вызовы и клиентские списания выключены. Старый SandboxExecution предназначен для disposable MySQL. Новый постоянный исполнитель реализован под выключенными production-флагами; реальный runtime ещё не принят.
+11 ноября 2026. Production-вызовы и клиентские списания выключены. Старый SandboxExecution предназначен для disposable MySQL. Новый постоянный исполнитель реализован под выключенными production-флагами; постоянный deployment-runtime ещё не принят; изолированный Actions-runtime подтверждён ниже.
 
 ## Runtime-секрет
 
@@ -15,7 +15,7 @@
 php scripts/groq_runtime_check.php
 ```
 
-Exit0 означает только корректную конфигурацию/формат, не успешную аутентификацию. Exit2 — отсутствие/ошибка конфигурации. Статус не раскрывает значение или путь. Текущая проверка worker: **GROQ_SECRET_NOT_CONFIGURED**. [Наблюдение](../verification/groq-client-completion-2026-11-11/runtime-observed.json). Секрет ещё нужно безопасно предоставить именно runtime-процессу. Валидный ключ сам по себе production не включает.
+Exit0 означает только корректную конфигурацию/формат, не успешную аутентификацию. Exit2 — отсутствие/ошибка конфигурации. Статус не раскрывает значение или путь. Последняя проверка постоянного локального worker (не Actions): **GROQ_SECRET_NOT_CONFIGURED**. [Наблюдение](../verification/groq-client-completion-2026-11-11/runtime-observed.json). Для постоянного deployment-процесса секрет ещё нужно безопасно предоставить отдельно; в runtime worker Actions ключ уже проверен реальными вызовами. Валидный ключ сам по себе production не включает.
 
 ## Автоматический тестовый проход
 
@@ -82,3 +82,17 @@ php scripts/groq_worker.php --loop
 EnvironmentFile хранится вне Git и public, owner root, права0600; содержит runtime paths/DB-конфигурацию/приватный AIVISIORY_RATE_SECRET. GROQ_API_KEY_FILE указывает на отдельный файл, принадлежащий www-data с0400 или0600; root-owned0400 worker читать не сможет. Значения вводятся через защищённую конфигурацию хоста, не чат. Не задавать ENV-ключ одновременно с FILE. GitHub Repository Secret оттуда извлечь нельзя. Не включать production flags или TEST_MODE в production ради проверки unit. Перед реальным включением нужны реальный тариф, runtime-authentication, финансовая/смысловая/эксплуатационная приёмка и отдельное разрешение.
 
 Невключённый unit, синтетические HTTP-тесты, SIGKILL отдельного PHP-процесса и локальные алерты не доказывают отказоустойчивость production MySQL/сети/контейнеров или полноценную delivery-chain уведомлений.
+
+## Настоящий worker в Actions — 12 ноября 2026
+
+Имеющийся GitHub Secret теперь проверен непосредственно процессом приложения,а не только Python-preview: GroqJobService::executeAcceptance использует фиксированный HTTPS transport, очередь и сохранение в disposable MySQL. Для режима одновременно нужны GITHUB_ACTIONS=true,этот repository,explicit acceptance authorization,test/disposable flags и фактическая БД aivisiory_integration_test. Обычная ExternalIntegrationPolicy для production не менялась.
+
+В Actions → Groq manual quality вручную включают authorize_requests и worker_acceptance. service=all означает максимум9EN-positive requests,не полный benchmark. continue_quality_failures разрешает только продолжение разных случаев после semantic FAIL;HTTP/transport failures останавливают проход,автоматических retries нет. GROQ_API_KEY передаётся только реальному acceptance-step. В этом режиме нельзя выбирать review_findings;это фильтр старого benchmark.
+
+Checkpoint в config/groq_worker_acceptance_checkpoint_20261112.json связывает saved source reports,request hashes и oracle/validator hashes. Его итоговый набор содержит9подтверждённых случаев;неизменённые запросы повторно не вызываются. При0новых вызовов статус REUSED_PASS и authenticated=false:ключ заново не проверялся. После изменения провайдера/модели/критериев старое доказательство нельзя считать новой приёмкой.
+
+Реальный финальный run43174339581:3новых PASS и6reused. Совокупно9positive EN PASS,но не полный смысл/все языки/все контрпримеры. Во всём новом пакете24вызова и13718reported tokens;reference cost3670microUSD не является выставленным счётом. [Полный scope/остаток](GROQ_CLOSURE_RU.md),[receipt](../verification/groq-worker-live-2026-11-11/receipt.json).
+
+Настройка ключа в Actions worker не переносит его в постоянный deployment-процесс. API key chat-completions не заменяет подлинный invoice и независимую выгрузку кабинета. Пустой config/verified_fixed_prices.json и тестовые20центов нельзя считать утверждённым коммерческим тарифом. Production и реальные customer debits остаются выключенными.
+
+Отмена принадлежащего пользователю QUOTED/QUEUED задания не требует включённого dispatch: отключение запуска не должно запирать незапущенный резерв. Проверки scope/ACL/CSRF и запрет отмены RUNNING/REVIEW_REQUIRED сохраняются.

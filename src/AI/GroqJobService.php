@@ -67,7 +67,7 @@ final class GroqJobService {
   });
  }
  public function status(int $tenant,int $user,int $project,string $id):array{return self::publicRow($this->scoped($tenant,$user,$project,$id));}
- public function cancel(int $tenant,int $user,int $project,string $id):array{$this->enabled();return $this->cancelRow($this->scoped($tenant,$user,$project,$id),true);}
+ public function cancel(int $tenant,int $user,int $project,string $id):array{return $this->cancelRow($this->scoped($tenant,$user,$project,$id),true);}
  private function cancelRow(array $initial,bool $checkAccess):array {
   return $this->transaction(function()use($initial,$checkAccess){$r=$this->lockFinancial($initial,true);if($checkAccess)\AIVisiory\Security\Security::lockProjectAccess($this->db,(int)$r['tenant_id'],(int)$r['user_id'],(int)$r['project_id']);
    if($r['state']==='CANCELLED')return self::publicRow($r)+['replayed'=>true];if(!in_array($r['state'],['QUOTED','QUEUED'],true))throw new \DomainException('GROQ_EXECUTION_ALREADY_STARTED');if($r['operation_id']!==null)Wallet::cancelWithinTransaction($this->db,(int)$r['user_id'],(int)$r['operation_id']);$s=$this->db->prepare("UPDATE groq_execution_jobs SET state='CANCELLED',completed_at=? WHERE id=?");$s->execute([self::stamp(time()),$r['id']]);return self::publicRow($this->row($r['id']));

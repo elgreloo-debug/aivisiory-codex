@@ -1,0 +1,96 @@
+{
+  "status": "BOUNDED_EN_POSITIVES_PASS",
+  "cases": [
+    {
+      "service": "content",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43171980553,
+      "request_sha256": "1f5359a3869a5a23fd4f1c21d94676f84435fef096706d31a6a8a87d36882dd4",
+      "pdf_sha256": "79f33b66e1e6395865ed89bc1080826cc59de5b6ae195c7568af0cefbd389240",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    },
+    {
+      "service": "keyword_recommendations",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43171980553,
+      "request_sha256": "529f0dd68234c46ef905ba14dee8f809ae549361a3fb132c1ac642b4c00904c0",
+      "pdf_sha256": "0cf7b33906227a79b2a8d950110a6a9a4ea455cf8c949b057f75bb13008b6cfa",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    },
+    {
+      "service": "content_gaps",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43174339581,
+      "request_sha256": "d070b49f74c0337937d302a883f1835c245732dd2bd68b6ce6ef60ee0de62f3c",
+      "pdf_sha256": "ccd705327056a79f4a88e98836c22968857bed7833f7aa60677f33aaf1074b8b",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    },
+    {
+      "service": "search_intent",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43173594802,
+      "request_sha256": "93ed035bea047143ddc5a528825d69e5f5b6dc66d1214406fd866de0de8099c1",
+      "pdf_sha256": "d1d15c2eef647afd8cc4070c88007a05842f68534f70ab4f10896b7879a5b0e1",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    },
+    {
+      "service": "ai_page_analysis",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43173594802,
+      "request_sha256": "579ea99759c6006b3dfe74c582e63ae7222e508d5ad96e781fd1494adde4a1b6",
+      "pdf_sha256": "55757d597214ac9ee5d0befe00bb3b1cfecb7ac09c3f5690da75dae9ebf7c66f",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    },
+    {
+      "service": "geo_readiness",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43173594802,
+      "request_sha256": "ba6b135bc587ac157095b25ab66d5a0457b1e4be285ca0f1695d90278e788c65",
+      "pdf_sha256": "42066edb63cbf6ccf2166136071e034ef06b3cc0344e527a10a053773599c570",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    },
+    {
+      "service": "ai_mentions",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43173594802,
+      "request_sha256": "f93517ce3e88c050dbcd30f4300149338b7055b043e2d56bd61abb22e6fe5232",
+      "pdf_sha256": "1dc62b8beaa50b34bb6544a5b9a07106de3ac6aa32475f7c1ac31e9a573e1918",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    },
+    {
+      "service": "ctr_opportunities",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43174339581,
+      "request_sha256": "c16d2f10235da1cf98b6b9b49d61846a670f3cd6c1d65059bba53498c5991cea",
+      "pdf_sha256": "e10e17527edace8e93ba39e8d532a85478f9d4c9c2092016fb51534600d1afad",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    },
+    {
+      "service": "action_plan",
+      "language": "en",
+      "scenario": "one synthetic positive",
+      "status": "PASS",
+      "source_run": 43174339581,
+      "request_sha256": "0b8f6aa3469497284a06e8a833de92cdd92a3c58761770615de7f5856db5844f",
+      "pdf_sha256": "9a296591b947fc0d01d02685fc9cdf5938aeae789fc182a9b6239ea215640aee",
+      "scope": "Real API,worker/persistence/synthetic settlement,one bounded semantic oracle;not complete service acceptance"
+    }
+  ],
+  "full_semantic_acceptance": false
+}

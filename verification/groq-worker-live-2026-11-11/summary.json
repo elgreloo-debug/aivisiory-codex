@@ -1,0 +1,52 @@
+{
+  "status": "BOUNDED_REAL_WORKER_AND_EN_POSITIVES_PASS",
+  "current_cases_pass": 9,
+  "scope": "One synthetic EN positive per9AI contracts;real Groq HTTPS,worker/report/synthetic-wallet path;not complete service or factor acceptance",
+  "real_provider_calls": 24,
+  "reported_tokens": 13718,
+  "reference_cost_micro_usd": 3670,
+  "invoice_verified": false,
+  "final_run": 43174339581,
+  "final_run_new_calls": 3,
+  "final_run_reused_cases": 6,
+  "future_checkpoint_cases": 9,
+  "cached_run_is_new_authentication": false,
+  "production_dispatch_enabled": false,
+  "real_customer_billing_enabled": false,
+  "runtime_key": {
+    "actions_worker": "REAL_AUTHENTICATION_CONFIRMED",
+    "persistent_deployment_worker": "NOT_CONFIGURED"
+  },
+  "commercial_price": {
+    "verified_registry_services": 0,
+    "test_quote_cents": 20,
+    "test_quote_is_real_tariff": false
+  },
+  "remaining_six_blocks": {
+    "executor": "Real disposable CI path passed;permanent deployment/long-running acceptance open",
+    "runtime_secret": "Actions runtime confirmed;persistent host configuration open",
+    "financial_chain": "Atomic synthetic settlement and cancellation/waiver tested;real commercial terms not accepted",
+    "provider_invoice": "No genuine invoice or independent usage-export;cache/taxes/rounding not reconciled",
+    "semantic_languages": "9boundedEN positives passed;full9contract scope/current negatives/boundaries/RU/UA/manual acceptance open",
+    "operations": "Local faults/health/alerts and live happy path available;production deployment/long load/key lifecycle/manual UI/PDF open"
+  },
+  "local_tests": {
+    "core": 175,
+    "task_instructions": 108,
+    "presentation_and_methodology": 39,
+    "scalar_comparison": 222,
+    "other_targeted_suites": "See immutable local/presentation/history reports"
+  },
+  "cleanup": {
+    "own_temporary_source_archives_removed": 3,
+    "existing_mysql_volume_preserved": true,
+    "private_keys_backups_and_previous_receipts_preserved": true
+  },
+  "prerequisite_repair": "Review branch aligned with literal dependency/resource/schema closure from canonical source;not new native algorithm acceptance",
+  "full_project_acceptance": {
+    "services": 0,
+    "services_total": 35,
+    "factors": 0,
+    "factors_total": 349
+  }
+}
