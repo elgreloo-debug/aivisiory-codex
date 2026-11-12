@@ -16,7 +16,7 @@ final class BlogRepository {
  public function page(string $locale,int $page=1,int $size=6,array $options=[]): array {
   self::locale($locale);$size=self::pageSize($size);$page=self::pageNumber($page);
   $o=self::listingOptions($options);$sort=$o['sort'];$column=str_starts_with($sort,'title_')?'title':'published_at';$direction=in_array($sort,['oldest','title_asc'],true)?'ASC':'DESC';$op=$direction==='ASC'?'>':'<';
-  $scope=hash('sha256',json_encode([$locale,$o['q'],$sort],JSON_THROW_ON_ERROR));$where="locale=:locale AND editorial_status='approved' AND published_at IS NOT NULL AND published_at<=UTC_TIMESTAMP()";$values=[':locale'=>$locale];
+  $scope=hash('sha256',json_encode([$locale,$o['q'],$sort],JSON_THROW_ON_ERROR));$where="locale=:locale AND editorial_status='approved' AND published_at IS NOT NULL AND published_at<=UTC_TIMESTAMP() AND REGEXP_LIKE(slug,'^[a-z0-9][a-z0-9-]{0,179}$','c')";$values=[':locale'=>$locale];
   if($o['q']!==''){$where.=" AND (title LIKE :q1 ESCAPE '=' OR meta_description LIKE :q2 ESCAPE '=')";$term='%'.strtr($o['q'],['='=>'==','%'=>'=%','_'=>'=_']).'%';$values[':q1']=$term;$values[':q2']=$term;}
   if($o['cursor']!==''){
    if(!preg_match('/^[A-Za-z0-9_-]+$/D',$o['cursor']))throw new \InvalidArgumentException('INVALID_BLOG_CURSOR');
@@ -34,7 +34,19 @@ final class BlogRepository {
  }
  public function article(string $locale,string $slug): ?array {
   self::locale($locale);if(!preg_match('/^[a-z0-9][a-z0-9-]{0,179}$/D',$slug))return null;
-  $stmt=$this->db->prepare('SELECT id,translation_group,locale,slug,title,meta_description,body_html,hero_image_path,hero_alt,published_at FROM blog_posts WHERE locale=? AND slug=? AND editorial_status=\'approved\' AND published_at<=UTC_TIMESTAMP() LIMIT 1');$stmt->execute([$locale,$slug]);$row=$stmt->fetch(PDO::FETCH_ASSOC);return $row?:null;
+  $stmt=$this->db->prepare('SELECT id,translation_group,locale,slug,title,meta_description,body_html,hero_image_path,hero_alt,published_at,updated_at FROM blog_posts WHERE locale=? AND slug=? AND editorial_status=\'approved\' AND published_at<=UTC_TIMESTAMP() LIMIT 1');$stmt->execute([$locale,$slug]);$row=$stmt->fetch(PDO::FETCH_ASSOC);return $row?:null;
+ }
+ public function translations(string $group):array {
+  $q=$this->db->prepare("SELECT locale,slug FROM blog_posts WHERE translation_group=? AND editorial_status='approved' AND published_at IS NOT NULL AND published_at<=UTC_TIMESTAMP() ORDER BY locale");$q->execute([$group]);return $q->fetchAll(PDO::FETCH_ASSOC);
+ }
+ public function publishedCount(?string $locale=null):int {
+  if($locale!==null)self::locale($locale);
+  $sql="SELECT COUNT(*) FROM blog_posts WHERE editorial_status='approved' AND published_at IS NOT NULL AND published_at<=UTC_TIMESTAMP() AND REGEXP_LIKE(slug,'^[a-z0-9][a-z0-9-]{0,179}$','c')";
+  $q=$this->db->prepare($sql.($locale!==null?' AND locale=?':''));$q->execute($locale!==null?[$locale]:[]);return (int)$q->fetchColumn();
+ }
+ public function sitemapPage(int $page,int $size=5000):array {
+  if($page<1||$page>50000||$size<1||$size>5000)throw new \InvalidArgumentException('INVALID_SITEMAP_PAGE');
+  $q=$this->db->prepare("SELECT locale,slug,updated_at FROM blog_posts WHERE editorial_status='approved' AND published_at IS NOT NULL AND published_at<=UTC_TIMESTAMP() AND REGEXP_LIKE(slug,'^[a-z0-9][a-z0-9-]{0,179}$','c') ORDER BY id LIMIT :lim OFFSET :off");$q->bindValue(':lim',$size,PDO::PARAM_INT);$q->bindValue(':off',($page-1)*$size,PDO::PARAM_INT);$q->execute();return $q->fetchAll(PDO::FETCH_ASSOC);
  }
  /** Six same-language published articles, ranked by shared topic terms and recency. */
  public function related(string $locale,int $currentId,string $group,string $title,int $limit=6):array {

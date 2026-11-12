@@ -1,0 +1,28 @@
+{
+  "status": "PASS_COMPLETE_LOCAL_COMPONENTS",
+  "criteria": [
+    {
+      "id": "blog.sitemap",
+      "done": "Published-only XML,real lastmod,index split5000,public route in both Apache layouts,invalid parameter/method/private XML guards"
+    },
+    {
+      "id": "blog.hreflang",
+      "done": "Reciprocal links to actual published translations and actual slugs;draft/future/withdrawn excluded"
+    },
+    {
+      "id": "blog.ssr-pagination",
+      "done": "EN/RU/UA crawlable next/previous links,per-page canonical,404 beyond final page;Show More+fallback without filters"
+    },
+    {
+      "id": "blog.atomic-draft-import",
+      "done": "Transactional idempotent draft-only import,reviewed/approved immutable,identity collisions rejected with rollback,16MiB/1000row and strict CLI input"
+    }
+  ],
+  "not_claimed": [
+    "All35 services/349 factors",
+    "Editorial approval/publication",
+    "Google indexing/ranking outcomes",
+    "Production deployment",
+    "Human assistive-technology acceptance"
+  ]
+}

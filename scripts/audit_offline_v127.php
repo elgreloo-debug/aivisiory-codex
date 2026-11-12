@@ -12,7 +12,9 @@ $htRoot=(string)file_get_contents($root.'/.htaccess');
 $htPublic=(string)file_get_contents($root.'/public/.htaccess');
 foreach($routes as $r){
  $path=$r['path']??null;$script=$r['script']??null;
- $check(is_string($path)&&preg_match('~^/[a-z0-9][a-z0-9/_-]*(?:/\{(?:id|dataset)\})?$~D',$path)===1,'Invalid clean route: '.json_encode($path));
+ // Named public sitemap is the only XML exception; do not allow arbitrary artifacts.
+ $publicSitemap=$path==='/blog-sitemap.xml'&&$script==='public/blog_sitemap.php';
+ $check(is_string($path)&&($publicSitemap||preg_match('~^/[a-z0-9][a-z0-9/_-]*(?:/\{(?:id|dataset)\})?$~D',$path)===1),'Invalid clean route: '.json_encode($path));
  $check(is_string($script)&&preg_match('~^public/[a-z0-9/_-]+\.php$~D',$script)===1&&is_file($root.'/'.$script),'Missing/unsafe handler for '.(string)$path);
  if(is_string($path)){$check(!isset($paths[$path]),'Duplicate route '.$path);$paths[$path]=true;}
  if(is_string($script)){// Several clean URLs intentionally share an authorized handler.

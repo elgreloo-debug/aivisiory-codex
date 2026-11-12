@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/offline_audit_v126.php",
+      "status": "PASS",
+      "log": "verification/blog-seo-import-2026-11-12/routes-regression-logs/0-offline_audit_v126.log",
+      "exit_code": 0,
+      "output": "PASS offline audit v126: assets, unique clean routes, 35 services, 50 migrations with documented 033–038 gap, launch gate\n",
+      "seconds": 0.04
+    },
+    {
+      "file": "tests/offline_audit_v127.php",
+      "status": "FAIL",
+      "log": "verification/blog-seo-import-2026-11-12/routes-regression-logs/1-offline_audit_v127.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught AssertionError: {\n    \"status\": \"FAIL\",\n    \"checks\": 531,\n    \"routes\": 100,\n    \"services\": 35,\n    \"migrations\": 50,\n    \"errors\": [\n        \"Invalid clean route: \\\"\\\\/blog-sitemap.xml\\\"\"\n    ],\n    \"warnings\": [],\n    \"limitations\": [\n        \"No Apache rewrite execution\",\n        \"No MySQL transaction tests\",\n        \"No browser/OAuth/PayPal/provider E2E\"\n    ]\n} in /var/www/html/tests/offline_audit_v127.php:7\nStack trace:\n#0 /var/www/html/tests/offline_audit_v127.php(7): assert()\n#1 {main}\n  thrown in /var/www/html/tests/offline_audit_v127.php on line 7\n",
+      "seconds": 0.095
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -5,6 +5,9 @@ DirectoryIndex public/router.php
 RewriteEngine On
 RewriteBase /aivisiory/
 
+# Explicit public XML endpoint; all other XML artifacts stay protected.
+RewriteRule ^blog-sitemap\.xml/?$ public/blog_sitemap.php [END,NC]
+
 # Never serve internal folders, including nested direct requests.
 RewriteRule ^(?:\.git|\.svn|config|content|docs|sql|src|tests|vendor|node_modules|storage|private|backups|tmp|logs|migrations|scripts|public)(?:/|$) - [F,L,NC]
 # Deny dotfiles and non-web artifacts, even when they physically exist.

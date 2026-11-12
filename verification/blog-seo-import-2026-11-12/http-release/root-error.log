@@ -1,0 +1,3 @@
+[Thu Nov 12 14:43:18.321979 2026] [mpm_prefork:notice] [pid 8375:tid 8375] AH00163: Apache/2.4.69 (Debian) configured -- resuming normal operations
+[Thu Nov 12 14:43:18.322011 2026] [core:notice] [pid 8375:tid 8375] AH00094: Command line: 'apache2 -D FOREGROUND -f /tmp/qa-blog-apache-d18ba05fd676e457/apache.conf'
+[Thu Nov 12 14:43:19.202725 2026] [mpm_prefork:notice] [pid 8375:tid 8375] AH00169: caught SIGTERM, shutting down

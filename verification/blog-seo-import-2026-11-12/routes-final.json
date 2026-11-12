@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/offline_audit_v127.php",
+      "status": "PASS",
+      "log": "verification/blog-seo-import-2026-11-12/routes-final-logs/0-offline_audit_v127.log",
+      "exit_code": 0,
+      "output": "PASS offline audit v127\n",
+      "seconds": 0.078
+    }
+  ],
+  "assertions_enabled": true
+}

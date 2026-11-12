@@ -182,12 +182,14 @@
     {
       "section": 20,
       "title": "КНОПКА «ПОКАЗАТЬ ЕЩЁ»",
-      "status": "PARTIAL",
+      "status": "IMPLEMENTED",
       "task_ids": [
         "blog-pagination",
         "blog-seo"
       ],
-      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence.",
+      "latest_local_evidence": "verification/blog-seo-import-2026-11-12/receipt.json",
+      "note": "Local Show More and crawler discovery implemented/tested. Global editorial, performance and human accessibility acceptance remain separate."
     },
     {
       "section": 21,
@@ -434,13 +436,21 @@
       "id": "blog-storage",
       "task": "Хранение и импорт блога",
       "status": "PARTIAL",
-      "reference": "src/BlogRepository.php"
+      "reference": "src/BlogRepository.php",
+      "completed_local_subcriteria": [
+        "atomic draft-only bulk import",
+        "idempotency with immutable approved/reviewed rows",
+        "identity collision rollback",
+        "file and argument limits"
+      ],
+      "latest_local_evidence": "verification/blog-seo-import-2026-11-12/receipt.json"
     },
     {
       "id": "blog-pagination",
-      "task": "Show More, фильтры и ошибки выбранного блога",
+      "task": "Show More и ошибки; фильтры скрыты по решению владельца",
       "status": "IMPLEMENTED",
-      "reference": "public/assets/js/blog-more.js"
+      "reference": "public/assets/js/blog-more.js",
+      "latest_local_evidence": "verification/blog-seo-import-2026-11-12/receipt.json"
     },
     {
       "id": "table-sorting",
@@ -452,7 +462,13 @@
       "id": "blog-seo",
       "task": "Hreflang статей, sitemap, discovery и SEO-приёмка",
       "status": "PARTIAL",
-      "reference": "public/router.php"
+      "reference": "public/router.php",
+      "completed_local_subcriteria": [
+        "published sitemap with chunked index",
+        "reciprocal published translation hreflang",
+        "SSR pagination and graceful JS fallback"
+      ],
+      "latest_local_evidence": "verification/blog-seo-import-2026-11-12/receipt.json"
     },
     {
       "id": "conversion-funnel",
@@ -507,7 +523,8 @@
     "All6 draft groups have EN/RU/UK files, but none is editorially accepted as a full priority topic.",
     "No autonomous article publication, advertising, production payments or API calls enabled.",
     "Selected sorting acceptance covers projects dataset and blog list; not all screens sitewide.",
-    "Sitemap/blog article hreflang and recurring editorial workflow remain separate open work."
+    "Sitemap/article hreflang/SSR discovery are locally implemented; editorial workflow,categories,production crawl/indexing and performance/human acceptance remain open."
   ],
-  "new_proof": "verification/blog-package-2026-11-12/receipt.json"
+  "new_proof": "verification/blog-seo-import-2026-11-12/receipt.json",
+  "latest_local_completion": "blog-seo-import-2026-11-12"
 }

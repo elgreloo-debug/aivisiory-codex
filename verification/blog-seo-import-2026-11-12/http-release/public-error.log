@@ -1,0 +1,4 @@
+[Thu Nov 12 14:42:50.176112 2026] [mpm_prefork:notice] [pid 8327:tid 8327] AH00163: Apache/2.4.69 (Debian) configured -- resuming normal operations
+[Thu Nov 12 14:42:50.176211 2026] [core:notice] [pid 8327:tid 8327] AH00094: Command line: 'apache2 -D FOREGROUND -f /tmp/qa-blog-apache-62d9ba201277e707/apache.conf'
+[Thu Nov 12 14:42:53.188137 2026] [mpm_prefork:error] [pid 8327:tid 8327] AH00161: server reached MaxRequestWorkers setting, consider raising the MaxRequestWorkers setting
+[Thu Nov 12 14:43:18.547838 2026] [mpm_prefork:notice] [pid 8327:tid 8327] AH00169: caught SIGTERM, shutting down

@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/blog_seo_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-seo-import-2026-11-12/seo-unit-final-logs/0-blog_seo_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":19,\"scope\":\"Independent sitemap\\/header\\/pagination and draft validation contracts; no writes\\/API\"}\n",
+      "seconds": 0.489
+    }
+  ],
+  "assertions_enabled": true
+}

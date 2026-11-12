@@ -31,3 +31,7 @@
 /* Keep Show More usable by touch and keyboard. */
 #blog-more{min-height:44px;padding:.625rem .875rem}
 #blog-more:focus-visible{outline:3px solid #0076a8;outline-offset:3px}
+
+#blog-pages{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-block:1.25rem}
+#blog-pages a{display:inline-flex;align-items:center;min-height:44px}
+#blog-pages[hidden]{display:none}
