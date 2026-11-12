@@ -4,7 +4,8 @@ namespace AIVisiory\Seo;
 /** Bounded deterministic content evidence; never infers search ranking or AI citation probability. */
 final class ContentEvidence {
  public static function inspect(string $text,array $headings,?string $sentenceText=null):array {
-  if(strlen($text)>2097152||count($headings)>2000)throw new \InvalidArgumentException('CONTENT_LIMIT_EXCEEDED');
+  if(strlen($text)>2097152||($sentenceText!==null&&strlen($sentenceText)>2097152)||count($headings)>2000)throw new \InvalidArgumentException('CONTENT_LIMIT_EXCEEDED');
+  foreach([$text,$sentenceText] as $value)if($value!==null&&(str_contains($value,"\0")||preg_match('//u',$value)!==1))throw new \InvalidArgumentException('INVALID_CONTENT_TEXT');
   $normalized=trim(preg_replace('/\s+/u',' ',$text)??'');
   $words=preg_match_all('/[\p{L}\p{N}]+/u',$normalized,$unused)?:0;
   $sentences=preg_split('/(?<=[.!?。！？])\s+|\R+/u',$sentenceText??$text,-1,PREG_SPLIT_NO_EMPTY)?:[];
@@ -18,7 +19,7 @@ final class ContentEvidence {
   }
   $questionHeadings=0;$emptyHeadings=0;$headingTexts=[];$duplicateHeadings=0;
   foreach($headings as $heading){
-   if(!is_array($heading)||!is_int($heading['level']??null)||($heading['level']<1||$heading['level']>6)||!is_string($heading['text']??null))throw new \InvalidArgumentException('INVALID_HEADING');
+   if(!is_array($heading)||!is_int($heading['level']??null)||($heading['level']<1||$heading['level']>6)||!is_string($heading['text']??null)||str_contains($heading['text'],"\0")||preg_match('//u',$heading['text'])!==1)throw new \InvalidArgumentException('INVALID_HEADING');
    $label=trim($heading['text']);if($label===''){$emptyHeadings++;continue;}
    if(preg_match('/[?？]\s*$/u',$label))$questionHeadings++;
    $key=function_exists('mb_strtolower')?mb_strtolower($label,'UTF-8'):strtolower($label);

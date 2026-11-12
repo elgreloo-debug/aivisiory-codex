@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/content_input_guards_20261112.php",
+      "status": "PASS",
+      "log": "verification/content-input-guards-2026-11-12/tests-logs/0-content_input_guards_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Invalid UTF8\\/NUL and exact byte\\/heading boundaries; lexical observations only, not B10 content-depth acceptance\"}\n",
+      "seconds": 0.095
+    },
+    {
+      "file": "tests/test_content_evidence_v360.php",
+      "status": "PASS",
+      "log": "verification/content-input-guards-2026-11-12/tests-logs/1-test_content_evidence_v360.log",
+      "exit_code": 0,
+      "output": "PASS content evidence v360\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/test_content_readability_factor_v374.php",
+      "status": "PASS",
+      "log": "verification/content-input-guards-2026-11-12/tests-logs/2-test_content_readability_factor_v374.log",
+      "exit_code": 0,
+      "output": "PASS content readability factor v374\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/content_local_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/content-input-guards-2026-11-12/tests-logs/3-content_local_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 912 content oracle/UI/PDF/error-localization assertions across 9 cases\n",
+      "seconds": 2.043
+    }
+  ],
+  "assertions_enabled": true
+}

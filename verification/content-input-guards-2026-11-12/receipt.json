@@ -1,0 +1,39 @@
+{
+  "status": "PASS_BOUNDED_CONTENT_INPUT_GUARDS",
+  "created_utc": "2026-11-12T11:46:36.393067+00:00",
+  "before_reproduction": "before.json",
+  "authoritative_tests": [
+    "tests.json",
+    "mysql.json"
+  ],
+  "checks": {
+    "new_guard_assertions": 22,
+    "content_service_assertions": 912,
+    "mysql_acl_replay_assertions": 708,
+    "test_profiles_passed": 5
+  },
+  "scope": "Direct module invalid UTF8/NUL/sentenceText limit guards; existing valid algorithms and output retained. Not B10 content depth or full service acceptance.",
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "new_api_calls": 0,
+  "production_enabled": false,
+  "sha256": {
+    "verification/content-input-guards-2026-11-12/tests.json": "2a218a052d212e38aaca54e839536ea84c89b7c90c873eaa7167821fc719b4f9",
+    "verification/content-input-guards-2026-11-12/hygiene.json": "9cfbde6c0652a622fb2210fac4c12435bd35d9c34e8ea29e54d0142b4dad4952",
+    "verification/content-input-guards-2026-11-12/before.json": "89e5696e6b5e42940e3084d5d7be4b0f5a274de0ff44dcf6f2a7add95ff38d9a",
+    "verification/content-input-guards-2026-11-12/mysql.json": "706ab3110d0adeb18e5a9239d83279b88f0670f98cdc2e8e7edf5842a9db5ae3",
+    "verification/content-input-guards-2026-11-12/mysql-logs/0-content_store_acceptance_20261106.log": "8291abb283caa0048cbbefc9a13604d7608e41fff42c75f88d36e24ea354a4f4",
+    "verification/content-input-guards-2026-11-12/mysql-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/content-input-guards-2026-11-12/tests-logs/0-content_input_guards_20261112.log": "ffade955dfd5cdb17aa19e3bf296e3d5a0af7430c62b2b9fda3777f78b6ba777",
+    "verification/content-input-guards-2026-11-12/tests-logs/1-test_content_evidence_v360.log": "2b735ac017d2fbdc376a6ac02724f0f033ab909e778061c08b2458bf69818bd5",
+    "verification/content-input-guards-2026-11-12/tests-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/content-input-guards-2026-11-12/tests-logs/2-test_content_readability_factor_v374.log": "caffe83439d468a945f95574db45f2282f1b222172e525124180e04c93118914",
+    "verification/content-input-guards-2026-11-12/tests-logs/3-content_local_acceptance_20261106.log": "03fe84c83652f45d773dec63a8832ae35053550b201c26228a02ed75af8f50f3",
+    "docs/CODEX_PROGRESS.md": "4ff5fa2d5464fe1be0d2964c740aea8f932348bdc5375abf8f9d4fd68d2bba3a",
+    "docs/PROJECT_AUDIT_2026_11_12_RU.md": "836b2e1eddfe2b61231b5e7979054471c8e4f441bc4de6de89d1bbb702767f6f",
+    "src/Seo/ContentEvidence.php": "47e81100af339900405bd8a268cf1491973018ceaf7b04c723579ec8e10ed537",
+    "tests/content_input_guards_20261112.php": "3fc765d0b1568daec1f033278e763a91b7d245f2e4596257b387564be43d9408"
+  }
+}
