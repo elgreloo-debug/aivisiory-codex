@@ -57,3 +57,12 @@ MySQL: 8 account-race, 17 work-guards, 708 content Store, 6 acceptance guards, 7
 Queue smoke: четыре worker, 192 задания за 60.3 секунды, 25193664 байта входа, ноль unresolved, PHP peak каждого worker — 4 MiB. Тестовые fixtures удалены. Это не закрывает endurance/SLA/failover. В harness добавлены отдельный безопасный output и строгий разбор duration 60–900: `60seconds`, дробные, пустые и выходящие за диапазон интервалы, небезопасные пути и sealed proof отклоняются до подключения БД. 14 negative checks PASS. Первый неудачный negative harness сохранён: proc_open не передавал пустое ENV, поэтому child PHP явно задаёт его через putenv. Защиты приложения не ослаблялись.
 
 [Receipt](../verification/local-integration-closeout-2026-11-12/receipt.json) связывает исходники и outputs. Новых внешних вызовов нет, production выключен. Все 12 baseline BLOCKED_ENV теперь проверены в отдельных DB-запусках; это не повторный полностью зелёный прогон 531 сценария и не полная приёмка сервисов/факторов.
+
+
+## Дополнение: проверка текста сохранённых отчётов
+
+Закрыт ранее обозначенный пробел «growth PDF только parse/nonempty»: новый read-only сценарий проверяет шесть пар HTML/PDF EN/RU/UK. Независимые ожидания: первые/последние значения 100/125, изменение 25 и25%, две уникальные фразы; для 0/10 изменение10 и неизвестный процент. Проверены также девять пар signed attribution с привязкой конкретного канала к сумме и шесть пар conversion по frozen labels/warnings.
+
+Итого: **216 сверок /21 пара PASS**,60 исходных artifact checksums совпадают;72 growth,66 attribution,78 conversion checks. Проверки ошибочного числа/дроби/нулевого процента и запрета Python -O пройдены. Файлы обязательно принадлежат sealed proof и присутствуют в его hash-map. [Receipt](../verification/saved-text-oracles-2026-11-12/receipt.json).
+
+Отчёты заново не генерировались, расчёты и обращения к БД/API не выполнялись. Это не визуальная приёмка, не screen-reader/PDF-UA и не полное подтверждение смысла услуги. UA alias в этом пакете не добавлен: корпус содержит EN/RU/UK. Полная приёмка0/35 и0/349 без изменения.

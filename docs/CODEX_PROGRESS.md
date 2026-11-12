@@ -1,6 +1,12 @@
 # Краткий журнал Codex — 12 ноября 2026
 
-## Последний этап: четыре DB-профиля аудита и preflight очереди
+## Последний этап: проверка текста сохранённых HTML/PDF
+
+Завершён пакет без повторной генерации и без БД/API: **216 сверок в 21 паре HTML/PDF PASS**, checksum 60 исходных артефактов совпадают. Growth: шесть пар, 72 сверки независимых числовых ожиданий (100→125 =25/25%, две уникальные фразы; 0→10 =10, процент неизвестен). Атрибуция: девять пар, 66 проверок signed total -101 USD minor units и соответствия channel→amount (-34/-34/-33 либо -101 first/last). Conversion: шесть пар, 78 проверок frozen expected labels/warnings. Это проверка текста, не визуальной доступности, нового расчёта или полной услуги.
+
+Три negative oracle checks (250/25.9 вместо25 и ноль процентов при нулевой базе) PASS; Python -O отклоняется, чтобы asserts нельзя было незаметно выключить. Сценарий читает только hash-bound файлы sealed proof, не переписывает их. [Receipt](../verification/saved-text-oracles-2026-11-12/receipt.json). После сбоя окружение восстановлено, незакоммиченная работа сохранена. Production off; полные 0/35 и0/349. Следующий отдельный этап — новые содержательные counterexamples или ручная доступность; текущие доказательства не повторять ради Git.
+
+## Предыдущий этап: четыре DB-профиля аудита и preflight очереди
 
 Оставшиеся четыре BLOCKED_ENV-профиля baseline проверены отдельно в disposable MySQL: **4/4 PASS**. P2: три режима metadata/html, content/html, geo_readiness/html — 144 assertions (не 59 режимов); signed attribution — 75 assertions / 9 пар locale/model; conversion/growth presentation — 306 assertions / 12 пар HTML/PDF. Извлечение текста 12 PDF PASS: 39 ожидаемых фраз для conversion; для шести growth PDF только parse/nonempty, без нового смыслового oracle.
 

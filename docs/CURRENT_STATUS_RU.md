@@ -18,3 +18,6 @@
 
 
 Дополнение 12 ноября: оставшиеся четыре DB-профиля отдельно прошли 4/4 PASS: P2 (только три HTML-режима), signed attribution, conversion/growth presentation и минутный queue smoke с четырьмя worker / 192 заданиями. Добавлены 14 negative preflight checks и извлечение текста 12 PDF: 39 ожидаемых фраз для conversion, для growth только parse/nonempty. Все 12 BLOCKED_ENV из baseline имеют отдельные DB-подтверждения, а не единый новый общий PASS. [Доказательства](../verification/local-integration-closeout-2026-11-12/receipt.json). Полная приёмка 0/35 и 0/349, production NO-GO.
+
+
+Дополнение: пробел в тексте growth PDF закрыт отдельным read-only пакетом — 216 сверок в 21 паре HTML/PDF (growth, signed attribution, conversion), без повторной генерации/БД/API. Проверены числовые ожидания, привязка каналов к суммам и frozen предупреждения. [Доказательства](../verification/saved-text-oracles-2026-11-12/receipt.json). Визуальная доступность и полная приёмка остаются открытыми.
