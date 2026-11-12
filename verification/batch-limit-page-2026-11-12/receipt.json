@@ -1,0 +1,49 @@
+{
+  "status": "PASS_SCOPED_BATCH_LIMIT_HINT",
+  "created_utc": "2026-11-12T15:40:50.274492+00:00",
+  "completed": [
+    "Batch SSR hint uses actual opt-in row policy",
+    "Localized distinct source/normalized byte hints",
+    "File input linked to hint; existing label preserved",
+    "Invalid runtime flag fails closed with 503"
+  ],
+  "checks": {
+    "text": 11,
+    "real_http_dom": 55,
+    "error_locale_regression": 81,
+    "profiles": 3,
+    "php_syntax_files": 4
+  },
+  "report": "php.json",
+  "limits": [
+    "No JS change or early client row counting",
+    "Large-dataset UI not changed",
+    "No manual screen-reader or full UI acceptance",
+    "Source-byte, queue, deadline and RAM caps remain open"
+  ],
+  "provider_api_calls": 0,
+  "real_imports": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "5439afef08e17c58a542f10ebb7027d67cee16402e9cff2b22d43a1e2f412dcf",
+    "docs/CURRENT_STATUS_RU.md": "81b1098179b015326eac58eb830dd2a2516964f8252fb55c1e9fad248b03a259",
+    "docs/PILOT_BASELINE_RU.md": "e46fb736c2588995d883a8cbe6ea9740f3786eee8e2bf309153023f9b388af54",
+    "public/batch_imports.php": "ad225d929cdb03c90a9e7fa62f8128fbf0a79714f2c5771000df14872345dba8",
+    "src/ServiceWorkbench/BatchImport.php": "3b1039db55bbf8478dce009441dd30d11b40d1098d0b5db98d3f73c6c678ab84",
+    "src/ServiceWorkbench/BatchImportText.php": "34310c76a0dd9d1f7acdd76ad67d73a04c93093c487c3954426dc74f8d463d58",
+    "src/ServiceWorkbench/PilotLimits.php": "c54f490c23852204508be381ee2015aa94e5d20cdbe7004d69024f5a246ea579",
+    "tests/batch_limit_hint_20261112.php": "dd0d1a4086abeb3a660d4cca2d0c686bbef9ffcdbd4802e6fb5bcfc743ef1c97",
+    "tests/integration/batch_limit_page_20261112.php": "01b1e22861d787ce216a7932dd9e0ee4c005333eae526c77f7ab385d1db91b3f",
+    "verification/batch-limit-page-2026-11-12/hygiene.json": "7b1529aef36bf0251f486eed8d6f7e5de8ffb64a61b3cca967079cd009527989",
+    "verification/batch-limit-page-2026-11-12/php-logs/0-batch_limit_hint_20261112.log": "a0f341a0f25e744a7b62e766e2fd5e2377f82a53465e18299f8294a882503d91",
+    "verification/batch-limit-page-2026-11-12/php-logs/1-batch_limit_page_20261112.log": "ed22b45f81690b6ad1575cf57d907e1f6c3333b2fec02d2ca08d0ba73a637bc3",
+    "verification/batch-limit-page-2026-11-12/php-logs/2-batch_import_text_20261112.log": "09b2d58b96749b67b04afa633fca39dfe5670ca89fd13546445cb03c6a448ae5",
+    "verification/batch-limit-page-2026-11-12/php-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/batch-limit-page-2026-11-12/php.json": "05015723a2bc2d92dbd22526dd53cf97102b153f9044c9a494777525430a1483",
+    "verification/batch-limit-page-2026-11-12/syntax.json": "b2ecf8ba7bbc582f626db4a6887aaf0ebbf38ad83d41aa91e349da4a9f85bbb9"
+  }
+}
