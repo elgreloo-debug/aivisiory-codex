@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught LogicException: invalid accepted revenue_attribution in /var/www/html/.local/isolated-regression-w1jsy12d/tests/feature_service_contracts.php:7
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-w1jsy12d/tests/feature_service_contracts.php(19): featureError()
+#1 {main}
+  thrown in /var/www/html/.local/isolated-regression-w1jsy12d/tests/feature_service_contracts.php on line 7

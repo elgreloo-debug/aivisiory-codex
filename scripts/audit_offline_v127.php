@@ -40,7 +40,7 @@ foreach(glob($root.'/public/*.php')?:[] as $file){
 }
 $migrations=glob($root.'/sql/[0-9][0-9][0-9]_*.sql')?:[];sort($migrations,SORT_STRING);
 $numbers=array_map(static fn(string $p):int=>(int)substr(basename($p),0,3),$migrations);
-$check($numbers===array_merge(range(1,32),range(39,54)),'SQL migration inventory differs from reviewed 001–032,039–054');
+$check($numbers===array_merge(range(1,32),range(39,56)),'SQL migration inventory differs from reviewed 001–032,039–056');
 $services=json_decode((string)file_get_contents($root.'/config/services.json'),true,512,JSON_THROW_ON_ERROR);
 $check(count($services)===35,'Expected 35 services');
 $result=['status'=>$errors?'FAIL':'PASS','checks'=>$checks,'routes'=>count($routes),'services'=>count($services),'migrations'=>count($migrations),'errors'=>$errors,'warnings'=>$warnings,'limitations'=>['No Apache rewrite execution','No MySQL transaction tests','No browser/OAuth/PayPal/provider E2E']];

@@ -1,0 +1,9 @@
+{
+  "mode": "existing trusted container",
+  "separate_source_copy": true,
+  "empty_test_process_environment": true,
+  "filesystem_security_boundary": false,
+  "shared_source_mount_accessible": true,
+  "raw_metadata_preserved": true,
+  "scope": "Trusted local tests only; no claim of hostile-code isolation."
+}

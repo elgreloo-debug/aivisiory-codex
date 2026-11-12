@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "disabled creation hidden en",
+      "pass": true
+    },
+    {
+      "name": "recovery available while dispatch disabled en",
+      "pass": true
+    },
+    {
+      "name": "disabled-mode consent remains blocked en",
+      "pass": true
+    },
+    {
+      "name": "another lookup focused en",
+      "pass": true
+    },
+    {
+      "name": "backend also blocks new quote en",
+      "pass": true
+    },
+    {
+      "name": "disabled recovery responsive en390",
+      "pass": true
+    },
+    {
+      "name": "disabled recovery responsive en1280",
+      "pass": true
+    },
+    {
+      "name": "disabled creation hidden ru",
+      "pass": true
+    },
+    {
+      "name": "recovery available while dispatch disabled ru",
+      "pass": true
+    },
+    {
+      "name": "disabled-mode consent remains blocked ru",
+      "pass": true
+    },
+    {
+      "name": "another lookup focused ru",
+      "pass": true
+    },
+    {
+      "name": "backend also blocks new quote ru",
+      "pass": true
+    },
+    {
+      "name": "disabled recovery responsive ru390",
+      "pass": true
+    },
+    {
+      "name": "disabled recovery responsive ru1280",
+      "pass": true
+    },
+    {
+      "name": "disabled creation hidden uk",
+      "pass": true
+    },
+    {
+      "name": "recovery available while dispatch disabled uk",
+      "pass": true
+    },
+    {
+      "name": "disabled-mode consent remains blocked uk",
+      "pass": true
+    },
+    {
+      "name": "another lookup focused uk",
+      "pass": true
+    },
+    {
+      "name": "backend also blocks new quote uk",
+      "pass": true
+    },
+    {
+      "name": "disabled recovery responsive uk390",
+      "pass": true
+    },
+    {
+      "name": "disabled recovery responsive uk1280",
+      "pass": true
+    },
+    {
+      "name": "disabled creation hidden ua",
+      "pass": true
+    },
+    {
+      "name": "recovery available while dispatch disabled ua",
+      "pass": true
+    },
+    {
+      "name": "disabled-mode consent remains blocked ua",
+      "pass": true
+    },
+    {
+      "name": "another lookup focused ua",
+      "pass": true
+    },
+    {
+      "name": "backend also blocks new quote ua",
+      "pass": true
+    },
+    {
+      "name": "disabled recovery responsive ua390",
+      "pass": true
+    },
+    {
+      "name": "disabled recovery responsive ua1280",
+      "pass": true
+    },
+    {
+      "name": "all unstarted reserves released",
+      "pass": true
+    },
+    {
+      "name": "CSRF denied",
+      "pass": true
+    },
+    {
+      "name": "client price rejected",
+      "pass": true
+    },
+    {
+      "name": "no browser JS errors",
+      "pass": true
+    }
+  ],
+  "real_provider_calls": 0,
+  "scope": "36 synthetic UI-to-HTTP-to-DB-to-injected-worker executions;not live model quality or manual accessibility"
+}

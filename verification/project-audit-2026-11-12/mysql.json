@@ -1,0 +1,78 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/account_closure_race_20261109.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/mysql-logs/0-account_closure_race_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 8 account-closure/protected-writer race checks; shared data preserved\n",
+      "seconds": 1.513
+    },
+    {
+      "file": "tests/account_work_guards_20261109.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/mysql-logs/1-account_work_guards_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 17 account active-import/monitoring/confirmation/locale checks; fixture account only\n",
+      "seconds": 1.503
+    },
+    {
+      "file": "tests/content_store_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/mysql-logs/2-content_store_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 708 content MySQL/oracle/tenant/ACL/replay checks; own fixtures removed\n",
+      "seconds": 3.305
+    },
+    {
+      "file": "tests/groq_actions_acceptance_guard_20261111.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/mysql-logs/3-groq_actions_acceptance_guard_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":6,\"scope\":\"Explicit isolated Actions acceptance guards;read-only DB;no transport call or production enablement\"}\n",
+      "seconds": 0.057
+    },
+    {
+      "file": "tests/html_output_guard_20261106.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/mysql-logs/4-html_output_guard_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 7 shared Store output-budget/rollback checks; oversized supplied AI draft called no model\n",
+      "seconds": 0.378
+    },
+    {
+      "file": "tests/metadata_store_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/mysql-logs/5-metadata_store_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 1008 metadata MySQL/ACL/replay assertions; own fixtures removed\n",
+      "seconds": 6.258
+    },
+    {
+      "file": "tests/queue_faults_20261109.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/mysql-logs/6-queue_faults_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 111 worker/deadline/own-connection/stale/cancel-race checks; no shared-container outage or financial release\n",
+      "seconds": 4.346
+    },
+    {
+      "file": "tests/retention_inventory_20261109.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/mysql-logs/7-retention_inventory_20261109.log",
+      "exit_code": 0,
+      "output": "PASS 86 retention inventory/read-only/new-schema checks; probe table and fixtures removed\n",
+      "seconds": 0.515
+    }
+  ],
+  "assertions_enabled": true
+}

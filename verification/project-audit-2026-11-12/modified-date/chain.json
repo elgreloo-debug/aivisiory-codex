@@ -1,0 +1,21 @@
+{
+    "status": "PASS",
+    "assertions": 273,
+    "independent_cases": 23,
+    "bounded_factor_ids": [
+        "D18"
+    ],
+    "actual_mysql": true,
+    "artifacts": [
+        "conflicting-en.pdf",
+        "date_only-en.pdf",
+        "missing-en.pdf",
+        "conflicting-ru.pdf",
+        "date_only-ru.pdf",
+        "missing-ru.pdf",
+        "conflicting-uk.pdf",
+        "date_only-uk.pdf",
+        "missing-uk.pdf"
+    ],
+    "scope": "Supplied update-date declarations only;not freshness,full factor,visual PDF orprovider acceptance"
+}

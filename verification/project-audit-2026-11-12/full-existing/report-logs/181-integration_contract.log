@@ -1,0 +1,14 @@
+PASS endpoint loads
+PASS URL policy loads
+PASS URL rejected http://127.0.0.1
+PASS URL rejected http://localhost
+PASS URL rejected file:///etc/passwd
+PASS URL rejected http://user:pass@example.com
+PASS public domain allowed
+PASS auth fail closed
+PASS migration table tenants
+PASS migration table users
+PASS migration table projects
+PASS migration table project_memberships
+PASS migration table project_urls
+PASS migration table impact_daily_metrics

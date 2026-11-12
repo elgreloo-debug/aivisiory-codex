@@ -1,0 +1,10 @@
+PASS: internal directories denied
+PASS: direct public directory denied
+PASS: dotfiles denied
+PASS: sql and env files denied
+PASS: no existing-file bypass
+PASS: only web assets allowed
+PASS: PHP direct access denied
+PASS: router fallback
+PASS: login routed
+PASS: blog endpoint routed

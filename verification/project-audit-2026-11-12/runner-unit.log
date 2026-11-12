@@ -1,0 +1,37 @@
+usage: runner [-h] [--out OUT] [--env-file ENV_FILE] [--project PROJECT]
+              [--existing-container EXISTING_CONTAINER]
+runner: error: argument --existing-container: expected one argument
+F...
+======================================================================
+FAIL: test_container_name_rejected (__main__.TrustedContainerTests.test_container_name_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/argparse.py", line 1943, in _parse_known_args2
+    namespace, args = self._parse_known_args(args, namespace, intermixed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/argparse.py", line 2184, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/argparse.py", line 2103, in consume_optional
+    arg_count = match_argument(action, selected_patterns)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/argparse.py", line 2298, in _match_argument
+    raise ArgumentError(action, msg)
+argparse.ArgumentError: argument --existing-container: expected one argument
+
+During handling of the above exception, another exception occurred:
+
+SystemExit: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/aivisiory-codex/tests/isolated_regression_runner_20261112.py", line 63, in test_container_name_rejected
+    with self.assertRaisesRegex(SystemExit, 'INVALID_CONTAINER_NAME'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "INVALID_CONTAINER_NAME" does not match "2"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.022s
+
+FAILED (failures=1)

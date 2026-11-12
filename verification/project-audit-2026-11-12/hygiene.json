@@ -1,0 +1,11 @@
+{
+  "local_links_checked": [
+    "docs/CURRENT_STATUS_RU.md",
+    "docs/CODEX_PROGRESS.md",
+    "docs/PROJECT_AUDIT_2026_11_12_RU.md"
+  ],
+  "broken_links": [],
+  "changed_tracked_text_secret_pattern_findings": 0,
+  "private_env_git_ignored": true,
+  "scope": "Targeted added-line pattern scan, not an exhaustive secret audit"
+}

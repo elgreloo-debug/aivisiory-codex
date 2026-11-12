@@ -15,6 +15,8 @@ final class ServiceInputProtocol {
   if(array_key_exists('_groq_import',$data)){require_once __DIR__.'/../AI/GroqImportReceipt.php';\AIVisiory\AI\GroqImportReceipt::validate($data,$service);return $data;}
   if(in_array($data['provider']??null,['google_gsc','google_ga4'],true)&&array_diff(array_keys($data),['provider','period','request_context','response','_input_origin']))throw new \InvalidArgumentException('SOURCE_ENVELOPE_CONFLICT');
   if(array_key_exists('_csv',$data)&&array_diff(array_keys($data),['_csv','_csv_context','_input_origin']))throw new \InvalidArgumentException('SOURCE_ENVELOPE_CONFLICT');
+  if(array_key_exists('url_inventory',$data)&&$service!=='technical_seo')throw new \InvalidArgumentException('URL_INVENTORY_BRANCH_CONFLICT');
+  if(array_key_exists('site_graph',$data)&&$service!=='technical_seo')throw new \InvalidArgumentException('GRAPH_BRANCH_CONFLICT');
   $normalized=NativeImport::normalize($service,$data);if($normalized!==$data)self::basic($normalized);ServiceBranchContracts::validate($service,$normalized);self::modes($service,$normalized);if(in_array($service,['metadata','content'],true))HtmlServiceInput::validate($normalized);return $normalized;
  }
  private static function modes(string $service,array $data):void {

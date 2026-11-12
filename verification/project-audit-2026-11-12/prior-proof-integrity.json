@@ -1,0 +1,5 @@
+{
+  "scope": "Prior sealed Groq audit artifacts only;source-code drift is intentional and excluded",
+  "verified_artifacts": 93,
+  "mismatches": []
+}

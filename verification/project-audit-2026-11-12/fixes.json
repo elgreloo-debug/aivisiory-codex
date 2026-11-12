@@ -1,0 +1,102 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 11,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/feature_service_contracts.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/0-feature_service_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 27 nested service-feature contracts\n",
+      "seconds": 0.164
+    },
+    {
+      "file": "tests/groq_execution_pdf_20261112.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/1-groq_execution_pdf_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"html_checks\":3,\"generated_locale_fixtures\":3,\"real_provider_calls\":0}\n",
+      "seconds": 0.319
+    },
+    {
+      "file": "tests/modified_date_factor_20261110.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/2-modified_date_factor_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":273,\"independent_cases\":23}\n",
+      "seconds": 5.031
+    },
+    {
+      "file": "tests/offline_adversarial_v225.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/3-offline_adversarial_v225.log",
+      "exit_code": 0,
+      "output": "PASS reservation new operation\nPASS reservation transaction committed\nPASS wallet and idempotency reads locked\nPASS single reserve ledger event\nPASS same-key replay recognized\nPASS replay makes no financial writes\nPASS changed quote rejected on same key\nPASS conflicting replay rolls back\nPASS injected write failure propagates\nPASS write failure rolls back transaction\nPASS missing wallet fails closed\nPASS missing wallet rollback\nPASS running operation cannot cancel\nPASS running cancellation rolls back\nPASS same settlement replay\nPASS different settlement replay rejected\nPASS reconcile requires review state\nPASS reconciliation overcharge rejected\nPASS overcharge rollback\nPASS invalid scope denied without SQL\nPASS 429 normalized with provider retry policy groq\nPASS write retry blocked groq\nPASS 429 normalized with provider retry policy anthropic\nPASS write retry blocked anthropic\nPASS 429 normalized with provider retry policy dataforseo\nPASS write retry blocked dataforseo\nPASS 429 normalized with provider retry policy google_gsc\nPASS write retry blocked google_gsc\nPASS 429 normalized with provider retry policy google_ga4\nPASS write retry blocked google_ga4\nPASS 429 normalized with provider retry policy pagespeed\nPASS write retry blocked pagespeed\nPASS 429 normalized with provider retry policy paypal\nPASS write retry blocked paypal\nPASS HTTP failure 400\nPASS HTTP failure 401\nPASS HTTP failure 403\nPASS HTTP failure 408\nPASS HTTP failure 429\nPASS HTTP failure 500\nPASS HTTP failure 503\nPASS malformed provider JSON\nPASS invalid provider payload\nPASS missing Anthropic usage\nPASS missing lighthouse data\nPASS partial DataForSEO task failure\nPASS missing DataForSEO task status\nPASS GSC empty valid\nPASS GA4 empty valid\nPASS GA4 invalid rows rejected\nPASS PayPal error inside 200 rejected\nTOTAL 51 PASS\n",
+      "seconds": 0.094
+    },
+    {
+      "file": "tests/offline_audit_v126.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/4-offline_audit_v126.log",
+      "exit_code": 0,
+      "output": "PASS offline audit v126: assets, unique clean routes, 35 services, 45 migrations with documented 033–038 gap, launch gate\n",
+      "seconds": 0.05
+    },
+    {
+      "file": "tests/offline_audit_v127.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/5-offline_audit_v127.log",
+      "exit_code": 0,
+      "output": "PASS offline audit v127\n",
+      "seconds": 0.149
+    },
+    {
+      "file": "tests/p0_services_20261106.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/6-p0_services_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":87,\"scope\":\"P0 producer comparison, current branch contracts, independent lexical oracles and negative\\/mixed inputs.\"}\n",
+      "seconds": 1.417
+    },
+    {
+      "file": "tests/site_graph_chain_20261105.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/7-site_graph_chain_20261105.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":115,\"pdfs\":4,\"fully_accepted\":false}\n",
+      "seconds": 1.817
+    },
+    {
+      "file": "tests/url_inventory_chain_20261106.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/8-url_inventory_chain_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":86,\"pdfs\":9,\"scope\":\"A14 inventory-only observations; localized recommendation\\/HTML\\/PDF, replay and method\\/source comparison.\"}\n",
+      "seconds": 1.782
+    },
+    {
+      "file": "tests/p1_service_protocol_20261106.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/9-p1_service_protocol_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":1176,\"covered_modes\":59,\"failures\":[]}\n",
+      "seconds": 1.329
+    },
+    {
+      "file": "tests/groq_job_view_20261111.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-12/fixes-logs/10-groq_job_view_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":156,\"scope\":\"Locale completeness,disabled view,labels and initial consent\"}\n",
+      "seconds": 0.214
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -1,6 +1,14 @@
 # Краткий журнал Codex — 12 ноября 2026
 
-## Последний этап: настоящий worker Groq через имеющийся GitHub Secret
+## Последний этап: аудит и исправления 12 ноября
+
+Один полный PHP baseline: **510 PASS, 9 FAIL, 12 BLOCKED_ENV**, без timeout/output-limit. Все 9 падений исправлены и перепроверены адресно: 11/11 PASS, включая P1 1176 assertions. Отдельно 8/8 MySQL-сценариев PASS (ACL/сохранение metadata/content, закрытие аккаунта/гонки, retention, worker/deadline/DB-connection/cancel-races). Четыре DB-профиля из baseline не повторялись: attribution presentation, P2 store, quality presentation, sustained queue. Не объявлять общий набор полностью зелёным.
+
+Исправлены недоступность lookup/cancel Groq при выключенном dispatch (32 disabled +51 active Chromium checks), стабильность ошибок неподходящих graph/inventory-веток, устаревшие ожидания signed revenue/D18/schema, PDO double и конфликты каталогов доказательств. Runtime production/цены не включались. Добавлен доверенный existing-container профиль full runner с пустым окружением и контролем места: это **не filesystem sandbox**, shared mount сохраняется; default dedicated runner сохранён. Четыре unit-теста runner PASS. PHP-синтаксис 11 файлов PASS.
+
+[Отчёт](PROJECT_AUDIT_2026_11_12_RU.md), [доказательства](../verification/project-audit-2026-11-12/receipt.json). CURRENT_STATUS обновлён без противоречивой хронологии. Старые sealed receipts сохранены; 93 Groq-артефакта проверены по checksum. Новых внешних API-вызовов не было; полная приёмка остаётся 0/35 и 0/349, production NO-GO.
+
+## Предыдущий этап: настоящий worker Groq через имеющийся GitHub Secret
 
 Ключ реально использован в ENV процесса worker Actions. Проверена цепочка настоящий Groq → сохранение отчёта → атомарный тестовый wallet/ledger/job → повтор без нового вызова.9контрактов,только synthetic inputs/funds. Production dispatch и клиентские списания выключены; центральная policy не разрешает обычный live transport.
 
