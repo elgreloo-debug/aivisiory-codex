@@ -1,0 +1,134 @@
+{
+  "status": "PASS",
+  "sealed_artifacts_verified": 60,
+  "pairs": [
+    {
+      "section": "opportunities",
+      "file": "conversion_opportunities-input-en.pdf",
+      "checks": 14,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "conversion_opportunities-counterexample_input-en.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "conversion_opportunities-input-ru.pdf",
+      "checks": 14,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "conversion_opportunities-counterexample_input-ru.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "conversion_opportunities-input-uk.pdf",
+      "checks": 14,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "conversion_opportunities-counterexample_input-uk.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "growth_opportunities-input-en.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "growth_opportunities-counterexample_input-en.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "growth_opportunities-input-ru.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "growth_opportunities-counterexample_input-ru.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "growth_opportunities-input-uk.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "opportunities",
+      "file": "growth_opportunities-counterexample_input-uk.pdf",
+      "checks": 12,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "canonical_feature-en.pdf",
+      "checks": 10,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "canonical_feature-ru.pdf",
+      "checks": 10,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "canonical_feature-uk.pdf",
+      "checks": 10,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "first_touch-en.pdf",
+      "checks": 6,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "first_touch-ru.pdf",
+      "checks": 6,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "first_touch-uk.pdf",
+      "checks": 6,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "last_touch-en.pdf",
+      "checks": 6,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "last_touch-ru.pdf",
+      "checks": 6,
+      "status": "PASS"
+    },
+    {
+      "section": "attribution",
+      "file": "last_touch-uk.pdf",
+      "checks": 6,
+      "status": "PASS"
+    }
+  ],
+  "oracle_negative_checks": 3,
+  "scope": "Fixed HTML/PDF numeric and warning text only; no visual, PDF-UA or full service acceptance"
+}

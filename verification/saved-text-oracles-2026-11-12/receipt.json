@@ -1,0 +1,28 @@
+{
+  "status": "PASS_BOUNDED_SAVED_TEXT_ORACLES",
+  "created_utc": "2026-11-12T09:27:08.779443+00:00",
+  "authoritative_result": "final.json",
+  "initial_result": "attempt.json",
+  "checks": 216,
+  "html_pdf_pairs": 21,
+  "original_artifacts_verified": 60,
+  "oracle_negative_checks": 3,
+  "optimized_python_guard": "PASS",
+  "scope": "Growth fixed numeric values/unknown percent; signed per-channel allocation; frozen conversion labels/warnings. EN/RU/UK only. No visual or full-service acceptance.",
+  "new_pdf_generation": 0,
+  "new_db_calls": 0,
+  "new_api_calls": 0,
+  "production_enabled": false,
+  "sha256": {
+    "verification/saved-text-oracles-2026-11-12/attempt.json": "ea77699f0e3f5c6a6452bd275426ce3ee02ad3d27b714eb0079c0ef561c92c25",
+    "verification/saved-text-oracles-2026-11-12/hygiene.json": "3da799806050f61705d588de9b94f3b220d417d9d0fc1cd7d407252340bb51ae",
+    "verification/saved-text-oracles-2026-11-12/result.json": "ea77699f0e3f5c6a6452bd275426ce3ee02ad3d27b714eb0079c0ef561c92c25",
+    "verification/saved-text-oracles-2026-11-12/assertions-guard.json": "c09fcd395ec6b1f75cfd8bdf0e23f7e47a8dafdcf0f46166a496b5abfbee3395",
+    "verification/saved-text-oracles-2026-11-12/final.json": "8212a334929ed2cd6f198d8183b0d523f657a4a9c8a89ed8edf0c7a531b76a95",
+    "docs/CODEX_PROGRESS.md": "8df20940fbd8b5e770f8e0dd3bb317973e45c5ba04ea9f8a034289c9930f624b",
+    "docs/CURRENT_STATUS_RU.md": "49b3d2d944c54135b6b432819e6f1065ebceab6d290745ef3d831d9a936e5e86",
+    "docs/PROJECT_AUDIT_2026_11_12_RU.md": "f18f423eaee61b71e100b748403ad3ec2057551d0b9b2112252f7674b955774a",
+    "tests/saved_report_text_oracles_20261112.py": "cf38a6bf11e06fa6f3d6bc03adff97bbfb17079d83d9e5106137d9247231c3e4",
+    "verification/local-integration-closeout-2026-11-12/receipt.json": "f565f351796222ec57bc35afdacbff00e93eace1f8b343ad170cdcd37f1a0bc5"
+  }
+}
