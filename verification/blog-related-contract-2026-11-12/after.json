@@ -1,0 +1,62 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/blog_related_contract_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-related-contract-2026-11-12/after-logs/0-blog_related_contract_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":18,\"scope\":\"Related article empty\\/mixed candidates, six-card bound, links and semantics EN\\/RU\\/UA\"}\n",
+      "seconds": 0.033
+    },
+    {
+      "file": "tests/integration/blog_related_contract_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-related-contract-2026-11-12/after-logs/1-blog_related_contract_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":37,\"scope\":\"Disposable MySQL EN\\/RU\\/UA recommendations; 125 invalid candidates per locale; no retained writes\\/API\"}\n",
+      "seconds": 0.207
+    },
+    {
+      "file": "tests/related_articles_v54.php",
+      "status": "PASS",
+      "log": "verification/blog-related-contract-2026-11-12/after-logs/2-related_articles_v54.log",
+      "exit_code": 0,
+      "output": "PASS related articles rendering, locale, safety and breakpoints\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/blog_seo_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-related-contract-2026-11-12/after-logs/3-blog_seo_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":19,\"scope\":\"Independent sitemap\\/header\\/pagination and draft validation contracts; no writes\\/API\"}\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/test_blog.php",
+      "status": "PASS",
+      "log": "verification/blog-related-contract-2026-11-12/after-logs/4-test_blog.log",
+      "exit_code": 0,
+      "output": "PASS 9 blog checks\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/integration/blog_seo_import_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-related-contract-2026-11-12/after-logs/5-blog_seo_import_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":12,\"scope\":\"Disposable MySQL atomic draft import\\/identity conflicts and published translation\\/sitemap filtering; own fixtures removed\"}\n",
+      "seconds": 0.208
+    }
+  ],
+  "assertions_enabled": true
+}

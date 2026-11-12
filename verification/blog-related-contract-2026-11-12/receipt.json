@@ -1,0 +1,51 @@
+{
+  "status": "PASS_SCOPED_RELATED_ARTICLES",
+  "created_utc": "2026-11-12T15:00:06.637347+00:00",
+  "completed": [
+    "SQL rejects unroutable legacy slugs before candidate limit",
+    "Renderer filters before six-card limit and omits empty sections",
+    "Current launch pointer and prior HTTP-count typo corrected"
+  ],
+  "checks": {
+    "new_dom_assertions": 18,
+    "new_mysql_assertions": 37,
+    "targeted_profiles_pass": 6,
+    "syntax_files_pass": 4,
+    "documentation_links": 37
+  },
+  "initial_failures_preserved": "before.json",
+  "final_report": "after.json",
+  "limits": [
+    "Synthetic disposable MySQL only; no manual screen-reader or full service acceptance",
+    "No client JS/CSS changes; DOM contracts checked without repeating the full browser suite"
+  ],
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "e3fb43c97ad9a595bd6bebd44e410214711b21c37f3aa74d5df1ff3917610da2",
+    "docs/CURRENT_STATUS_RU.md": "d747a5b7c2a9dc1e3afe54114951c787b465ce2777756314d7829996268f09fc",
+    "docs/REMAINING_TO_LAUNCH.md": "df9f80c0e7505eb917417ac36919e3a88ab0575864292374e61bc260599d5ef4",
+    "src/BlogRenderer.php": "5a92323a141f7a3072c9056d31bb5e116a57ec66fadf310783dd43a92556cb8c",
+    "src/BlogRepository.php": "27fc4670c91c980a4a046b7e14a7bddcc7eca67d07f00f78fed7edaf63174473",
+    "tests/blog_related_contract_20261112.php": "699a49f61ca475ed6657c05eefde39589c9a5fd42ece0d7f3236bb6e4c342354",
+    "tests/integration/blog_related_contract_20261112.php": "46211c443ffe678c2c3ed8bccab25e6e38259034d8eb859849372dab26d7f3c3",
+    "verification/blog-related-contract-2026-11-12/after-logs/0-blog_related_contract_20261112.log": "e3b35caf2bd29fc9a9f0c0b2a5693a2f37af56a7f8ffd876d3664b28bd183644",
+    "verification/blog-related-contract-2026-11-12/after-logs/1-blog_related_contract_20261112.log": "42e8a359bca78210d44162b41bec47a88520fdae238c338df0d1470339dc0314",
+    "verification/blog-related-contract-2026-11-12/after-logs/2-related_articles_v54.log": "f8adc5921908bf238f6aea9c2c3082d1dcda6cdb92ed9198295b8d58dbd9bc26",
+    "verification/blog-related-contract-2026-11-12/after-logs/3-blog_seo_20261112.log": "eca80f029327a61278a8d03646bc4ef1995ffae74b003bac2ddeb0bd243764d0",
+    "verification/blog-related-contract-2026-11-12/after-logs/4-test_blog.log": "2c7c735f233839fd8e46692a23a3b9c68f9d45aa8f57289d097a5c8b2b38b9ca",
+    "verification/blog-related-contract-2026-11-12/after-logs/5-blog_seo_import_20261112.log": "45d790f996356a64de315291d3248463133bb731b091c6fe5809b0ca50f14115",
+    "verification/blog-related-contract-2026-11-12/after-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/blog-related-contract-2026-11-12/after.json": "4b152c83cbab227cf4c1a83284509044695764b307f4c6e6a4b2431cd249c28b",
+    "verification/blog-related-contract-2026-11-12/before-logs/0-blog_related_contract_20261112.log": "46cca01fb3465a85aae4362050a4f949e0c673330ff16d3c49562cc841f2cccf",
+    "verification/blog-related-contract-2026-11-12/before-logs/1-blog_related_contract_20261112.log": "ce71ad04ca44be9f23d3bcfedf46bab3a73c18ffce5bbe5f012017492572e5d4",
+    "verification/blog-related-contract-2026-11-12/before-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/blog-related-contract-2026-11-12/before.json": "a1d6ae6832db2ecf81163288c21dc766f1dc731e08d8db34a513731852a3b7d4",
+    "verification/blog-related-contract-2026-11-12/hygiene.json": "d4fa6f88fd075d0e08672f54c50056d88e5105fc5d24472514869d8ac081a719",
+    "verification/blog-related-contract-2026-11-12/syntax.json": "ce10d3c28448de595fed7daea6c4aebcf5cba9077e5d0f86dc4c3a16d039052f"
+  }
+}

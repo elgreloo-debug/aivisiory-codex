@@ -1,10 +1,16 @@
 # Краткий журнал Codex — 12 ноября 2026
 
-## Последний этап: sitemap/hreflang/SSR и атомарный draft import
+## Последний этап: корректность блока похожих статей
+
+Исправлены два воспроизведённых дефекта: unroutable slugs отсекаются в SQL до candidate LIMIT120, а renderer фильтрует их до лимита6 и не выводит пустую секцию. Ранжирование по теме/дате/ID и EN/RU/UA сохранены. Новые независимые проверки:18 DOM-contract и37 MySQL assertions, включая125 invalid candidates на локаль, private/future записи, разрешение каждого выбранного URL, исключение текущей статьи/группы и rollback собственных fixtures. Вместе с четырьмя затронутыми регрессионными профилями6/6 PASS. Исходные2 FAIL сохранены. [Доказательства](../verification/blog-related-contract-2026-11-12/receipt.json).
+
+Исправлен устаревший верхний блок REMAINING_TO_LAUNCH.md; исторические данные сохранены и явно отделены. В предыдущем журнале исправлена опечатка106→107 HTTP checks по финальному sealed report, сами доказательства не изменялись. API0, исходные статьи не публиковались, production off, полная приёмка0/35 и0/349 без изменения.
+
+## Предыдущий этап: sitemap/hreflang/SSR и атомарный draft import
 
 Завершены четыре локальных компонента: sitemap опубликованных URL с chunk5000/index, взаимный hreflang фактических переводов, SSR next/prev/canonical/404 без JS и graceful fallback, атомарный импорт черновиков. Фильтры не возвращались; Show More сохранён. [Отчёт](BLOG_SEO_IMPORT_2026_11_12_RU.md), [критерии](../verification/blog-seo-import-2026-11-12/completed-criteria.json), [receipt](../verification/blog-seo-import-2026-11-12/receipt.json).
 
-19 pure checks,12 MySQL,106 locale/input,10 actual CLI и 106 Apache/Chromium HTTP checks PASS. Все 42 synthetic опубликованных URL sitemap дали 200; draft/future/withdrawn переводы исключены. Реальный Apache проверен с root/public DocumentRoot; direct PHP/private XML403. Импорт повторяемый, approved/reviewed неизменны, поздний identity conflict откатывает весь файл; лимиты 16MiB/1000rows, body2MiB. Ошибочные CLI flags не импортируют default файл. Структурный audit v127 обновлён с единственным именованным XML-исключением; исходный FAIL сохранён, финальный PASS. Реальные 18 черновиков не импортировались, публикации не выполнялись; test fixtures очищены, provider API0, production off. Полная приёмка 0/35 и 0/349 без изменения.
+19 pure checks,12 MySQL,106 locale/input,10 actual CLI и 107 Apache/Chromium HTTP checks PASS. Все 42 synthetic опубликованных URL sitemap дали 200; draft/future/withdrawn переводы исключены. Реальный Apache проверен с root/public DocumentRoot; direct PHP/private XML403. Импорт повторяемый, approved/reviewed неизменны, поздний identity conflict откатывает весь файл; лимиты 16MiB/1000rows, body2MiB. Ошибочные CLI flags не импортируют default файл. Структурный audit v127 обновлён с единственным именованным XML-исключением; исходный FAIL сохранён, финальный PASS. Реальные 18 черновиков не импортировались, публикации не выполнялись; test fixtures очищены, provider API0, production off. Полная приёмка 0/35 и 0/349 без изменения.
 
 
 ## Предыдущий этап: убраны фильтры блога по просьбе владельца

@@ -13,6 +13,8 @@ final class BlogRenderer {
  }
  public static function relatedCards(array $items,string $locale,string $base='/aivisiory'):string {
   $locale=BlogRepository::locale($locale);
+  // Filter before the six-card limit; invalid legacy rows must not consume slots.
+  $items=array_values(array_filter($items,static fn(array $item):bool=>is_string($item['slug']??null)&&preg_match('/^[a-z0-9][a-z0-9-]{0,179}$/D',$item['slug'])===1));
   $urlLocale=$locale==='uk'?'ua':$locale;
   $labels=['ru'=>['heading'=>'Читайте ещё полезные статьи','intro'=>'Практические материалы, которые помогут разобраться в теме глубже.','more'=>'Читать статью','fallback'=>'Иллюстрация статьи'], 'uk'=>['heading'=>'Читайте ще корисні статті','intro'=>'Практичні матеріали, які допоможуть краще розібратися в темі.','more'=>'Читати статтю','fallback'=>'Ілюстрація статті'], 'en'=>['heading'=>'Read more useful articles','intro'=>'Explore related practical guides and learn more about this topic.','more'=>'Read article','fallback'=>'Article illustration']];
   $l=$labels[$locale];$e=static fn($v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');

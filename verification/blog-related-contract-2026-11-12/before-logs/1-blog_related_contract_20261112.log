@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: semantic score then stable descending ID en in /var/www/html/tests/integration/blog_related_contract_20261112.php:8
+Stack trace:
+#0 /var/www/html/tests/integration/blog_related_contract_20261112.php(24): relatedDbCheck()
+#1 {main}
+  thrown in /var/www/html/tests/integration/blog_related_contract_20261112.php on line 8

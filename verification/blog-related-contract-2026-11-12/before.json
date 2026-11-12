@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 2,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/blog_related_contract_20261112.php",
+      "status": "FAIL",
+      "log": "verification/blog-related-contract-2026-11-12/before-logs/0-blog_related_contract_20261112.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: no empty section for invalid candidates en in /var/www/html/tests/blog_related_contract_20261112.php:7\nStack trace:\n#0 /var/www/html/tests/blog_related_contract_20261112.php(11): relatedCheck()\n#1 {main}\n  thrown in /var/www/html/tests/blog_related_contract_20261112.php on line 7\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/integration/blog_related_contract_20261112.php",
+      "status": "FAIL",
+      "log": "verification/blog-related-contract-2026-11-12/before-logs/1-blog_related_contract_20261112.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: semantic score then stable descending ID en in /var/www/html/tests/integration/blog_related_contract_20261112.php:8\nStack trace:\n#0 /var/www/html/tests/integration/blog_related_contract_20261112.php(24): relatedDbCheck()\n#1 {main}\n  thrown in /var/www/html/tests/integration/blog_related_contract_20261112.php on line 8\n",
+      "seconds": 0.105
+    }
+  ],
+  "assertions_enabled": true
+}
