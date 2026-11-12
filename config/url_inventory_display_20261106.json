@@ -1,0 +1,20 @@
+{
+  "en": {
+    "limitation": "Repeated normalized request references in the supplied inventory only. No duplicate content, duplicate indexed pages, actual crawl completeness or SEO harm established. Query parameters and meaningful path differences remain distinct.",
+    "OBSERVED": "No repeated normalized request reference was found in this declared-complete list. This does not establish site-wide absence of duplicate pages.",
+    "NEEDS_REVIEW": "Review repeated references and deduplicate the supplied list after confirming equivalence. Do not change redirects, canonical URLs or indexing policy from this list alone.",
+    "NOT_MEASURED": "Supply a nonempty inventory and disclose completeness. An empty or incomplete list cannot establish absence of repeated URLs."
+  },
+  "ru": {
+    "limitation": "Только повторные нормализованные ссылки в предоставленном списке. Дубли контента, дубли в индексе, полнота реального обхода и SEO-вред не установлены. Параметры query и значимые различия путей сохраняются.",
+    "OBSERVED": "В списке с заявленной полнотой не найдены повторные нормализованные ссылки. Это не доказывает отсутствие дублей страниц на всём сайте.",
+    "NEEDS_REVIEW": "Проверьте повторные ссылки и очистите предоставленный список после подтверждения эквивалентности. Не меняйте redirects, canonical и правила индексации по одному этому списку.",
+    "NOT_MEASURED": "Предоставьте непустой список URL и укажите полноту. Пустой или неполный список не доказывает отсутствие повторов URL."
+  },
+  "uk": {
+    "limitation": "Лише повторні нормалізовані посилання у наданому списку. Дублі контенту, дублі в індексі, повноту реального обходу та SEO-шкоду не встановлено. Параметри query та значущі відмінності шляхів зберігаються.",
+    "OBSERVED": "У списку із заявленою повнотою не знайдено повторних нормалізованих посилань. Це не доводить відсутність дублів сторінок на всьому сайті.",
+    "NEEDS_REVIEW": "Перевірте повторні посилання та очистіть наданий список після підтвердження еквівалентності. Не змінюйте redirects, canonical і правила індексації лише за цим списком.",
+    "NOT_MEASURED": "Надайте непорожній список URL та вкажіть повноту. Порожній або неповний список не доводить відсутність повторів URL."
+  }
+}

@@ -7,7 +7,7 @@ use AIVisiory\Security\{Security,SafeUrlPolicy};
 use AIVisiory\Crawl\{HttpInspector,HttpTransport};
 /** Operator service. No public HTTP dispatch endpoint and no claim to implement customer billing. */
 final class NetworkReportStore {
- public const VERSION='network-bundle-v274';
+ public const VERSION='network-bundle-20261103-meta';
  public static function run(\PDO $db,int $tenant,int $user,int $project,int $urlId,string $key,string $lang='en',?HttpTransport $transport=null):array {
   if(min($tenant,$user,$project,$urlId)<1||!preg_match('/^[a-f0-9]{32}$/D',$key)||!in_array($lang,['en','ru','uk','ua'],true))throw new \InvalidArgumentException('INVALID_NETWORK_INPUT');
   $lang=\AIVisiory\LocalAnalysis\WorkspaceText::locale($lang);

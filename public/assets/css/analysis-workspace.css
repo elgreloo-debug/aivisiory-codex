@@ -4,3 +4,18 @@
 .billing-state{border-left:4px solid #9b6b00;background:#fff8e7;padding:12px 14px;border-radius:6px}
 
 .billing-state{border-left:4px solid #9b6b00;background:#fff8e7;padding:12px 14px;border-radius:6px}
+
+/* Supplied attribution evidence: keep columns distinct and contain narrow screens. */
+.allocation-evidence .table-responsive { max-width: 100%; overflow-x: auto; }
+.allocation-evidence table { width: 100%; border-collapse: collapse; }
+.allocation-evidence th, .allocation-evidence td { padding: .5rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #dce6f0; }
+.allocation-evidence td:first-child { overflow-wrap: anywhere; }
+
+/* Keep metric provenance on its own line in both saved and dynamic reports. */
+#service-content .metrics small { display: block; margin-top: .35rem; color: #536c82; overflow-wrap: anywhere; }
+
+/* Supplied labels and citation URLs must not widen evidence beyond the viewport. */
+.supplemental-evidence p { overflow-wrap: anywhere; }
+
+/* WCAG large-text contrast on the workspace background. */
+header .brand > span { color: #0078a9; }

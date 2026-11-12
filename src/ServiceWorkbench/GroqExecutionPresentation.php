@@ -1,0 +1,19 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+/** Labels for server-owned execution receipts, including reports without findings. */
+final class GroqExecutionPresentation {
+ public static function has(array $result):bool{return in_array($result['detail']['provider_execution']['transport']??null,['INJECTED_TEST','GROQ_HTTPS_ACCEPTANCE','GROQ_HTTPS'],true);}
+ public static function limits(array $result,string $lang):array {
+  if(!self::has($result))return $result;
+  $old=['Provided evidence only; no external API/model/browser called or automatic application.','Проверены предоставленные данные; внешние API, модель и браузер не вызывались, изменения не применялись автоматически.','Перевірено надані дані; зовнішні API, модель і браузер не викликалися, зміни не застосовувалися автоматично.'];
+  $replacement=match($lang){'ru'=>'Результат требует проверки человеком; исходные факты независимо не подтверждены. Изменения автоматически не применялись.','uk','ua'=>'Результат потребує перевірки людиною; вихідні факти незалежно не підтверджені. Зміни автоматично не застосовувалися.',default=>'Human review required; input facts are not independently verified. No changes were applied automatically.'};
+  $result['limits']=array_map(static fn($s)=>in_array($s,$old,true)?$replacement:$s,$result['limits']??[]);return $result;
+ }
+ public static function section(array $detail,string $lang):?array {
+  if(!self::has(['detail'=>$detail]))return null;$e=$detail['provider_execution'];$live=$e['transport']!=='INJECTED_TEST';$test=($e['test_only']??($e['transport']!=='GROQ_HTTPS'))===true;
+  $t=match($lang){'ru'=>['Получение ответа AI','Ответ получен через API Groq.','Синтетический ответ; внешний API не вызывался.','Модель','Расчёт только тестовыми средствами; реальные деньги клиента не списывались.','Клиентский расчёт сохранён вместе с отчётом.','Сумма расчёта не зафиксирована в этой версии квитанции.','Сумма','Сверка с настоящим счётом Groq не подтверждена.'], 'uk','ua'=>['Отримання відповіді AI','Відповідь отримано через API Groq.','Синтетична відповідь; зовнішній API не викликався.','Модель','Розрахунок лише тестовими коштами; реальні кошти клієнта не списувалися.','Клієнтський розрахунок збережено разом зі звітом.','Суму розрахунку не зафіксовано в цій версії квитанції.','Сума','Звірку зі справжнім рахунком Groq не підтверджено.'],default=>['AI response execution','Response received through the Groq API.','Synthetic response; no external API was called.','Model','Synthetic funds only; no real customer money was charged.','Customer settlement was committed with the report.','Settlement amount is not recorded in this receipt version.','Amount','Reconciliation with an actual Groq invoice is not confirmed.']};
+  $lines=[$live?$t[1]:$t[2],$t[3].': '.($e['model']??'openai/gpt-oss-120b')];$amount=$e['client_charge_cents']??null;
+  if(is_int($amount)&&$amount>=0&&$amount<=100000000){$lines[]=$test?$t[4]:$t[5];$lines[]=$t[7].': '.intdiv($amount,100).'.'.str_pad((string)($amount%100),2,'0',STR_PAD_LEFT).' USD';}else $lines[]=$t[6];$lines[]=$t[8];return ['title'=>$t[0],'lines'=>$lines];
+ }
+}

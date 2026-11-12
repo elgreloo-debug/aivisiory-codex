@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
-require_once __DIR__.'/CanonicalFactorCatalog.php';require_once __DIR__.'/../ServiceWorkbench/Analytics.php';require_once __DIR__.'/../ServiceWorkbench/Analyses.php';
+require_once __DIR__.'/ImportedFactorMeasurements.php';require_once __DIR__.'/CanonicalFactorCatalog.php';require_once __DIR__.'/../ServiceWorkbench/Analytics.php';require_once __DIR__.'/../ServiceWorkbench/Analyses.php';
 /** Explicit imported metrics only, never ranking effects or externally verified facts. */
 final class DatasetFactorEvidence {
  public static function build(string $service,array $data):array {
@@ -17,7 +17,8 @@ final class DatasetFactorEvidence {
   }elseif($service==='pagespeed'){
    $p=\AIVisiory\ServiceWorkbench\Analyses::run('pagespeed',$data);
    foreach(['C01'=>'lcp_ms','C02'=>'inp_ms','C03'=>'cls','C04'=>'ttfb_ms','C05'=>'fcp_ms','C06'=>'lighthouse_performance'] as $id=>$metric){$v=$p['metrics'][$metric]??null;$add($id,[$metric=>$v,'assessment'=>$p['assessments'][$metric]??null,'kind'=>$p['kind']],$v!==null);}
-  }else throw new \InvalidArgumentException('UNSUPPORTED_DATASET_FACTOR_SOURCE');
+  }elseif(!in_array($service,ImportedFactorMeasurements::SERVICES,true))throw new \InvalidArgumentException('UNSUPPORTED_DATASET_FACTOR_SOURCE');
+  if(in_array($service,ImportedFactorMeasurements::SERVICES,true))$items+=ImportedFactorMeasurements::build($service,$data);
   $registry=CanonicalFactorCatalog::load(__DIR__.'/../../config/factors.json');$report=CanonicalFactorCatalog::report($registry,['factors'=>$items]);$report['sources']=['USER_IMPORTED_DATA'];$report['measured_count']=$report['counts']['OBSERVED']+$report['counts']['NEEDS_REVIEW'];return $report;
  }
 }

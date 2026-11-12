@@ -1,0 +1,169 @@
+{
+  "run": 43040310141,
+  "commit": "32e7a7e80424685cfcf1e3b7d8635fd1c6d1e12d",
+  "technical_pass": 9,
+  "runtime_key_authenticated_in_actions_worker": true,
+  "long_lived_deployment_key_configured": false,
+  "provider_calls": 9,
+  "usage": {
+    "prompt_tokens": 2736,
+    "completion_tokens": 789,
+    "total_tokens": 3525
+  },
+  "provider_cost_estimate_micro_usd": 890,
+  "invoice_verified": false,
+  "pdf_checks": [
+    {
+      "service": "content",
+      "sha256_matches": true,
+      "pages": 1,
+      "extractable_text": true,
+      "model_disclosed": false,
+      "incorrect_no_model_disclaimer": true
+    },
+    {
+      "service": "keyword_recommendations",
+      "sha256_matches": true,
+      "pages": 1,
+      "extractable_text": true,
+      "model_disclosed": false,
+      "incorrect_no_model_disclaimer": true
+    },
+    {
+      "service": "content_gaps",
+      "sha256_matches": true,
+      "pages": 2,
+      "extractable_text": true,
+      "model_disclosed": true,
+      "incorrect_no_model_disclaimer": true
+    },
+    {
+      "service": "search_intent",
+      "sha256_matches": true,
+      "pages": 1,
+      "extractable_text": true,
+      "model_disclosed": false,
+      "incorrect_no_model_disclaimer": true
+    },
+    {
+      "service": "ai_page_analysis",
+      "sha256_matches": true,
+      "pages": 1,
+      "extractable_text": true,
+      "model_disclosed": false,
+      "incorrect_no_model_disclaimer": true
+    },
+    {
+      "service": "geo_readiness",
+      "sha256_matches": true,
+      "pages": 1,
+      "extractable_text": true,
+      "model_disclosed": false,
+      "incorrect_no_model_disclaimer": true
+    },
+    {
+      "service": "ai_mentions",
+      "sha256_matches": true,
+      "pages": 1,
+      "extractable_text": true,
+      "model_disclosed": false,
+      "incorrect_no_model_disclaimer": true
+    },
+    {
+      "service": "ctr_opportunities",
+      "sha256_matches": true,
+      "pages": 2,
+      "extractable_text": true,
+      "model_disclosed": true,
+      "incorrect_no_model_disclaimer": true
+    },
+    {
+      "service": "action_plan",
+      "sha256_matches": true,
+      "pages": 2,
+      "extractable_text": true,
+      "model_disclosed": true,
+      "incorrect_no_model_disclaimer": true
+    }
+  ],
+  "semantic_review": [
+    {
+      "service": "content",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Positive evidence case produced no recommendation"
+      ]
+    },
+    {
+      "service": "keyword_recommendations",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Positive evidence case produced no recommendation"
+      ]
+    },
+    {
+      "service": "content_gaps",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Own-content target and explicit field verification need clarification"
+      ]
+    },
+    {
+      "service": "search_intent",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Positive evidence case produced no recommendation"
+      ]
+    },
+    {
+      "service": "ai_page_analysis",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Positive evidence case produced no recommendation"
+      ]
+    },
+    {
+      "service": "geo_readiness",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Positive evidence case produced no recommendation"
+      ]
+    },
+    {
+      "service": "ai_mentions",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Positive evidence case produced no recommendation"
+      ]
+    },
+    {
+      "service": "ctr_opportunities",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Invented paid-ad context and bidding advice;source was unknown"
+      ]
+    },
+    {
+      "service": "action_plan",
+      "technical_status": "PASS",
+      "assistant_review": "NEEDS_FIX_OR_REVIEW",
+      "issues": [
+        "Prioritisation of the existing high-severity finding needs clarification"
+      ]
+    }
+  ],
+  "review_scope": "Assistant review of synthetic positive cases;not complete or human semantic acceptance",
+  "initial_setup_failure": {
+    "run": 43039922502,
+    "provider_calls": 0,
+    "reason": "PR branch missing test helper;full development branch passed"
+  }
+}

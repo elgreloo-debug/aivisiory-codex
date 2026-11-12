@@ -1,9 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Services;
+require_once __DIR__.'/../ServiceWorkbench/Input.php';
+require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
+require_once __DIR__.'/../ServiceWorkbench/DeclaredQuality.php';
 /** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
 final class LocalDataProcessors {
- public const VERSION='local-data-methods-v514';
+ public const DECLINE_VERSION='decline-decimal-threshold-20261110';
+ public const VERSION='local-data-series-20261104';
  public const SUPPORTED=['action_plan','decline_detection','post_fix_impact','ctr_opportunities','ranking_opportunities','growth_opportunities'];
  private static function numeric($value):float {
   if(!is_int($value)&&!is_float($value))throw new \InvalidArgumentException('INVALID_NUMERIC_METRIC');
@@ -26,15 +30,36 @@ final class LocalDataProcessors {
   }
   return $result;
  }
+ /** Exact 5*current <= 4*previous for canonical JSON decimals; no epsilon band. */
+ private static function declineThreshold(float $previous,float $current):bool {
+  $precision=ini_get('serialize_precision');
+  try {ini_set('serialize_precision','-1');$left=self::decimalProduct($current,5);$right=self::decimalProduct($previous,4);}
+  finally {if($precision!==false)ini_set('serialize_precision',$precision);}
+  $power=min($left[1],$right[1]);$a=$left[0].str_repeat('0',$left[1]-$power);$b=$right[0].str_repeat('0',$right[1]-$power);$a=ltrim($a,'0')?:'0';$b=ltrim($b,'0')?:'0';
+  return strlen($a)<strlen($b)||(strlen($a)===strlen($b)&&strcmp($a,$b)<=0);
+ }
+ /** Bounded finite doubles have at most 17 significant digits and exponent -324..308. */
+ private static function decimalProduct(float $value,int $factor):array {
+  if($value==0.0)return ['0',0];
+  $text=json_encode($value,JSON_THROW_ON_ERROR);preg_match('/^([0-9]+)(?:\.([0-9]+))?(?:[eE]([+-]?[0-9]+))?$/D',$text,$m);
+  if(!$m)throw new \InvalidArgumentException('INVALID_NUMERIC_METRIC');
+  $digits=ltrim($m[1].($m[2]??''),'0');$power=(int)($m[3]??0)-strlen($m[2]??'');$carry=0;$out='';
+  for($i=strlen($digits)-1;$i>=0;$i--){$v=((int)$digits[$i])*$factor+$carry;$out=($v%10).$out;$carry=intdiv($v,10);}
+  if($carry)$out=$carry.$out;
+  return [$out===''?'0':$out,$power];
+ }
  public static function run(string $service,array $input):array {
   if(!in_array($service,self::SUPPORTED,true))throw new \InvalidArgumentException('LOCAL_PROCESSOR_UNAVAILABLE');
   $result=['service'=>$service,'source'=>'USER_SUPPLIED_DATA','status'=>'LOCAL_ANALYSIS_NOT_LIVE','observed_at'=>null,'execution_kind'=>'LOCAL_DATA_PROCESSOR','limits'=>['No external data verification, no provider calls, no live results and no billing.']];
   if($service==='ctr_opportunities'||$service==='ranking_opportunities'){
+   $period=(array_key_exists('start',$input)||array_key_exists('end',$input))?\AIVisiory\ServiceWorkbench\Input::period($input):null;
+   $quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);
    $rows=$input['gsc_metrics']??null;
    if(!is_array($rows)||!array_is_list($rows)||count($rows)>1000||$rows===[])throw new \InvalidArgumentException('INVALID_GSC_METRICS');
    $opportunities=[];$seen=[];
    foreach($rows as $i=>$row){
     if(!is_array($row)||!is_string($row['query']??null)||trim($row['query'])===''||strlen($row['query'])>500)throw new \InvalidArgumentException('INVALID_GSC_METRICS');
+    if(array_key_exists('date',$row)){$date=\AIVisiory\ServiceWorkbench\Input::date($row['date']);if($period!==null&&($date<$period['start']||$date>$period['end']))throw new \InvalidArgumentException('ROW_OUTSIDE_PERIOD');}
     foreach(['clicks','impressions','position'] as $key){if(!array_key_exists($key,$row))throw new \InvalidArgumentException('INVALID_GSC_METRICS');}
     $clicks=self::countMetric($row['clicks']);$impressions=self::countMetric($row['impressions']);$position=self::numeric($row['position']);
     if($clicks>$impressions||$position<1||$position>1000||($impressions===0.0&&$clicks!==0.0))throw new \InvalidArgumentException('INVALID_GSC_METRICS');
@@ -54,14 +79,18 @@ final class LocalDataProcessors {
     if($match)$opportunities[]=['query'=>$row['query'],'clicks'=>$clicks,'impressions'=>$impressions,'position'=>$position,'ctr_percent'=>round($ctr*100,2),'ctr_interval'=>$ctrInterval,'source_index'=>$i,'priority_score'=>round($impressions*($service==='ctr_opportunities'?(0.03-$ctr):1/$position),3)];
    }
    usort($opportunities,static fn($a,$b)=>($b['priority_score']<=>$a['priority_score'])?:($a['source_index']<=>$b['source_index']));
-   $result['result']=['opportunities'=>$opportunities,'rows_checked'=>count($rows),'method'=>'HEURISTIC_NOT_FORECAST'];
+   $suppressed=$quality['recommendations_suppressed']?$opportunities:[];
+   if($quality['recommendations_suppressed'])$opportunities=[];
+   $result['result']=['data_quality'=>$quality,'suppressed_candidates'=>$suppressed,'opportunities'=>$opportunities,'rows_checked'=>count($rows),'metrics'=>['rows_checked'=>count($rows),'opportunities'=>count($opportunities)],'method'=>'HEURISTIC_NOT_FORECAST'];
+   if($period!==null)$result['result']['period']=$period;
   } elseif($service==='growth_opportunities'){
    $history=self::series($input['history']??null);
    $keywords=$input['keywords']??null;
    if(!is_array($keywords)||!array_is_list($keywords)||count($keywords)>500)throw new \InvalidArgumentException('INVALID_KEYWORDS');
-   foreach($keywords as $word){if(!is_string($word)||trim($word)===''||strlen($word)>500)throw new \InvalidArgumentException('INVALID_KEYWORDS');}
+   $unique=[];foreach($keywords as $word){try{$key=\AIVisiory\ServiceWorkbench\Input::key(\AIVisiory\ServiceWorkbench\Input::text($word));}catch(\InvalidArgumentException $e){throw new \InvalidArgumentException('INVALID_KEYWORDS');}$unique[$key]=true;}
    $first=$history[0]['value'];$last=$history[count($history)-1]['value'];
-   $result['result']=['trend'=>['first'=>$first,'last'=>$last,'absolute_change'=>$last-$first,'percent_change'=>$first>0?round(($last-$first)/$first*100,2):null],'keyword_count'=>count(array_unique($keywords)),'opportunity'=>$last>$first?'REVIEW_OBSERVED_GROWTH':'REVIEW_DECLINE_OR_STAGNATION','method'=>'DESCRIPTIVE_ONLY'];
+   $change=$first>0?($last-$first)/$first*100:null;if($change!==null&&!is_finite($change))throw new \InvalidArgumentException('INVALID_CALCULATED_METRIC');
+   $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'metrics'=>['points_checked'=>count($history),'keyword_count'=>count($unique)],'trend'=>['first'=>$first,'last'=>$last,'absolute_change'=>$last-$first,'percent_change'=>$change===null?null:round($change,2)],'keyword_count'=>count($unique),'opportunity'=>$last>$first?'REVIEW_OBSERVED_GROWTH':'REVIEW_DECLINE_OR_STAGNATION','method'=>'DESCRIPTIVE_ONLY'];
   } elseif($service==='action_plan'){
    $findings=$input['findings']??null;
    if(!is_array($findings)||!array_is_list($findings)||count($findings)>500||$findings===[])throw new \InvalidArgumentException('INVALID_FINDINGS');
@@ -71,27 +100,33 @@ final class LocalDataProcessors {
     $actions[]=['finding_code'=>$f['code'],'priority'=>match($f['severity']){'critical'=>'P0','high'=>'P1','medium'=>'P2','low'=>'P3'},'severity'=>$f['severity'],'source_index'=>$index,'action_code'=>'REVIEW_'. $f['code']];
    }
    usort($actions,static fn($a,$b)=>($priority[$a['severity']]<=>$priority[$b['severity']])?:($a['source_index']<=>$b['source_index']));
-   $result['result']=['actions'=>$actions,'count'=>count($actions)];
+   $result['result']=['actions'=>$actions,'count'=>count($actions),'metrics'=>['findings_count'=>count($findings),'actions_count'=>count($actions)]];
   } elseif($service==='decline_detection'){
-   $history=self::series($input['history']??null);$alerts=[];
+   $history=self::series($input['history']??null);$quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);$alerts=[];
    for($i=1;$i<count($history);$i++){
     $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
-    if($previous>0&&$current<$previous&&($previous-$current)/$previous>=0.2){
+    if($previous>0&&$current<$previous&&self::declineThreshold($previous,$current)){
      $alerts[]=['date'=>$history[$i]['date'],'previous'=>$previous,'current'=>$current,'change_percent'=>round(($current-$previous)/$previous*100,2),'severity'=>'high'];
     }
    }
-   $result['result']=['alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20];
+   $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'data_quality'=>$quality,'alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20,'metrics'=>['points_checked'=>count($history),'alerts'=>count($alerts)]];
   } else {
    $baseline=$input['baseline']??null;$gsc=$input['gsc']??null;$ga4=$input['ga4']??null;
    if(!is_array($baseline)||!is_array($gsc)||!is_array($ga4)||!is_array($baseline['gsc']??null)||!is_array($baseline['ga4']??null))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');
+   if(array_key_exists('baseline_period',$input)||array_key_exists('current_period',$input)){
+    if(!is_array($input['baseline_period']??null)||!is_array($input['current_period']??null))throw new \InvalidArgumentException('COMPARISON_PERIODS_REQUIRED');
+    $beforePeriod=\AIVisiory\ServiceWorkbench\Input::period($input['baseline_period']);$afterPeriod=\AIVisiory\ServiceWorkbench\Input::period($input['current_period']);
+    if($beforePeriod['end']>=$afterPeriod['start'])throw new \InvalidArgumentException('OVERLAPPING_COMPARISON_PERIODS');
+   }
    $delta=[];
    foreach(['gsc'=>['clicks','impressions'],'ga4'=>['sessions','conversions']] as $source=>$fields){
     foreach($fields as $field){
      if(!array_key_exists($field,$baseline[$source]??[])||!array_key_exists($field,${$source}))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');
-     $before=self::countMetric($baseline[$source][$field]);$after=self::countMetric(${$source}[$field]);
-     $delta[$source][$field]=['before'=>$before,'after'=>$after,'absolute_change'=>$after-$before,'percent_change'=>$before>0?round(($after-$before)/$before*100,2):null];
+     $before=$field==='conversions'?(float)\AIVisiory\ServiceWorkbench\AttributedCount::normalize($baseline[$source][$field]):self::countMetric($baseline[$source][$field]);$after=$field==='conversions'?(float)\AIVisiory\ServiceWorkbench\AttributedCount::normalize(${$source}[$field]):self::countMetric(${$source}[$field]);
+     $delta[$source][$field]=['before'=>$before,'after'=>$after,'absolute_change'=>$field==='conversions'?round($after-$before,6):$after-$before,'percent_change'=>$before>0?round(($after-$before)/$before*100,2):null];
     }
    }
+   foreach(['before','after'] as $side)if($delta['gsc']['clicks'][$side]>$delta['gsc']['impressions'][$side])throw new \InvalidArgumentException('INCONSISTENT_METRICS');
    $result['result']=['metrics'=>$delta,'attribution'=>'NOT_ESTABLISHED'];
   }
   $result['method_version']=self::VERSION;$result['result']['method_version']=self::VERSION;

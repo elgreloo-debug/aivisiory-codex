@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_execution_pdf_20261112.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/empty-pdf-logs/0-groq_execution_pdf_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"html_checks\":3,\"generated_locale_fixtures\":3,\"real_provider_calls\":0}\n",
+      "seconds": 0.193
+    }
+  ],
+  "assertions_enabled": true
+}

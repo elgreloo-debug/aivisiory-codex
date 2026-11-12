@@ -4,7 +4,7 @@ namespace AIVisiory\PageSet;
 require_once __DIR__.'/PageFeatures.php';require_once __DIR__.'/../Audit/DiagnosticReport.php';
 use AIVisiory\Audit\DiagnosticReport;
 final class PageSetReport {
- public const VERSION='page-set-v276';
+ public const VERSION='page-set-20261103-metadata';
  public static function analyze(array $pages,int $project,string $lang='en'):array {
   if($project<1||!array_is_list($pages)||count($pages)<2||count($pages)>20)throw new \InvalidArgumentException('INVALID_PAGE_SET');
   $docs=[];$ids=[];$bytes=0;
@@ -44,7 +44,7 @@ final class PageSetReport {
  }
  public static function compare(?array $before,array $after):array {
   if(!$before)return ['status'=>'NO_BASELINE'];
-  if(($before['version']??null)!==self::VERSION||($after['version']??null)!==self::VERSION||($before['scope_sha256']??null)!==$after['scope_sha256']||($before['source']??null)!==$after['source'])return ['status'=>'NOT_COMPARABLE','reason'=>'Different version, source or selected URL set'];
+  if(!in_array($before['version']??null,[self::VERSION,'page-set-v276'],true)||($before['version']??null)!==($after['version']??null)||($before['scope_sha256']??null)!==$after['scope_sha256']||($before['source']??null)!==$after['source'])return ['status'=>'NOT_COMPARABLE','reason'=>'Different version, source or selected URL set'];
   $prior=[];foreach($before['pages'] as $d)foreach($d['checks'] as $c)$prior[$d['url_id'].'|'.$c['code']]=$c['status'];$result=['status'=>'COMPARABLE','new_issues'=>[],'resolved_issues'=>[],'persistent_issues'=>[],'newly_measured'=>[],'not_measured_now'=>[],'scope'=>'Changes in supplied HTML only, not independent live fix verification'];
   foreach($after['pages'] as $d)foreach($d['checks'] as $c){$old=$prior[$d['url_id'].'|'.$c['code']]??'NOT_MEASURED';$new=$c['status'];$was=in_array($old,['ISSUE','PASS'],true);$is=in_array($new,['ISSUE','PASS'],true);$entry=['url_id'=>$d['url_id'],'url'=>$d['url'],'code'=>$c['code']];
    if(!$was&&$is)$result['newly_measured'][]=$entry;elseif($was&&!$is)$result['not_measured_now'][]=$entry;elseif($was&&$is){if($old==='ISSUE'&&$new==='PASS')$result['resolved_issues'][]=$entry;elseif($old==='PASS'&&$new==='ISSUE')$result['new_issues'][]=$entry;elseif($new==='ISSUE')$result['persistent_issues'][]=$entry;}

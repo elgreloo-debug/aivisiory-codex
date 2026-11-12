@@ -11,12 +11,14 @@ final class MetricContract {
    if($times){sort($times,SORT_STRING);$period=['start'=>$times[0],'end'=>$times[array_key_last($times)],'kind'=>'SUPPLIED_OBSERVATION_RANGE'];}
   }
   $period??=['start'=>$detail['observed_at']??$analyzedAt,'end'=>$detail['observed_at']??$analyzedAt,'kind'=>isset($detail['observed_at'])?'SUPPLIED_OBSERVATION_SNAPSHOT':'ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'];
-  $scope=[];if(isset($input['_source_context']))$scope['source_context']=NativeImport::context($input['_source_context']);
+  $scope=[];if(isset($detail['entity'])&&is_string($detail['entity']))$scope['entity']=[mb_strtolower($detail['entity'],'UTF-8')];if(isset($input['_source_context']))$scope['source_context']=NativeImport::context($input['_source_context']);
   foreach(['url','country','device','channel','search_type','metric_definition'] as $dimension){
    $values=[];if(isset($input[$dimension])&&is_scalar($input[$dimension]))$values[]=(string)$input[$dimension];
    foreach($input['rows']??[] as $row)if(is_array($row)&&isset($row[$dimension])&&is_scalar($row[$dimension]))$values[]=(string)$row[$dimension];
    if($values){$values=array_values(array_unique($values));sort($values,SORT_STRING);$scope[$dimension]=$values;}
   }
+  if(isset($input['url_inventory'],$detail['inventory']))$scope['url_inventory']=array_intersect_key($detail['inventory'],array_flip(['root','input_sha256','inventory_declared_complete']));
+  if(isset($input['site_graph'],$detail['inventory']))$scope['site_graph']=array_intersect_key($detail['inventory'],array_flip(['root','inventory_sha256','inventory_declared_complete','closed_inventory']));
   $out=[];if(isset($input['baseline_period'],$input['current_period'])){$b=Input::period($input['baseline_period']);$a=Input::period($input['current_period']);if($b['end']>=$a['start'])throw new \InvalidArgumentException('OVERLAPPING_COMPARISON_PERIODS');}
   $walk=function(array $items,string $prefix='')use(&$walk,&$out,$detail,$input,$source,$period,$analyzedAt,$scope):void{
    foreach($items as $key=>$value){$name=$prefix===''?(string)$key:$prefix.'.'.$key;if(is_array($value)){$walk($value,$name);continue;}

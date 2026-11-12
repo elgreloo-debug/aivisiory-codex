@@ -4,6 +4,7 @@ namespace AIVisiory\Seo;
 /** Conservative, evidence-triggered remediation. No outcome guarantees. */
 final class FactorRecommendationRules {
  public static function forFactor(string $id,string $status,array $evidence):?array {
+  if(in_array($id,['A21','E08'],true)&&($evidence['measurement_version']??null)==='link-response-factors-20261109'&&$status==='NEEDS_REVIEW'&&($evidence['not_found_observations']??0)>0)return self::action('Verify supplied404/410 against current authoritative evidence;review the source link andintended target before correcting it. Access restrictions ormissing captures do notprove a broken link.','not_found_observations',$evidence['not_found_observations']);
   // These signals show that a Schema.org entity exists but no optional field
   // was observed. Keep the factor NOT_MEASURED and present a neutral
   // applicability prompt instead of labelling an optional field as an error.
@@ -23,6 +24,12 @@ final class FactorRecommendationRules {
     return self::applicability($message,$propertyField,0);
   }
   if($status!=='NEEDS_REVIEW')return null;
+  if($id==='D18'&&($evidence['measurement_version']??null)==='modified-dates-20261110')foreach(['invalid_declarations','conflicting_values','mixed_precision'] as $field)if(($field==='invalid_declarations'&&is_int($evidence[$field]??null)&&$evidence[$field]>0)||($field!=='invalid_declarations'&&($evidence[$field]??null)===true))return self::action('Review modification-date declarations against the actual editorial history. Resolve invalid dates, conflicting instants or mixed precision only after confirming the intended date, then reanalyze. Do not infer content freshness.',$field,$evidence[$field]);
+
+  if($id==='A14'&&($evidence['measurement_version']??null)==='url-inventory-20261106'&&is_int($evidence['duplicate_occurrences']??null)&&$evidence['duplicate_occurrences']>0)return self::action('Review repeated inventory references and deduplicate the supplied list after confirming request-address equivalence. Do not change redirects, canonicals or indexing policy based on this list alone.','duplicate_occurrences',$evidence['duplicate_occurrences']);
+  if($id==='A35'&&is_int($evidence['literal_opposition_count']??null)&&$evidence['literal_opposition_count']>0)return self::action('Review opposing robots directives in overlapping scopes; confirm the intended indexing policy before editing and reanalyze the same supplied HTML.','literal_opposition_count',$evidence['literal_opposition_count']);
+  if($id==='A31')foreach(['conflicting_canonical_targets','invalid_canonical_declarations','fragment_declarations'] as $field)if(is_int($evidence[$field]??null)&&$evidence[$field]>0)return self::action('Review canonical declarations against the intended preferred URL, remove confirmed conflicts and validate targets separately, then reanalyze.',$field,$evidence[$field]);
+  if($id==='B04'&&is_int($evidence['empty_secondary_headings']??null)&&$evidence['empty_secondary_headings']>0)return self::action('Review empty H2–H6 headings and supply meaningful section labels where applicable.','empty_secondary_headings',$evidence['empty_secondary_headings']);
   $positive=[
    'B01'=>['empty_title_count','Review empty title elements and provide a descriptive page title.'],
    'B02'=>['empty_description_count','Review empty meta descriptions and write a useful summary where appropriate.'],

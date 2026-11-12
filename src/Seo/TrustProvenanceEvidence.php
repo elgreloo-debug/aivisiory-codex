@@ -8,7 +8,7 @@ final class TrustProvenanceEvidence {
   foreach($xp->query('//meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="author"]') as $node){
    $name=trim($node->getAttribute('content'));if($name!==''&&strlen($name)<=200)$authorNames[$name]=true;
   }
-  foreach($xp->query('//*[@rel="author"] | //*[@itemprop="author"]') as $node){
+  foreach($xp->query('//*[contains(concat(" ",normalize-space(translate(@rel,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"))," ")," author ")] | //*[contains(concat(" ",normalize-space(@itemprop)," ")," author ")]') as $node){
    $name=trim($node->getAttribute('content')?:$node->textContent);if($name!==''&&strlen($name)<=200)$authorNames[$name]=true;
   }
   $published=[];$modified=[];

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "Machine text checks on simulated empty-result PDFs;not visual/PDF-UA acceptance",
+  "checks": [
+    {
+      "locale": "en",
+      "model_disclosed": true,
+      "test_amount_disclosed": true,
+      "incorrect_disclaimer_absent": true
+    },
+    {
+      "locale": "ru",
+      "model_disclosed": true,
+      "test_amount_disclosed": true,
+      "incorrect_disclaimer_absent": true
+    },
+    {
+      "locale": "uk",
+      "model_disclosed": true,
+      "test_amount_disclosed": true,
+      "incorrect_disclaimer_absent": true
+    }
+  ]
+}

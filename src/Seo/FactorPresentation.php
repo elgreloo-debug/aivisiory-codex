@@ -1,0 +1,58 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\Seo;
+require_once __DIR__.'/MetadataFactorPresentation.php';
+/** Translate the rendered explanation; keep stored evidence and technical limits intact. */
+final class FactorPresentation {
+ public static function dictionary(string $lang):array {
+  $lang=$lang==='ua'?'uk':$lang;if(!in_array($lang,['en','ru','uk'],true))$lang='en';
+  static $data=null;$data??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/factor_display_20261103.json'),true,512,JSON_THROW_ON_ERROR);
+  $limits=[];foreach($data['limitations'] as $id=>$translations)$limits[$id]=$translations[$lang];
+  $recommendations=match($lang){
+   'ru'=>['NOT_MEASURED'=>'Соберите и проверьте недостающие данные. Повторите анализ в сопоставимом охвате и с той же версией методики.','NEEDS_REVIEW'=>'Проверьте наблюдение и его применимость, прежде чем менять страницу. После подтверждённого исправления повторите сопоставимый анализ.','OBSERVED'=>'Проверьте контекст и достаточность предоставленных данных. Одного наблюдения недостаточно для вывода о качестве или результате.'],
+   'uk'=>['NOT_MEASURED'=>'Зберіть і перевірте відсутні дані. Повторіть аналіз у порівнюваному охопленні та з тією самою версією методики.','NEEDS_REVIEW'=>'Перевірте спостереження та його застосовність, перш ніж змінювати сторінку. Після підтвердженого виправлення повторіть порівнюваний аналіз.','OBSERVED'=>'Перевірте контекст і достатність наданих даних. Одного спостереження недостатньо для висновку про якість або результат.'],
+   default=>['NOT_MEASURED'=>'Collect and validate missing evidence. Reanalyze with comparable scope and the same method version.','NEEDS_REVIEW'=>'Review the observation and its applicability before changing the page. After a confirmed fix, repeat a comparable analysis.','OBSERVED'=>'Review context and sufficiency of the supplied evidence. One observation does not establish quality or an outcome.']};
+  $states=match($lang){'ru'=>['OBSERVED'=>'Наблюдение','NEEDS_REVIEW'=>'Нужна проверка','NOT_MEASURED'=>'Не измерено'],'uk'=>['OBSERVED'=>'Спостереження','NEEDS_REVIEW'=>'Потрібна перевірка','NOT_MEASURED'=>'Не виміряно'],default=>['OBSERVED'=>'Observed','NEEDS_REVIEW'=>'Needs review','NOT_MEASURED'=>'Not measured']};
+  static $schema=null;$schema??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/schema_factor_display_20261104.json'),true,512,JSON_THROW_ON_ERROR);
+  static $html=null;$html??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/html_factor_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
+  static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);$graphLimits=[];foreach($graph as $id=>$locales)$graphLimits[$id]=$locales[$lang];
+  static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);
+  return ['html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
+ }
+ public static function check(array $check,string $lang):array {
+  if(($check['code']??null)==='D18'&&($check['source']??null)==='HTML_ONLY'&&($check['evidence']['measurement_version']??null)==='modified-dates-20261110'&&in_array($check['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
+   static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);$locale=$lang==='ua'?'uk':(in_array($lang,['en','ru','uk'],true)?$lang:'en');$check['limitation']=$dates[$locale]['limitation'];$check['recommendation']=$dates[$locale][$check['status']];$check['display_status']=self::dictionary($locale)['states'][$check['status']];return $check;
+  }
+
+  if(in_array($check['code']??null,['A21','E08'],true)&&($check['source']??null)==='USER_IMPORTED_DATA'&&($check['evidence']['measurement_version']??null)==='link-response-factors-20261109'&&in_array($check['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
+   static $links=null;$links??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/link_response_factor_display_20261109.json'),true,32,JSON_THROW_ON_ERROR);$locale=$lang==='ua'?'uk':(in_array($lang,['en','ru','uk'],true)?$lang:'en');$check['limitation']=$links[$locale]['limitation'];$check['recommendation']=$links[$locale][$check['status']];$check['display_status']=self::dictionary($locale)['states'][$check['status']];return $check;
+  }
+
+  if(($check['code']??null)==='A14'&&($check['source']??null)==='USER_IMPORTED_DATA'&&($check['evidence']['measurement_version']??null)==='url-inventory-20261106'&&in_array($check['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){static $inventory=null;$inventory??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/url_inventory_display_20261106.json'),true,32,JSON_THROW_ON_ERROR);$locale=$lang==='ua'?'uk':(in_array($lang,['en','ru','uk'],true)?$lang:'en');$check['limitation']=$inventory[$locale]['limitation'];$check['recommendation']=$inventory[$locale][$check['status']];$check['display_status']=self::dictionary($locale)['states'][$check['status']];return $check;}
+
+  if(($check['source']??null)==='HTML_ONLY'&&($check['evidence']['measurement_version']??null)==='declaration-factors-20261106'&&in_array($check['code']??null,['A31','A35'],true)&&in_array($check['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){static $declarations=null;$declarations??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/declaration_factor_display_20261106.json'),true,32,JSON_THROW_ON_ERROR);$locale=$lang==='ua'?'uk':(in_array($lang,['en','ru','uk'],true)?$lang:'en');$words=$declarations[$locale][$check['code']];$check['limitation']=$words['limitation'];$check['recommendation']=$words[$check['status']];$check['display_status']=self::dictionary($locale)['states'][$check['status']];return $check;}
+
+  if(($check['source']??null)==='HTML_ONLY'&&in_array($check['code']??'', ['B01','B02','B03','B04'],true)&&in_array($check['status']??'', ['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
+   $dictionary=self::dictionary($lang);$key=MetadataFactorPresentation::key($check['code'],$check['status'],$check['evidence']??[]);$check['limitation']=$dictionary['html_metadata']['limitations'][$check['code']];$check['recommendation']=$dictionary['html_metadata']['recommendations'][$key];$check['display_status']=$dictionary['states'][$check['status']];return $check;
+  }
+  if(($check['source']??null)==='HTML_ONLY'){
+   $dictionary=self::dictionary($lang);$id=$check['code']??'';$status=$check['status']??'';
+   $texts=isset($dictionary['html_local']['limitations'][$id])?$dictionary['html_local']:$dictionary['html_schema'];
+   if(isset($texts['limitations'][$id],$dictionary['states'][$status])){
+    $key=($check['recommendation_type']??null)==='REVIEW_APPLICABILITY'?'REVIEW_APPLICABILITY':$status;
+    $check['limitation']=$texts['limitations'][$id];$check['recommendation']=$texts['recommendations'][$key];$check['display_status']=$dictionary['states'][$status];
+   }
+   return $check;
+  }
+  if(($check['source']??null)!=='USER_IMPORTED_DATA')return $check;
+  $dictionary=self::dictionary($lang);$id=$check['code']??'';$status=$check['status']??'';
+  if(($check['evidence']['measurement_version']??null)==='site-graph-20261105'){
+   static $graph=null;$graph??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/site_graph_display_20261105.json'),true,512,JSON_THROW_ON_ERROR);
+   $locale=$lang==='ua'?'uk':$lang;if(!in_array($locale,['en','ru','uk'],true))$locale='en';
+   if(isset($graph[$id][$locale],$dictionary['states'][$status])){$check['limitation']=$graph[$id][$locale];$check['recommendation']=$dictionary['recommendations'][$status];$check['display_status']=$dictionary['states'][$status];}return $check;
+  }
+  if(!isset($dictionary['limitations'][$id],$dictionary['states'][$status]))return $check;
+  $check['limitation']=$dictionary['limitations'][$id];$check['recommendation']=$dictionary['recommendations'][$status];$check['display_status']=$dictionary['states'][$status];
+  return $check;
+ }
+}

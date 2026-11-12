@@ -1,0 +1,662 @@
+{
+    "status": "PASS",
+    "scope": "Actual HTTPS from isolated Actions worker to Groq; synthetic inputs and wallet only",
+    "production_enabled": false,
+    "customer_money": false,
+    "invoice_verified": false,
+    "full_semantic_acceptance": false,
+    "pricing_origin": "SYNTHETIC_REFERENCE_NOT_INVOICE",
+    "requests_max": 9,
+    "attempted": 9,
+    "cases": [
+        {
+            "service": "content",
+            "language": "en",
+            "job": {
+                "job_id": "1e4b2de49d57a27c71ebde675e4b69b5",
+                "state": "SUCCEEDED",
+                "service": "content",
+                "language": "en",
+                "report_id": 1,
+                "operation_id": 1,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 311,
+                    "prompt_tokens": 269,
+                    "completion_tokens": 42
+                },
+                "job_id": "1e4b2de49d57a27c71ebde675e4b69b5",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 1,
+                "request_sha256": "212ba2e3540db3eeb1b05d548f10881cbaecef30e6cdf22bdf6adc9a5e34e5ac",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "f764153d6172f52a9bc5a7550084d0d2722699d0ba26807a08bd5fb22d9dd94b",
+                "provider_cost_estimate_micro_usd": 67
+            },
+            "recommendations": [],
+            "report_sha256": "cccb50be7cbee538e8022ffebb7850100a8fbd4fd0b22b89db0ca07a5296b0b2",
+            "pdf_sha256": "3b14db5b68e048b244e70a06f09c2bf1969cd315ed7bf70ddf2615dbe8a52425",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "keyword_recommendations",
+            "language": "en",
+            "job": {
+                "job_id": "fa6e4fa524fb19f9f20d95936b09f928",
+                "state": "SUCCEEDED",
+                "service": "keyword_recommendations",
+                "language": "en",
+                "report_id": 2,
+                "operation_id": 2,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 363,
+                    "prompt_tokens": 314,
+                    "completion_tokens": 49
+                },
+                "job_id": "fa6e4fa524fb19f9f20d95936b09f928",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 2,
+                "request_sha256": "86d5a157b619c2cd70337cd4e28b16aa8a62ab55a819cdaa594e168e8918b94d",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "b2f8f5d4103055ad01f5f7b4858e5e4ee063a3b0d1f09d219f1bf1fc536089c9",
+                "provider_cost_estimate_micro_usd": 78
+            },
+            "recommendations": [],
+            "report_sha256": "91ff93f71e7a6747f0a042c648a384bbb2eb57a17a1f0f9719441d1c10b51796",
+            "pdf_sha256": "1fbd7a11d6e6f69b9827432d610236f856232fc701d402cb7a12f69d8fcaa430",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "content_gaps",
+            "language": "en",
+            "job": {
+                "job_id": "87fde0de0a78dc679b40fd7fec29119b",
+                "state": "SUCCEEDED",
+                "service": "content_gaps",
+                "language": "en",
+                "report_id": 3,
+                "operation_id": 3,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 501,
+                    "prompt_tokens": 323,
+                    "completion_tokens": 178
+                },
+                "job_id": "87fde0de0a78dc679b40fd7fec29119b",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 3,
+                "request_sha256": "9a4c760e95e25beceb671fbae3f0d945558d189a8d35b6497ff19bc69c1a942c",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "73e3dd67ed4bbcb90f7f8d2966c50dc285b994aaee45161b73f9408de201afd4",
+                "provider_cost_estimate_micro_usd": 156
+            },
+            "recommendations": [
+                {
+                    "url": null,
+                    "group": "LONG_TERM_IMPROVEMENTS",
+                    "factor": [
+                        "B27",
+                        "J07"
+                    ],
+                    "problem": "The provider's content covers \"brake pad installation\" but lacks coverage of \"brake pad compatibility,\" which is present in competitor topics.",
+                    "service": "content_gaps",
+                    "category": "ON_PAGE_SEO",
+                    "evidence": {
+                        "rule": "IMPORTED_AI_SUGGESTION",
+                        "type": "SUPPLIED_CAPTURE_OBSERVATION",
+                        "observed_at": "2026-11-11T14:38:56Z",
+                        "observations": {
+                            "model": "openai\/gpt-oss-120b",
+                            "problem": "The provider's content covers \"brake pad installation\" but lacks coverage of \"brake pad compatibility,\" which is present in competitor topics.",
+                            "fact_ids": [
+                                "fact_0",
+                                "fact_1"
+                            ],
+                            "provider": "groq",
+                            "import_receipt": {
+                                "model": "openai\/gpt-oss-120b",
+                                "version": "groq-import-receipt-20261111",
+                                "language": "en",
+                                "service_id": "content_gaps",
+                                "input_sha256": "e5e9125f9991e462d5b10098904f3ba565c354ac8c703d2dbf4ea062faa4ce67",
+                                "payload_sha256": "09fd8dd6ab4e80b023618737b9f7056e893d0f348592125858b3a5c0ce68321a",
+                                "reported_usage": {
+                                    "total_tokens": 501,
+                                    "prompt_tokens": 323,
+                                    "completion_tokens": 178
+                                },
+                                "response_sha256": "5a783f422cb524c06c72ae0b0905db7737345ebb91cabced22fb3776b590af2c",
+                                "independently_verified": false,
+                                "provider_request_id_sha256": "73e3dd67ed4bbcb90f7f8d2966c50dc285b994aaee45161b73f9408de201afd4"
+                            },
+                            "suggested_content": "Create and publish content addressing brake pad compatibility to close the identified gap.\n\nVerification: Perform a side‑by‑side comparison of the provider's topic list against competitor topics to confirm inclusion of \"brake pad compatibility\" after implementation."
+                        }
+                    },
+                    "priority": "P1",
+                    "severity": "medium",
+                    "confidence": {
+                        "level": "CAPTURE_OBSERVATION_ONLY",
+                        "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                    },
+                    "cost_basis": {
+                        "amount": null,
+                        "source": null,
+                        "status": "UNKNOWN_NOT_ZERO",
+                        "currency": null
+                    },
+                    "created_at": "2026-11-11T14:38:56Z",
+                    "project_id": 1,
+                    "updated_at": "2026-11-11T14:38:56Z",
+                    "data_source": "USER_IMPORTED_AI_OBSERVATIONS",
+                    "current_status": "OPEN",
+                    "business_impact": {
+                        "status": "NOT_ESTIMATED",
+                        "revenue": null,
+                        "traffic": null,
+                        "conversion": null
+                    },
+                    "evidence_source": {
+                        "scope": "DIAGNOSTIC_CHECK",
+                        "source": "USER_IMPORTED_AI_OBSERVATIONS",
+                        "observed_at": "2026-11-11T14:38:56Z"
+                    },
+                    "priority_inputs": {
+                        "effort": "REQUIRES_REVIEW",
+                        "severity": "medium",
+                        "confidence": "CAPTURE_ONLY",
+                        "seo_impact": null,
+                        "data_quality": "USER_SUPPLIED",
+                        "dependencies": {
+                            "items": [],
+                            "status": "NOT_ASSESSED"
+                        },
+                        "estimated_cost": null,
+                        "revenue_impact": null,
+                        "traffic_impact": null,
+                        "conversion_impact": null,
+                        "dependencies_status": "NOT_ASSESSED",
+                        "estimated_cost_status": "NOT_ASSESSED",
+                        "ai_visibility_opportunity": null
+                    },
+                    "recommended_fix": "Validate the referenced facts and review the proposed text\/code in a test copy; do not apply automatically.",
+                    "analysis_version": "groq-imported-review-20261111-all",
+                    "estimated_effort": {
+                        "cost": null,
+                        "level": "REQUIRES_REVIEW"
+                    },
+                    "expected_outcome": {
+                        "text": "The change addresses the reported HTML\/HTTP condition. Traffic, conversion and AI-answer effects are not measured or guaranteed.",
+                        "type": "QUALITATIVE_NOT_GUARANTEED",
+                        "measured_uplift": null
+                    },
+                    "confidence_status": "PRODUCER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "recommendation_id": "4f3d4f2dc7c0dab9c06e3593051b1464",
+                    "verification_method": "Repeat this check using the same source and a comparable period. Missing data does not mean resolved.",
+                    "implementation_steps": [
+                        "Review the named observations, source, units and period.",
+                        "Test the factor-specific change while retaining the baseline evidence.",
+                        "Collect new evidence from the same source and comparable period; compare the metric and limitations."
+                    ],
+                    "suggested_code_or_content": "Create and publish content addressing brake pad compatibility to close the identified gap.\n\nVerification: Perform a side‑by‑side comparison of the provider's topic list against competitor topics to confirm inclusion of \"brake pad compatibility\" after implementation.",
+                    "recommendation_contract_version": "recommendation-contract-v505-static"
+                }
+            ],
+            "report_sha256": "4e1288e835e1596fbcd43b7076bd5842c734fc0f133c1e3b058bb8c4ac474e80",
+            "pdf_sha256": "9d4495b5b935012ec888b6a99f40d9cc81bb876350888a783dbd1be968055b93",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "search_intent",
+            "language": "en",
+            "job": {
+                "job_id": "f3ad1c060db565a25e8d97077af5da1c",
+                "state": "SUCCEEDED",
+                "service": "search_intent",
+                "language": "en",
+                "report_id": 4,
+                "operation_id": 4,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 318,
+                    "prompt_tokens": 273,
+                    "completion_tokens": 45
+                },
+                "job_id": "f3ad1c060db565a25e8d97077af5da1c",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 4,
+                "request_sha256": "7d7b4a59188ee69fa2058549f0088345ab06ae620f5a751dc31a39f5007610b0",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "1dcbd5cf75984ff37a2f3c2bdd7fa898124f16af5e48dd25ea2d009fa71bb677",
+                "provider_cost_estimate_micro_usd": 68
+            },
+            "recommendations": [],
+            "report_sha256": "3fe74590fcaf4ae551d947e46862a97360bdd4050a712a42ad014f5dcb5a9a18",
+            "pdf_sha256": "f0290e5ffa24af0501e360787c978349d141cabef600d1776b7e3dc134c8bca8",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "ai_page_analysis",
+            "language": "en",
+            "job": {
+                "job_id": "ee85683acbc5d1c19e48301c1e73bcc4",
+                "state": "SUCCEEDED",
+                "service": "ai_page_analysis",
+                "language": "en",
+                "report_id": 5,
+                "operation_id": 5,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 309,
+                    "prompt_tokens": 271,
+                    "completion_tokens": 38
+                },
+                "job_id": "ee85683acbc5d1c19e48301c1e73bcc4",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 5,
+                "request_sha256": "249f6b2365e86275c233f9e9fca539abb5ecef040ec510806329833e9089d0f4",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "96a84850f0e63756b374871f98d99267c4aaad35992706a2f589ca7006bd9d07",
+                "provider_cost_estimate_micro_usd": 64
+            },
+            "recommendations": [],
+            "report_sha256": "ae38cae9e3e65c168dd7aeefe472b1e24acbad1a34883ccf5f180367d725e454",
+            "pdf_sha256": "ce6dd90787da276814ebfc61f2b118e121a9cc4236c4a2dbbe9ea5da7744f89e",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "geo_readiness",
+            "language": "en",
+            "job": {
+                "job_id": "4b064f0a7062cffa275e90eda2fd87fc",
+                "state": "SUCCEEDED",
+                "service": "geo_readiness",
+                "language": "en",
+                "report_id": 6,
+                "operation_id": 6,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 365,
+                    "prompt_tokens": 312,
+                    "completion_tokens": 53
+                },
+                "job_id": "4b064f0a7062cffa275e90eda2fd87fc",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 6,
+                "request_sha256": "0a5415547cdab44369ac3b2d95df9a002da5b65653b87c55f3f6c0c4641626bf",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "b90125d28aa351a808190f7b10d7a3c4a7c8553ce6df3381e288855f010a0b63",
+                "provider_cost_estimate_micro_usd": 79
+            },
+            "recommendations": [],
+            "report_sha256": "d9824c22a4d80936da2219f1bfc7b72a1c3ed397c3aa31b07daea7349acdc555",
+            "pdf_sha256": "0936ca946ab1de21d4d487f4b11b64fad6a040bd5b4c4d6cf75f9c2df3dd8178",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "ai_mentions",
+            "language": "en",
+            "job": {
+                "job_id": "230483adcd420504c1ea2984ddd0d063",
+                "state": "SUCCEEDED",
+                "service": "ai_mentions",
+                "language": "en",
+                "report_id": 7,
+                "operation_id": 7,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 374,
+                    "prompt_tokens": 319,
+                    "completion_tokens": 55
+                },
+                "job_id": "230483adcd420504c1ea2984ddd0d063",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 7,
+                "request_sha256": "5c785aa8329ed1d3ded598467747947c0a93cb3d317485e0a297116683661e76",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "c9b99e926c7caba0ea37a5f2555052afe7d42cee3e784098ae4392efe8c1cdfe",
+                "provider_cost_estimate_micro_usd": 81
+            },
+            "recommendations": [],
+            "report_sha256": "6550be1f23c02f0bd65d05a98c2b95b05a59c0441a55433f451a7caef41bfa98",
+            "pdf_sha256": "209d1fed91dbbab3f34d6f87765a92c78038d989d8444b2ad95e2d7b1373e34e",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "ctr_opportunities",
+            "language": "en",
+            "job": {
+                "job_id": "620d1da149068adae257540fbef30a23",
+                "state": "SUCCEEDED",
+                "service": "ctr_opportunities",
+                "language": "en",
+                "report_id": 8,
+                "operation_id": 8,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 527,
+                    "prompt_tokens": 346,
+                    "completion_tokens": 181
+                },
+                "job_id": "620d1da149068adae257540fbef30a23",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 8,
+                "request_sha256": "2665fb4fb453c30479b069223125a78629f3bb836154ff83bae24f96ec66a900",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "3be9d01994dca8ebf96880c03744b22891aef8c94a83faad29f77b0b175cbba6",
+                "provider_cost_estimate_micro_usd": 161
+            },
+            "recommendations": [
+                {
+                    "url": null,
+                    "group": "LONG_TERM_IMPROVEMENTS",
+                    "factor": [
+                        "P01"
+                    ],
+                    "problem": "The ad has a low click‑through rate (1 click \/ 200 impressions ≈ 0.5%) while positioned at slot 7, indicating poor visibility and performance.",
+                    "service": "ctr_opportunities",
+                    "category": "GROWTH_OPPORTUNITY",
+                    "evidence": {
+                        "rule": "IMPORTED_AI_SUGGESTION",
+                        "type": "SUPPLIED_CAPTURE_OBSERVATION",
+                        "observed_at": "2026-11-11T14:39:39Z",
+                        "observations": {
+                            "model": "openai\/gpt-oss-120b",
+                            "problem": "The ad has a low click‑through rate (1 click \/ 200 impressions ≈ 0.5%) while positioned at slot 7, indicating poor visibility and performance.",
+                            "fact_ids": [
+                                "fact_0",
+                                "fact_1",
+                                "fact_2"
+                            ],
+                            "provider": "groq",
+                            "import_receipt": {
+                                "model": "openai\/gpt-oss-120b",
+                                "version": "groq-import-receipt-20261111",
+                                "language": "en",
+                                "service_id": "ctr_opportunities",
+                                "input_sha256": "39707bad708f17f5143fdc8c8c1ca36e21f1cf49ca1c780b6fc97d83c0c57999",
+                                "payload_sha256": "8b0f8fccd9e7b16a07d6979367e9176bd99a24462e0dd2dc195ca750ff7c8f0b",
+                                "reported_usage": {
+                                    "total_tokens": 527,
+                                    "prompt_tokens": 346,
+                                    "completion_tokens": 181
+                                },
+                                "response_sha256": "785aebf9d920a7f96e287f8fd0da461ecb26441ebb1290aebb902f073090bee9",
+                                "independently_verified": false,
+                                "provider_request_id_sha256": "3be9d01994dca8ebf96880c03744b22891aef8c94a83faad29f77b0b175cbba6"
+                            },
+                            "suggested_content": "Consider optimizing ad copy and bidding strategy to improve ad rank and move the position higher, which should increase visibility and CTR.\n\nVerification: Track CTR, impressions, and average position over the next 2‑4 weeks to confirm improvement."
+                        }
+                    },
+                    "priority": "P1",
+                    "severity": "medium",
+                    "confidence": {
+                        "level": "CAPTURE_OBSERVATION_ONLY",
+                        "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                    },
+                    "cost_basis": {
+                        "amount": null,
+                        "source": null,
+                        "status": "UNKNOWN_NOT_ZERO",
+                        "currency": null
+                    },
+                    "created_at": "2026-11-11T14:39:39Z",
+                    "project_id": 1,
+                    "updated_at": "2026-11-11T14:39:39Z",
+                    "data_source": "USER_IMPORTED_AI_OBSERVATIONS",
+                    "current_status": "OPEN",
+                    "business_impact": {
+                        "status": "NOT_ESTIMATED",
+                        "revenue": null,
+                        "traffic": null,
+                        "conversion": null
+                    },
+                    "evidence_source": {
+                        "scope": "DIAGNOSTIC_CHECK",
+                        "source": "USER_IMPORTED_AI_OBSERVATIONS",
+                        "observed_at": "2026-11-11T14:39:39Z"
+                    },
+                    "priority_inputs": {
+                        "effort": "REQUIRES_REVIEW",
+                        "severity": "medium",
+                        "confidence": "CAPTURE_ONLY",
+                        "seo_impact": null,
+                        "data_quality": "USER_SUPPLIED",
+                        "dependencies": {
+                            "items": [],
+                            "status": "NOT_ASSESSED"
+                        },
+                        "estimated_cost": null,
+                        "revenue_impact": null,
+                        "traffic_impact": null,
+                        "conversion_impact": null,
+                        "dependencies_status": "NOT_ASSESSED",
+                        "estimated_cost_status": "NOT_ASSESSED",
+                        "ai_visibility_opportunity": null
+                    },
+                    "recommended_fix": "Validate the referenced facts and review the proposed text\/code in a test copy; do not apply automatically.",
+                    "analysis_version": "groq-imported-review-20261111-all",
+                    "estimated_effort": {
+                        "cost": null,
+                        "level": "REQUIRES_REVIEW"
+                    },
+                    "expected_outcome": {
+                        "text": "The change addresses the reported HTML\/HTTP condition. Traffic, conversion and AI-answer effects are not measured or guaranteed.",
+                        "type": "QUALITATIVE_NOT_GUARANTEED",
+                        "measured_uplift": null
+                    },
+                    "confidence_status": "PRODUCER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "recommendation_id": "bf785cc8635f3cef5c9d86f01251a7b4",
+                    "verification_method": "Repeat this check using the same source and a comparable period. Missing data does not mean resolved.",
+                    "implementation_steps": [
+                        "Review the named observations, source, units and period.",
+                        "Test the factor-specific change while retaining the baseline evidence.",
+                        "Collect new evidence from the same source and comparable period; compare the metric and limitations."
+                    ],
+                    "suggested_code_or_content": "Consider optimizing ad copy and bidding strategy to improve ad rank and move the position higher, which should increase visibility and CTR.\n\nVerification: Track CTR, impressions, and average position over the next 2‑4 weeks to confirm improvement.",
+                    "recommendation_contract_version": "recommendation-contract-v505-static"
+                }
+            ],
+            "report_sha256": "fb1971a05e0b8c8aaf2b13ea4a025577978f1c077313448d25df1ffd7bfc2734",
+            "pdf_sha256": "b8a308bec0e68121bcd009d63c78e0f5d611f1e5c82fceb339d08c1b0ee0ea79",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "action_plan",
+            "language": "en",
+            "job": {
+                "job_id": "e2aed69b1ec88b94326ad4022acf401a",
+                "state": "SUCCEEDED",
+                "service": "action_plan",
+                "language": "en",
+                "report_id": 9,
+                "operation_id": 9,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "usage": {
+                    "total_tokens": 457,
+                    "prompt_tokens": 309,
+                    "completion_tokens": 148
+                },
+                "job_id": "e2aed69b1ec88b94326ad4022acf401a",
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 9,
+                "request_sha256": "52eede30d0d2d7cea22ba4245deec36f6d4f1d124dbae7c73151c669c5af2578",
+                "invoice_verified": false,
+                "provider_request_id_sha256": "796bb9f6a0749d5719a8fd2d0efc49b3a99a98b9fb8c19037d62570829558b7b",
+                "provider_cost_estimate_micro_usd": 136
+            },
+            "recommendations": [
+                {
+                    "url": null,
+                    "group": "LONG_TERM_IMPROVEMENTS",
+                    "factor": [
+                        "P11"
+                    ],
+                    "problem": "Document is missing a title (MISSING_TITLE)",
+                    "service": "action_plan",
+                    "category": "GROWTH_OPPORTUNITY",
+                    "evidence": {
+                        "rule": "IMPORTED_AI_SUGGESTION",
+                        "type": "SUPPLIED_CAPTURE_OBSERVATION",
+                        "observed_at": "2026-11-11T14:39:47Z",
+                        "observations": {
+                            "model": "openai\/gpt-oss-120b",
+                            "problem": "Document is missing a title (MISSING_TITLE)",
+                            "fact_ids": [
+                                "fact_0",
+                                "fact_1"
+                            ],
+                            "provider": "groq",
+                            "import_receipt": {
+                                "model": "openai\/gpt-oss-120b",
+                                "version": "groq-import-receipt-20261111",
+                                "language": "en",
+                                "service_id": "action_plan",
+                                "input_sha256": "9f4521e2038b7060c61dbbfcbd2235125c5e1fef9d7e4cffc0a6cc4cf0f30f26",
+                                "payload_sha256": "8b9c8a34c11eb75be566db7441d4ed4e560106a413fa8a1e1e42fe3e7291d6dc",
+                                "reported_usage": {
+                                    "total_tokens": 457,
+                                    "prompt_tokens": 309,
+                                    "completion_tokens": 148
+                                },
+                                "response_sha256": "e6809bdab514b211fef91f622a25afe0d2b44d3d744596595b5bdb21abfec7fc",
+                                "independently_verified": false,
+                                "provider_request_id_sha256": "796bb9f6a0749d5719a8fd2d0efc49b3a99a98b9fb8c19037d62570829558b7b"
+                            },
+                            "suggested_content": "Add an appropriate title to the document to meet completeness requirements\n\nVerification: Inspect the document after revision to confirm a title field is present and non‑empty"
+                        }
+                    },
+                    "priority": "P1",
+                    "severity": "medium",
+                    "confidence": {
+                        "level": "CAPTURE_OBSERVATION_ONLY",
+                        "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                    },
+                    "cost_basis": {
+                        "amount": null,
+                        "source": null,
+                        "status": "UNKNOWN_NOT_ZERO",
+                        "currency": null
+                    },
+                    "created_at": "2026-11-11T14:39:47Z",
+                    "project_id": 1,
+                    "updated_at": "2026-11-11T14:39:47Z",
+                    "data_source": "USER_IMPORTED_AI_OBSERVATIONS",
+                    "current_status": "OPEN",
+                    "business_impact": {
+                        "status": "NOT_ESTIMATED",
+                        "revenue": null,
+                        "traffic": null,
+                        "conversion": null
+                    },
+                    "evidence_source": {
+                        "scope": "DIAGNOSTIC_CHECK",
+                        "source": "USER_IMPORTED_AI_OBSERVATIONS",
+                        "observed_at": "2026-11-11T14:39:47Z"
+                    },
+                    "priority_inputs": {
+                        "effort": "REQUIRES_REVIEW",
+                        "severity": "medium",
+                        "confidence": "CAPTURE_ONLY",
+                        "seo_impact": null,
+                        "data_quality": "USER_SUPPLIED",
+                        "dependencies": {
+                            "items": [],
+                            "status": "NOT_ASSESSED"
+                        },
+                        "estimated_cost": null,
+                        "revenue_impact": null,
+                        "traffic_impact": null,
+                        "conversion_impact": null,
+                        "dependencies_status": "NOT_ASSESSED",
+                        "estimated_cost_status": "NOT_ASSESSED",
+                        "ai_visibility_opportunity": null
+                    },
+                    "recommended_fix": "Validate the referenced facts and review the proposed text\/code in a test copy; do not apply automatically.",
+                    "analysis_version": "groq-imported-review-20261111-all",
+                    "estimated_effort": {
+                        "cost": null,
+                        "level": "REQUIRES_REVIEW"
+                    },
+                    "expected_outcome": {
+                        "text": "The change addresses the reported HTML\/HTTP condition. Traffic, conversion and AI-answer effects are not measured or guaranteed.",
+                        "type": "QUALITATIVE_NOT_GUARANTEED",
+                        "measured_uplift": null
+                    },
+                    "confidence_status": "PRODUCER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "recommendation_id": "bdf7dc4c6373feb0defcc01409214d9b",
+                    "verification_method": "Repeat this check using the same source and a comparable period. Missing data does not mean resolved.",
+                    "implementation_steps": [
+                        "Review the named observations, source, units and period.",
+                        "Test the factor-specific change while retaining the baseline evidence.",
+                        "Collect new evidence from the same source and comparable period; compare the metric and limitations."
+                    ],
+                    "suggested_code_or_content": "Add an appropriate title to the document to meet completeness requirements\n\nVerification: Inspect the document after revision to confirm a title field is present and non‑empty",
+                    "recommendation_contract_version": "recommendation-contract-v505-static"
+                }
+            ],
+            "report_sha256": "5ae16ac3021f50a782efa3acabcf862076feea0469524dcb49170145f0f29f59",
+            "pdf_sha256": "6dec4e8d216c7f0f3f1c5c9ee2ea8e9a3385925fde2243f7e79a95b5163fe343",
+            "completed_replay_without_call": true
+        }
+    ],
+    "runtime_secret": {
+        "status": "CONFIGURED_FORMAT_VALID",
+        "source": "ENV",
+        "authenticated": true,
+        "production_enabled": false
+    },
+    "wallet": {
+        "available_cents": 9820,
+        "reserved_cents": 0,
+        "ledger_events": 18,
+        "synthetic": true
+    },
+    "authentication_evidence": "Successful actual HTTPS completion and persisted server receipt",
+    "own_fixture_cleanup": true
+}

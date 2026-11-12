@@ -6,7 +6,7 @@ final class InternationalSeoEvidence {
  public static function inspect(string $pageUrl,array $canonical,array $alternates):array {
   if(count($canonical)>100||count($alternates)>500)throw new \InvalidArgumentException('DECLARATION_LIMIT');
   $base=parse_url($pageUrl);
-  if(!is_array($base)||!isset($base['scheme'],$base['host'])||!in_array(strtolower($base['scheme']),['http','https'],true)||isset($base['user'],$base['pass']))throw new \InvalidArgumentException('INVALID_PAGE_URL');
+  if(!is_array($base)||!isset($base['scheme'],$base['host'])||!in_array(strtolower($base['scheme']),['http','https'],true)||(isset($base['user'])||isset($base['pass'])))throw new \InvalidArgumentException('INVALID_PAGE_URL');
   $errors=[];$canonicalUrls=[];
   foreach($canonical as $href){
    if(!is_string($href)||strlen($href)>2048){$errors[]='INVALID_CANONICAL';continue;}
@@ -31,9 +31,9 @@ final class InternationalSeoEvidence {
    'status'=>'HTML_DECLARATIONS_ONLY_TARGETS_AND_RECIPROCALS_NOT_VERIFIED'];
  }
  private static function normalize(string $href,array $base):?string {
-  $href=trim($href);if($href===''||preg_match('/[\x00-\x20\x7f]/',$href))return null;
+  $href=trim($href);if($href===''||strlen($href)>2048||preg_match('/[\x00-\x20\x7f]/',$href))return null;
   if(str_starts_with($href,'//'))$href=$base['scheme'].':'.$href;
-  if(str_starts_with($href,'/'))$href=$base['scheme'].'://'.$base['host'].$href;
+  if(str_starts_with($href,'/'))$href=$base['scheme'].'://'.$base['host'].(isset($base['port'])?':'.$base['port']:'').$href;
   $p=parse_url($href);
   if(!is_array($p)||!isset($p['scheme'],$p['host'])||!in_array(strtolower($p['scheme']),['http','https'],true)||$p['host']===''||isset($p['user'])||isset($p['pass']))return null;
   return $href;
