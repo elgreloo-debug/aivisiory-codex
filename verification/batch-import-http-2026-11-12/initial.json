@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/batch_import_text_20261112.php",
+      "status": "PASS",
+      "log": "verification/batch-import-http-2026-11-12/initial-logs/0-batch_import_text_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":81,\"scope\":\"Import error messages and locale parity, unknown-code fallback\"}\n",
+      "seconds": 0.036
+    },
+    {
+      "file": "tests/integration/batch_import_http_20261112.php",
+      "status": "PASS",
+      "log": "verification/batch-import-http-2026-11-12/initial-logs/1-batch_import_http_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":164,\"scope\":\"Real local HTTP\\/session\\/MySQL: EN\\/RU\\/UA errors, strict fields, CSRF, isolation, append\\/replay\\/cancel; no external calls\"}\n",
+      "seconds": 1.027
+    }
+  ],
+  "assertions_enabled": true
+}
