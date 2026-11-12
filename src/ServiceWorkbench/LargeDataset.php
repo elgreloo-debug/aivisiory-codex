@@ -55,7 +55,7 @@ final class LargeDataset {
    $q=$db->prepare('SELECT payload_sha256 FROM large_dataset_chunks WHERE dataset_id=? AND sequence_no=?');$q->execute([$id,$sequence]);$old=$q->fetchColumn();
    if($old!==false){if(!hash_equals($old,$digest))throw new \DomainException('LARGE_REPLAY_CONFLICT');$db->commit();return self::state($s,true);}
    if($s['state']!=='OPEN')throw new \DomainException('LARGE_NOT_OPEN');if($sequence!==(int)$s['next_sequence'])throw new \DomainException('LARGE_SEQUENCE_CONFLICT');
-   $count=(int)$s['row_count']+count($rows);if(isset($m['_native'])&&$count>$m['_native']['expected_rows'])throw new \DomainException('NATIVE_ROW_COUNT_MISMATCH');$bytes=(int)$s['byte_count']+strlen($canonical);if(isset($m['_native'])&&($count>BatchImport::MAX_ROWS||$bytes>BatchImport::MAX_BYTES))throw new \InvalidArgumentException('IMPORT_TOTAL_LIMIT');if($count>self::MAX_ROWS||$bytes>self::MAX_BYTES)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');
+   $count=(int)$s['row_count']+count($rows);PilotLimits::rows($count);if(isset($m['_native'])&&$count>$m['_native']['expected_rows'])throw new \DomainException('NATIVE_ROW_COUNT_MISMATCH');$bytes=(int)$s['byte_count']+strlen($canonical);if(isset($m['_native'])&&($count>BatchImport::MAX_ROWS||$bytes>BatchImport::MAX_BYTES))throw new \InvalidArgumentException('IMPORT_TOTAL_LIMIT');if($count>self::MAX_ROWS||$bytes>self::MAX_BYTES)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');
    $agg=json_decode($s['aggregate_json'],true,32,JSON_THROW_ON_ERROR);$values=[];$params=[];
    foreach($rows as $i=>$row){
     $identity=$s['service_id']==='gsc'?[$row['date'],Input::key($row['query']),$row['url'],$row['device'],$row['country']]:[$row['date'],$row['url'],$row['channel']];
@@ -71,6 +71,7 @@ final class LargeDataset {
  public static function finish(\PDO $db,int $t,int $u,int $p,string $id,int $rows,int $chunks,string $verifiedSourceHash):array{
   try{self::begin($db,$t,$u,$p);$s=self::read($db,$t,$u,$p,$id,true);
    if($rows<1||$rows!==(int)$s['row_count']||$chunks!==(int)$s['next_sequence']||!hash_equals($s['source_sha256'],$verifiedSourceHash))throw new \DomainException('LARGE_COMPLETION_MISMATCH');
+   if($s['state']!=='COMPLETED')PilotLimits::rows($rows);
    $metadata=json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR);if(isset($metadata['_native'])&&$rows!==$metadata['_native']['expected_rows'])throw new \DomainException('NATIVE_FILE_INCOMPLETE');
    $db->prepare("UPDATE large_datasets SET state='COMPLETED' WHERE id=?")->execute([$id]);$s['state']='COMPLETED';$db->commit();return self::state($s);
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}

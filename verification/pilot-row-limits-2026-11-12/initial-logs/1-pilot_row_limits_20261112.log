@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S22]: Column not found: 1054 Unknown column '3' in 'order clause' in /var/www/html/tests/integration/pilot_row_limits_20261112.php:12
+Stack trace:
+#0 /var/www/html/tests/integration/pilot_row_limits_20261112.php(12): PDO->prepare()
+#1 /var/www/html/tests/integration/pilot_row_limits_20261112.php(20): plSnapshot()
+#2 {main}
+  thrown in /var/www/html/tests/integration/pilot_row_limits_20261112.php on line 12

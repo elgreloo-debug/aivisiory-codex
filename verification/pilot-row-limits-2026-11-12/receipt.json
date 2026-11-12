@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SCOPED_PILOT_ROW_LIMIT",
+  "created_utc": "2026-11-12T15:24:21.649716+00:00",
+  "completed": "Opt-in 10000-row ceiling for batch/large append, incomplete finish and native manifests",
+  "checks": {
+    "pure": 27,
+    "mysql": 28,
+    "http": 230,
+    "unique_applicable_profiles": 8,
+    "php_syntax_files": 7
+  },
+  "authoritative_reports": [
+    "initial.json:5 successful profiles; initial snapshot fixture failure corrected",
+    "integration-final.json:3 successful profiles",
+    "syntax.json",
+    "syntax-final.json",
+    "hygiene.json"
+  ],
+  "default_enabled": false,
+  "remaining_pilot_limits": [
+    "Source file bytes",
+    "Concurrent and queued tasks",
+    "Deadlines and worker memory",
+    "Other non-batch/non-large input paths",
+    "UI display of active pilot configuration"
+  ],
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "bacbbbc87ac65cc0ccb310b32d815f1cc5575bc893a922dff6d2b02559419181",
+    "docs/CURRENT_STATUS_RU.md": "da5ce42197c815fffe991cb618b40a2f0d0232a74aa42729e500c4134c185b08",
+    "docs/PILOT_BASELINE_RU.md": "072328fea0be9de6872019bb8adb94ad74efd5e8992a914089e1fc3002a16267",
+    "src/ServiceWorkbench/BatchImport.php": "3b1039db55bbf8478dce009441dd30d11b40d1098d0b5db98d3f73c6c678ab84",
+    "src/ServiceWorkbench/LargeDataset.php": "9995443cb212838d1db5f3a0e67a7a90b6a29b7edc567e30165b41ccb59e2933",
+    "src/ServiceWorkbench/LargeDatasetText.php": "5fb18a53865cb52eb98e76d5b8c64f2885dbe216b5739933a6210911d02632de",
+    "src/ServiceWorkbench/NativeBatchImport.php": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+    "src/ServiceWorkbench/PilotLimits.php": "c54f490c23852204508be381ee2015aa94e5d20cdbe7004d69024f5a246ea579",
+    "tests/integration/pilot_row_limits_20261112.php": "b69a87a73929cc5ff5f45d9f10703d16fa994df9241abf126424585b6c5dc760",
+    "tests/pilot_row_limits_20261112.php": "238ed2dc69a21744cf121853941445f6439c1ec6f3d964cc895b14d482f387eb",
+    "verification/pilot-row-limits-2026-11-12/hygiene.json": "a9d98500d931c89f0c5c3454381b1bf5b481e3f0b8846547fed8b2c46191e041",
+    "verification/pilot-row-limits-2026-11-12/initial-logs/0-pilot_row_limits_20261112.log": "adfb74357bd805394b792630fd3dfe66f4b184447fd410927b574766a0f2be4b",
+    "verification/pilot-row-limits-2026-11-12/initial-logs/1-pilot_row_limits_20261112.log": "209c7680532395cf98d12d2af74fee6e9524db89cbd6bcfd31308a630f104721",
+    "verification/pilot-row-limits-2026-11-12/initial-logs/2-batch_import_metadata_v519.log": "f869225725432796fd929304f6294e616ad43c29d627c7e8e45ffafa1b0206fc",
+    "verification/pilot-row-limits-2026-11-12/initial-logs/3-native_batch_v520.log": "ead729311a14dac1793e885727f0d4e41ef95b3c7a251f8e69d0ece04c9a7e75",
+    "verification/pilot-row-limits-2026-11-12/initial-logs/4-large_dataset_text_20261106.log": "654ec3faee5924363f9297798416dd386ab8046ef1a03b03efd13c7321bd0699",
+    "verification/pilot-row-limits-2026-11-12/initial-logs/5-batch_import_text_20261112.log": "09b2d58b96749b67b04afa633fca39dfe5670ca89fd13546445cb03c6a448ae5",
+    "verification/pilot-row-limits-2026-11-12/initial-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/pilot-row-limits-2026-11-12/initial.json": "3169f9ada75bc3952083434c7fbc56f49846678ae4a2e14d27db3316731ed80d",
+    "verification/pilot-row-limits-2026-11-12/integration-final-logs/0-pilot_row_limits_20261112.log": "f535fa7783a6a9a6a3f3efa7e6b87a78c4915c38a620a3e0d0adb87aa0760ecb",
+    "verification/pilot-row-limits-2026-11-12/integration-final-logs/1-batch_import_http_20261112.log": "bac779ff5dcca448bb43034b2be4286d9a2416b08802401c6714dddfae2e82bc",
+    "verification/pilot-row-limits-2026-11-12/integration-final-logs/2-large_dataset_http_20261106.log": "e35595d2f6d08583779a58faaba60a468248c158b5af7ad8dd198c0620734559",
+    "verification/pilot-row-limits-2026-11-12/integration-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/pilot-row-limits-2026-11-12/integration-final.json": "8ef4716a1612fa00cc167f4480f10e2174ec6439b955f61ed772a95758d59a4c",
+    "verification/pilot-row-limits-2026-11-12/mysql-final-logs/0-pilot_row_limits_20261112.log": "664c3f07b85c2ccce5b01e57cb2ea289e9a2dd79387f7b1a2532406c7ce2b327",
+    "verification/pilot-row-limits-2026-11-12/mysql-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/pilot-row-limits-2026-11-12/mysql-final.json": "8fb432e4c74d4de801c0ec15c2b691f25fe76c2bd1fcf059590ad023531e09ca",
+    "verification/pilot-row-limits-2026-11-12/syntax-final.json": "419d265c1e7d3c44e0a22a27304497c35a298f8b30daa63f82716221abed81d6",
+    "verification/pilot-row-limits-2026-11-12/syntax.json": "bc6695c0b76d0fbda0c471ffc42f4c08b10834cbabb2714b787648eca8a79e28"
+  }
+}

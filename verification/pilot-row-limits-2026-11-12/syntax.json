@@ -1,0 +1,30 @@
+[
+  {
+    "file": "src/ServiceWorkbench/PilotLimits.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/NativeBatchImport.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/BatchImport.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/LargeDataset.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/LargeDatasetText.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/pilot_row_limits_20261112.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/pilot_row_limits_20261112.php",
+    "exit_code": 0
+  }
+]

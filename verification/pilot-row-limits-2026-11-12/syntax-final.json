@@ -1,0 +1,7 @@
+{
+  "changed_after_initial_syntax": "tests/integration/pilot_row_limits_20261112.php",
+  "exit_code": 0,
+  "container_default": {
+    "pilot_row_guard_enabled": false
+  }
+}
