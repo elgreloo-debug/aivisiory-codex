@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "sort": "newest",
+      "two_pages": "PASS",
+      "filter_size_preserved": true,
+      "order": "PASS"
+    },
+    {
+      "sort": "oldest",
+      "two_pages": "PASS",
+      "filter_size_preserved": true,
+      "order": "PASS"
+    },
+    {
+      "sort": "id_asc",
+      "two_pages": "PASS",
+      "filter_size_preserved": true,
+      "order": "PASS"
+    },
+    {
+      "sort": "id_desc",
+      "two_pages": "PASS",
+      "filter_size_preserved": true,
+      "order": "PASS"
+    },
+    {
+      "sort": "hostname_asc",
+      "two_pages": "PASS",
+      "filter_size_preserved": true,
+      "order": "PASS"
+    },
+    {
+      "sort": "hostname_desc",
+      "two_pages": "PASS",
+      "filter_size_preserved": true,
+      "order": "PASS"
+    },
+    {
+      "boundary": [
+        "sort"
+      ],
+      "status": 400
+    },
+    {
+      "boundary": [
+        "q[]"
+      ],
+      "status": 400
+    },
+    {
+      "boundary": [
+        "q"
+      ],
+      "status": 200
+    },
+    {
+      "boundary": [
+        "q"
+      ],
+      "status": 400
+    },
+    {
+      "boundary": [
+        "q",
+        "tenant_id",
+        "user_id"
+      ],
+      "status": 200
+    }
+  ],
+  "checks": 11,
+  "scope": "Authenticated synthetic identity,all project columns,q/size/page and injection boundaries;no credential values retained"
+}

@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/blog_package_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-package-2026-11-12/unicode-final-logs/0-blog_package_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":86,\"scope\":\"Blog locale completeness, public URLs, input allowlists\"}\n",
+      "seconds": 0.022
+    },
+    {
+      "file": "tests/integration/blog_package_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-package-2026-11-12/unicode-final-logs/1-blog_package_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":263,\"scope\":\"Disposable MySQL blog keyset\\/filter\\/sort and projects all columns\\/revocation; own fixtures removed\"}\n",
+      "seconds": 0.247
+    },
+    {
+      "file": "tests/sql_pager_v488.php",
+      "status": "PASS",
+      "log": "verification/blog-package-2026-11-12/unicode-final-logs/2-sql_pager_v488.log",
+      "exit_code": 0,
+      "output": "PASS SqlPager v488 assertions=12\n",
+      "seconds": 0.02
+    }
+  ],
+  "assertions_enabled": true
+}

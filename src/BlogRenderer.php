@@ -2,10 +2,13 @@
 declare(strict_types=1);
 namespace AIVisiory\Blog;
 final class BlogRenderer {
+ public static function path(string $locale,string $slug='',string $base='/aivisiory'):string {
+  BlogRepository::locale($locale);return rtrim($base,'/').($locale==='en'?'':'/'.($locale==='uk'?'ua':$locale)).'/blog'.($slug!==''?'/'.rawurlencode($slug):'');
+ }
  public static function cards(array $items,string $locale,string $base='/aivisiory'): string {
   $locale=BlogRepository::locale($locale);$urlLocale=$locale==='uk'?'ua':$locale;$out='';
   foreach($items as $a){$slug=rawurlencode((string)$a['slug']);$title=htmlspecialchars((string)$a['title'],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');$desc=htmlspecialchars((string)$a['meta_description'],ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-   $href=rtrim($base,'/').'/'.$urlLocale.'/blog/'.$slug; $out.='<article class="blog-card"><h2><a href="'.htmlspecialchars($href,ENT_QUOTES,'UTF-8').'">'.$title.'</a></h2><p>'.$desc.'</p></article>';
+   $href=self::path($locale,(string)$a['slug'],$base); $out.='<article class="blog-card"><h2><a href="'.htmlspecialchars($href,ENT_QUOTES,'UTF-8').'">'.$title.'</a></h2><p>'.$desc.'</p></article>';
   }return $out;
  }
  public static function relatedCards(array $items,string $locale,string $base='/aivisiory'):string {
@@ -18,7 +21,7 @@ final class BlogRenderer {
   foreach(array_slice($items,0,6) as $item){
    $slug=(string)($item['slug']??'');
    if(!preg_match('/^[a-z0-9][a-z0-9-]{0,179}$/D',$slug))continue;
-   $href=rtrim($base,'/').'/'.$urlLocale.'/blog/'.rawurlencode($slug);
+   $href=self::path($locale,$slug,$base);
    $hero=(string)($item['hero_image_path']??'');
    $validHero=preg_match('~^/assets/blog/[a-z0-9-]+\.(?:svg|webp|png|jpe?g)$~iD',$hero);
    $date=(string)($item['published_at']??'');

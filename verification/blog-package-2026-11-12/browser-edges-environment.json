@@ -1,0 +1,5 @@
+{
+  "status": "BLOCKED_ENV_INITIAL_ATTEMPT",
+  "reason": "Chromium startup in default sandbox: setsockopt Operation not permitted, SIGTRAP; no application checks ran.",
+  "next_action": "Use same local browser test with required runtime process permissions."
+}
