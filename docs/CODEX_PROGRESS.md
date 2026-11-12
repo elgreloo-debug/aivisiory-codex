@@ -1,6 +1,14 @@
 # Краткий журнал Codex — 12 ноября 2026
 
-## Последний этап: форма показывает активный лимит строк
+## Последний этап: активный лимит в интерфейсе больших импортов
+
+Large-datasets SSR и передаваемая JS-конфигурация теперь используют одну эффективную подсказку:при pilot YES canonical/native по10000 строк;при default/off прежние1M/50k. Лимиты source256MiB/64MiB и native normalized32MiB не менялись. EN/RU/UK+UA alias полны, остальные upload labels неизменны, внутренний pilot template не передаётся JS. Ошибочное значение флага даёт503. Связь file input→upload-help и явный label сохранены.
+
+148 text/locale checks +71 real authenticated HTTP/DOM assertions +150 error-locale regression assertions PASS,4/4 профиля,syntax4 PHP PASS. Проверены on/off/invalid flag, auth,оба row caps,соответствие видимого текста JS config и связанная подсказка. Synthetic fixtures/сессии очищены;импортов/API нет. [Receipt](../verification/large-limit-page-2026-11-12/receipt.json). JS/parser/server cap не менялись,миллионный прогон не повторялся. Это не human screen-reader/полная UI-приёмка.
+
+Флаг глобально не включался,production off,0/35 и0/349. Остаток:клиентский preflight по активной row policy,source bytes/queue/deadline/RAM и прочие input paths.
+
+## Предыдущий этап: форма показывает активный лимит строк
 
 Форма batch-imports теперь строит EN/RU/UK hint из реального флага пилота:10000 строк при YES,50000 при default/off. Подсказка связана с file input через aria-describedby, label сохранён. Исходный файл64MiB и normalized32MiB не подменяются целевыми16MiB пилота. Ошибочное значение флага возвращает503 вместо формы с неверным максимумом. После identity/CSRF/config подготовки SSR освобождает session lock. Клиентские JS и обработка строк не менялись.
 

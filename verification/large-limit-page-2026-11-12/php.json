@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/large_limit_hint_20261112.php",
+      "status": "PASS",
+      "log": "verification/large-limit-page-2026-11-12/php-logs/0-large_limit_hint_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":148,\"scope\":\"Large import active\\/off hint, upload locale keys\\/values and immutable other labels\"}\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/integration/large_limit_page_20261112.php",
+      "status": "PASS",
+      "log": "verification/large-limit-page-2026-11-12/php-logs/1-large_limit_page_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":71,\"scope\":\"Real large-dataset authenticated SSR: active\\/off canonical+native limits EN\\/RU\\/UA, JS config, file description, invalid config; no imports\\/provider calls\"}\n",
+      "seconds": 0.981
+    },
+    {
+      "file": "tests/large_dataset_text_20261106.php",
+      "status": "PASS",
+      "log": "verification/large-limit-page-2026-11-12/php-logs/2-large_dataset_text_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":69}\n",
+      "seconds": 0.059
+    },
+    {
+      "file": "tests/batch_import_text_20261112.php",
+      "status": "PASS",
+      "log": "verification/large-limit-page-2026-11-12/php-logs/3-batch_import_text_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":81,\"scope\":\"Import error messages and locale parity, unknown-code fallback\"}\n",
+      "seconds": 0.028
+    }
+  ],
+  "assertions_enabled": true
+}

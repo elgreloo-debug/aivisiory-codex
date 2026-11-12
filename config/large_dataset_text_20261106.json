@@ -130,7 +130,8 @@
       "cancel_needed": "Confirm removal of the unfinished import.",
       "no_pending": "There is no unfinished import to discard.",
       "depth": "A JSON row is nested too deeply. Use at most 15 nested containers per row.",
-      "native_size": "Select a native JSON file up to 64 MiB."
+      "native_size": "Select a native JSON file up to 64 MiB.",
+      "upload_help_pilot": "CSV, NDJSON/JSONL or canonical JSON arrays: UTF-8, up to 256 MiB and 10,000 rows. Native GSC/GA4 JSON: up to 64 MiB source, 10,000 rows, 32 MiB normalized data and 1,000 chunks; dates/source/currency must match the envelope. Reselect the identical file and settings to resume. Provider authenticity is unverified."
     }
   },
   "ru": {
@@ -264,7 +265,8 @@
       "cancel_needed": "Подтвердите удаление незавершённого импорта.",
       "no_pending": "Нет незавершённого импорта для удаления.",
       "depth": "Слишком глубокая вложенность JSON-строки. Допускается не более 15 вложенных контейнеров.",
-      "native_size": "Выберите native JSON-файл размером до 64 MiB."
+      "native_size": "Выберите native JSON-файл размером до 64 MiB.",
+      "upload_help_pilot": "CSV, NDJSON/JSONL или канонический JSON-массив: UTF-8, до 256 MiB и 10 000 строк. Native JSON GSC/GA4: исходный файл до 64 MiB, 10 000 строк, 32 MiB нормализованных данных и 1000 частей; даты, источник и валюта должны совпадать с выгрузкой. Для продолжения выберите тот же файл и настройки. Подлинность данных провайдера не проверена."
     }
   },
   "uk": {
@@ -398,7 +400,8 @@
       "cancel_needed": "Підтвердьте видалення незавершеного імпорту.",
       "no_pending": "Немає незавершеного імпорту для видалення.",
       "depth": "Занадто глибока вкладеність JSON-рядка. Допустимо не більше 15 вкладених контейнерів.",
-      "native_size": "Виберіть native JSON-файл розміром до 64 MiB."
+      "native_size": "Виберіть native JSON-файл розміром до 64 MiB.",
+      "upload_help_pilot": "CSV, NDJSON/JSONL або канонічний JSON-масив: UTF-8, до 256 MiB та 10 000 рядків. Native JSON GSC/GA4: вихідний файл до 64 MiB, 10 000 рядків, 32 MiB нормалізованих даних і 1000 частин; дати, джерело та валюта мають збігатися з вивантаженням. Для продовження виберіть той самий файл і налаштування. Справжність даних провайдера не перевірено."
     }
   }
 }

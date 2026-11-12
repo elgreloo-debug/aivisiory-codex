@@ -1,0 +1,49 @@
+{
+  "status": "PASS_SCOPED_LARGE_IMPORT_LIMIT_HINT",
+  "created_utc": "2026-11-12T15:46:40.578268+00:00",
+  "completed": [
+    "Large import effective row cap EN/RU/UA",
+    "SSR hint equals JS upload config",
+    "Unchanged off-mode texts and other upload labels",
+    "File help/label preserved and invalid flag 503"
+  ],
+  "checks": {
+    "text_locale": 148,
+    "real_http_dom": 71,
+    "error_locale_regression": 150,
+    "profiles": 4,
+    "php_syntax_files": 4
+  },
+  "report": "php.json",
+  "limits": [
+    "No JS/parser/server row-limit changes",
+    "No manual screen-reader or full UI acceptance",
+    "Source bytes/queue/deadline/RAM/client preflight remain open"
+  ],
+  "provider_api_calls": 0,
+  "real_imports": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "config/large_dataset_text_20261106.json": "10b241605abe6d793bb8882381729fdc33fe5b5957dddde09d3b51a2efe8f114",
+    "docs/CODEX_PROGRESS.md": "c5cb4264455257a1cfcd12bd60357d13a4ddc41386ea9252d13051af05d86c44",
+    "docs/CURRENT_STATUS_RU.md": "4f9fd3a3af9c145a5775d42885bd4fd62278e56914064efb38371fc109ab3c5c",
+    "docs/PILOT_BASELINE_RU.md": "913a13c1d6a777600a94ae694d561ad69b003edbee7ea17ed5873b227c890442",
+    "public/large_datasets.php": "1e2a8ab9d3f5d731354913d10a01ead620ec3e16310c13f924d8d20a5ec38979",
+    "src/ServiceWorkbench/LargeDatasetText.php": "0994fc91a67d1ec775e2ae3897c13ecb2687ba80de662eb46fe4f8a11fe60c45",
+    "src/ServiceWorkbench/PilotLimits.php": "c54f490c23852204508be381ee2015aa94e5d20cdbe7004d69024f5a246ea579",
+    "tests/integration/large_limit_page_20261112.php": "aa82eeabb180a6034c9ec1aa9cf5fd1dc587da5f6f56be4c8cd8a0e71974274b",
+    "tests/large_limit_hint_20261112.php": "0adbe54c5b74ecff604ccad84ad0267cd005b830aaf18ce2ed5696cadd85befe",
+    "verification/large-limit-page-2026-11-12/hygiene.json": "690ab388cd26eabc6cc628e921d4c8114a1d7288a12a187dcd3c02f9f2c6fabe",
+    "verification/large-limit-page-2026-11-12/php-logs/0-large_limit_hint_20261112.log": "a789804c8a178c355e0fce63f31a4be395d22d4c0144a361297baa87a8cf9869",
+    "verification/large-limit-page-2026-11-12/php-logs/1-large_limit_page_20261112.log": "b5a35d2e08ecdc2ebdacf33548fb8c54dd8a5d1ea4036c26b3c258990fd5b65c",
+    "verification/large-limit-page-2026-11-12/php-logs/2-large_dataset_text_20261106.log": "654ec3faee5924363f9297798416dd386ab8046ef1a03b03efd13c7321bd0699",
+    "verification/large-limit-page-2026-11-12/php-logs/3-batch_import_text_20261112.log": "09b2d58b96749b67b04afa633fca39dfe5670ca89fd13546445cb03c6a448ae5",
+    "verification/large-limit-page-2026-11-12/php-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/large-limit-page-2026-11-12/php.json": "287cd3eacd2ceaf6a5814d5b762b9e0262d920300cfc1dd1a1b2ac524d93893d",
+    "verification/large-limit-page-2026-11-12/syntax.json": "a85f7f8f82d182d24a9f671223c412b7f09bbc04c167a260237b7822c7318fe2"
+  }
+}
