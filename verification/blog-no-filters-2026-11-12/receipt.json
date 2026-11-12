@@ -1,0 +1,17 @@
+{
+  "status": "PASS_BLOG_FILTER_UI_REMOVED",
+  "scope": "Owner-requested public UI removal only; Show More and locale paths checked",
+  "sha256": {
+    "AGENTS.md": "dab410cc505f9142ae987c34b6714ac6017cd01bdb26efa070001e9e7be22144",
+    "docs/CODEX_PROGRESS.md": "75c50d725485e0b64ee91023c4578b7e679109ff4716bae1fc59f7e220024626",
+    "public/router.php": "23abdeda66e8f7a00710cf3e895d55b1e5bf5223f15fd27e38a966913b696817",
+    "public/assets/css/blog-editorial.css": "a3b3c385950a75e168b6c2e46eaaf07e76d13c7381dcd050759aa9903fb513e2",
+    "tests/browser_blog_package_20261112.py": "caae14f868e17f8b9c7a8b05deabacf629e4bf4bb7e2805c85e77f6f0dea6517",
+    "verification/blog-no-filters-2026-11-12/scope.json": "d61fff4f5d502d05243fbe89015dd08e52d79220af5a9e4f020fe555e69a1707",
+    "verification/blog-no-filters-2026-11-12/browser/en-no-filters.png": "fc47b7a5e63f1ced14b801f71e2b5c67aba5f973fee6c703bf08e491c1940839",
+    "verification/blog-no-filters-2026-11-12/browser/ua-no-filters.png": "436d4e9733f9fb8ac11066fb93863f93682e82c6e752c89e02b6642a1da7ebe7",
+    "verification/blog-no-filters-2026-11-12/browser/ru-no-filters.png": "dd45c09098a4dbe69e64840c90b0a72f2c267eaf4d7a7a211bf57815f57a95cb",
+    "verification/blog-no-filters-2026-11-12/browser/report.json": "138217adb2db6ea1406cfc5eab66392797fd7e6877564f5e57e1a7a775a37f49",
+    "verification/blog-no-filters-2026-11-12/browser/server.log": "02f8ded6e2e52620200898d21b650f398d27074e8f73b9241e5dde43d91c46e2"
+  }
+}

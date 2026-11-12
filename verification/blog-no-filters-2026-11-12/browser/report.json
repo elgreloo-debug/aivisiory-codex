@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checks": [
+    "en SSR status",
+    "en first portion without JS",
+    "en filters absent",
+    "en canonical",
+    "en Show More works without filters",
+    "en final button hidden",
+    "ru SSR status",
+    "ru first portion without JS",
+    "ru filters absent",
+    "ru canonical",
+    "ru Show More works without filters",
+    "ru final button hidden",
+    "ua SSR status",
+    "ua first portion without JS",
+    "ua filters absent",
+    "ua canonical",
+    "ua Show More works without filters",
+    "ua final button hidden",
+    "English old alias stays available",
+    "table stale response ignored",
+    "table append deduplicates and escapes",
+    "table preserves filters/size/query"
+  ],
+  "count": 22,
+  "scope": "Chromium/PHP/disposable MySQL EN/RU/UA; synthetic rows; no manual screen-reader certification"
+}

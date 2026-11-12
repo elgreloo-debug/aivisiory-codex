@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "scope": "No public blog filter UI; Show More remains functional for EN/RU/UA",
+  "checks": 22,
+  "method": "Existing browser_blog_package harness adapted in memory:filter-absence check replaces search-label check;two load-more clicks produce14unique cards;terminal button hidden;old filter-specific scenarios skipped. Existing alias/table helper checks also ran.",
+  "synthetic_fixtures_cleaned": true,
+  "php_syntax": "PASS",
+  "new_provider_calls": 0
+}
