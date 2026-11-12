@@ -17,7 +17,7 @@
     "metadata": {
       "family": "html",
       "runtime_branches_reviewed": "HTML: title/description + canonical conflict/target syntax;6 diagnostics+B01/B02",
-      "next_local_action": "HTML-envelope v2, лимиты и конкурентные запросы проверены;orphan PDF исправлен. Остаток:длительная нагрузка/SLA, Firefox/Safari, human screen-reader/PDF-UA и реальная source/snapshot приёмка.",
+      "next_local_action": "12 ноября закрыт дефект canonical raw/encoded syntax:20 новых fixtures,737+915 unit/UI/PDF,412 MySQL,60 Chromium EN/RU/UK/UA. Остаток:длительная нагрузка/SLA, Firefox/Safari, human screen-reader/PDF-UA и полнота продукта за пределами supplied markup; реальная source/snapshot приёмка отдельно.",
       "external_validation": "Реальный HTML/рендеринг, если приёмка включает живую страницу.",
       "local_review_ref": "config/metadata_local_review_20261106.json"
     },

@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/metadata_canonical_syntax_20261112.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-12/unit-logs/0-metadata_canonical_syntax_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":737,\"independent_cases\":20,\"locales\":[\"en\",\"ru\",\"uk\",\"ua\"],\"scope\":\"Canonical syntax and representative UI\\/PDF chain; no target fetch or full-service acceptance\"}\n",
+      "seconds": 0.709
+    },
+    {
+      "file": "tests/metadata_canonical_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-12/unit-logs/1-metadata_canonical_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 915 canonical oracle/UI/PDF assertions across 21 cases and four locale codes\n",
+      "seconds": 4.2
+    },
+    {
+      "file": "tests/metadata_version_contracts.php",
+      "status": "PASS",
+      "log": "verification/metadata-local-2026-11-12/unit-logs/2-metadata_version_contracts.log",
+      "exit_code": 0,
+      "output": "PASS 19 metadata method-version contracts\n",
+      "seconds": 0.039
+    }
+  ],
+  "assertions_enabled": true
+}

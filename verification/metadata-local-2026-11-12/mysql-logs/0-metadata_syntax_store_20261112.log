@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught RuntimeException: LOCAL_ANALYSIS_RATE_LIMIT in /var/www/html/src/ServiceWorkbench/Store.php:16
+Stack trace:
+#0 /var/www/html/src/ServiceWorkbench/Store.php(9): AIVisiory\ServiceWorkbench\Store::saveInternal()
+#1 /var/www/html/tests/integration/metadata_syntax_store_20261112.php(17): AIVisiory\ServiceWorkbench\Store::save()
+#2 {main}
+  thrown in /var/www/html/src/ServiceWorkbench/Store.php on line 16
