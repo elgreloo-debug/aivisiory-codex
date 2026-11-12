@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":22,"scope":"Invalid UTF8\/NUL and exact byte\/heading boundaries; lexical observations only, not B10 content-depth acceptance"}
