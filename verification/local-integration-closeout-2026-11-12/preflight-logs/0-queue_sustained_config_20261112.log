@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: WRONG_PREFLIGHT_FAILURE:INVALID_SOAK_DURATION in /var/www/html/tests/queue_sustained_config_20261112.php:13
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/queue_sustained_config_20261112.php on line 13

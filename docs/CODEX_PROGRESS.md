@@ -1,6 +1,14 @@
 # Краткий журнал Codex — 12 ноября 2026
 
-## Последний этап: metadata — canonical URL syntax и матрица
+## Последний этап: четыре DB-профиля аудита и preflight очереди
+
+Оставшиеся четыре BLOCKED_ENV-профиля baseline проверены отдельно в disposable MySQL: **4/4 PASS**. P2: три режима metadata/html, content/html, geo_readiness/html — 144 assertions (не 59 режимов); signed attribution — 75 assertions / 9 пар locale/model; conversion/growth presentation — 306 assertions / 12 пар HTML/PDF. Извлечение текста 12 PDF PASS: 39 ожидаемых фраз для conversion; для шести growth PDF только parse/nonempty, без нового смыслового oracle.
+
+Очередь: 60.3 секунды, четыре worker, 192 задания, 25193664 байта входа, ноль unresolved; PHP peak каждого worker — 4 MiB, свои fixtures удалены. Это ограниченный smoke, не длительная нагрузка/SLA. Исправлен тестовый preflight: строгие 60–900 секунд, отдельный выходной каталог, защита sealed/symlink proof. 14 negative checks без DB credentials/worker PASS. Первый negative harness FAIL из-за передачи пустого ENV через proc_open сохранён; пустой интервал теперь задаётся внутри дочернего PHP.
+
+[Receipt](../verification/local-integration-closeout-2026-11-12/receipt.json). Все 12 baseline BLOCKED_ENV имеют отдельные DB-прогоны: восемь в предыдущем аудите и четыре здесь. Это не новый единый 531 PASS. Общая регрессия, миллионный импорт и Groq не повторялись. Production выключен, полная приёмка 0/35 и 0/349. Следующий отдельный этап: длительная нагрузка/ручная приёмка metadata либо содержательные oracles другого сервиса.
+
+## Предыдущий этап: metadata — canonical URL syntax и матрица
 
 Методика **metadata-20261112-url-syntax**: исправлен ложный PASS для raw `< > " { } | ^ backtick` в canonical; percent-encoded пары корректны. 20 независимых fixtures;737 новых +915 прежних canonical +19 version +4216 прежних metadata assertions PASS. MySQL412 PASS:сохранение/replay/reanalysis,историческая synthetic shape читается,разные версии несопоставимы;старый request key при смене метода конфликтует. Chromium60 checks EN/RU/UK/UA,scoped axe0 нарушений. Первые FAIL (quota общей fixture и отсутствующий HTTP server) сохранены,тестовые причины устранены без изменения защит приложения.
 

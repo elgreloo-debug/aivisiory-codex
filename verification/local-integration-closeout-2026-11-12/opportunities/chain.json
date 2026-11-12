@@ -1,0 +1,172 @@
+{
+    "status": "PASS",
+    "assertions": 306,
+    "scope": "Real Store roundtrip, independent quality\/growth oracles, server HTML and PDF generation; text extraction checked separately. No browser, visual, screen-reader or full PDF\/UA acceptance.",
+    "artifacts": [
+        {
+            "service": "conversion_opportunities",
+            "variant": "input",
+            "locale": "en",
+            "html": "conversion_opportunities-input-en.html",
+            "pdf": "conversion_opportunities-input-en.pdf",
+            "pdf_expected_text": [
+                "GSC clicks",
+                "GSC impressions",
+                "GA4 sessions",
+                "GA4 conversion events",
+                "Converted-session rate",
+                "Converted-session rate interval",
+                "Data is declared incomplete or sampled. Conversion recommendations are disabled; metrics describe only the supplied data. Source completeness has not been independently verified."
+            ],
+            "independent_oracle": "expected_paths",
+            "recommendations": 0
+        },
+        {
+            "service": "conversion_opportunities",
+            "variant": "counterexample_input",
+            "locale": "en",
+            "html": "conversion_opportunities-counterexample_input-en.html",
+            "pdf": "conversion_opportunities-counterexample_input-en.pdf",
+            "pdf_expected_text": [
+                "GSC clicks",
+                "GSC impressions",
+                "GA4 sessions",
+                "GA4 conversion events",
+                "Converted-session rate",
+                "Converted-session rate interval"
+            ],
+            "independent_oracle": "counterexample_expected_paths",
+            "recommendations": 1
+        },
+        {
+            "service": "conversion_opportunities",
+            "variant": "input",
+            "locale": "ru",
+            "html": "conversion_opportunities-input-ru.html",
+            "pdf": "conversion_opportunities-input-ru.pdf",
+            "pdf_expected_text": [
+                "Клики GSC",
+                "Показы GSC",
+                "Сеансы GA4",
+                "События конверсии GA4",
+                "Доля сеансов с конверсией",
+                "Интервал доли сеансов с конверсией",
+                "Данные отмечены как неполные или выборочные. Рекомендации по конверсии отключены; показатели описывают только предоставленные данные. Полнота источника независимо не проверена."
+            ],
+            "independent_oracle": "expected_paths",
+            "recommendations": 0
+        },
+        {
+            "service": "conversion_opportunities",
+            "variant": "counterexample_input",
+            "locale": "ru",
+            "html": "conversion_opportunities-counterexample_input-ru.html",
+            "pdf": "conversion_opportunities-counterexample_input-ru.pdf",
+            "pdf_expected_text": [
+                "Клики GSC",
+                "Показы GSC",
+                "Сеансы GA4",
+                "События конверсии GA4",
+                "Доля сеансов с конверсией",
+                "Интервал доли сеансов с конверсией"
+            ],
+            "independent_oracle": "counterexample_expected_paths",
+            "recommendations": 1
+        },
+        {
+            "service": "conversion_opportunities",
+            "variant": "input",
+            "locale": "uk",
+            "html": "conversion_opportunities-input-uk.html",
+            "pdf": "conversion_opportunities-input-uk.pdf",
+            "pdf_expected_text": [
+                "Кліки GSC",
+                "Покази GSC",
+                "Сеанси GA4",
+                "Події конверсії GA4",
+                "Частка сеансів з конверсією",
+                "Інтервал частки сеансів з конверсією",
+                "Дані позначено як неповні або вибіркові. Рекомендації щодо конверсії вимкнено; показники описують лише надані дані. Повноту джерела незалежно не перевірено."
+            ],
+            "independent_oracle": "expected_paths",
+            "recommendations": 0
+        },
+        {
+            "service": "conversion_opportunities",
+            "variant": "counterexample_input",
+            "locale": "uk",
+            "html": "conversion_opportunities-counterexample_input-uk.html",
+            "pdf": "conversion_opportunities-counterexample_input-uk.pdf",
+            "pdf_expected_text": [
+                "Кліки GSC",
+                "Покази GSC",
+                "Сеанси GA4",
+                "Події конверсії GA4",
+                "Частка сеансів з конверсією",
+                "Інтервал частки сеансів з конверсією"
+            ],
+            "independent_oracle": "counterexample_expected_paths",
+            "recommendations": 1
+        },
+        {
+            "service": "growth_opportunities",
+            "variant": "input",
+            "locale": "en",
+            "html": "growth_opportunities-input-en.html",
+            "pdf": "growth_opportunities-input-en.pdf",
+            "pdf_expected_text": [],
+            "independent_oracle": "expected_paths",
+            "recommendations": 0
+        },
+        {
+            "service": "growth_opportunities",
+            "variant": "counterexample_input",
+            "locale": "en",
+            "html": "growth_opportunities-counterexample_input-en.html",
+            "pdf": "growth_opportunities-counterexample_input-en.pdf",
+            "pdf_expected_text": [],
+            "independent_oracle": "counterexample_expected_paths",
+            "recommendations": 0
+        },
+        {
+            "service": "growth_opportunities",
+            "variant": "input",
+            "locale": "ru",
+            "html": "growth_opportunities-input-ru.html",
+            "pdf": "growth_opportunities-input-ru.pdf",
+            "pdf_expected_text": [],
+            "independent_oracle": "expected_paths",
+            "recommendations": 0
+        },
+        {
+            "service": "growth_opportunities",
+            "variant": "counterexample_input",
+            "locale": "ru",
+            "html": "growth_opportunities-counterexample_input-ru.html",
+            "pdf": "growth_opportunities-counterexample_input-ru.pdf",
+            "pdf_expected_text": [],
+            "independent_oracle": "counterexample_expected_paths",
+            "recommendations": 0
+        },
+        {
+            "service": "growth_opportunities",
+            "variant": "input",
+            "locale": "uk",
+            "html": "growth_opportunities-input-uk.html",
+            "pdf": "growth_opportunities-input-uk.pdf",
+            "pdf_expected_text": [],
+            "independent_oracle": "expected_paths",
+            "recommendations": 0
+        },
+        {
+            "service": "growth_opportunities",
+            "variant": "counterexample_input",
+            "locale": "uk",
+            "html": "growth_opportunities-counterexample_input-uk.html",
+            "pdf": "growth_opportunities-counterexample_input-uk.pdf",
+            "pdf_expected_text": [],
+            "independent_oracle": "counterexample_expected_paths",
+            "recommendations": 0
+        }
+    ]
+}

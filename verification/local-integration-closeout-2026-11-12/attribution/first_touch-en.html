@@ -1,0 +1,21 @@
+<h3>Report #8544 · revenue_attribution</h3><p>Partial analysis</p><p>Source: USER_SUPPLIED_DATA · 2026-11-12T08:49:51Z</p><p class="billing-state" role="status"><strong>Billing: DISABLED_UNPRICED</strong> Paid dispatch is disabled until price and billing configuration are verified. This local report does not charge funds.</p><h4>Metrics</h4><dl class="metrics"><div><dt>Orders</dt><dd>1 count<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Revenue</dt><dd>-101 minor currency units USD<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div></dl><section class="allocation-evidence"><h4>Supplied revenue allocation</h4><div class="table-responsive"><table><caption>Attribution model: First touch</caption><thead><tr><th scope="col">URL</th><th scope="col">Channel</th><th scope="col">Allocated revenue</th></tr></thead><tbody><tr><td>https://example.org/a</td><td>a</td><td>-101 minor currency units USD</td></tr></tbody></table></div></section><section class="service-evidence"><h4>Evidence and checks</h4><p class="muted">This result has no separate check records.</p></section><p><a class="button secondary" href="/aivisiory/analysis-workspace?project_id=871&amp;lang=en&amp;service_report_id=8544#service-workbench">Run again</a> <small>This opens a recheck form for the same service and page; start it manually. The historical report remains unchanged.</small></p><h4>Recommendations</h4><details><summary>Import data (advanced)</summary><pre>{
+    &quot;model&quot;: &quot;first_touch&quot;,
+    &quot;method&quot;: &quot;Descriptive allocation of supplied touchpoints, not incremental\/causal revenue; signed minor units, including supplied adjustments; linear remainder assigned symmetrically by timestamp\/id order&quot;,
+    &quot;period&quot;: {
+        &quot;end&quot;: &quot;2026-10-31&quot;,
+        &quot;kind&quot;: &quot;SUPPLIED_DATE_RANGE&quot;,
+        &quot;start&quot;: &quot;2026-10-01&quot;
+    },
+    &quot;metrics&quot;: {
+        &quot;orders&quot;: 1,
+        &quot;revenue_cents&quot;: -101
+    },
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;allocations&quot;: [
+        {
+            &quot;url&quot;: &quot;https:\/\/example.org\/a&quot;,
+            &quot;channel&quot;: &quot;a&quot;,
+            &quot;revenue_cents&quot;: -101
+        }
+    ]
+}</pre></details><p class="muted">Provided evidence only; no external API/model/browser called or automatic application.</p><p class="muted">PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open.</p>

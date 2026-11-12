@@ -1,0 +1,55 @@
+<h3>Отчёт #8554 · conversion_opportunities</h3><p>Частичный анализ</p><p>Источник: USER_SUPPLIED_DATA · 2026-11-12T08:49:52Z</p><p class="billing-state" role="status"><strong>Оплата: DISABLED_UNPRICED</strong> Для сервиса нет подтверждённой цены. Платный запуск закрыт; локальный отчёт не создаёт списание.</p><h4>Показатели</h4><dl class="metrics"><div><dt>Клики GSC</dt><dd>20 шт.<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Сеансы GA4</dt><dd>200 шт.<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>События конверсии GA4</dt><dd>0.5 шт.<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Показы GSC</dt><dd>100 шт.<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Сеансы с конверсией</dt><dd>Не измерено шт.<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · NOT_MEASURED</small></dd></div><div><dt>События конверсии / сеансы × 100</dt><dd>0.25 %<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED</small></dd></div><div><dt>Доля сеансов с конверсией</dt><dd>Не измерено %<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · NOT_MEASURED</small></dd></div><div><dt>Интервал доли сеансов с конверсией</dt><dd>Не измерено шт.<small>2026-10-01 - 2026-10-31 · USER_SUPPLIED_DATA · NOT_MEASURED</small></dd></div></dl><section class="service-evidence"><h4>Доказательства и результаты проверок</h4><p class="muted">В этом результате нет отдельных записей о проверках.</p></section><p><a class="button secondary" href="/aivisiory/analysis-workspace?project_id=875&amp;lang=ru&amp;service_report_id=8554#service-workbench">Повторить анализ</a> <small>Откроется форма повторной проверки того же сервиса и страницы; запустите её вручную. Исторический отчёт остаётся неизменным.</small></p><h4>Рекомендации</h4><details><summary>Данные импорта (дополнительно)</summary><pre>{
+    &quot;flags&quot;: [],
+    &quot;caveat&quot;: &quot;GSC clicks and GA4 sessions have different measurement scopes; no cross-source attribution. Event conversion rate is not a probability; Wilson interval is provided only for optional unique converted sessions.&quot;,
+    &quot;method&quot;: &quot;DESCRIPTIVE_HEURISTIC&quot;,
+    &quot;period&quot;: {
+        &quot;end&quot;: &quot;2026-10-31&quot;,
+        &quot;kind&quot;: &quot;SUPPLIED_DATE_RANGE&quot;,
+        &quot;start&quot;: &quot;2026-10-01&quot;
+    },
+    &quot;metrics&quot;: {
+        &quot;gsc_clicks&quot;: 20,
+        &quot;ga4_sessions&quot;: 200,
+        &quot;ga4_conversions&quot;: 0.5,
+        &quot;gsc_impressions&quot;: 100,
+        &quot;converted_sessions&quot;: null,
+        &quot;conversion_rate_percent&quot;: 0.25,
+        &quot;converted_session_rate_percent&quot;: null,
+        &quot;converted_session_rate_interval&quot;: null
+    },
+    &quot;data_quality&quot;: {
+        &quot;reasons&quot;: [
+            {
+                &quot;code&quot;: &quot;DECLARED_SAMPLED&quot;,
+                &quot;source&quot;: &quot;ga4&quot;
+            }
+        ],
+        &quot;declared_contexts&quot;: {
+            &quot;ga4&quot;: {
+                &quot;sampled&quot;: true
+            },
+            &quot;dataset&quot;: {
+                &quot;sampled&quot;: false,
+                &quot;complete&quot;: true
+            }
+        },
+        &quot;independently_verified&quot;: false,
+        &quot;recommendations_suppressed&quot;: true
+    },
+    &quot;source_periods&quot;: {
+        &quot;supplied&quot;: {
+            &quot;end&quot;: &quot;2026-10-31&quot;,
+            &quot;kind&quot;: &quot;SUPPLIED_DATE_RANGE&quot;,
+            &quot;start&quot;: &quot;2026-10-01&quot;
+        }
+    },
+    &quot;suppressed_candidates&quot;: [
+        {
+            &quot;code&quot;: &quot;LOW_RECORDED_CONVERSION_RATE&quot;,
+            &quot;evidence&quot;: {
+                &quot;conversion_rate_percent&quot;: 0.25
+            },
+            &quot;priority&quot;: &quot;medium&quot;
+        }
+    ]
+}</pre></details><p class="muted">Данные отмечены как неполные или выборочные. Рекомендации по конверсии отключены; показатели описывают только предоставленные данные. Полнота источника независимо не проверена.</p><p class="muted">Проверены предоставленные данные; внешние API, модель и браузер не вызывались, изменения не применялись автоматически.</p><p class="muted">Частичный результат относится к измеренной части; полный анализ, платный запуск и проверка внешнего источника ещё не завершены.</p>
