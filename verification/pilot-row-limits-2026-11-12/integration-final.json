@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/pilot_row_limits_20261112.php",
+      "status": "PASS",
+      "log": "verification/pilot-row-limits-2026-11-12/integration-final-logs/0-pilot_row_limits_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":28,\"scope\":\"Actual disposable MySQL: batch\\/large 10000 boundary, rollback, replay, finish, legacy >10000 and disabled capacity; own data removed\"}\n",
+      "seconds": 4.814
+    },
+    {
+      "file": "tests/integration/batch_import_http_20261112.php",
+      "status": "PASS",
+      "log": "verification/pilot-row-limits-2026-11-12/integration-final-logs/1-batch_import_http_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":164,\"scope\":\"Real local HTTP\\/session\\/MySQL: EN\\/RU\\/UA errors, strict fields, CSRF, isolation, append\\/replay\\/cancel; no external calls\"}\n",
+      "seconds": 0.854
+    },
+    {
+      "file": "tests/integration/large_dataset_http_20261106.php",
+      "status": "PASS",
+      "log": "verification/pilot-row-limits-2026-11-12/integration-final-logs/2-large_dataset_http_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":66,\"scope\":\"Real local PHP HTTP, persisted sessions, CSRF, project\\/owner access, retained rows\\/groups\\/factors and confirmed erase; no external calls.\"}\n",
+      "seconds": 0.607
+    }
+  ],
+  "assertions_enabled": true
+}

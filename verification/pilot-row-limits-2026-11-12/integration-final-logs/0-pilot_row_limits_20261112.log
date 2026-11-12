@@ -1,0 +1,1 @@
+{"status":"PASS","checks":28,"scope":"Actual disposable MySQL: batch\/large 10000 boundary, rollback, replay, finish, legacy >10000 and disabled capacity; own data removed"}

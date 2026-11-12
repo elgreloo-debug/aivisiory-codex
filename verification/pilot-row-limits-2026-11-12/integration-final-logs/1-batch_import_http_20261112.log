@@ -1,0 +1,1 @@
+{"status":"PASS","checks":164,"scope":"Real local HTTP\/session\/MySQL: EN\/RU\/UA errors, strict fields, CSRF, isolation, append\/replay\/cancel; no external calls"}
