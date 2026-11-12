@@ -1,0 +1,112 @@
+{
+  "service_id": "metadata",
+  "scope": "MANUAL_SUPPLIED_HTML_MARKUP_ONLY",
+  "full_service_accepted": false,
+  "full_local_gate_promotions": 0,
+  "gates": {
+    "complete_specification": {
+      "local_scope_status": "VERIFIED_LOCAL_SCOPE",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json",
+        "verification/metadata-local-2026-11-12/receipt.json"
+      ],
+      "review_ru": "Контракт ручного supplied HTML:6 диагностик+B01/B02, границы и неприменимость. Полная исходная функция сниппетов/источников не принята."
+    },
+    "all_branch_oracles": {
+      "local_scope_status": "VERIFIED_LOCAL_SCOPE",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json",
+        "verification/metadata-local-2026-11-12/receipt.json"
+      ],
+      "review_ru": "24 прежних metadata и21 canonical fixtures. Это ожидания для разобранного HTML, не поисковая выдача/JS-rendering. Дополнение 12 ноября:20 независимых raw/encoded canonical-контрпримеров, новая версия; прежние21 canonical cases перепроверены."
+    },
+    "invalid_empty_boundary": {
+      "local_scope_status": "VERIFIED_LOCAL_SCOPE",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-local-states-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json"
+      ],
+      "review_ru": "Строгий HTML-envelope v2:allowlist, отказ null на любой вложенности, типы, обязательный HTML, привязка URL. Пустой объект NEEDS_DATA; optional capture-поля сохраняют свои схемы. 44unit+78browser policy checks;полная услуга не принята."
+    },
+    "row_size_time_limits": {
+      "local_scope_status": "PARTIAL",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-local-states-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json"
+      ],
+      "review_ru": "Точный1MiB JSON, Unicode,10000 delimiters и переполнения, excessive parser depth:12 изолированных resource probes. Общий524288-byte Store guard проверен с rollback на большом допустимом AI draft без вызова модели. Нужны длительная нагрузка, production бюджеты и SLA; один измеренный набор их не заменяет."
+    },
+    "repeat_cancel_retry": {
+      "local_scope_status": "VERIFIED_LOCAL_SCOPE",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-local-states-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json"
+      ],
+      "review_ru": "Проверены replay/conflict/response-loss и12 реальных конкурентных HTTP-серий с4 разными сессиями/PHP workers:один результат на ключ, отзыв доступа, последний слот квоты и replay при исчерпанной квоте. Worker-cancel неприменим синхронному режиму."
+    },
+    "recommendation_chain": {
+      "local_scope_status": "VERIFIED_LOCAL_SCOPE",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-local-states-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json",
+        "verification/metadata-local-2026-11-12/receipt.json"
+      ],
+      "review_ru": "Evidence→локализованная рекомендация→UI/PDF→переанализ проверены для объявленных markup-правил. Эффект в поиске не доказан."
+    },
+    "persistence_and_access": {
+      "local_scope_status": "VERIFIED_LOCAL_SCOPE",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-local-states-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json",
+        "verification/metadata-local-2026-11-12/receipt.json"
+      ],
+      "review_ru": "Metadata сохраняет oracle и версию, проверены owner/project/revocation/replay. Tenant-изоляция дополнительно проверена content через тот же неизменённый Store; это явно переиспользованная общая защита. Дополнение 12 ноября:412 MySQL assertions для нового canonical, replay/reanalysis и historical-shape fixture. Старый request key при смене метода даёт конфликт; существующий отчёт читается без пересчёта."
+    },
+    "browser_all_locales": {
+      "local_scope_status": "PARTIAL",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-local-states-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json",
+        "verification/metadata-local-2026-11-12/receipt.json"
+      ],
+      "review_ru": "Chromium EN/RU/UA:success/loading/error/empty/offline/retry. Firefox и Safari не установлены; нужны отдельные прогоны. Дополнение 12 ноября:60 Chromium HTTP/keyboard/axe проверок EN/RU/UK/UA; Firefox/Safari по-прежнему не приняты."
+    },
+    "visual_pdf_and_reading_order": {
+      "local_scope_status": "PARTIAL",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json"
+      ],
+      "review_ru": "Исправлен orphan header:контекст остаётся на странице.117 PDF/323страницы:геометрия и tagged-структура PASS;987 заголовков с контекстом. Выбранные EN/RU/UA страницы просмотрены. Полная человеческая оценка всех шаблонов/порядка чтения остаётся."
+    },
+    "accessibility_and_pdfua": {
+      "local_scope_status": "PARTIAL",
+      "full_gate_closed": false,
+      "evidence": [
+        "verification/metadata-local-2026-11-06/receipt.json",
+        "verification/html-local-states-2026-11-06/receipt.json",
+        "verification/html-hardening-2026-11-06/receipt.json"
+      ],
+      "review_ru": "Новые ошибки EN/RU/UA:focus/aria/восстановление проверены.117 файлов machine-UA1 compliant;это не человеческая screen-reader/PDF-UA приёмка."
+    }
+  },
+  "current_method_version": "metadata-20261112-url-syntax",
+  "current_review": "verification/metadata-local-2026-11-12/receipt.json"
+}

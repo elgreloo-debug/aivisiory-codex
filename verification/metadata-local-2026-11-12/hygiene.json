@@ -1,0 +1,6 @@
+{
+  "broken_doc_links": [],
+  "secret_pattern_files": [],
+  "scope": "New/changed text files; pattern scan only. No comprehensive secret/security certification.",
+  "matrix_guard": ".\n----------------------------------------------------------------------\nRan 1 test in 0.152s\n\nOK\n"
+}

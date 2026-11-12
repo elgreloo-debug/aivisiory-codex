@@ -1,6 +1,12 @@
 # Краткий журнал Codex — 12 ноября 2026
 
-## Последний этап: аудит и исправления 12 ноября
+## Последний этап: metadata — canonical URL syntax и матрица
+
+Методика **metadata-20261112-url-syntax**: исправлен ложный PASS для raw `< > " { } | ^ backtick` в canonical; percent-encoded пары корректны. 20 независимых fixtures;737 новых +915 прежних canonical +19 version +4216 прежних metadata assertions PASS. MySQL412 PASS:сохранение/replay/reanalysis,историческая synthetic shape читается,разные версии несопоставимы;старый request key при смене метода конфликтует. Chromium60 checks EN/RU/UK/UA,scoped axe0 нарушений. Первые FAIL (quota общей fixture и отсутствующий HTTP server) сохранены,тестовые причины устранены без изменения защит приложения.
+
+[Контракт/остаток](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md),[матрица](../verification/metadata-local-2026-11-12/acceptance-matrix.json),[receipt](../verification/metadata-local-2026-11-12/receipt.json). Прежние доказательства сопоставлены,не выданы за новые. Полная локальная приёмка metadata ещё открыта:длительная нагрузка/SLA,Firefox/Safari,human accessibility/PDF-UA и смысл вне supplied markup. Полные0/35 и0/349;production off,0новыхAPI. Следующий крупный этап автоматически не начинать.
+
+## Предыдущий этап: аудит и исправления 12 ноября
 
 Один полный PHP baseline: **510 PASS, 9 FAIL, 12 BLOCKED_ENV**, без timeout/output-limit. Все 9 падений исправлены и перепроверены адресно: 11/11 PASS, включая P1 1176 assertions. Отдельно 8/8 MySQL-сценариев PASS (ACL/сохранение metadata/content, закрытие аккаунта/гонки, retention, worker/deadline/DB-connection/cancel-races). Четыре DB-профиля из baseline не повторялись: attribution presentation, P2 store, quality presentation, sustained queue. Не объявлять общий набор полностью зелёным.
 

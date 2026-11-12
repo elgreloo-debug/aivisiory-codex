@@ -1,0 +1,122 @@
+[
+  {
+    "name": "raw-3c",
+    "target": "/catalog/item<sale",
+    "status": "ISSUE",
+    "reason": "Unescaped character outside URI reference syntax; must be percent-encoded."
+  },
+  {
+    "name": "encoded-3c",
+    "target": "/catalog/item%3Csale",
+    "status": "PASS",
+    "reason": "Same character represented by valid percent-encoding in a path."
+  },
+  {
+    "name": "raw-3e",
+    "target": "/catalog/item>sale",
+    "status": "ISSUE",
+    "reason": "Unescaped character outside URI reference syntax; must be percent-encoded."
+  },
+  {
+    "name": "encoded-3e",
+    "target": "/catalog/item%3Esale",
+    "status": "PASS",
+    "reason": "Same character represented by valid percent-encoding in a path."
+  },
+  {
+    "name": "raw-22",
+    "target": "/catalog/item\"sale",
+    "status": "ISSUE",
+    "reason": "Unescaped character outside URI reference syntax; must be percent-encoded."
+  },
+  {
+    "name": "encoded-22",
+    "target": "/catalog/item%22sale",
+    "status": "PASS",
+    "reason": "Same character represented by valid percent-encoding in a path."
+  },
+  {
+    "name": "raw-7b",
+    "target": "/catalog/item{sale",
+    "status": "ISSUE",
+    "reason": "Unescaped character outside URI reference syntax; must be percent-encoded."
+  },
+  {
+    "name": "encoded-7b",
+    "target": "/catalog/item%7Bsale",
+    "status": "PASS",
+    "reason": "Same character represented by valid percent-encoding in a path."
+  },
+  {
+    "name": "raw-7d",
+    "target": "/catalog/item}sale",
+    "status": "ISSUE",
+    "reason": "Unescaped character outside URI reference syntax; must be percent-encoded."
+  },
+  {
+    "name": "encoded-7d",
+    "target": "/catalog/item%7Dsale",
+    "status": "PASS",
+    "reason": "Same character represented by valid percent-encoding in a path."
+  },
+  {
+    "name": "raw-7c",
+    "target": "/catalog/item|sale",
+    "status": "ISSUE",
+    "reason": "Unescaped character outside URI reference syntax; must be percent-encoded."
+  },
+  {
+    "name": "encoded-7c",
+    "target": "/catalog/item%7Csale",
+    "status": "PASS",
+    "reason": "Same character represented by valid percent-encoding in a path."
+  },
+  {
+    "name": "raw-5e",
+    "target": "/catalog/item^sale",
+    "status": "ISSUE",
+    "reason": "Unescaped character outside URI reference syntax; must be percent-encoded."
+  },
+  {
+    "name": "encoded-5e",
+    "target": "/catalog/item%5Esale",
+    "status": "PASS",
+    "reason": "Same character represented by valid percent-encoding in a path."
+  },
+  {
+    "name": "raw-60",
+    "target": "/catalog/item`sale",
+    "status": "ISSUE",
+    "reason": "Unescaped character outside URI reference syntax; must be percent-encoded."
+  },
+  {
+    "name": "encoded-60",
+    "target": "/catalog/item%60sale",
+    "status": "PASS",
+    "reason": "Same character represented by valid percent-encoding in a path."
+  },
+  {
+    "name": "query-pipe",
+    "target": "?filter=a|b",
+    "status": "ISSUE",
+    "reason": "A query does not exempt unescaped forbidden characters."
+  },
+  {
+    "name": "query-encoded-pipe",
+    "target": "?filter=a%7Cb",
+    "status": "PASS",
+    "reason": "Encoded query value is valid."
+  },
+  {
+    "name": "html-entity-angle",
+    "target": "/a<b",
+    "status": "ISSUE",
+    "reason": "HTML entity decoding must precede URL syntax validation."
+  },
+  {
+    "name": "unicode-relative-preserved",
+    "target": "/каталог/товар",
+    "status": "PASS",
+    "reason": "Existing Unicode relative-reference policy is unchanged; not an ASCII URI conformance claim."
+  }
+]

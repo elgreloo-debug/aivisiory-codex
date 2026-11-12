@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/metadata_syntax_store_20261112.php",
+      "status": "FAIL",
+      "log": "verification/metadata-local-2026-11-12/mysql-logs/0-metadata_syntax_store_20261112.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: LOCAL_ANALYSIS_RATE_LIMIT in /var/www/html/src/ServiceWorkbench/Store.php:16\nStack trace:\n#0 /var/www/html/src/ServiceWorkbench/Store.php(9): AIVisiory\\ServiceWorkbench\\Store::saveInternal()\n#1 /var/www/html/tests/integration/metadata_syntax_store_20261112.php(17): AIVisiory\\ServiceWorkbench\\Store::save()\n#2 {main}\n  thrown in /var/www/html/src/ServiceWorkbench/Store.php on line 16\n",
+      "seconds": 2.577
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "keyboard focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical HTTP en",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical oracle en",
+      "status": "PASS"
+    },
+    {
+      "name": "new method en",
+      "status": "PASS"
+    },
+    {
+      "name": "Unicode UI en",
+      "status": "PASS"
+    },
+    {
+      "name": "named run button en",
+      "status": "PASS"
+    },
+    {
+      "name": "live result announcement en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-canonical HTTP en",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-canonical oracle en",
+      "status": "PASS"
+    },
+    {
+      "name": "new method en",
+      "status": "PASS"
+    },
+    {
+      "name": "Unicode UI en",
+      "status": "PASS"
+    },
+    {
+      "name": "named run button en",
+      "status": "PASS"
+    },
+    {
+      "name": "live result announcement en",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped axe en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical HTTP ru",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical oracle ru",
+      "status": "PASS"
+    },
+    {
+      "name": "new method ru",
+      "status": "PASS"
+    },
+    {
+      "name": "Unicode UI ru",
+      "status": "PASS"
+    },
+    {
+      "name": "named run button ru",
+      "status": "PASS"
+    },
+    {
+      "name": "live result announcement ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-canonical HTTP ru",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-canonical oracle ru",
+      "status": "PASS"
+    },
+    {
+      "name": "new method ru",
+      "status": "PASS"
+    },
+    {
+      "name": "Unicode UI ru",
+      "status": "PASS"
+    },
+    {
+      "name": "named run button ru",
+      "status": "PASS"
+    },
+    {
+      "name": "live result announcement ru",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped axe ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical HTTP uk",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical oracle uk",
+      "status": "PASS"
+    },
+    {
+      "name": "new method uk",
+      "status": "PASS"
+    },
+    {
+      "name": "Unicode UI uk",
+      "status": "PASS"
+    },
+    {
+      "name": "named run button uk",
+      "status": "PASS"
+    },
+    {
+      "name": "live result announcement uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-canonical HTTP uk",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-canonical oracle uk",
+      "status": "PASS"
+    },
+    {
+      "name": "new method uk",
+      "status": "PASS"
+    },
+    {
+      "name": "Unicode UI uk",
+      "status": "PASS"
+    },
+    {
+      "name": "named run button uk",
+      "status": "PASS"
+    },
+    {
+      "name": "live result announcement uk",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped axe uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus ua",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical HTTP ua",
+      "status": "PASS"
+    },
+    {
+      "name": "bad-canonical oracle ua",
+      "status": "PASS"
+    },
+    {
+      "name": "new method ua",
+      "status": "PASS"
+    },
+    {
+      "name": "Unicode UI ua",
+      "status": "PASS"
+    },
+    {
+      "name": "named run button ua",
+      "status": "PASS"
+    },
+    {
+      "name": "live result announcement ua",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard focus ua",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-canonical HTTP ua",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed-canonical oracle ua",
+      "status": "PASS"
+    },
+    {
+      "name": "new method ua",
+      "status": "PASS"
+    },
+    {
+      "name": "Unicode UI ua",
+      "status": "PASS"
+    },
+    {
+      "name": "named run button ua",
+      "status": "PASS"
+    },
+    {
+      "name": "live result announcement ua",
+      "status": "PASS"
+    },
+    {
+      "name": "scoped axe ua",
+      "status": "PASS"
+    }
+  ],
+  "duration_seconds": 10.606,
+  "own_fixtures_cleaned": true
+}

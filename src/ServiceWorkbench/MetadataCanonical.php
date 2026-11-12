@@ -4,7 +4,7 @@ namespace AIVisiory\ServiceWorkbench;
 
 /** Supplied document only: URL-reference syntax, never target reachability or indexability. */
 final class MetadataCanonical {
- public const VERSION='metadata-20261106-canonical';
+ public const VERSION='metadata-20261112-url-syntax';
  public static function checks(string $html):array {
   $previous=libxml_use_internal_errors(true);$doc=new \DOMDocument();
   try{$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);}finally{libxml_clear_errors();libxml_use_internal_errors($previous);}
@@ -18,7 +18,9 @@ final class MetadataCanonical {
   ];
  }
  private static function valid(string $value):bool {
-  if($value===''||preg_match('/[\p{Z}\s]/u',$value)||preg_match('/[\x00-\x20\x7f\\\\#]/',$value)||preg_match('/%(?![a-fA-F0-9]{2})/',$value))return false;
+  // These characters must be percent-encoded, including in relative references.
+  // parse_url() alone accepts them; a parsed path is not proof of valid syntax.
+  if($value===''||preg_match('/[\p{Z}\s]/u',$value)||preg_match('/[\x00-\x20\x7f\\\\#<>"{}|^`]/',$value)||preg_match('/%(?![a-fA-F0-9]{2})/',$value))return false;
   $parts=parse_url($value);if($parts===false||isset($parts['user'])||isset($parts['pass']))return false;
   if(isset($parts['scheme']))return in_array(strtolower($parts['scheme']),['http','https'],true)&&filter_var($value,FILTER_VALIDATE_URL)!==false;
   if(str_starts_with($value,'//'))return filter_var('https:'.$value,FILTER_VALIDATE_URL)!==false;
