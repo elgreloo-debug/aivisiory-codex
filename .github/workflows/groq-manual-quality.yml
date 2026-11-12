@@ -123,6 +123,7 @@ jobs:
       AIVISIORY_DB_USER: root
       AIVISIORY_DB_PASSWORD: disposable-ci-only
       GROQ_WORKER_SERVICE: ${{ inputs.service }}
+      GROQ_WORKER_CONTINUE_QUALITY_FAILURES: ${{ inputs.continue_quality_failures && 'YES' || 'NO' }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
