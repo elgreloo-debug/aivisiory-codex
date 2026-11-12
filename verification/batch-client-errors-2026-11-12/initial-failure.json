@@ -1,0 +1,7 @@
+{
+  "status": "FAIL_TEST_SETUP",
+  "test": "tests/browser_batch_errors_20261112.py",
+  "observed": "Timeout waiting for enabled import-delete-report button",
+  "cause": "Completed fixture was not selected: production JS auto-selects only saved or OPEN imports",
+  "correction": "Seed the saved import sessionStorage entry for the completed-import scenario; product selection rules unchanged"
+}
