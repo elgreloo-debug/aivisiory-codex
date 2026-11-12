@@ -1,0 +1,18 @@
+[
+  {
+    "file": "public/api/batch_imports.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/BatchImportText.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/batch_import_text_20261112.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/batch_import_http_20261112.php",
+    "exit_code": 0
+  }
+]

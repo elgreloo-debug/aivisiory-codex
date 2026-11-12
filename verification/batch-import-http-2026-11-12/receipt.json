@@ -1,0 +1,50 @@
+{
+  "status": "PASS_SCOPED_BATCH_IMPORT_HTTP",
+  "created_utc": "2026-11-12T15:06:02.318409+00:00",
+  "completed": [
+    "Localized safe API errors preserving machine codes",
+    "Per-action request field allowlists",
+    "Session lock released before protected import operations"
+  ],
+  "checks": {
+    "text_locale": 81,
+    "real_local_http_mysql": 164,
+    "dependency_profiles": 2,
+    "php_syntax_files": 4
+  },
+  "reports": [
+    "initial.json",
+    "dependencies.json",
+    "syntax.json",
+    "hygiene.json"
+  ],
+  "limits": [
+    "Existing client JS error dictionary unchanged",
+    "Not complete pilot-cap enforcement or full import/service acceptance",
+    "No browser rerun: no client markup/JS/CSS change"
+  ],
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "69b8963cd93f8a0d1367c62bff1814c06b91e3055a36e96ff6af46fd346aa4c6",
+    "docs/CURRENT_STATUS_RU.md": "746c1d2be093dd9e48cd87f3e69f36e2429b520d3b078d3f8361dde4a76eb9d3",
+    "public/api/batch_imports.php": "bc11a9bb7c3e4d7126f1afb826553f8a68d5835cde66e51d85dcd0b9756c8b8f",
+    "src/ServiceWorkbench/BatchImportText.php": "778994d39487015830c44ae4d0dc59b7838b508918ecddbd9e7738dc70d46890",
+    "tests/batch_import_text_20261112.php": "a1d2ee787e93ce6af335984375b856e9a0a6dcbcf768d7d24ce01403a1ec9cfa",
+    "tests/integration/batch_import_http_20261112.php": "896d5711d5f533afc62adfe161aabe8c09de4b4b1387face79ec4a90f6206474",
+    "verification/batch-import-http-2026-11-12/dependencies-logs/0-batch_import_metadata_v519.log": "f869225725432796fd929304f6294e616ad43c29d627c7e8e45ffafa1b0206fc",
+    "verification/batch-import-http-2026-11-12/dependencies-logs/1-native_batch_v520.log": "ead729311a14dac1793e885727f0d4e41ef95b3c7a251f8e69d0ece04c9a7e75",
+    "verification/batch-import-http-2026-11-12/dependencies-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/batch-import-http-2026-11-12/dependencies.json": "83f0117b052187d7a5f31e28427bd95f34bbf035480def2479a018dbfc27f1a0",
+    "verification/batch-import-http-2026-11-12/hygiene.json": "ac1b0d7ac82c8e0f7c6f86b8e8e6b017ff8158cecdbe8ff5ae77982c5bb4880c",
+    "verification/batch-import-http-2026-11-12/initial-logs/0-batch_import_text_20261112.log": "09b2d58b96749b67b04afa633fca39dfe5670ca89fd13546445cb03c6a448ae5",
+    "verification/batch-import-http-2026-11-12/initial-logs/1-batch_import_http_20261112.log": "bac779ff5dcca448bb43034b2be4286d9a2416b08802401c6714dddfae2e82bc",
+    "verification/batch-import-http-2026-11-12/initial-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/batch-import-http-2026-11-12/initial.json": "63f9ed4e6efc923ee81201a7d22b4ac169d003b1f506bb25f27ca4ea046de443",
+    "verification/batch-import-http-2026-11-12/syntax.json": "6e03c359caef0e8b4523b707d0c936a7365f4fddded3a30b7567a51b65267c32"
+  }
+}

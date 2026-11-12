@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/batch_import_metadata_v519.php",
+      "status": "PASS",
+      "log": "verification/batch-import-http-2026-11-12/dependencies-logs/0-batch_import_metadata_v519.log",
+      "exit_code": 0,
+      "output": "PASS strict import service/period/currency/metadata contract\n",
+      "seconds": 0.167
+    },
+    {
+      "file": "tests/native_batch_v520.php",
+      "status": "PASS",
+      "log": "verification/batch-import-http-2026-11-12/dependencies-logs/1-native_batch_v520.log",
+      "exit_code": 0,
+      "output": "PASS 26 native batch semantic checks\n",
+      "seconds": 0.077
+    }
+  ],
+  "assertions_enabled": true
+}
