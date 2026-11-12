@@ -1,6 +1,14 @@
 # Краткий журнал Codex — 12 ноября 2026
 
-## Последний этап: сообщения и защита API пакетного импорта
+## Последний этап: сообщения API подключены к клиенту импорта
+
+Клиент batch-imports.js передаёт lang во всех GET/POST и показывает безопасное message ответа API при ошибках cancel/resume/session selection/delete_completed. Error-коды сохранены для существующего словаря и CSV row details; локальные ошибки по-прежнему используют прежние переводы. Сообщения выводятся через textContent, не HTML. Успешные операции и расчёты не менялись.
+
+34 проверки actual Chromium/JS EN/RU/UK PASS с intercepted synthetic HTTP responses: показ сообщений, retry controls, все request locales, отсутствие JS exceptions и невыполнение HTML из сообщения. Это проверка клиента, не новый реальный backend-прогон: API уже проверен предыдущим этапом164 HTTP/MySQL assertions. Первый запуск выявил setup-ошибку: completed fixture не был выбран; добавлен saved import в sessionStorage, правила выбора продукта не менялись. Причина сохранена в initial-failure.json. Node syntax и Python compile PASS. [Receipt](../verification/batch-client-errors-2026-11-12/receipt.json).
+
+Без provider API/DB mutations, production off, 0/35 и0/349 без изменения. Pilot limits остаются отдельной незавершённой задачей; общий браузерный набор/PDF/миллионный импорт не повторялись.
+
+## Предыдущий этап: сообщения и защита API пакетного импорта
 
 Завершён адресный пакет `/api/batch-imports`: ошибки теперь содержат безопасное сообщение EN/RU/UK (UA alias) и language при сохранении прежнего error-кода; неизвестные коды имеют понятный fallback. Для каждого GET/POST action действует allowlist верхних полей, лишние поля отклоняются до вызова операций. PHP-сессия освобождается после identity/CSRF до обработки импорта; ACL и транзакции не изменялись. Клиентский JS не менялся: его прежний словарь ошибок остаётся действующим, новые сообщения доступны в API.
 

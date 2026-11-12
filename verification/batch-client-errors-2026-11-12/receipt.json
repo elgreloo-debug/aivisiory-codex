@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SCOPED_BATCH_CLIENT_ERRORS",
+  "created_utc": "2026-11-12T15:10:03.363557+00:00",
+  "checks": 34,
+  "report": "browser/report.json",
+  "initial_failure_preserved": "initial-failure.json",
+  "syntax": [
+    "node --check public/assets/js/batch-imports.js",
+    "python -m py_compile tests/browser_batch_errors_20261112.py"
+  ],
+  "scope": "Actual client JS in Chromium; intercepted synthetic API responses, not backend/provider acceptance",
+  "previous_backend_evidence": "verification/batch-import-http-2026-11-12/receipt.json",
+  "provider_calls": 0,
+  "database_mutations": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "366ffcd7a8bb841417379f3c82d566832c9c50ccb38535eac31b0afdc25b0c57",
+    "docs/CURRENT_STATUS_RU.md": "11e47ce4e21dc71bf874e297826db0cdd2bcaa6f94e1dea564d5857260bb9192",
+    "public/assets/js/batch-imports.js": "be4bf658bed2385026da1ec9549d1387d4030131085d1fbe32069559c3b3afe4",
+    "tests/browser_batch_errors_20261112.py": "c2fcb10c0a440ddc5c21adad758558737e76a500a6535972df8e533d0dd95d76",
+    "verification/batch-client-errors-2026-11-12/browser/report.json": "2d5d7070862330bcd62d1d54568c5d1ca76ee1411067cd4b656719734ddc07bd",
+    "verification/batch-client-errors-2026-11-12/hygiene.json": "c622d9cee7168913f183cf44ebc614d14d9d9da5349a86d49deb4ed14e5e25f4",
+    "verification/batch-client-errors-2026-11-12/initial-failure.json": "c1208343ab5241fb4d3b3c86dfe495c0afc615978910c8f4e46ed48b06ab96cc"
+  }
+}

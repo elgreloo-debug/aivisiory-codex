@@ -31,3 +31,5 @@
 Последний адресный этап: исправлены вытеснение допустимых рекомендаций некорректными slug и пустая секция похожих статей.18 DOM /37 MySQL assertions и4 зависимых профиля PASS, всего6/6 профилей; [receipt](../verification/blog-related-contract-2026-11-12/receipt.json). Без API, публикации и включения production.
 
 Адресный пакет API пакетного импорта: локализованные сообщения EN/RU/UA, строгие верхние поля запросов и освобождение PHP-сессии до обработки.81 text/locale и164 HTTP/MySQL assertions,2 зависимых профиля и4 syntax checks PASS. Проверка ожидания MySQL подтвердила доступность session file. [Receipt](../verification/batch-import-http-2026-11-12/receipt.json). JS, production, тарифы и общий статус0/35 /0/349 не менялись.
+
+Клиент пакетного импорта теперь передаёт язык во всех запросах и использует локализованное message API в обработчиках ошибок.34 адресные Chromium/JS проверки PASS на synthetic intercepted responses; реальный backend подтверждён предыдущим этапом, не повторялся. HTML в сообщениях отображается текстом. [Receipt](../verification/batch-client-errors-2026-11-12/receipt.json). Pilot limits и полная приёмка остаются открытыми.
