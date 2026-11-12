@@ -28,11 +28,6 @@
 @media(max-width:640px){.related-articles{margin:44px auto 20px}.related-articles-grid{grid-template-columns:minmax(0,1fr);gap:16px}.related-article-content{padding:16px}.article-shell{padding:20px 14px}.article-table-scroll{max-width:100%;overflow-x:auto}.article-shell h1{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.related-article-image img{transition:none}}
 
-/* Blog filter controls keep the existing palette and remain usable by keyboard/touch. */
-#blog-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-block:1rem 1.5rem}
-#blog-filters label{font-weight:600}
-#blog-filters input{flex:1 1 14rem;min-width:0}
-#blog-filters input,#blog-filters select,#blog-filters button{font:inherit;min-height:44px;max-width:100%;padding:.625rem .75rem;border:1px solid #697b85;border-radius:.5rem}
+/* Keep Show More usable by touch and keyboard. */
 #blog-more{min-height:44px;padding:.625rem .875rem}
-#blog-filters :focus-visible,#blog-more:focus-visible{outline:3px solid #0076a8;outline-offset:3px}
-@media(max-width:640px){#blog-filters{display:grid;grid-template-columns:minmax(0,1fr)}#blog-filters input,#blog-filters select,#blog-filters button{width:100%}}
+#blog-more:focus-visible{outline:3px solid #0076a8;outline-offset:3px}
