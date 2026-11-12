@@ -56,6 +56,7 @@ final class BlogRepository {
   $sql="SELECT id,translation_group,slug,title,meta_description,hero_image_path,hero_alt,published_at
     FROM blog_posts WHERE locale=:locale AND editorial_status='approved'
     AND published_at IS NOT NULL AND published_at<=UTC_TIMESTAMP()
+    AND REGEXP_LIKE(slug,'^[a-z0-9][a-z0-9-]{0,179}$','c')
     AND id<>:id AND translation_group<>:grp
     ORDER BY published_at DESC,id DESC LIMIT 120";
   $stmt=$this->db->prepare($sql);

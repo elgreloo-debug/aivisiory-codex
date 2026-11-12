@@ -1,0 +1,18 @@
+[
+  {
+    "file": "src/BlogRepository.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/BlogRenderer.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/blog_related_contract_20261112.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/blog_related_contract_20261112.php",
+    "exit_code": 0
+  }
+]
