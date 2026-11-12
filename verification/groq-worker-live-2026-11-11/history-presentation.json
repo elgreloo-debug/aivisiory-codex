@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/groq_execution_presentation_20261112.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/history-presentation-logs/0-groq_execution_presentation_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":39,\"scope\":\"Live versus injected provenance,unknown versus recorded settlement,empty-result model disclosure;EN\\/RU\\/UK\\/UA;unrelated limitations preserved\"}\n",
+      "seconds": 0.048
+    },
+    {
+      "file": "tests/report_comparison_v514.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/history-presentation-logs/1-report_comparison_v514.log",
+      "exit_code": 0,
+      "output": "PASS currency/project/period/provenance comparison boundaries\n",
+      "seconds": 0.025
+    },
+    {
+      "file": "tests/saved_metric_comparison_20261110.php",
+      "status": "PASS",
+      "log": "verification/groq-worker-live-2026-11-11/history-presentation-logs/2-saved_metric_comparison_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":222,\"scope\":\"Three real producers; exact scalar filters, paging, identity, missing\\/null, invalid requests, locale dictionaries and selected-page PDF rendering\"}\n",
+      "seconds": 0.716
+    }
+  ],
+  "assertions_enabled": true
+}

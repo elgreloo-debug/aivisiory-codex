@@ -1,0 +1,101 @@
+{
+  "new_provider_calls": 24,
+  "usage": {
+    "prompt_tokens": 10179,
+    "completion_tokens": 3539,
+    "total_tokens": 13718
+  },
+  "provider_reference_estimate_micro_usd": 3670,
+  "invoice_verified": false,
+  "unique_provider_id_hashes": 24,
+  "initial_setup_failure_no_calls": 43039922502,
+  "runs": [
+    {
+      "run": 43040310141,
+      "source_status": "PASS",
+      "new_calls": 9,
+      "reused_count": 0,
+      "passed_cases": [
+        "content",
+        "keyword_recommendations",
+        "content_gaps",
+        "search_intent",
+        "ai_page_analysis",
+        "geo_readiness",
+        "ai_mentions",
+        "ctr_opportunities",
+        "action_plan"
+      ],
+      "failed_cases": []
+    },
+    {
+      "run": 43171980553,
+      "source_status": "FAIL",
+      "new_calls": 3,
+      "reused_count": 0,
+      "passed_cases": [
+        "content",
+        "keyword_recommendations"
+      ],
+      "failed_cases": [
+        {
+          "service": "content_gaps",
+          "reason": "QUALITY_CONTENT_TARGET_REQUIRED"
+        }
+      ]
+    },
+    {
+      "run": 43172932517,
+      "source_status": "FAIL",
+      "new_calls": 2,
+      "reused_count": 2,
+      "passed_cases": [
+        "content_gaps"
+      ],
+      "failed_cases": [
+        {
+          "service": "search_intent",
+          "reason": "QUALITY_INTENT_VERIFICATION_REQUIRED"
+        }
+      ]
+    },
+    {
+      "run": 43173594802,
+      "source_status": "FAIL",
+      "new_calls": 7,
+      "reused_count": 2,
+      "passed_cases": [
+        "search_intent",
+        "ai_page_analysis",
+        "geo_readiness",
+        "ai_mentions"
+      ],
+      "failed_cases": [
+        {
+          "service": "content_gaps",
+          "reason": "QUALITY_CONTENT_TARGET_REQUIRED"
+        },
+        {
+          "service": "ctr_opportunities",
+          "reason": "QUALITY_CTR_VERIFICATION_REQUIRED"
+        },
+        {
+          "service": "action_plan",
+          "reason": "POSITIVE_FINDING_NOT_RETURNED"
+        }
+      ]
+    },
+    {
+      "run": 43174339581,
+      "source_status": "PASS",
+      "new_calls": 3,
+      "reused_count": 6,
+      "passed_cases": [
+        "content_gaps",
+        "ctr_opportunities",
+        "action_plan"
+      ],
+      "failed_cases": []
+    }
+  ]
+}

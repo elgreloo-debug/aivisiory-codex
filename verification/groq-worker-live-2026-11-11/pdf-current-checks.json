@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "scope": "Current applicable nine EN PDFs:hash/text/provenance checks;not visual/PDF-UA acceptance",
+  "checks": [
+    {
+      "service": "content",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    },
+    {
+      "service": "keyword_recommendations",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    },
+    {
+      "service": "content_gaps",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    },
+    {
+      "service": "search_intent",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    },
+    {
+      "service": "ai_page_analysis",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    },
+    {
+      "service": "geo_readiness",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    },
+    {
+      "service": "ai_mentions",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    },
+    {
+      "service": "ctr_opportunities",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    },
+    {
+      "service": "action_plan",
+      "sha256_matches": true,
+      "model_disclosed": true,
+      "actual_api_disclosed": true,
+      "test_money_disclosed": true,
+      "incorrect_no_model_disclaimer_absent": true
+    }
+  ]
+}

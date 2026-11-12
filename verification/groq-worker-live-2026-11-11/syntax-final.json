@@ -1,0 +1,38 @@
+[
+  {
+    "file": "src/AI/GroqTaskPrompts.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/AI/GroqTransport.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/AI/GroqJobService.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/Store.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/GroqExecutionPresentation.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/SupplementalEvidence.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/View.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/Pdf.php",
+    "exit_code": 0
+  },
+  {
+    "file": "scripts/groq_actions_worker_acceptance.php",
+    "exit_code": 0
+  }
+]

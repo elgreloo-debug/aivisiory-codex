@@ -47,6 +47,28 @@
           "request_sha256": "f93517ce3e88c050dbcd30f4300149338b7055b043e2d56bd61abb22e6fe5232"
         }
       ]
+    },
+    {
+      "source_report": "verification/groq-worker-live-2026-11-11/actions-43174339581/report.json",
+      "source_report_sha256": "4e26227cb1f2b0dc3be0fd99c8673b8d8253df6fedc7985f07da71c66b61933d",
+      "source_run": 43174339581,
+      "entries": [
+        {
+          "service": "content_gaps",
+          "language": "en",
+          "request_sha256": "d070b49f74c0337937d302a883f1835c245732dd2bd68b6ce6ef60ee0de62f3c"
+        },
+        {
+          "service": "ctr_opportunities",
+          "language": "en",
+          "request_sha256": "c16d2f10235da1cf98b6b9b49d61846a670f3cd6c1d65059bba53498c5991cea"
+        },
+        {
+          "service": "action_plan",
+          "language": "en",
+          "request_sha256": "0b8f6aa3469497284a06e8a833de92cdd92a3c58761770615de7f5856db5844f"
+        }
+      ]
     }
   ]
 }
