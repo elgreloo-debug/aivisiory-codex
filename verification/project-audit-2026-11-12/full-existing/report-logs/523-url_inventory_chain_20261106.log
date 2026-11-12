@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: page method unchanged in /var/www/html/.local/isolated-regression-w1jsy12d/tests/url_inventory_chain_20261106.php:7
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-w1jsy12d/tests/url_inventory_chain_20261106.php(10): ui()
+#1 {main}
+  thrown in /var/www/html/.local/isolated-regression-w1jsy12d/tests/url_inventory_chain_20261106.php on line 7

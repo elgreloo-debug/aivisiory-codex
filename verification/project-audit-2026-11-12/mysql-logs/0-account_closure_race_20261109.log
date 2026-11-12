@@ -1,0 +1,1 @@
+PASS 8 account-closure/protected-writer race checks; shared data preserved

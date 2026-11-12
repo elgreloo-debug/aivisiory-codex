@@ -1,0 +1,63 @@
+PASS route registry loaded
+PASS RU home
+PASS UA features
+PASS EN blog query
+PASS login available to guests
+PASS unsupported locale rejected
+PASS unknown route rejected
+PASS base path isolation
+PASS encoded slash rejected
+PASS double slash rejected
+PASS admin routes present
+PASS admin blocked for ordinary user admin
+PASS admin allowed for operator admin
+PASS admin blocked for ordinary user admin_users
+PASS admin allowed for operator admin_users
+PASS admin blocked for ordinary user admin_projects
+PASS admin allowed for operator admin_projects
+PASS admin blocked for ordinary user admin_services
+PASS admin allowed for operator admin_services
+PASS admin blocked for ordinary user admin_readiness
+PASS admin allowed for operator admin_readiness
+PASS admin blocked for ordinary user admin_providers
+PASS admin allowed for operator admin_providers
+PASS admin blocked for ordinary user admin_costs
+PASS admin allowed for operator admin_costs
+PASS admin blocked for ordinary user admin_billing
+PASS admin allowed for operator admin_billing
+PASS admin blocked for ordinary user admin_paypal
+PASS admin allowed for operator admin_paypal
+PASS admin blocked for ordinary user admin_jobs
+PASS admin allowed for operator admin_jobs
+PASS admin blocked for ordinary user admin_security
+PASS admin allowed for operator admin_security
+PASS admin blocked for ordinary user admin_support
+PASS admin allowed for operator admin_support
+PASS admin blocked for ordinary user admin_audit
+PASS admin allowed for operator admin_audit
+PASS admin blocked for ordinary user admin_reports
+PASS admin allowed for operator admin_reports
+PASS admin blocked for ordinary user admin_refunds
+PASS admin allowed for operator admin_refunds
+PASS client routes present
+PASS client blocked for guest dashboard
+PASS client blocked for guest impact
+PASS client blocked for guest projects
+PASS client blocked for guest project
+PASS client blocked for guest pages
+PASS client blocked for guest page_report
+PASS client blocked for guest recommendations
+PASS client blocked for guest keywords
+PASS client blocked for guest competitors
+PASS client blocked for guest google
+PASS client blocked for guest monitoring
+PASS client blocked for guest reports
+PASS client blocked for guest history
+PASS client blocked for guest wallet
+PASS client blocked for guest transactions
+PASS client blocked for guest settings
+PASS client blocked for guest support
+PASS client blocked for guest notifications
+PASS client blocked for guest api_tables
+PASS client blocked for guest batch_imports
+PASS client blocked for guest batch_imports_api

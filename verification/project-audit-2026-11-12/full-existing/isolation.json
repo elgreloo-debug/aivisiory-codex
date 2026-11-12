@@ -1,0 +1,6 @@
+{
+  "copied_source_hashes": 1652,
+  "exit_code": 1,
+  "execution_mode": "existing_container_empty_environment",
+  "scope": "Separate source copy;existing-container mode empties environment,other mode removes DB credentials;historical source proofs are never writable by tests"
+}

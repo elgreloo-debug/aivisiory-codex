@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: no silently discarded input in /var/www/html/.local/isolated-regression-w1jsy12d/tests/site_graph_chain_20261105.php:12
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-w1jsy12d/tests/site_graph_chain_20261105.php(23): sc()
+#1 {main}
+  thrown in /var/www/html/.local/isolated-regression-w1jsy12d/tests/site_graph_chain_20261105.php on line 12

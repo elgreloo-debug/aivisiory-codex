@@ -1,0 +1,20 @@
+PHP Fatal error:  Uncaught AssertionError: {
+    "status": "FAIL",
+    "checks": 526,
+    "routes": 99,
+    "services": 35,
+    "migrations": 50,
+    "errors": [
+        "SQL migration inventory differs from reviewed 001–032,039–054"
+    ],
+    "warnings": [],
+    "limitations": [
+        "No Apache rewrite execution",
+        "No MySQL transaction tests",
+        "No browser/OAuth/PayPal/provider E2E"
+    ]
+} in /var/www/html/.local/isolated-regression-w1jsy12d/tests/offline_audit_v127.php:7
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-w1jsy12d/tests/offline_audit_v127.php(7): assert()
+#1 {main}
+  thrown in /var/www/html/.local/isolated-regression-w1jsy12d/tests/offline_audit_v127.php on line 7

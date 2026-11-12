@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: NEW_PROOF_REQUIRED in /var/www/html/.local/isolated-regression-w1jsy12d/tests/groq_execution_pdf_20261112.php:5
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/.local/isolated-regression-w1jsy12d/tests/groq_execution_pdf_20261112.php on line 5

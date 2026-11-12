@@ -1,0 +1,57 @@
+[
+  {
+    "file": "scripts/audit_offline_v127.php",
+    "exit": 0,
+    "output": "No syntax errors detected in scripts/audit_offline_v127.php\n"
+  },
+  {
+    "file": "src/AI/GroqJobView.php",
+    "exit": 0,
+    "output": "No syntax errors detected in src/AI/GroqJobView.php\n"
+  },
+  {
+    "file": "src/ServiceWorkbench/ServiceInputProtocol.php",
+    "exit": 0,
+    "output": "No syntax errors detected in src/ServiceWorkbench/ServiceInputProtocol.php\n"
+  },
+  {
+    "file": "tests/feature_service_contracts.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/feature_service_contracts.php\n"
+  },
+  {
+    "file": "tests/groq_execution_pdf_20261112.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/groq_execution_pdf_20261112.php\n"
+  },
+  {
+    "file": "tests/groq_job_view_20261111.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/groq_job_view_20261111.php\n"
+  },
+  {
+    "file": "tests/modified_date_factor_20261110.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/modified_date_factor_20261110.php\n"
+  },
+  {
+    "file": "tests/offline_adversarial_v225.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/offline_adversarial_v225.php\n"
+  },
+  {
+    "file": "tests/offline_audit_v126.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/offline_audit_v126.php\n"
+  },
+  {
+    "file": "tests/p0_services_20261106.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/p0_services_20261106.php\n"
+  },
+  {
+    "file": "tests/url_inventory_chain_20261106.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/url_inventory_chain_20261106.php\n"
+  }
+]

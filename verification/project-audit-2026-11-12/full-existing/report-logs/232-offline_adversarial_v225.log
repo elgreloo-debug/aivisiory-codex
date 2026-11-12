@@ -1,0 +1,24 @@
+PASS reservation new operation
+PASS reservation transaction committed
+PASS wallet and idempotency reads locked
+PASS single reserve ledger event
+PASS same-key replay recognized
+PASS replay makes no financial writes
+PASS changed quote rejected on same key
+PASS conflicting replay rolls back
+PASS injected write failure propagates
+PASS write failure rolls back transaction
+PASS missing wallet fails closed
+PASS missing wallet rollback
+PASS running operation cannot cancel
+PASS running cancellation rolls back
+PHP Fatal error:  Uncaught Error: PDO object is not initialized, constructor was not called in /var/www/html/.local/isolated-regression-w1jsy12d/src/Finance/WalletReservationRepository.php:16
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-w1jsy12d/src/Finance/WalletReservationRepository.php(16): PDO->getAttribute()
+#1 /var/www/html/.local/isolated-regression-w1jsy12d/src/Finance/WalletReservationRepository.php(94): AIVisiory\Finance\WalletReservationRepository::groqBound()
+#2 /var/www/html/.local/isolated-regression-w1jsy12d/src/Finance/WalletReservationRepository.php(12): AIVisiory\Finance\WalletReservationRepository::AIVisiory\Finance\{closure}()
+#3 /var/www/html/.local/isolated-regression-w1jsy12d/src/Finance/WalletReservationRepository.php(89): AIVisiory\Finance\WalletReservationRepository::transaction()
+#4 /var/www/html/.local/isolated-regression-w1jsy12d/src/Finance/WalletReservationRepository.php(85): AIVisiory\Finance\WalletReservationRepository::settleInternal()
+#5 /var/www/html/.local/isolated-regression-w1jsy12d/tests/offline_adversarial_v225.php(59): AIVisiory\Finance\WalletReservationRepository::settle()
+#6 {main}
+  thrown in /var/www/html/.local/isolated-regression-w1jsy12d/src/Finance/WalletReservationRepository.php on line 16

@@ -1,0 +1,9 @@
+PASS INNER JOIN project_memberships pm
+PASS pm.revoked_at IS NULL
+PASS tm.revoked_at IS NULL
+PASS pm.project_id=pu.project_id
+PASS pm.user_id=:member_project
+PASS 'member_project'=>
+PASS pu.project_id=:project_check
+PASS pu.tenant_id=:tenant_check
+PASS source-level membership gate (requires real MySQL E2E)

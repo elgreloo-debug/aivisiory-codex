@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: unrelated versions unchanged in /var/www/html/.local/isolated-regression-w1jsy12d/tests/p0_services_20261106.php:5
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-w1jsy12d/tests/p0_services_20261106.php(22): p0()
+#1 {main}
+  thrown in /var/www/html/.local/isolated-regression-w1jsy12d/tests/p0_services_20261106.php on line 5
