@@ -1,21 +1,52 @@
 {
-  "version": 1,
+  "version": 2,
   "scope": "Only previously passed bounded EN positives;reuse requires exact request and independent oracle/validator hashes",
-  "source_report": "verification/groq-worker-live-2026-11-11/actions-43171980553/report.json",
-  "source_report_sha256": "abb3dce471b7d4e90414c880ed0f366f7d6e9921c3195d2d7a5f4363b79b5f7f",
-  "source_run": 43171980553,
   "oracle_sha256": "ba9ffd3c453d86dfa25c9cc1f282014b5d52e7972061e51d25e1e3ec5aab62a7",
   "validator_sha256": "6f4d0cf64fe94a96c90fd95a60c84c1206b938d6e6963b1f282a5ec9f2fa5b51",
-  "entries": [
+  "sources": [
     {
-      "service": "content",
-      "language": "en",
-      "request_sha256": "1f5359a3869a5a23fd4f1c21d94676f84435fef096706d31a6a8a87d36882dd4"
+      "source_report": "verification/groq-worker-live-2026-11-11/actions-43171980553/report.json",
+      "source_report_sha256": "abb3dce471b7d4e90414c880ed0f366f7d6e9921c3195d2d7a5f4363b79b5f7f",
+      "source_run": 43171980553,
+      "entries": [
+        {
+          "service": "content",
+          "language": "en",
+          "request_sha256": "1f5359a3869a5a23fd4f1c21d94676f84435fef096706d31a6a8a87d36882dd4"
+        },
+        {
+          "service": "keyword_recommendations",
+          "language": "en",
+          "request_sha256": "529f0dd68234c46ef905ba14dee8f809ae549361a3fb132c1ac642b4c00904c0"
+        }
+      ]
     },
     {
-      "service": "keyword_recommendations",
-      "language": "en",
-      "request_sha256": "529f0dd68234c46ef905ba14dee8f809ae549361a3fb132c1ac642b4c00904c0"
+      "source_report": "verification/groq-worker-live-2026-11-11/actions-43173594802/report.json",
+      "source_report_sha256": "0152965bbb8d473f07385db6b9abc9c197de20fb4d3a1e46fc1e2a5e25b2fae0",
+      "source_run": 43173594802,
+      "entries": [
+        {
+          "service": "search_intent",
+          "language": "en",
+          "request_sha256": "93ed035bea047143ddc5a528825d69e5f5b6dc66d1214406fd866de0de8099c1"
+        },
+        {
+          "service": "ai_page_analysis",
+          "language": "en",
+          "request_sha256": "579ea99759c6006b3dfe74c582e63ae7222e508d5ad96e781fd1494adde4a1b6"
+        },
+        {
+          "service": "geo_readiness",
+          "language": "en",
+          "request_sha256": "ba6b135bc587ac157095b25ab66d5a0457b1e4be285ca0f1695d90278e788c65"
+        },
+        {
+          "service": "ai_mentions",
+          "language": "en",
+          "request_sha256": "f93517ce3e88c050dbcd30f4300149338b7055b043e2d56bd61abb22e6fe5232"
+        }
+      ]
     }
   ]
 }
