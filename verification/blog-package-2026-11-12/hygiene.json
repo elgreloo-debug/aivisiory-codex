@@ -1,0 +1,10 @@
+{
+  "secret_pattern_files": [],
+  "broken_doc_links": [],
+  "private_env_ignored": true,
+  "database_snapshot_unchanged": true,
+  "seven_tasks": 7,
+  "requirements": 35,
+  "unique_workstreams": 24,
+  "scope": "Changed/new text only; not comprehensive security certification"
+}

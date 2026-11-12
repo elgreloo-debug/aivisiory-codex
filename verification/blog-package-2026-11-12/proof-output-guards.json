@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "script": "tests/browser_blog_package_20261112.py",
+      "overwrite_refused": true
+    },
+    {
+      "script": "tests/browser_blog_edges_20261112.py",
+      "overwrite_refused": true
+    },
+    {
+      "script": "tests/blog_links_http_20261112.py",
+      "overwrite_refused": true
+    },
+    {
+      "script": "tests/projects_tables_http_20261112.py",
+      "overwrite_refused": true
+    }
+  ],
+  "existing_artifacts_unchanged": true
+}

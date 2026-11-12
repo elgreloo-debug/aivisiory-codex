@@ -28,8 +28,9 @@ try{
  $page=filter_var($_GET['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>1000]]);
  $size=filter_var($_GET['size']??20,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>100]]);
  $sort=$_GET['sort']??'newest';
- if($page===false||$size===false||!is_string($sort))throw new InvalidArgumentException('INVALID_PAGING');
- $result=SqlPager::fetch(Db::connect(),$matches[1],$identity['tenant_id'],$identity['user_id'],$page,$size,$sort);
+ $search=$_GET['q']??'';
+ if($page===false||$size===false||!is_string($sort)||!is_string($search))throw new InvalidArgumentException('INVALID_PAGING');
+ $result=SqlPager::fetch(Db::connect(),$matches[1],$identity['tenant_id'],$identity['user_id'],$page,$size,$sort,$search);
  echo json_encode(['ok'=>true]+$result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
 }catch(DomainException $e){
  http_response_code(404);echo json_encode(['error'=>'DATASET_NOT_FOUND']);

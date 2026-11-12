@@ -1,0 +1,228 @@
+{
+  "status": "PASS",
+  "checks": 54,
+  "rows": [
+    {
+      "path": "/en/about",
+      "status": 200
+    },
+    {
+      "path": "/en/features",
+      "status": 200
+    },
+    {
+      "path": "/en/features/competitor-analysis",
+      "status": 200
+    },
+    {
+      "path": "/en/features/content-analysis",
+      "status": 200
+    },
+    {
+      "path": "/en/features/google-analytics",
+      "status": 200
+    },
+    {
+      "path": "/en/features/google-search-console",
+      "status": 200
+    },
+    {
+      "path": "/en/features/internal-linking",
+      "status": 200
+    },
+    {
+      "path": "/en/features/keyword-rank-tracking",
+      "status": 200
+    },
+    {
+      "path": "/en/features/keyword-research",
+      "status": 200
+    },
+    {
+      "path": "/en/features/meta-tags",
+      "status": 200
+    },
+    {
+      "path": "/en/features/pagespeed",
+      "status": 200
+    },
+    {
+      "path": "/en/features/seo-monitoring",
+      "status": 200
+    },
+    {
+      "path": "/en/features/seo-page-analysis",
+      "status": 200
+    },
+    {
+      "path": "/en/features/seo-reports",
+      "status": 200
+    },
+    {
+      "path": "/en/features/technical-seo",
+      "status": 200
+    },
+    {
+      "path": "/ru/about",
+      "status": 200
+    },
+    {
+      "path": "/ru/features",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/competitor-analysis",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/content-analysis",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/google-analytics",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/google-search-console",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/internal-linking",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/keyword-rank-tracking",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/keyword-research",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/meta-tags",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/pagespeed",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/seo-monitoring",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/seo-page-analysis",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/seo-reports",
+      "status": 200
+    },
+    {
+      "path": "/ru/features/technical-seo",
+      "status": 200
+    },
+    {
+      "path": "/ua/about",
+      "status": 200
+    },
+    {
+      "path": "/ua/features",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/competitor-analysis",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/content-analysis",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/google-analytics",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/google-search-console",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/internal-linking",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/keyword-rank-tracking",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/keyword-research",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/meta-tags",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/pagespeed",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/seo-monitoring",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/seo-page-analysis",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/seo-reports",
+      "status": 200
+    },
+    {
+      "path": "/ua/features/technical-seo",
+      "status": 200
+    },
+    {
+      "path": "/blog?sort=DROP",
+      "status": 400,
+      "localized": true
+    },
+    {
+      "path": "/blog/not-a-published-article",
+      "status": 404,
+      "localized": true
+    },
+    {
+      "path": "/blog",
+      "status": 200
+    },
+    {
+      "path": "/ru/blog?sort=DROP",
+      "status": 400,
+      "localized": true
+    },
+    {
+      "path": "/ru/blog/not-a-published-article",
+      "status": 404,
+      "localized": true
+    },
+    {
+      "path": "/ru/blog",
+      "status": 200
+    },
+    {
+      "path": "/ua/blog?sort=DROP",
+      "status": 400,
+      "localized": true
+    },
+    {
+      "path": "/ua/blog/not-a-published-article",
+      "status": 404,
+      "localized": true
+    },
+    {
+      "path": "/ua/blog",
+      "status": 200
+    }
+  ]
+}

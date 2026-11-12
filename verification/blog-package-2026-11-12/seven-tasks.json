@@ -1,0 +1,83 @@
+{
+  "scope": "Blog pages/forms plus projects SQL dataset and server-tables module; not all application screens",
+  "tasks": [
+    {
+      "id": "prompt",
+      "task": "Проверка нового промпта",
+      "status": "COMPLETE_SCOPED_REVIEW_AND_FIXES",
+      "done": "35 разделов сопоставлены с кодом/доказательствами,24 уникальных направления вместо повторных задач",
+      "evidence": [
+        "config/master_requirement_review_20261112.json",
+        "requirements-check.json"
+      ]
+    },
+    {
+      "id": "inventory",
+      "task": "Инвентаризация12 тем",
+      "status": "COMPLETE_SCOPED_REVIEW_AND_FIXES",
+      "done": "18 черновиков/6групп/3локали,12тем сопоставлены,дубликаты/пропуски отражены",
+      "evidence": [
+        "content-inventory.json",
+        "database-inventory.json"
+      ]
+    },
+    {
+      "id": "links",
+      "task": "CTA и внутренние ссылки",
+      "status": "COMPLETE_SCOPED_REVIEW_AND_FIXES",
+      "done": "45 уникальных href дают200,якоря существуют;исправлены английские blog URL/canonical",
+      "evidence": [
+        "links-http.json",
+        "link-candidates.json"
+      ]
+    },
+    {
+      "id": "locales",
+      "task": "Комплектность переводов",
+      "status": "COMPLETE_SCOPED_REVIEW_AND_FIXES",
+      "done": "Выбранный блог:одинаковые17ключей EN/RU/UK/UA,безпустых значений,400/404/error/loading/empty локализованы",
+      "evidence": [
+        "unicode-final.json",
+        "links-http.json"
+      ]
+    },
+    {
+      "id": "sorting",
+      "task": "Сортировка выбранных таблиц",
+      "status": "COMPLETE_SCOPED_REVIEW_AND_FIXES",
+      "done": "Projects:id/hostname/created_at;blog:title/published_at.Серверныйallowlist,стабильныеключи,поиск/пагинация/size сохраняются",
+      "evidence": [
+        "unicode-final.json",
+        "browser/report.json",
+        "projects-auth-http.json"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "task": "Адресная доступность",
+      "status": "COMPLETE_SCOPED_REVIEW_AND_FIXES",
+      "done": "Blog filters иShow More:labels,Tab/ShiftTab/Enter,focus/live alerts,44px,mobile,scoped axe",
+      "evidence": [
+        "browser-keyboard-final/report.json"
+      ]
+    },
+    {
+      "id": "show-more",
+      "task": "Show More блога",
+      "status": "COMPLETE_SCOPED_REVIEW_AND_FIXES",
+      "done": "SSR first portion,дубли,last page,retry,error/offline,timeout,filter races,keyset cursor,проверкапараметров",
+      "evidence": [
+        "browser/report.json",
+        "edges-final/browser-edges.json",
+        "unicode-final.json"
+      ]
+    }
+  ],
+  "not_claimed": [
+    "Full website localization/sorting",
+    "Full service/factor acceptance",
+    "Manual screen-reader or PDF-UA certification",
+    "Editorial approval/publication of articles",
+    "Production readiness"
+  ]
+}

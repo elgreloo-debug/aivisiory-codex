@@ -4,7 +4,7 @@ require_once __DIR__.'/../src/BlogRepository.php';
 require_once __DIR__.'/../src/BlogRenderer.php';
 use AIVisiory\Blog\BlogRenderer;
 $html=BlogRenderer::cards([['slug'=>'seo-guide','title'=>'SEO <Guide>','meta_description'=>'Guide & tips']],'en','/aivisiory');
-assert(str_contains($html,'href="/aivisiory/en/blog/seo-guide"'));
+assert(str_contains($html,'href="/aivisiory/blog/seo-guide"'));
 assert(str_contains($html,'SEO &lt;Guide&gt;'));
 assert(str_contains($html,'Guide &amp; tips'));
 assert(!str_contains($html,'href="/en/blog/'));

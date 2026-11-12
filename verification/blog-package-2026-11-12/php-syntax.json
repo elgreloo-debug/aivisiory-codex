@@ -1,0 +1,67 @@
+[
+  {
+    "file": "public/api/tables.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in public/api/tables.php\n"
+  },
+  {
+    "file": "public/blog_more.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in public/blog_more.php\n"
+  },
+  {
+    "file": "public/router.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in public/router.php\n"
+  },
+  {
+    "file": "scripts/blog_inventory_20261112.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in scripts/blog_inventory_20261112.php\n"
+  },
+  {
+    "file": "src/BlogRenderer.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in src/BlogRenderer.php\n"
+  },
+  {
+    "file": "src/BlogRepository.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in src/BlogRepository.php\n"
+  },
+  {
+    "file": "src/BlogText.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in src/BlogText.php\n"
+  },
+  {
+    "file": "src/Pagination/SqlPager.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in src/Pagination/SqlPager.php\n"
+  },
+  {
+    "file": "tests/blog_integration_v50.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in tests/blog_integration_v50.php\n"
+  },
+  {
+    "file": "tests/blog_package_20261112.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in tests/blog_package_20261112.php\n"
+  },
+  {
+    "file": "tests/integration/blog_package_20261112.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in tests/integration/blog_package_20261112.php\n"
+  },
+  {
+    "file": "tests/related_articles_v54.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in tests/related_articles_v54.php\n"
+  },
+  {
+    "file": "tests/support/BlogPackageFixture_20261112.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in tests/support/BlogPackageFixture_20261112.php\n"
+  }
+]

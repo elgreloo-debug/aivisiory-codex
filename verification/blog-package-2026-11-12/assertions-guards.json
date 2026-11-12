@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "file": "scripts/audit_blog_package_20261112.py",
+      "optimized_python_rejected": true
+    },
+    {
+      "file": "tests/browser_blog_package_20261112.py",
+      "optimized_python_rejected": true
+    },
+    {
+      "file": "tests/browser_blog_edges_20261112.py",
+      "optimized_python_rejected": true
+    },
+    {
+      "file": "tests/blog_links_http_20261112.py",
+      "optimized_python_rejected": true
+    },
+    {
+      "file": "tests/projects_tables_http_20261112.py",
+      "optimized_python_rejected": true
+    }
+  ],
+  "scope": "No DB/browser activity; refuse checks with Python assertions disabled"
+}

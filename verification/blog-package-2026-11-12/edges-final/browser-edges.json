@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checks": [
+    "double click creates one request",
+    "server duplicates are not appended",
+    "malformed cursor progression leaves DOM and page unchanged",
+    "both filter requests captured",
+    "late old response ignored even when transport ignores abort",
+    "last page hides button and moves focus",
+    "configured15s timeout aborts using accelerated fixture",
+    "timeout retains previous rows and announces localized error",
+    "offline rejection releases busy state",
+    "empty final response moves focus to announcement"
+  ],
+  "count": 10,
+  "scope": "Real JS/Chromium with adversarial fake transports; timeout accelerated from configured15s to100ms, not a live outage"
+}

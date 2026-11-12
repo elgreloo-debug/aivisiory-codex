@@ -1,0 +1,513 @@
+{
+  "date": "2026-11-12",
+  "scope": "New prompt mapped to current code and current/prior evidence, not a repeated full audit or production certification",
+  "sections": [
+    {
+      "section": 1,
+      "title": "ГЛАВНАЯ ЦЕЛЬ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "core-acceptance",
+        "launch"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 2,
+      "title": "НЕИЗМЕНЯЕМЫЕ ПРАВИЛА",
+      "status": "IMPLEMENTED",
+      "task_ids": [
+        "existing-project",
+        "security"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 3,
+      "title": "ИСХОДНАЯ ВЕРСИЯ ПРОЕКТА",
+      "status": "IMPLEMENTED",
+      "task_ids": [
+        "existing-project",
+        "efficiency"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 4,
+      "title": "ТЕХНОЛОГИЧЕСКИЙ СТЕК",
+      "status": "IMPLEMENTED",
+      "task_ids": [
+        "existing-project"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 5,
+      "title": "ДИЗАЙН V8.13",
+      "status": "PARTIAL",
+      "task_ids": [
+        "design-v813"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 6,
+      "title": "НОВОЕ ОБЯЗАТЕЛЬНОЕ ТРЕБОВАНИЕ — БУДУЩИЙ РЕДИЗАЙН",
+      "status": "PARTIAL",
+      "task_ids": [
+        "architecture"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 7,
+      "title": "ЛОКАЛИЗАЦИЯ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "localization"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 8,
+      "title": "ПУБЛИЧНЫЙ САЙТ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "public-pages",
+        "blog-storage"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 9,
+      "title": "SEO-СЕРВИСЫ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "core-acceptance"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 10,
+      "title": "АНАЛИЗ СТРАНИЦ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "page-workspace"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 11,
+      "title": "ИНТЕГРАЦИИ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "integrations"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 12,
+      "title": "ФИНАНСОВАЯ МОДЕЛЬ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "finance"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 13,
+      "title": "КАБИНЕТ КЛИЕНТА",
+      "status": "PARTIAL",
+      "task_ids": [
+        "customer"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 14,
+      "title": "SEO-БЛОГ — ГЛАВНАЯ МАРКЕТИНГОВАЯ ЗАДАЧА",
+      "status": "PARTIAL",
+      "task_ids": [
+        "blog-editorial"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 15,
+      "title": "12 ПРИОРИТЕТНЫХ СТАТЕЙ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "blog-editorial"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 16,
+      "title": "ТРЕБОВАНИЯ К СТАТЬЯМ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "blog-editorial",
+        "blog-seo"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 17,
+      "title": "РЕКЛАМА AIVISIORY В СТАТЬЯХ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "blog-links",
+        "blog-editorial"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 18,
+      "title": "ЕЖЕНЕДЕЛЬНОЕ ДОБАВЛЕНИЕ СТАТЕЙ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "blog-workflow"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 19,
+      "title": "MYSQL ДЛЯ БЛОГА",
+      "status": "PARTIAL",
+      "task_ids": [
+        "blog-storage"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 20,
+      "title": "КНОПКА «ПОКАЗАТЬ ЕЩЁ»",
+      "status": "PARTIAL",
+      "task_ids": [
+        "blog-pagination",
+        "blog-seo"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 21,
+      "title": "СОРТИРОВКА ВСЕХ ТАБЛИЦ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "table-sorting"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 22,
+      "title": "ПОИСК, ФИЛЬТРЫ И ПАГИНАЦИЯ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "table-sorting",
+        "blog-pagination"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 23,
+      "title": "ТЕХНИЧЕСКОЕ SEO БЛОГА",
+      "status": "PARTIAL",
+      "task_ids": [
+        "blog-seo"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 24,
+      "title": "КОНВЕРСИОННАЯ АНАЛИТИКА",
+      "status": "ABSENT",
+      "task_ids": [
+        "conversion-funnel"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 25,
+      "title": "GOOGLE ADS И META ADS",
+      "status": "ABSENT",
+      "task_ids": [
+        "advertising"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 26,
+      "title": "АДМИНКА",
+      "status": "PARTIAL",
+      "task_ids": [
+        "operations"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 27,
+      "title": "БЕЗОПАСНОСТЬ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "security"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 28,
+      "title": "ОПТИМИЗАЦИЯ РАСХОДОВ API",
+      "status": "PARTIAL",
+      "task_ids": [
+        "api-cost"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 29,
+      "title": "ОПТИМИЗАЦИЯ ЛИМИТОВ CODEX",
+      "status": "IMPLEMENTED",
+      "task_ids": [
+        "efficiency"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 30,
+      "title": "ТЕСТИРОВАНИЕ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "core-acceptance",
+        "launch"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 31,
+      "title": "ПРИОРИТЕТЫ",
+      "status": "IMPLEMENTED",
+      "task_ids": [
+        "efficiency"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 32,
+      "title": "КРИТЕРИИ ГОТОВНОСТИ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "launch"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 33,
+      "title": "ТЕКУЩИЙ ПЛАН РАБОТЫ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "existing-project",
+        "core-acceptance",
+        "architecture",
+        "design-v813",
+        "localization",
+        "public-pages",
+        "page-workspace",
+        "integrations",
+        "finance",
+        "customer",
+        "blog-editorial",
+        "blog-links",
+        "blog-workflow",
+        "blog-storage",
+        "blog-pagination",
+        "table-sorting",
+        "blog-seo",
+        "conversion-funnel",
+        "advertising",
+        "operations",
+        "security",
+        "api-cost",
+        "efficiency",
+        "launch"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 34,
+      "title": "ФОРМАТ ОТЧЁТА",
+      "status": "IMPLEMENTED",
+      "task_ids": [
+        "efficiency"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    },
+    {
+      "section": 35,
+      "title": "ФИНАЛЬНАЯ ИНСТРУКЦИЯ",
+      "status": "PARTIAL",
+      "task_ids": [
+        "architecture",
+        "launch"
+      ],
+      "meaning": "For policy sections, IMPLEMENTED means instructions adopted; it does not certify the entire product. ABSENT means no end-to-end implementation identified in inspected product routes/assets and current evidence."
+    }
+  ],
+  "backlog": [
+    {
+      "id": "existing-project",
+      "task": "Продолжать актуальный проект без отката",
+      "status": "IMPLEMENTED",
+      "reference": "AGENTS.md"
+    },
+    {
+      "id": "core-acceptance",
+      "task": "Приёмка35 сервисов/349 факторов",
+      "status": "PARTIAL",
+      "reference": "docs/CODEX_PROGRESS.md"
+    },
+    {
+      "id": "architecture",
+      "task": "Разделение UI/application/data и design tokens",
+      "status": "PARTIAL",
+      "reference": "src/PublicPage.php"
+    },
+    {
+      "id": "design-v813",
+      "task": "V8.13, мобильность и доступность",
+      "status": "PARTIAL",
+      "reference": "src/ApprovedHome.php"
+    },
+    {
+      "id": "localization",
+      "task": "Полная локализация сайта/кабинета/админки",
+      "status": "PARTIAL",
+      "reference": "src/Platform/AdminLocale.php"
+    },
+    {
+      "id": "public-pages",
+      "task": "Публичные маршруты и версии локалей",
+      "status": "PARTIAL",
+      "reference": "config/routes.json"
+    },
+    {
+      "id": "page-workspace",
+      "task": "Результаты и рекомендации на одной странице",
+      "status": "PARTIAL",
+      "reference": "public/analysis_workspace.php"
+    },
+    {
+      "id": "integrations",
+      "task": "Реальные источники/OAuth/платёжные провайдеры",
+      "status": "PARTIAL",
+      "reference": "src/Google/GoogleOAuth.php"
+    },
+    {
+      "id": "finance",
+      "task": "Wallet, тарифы и производственная финансовая приёмка",
+      "status": "PARTIAL",
+      "reference": "src/Finance/WalletWorkflow.php"
+    },
+    {
+      "id": "customer",
+      "task": "Кабинет клиента",
+      "status": "PARTIAL",
+      "reference": "src/Dashboard/DashboardView.php"
+    },
+    {
+      "id": "blog-editorial",
+      "task": "12 полных тем/локализации/редакторская приёмка",
+      "status": "PARTIAL",
+      "reference": "content/blog/seed_18_drafts.json"
+    },
+    {
+      "id": "blog-links",
+      "task": "CTA и внутренние ссылки выбранного корпуса",
+      "status": "IMPLEMENTED",
+      "reference": "verification/blog-package-2026-11-12/links-http.json"
+    },
+    {
+      "id": "blog-workflow",
+      "task": "Редакторский календарь и еженедельная публикация",
+      "status": "PARTIAL",
+      "reference": "scripts/seed_blog_drafts.php"
+    },
+    {
+      "id": "blog-storage",
+      "task": "Хранение и импорт блога",
+      "status": "PARTIAL",
+      "reference": "src/BlogRepository.php"
+    },
+    {
+      "id": "blog-pagination",
+      "task": "Show More, фильтры и ошибки выбранного блога",
+      "status": "IMPLEMENTED",
+      "reference": "public/assets/js/blog-more.js"
+    },
+    {
+      "id": "table-sorting",
+      "task": "Все применимые таблицы: сортировка/фильтры",
+      "status": "PARTIAL",
+      "reference": "src/Pagination/SqlPager.php"
+    },
+    {
+      "id": "blog-seo",
+      "task": "Hreflang статей, sitemap, discovery и SEO-приёмка",
+      "status": "PARTIAL",
+      "reference": "public/router.php"
+    },
+    {
+      "id": "conversion-funnel",
+      "task": "Article→tool→registration→analysis→payment tracking",
+      "status": "ABSENT",
+      "reference": "verification/blog-package-2026-11-12/content-inventory.json"
+    },
+    {
+      "id": "advertising",
+      "task": "Consent и readiness Google Ads/Meta Ads",
+      "status": "ABSENT",
+      "reference": "docs/CODEX_FINAL_MASTER_PROMPT_2026_11_12_RU.md"
+    },
+    {
+      "id": "operations",
+      "task": "Админка и операторские сценарии",
+      "status": "PARTIAL",
+      "reference": "public/platform-admin/operations.php"
+    },
+    {
+      "id": "security",
+      "task": "Независимый security review и запуск",
+      "status": "PARTIAL",
+      "reference": "docs/PROJECT_AUDIT_2026_11_12_RU.md"
+    },
+    {
+      "id": "api-cost",
+      "task": "Контроль себестоимости/кэширование/API-бюджеты",
+      "status": "PARTIAL",
+      "reference": "docs/GROQ_CLOSURE_RU.md"
+    },
+    {
+      "id": "efficiency",
+      "task": "Постоянные правила экономии и журнал",
+      "status": "IMPLEMENTED",
+      "reference": "AGENTS.md"
+    },
+    {
+      "id": "launch",
+      "task": "Финальная эксплуатационная/ручная приёмка и Go/No-Go",
+      "status": "PARTIAL",
+      "reference": "docs/CURRENT_STATUS_RU.md"
+    }
+  ],
+  "deduplication": {
+    "prompt_sections": 35,
+    "unique_workstreams": 24,
+    "rule": "Repeated prompt requirements reference existing task IDs; do not recreate historical tasks or completed checks."
+  },
+  "current_blog_caveats": [
+    "Current MySQL contains0 posts;18 versioned drafts are not imported/published.",
+    "All6 draft groups have EN/RU/UK files, but none is editorially accepted as a full priority topic.",
+    "No autonomous article publication, advertising, production payments or API calls enabled.",
+    "Selected sorting acceptance covers projects dataset and blog list; not all screens sitewide.",
+    "Sitemap/blog article hreflang and recurring editorial workflow remain separate open work."
+  ],
+  "new_proof": "verification/blog-package-2026-11-12/receipt.json"
+}
