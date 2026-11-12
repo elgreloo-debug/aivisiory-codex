@@ -1,6 +1,14 @@
 # Краткий журнал Codex — 12 ноября 2026
 
-## Последний этап: включаемый серверный предел10000 строк
+## Последний этап: форма показывает активный лимит строк
+
+Форма batch-imports теперь строит EN/RU/UK hint из реального флага пилота:10000 строк при YES,50000 при default/off. Подсказка связана с file input через aria-describedby, label сохранён. Исходный файл64MiB и normalized32MiB не подменяются целевыми16MiB пилота. Ошибочное значение флага возвращает503 вместо формы с неверным максимумом. После identity/CSRF/config подготовки SSR освобождает session lock. Клиентские JS и обработка строк не менялись.
+
+11 text contracts +55 real HTTP/DOM assertions EN/RU/UK/UA и81 прежняя error-locale assertion PASS;3/3 профиля, syntax4 PHP PASS. Проверены auth, on/off, invalid config, document language, единственная подсказка и связь с полем. Свои HTTP/session/DB fixtures очищены; импортов и внешних вызовов нет. [Receipt](../verification/batch-limit-page-2026-11-12/receipt.json). Это машинная доступность выбранной связи, не human screen-reader/полная UI-приёмка.
+
+Флаг глобально не включался, production off,0/35 и0/349 без изменения. Остаток: source-file bytes/queue/deadline/RAM, large-dataset UI и клиентский preflight по активной политике. Общая регрессия и прежние проверки границы10000 строк не повторялись: серверная политика не менялась.
+
+## Предыдущий этап: включаемый серверный предел10000 строк
 
 Для batch/large imports реализован `AIVISIORY_PILOT_LIMITS=YES`: накопительный row cap при append и finish незавершённых импортов; native GSC/GA4 manifest выше10000 отклоняется до создания сессии/inspect. Ровно10000 принимается; превышение откатывается, ошибки локализованы. Пусто/unset/NO сохраняют прежние технические максимумы, ошибочные значения отвергаются. Завершённые отчёты не переписываются; canonical chunk replay на границе сохранён. Это только один компонент pilot limits, глобально флаг не включался. [Условия](PILOT_BASELINE_RU.md), [receipt](../verification/pilot-row-limits-2026-11-12/receipt.json).
 
