@@ -1,0 +1,342 @@
+{
+    "status": "FAIL",
+    "scope": "Actual HTTPS from isolated Actions worker to Groq; synthetic inputs and wallet only",
+    "production_enabled": false,
+    "customer_money": false,
+    "invoice_verified": false,
+    "full_semantic_acceptance": false,
+    "pricing_origin": "SYNTHETIC_REFERENCE_NOT_INVOICE",
+    "requests_max": 9,
+    "attempted": 2,
+    "cases": [
+        {
+            "service": "content_gaps",
+            "language": "en",
+            "job": {
+                "job_id": "57df4a478d30217cc5a533034b314278",
+                "state": "SUCCEEDED",
+                "service": "content_gaps",
+                "language": "en",
+                "report_id": 1,
+                "operation_id": 1,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "PASS",
+            "execution": {
+                "model": "openai\/gpt-oss-120b",
+                "usage": {
+                    "total_tokens": 738,
+                    "prompt_tokens": 534,
+                    "completion_tokens": 204
+                },
+                "job_id": "57df4a478d30217cc5a533034b314278",
+                "test_only": true,
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 1,
+                "request_sha256": "728a748ef1cdd32b8c1fd5bd925a539906403ddd8543a82be03566f99d038d4d",
+                "invoice_verified": false,
+                "settlement_status": "COMMITTED_WITH_REPORT",
+                "client_charge_cents": 20,
+                "base_analysis_version": "groq-imported-review-20261111-all",
+                "task_contract_version": "groq-bounded-worker-tasks-20261112-r2",
+                "provider_request_id_sha256": "07d4d0cb63d8012ac04646d05d5b52da8129d9f297ddfc609495a384e4fb3e9c",
+                "provider_cost_estimate_micro_usd": 204
+            },
+            "recommendations": [
+                {
+                    "url": null,
+                    "group": "LONG_TERM_IMPROVEMENTS",
+                    "factor": [
+                        "B27",
+                        "J07"
+                    ],
+                    "problem": "SUPPLIED_CONTENT_GAP",
+                    "service": "content_gaps",
+                    "category": "ON_PAGE_SEO",
+                    "evidence": {
+                        "rule": "IMPORTED_AI_SUGGESTION",
+                        "type": "SUPPLIED_CAPTURE_OBSERVATION",
+                        "observed_at": "2026-11-12T07:08:12Z",
+                        "observations": {
+                            "model": "openai\/gpt-oss-120b",
+                            "problem": "SUPPLIED_CONTENT_GAP",
+                            "fact_ids": [
+                                "fact_0",
+                                "fact_1"
+                            ],
+                            "provider": "groq",
+                            "import_receipt": {
+                                "model": "openai\/gpt-oss-120b",
+                                "version": "groq-import-receipt-20261111",
+                                "language": "en",
+                                "service_id": "content_gaps",
+                                "input_sha256": "e5e9125f9991e462d5b10098904f3ba565c354ac8c703d2dbf4ea062faa4ce67",
+                                "payload_sha256": "23bb9fcc8859831b3e1af5610f0c9b9fcdea2ccf812882d5b03f2ee6a8afcde5",
+                                "reported_usage": {
+                                    "total_tokens": 738,
+                                    "prompt_tokens": 534,
+                                    "completion_tokens": 204
+                                },
+                                "response_sha256": "035d46659557ff065fe199365b70a7171409a695362bd661c4a2bf03c05d4c04",
+                                "independently_verified": false,
+                                "provider_request_id_sha256": "07d4d0cb63d8012ac04646d05d5b52da8129d9f297ddfc609495a384e4fb3e9c"
+                            },
+                            "suggested_content": "Add content about brake pad compatibility to your site (ваш контент).\n\nVerification: Compare own_topics (brake pad installation) with supplied_competitor_topics (brake pad installation; brake pad compatibility). The competitor topic 'brake pad compatibility' is not present in own_topics, confirming the gap."
+                        }
+                    },
+                    "priority": "P1",
+                    "severity": "medium",
+                    "confidence": {
+                        "level": "CAPTURE_OBSERVATION_ONLY",
+                        "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                    },
+                    "cost_basis": {
+                        "amount": null,
+                        "source": null,
+                        "status": "UNKNOWN_NOT_ZERO",
+                        "currency": null
+                    },
+                    "created_at": "2026-11-12T07:08:12Z",
+                    "project_id": 1,
+                    "updated_at": "2026-11-12T07:08:12Z",
+                    "data_source": "USER_IMPORTED_AI_OBSERVATIONS",
+                    "current_status": "OPEN",
+                    "business_impact": {
+                        "status": "NOT_ESTIMATED",
+                        "revenue": null,
+                        "traffic": null,
+                        "conversion": null
+                    },
+                    "evidence_source": {
+                        "scope": "DIAGNOSTIC_CHECK",
+                        "source": "USER_IMPORTED_AI_OBSERVATIONS",
+                        "observed_at": "2026-11-12T07:08:12Z"
+                    },
+                    "priority_inputs": {
+                        "effort": "REQUIRES_REVIEW",
+                        "severity": "medium",
+                        "confidence": "CAPTURE_ONLY",
+                        "seo_impact": null,
+                        "data_quality": "USER_SUPPLIED",
+                        "dependencies": {
+                            "items": [],
+                            "status": "NOT_ASSESSED"
+                        },
+                        "estimated_cost": null,
+                        "revenue_impact": null,
+                        "traffic_impact": null,
+                        "conversion_impact": null,
+                        "dependencies_status": "NOT_ASSESSED",
+                        "estimated_cost_status": "NOT_ASSESSED",
+                        "ai_visibility_opportunity": null
+                    },
+                    "recommended_fix": "Validate the referenced facts and review the proposed text\/code in a test copy; do not apply automatically.",
+                    "analysis_version": "groq-worker-2358cc646d2abc56869f5c2d",
+                    "estimated_effort": {
+                        "cost": null,
+                        "level": "REQUIRES_REVIEW"
+                    },
+                    "expected_outcome": {
+                        "text": "The change addresses the reported HTML\/HTTP condition. Traffic, conversion and AI-answer effects are not measured or guaranteed.",
+                        "type": "QUALITATIVE_NOT_GUARANTEED",
+                        "measured_uplift": null
+                    },
+                    "confidence_status": "PRODUCER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "recommendation_id": "17c7fc73927600edf6a74705e911be10",
+                    "verification_method": "Repeat this check using the same source and a comparable period. Missing data does not mean resolved.",
+                    "implementation_steps": [
+                        "Review the named observations, source, units and period.",
+                        "Test the factor-specific change while retaining the baseline evidence.",
+                        "Collect new evidence from the same source and comparable period; compare the metric and limitations."
+                    ],
+                    "suggested_code_or_content": "Add content about brake pad compatibility to your site (ваш контент).\n\nVerification: Compare own_topics (brake pad installation) with supplied_competitor_topics (brake pad installation; brake pad compatibility). The competitor topic 'brake pad compatibility' is not present in own_topics, confirming the gap.",
+                    "recommendation_contract_version": "recommendation-contract-v505-static"
+                }
+            ],
+            "technical_status": "PASS",
+            "bounded_quality_status": "PASS",
+            "quality_scope": "One independently specified EN positive per service;not complete semantic acceptance",
+            "report_sha256": "8026b2b0163161e6e9e5ad056f927fa345abc5eb29d1cb651c07d34d1057b82e",
+            "pdf_sha256": "79e7b81c78e35bf184eb703fbc2904c1e7d5924e7a88b33a0de356f9c6a6cba2",
+            "completed_replay_without_call": true
+        },
+        {
+            "service": "search_intent",
+            "language": "en",
+            "job": {
+                "job_id": "7b1e225d7989f6a6254f58605e708ba3",
+                "state": "SUCCEEDED",
+                "service": "search_intent",
+                "language": "en",
+                "report_id": 2,
+                "operation_id": 2,
+                "error_code": null,
+                "test_only": true,
+                "dispatched": true
+            },
+            "status": "FAIL",
+            "execution": {
+                "model": "openai\/gpt-oss-120b",
+                "usage": {
+                    "total_tokens": 635,
+                    "prompt_tokens": 466,
+                    "completion_tokens": 169
+                },
+                "job_id": "7b1e225d7989f6a6254f58605e708ba3",
+                "test_only": true,
+                "transport": "GROQ_HTTPS_ACCEPTANCE",
+                "operation_id": 2,
+                "request_sha256": "65be5f1c48b0dbfbd6cc47332ac9ecb37100a22174573a4bbed5627ac41e45cb",
+                "invoice_verified": false,
+                "settlement_status": "COMMITTED_WITH_REPORT",
+                "client_charge_cents": 20,
+                "base_analysis_version": "groq-imported-review-20261111-all",
+                "task_contract_version": "groq-bounded-worker-tasks-20261112-r2",
+                "provider_request_id_sha256": "f331a5adc0b2a308776cc8312837e2c91c29f515b89ed65c5b2f403fa8058510",
+                "provider_cost_estimate_micro_usd": 172
+            },
+            "recommendations": [
+                {
+                    "url": null,
+                    "group": "LONG_TERM_IMPROVEMENTS",
+                    "factor": [
+                        "B07"
+                    ],
+                    "problem": "TRANSACTIONAL_QUERY_REVIEW",
+                    "service": "search_intent",
+                    "category": "ON_PAGE_SEO",
+                    "evidence": {
+                        "rule": "IMPORTED_AI_SUGGESTION",
+                        "type": "SUPPLIED_CAPTURE_OBSERVATION",
+                        "observed_at": "2026-11-12T07:08:20Z",
+                        "observations": {
+                            "model": "openai\/gpt-oss-120b",
+                            "problem": "TRANSACTIONAL_QUERY_REVIEW",
+                            "fact_ids": [
+                                "fact_0"
+                            ],
+                            "provider": "groq",
+                            "import_receipt": {
+                                "model": "openai\/gpt-oss-120b",
+                                "version": "groq-import-receipt-20261111",
+                                "language": "en",
+                                "service_id": "search_intent",
+                                "input_sha256": "7299b3af45d7a03759d543ffdea64c1095bb6334fa52aa6d81f67c57583f673c",
+                                "payload_sha256": "c58b2345ad39113170d9c226ce516b7aef785480edf35a7f13bbb2bc4a529541",
+                                "reported_usage": {
+                                    "total_tokens": 635,
+                                    "prompt_tokens": 466,
+                                    "completion_tokens": 169
+                                },
+                                "response_sha256": "752d0d19bbc814ddc504fdb23324a02999d6879fcb4d99c45399064606ce60ae",
+                                "independently_verified": false,
+                                "provider_request_id_sha256": "f331a5adc0b2a308776cc8312837e2c91c29f515b89ed65c5b2f403fa8058510"
+                            },
+                            "suggested_content": "Treat this query as a transactional intent and route it to purchase‑focused handling.\n\nVerification: Confirm that the 'value' field of evidence ref fact_0 contains the literal word 'buy' (case‑insensitive)."
+                        }
+                    },
+                    "priority": "P1",
+                    "severity": "medium",
+                    "confidence": {
+                        "level": "CAPTURE_OBSERVATION_ONLY",
+                        "data_quality": "USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED"
+                    },
+                    "cost_basis": {
+                        "amount": null,
+                        "source": null,
+                        "status": "UNKNOWN_NOT_ZERO",
+                        "currency": null
+                    },
+                    "created_at": "2026-11-12T07:08:20Z",
+                    "project_id": 1,
+                    "updated_at": "2026-11-12T07:08:20Z",
+                    "data_source": "USER_IMPORTED_AI_OBSERVATIONS",
+                    "current_status": "OPEN",
+                    "business_impact": {
+                        "status": "NOT_ESTIMATED",
+                        "revenue": null,
+                        "traffic": null,
+                        "conversion": null
+                    },
+                    "evidence_source": {
+                        "scope": "DIAGNOSTIC_CHECK",
+                        "source": "USER_IMPORTED_AI_OBSERVATIONS",
+                        "observed_at": "2026-11-12T07:08:20Z"
+                    },
+                    "priority_inputs": {
+                        "effort": "REQUIRES_REVIEW",
+                        "severity": "medium",
+                        "confidence": "CAPTURE_ONLY",
+                        "seo_impact": null,
+                        "data_quality": "USER_SUPPLIED",
+                        "dependencies": {
+                            "items": [],
+                            "status": "NOT_ASSESSED"
+                        },
+                        "estimated_cost": null,
+                        "revenue_impact": null,
+                        "traffic_impact": null,
+                        "conversion_impact": null,
+                        "dependencies_status": "NOT_ASSESSED",
+                        "estimated_cost_status": "NOT_ASSESSED",
+                        "ai_visibility_opportunity": null
+                    },
+                    "recommended_fix": "Validate the referenced facts and review the proposed text\/code in a test copy; do not apply automatically.",
+                    "analysis_version": "groq-worker-2358cc646d2abc56869f5c2d",
+                    "estimated_effort": {
+                        "cost": null,
+                        "level": "REQUIRES_REVIEW"
+                    },
+                    "expected_outcome": {
+                        "text": "The change addresses the reported HTML\/HTTP condition. Traffic, conversion and AI-answer effects are not measured or guaranteed.",
+                        "type": "QUALITATIVE_NOT_GUARANTEED",
+                        "measured_uplift": null
+                    },
+                    "confidence_status": "PRODUCER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED",
+                    "recommendation_id": "df2428f6be3e071c6eab59b7d505ece0",
+                    "verification_method": "Repeat this check using the same source and a comparable period. Missing data does not mean resolved.",
+                    "implementation_steps": [
+                        "Review the named observations, source, units and period.",
+                        "Test the factor-specific change while retaining the baseline evidence.",
+                        "Collect new evidence from the same source and comparable period; compare the metric and limitations."
+                    ],
+                    "suggested_code_or_content": "Treat this query as a transactional intent and route it to purchase‑focused handling.\n\nVerification: Confirm that the 'value' field of evidence ref fact_0 contains the literal word 'buy' (case‑insensitive).",
+                    "recommendation_contract_version": "recommendation-contract-v505-static"
+                }
+            ],
+            "technical_status": "PASS",
+            "bounded_quality_status": "FAIL",
+            "quality_scope": "One independently specified EN positive per service;not complete semantic acceptance",
+            "quality_error": "QUALITY_INTENT_VERIFICATION_REQUIRED",
+            "report_sha256": "057d4c5756fcd3a19fca6d199c18941630996e53808f40bd98645e25b239e6d6",
+            "pdf_sha256": "97383d5b816044de9bbad7dff51c8df3e1d42970a91ad61967ca26c742a40654",
+            "completed_replay_without_call": true
+        }
+    ],
+    "runtime_secret": {
+        "status": "CONFIGURED_FORMAT_VALID",
+        "source": "ENV",
+        "authenticated": false,
+        "production_enabled": false
+    },
+    "reused_cases": [
+        {
+            "service": "content",
+            "language": "en",
+            "request_sha256": "1f5359a3869a5a23fd4f1c21d94676f84435fef096706d31a6a8a87d36882dd4",
+            "source_run": 43171980553,
+            "provider_called_now": false
+        },
+        {
+            "service": "keyword_recommendations",
+            "language": "en",
+            "request_sha256": "529f0dd68234c46ef905ba14dee8f809ae549361a3fb132c1ac642b4c00904c0",
+            "source_run": 43171980553,
+            "provider_called_now": false
+        }
+    ],
+    "error": "WORKER_EXECUTION_NOT_SUCCEEDED",
+    "own_fixture_cleanup": true
+}
