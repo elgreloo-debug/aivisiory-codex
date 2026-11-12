@@ -496,6 +496,11 @@
       "path": "/admin/groq-review",
       "script": "public/platform-admin/groq_review.php",
       "zone": "platform_owner"
+    },
+    {
+      "path": "/blog-sitemap.xml",
+      "script": "public/blog_sitemap.php",
+      "zone": "public"
     }
   ]
 }

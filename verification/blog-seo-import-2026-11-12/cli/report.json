@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checks": [
+    "first CLI imports drafts only",
+    "repeat CLI retains exact rows and IDs",
+    "approved unchanged through CLI",
+    "draft updates through CLI",
+    "invalid later entry rejects full import",
+    "oversized file rejected before writes",
+    "invalid args ['--file']",
+    "invalid args ['--file=']",
+    "invalid args ['--unknown']",
+    "invalid args ['--file', '--unknown']"
+  ],
+  "count": 10,
+  "scope": "Actual CLI+disposable MySQL; original corpus not imported,published rows were synthetic only"
+}

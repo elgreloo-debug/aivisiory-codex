@@ -2,6 +2,7 @@
 (() => {'use strict';
  const button=document.getElementById('blog-more'),list=document.getElementById('blog-list'),status=document.getElementById('blog-error'),form=document.getElementById('blog-filters');
  if(!button||!list||!status)return;
+ const pages=document.getElementById('blog-pages');
  const defaults={more:button.textContent,loading:'Loading…',error:'Could not load articles. Please retry.',loaded:'New articles loaded.',end:'All articles loaded.',empty:'No articles found.'};
  let t=defaults;try{t={...defaults,...JSON.parse(document.getElementById('blog-text').textContent)};}catch{return;}
  let state={q:button.dataset.q||'',sort:button.dataset.sort||'newest',page:Number(button.dataset.page)||2,cursor:button.dataset.cursor||''},busy=false,sequence=0,controller;
@@ -34,4 +35,6 @@
  }
  button.addEventListener('click',()=>load());
  if(form)form.addEventListener('submit',e=>{e.preventDefault();load(true);});
+ if(button.dataset.hasMore!==undefined)button.hidden=button.dataset.hasMore!=='1';
+ if(pages)pages.hidden=true;
 })();

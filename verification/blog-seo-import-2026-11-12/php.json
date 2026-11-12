@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 5,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/blog_seo_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-seo-import-2026-11-12/php-logs/0-blog_seo_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":18,\"scope\":\"Independent sitemap\\/header\\/pagination and draft validation contracts; no writes\\/API\"}\n",
+      "seconds": 0.034
+    },
+    {
+      "file": "tests/integration/blog_seo_import_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-seo-import-2026-11-12/php-logs/1-blog_seo_import_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":12,\"scope\":\"Disposable MySQL atomic draft import\\/identity conflicts and published translation\\/sitemap filtering; own fixtures removed\"}\n",
+      "seconds": 0.295
+    },
+    {
+      "file": "tests/blog_package_20261112.php",
+      "status": "PASS",
+      "log": "verification/blog-seo-import-2026-11-12/php-logs/2-blog_package_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":106,\"scope\":\"Blog locale completeness, public URLs, input allowlists\"}\n",
+      "seconds": 0.037
+    },
+    {
+      "file": "tests/test_blog.php",
+      "status": "PASS",
+      "log": "verification/blog-seo-import-2026-11-12/php-logs/3-test_blog.log",
+      "exit_code": 0,
+      "output": "PASS 9 blog checks\n",
+      "seconds": 0.027
+    },
+    {
+      "file": "tests/related_articles_v54.php",
+      "status": "PASS",
+      "log": "verification/blog-seo-import-2026-11-12/php-logs/4-related_articles_v54.log",
+      "exit_code": 0,
+      "output": "PASS related articles rendering, locale, safety and breakpoints\n",
+      "seconds": 0.029
+    }
+  ],
+  "assertions_enabled": true
+}

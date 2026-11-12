@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "secret_pattern_files": [],
+  "broken_doc_links": [],
+  "remaining_blog_posts": 0,
+  "requirement_sections": 35,
+  "deduplicated_workstreams": 24,
+  "scope": "Changed text and local DB snapshot only,not comprehensive security certification"
+}

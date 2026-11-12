@@ -2,8 +2,17 @@
 declare(strict_types=1);
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 require_once __DIR__.'/../src/Db.php';
+require_once __DIR__.'/../src/BlogDraftImporter.php';
 use AIVisiory\Infrastructure\Db;
-$items=json_decode(file_get_contents(__DIR__.'/../content/blog/seed_18_drafts.json'),true,512,JSON_THROW_ON_ERROR);
-$db=Db::connect();$sql='INSERT INTO blog_posts (translation_group,locale,slug,title,meta_description,body_html,published_at,source_version,editorial_status,hero_image_path,hero_alt) VALUES (:g,:l,:s,:t,:m,:b,NULL,:v,\'draft\',:img,:alt) ON DUPLICATE KEY UPDATE title=IF(editorial_status=\'draft\',VALUES(title),title),meta_description=IF(editorial_status=\'draft\',VALUES(meta_description),meta_description),body_html=IF(editorial_status=\'draft\',VALUES(body_html),body_html)';
-$stmt=$db->prepare($sql);$count=0;foreach($items as $a){$stmt->execute([':g'=>$a['translation_group'],':l'=>$a['locale'],':s'=>$a['slug'],':t'=>$a['title'],':m'=>$a['meta_description'],':b'=>$a['body_html'],':v'=>$a['source_version'],':img'=>$a['image_path']??null,':alt'=>$a['image_alt']??null]);$count++;}
-echo "Imported/updated $count draft translations; none published.\n";
+$args=array_slice($argv,1);$file=__DIR__.'/../content/blog/seed_18_drafts.json';
+if($args===['--help']){echo "Usage: php scripts/seed_blog_drafts.php [--file path.json]\nDrafts only; approved/reviewed rows are preserved.\n";exit;}
+if($args){
+ if(count($args)===2&&$args[0]==='--file'&&$args[1]!==''&&!str_starts_with($args[1],'--'))$file=$args[1];
+ elseif(count($args)===1&&str_starts_with($args[0],'--file=')&&strlen($args[0])>7)$file=substr($args[0],7);
+ else throw new InvalidArgumentException('INVALID_BLOG_IMPORT_ARGUMENTS');
+}
+if(!is_string($file)||!is_file($file)||filesize($file)>\AIVisiory\Blog\BlogDraftImporter::MAX_FILE_BYTES)throw new InvalidArgumentException('BLOG_IMPORT_FILE_LIMIT');
+$raw=file_get_contents($file,false,null,0,\AIVisiory\Blog\BlogDraftImporter::MAX_FILE_BYTES+1);if($raw===false||strlen($raw)>\AIVisiory\Blog\BlogDraftImporter::MAX_FILE_BYTES)throw new InvalidArgumentException('BLOG_IMPORT_FILE_LIMIT');
+$items=json_decode($raw,true,512,JSON_THROW_ON_ERROR);if(!is_array($items))throw new InvalidArgumentException('INVALID_BLOG_DRAFT');
+$result=\AIVisiory\Blog\BlogDraftImporter::import(Db::connect(),$items);
+echo json_encode($result,JSON_THROW_ON_ERROR)."; none published.\n";

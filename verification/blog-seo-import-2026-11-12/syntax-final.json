@@ -1,0 +1,57 @@
+[
+  {
+    "file": "public/blog_sitemap.php",
+    "exit": 0,
+    "output": "No syntax errors detected in public/blog_sitemap.php\n"
+  },
+  {
+    "file": "public/router.php",
+    "exit": 0,
+    "output": "No syntax errors detected in public/router.php\n"
+  },
+  {
+    "file": "scripts/audit_offline_v127.php",
+    "exit": 0,
+    "output": "No syntax errors detected in scripts/audit_offline_v127.php\n"
+  },
+  {
+    "file": "scripts/seed_blog_drafts.php",
+    "exit": 0,
+    "output": "No syntax errors detected in scripts/seed_blog_drafts.php\n"
+  },
+  {
+    "file": "src/BlogDraftImporter.php",
+    "exit": 0,
+    "output": "No syntax errors detected in src/BlogDraftImporter.php\n"
+  },
+  {
+    "file": "src/BlogRepository.php",
+    "exit": 0,
+    "output": "No syntax errors detected in src/BlogRepository.php\n"
+  },
+  {
+    "file": "src/BlogSeo.php",
+    "exit": 0,
+    "output": "No syntax errors detected in src/BlogSeo.php\n"
+  },
+  {
+    "file": "src/BlogText.php",
+    "exit": 0,
+    "output": "No syntax errors detected in src/BlogText.php\n"
+  },
+  {
+    "file": "tests/blog_seo_20261112.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/blog_seo_20261112.php\n"
+  },
+  {
+    "file": "tests/integration/blog_seo_import_20261112.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/integration/blog_seo_import_20261112.php\n"
+  },
+  {
+    "file": "tests/support/BlogPackageFixture_20261112.php",
+    "exit": 0,
+    "output": "No syntax errors detected in tests/support/BlogPackageFixture_20261112.php\n"
+  }
+]

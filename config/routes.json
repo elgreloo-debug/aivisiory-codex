@@ -588,5 +588,13 @@
     "permission": "authenticated",
     "controller": "public/api/batch_imports.php",
     "seo": false
+  },
+  {
+    "id": "blog_sitemap",
+    "path": "/blog-sitemap.xml",
+    "zone": "public",
+    "permission": "anonymous",
+    "controller": "BlogSitemap",
+    "seo": true
   }
 ]
