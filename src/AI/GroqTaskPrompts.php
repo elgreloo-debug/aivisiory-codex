@@ -3,12 +3,12 @@ declare(strict_types=1);
 namespace AIVisiory\AI;
 /** Explicit bounded evidence-advice tasks, not a complete SEO service specification. */
 final class GroqTaskPrompts {
- public const VERSION='groq-bounded-worker-tasks-20261112';
+ public const VERSION='groq-bounded-worker-tasks-20261112-r2';
  public static function apply(array $template,string $service,string $lang):array {
   $task=match($service){
    'content'=>'Review the supplied page_title. If explicitly empty, report MISSING_TITLE and suggest a title appropriate to the supplied context. If the field is absent or nonempty, do not invent a missing-title issue.',
    'keyword_recommendations'=>'When topic is supplied and search_volume_available explicitly says not supplied, report KEYWORD_EVIDENCE_GAP. Recommend obtaining actual keyword evidence before prioritisation. A supplied numeric volume is not missing. Never invent volumes or competition.',
-   'content_gaps'=>'Compare the semicolon-separated own_topics and supplied_competitor_topics. If a competitor topic is absent from own_topics, report SUPPLIED_CONTENT_GAP. Explicitly target your content (the client), never the competitor. Verification must name own_topics and supplied_competitor_topics and compare them. Matching lists have no gap. Do not imply a website was fetched.',
+   'content_gaps'=>'Compare the semicolon-separated own_topics and supplied_competitor_topics. If a competitor topic is absent from own_topics, report SUPPLIED_CONTENT_GAP. The recommendation must literally include your content in English (ваш контент in Russian/Ukrainian) so the target is explicit: the client, never the competitor. Verification must name own_topics and supplied_competitor_topics and compare them. Matching lists have no gap. Do not imply a website was fetched.',
    'search_intent'=>'Review the supplied query. Explicit purchase wording such as buy supports TRANSACTIONAL_QUERY_REVIEW; an informational how-to query does not. Verify the literal purchase wording in query (name query and buy when present). Do not infer page metadata from a query. In Ukrainian use natural wording: купівельний намір or намір придбати, not покупкова намірність.',
    'ai_page_analysis'=>'Review the supplied page_description. If explicitly empty, report MISSING_DESCRIPTION. If absent or nonempty, do not invent missing metadata. Do not claim to have fetched a page.',
    'geo_readiness'=>'Compare brand_name with visible_entity_name. A supplied brand with an explicitly empty visible entity supports ENTITY_CLARITY_REVIEW. Matching names do not. Suggest making your brand identifiable in supplied content; do not predict rankings or AI citations.',

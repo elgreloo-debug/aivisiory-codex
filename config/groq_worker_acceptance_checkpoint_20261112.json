@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "scope": "Only previously passed bounded EN positives;reuse requires exact request and independent oracle/validator hashes",
+  "source_report": "verification/groq-worker-live-2026-11-11/actions-43171980553/report.json",
+  "source_report_sha256": "abb3dce471b7d4e90414c880ed0f366f7d6e9921c3195d2d7a5f4363b79b5f7f",
+  "source_run": 43171980553,
+  "oracle_sha256": "ba9ffd3c453d86dfa25c9cc1f282014b5d52e7972061e51d25e1e3ec5aab62a7",
+  "validator_sha256": "6f4d0cf64fe94a96c90fd95a60c84c1206b938d6e6963b1f282a5ec9f2fa5b51",
+  "entries": [
+    {
+      "service": "content",
+      "language": "en",
+      "request_sha256": "1f5359a3869a5a23fd4f1c21d94676f84435fef096706d31a6a8a87d36882dd4"
+    },
+    {
+      "service": "keyword_recommendations",
+      "language": "en",
+      "request_sha256": "529f0dd68234c46ef905ba14dee8f809ae549361a3fb132c1ac642b4c00904c0"
+    }
+  ]
+}

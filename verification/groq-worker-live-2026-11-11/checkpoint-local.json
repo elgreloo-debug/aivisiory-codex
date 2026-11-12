@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "Actual HTTPS from isolated Actions worker to Groq; synthetic inputs and wallet only",
+  "production_enabled": false,
+  "customer_money": false,
+  "invoice_verified": false,
+  "full_semantic_acceptance": false,
+  "pricing_origin": "SYNTHETIC_REFERENCE_NOT_INVOICE",
+  "requests_max": 1,
+  "attempted": 0,
+  "cases": [],
+  "runtime_secret": {
+    "status": "CONFIGURED_FORMAT_VALID",
+    "source": "ENV",
+    "authenticated": false,
+    "production_enabled": false
+  },
+  "reused_cases": [
+    {
+      "service": "content",
+      "language": "en",
+      "request_sha256": "1f5359a3869a5a23fd4f1c21d94676f84435fef096706d31a6a8a87d36882dd4",
+      "source_run": 43171980553,
+      "provider_called_now": false
+    }
+  ],
+  "wallet": {
+    "available_cents": 10000,
+    "reserved_cents": 0,
+    "ledger_events": 0,
+    "synthetic": true
+  },
+  "authentication_evidence": "No new authentication;reused quality proof does not authenticate the current key",
+  "own_fixture_cleanup": true
+}
