@@ -3,8 +3,13 @@ declare(strict_types=1);
 require_once __DIR__.'/support/LargeDatasetFixture.php';require_once __DIR__.'/../src/Services/OfflineJobQueue.php';require_once __DIR__.'/../src/Services/QueueHealth.php';
 use AIVisiory\Services\{MySqlOfflineJobRepository as Jobs,OfflineJobLifecycle as Life,OfflineJobQueue as Queue};
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
-$out='verification/queue-lifecycle-2026-11-09/sustained.json';if(file_exists($out))throw new RuntimeException('NEW_PROOF_REQUIRED');
-$duration=(int)(getenv('AIVISIORY_SOAK_SECONDS')?:300);if($duration<60||$duration>900)throw new RuntimeException('INVALID_SOAK_DURATION');
+$relative=getenv('AIVISIORY_SOAK_OUT')?:'verification/queue-lifecycle-2026-11-09';
+if(!preg_match('~^verification/[a-zA-Z0-9_/-]+$~D',$relative)||str_contains($relative,'..'))throw new RuntimeException('INVALID_OUTPUT');
+$root=dirname(__DIR__);$directory=$root.'/'.$relative;
+for($dir=$directory;$dir!==$root;$dir=dirname($dir))if(is_link($dir)||is_file($dir.'/receipt.json')||is_file($dir.'/ledger.json'))throw new RuntimeException('REFUSE_SEALED_OR_SYMLINK_OUTPUT');
+$out=$directory.'/sustained.json';if(file_exists($out))throw new RuntimeException('NEW_PROOF_REQUIRED');
+$raw=getenv('AIVISIORY_SOAK_SECONDS');if($raw===false)$raw='300';
+if(!preg_match('/^[0-9]{2,3}$/D',$raw)||(int)$raw<60||(int)$raw>900)throw new RuntimeException('INVALID_SOAK_DURATION');$duration=(int)$raw;
 $f=new LargeDatasetFixture();$db=$f->db;$user=$f->user;$project=$f->projects[0];$tag=bin2hex(random_bytes(6));$stop='/tmp/aivisiory-queue-soak-'.$tag.'.stop';$processes=[];$created=0;$bytes=0;$samples=[];$passed=false;$workers=[];$start=microtime(true);$peakBacklog=0;
 $input=['url'=>'https://example.org/','target_keywords'=>['one'],'competitors'=>[['url'=>'https://competitor.org/','keywords'=>['two']]],'stress_padding'=>str_repeat('x',131072)];
 try{

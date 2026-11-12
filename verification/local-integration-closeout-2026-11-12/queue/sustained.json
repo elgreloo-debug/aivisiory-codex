@@ -1,0 +1,151 @@
+{
+    "status": "PASS",
+    "scope": "Bounded sustained local supplied-data queue test; no provider calls, not production SLA\/endurance certification",
+    "requested_seconds": 60,
+    "elapsed_seconds": 60.3,
+    "jobs": 192,
+    "input_bytes_written": 25193664,
+    "producer_peak_php_bytes": 6291456,
+    "peak_sampled_backlog": 11,
+    "workers": [
+        {
+            "succeeded": 49,
+            "skipped": 70,
+            "unresolved": 0,
+            "batches": 389,
+            "php_peak_bytes": 4194304
+        },
+        {
+            "succeeded": 50,
+            "skipped": 69,
+            "unresolved": 0,
+            "batches": 393,
+            "php_peak_bytes": 4194304
+        },
+        {
+            "succeeded": 47,
+            "skipped": 79,
+            "unresolved": 0,
+            "batches": 400,
+            "php_peak_bytes": 4194304
+        },
+        {
+            "succeeded": 46,
+            "skipped": 67,
+            "unresolved": 0,
+            "batches": 401,
+            "php_peak_bytes": 4194304
+        }
+    ],
+    "samples": [
+        {
+            "seconds": 9.6,
+            "created": 16,
+            "states": {
+                "SUCCEEDED": 11,
+                "RUNNING": 3,
+                "VALIDATED": 2
+            }
+        },
+        {
+            "seconds": 13.97,
+            "created": 32,
+            "states": {
+                "SUCCEEDED": 25,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 14.71,
+            "created": 48,
+            "states": {
+                "SUCCEEDED": 37,
+                "RUNNING": 1,
+                "VALIDATED": 10
+            }
+        },
+        {
+            "seconds": 15.88,
+            "created": 64,
+            "states": {
+                "SUCCEEDED": 57,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 20.7,
+            "created": 80,
+            "states": {
+                "SUCCEEDED": 73,
+                "RUNNING": 4,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 25.72,
+            "created": 96,
+            "states": {
+                "SUCCEEDED": 87,
+                "RUNNING": 4,
+                "VALIDATED": 5
+            }
+        },
+        {
+            "seconds": 32.36,
+            "created": 112,
+            "states": {
+                "SUCCEEDED": 102,
+                "RUNNING": 3,
+                "VALIDATED": 7
+            }
+        },
+        {
+            "seconds": 37,
+            "created": 128,
+            "states": {
+                "SUCCEEDED": 122,
+                "RUNNING": 3,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 42.87,
+            "created": 144,
+            "states": {
+                "SUCCEEDED": 139,
+                "RUNNING": 3,
+                "VALIDATED": 2
+            }
+        },
+        {
+            "seconds": 45.69,
+            "created": 160,
+            "states": {
+                "SUCCEEDED": 153,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        },
+        {
+            "seconds": 52.86,
+            "created": 176,
+            "states": {
+                "SUCCEEDED": 170,
+                "RUNNING": 3,
+                "VALIDATED": 3
+            }
+        },
+        {
+            "seconds": 55.57,
+            "created": 192,
+            "states": {
+                "SUCCEEDED": 185,
+                "RUNNING": 3,
+                "VALIDATED": 4
+            }
+        }
+    ],
+    "own_fixtures_cleaned": true
+}

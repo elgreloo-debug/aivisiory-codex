@@ -15,3 +15,6 @@
 Один полный PHP-прогон: 510 PASS, 9 FAIL, 12 BLOCKED_ENV. Девять падений устранены, адресный пакет 11/11 PASS; отдельно восемь MySQL-сценариев 8/8 PASS. Chromium: 32 проверки восстановления при выключенном dispatch и 51 проверка активной формы PASS. Это разные запуски, а не новый полностью зелёный общий прогон.
 
 Остаются ручная доступность, Safari/Firefox и PDF/UA, полный смысл услуг/факторов, длительная нагрузка и реальные эксплуатационные/внешние подтверждения. Production **NO-GO**. Полный список ограничений и область аудита — в [отчёте](PROJECT_AUDIT_2026_11_12_RU.md).
+
+
+Дополнение 12 ноября: оставшиеся четыре DB-профиля отдельно прошли 4/4 PASS: P2 (только три HTML-режима), signed attribution, conversion/growth presentation и минутный queue smoke с четырьмя worker / 192 заданиями. Добавлены 14 negative preflight checks и извлечение текста 12 PDF: 39 ожидаемых фраз для conversion, для growth только parse/nonempty. Все 12 BLOCKED_ENV из baseline имеют отдельные DB-подтверждения, а не единый новый общий PASS. [Доказательства](../verification/local-integration-closeout-2026-11-12/receipt.json). Полная приёмка 0/35 и 0/349, production NO-GO.

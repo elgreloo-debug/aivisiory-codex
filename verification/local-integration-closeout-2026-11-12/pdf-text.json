@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/conversion_opportunities-input-en.pdf",
+      "pages": 1,
+      "expected_phrases": 7,
+      "status": "PASS",
+      "scope": "Expected localized labels/warnings"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/conversion_opportunities-counterexample_input-en.pdf",
+      "pages": 2,
+      "expected_phrases": 6,
+      "status": "PASS",
+      "scope": "Expected localized labels/warnings"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/conversion_opportunities-input-ru.pdf",
+      "pages": 1,
+      "expected_phrases": 7,
+      "status": "PASS",
+      "scope": "Expected localized labels/warnings"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/conversion_opportunities-counterexample_input-ru.pdf",
+      "pages": 2,
+      "expected_phrases": 6,
+      "status": "PASS",
+      "scope": "Expected localized labels/warnings"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/conversion_opportunities-input-uk.pdf",
+      "pages": 1,
+      "expected_phrases": 7,
+      "status": "PASS",
+      "scope": "Expected localized labels/warnings"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/conversion_opportunities-counterexample_input-uk.pdf",
+      "pages": 2,
+      "expected_phrases": 6,
+      "status": "PASS",
+      "scope": "Expected localized labels/warnings"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/growth_opportunities-input-en.pdf",
+      "pages": 1,
+      "expected_phrases": 0,
+      "status": "PASS",
+      "scope": "Parse/nonempty text only; no independent growth text oracle"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/growth_opportunities-counterexample_input-en.pdf",
+      "pages": 1,
+      "expected_phrases": 0,
+      "status": "PASS",
+      "scope": "Parse/nonempty text only; no independent growth text oracle"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/growth_opportunities-input-ru.pdf",
+      "pages": 1,
+      "expected_phrases": 0,
+      "status": "PASS",
+      "scope": "Parse/nonempty text only; no independent growth text oracle"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/growth_opportunities-counterexample_input-ru.pdf",
+      "pages": 1,
+      "expected_phrases": 0,
+      "status": "PASS",
+      "scope": "Parse/nonempty text only; no independent growth text oracle"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/growth_opportunities-input-uk.pdf",
+      "pages": 1,
+      "expected_phrases": 0,
+      "status": "PASS",
+      "scope": "Parse/nonempty text only; no independent growth text oracle"
+    },
+    {
+      "file": "verification/local-integration-closeout-2026-11-12/opportunities/growth_opportunities-counterexample_input-uk.pdf",
+      "pages": 1,
+      "expected_phrases": 0,
+      "status": "PASS",
+      "scope": "Parse/nonempty text only; no independent growth text oracle"
+    }
+  ],
+  "phrase_checks": 39,
+  "scope": "Text extraction only; not visual/reading-order/PDF-UA acceptance"
+}

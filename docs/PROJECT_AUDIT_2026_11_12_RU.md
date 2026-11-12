@@ -48,3 +48,12 @@ MySQL: 8 account-race, 17 work-guards, 708 content Store, 6 acceptance guards, 7
 - **Безопасность/запуск:** нужны независимый security review/threat model, реальная настройка домена/HTTPS/почты/секретов/ролей, deploy/rollback drill, политики поддержки/оплаты, ограниченный пилот и финальный Go/No-Go.
 
 Новых реальных API-запросов, удаления рабочих данных и включения production в этом этапе не было. Следующий отдельный этап: независимые негативные/языковые примеры текущих Groq-контрактов либо полная матрица одного сервиса; не объявлять весь проект принятым по зелёному техническому набору.
+
+
+## Последующее закрытие четырёх DB-профилей — 12 ноября
+
+Четыре ранее не запущенных DB-профиля выполнены отдельно: **4/4 PASS**. Исходный baseline выше сохранён. P2: 144 assertions, ровно три режима (metadata/html, content/html, geo_readiness/html); атрибуция: 75 assertions, девять пар locale/model; conversion/growth: 306 assertions, 12 пар HTML/PDF. Дополнительное извлечение текста: 12 PDF, 39 ожидаемых локализованных labels/warnings в шести conversion PDF; шесть growth PDF проверены только на parse/nonempty text.
+
+Queue smoke: четыре worker, 192 задания за 60.3 секунды, 25193664 байта входа, ноль unresolved, PHP peak каждого worker — 4 MiB. Тестовые fixtures удалены. Это не закрывает endurance/SLA/failover. В harness добавлены отдельный безопасный output и строгий разбор duration 60–900: `60seconds`, дробные, пустые и выходящие за диапазон интервалы, небезопасные пути и sealed proof отклоняются до подключения БД. 14 negative checks PASS. Первый неудачный negative harness сохранён: proc_open не передавал пустое ENV, поэтому child PHP явно задаёт его через putenv. Защиты приложения не ослаблялись.
+
+[Receipt](../verification/local-integration-closeout-2026-11-12/receipt.json) связывает исходники и outputs. Новых внешних вызовов нет, production выключен. Все 12 baseline BLOCKED_ENV теперь проверены в отдельных DB-запусках; это не повторный полностью зелёный прогон 531 сценария и не полная приёмка сервисов/факторов.
