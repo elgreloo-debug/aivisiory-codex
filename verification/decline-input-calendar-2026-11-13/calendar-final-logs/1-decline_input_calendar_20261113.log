@@ -1,0 +1,1 @@
+{"status":"PASS","checks":40,"scope":"Actual MySQL:Gregorian dates under Apia,strict fields\/origin,atomic rejection,cross-host-timezone replay EN\/RU\/UA"}

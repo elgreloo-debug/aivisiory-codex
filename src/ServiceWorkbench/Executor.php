@@ -11,6 +11,7 @@ final class Executor {
   $version=self::version($service,$data);$definition=Catalog::get($service);if($project<1)throw new \InvalidArgumentException('INVALID_PROJECT');$data=ServiceInputProtocol::normalize($service,$data);
   if(array_key_exists('url_inventory',$data)&&($service!=='technical_seo'||array_diff(array_keys($data),['url_inventory','_input_origin'])))throw new \InvalidArgumentException('URL_INVENTORY_BRANCH_CONFLICT');
   if(array_key_exists('site_graph',$data)&&($service!=='technical_seo'||array_key_exists('html',$data)))throw new \InvalidArgumentException('GRAPH_BRANCH_CONFLICT');
+  if($service==='decline_detection'&&array_key_exists('_input_origin',$data)&&$data['_input_origin']!=='USER_IMPORTED')throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');
   $inputOrigin=$data['_input_origin']??null;if($inputOrigin!==null&&!in_array($inputOrigin,['USER_IMPORTED'],true))throw new \InvalidArgumentException('INVALID_INPUT_ORIGIN');unset($data['_input_origin']);$analyzedAt=gmdate('Y-m-d\TH:i:s\Z');$now=$analyzedAt;$source=$inputOrigin==='USER_IMPORTED'?'USER_IMPORTED':'USER_SUPPLIED_DATA';$metrics=[];$recommendations=[];$checks=[];$status='PARTIAL';$detail=[];
   if($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}
   elseif(isset($data['html'])){

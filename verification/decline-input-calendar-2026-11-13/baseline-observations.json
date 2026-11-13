@@ -1,0 +1,28 @@
+{
+  "status": "OBSERVED_BEFORE_FIX",
+  "provenance": "Local PHP tool invocation before edits;raw observations recorded here after diagnosis",
+  "baseline_commit": "adfe79e",
+  "timezone_case": {
+    "history_dates": [
+      "2011-12-29",
+      "2011-12-30"
+    ],
+    "UTC": {
+      "points_checked": 2,
+      "alerts": 1
+    },
+    "Pacific/Apia": "INVALID_HISTORY"
+  },
+  "unsupported_currency_case": {
+    "previous": {
+      "value": 100,
+      "currency": "USD"
+    },
+    "current": {
+      "value": 80,
+      "currency": "EUR"
+    },
+    "accepted_alerts": 1,
+    "limitation": "No currency conversion was performed;unsupported field was silently ignored"
+  }
+}

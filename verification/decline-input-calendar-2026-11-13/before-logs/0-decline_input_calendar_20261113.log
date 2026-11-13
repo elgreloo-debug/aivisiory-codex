@@ -1,0 +1,8 @@
+PHP Fatal error:  Uncaught InvalidArgumentException: INVALID_HISTORY in /var/www/html/src/Services/LocalDataProcessors.php:28
+Stack trace:
+#0 /var/www/html/src/Services/LocalDataProcessors.php(107): AIVisiory\Services\LocalDataProcessors::series()
+#1 /var/www/html/src/ServiceWorkbench/Analyses.php(82): AIVisiory\Services\LocalDataProcessors::run()
+#2 /var/www/html/src/ServiceWorkbench/Executor.php(77): AIVisiory\ServiceWorkbench\Analyses::run()
+#3 /var/www/html/tests/decline_input_calendar_20261113.php(10): AIVisiory\ServiceWorkbench\Executor::run()
+#4 {main}
+  thrown in /var/www/html/src/Services/LocalDataProcessors.php on line 28

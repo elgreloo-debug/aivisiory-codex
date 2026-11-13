@@ -4,7 +4,7 @@ require_once __DIR__.'/../src/ServiceWorkbench/ReportBudget.php';
 use AIVisiory\ServiceWorkbench\ReportBudget as B;
 $n=0;
 function rb(bool $ok,string $name):void{global $n;if(!$ok)throw new RuntimeException($name);$n++;}
-$local=['service'=>'decline_detection','source'=>'USER_SUPPLIED_DATA','version'=>'decline-evidence-advice-20261113'];
+$local=['service'=>'decline_detection','source'=>'USER_SUPPLIED_DATA','version'=>'decline-strict-input-20261113'];
 rb(B::limit('decline_detection',$local)===2097152,'local decline exact budget');
 foreach([['action_plan',$local,false],['decline_detection',array_replace($local,['version'=>'groq-imported-review-20261111-all']),false],['decline_detection',array_replace($local,['source'=>'USER_IMPORTED_AI']),false],['decline_detection',array_replace($local,['service'=>'action_plan']),false],['decline_detection',$local,true],['decline_detection',[],false]] as [$service,$report,$provider])rb(B::limit($service,$report,$provider)===524288,'exception cannot widen other execution scopes');
 foreach([['decline_detection',$local,2097152],['metadata',[],524288]] as [$service,$report,$max]){

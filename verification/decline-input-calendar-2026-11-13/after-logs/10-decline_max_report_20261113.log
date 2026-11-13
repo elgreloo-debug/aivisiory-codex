@@ -1,0 +1,1 @@
+{"status":"PASS","checks":43,"report_bytes":{"en":1324112,"ru":1616659,"uk":1621740,"ua":1621740},"peak_bytes":27262976,"scope":"Actual disposable MySQL:365 points\/364 alerts fully saved EN\/RU\/UA,replay,ACL,366 rejected; other service512KiB unchanged"}

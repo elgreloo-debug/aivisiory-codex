@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught LogicException: ambiguous input accepted in /var/www/html/tests/decline_input_calendar_20261113.php:7
+Stack trace:
+#0 /var/www/html/tests/decline_input_calendar_20261113.php(15): dcReject()
+#1 {main}
+  thrown in /var/www/html/tests/decline_input_calendar_20261113.php on line 7
