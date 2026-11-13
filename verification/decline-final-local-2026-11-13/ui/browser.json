@@ -1,0 +1,396 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "history has accessible name en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description en",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description en",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert en",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description en",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored en",
+      "status": "PASS"
+    },
+    {
+      "name": "loading disabled/status en",
+      "status": "PASS"
+    },
+    {
+      "name": "one held post en",
+      "status": "PASS"
+    },
+    {
+      "name": "saved all recommendations en",
+      "status": "PASS"
+    },
+    {
+      "name": "busy cleared en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens advice en",
+      "status": "PASS"
+    },
+    {
+      "name": "offline actionable alert en",
+      "status": "PASS"
+    },
+    {
+      "name": "offline retry same key en",
+      "status": "PASS"
+    },
+    {
+      "name": "empty recommendations are shown en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply committed once en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply retry same key en",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply stable report en",
+      "status": "PASS"
+    },
+    {
+      "name": "recovered report readable en",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "history has accessible name ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description ru",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description ru",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert ru",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description ru",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored ru",
+      "status": "PASS"
+    },
+    {
+      "name": "loading disabled/status ru",
+      "status": "PASS"
+    },
+    {
+      "name": "one held post ru",
+      "status": "PASS"
+    },
+    {
+      "name": "saved all recommendations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "busy cleared ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens advice ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offline actionable alert ru",
+      "status": "PASS"
+    },
+    {
+      "name": "offline retry same key ru",
+      "status": "PASS"
+    },
+    {
+      "name": "empty recommendations are shown ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply committed once ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply retry same key ru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply stable report ru",
+      "status": "PASS"
+    },
+    {
+      "name": "recovered report readable ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "history has accessible name uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description uk",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description uk",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert uk",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description uk",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored uk",
+      "status": "PASS"
+    },
+    {
+      "name": "loading disabled/status uk",
+      "status": "PASS"
+    },
+    {
+      "name": "one held post uk",
+      "status": "PASS"
+    },
+    {
+      "name": "saved all recommendations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "busy cleared uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens advice uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offline actionable alert uk",
+      "status": "PASS"
+    },
+    {
+      "name": "offline retry same key uk",
+      "status": "PASS"
+    },
+    {
+      "name": "empty recommendations are shown uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply committed once uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply retry same key uk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply stable report uk",
+      "status": "PASS"
+    },
+    {
+      "name": "recovered report readable uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "history has accessible name ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert ua",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description ua",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert ua",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description ua",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized alert ua",
+      "status": "PASS"
+    },
+    {
+      "name": "focus/description ua",
+      "status": "PASS"
+    },
+    {
+      "name": "button restored ua",
+      "status": "PASS"
+    },
+    {
+      "name": "loading disabled/status ua",
+      "status": "PASS"
+    },
+    {
+      "name": "one held post ua",
+      "status": "PASS"
+    },
+    {
+      "name": "saved all recommendations ua",
+      "status": "PASS"
+    },
+    {
+      "name": "busy cleared ua",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens advice ua",
+      "status": "PASS"
+    },
+    {
+      "name": "offline actionable alert ua",
+      "status": "PASS"
+    },
+    {
+      "name": "offline retry same key ua",
+      "status": "PASS"
+    },
+    {
+      "name": "empty recommendations are shown ua",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply committed once ua",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply retry same key ua",
+      "status": "PASS"
+    },
+    {
+      "name": "lost reply stable report ua",
+      "status": "PASS"
+    },
+    {
+      "name": "recovered report readable ua",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow ua 390",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow ua 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser exceptions",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual local HTTP/Chromium states, loading/offline/lost-response retry, strict errors, keyboard/mobile; synthetic data; not manual screen-reader or Safari/PDF-UA"
+}

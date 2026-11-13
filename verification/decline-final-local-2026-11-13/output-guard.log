@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: NEW_PROOF_REQUIRED in /var/www/html/tests/decline_compact_pdf_20261113.php:6
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/decline_compact_pdf_20261113.php on line 6

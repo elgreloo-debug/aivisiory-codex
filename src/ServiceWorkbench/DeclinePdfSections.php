@@ -1,0 +1,52 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/Text.php';
+require_once __DIR__.'/PdfText.php';
+require_once __DIR__.'/RecommendationValueText.php';
+/** Presentation only: shared contract once, complete chronological finding/advice pairs. */
+final class DeclinePdfSections {
+ public static function supports(array $r):bool {
+  if(($r['service']??null)!=='decline_detection'||($r['version']??null)!=='decline-strict-input-20261113'||!in_array($r['source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true))return false;
+  $alerts=$r['detail']['alerts']??null;$checks=$r['checks']??null;$recs=$r['recommendations']??null;
+  if(!is_array($alerts)||!array_is_list($alerts)||!is_array($checks)||!array_is_list($checks)||!is_array($recs)||!array_is_list($recs))return false;
+  // Suppressed findings remain in detail, while checks/recommendations may be empty.
+  if(!$recs)return $checks===[];
+  if(count($checks)!==count($alerts)||count($recs)!==count($alerts))return false;
+  $dates=[];foreach($alerts as $i=>$alert){$date=$alert['date']??null;if(!is_string($date)||isset($dates[$date])||($checks[$i]['code']??null)!=='SERVICE_OPPORTUNITY'||($checks[$i]['evidence']['date']??null)!==$date)return false;$dates[$date]=true;}
+  // Recommendations are priority-sorted by the producer, not necessarily chronological.
+  foreach($recs as $rec){$date=$rec['evidence']['observations']['date']??null;if(!is_string($date)||!isset($dates[$date]))return false;unset($dates[$date]);}if($dates)return false;
+  return true;
+ }
+ public static function headings(string $lang):array {return match($lang){
+  'ru'=>['Общие условия рекомендаций','Наблюдения и рекомендации по датам','Общие условия ниже применяются ко всем рекомендациям этого отчёта. Индивидуальные значения указаны у соответствующей даты.'],
+  'uk','ua'=>['Спільні умови рекомендацій','Спостереження та рекомендації за датами','Спільні умови нижче застосовуються до всіх рекомендацій цього звіту. Індивідуальні значення наведено біля відповідної дати.'],
+  default=>['Shared recommendation terms','Observations and recommendations by date','The shared terms below apply to every recommendation in this report. Individual values appear with their date.']};}
+ private static function contract(array $rec,string $lang):array {
+  $labels=Text::recommendationLabels($lang);$out=[];
+  foreach(['business_impact'=>'impact','estimated_effort'=>'effort','confidence'=>'confidence','verification_method'=>'verification','current_status'=>'status','created_at'=>'created','updated_at'=>'updated','analysis_version'=>'version','data_source'=>'source'] as $field=>$label)if(isset($rec[$field]))$out[$field]=[$labels[$label].': '.RecommendationValueText::value($rec,$label,$rec[$field],$lang)];
+  if(isset($rec['priority_inputs']['dependencies']))$out['dependencies']=[$labels['dependencies'].': '.RecommendationValueText::value($rec,'dependencies',$rec['priority_inputs']['dependencies'],$lang)];
+  $cost=$rec['priority_inputs']['estimated_cost']??$rec['cost_basis']??null;if($cost!==null)$out['cost']=[$labels['cost'].': '.RecommendationValueText::value($rec,'cost',$cost,$lang)];
+  return $out;
+ }
+ public static function lines(array $r,string $lang):array {
+  $head=self::headings($lang);$byDate=[];foreach($r['recommendations'] as $rec)$byDate[$rec['evidence']['observations']['date']]=$rec;$recs=[];foreach($r['detail']['alerts'] as $i=>$alert)if(isset($byDate[$alert['date']]))$recs[$i]=$byDate[$alert['date']];$contracts=[];foreach($recs as $rec)$contracts[]=self::contract($rec,$lang);
+  $common=$contracts[0]??[];foreach($contracts as $contract)foreach($common as $field=>$lines)if(($contract[$field]??null)!==$lines)unset($common[$field]);
+  $out=[];
+  if($common){$out[]='';$out[]=$head[0];$out[]=$head[2];foreach($common as $lines)array_push($out,...$lines);}
+  $out[]='';$out[]=$head[1];$t=Text::get($lang);
+  foreach($r['detail']['alerts'] as $i=>$alert){
+   $out[]='';$out[]=($i+1).'. '.($alert['previous_date']??'—').' → '.$alert['date'];
+   if(isset($r['checks'][$i])){$check=$r['checks'][$i];$out[]=($check['code']??'').' — '.$t['status_label'].': '.PdfText::state($check['status']??'NOT_MEASURED',$lang).' — '.$t['severity'].': '.PdfText::state($check['severity']??'—',$lang);if(isset($check['source'])||isset($check['observed_at']))$out[]=$t['source'].': '.PdfText::source($check['source']??$r['source'],$lang).' · '.($check['observed_at']??$r['observed_at']??'—');foreach(PdfText::evidence($check['evidence']??[],$lang) as $line)$out[]=$line;foreach(['recommended_fix','recommendation','limitation'] as $key)if(isset($check[$key]))$out[]=$t[$key==='limitation'?'limitation':'recommendation_label'].': '.$check[$key];}
+   else foreach(PdfText::evidence($alert,$lang) as $line)$out[]=$line;
+   if(!isset($recs[$i]))continue;
+   $rec=$recs[$i];$out[]=$rec['priority'].' - '.$rec['problem'];$out[]='ID: '.$rec['recommendation_id'];$out[]=$rec['recommended_fix'];
+   foreach($contracts[$i] as $key=>$lines)if(!isset($common[$key]))array_push($out,...$lines);
+   foreach($rec['implementation_steps'] as $step=>$text)$out[]=($step+1).'. '.$text;
+   if($rec['suggested_code_or_content']!==null)$out[]=$rec['suggested_code_or_content'];
+  }
+  if(!$recs)$out[]=match($lang){'ru'=>'По измеренным данным рекомендации не сформированы.','uk','ua'=>'За виміряними даними рекомендації не сформовані.',default=>'No recommendation was generated from the measured evidence.'};
+  foreach($r['limits'] as $limit)$out[]=$limit;
+  return $out;
+ }
+}

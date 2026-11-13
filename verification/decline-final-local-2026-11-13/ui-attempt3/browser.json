@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "checks": [],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual local HTTP/Chromium states, loading/offline/lost-response retry, strict errors, keyboard/mobile; synthetic data; not manual screen-reader or Safari/PDF-UA"
+}

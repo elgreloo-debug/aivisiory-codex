@@ -1,0 +1,107 @@
+{
+    "status": "PASS",
+    "baseline_commit": "f2eb1a1",
+    "checks": [
+        {
+            "service": "metadata",
+            "lang": "en",
+            "sha256": "5af54c064ce16571ac4aac1501abd1127edddbbe83fe14caad5f8346c2116939"
+        },
+        {
+            "service": "metadata",
+            "lang": "ru",
+            "sha256": "de37d91210b7a48c249a497d632075e8f3a72b5dbf50f942afdd3c1861d8be7f"
+        },
+        {
+            "service": "metadata",
+            "lang": "uk",
+            "sha256": "2c27ed36feef77fb4c4e578d87e5d3d6b357c21a08abd39d3af8bc30d2ac07b2"
+        },
+        {
+            "service": "metadata",
+            "lang": "ua",
+            "sha256": "2c27ed36feef77fb4c4e578d87e5d3d6b357c21a08abd39d3af8bc30d2ac07b2"
+        },
+        {
+            "service": "content",
+            "lang": "en",
+            "sha256": "a539f441d5e2a4264177b2616c4e04aee0ffb80c186db231356893bf204ded38"
+        },
+        {
+            "service": "content",
+            "lang": "ru",
+            "sha256": "269ba673d8e3927af3ef75b5aa2d52cdf8cc6dae5372ffd7c89133bcf0b924a6"
+        },
+        {
+            "service": "content",
+            "lang": "uk",
+            "sha256": "f0af0a3451f0c81e15faa443b884c4d2bcc17393222961bd00f8bdd7d5f8c25d"
+        },
+        {
+            "service": "content",
+            "lang": "ua",
+            "sha256": "f0af0a3451f0c81e15faa443b884c4d2bcc17393222961bd00f8bdd7d5f8c25d"
+        },
+        {
+            "service": "gsc",
+            "lang": "en",
+            "sha256": "74c325ff8093b1e5d51e283621c6c40167d1f12d6a41b825f396fb7f0e80788b"
+        },
+        {
+            "service": "gsc",
+            "lang": "ru",
+            "sha256": "db0be6f45ab4516d1e9ea928c28628ea459f6c923882f2e502d146d75ca96c65"
+        },
+        {
+            "service": "gsc",
+            "lang": "uk",
+            "sha256": "6814f598efe95a7675e6dad75429477ad4d34c90826e4a8dd6d20ade1526ba45"
+        },
+        {
+            "service": "gsc",
+            "lang": "ua",
+            "sha256": "6814f598efe95a7675e6dad75429477ad4d34c90826e4a8dd6d20ade1526ba45"
+        },
+        {
+            "service": "growth_opportunities",
+            "lang": "en",
+            "sha256": "392de9e1ca245628e7dea74c56b9f68d292ec6f9605e894e25c900a9bac5b111"
+        },
+        {
+            "service": "growth_opportunities",
+            "lang": "ru",
+            "sha256": "3b3d84b5374174daf9df53956a8c39a91e6bb0462f2982a096e904a4443267d2"
+        },
+        {
+            "service": "growth_opportunities",
+            "lang": "uk",
+            "sha256": "229941ddc492ce4785d55430cfa8814ba97ccca7f0026b65a535ed2d33e78968"
+        },
+        {
+            "service": "growth_opportunities",
+            "lang": "ua",
+            "sha256": "229941ddc492ce4785d55430cfa8814ba97ccca7f0026b65a535ed2d33e78968"
+        },
+        {
+            "service": "decline_detection",
+            "lang": "en",
+            "sha256": "33673338a3538a58c985a64fdfaf7732f5aa8cf9a827fad2ea0996b27206b381"
+        },
+        {
+            "service": "decline_detection",
+            "lang": "ru",
+            "sha256": "ac65d0ce7249cb9e78e683765b1b4373ef3ed7242db58598d8a963dd2bfe6bc9"
+        },
+        {
+            "service": "decline_detection",
+            "lang": "uk",
+            "sha256": "732d62cf571925a589f7bedbacc3cbe8a73497af4be45e46654fb0c446a33f44"
+        },
+        {
+            "service": "decline_detection",
+            "lang": "ua",
+            "sha256": "732d62cf571925a589f7bedbacc3cbe8a73497af4be45e46654fb0c446a33f44"
+        }
+    ],
+    "initial_fixture_issue": "v276 decline fixture had fields rejected by current strict schema; explicit valid two-point history used instead"
+}

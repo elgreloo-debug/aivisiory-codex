@@ -66,23 +66,37 @@
       "id": "compact_chronological_pdf",
       "title_ru": "Компактность и хронология PDF",
       "done_when": "Согласованный summary/хронологический разбор с сохранением всех 364 наблюдений/рекомендаций и полного evidence. Без тихой обрезки; legacy экспорты сохранены.",
-      "status": "OPEN",
-      "evidence": []
+      "status": "COMPLETE_LOCAL",
+      "evidence": [
+        "verification/decline-final-local-2026-11-13/receipt.json"
+      ],
+      "closed_at": "2026-11-13"
     },
     {
       "id": "ui_error_states",
       "title_ru": "Состояния формы",
       "done_when": "Decline EN/RU/UA: success/empty/invalid/loading/offline/retry, понятная ошибка строгой схемы, клавиатура/mobile. Проверка реального локального HTTP.",
-      "status": "OPEN",
-      "evidence": []
+      "status": "COMPLETE_LOCAL",
+      "evidence": [
+        "verification/decline-final-local-2026-11-13/receipt.json"
+      ],
+      "closed_at": "2026-11-13"
     },
     {
       "id": "manual_accessibility_pdfua",
       "title_ru": "Ручная доступность/PDF-UA",
       "done_when": "Реальное прохождение screen-reader/Firefox/Safari и визуальной/reading-order/PDF-UA матрицы. Машинные/Chromium проверки не заменяют его.",
       "status": "NEEDS_MANUAL",
-      "evidence": []
+      "evidence": [
+        "verification/decline-final-local-2026-11-13/browser-capabilities.json",
+        "verification/decline-final-local-2026-11-13/visual-review.json"
+      ],
+      "blockers": [
+        "No manual screen-reader traversal; Orca is not installed",
+        "Firefox/WebKit launch attempted: browser executable not installed",
+        "Genuine Safari/macOS acceptance and full PDF-UA/reading-order review require appropriate manual environment"
+      ]
     }
   ],
-  "current_completed": 5
+  "current_completed": 7
 }

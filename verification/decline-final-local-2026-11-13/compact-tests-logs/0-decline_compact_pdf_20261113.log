@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: bounded current producer selected in /var/www/html/tests/decline_compact_pdf_20261113.php:5
+Stack trace:
+#0 /var/www/html/tests/decline_compact_pdf_20261113.php(10): dpc()
+#1 {main}
+  thrown in /var/www/html/tests/decline_compact_pdf_20261113.php on line 5
