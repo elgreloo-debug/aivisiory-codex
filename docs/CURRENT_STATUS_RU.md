@@ -39,3 +39,5 @@
 Форма batch-imports согласована с серверным row cap:10000 при pilot YES,50000 при default/off; подсказка EN/RU/UA связана с file input.11 text/55 HTTP-DOM/81 error-locale assertions и4 syntax checks PASS. [Receipt](../verification/batch-limit-page-2026-11-12/receipt.json). Server cap не менялся; ручная доступность, прочие лимиты и large-dataset UI остаются открытыми.
 
 Large-dataset UI также согласован с opt-in row cap:canonical/native по10000 при YES;без флага прежние1M/50k. Видимая подсказка равна JS config,остальные upload labels сохранены.4/4 профиля PASS:148 text/locale,71 HTTP/DOM и150 error-locale assertions;syntax4 PHP PASS. [Receipt](../verification/large-limit-page-2026-11-12/receipt.json). Production и полная приёмка без изменений.
+
+P0,13ноября:decline_detection теперь отклоняет supplied integers выше9007199254740991 вместо потенциально неверного20% сигнала. Новая версия метода;legacy read,replay conflict инесопоставимость проверены.6 профильных наборов/519 assertions иsyntax5PHP PASS;реальные источники/полная приёмка не заявляются. [Отчёт](DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md). Production off,0/35 и0/349.

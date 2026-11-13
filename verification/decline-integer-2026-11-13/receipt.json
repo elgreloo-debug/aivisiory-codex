@@ -1,0 +1,64 @@
+{
+  "status": "PASS_SCOPED_DECLINE_INTEGER_PRECISION",
+  "created_utc": "2026-11-13T06:43:47.912577+00:00",
+  "priority": "P0 service acceptance",
+  "service": "decline_detection",
+  "method_version": "decline-safe-integers-20261113",
+  "behavior": "Supplied integers above 9007199254740991 explicitly rejected instead of silently rounded; other services unchanged",
+  "checks": {
+    "new_runtime": 80,
+    "new_mysql": 32,
+    "regression": 407,
+    "total": 519,
+    "profiles": 6,
+    "php_syntax_files": 5
+  },
+  "reports": [
+    "before.json",
+    "independent-oracles.json",
+    "initial.json",
+    "shared-regression.json",
+    "syntax.json",
+    "hygiene.json"
+  ],
+  "environment_recovery": "Existing stopped MySQL started; healthy; scheduler restarted to clear backoff; no recreated DB/container/volume",
+  "limits": [
+    "Scoped numerical guard, not full service acceptance",
+    "Float inputs retain existing finite nonnegative contract; no arbitrary precision claim",
+    "Legacy DB records in test synthetic; no user report migration",
+    "Targeted PDF rendering is not visual/PDF-UA acceptance"
+  ],
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "a0ee3d448c168dc7c25ca00b3930fb63433d579e600cbf0423341740a622514e",
+    "docs/CURRENT_STATUS_RU.md": "e3d862dece1858cadf0f51ef5a722f04ef0d135badad255aabda7c12a0b57f6d",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "341b1def303b84c004b006bbfebfec95e4860f5575c1275fff0dd7332451af72",
+    "docs/SERVICE_GAP_MATRIX_RU.md": "c274676d9dfdf365d731de1295d6956fa96808cf907aa9afa281c10e61bbd4df",
+    "src/Services/LocalDataProcessors.php": "7a7f412395be5080505cfee6291f5e72f5d1d54cb265a7efea1f71803c216374",
+    "tests/decline_boundaries_20261110.php": "1dbff756f0a89c81fc502cfaa5157082e46c93302cade3192570c0b6da73dda0",
+    "tests/decline_integer_precision_20261113.php": "256a03f4de780ddac7a89d7c993b6ac0bce1e868b848dd7b948970fa243bfb39",
+    "tests/decline_quality_20261110.php": "94a544966eabe8bbfb15889ab85ddb8a28654052f4d32a380187a40a18249275",
+    "tests/integration/decline_integer_precision_20261113.php": "748e6d32dd8f9c6e7371ee1987efd8af4ae7c5eb2f90c69f1a54d602fe94e5e0",
+    "tests/integration/decline_quality_20261110.php": "9fa5878d25d1b20f92c07a2ec7e2e0e6f65c81786a50fc51e029456d5e199375",
+    "tests/local_data_v238.php": "809bbc86a3382efd1d0c2d3908392422e52a64837453c19fc9bba60f74df20c3",
+    "verification/decline-integer-2026-11-13/before.json": "dcc7984121b7d7b2354673b3a1265197dbdeddf6649147157f9abae6e3f1fbfd",
+    "verification/decline-integer-2026-11-13/hygiene.json": "279a3d81e91c26aa289c7d19d872806c907f8fabd3d6c4c30aa9c9bd35c2f95a",
+    "verification/decline-integer-2026-11-13/independent-oracles.json": "b996fa57edc34f68edc01982714b08d9eddc46ba56abf0584ab835ba9f498f01",
+    "verification/decline-integer-2026-11-13/initial-logs/0-decline_integer_precision_20261113.log": "af963ec26c3331a70eda0db021c4fc3083f9715b50eca6c8f4839306d4c49671",
+    "verification/decline-integer-2026-11-13/initial-logs/1-decline_integer_precision_20261113.log": "a2a9ecf81d97dc8e6c6cc335ef69446b67b1b1356cc575a71dba21d743f1e607",
+    "verification/decline-integer-2026-11-13/initial-logs/2-decline_boundaries_20261110.log": "3a5abe739cfc5c39f0aa725d851f7b4c4be818f1bac3f26d3bff05964b21a468",
+    "verification/decline-integer-2026-11-13/initial-logs/3-decline_quality_20261110.log": "c762a14e3f3651a4c3d7392bbe86f12410bc927ac24b2582f7c9143d80f757e0",
+    "verification/decline-integer-2026-11-13/initial-logs/4-decline_quality_20261110.log": "38ca16cd60c2604b2c037276e0466d44f65c9c1fb1f4fde276ae05c82b2df298",
+    "verification/decline-integer-2026-11-13/initial-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-integer-2026-11-13/initial.json": "be233db6dad06bfd5cd04bb614a4b1f577cbd4db303675227fb768da83523e30",
+    "verification/decline-integer-2026-11-13/shared-regression-logs/0-local_data_v238.log": "9bd7b879a98bdc66eb9956cfef0d699f69d5a946148c347e82c7bd64f358313a",
+    "verification/decline-integer-2026-11-13/shared-regression-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-integer-2026-11-13/shared-regression.json": "830206adf65ec0181ff85bae4e8c620b446e8dec20223a01d2266efaec2be1c4",
+    "verification/decline-integer-2026-11-13/syntax.json": "e25a0efbf9049979fcb980f559023745d525714d96f0477878e7339535ed91e7"
+  }
+}

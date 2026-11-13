@@ -1,0 +1,37 @@
+{
+  "oracle": "Python arbitrary-precision integer arithmetic:5*current <=4*previous",
+  "cases": [
+    {
+      "previous": 9007199254740993,
+      "current": 7205759403792794,
+      "five_current": "36028797018963970",
+      "four_previous": "36028797018963972",
+      "exact_integer_alert": true,
+      "within_safe_integer_contract": false
+    },
+    {
+      "previous": 9007199254740990,
+      "current": 7205759403792792,
+      "five_current": "36028797018963960",
+      "four_previous": "36028797018963960",
+      "exact_integer_alert": true,
+      "within_safe_integer_contract": true
+    },
+    {
+      "previous": 9007199254740991,
+      "current": 7205759403792792,
+      "five_current": "36028797018963960",
+      "four_previous": "36028797018963964",
+      "exact_integer_alert": true,
+      "within_safe_integer_contract": true
+    },
+    {
+      "previous": 9007199254740991,
+      "current": 7205759403792793,
+      "five_current": "36028797018963965",
+      "four_previous": "36028797018963964",
+      "exact_integer_alert": false,
+      "within_safe_integer_contract": true
+    }
+  ]
+}
