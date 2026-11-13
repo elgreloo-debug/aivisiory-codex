@@ -1,0 +1,6 @@
+{
+  "status": "REPRODUCED_PDF_TOO_LARGE",
+  "observed": "Maximum saved365/364 report renders in UI but PDF throws PDF_TOO_LARGE at Pdf.php line22 (5000 lines)",
+  "test_cleanup_issue": "Exception attempted browser.close after sync_playwright stopped, interrupting finally cleanup",
+  "recovery": "Own synthetic fixture records/session/state and matching temporary server/log explicitly cleaned before retry"
+}

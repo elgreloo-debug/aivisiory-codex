@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "Read-only checks of already generated PDFs; no rerender",
+  "checks": 8,
+  "locales": {
+    "en": {
+      "recommendation_headers": 364,
+      "method_occurrences": 364
+    },
+    "ru": {
+      "recommendation_headers": 364,
+      "method_occurrences": 364
+    },
+    "uk": {
+      "recommendation_headers": 364,
+      "method_occurrences": 364
+    },
+    "ua": {
+      "recommendation_headers": 364,
+      "method_occurrences": 364
+    }
+  }
+}

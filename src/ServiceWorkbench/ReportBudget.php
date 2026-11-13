@@ -5,11 +5,13 @@ require_once __DIR__.'/../Services/LocalDataProcessors.php';
 /** Storage bytes, distinct from input/file limits. No truncation of accepted reports. */
 final class ReportBudget {
  public const DEFAULT_BYTES=524288,DECLINE_BYTES=2097152;
- public static function limit(string $service,array $report,bool $providerExecution=false):int{
+ public static function isCurrentLocalDecline(string $service,array $report,bool $providerExecution=false):bool{
   return !$providerExecution&&$service==='decline_detection'&&($report['service']??null)===$service
    &&($report['source']??null)==='USER_SUPPLIED_DATA'
-   &&($report['version']??null)===\AIVisiory\Services\LocalDataProcessors::DECLINE_VERSION
-   ?self::DECLINE_BYTES:self::DEFAULT_BYTES;
+   &&($report['version']??null)===\AIVisiory\Services\LocalDataProcessors::DECLINE_VERSION;
+ }
+ public static function limit(string $service,array $report,bool $providerExecution=false):int{
+  return self::isCurrentLocalDecline($service,$report,$providerExecution)?self::DECLINE_BYTES:self::DEFAULT_BYTES;
  }
  public static function assertFits(string $service,array $report,string $json,bool $providerExecution=false):void{
   if(strlen($json)>self::limit($service,$report,$providerExecution))throw new \InvalidArgumentException('REPORT_TOO_LARGE');

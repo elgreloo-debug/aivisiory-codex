@@ -1,0 +1,18 @@
+[
+  {
+    "file": "src/ServiceWorkbench/ReportBudget.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/PdfBudget.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/Pdf.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/pdf_budget_20261113.php",
+    "exit_code": 0
+  }
+]
