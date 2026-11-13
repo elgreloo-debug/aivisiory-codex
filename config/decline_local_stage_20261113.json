@@ -46,8 +46,11 @@
       "id": "bounded_load",
       "title_ru": "Ограниченная нагрузка",
       "done_when": "Зафиксированный локальный профиль 365 точек, повторы/несколько исполнителей, время/RAM/сохранность и ошибки. Измерения не являются production SLA или runtime enforcement.",
-      "status": "OPEN",
-      "evidence": []
+      "status": "COMPLETE_LOCAL",
+      "evidence": [
+        "verification/decline-bounded-load-2026-11-13/receipt.json"
+      ],
+      "closed_at": "2026-11-13"
     },
     {
       "id": "comparison_reanalysis",
@@ -78,5 +81,5 @@
       "evidence": []
     }
   ],
-  "current_completed": 3
+  "current_completed": 4
 }

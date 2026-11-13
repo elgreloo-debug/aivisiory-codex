@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "profile": {
+    "points": 365,
+    "alerts": 364,
+    "workers": 4,
+    "writes_per_worker": 8,
+    "replays_per_worker": 8,
+    "overlimit_attempts_per_worker": 8,
+    "php_memory_limit_mib": 128,
+    "watchdog_seconds": 90,
+    "locales": [
+      "en",
+      "ru",
+      "uk",
+      "ua"
+    ]
+  },
+  "checks": [
+    {
+      "name": "USER_SUPPLIED_DATA own fixture cleaned",
+      "pass": true
+    }
+  ],
+  "profiles": [],
+  "fixtures_cleaned": 1,
+  "limits": [
+    "Short local workload, not endurance/production SLA",
+    "PHP peak allocation is not container RSS/CPU or a host resource limit",
+    "No PDF/browser/provider requests"
+  ]
+}

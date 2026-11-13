@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "changed_secret_patterns": "PASS",
+  "local_doc_links": "PASS",
+  "diff_check": "PASS",
+  "php_syntax": "PASS",
+  "python_syntax": "PASS",
+  "initial_attempts": "dl builtin name collision before workload; JSON field order comparison fixed, original failed report retained",
+  "issues": []
+}
