@@ -4,15 +4,15 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план. Этот этап — только документация:тесты приложения/контейнеры/API не запускались, статусы приёмки не менялись.
 
-## Последний этап P0: конкретные рекомендации о падении
+## Последний этап P0: календарь и строгий ввод decline
 
-Метод decline-evidence-advice-20261113: alerts дополнены previous_date/comparison_days (UTC calendar interval). Рекомендации EN/RU/UK+UA называют две даты, значения и процент, предлагают проверить ту же метрику/единицы/фильтры/timezone/полноту и журнал изменений. Причина не устанавливается; менять сайт только по сигналу не предлагается. Для разреженных рядов явно нет ежедневной интерполяции. Quality suppression,zero base,unknown costs/impact сохранены. Старые отчёты читаются; прежний request key конфликтует; PDF budget поддерживает предыдущую safe-integer методику. [Receipt](../verification/decline-specific-advice-2026-11-13/receipt.json).
+Подтверждены два дефекта:2011-12-30 принималась вUTC иотклонялась приhost Pacific/Apia;неподдерживаемые currency/metric/unit поля могли молча игнорироваться. Метод decline-strict-input-20261113:дляdecline даты проверяются вUTC,root допускает history/_source_context/служебный _input_origin,точки только date/value. Origin можно опустить либо USER_IMPORTED;явныйnull ипрочие неподдерживаемые значения отклоняются до удаления маркера Executor. Другие услуги/series branches не меняют контракт. [Receipt](../verification/decline-input-calendar-2026-11-13/receipt.json).
 
-106 semantic checks +703 зависимых assertions PASS,9 PHP-профилей;101 actual maximum HTTP/Chromium/PDF +12 read-only PDF oracles PASS,всего922. Все364 рекомендации уникальны по описанию и имеют свои даты/интервалы;API immutable. Syntax11PHP/финальные правки/Python compile PASS. Первый semantic-тест ожидал observation вместо observations; оснастка исправлена. Визуальное ревью уточнило грамматику интервала1; выполнен финальный профиль после правки. PDF-оракулы удаляют только точные повторные headers/footers и нормализуют пробелы при проверке фраз через страницу; оригиналы сохранены.
+46 calendar/schema и40 MySQL checks PASS:5host timezones,skipped civil date,DST leap/calendar,неизменностьtimezone/input,неизвестныеполя,качество,atomic rejection иreplay междуhost zones. Ещё696 assertions в10профилях PASS;итог12профилей/782проверки. Ошибки первичной оснастки уточнили существующий INVALID_INPUT_ORIGIN ивыполнение origin guard доunset;числовые ожидания не ослаблялись. Syntax12PHP/Pythoncompile PASS.
 
-Финальные PDF267–296 страниц: полные и более конкретные, но не компактные. Выборочно просмотрена RU148,явной обрезки нет. Cleanup чистый,provider API0,production off,0/35 и0/349. Полные service/factor gates не закрыты.
+Новая версия даётold-key conflict/несопоставимость;старые отчёты читаются без миграции. PdfBudget сохраняет25000строк длядвух предыдущих локальных методик,исключаяprovider/import;прочим5000. Store максимум365 проверен,большойPDF/Chromium не повторялись:шаблон/данные результата не менялись,покрытытолькоinput guard/версия. Cleanup чистый,API0,production off,0/35 и0/349.
 
-Предыдущие P0: [понятные контрактные поля](../verification/decline-readable-contract-2026-11-13/receipt.json), [max UI/PDF](../verification/decline-max-presentation-2026-11-13/receipt.json), [сохранение2MiB](../verification/decline-max-report-2026-11-13/receipt.json), [safe integer](../verification/decline-integer-2026-11-13/receipt.json). Старые sealed proofs не переписывались.
+ПредыдущиеP0: [конкретные рекомендации](../verification/decline-specific-advice-2026-11-13/receipt.json), [понятные контрактные поля](../verification/decline-readable-contract-2026-11-13/receipt.json), [max UI/PDF](../verification/decline-max-presentation-2026-11-13/receipt.json), [storage2MiB](../verification/decline-max-report-2026-11-13/receipt.json), [safe integers](../verification/decline-integer-2026-11-13/receipt.json). Sealed proofs не переписывались.
 
 ## Ранее подтверждённые локальные этапы
 
@@ -35,7 +35,7 @@
 
 ## Следующий шаг и блокеры
 
-Продолжать P0-приёмку decline_detection по [матрице](SERVICE_GAP_MATRIX_RU.md) и [контракту](DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md): неоднозначные входы, календарь/timezones и остальные quality/input ветви; затем нагрузку. Компактность и хронология больших PDF остаются открытыми. Не возвращаться постоянно к мелким UI-пакетам. Для следующей локальной работы внешние доступы не нужны. Реальные ряды нужны для подтверждения фактического источника; ручные Safari/screen-reader/PDF-UA требуют отдельного прохождения.
+Продолжать P0-приёмку decline_detection по [матрице](SERVICE_GAP_MATRIX_RU.md) и [контракту](DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md): оставшиеся quality/input ветви по матрице и ограниченный нагрузочный профиль услуги. Календарь host timezone и строгие поля закрыты в указанной области. Компактность и хронология больших PDF остаются открытыми. Не возвращаться постоянно к мелким UI-пакетам. Для следующей локальной работы внешние доступы не нужны. Реальные ряды нужны для подтверждения фактического источника; ручные Safari/screen-reader/PDF-UA требуют отдельного прохождения.
 
 Затем другие доступные P0: очередь/активные задания, source-file bytes, deadline/RAM и client preflight; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
 

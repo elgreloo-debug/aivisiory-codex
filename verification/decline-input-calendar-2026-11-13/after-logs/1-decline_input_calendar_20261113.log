@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: bad schema rejected en in /var/www/html/tests/integration/decline_input_calendar_20261113.php:7
+Stack trace:
+#0 /var/www/html/tests/integration/decline_input_calendar_20261113.php(14): dci()
+#1 {main}
+  thrown in /var/www/html/tests/integration/decline_input_calendar_20261113.php on line 7

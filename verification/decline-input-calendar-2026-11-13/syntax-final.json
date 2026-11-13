@@ -1,0 +1,18 @@
+[
+  {
+    "file": "src/ServiceWorkbench/Executor.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/Services/LocalDataProcessors.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/decline_input_calendar_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/decline_input_calendar_20261113.php",
+    "exit_code": 0
+  }
+]
