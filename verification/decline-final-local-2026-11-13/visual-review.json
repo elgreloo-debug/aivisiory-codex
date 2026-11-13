@@ -1,0 +1,18 @@
+{
+  "status": "PASS_SCOPED",
+  "reviewer": "Codex visual inspection of Poppler contact sheets",
+  "scope": "12 selected final pages: front matter, early chronological block, middle, final in EN/RU/UA",
+  "observations": [
+    "All selected pages have readable Unicode, consistent margins and footer separation",
+    "Shared terms precede chronological observations and paired advice",
+    "No clipping or overlapping text observed on selected pages",
+    "Long multi-page report remains long; repeated invariant contract removed without content truncation"
+  ],
+  "not_claimed": [
+    "Every page manually reviewed",
+    "Screen-reader traversal",
+    "PDF-UA conformance",
+    "Safari/Firefox acceptance"
+  ],
+  "final_contact": "pdf-final/visual-contact.png"
+}

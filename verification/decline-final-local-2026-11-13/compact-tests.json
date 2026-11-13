@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_compact_pdf_20261113.php",
+      "status": "FAIL",
+      "log": "verification/decline-final-local-2026-11-13/compact-tests-logs/0-decline_compact_pdf_20261113.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: bounded current producer selected in /var/www/html/tests/decline_compact_pdf_20261113.php:5\nStack trace:\n#0 /var/www/html/tests/decline_compact_pdf_20261113.php(10): dpc()\n#1 {main}\n  thrown in /var/www/html/tests/decline_compact_pdf_20261113.php on line 5\n",
+      "seconds": 0.076
+    }
+  ],
+  "assertions_enabled": true
+}

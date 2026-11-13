@@ -1,0 +1,78 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_compact_pdf_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-final-local-2026-11-13/final-php-logs/0-decline_compact_pdf_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":40933,\"profiles\":[{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"en\",\"pages\":187,\"generic_control_pages\":267,\"pdf_bytes\":3526958,\"file\":\"compact-supplied-en.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"ru\",\"pages\":211,\"generic_control_pages\":296,\"pdf_bytes\":3735789,\"file\":\"compact-supplied-ru.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"uk\",\"pages\":203,\"generic_control_pages\":283,\"pdf_bytes\":3696538,\"file\":\"compact-supplied-uk.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"ua\",\"pages\":203,\"generic_control_pages\":283,\"pdf_bytes\":3696538,\"file\":\"compact-supplied-ua.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"en\",\"pages\":187,\"generic_control_pages\":267,\"pdf_bytes\":3526974,\"file\":\"compact-imported-en.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"ru\",\"pages\":211,\"generic_control_pages\":288,\"pdf_bytes\":3735706,\"file\":\"compact-imported-ru.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"uk\",\"pages\":203,\"generic_control_pages\":283,\"pdf_bytes\":3696554,\"file\":\"compact-imported-uk.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"ua\",\"pages\":203,\"generic_control_pages\":283,\"pdf_bytes\":3696554,\"file\":\"compact-imported-ua.pdf\"}]}\n",
+      "seconds": 11.294
+    },
+    {
+      "file": "tests/pdf_pagination_20261106.php",
+      "status": "PASS",
+      "log": "verification/decline-final-local-2026-11-13/final-php-logs/1-pdf_pagination_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 766 pagination assertions\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/pdf_budget_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-final-local-2026-11-13/final-php-logs/2-pdf_budget_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":15,\"scope\":\"Scoped PDF line bounds,exact boundary,provider\\/import\\/other-service isolation\"}\n",
+      "seconds": 0.016
+    },
+    {
+      "file": "tests/pdf_unicode_20261105.php",
+      "status": "PASS",
+      "log": "verification/decline-final-local-2026-11-13/final-php-logs/3-pdf_unicode_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 31 Unicode font/render assertions\n",
+      "seconds": 1.606
+    },
+    {
+      "file": "tests/recommendation_value_text_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-final-local-2026-11-13/final-php-logs/4-recommendation_value_text_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":174,\"scope\":\"Known decline contract values localized; unknown\\/zero\\/other-service values retained; immutable safe HTML EN\\/RU\\/UA\"}\n",
+      "seconds": 0.047
+    },
+    {
+      "file": "tests/saved_metric_comparison_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-final-local-2026-11-13/final-php-logs/5-saved_metric_comparison_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":222,\"scope\":\"Three real producers; exact scalar filters, paging, identity, missing\\/null, invalid requests, locale dictionaries and selected-page PDF rendering\"}\n",
+      "seconds": 0.479
+    },
+    {
+      "file": "tests/comparison_source_context_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-final-local-2026-11-13/final-php-logs/6-comparison_source_context_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}\n",
+      "seconds": 0.223
+    },
+    {
+      "file": "tests/integration/decline_comparison_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-final-local-2026-11-13/final-php-logs/7-decline_comparison_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":1064,\"pdf_text_checks\":80,\"fixtures_cleaned\":8,\"scope\":\"Actual disposable MySQL reanalysis and scalar comparisons both origins\\/four locale aliases; legacy snapshots are in-memory; actual HTML\\/PDF text, not browser\\/visual\\/PDF-UA\"}\n",
+      "seconds": 5.071
+    }
+  ],
+  "assertions_enabled": true
+}

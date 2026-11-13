@@ -1,0 +1,18 @@
+{
+  "firefox": {
+    "launch": "UNAVAILABLE",
+    "reason": "BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/firefox-1538/firefox/firefox"
+  },
+  "webkit": {
+    "launch": "UNAVAILABLE",
+    "reason": "BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/webkit-2336/pw_run.sh"
+  },
+  "screen_reader": {
+    "orca_installed": false,
+    "manual_traversal": "NOT_PERFORMED"
+  },
+  "safari": {
+    "status": "NEEDS_MANUAL",
+    "reason": "No genuine Safari/macOS session in this Linux environment; WebKit is not Safari acceptance"
+  }
+}

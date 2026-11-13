@@ -1,0 +1,12 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "history has accessible name en",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual local HTTP/Chromium states, loading/offline/lost-response retry, strict errors, keyboard/mobile; synthetic data; not manual screen-reader or Safari/PDF-UA"
+}

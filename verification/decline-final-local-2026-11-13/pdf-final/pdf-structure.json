@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "profiles": [
+    {
+      "lang": "en",
+      "pages": 187,
+      "nonempty_pages": true,
+      "marked": true,
+      "language": "en"
+    },
+    {
+      "lang": "ru",
+      "pages": 211,
+      "nonempty_pages": true,
+      "marked": true,
+      "language": "ru"
+    },
+    {
+      "lang": "ua",
+      "pages": 203,
+      "nonempty_pages": true,
+      "marked": true,
+      "language": "uk"
+    }
+  ],
+  "scope": "pypdf structure/nonempty pages/language; selected Poppler pages prepared for visual review, not PDF-UA validation"
+}

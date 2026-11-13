@@ -1,0 +1,1 @@
+{"status":"PASS","checks":1064,"pdf_text_checks":80,"fixtures_cleaned":8,"scope":"Actual disposable MySQL reanalysis and scalar comparisons both origins\/four locale aliases; legacy snapshots are in-memory; actual HTML\/PDF text, not browser\/visual\/PDF-UA"}

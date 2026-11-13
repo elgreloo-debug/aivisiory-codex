@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "archive": "pdf-evidence.tar.gz",
+  "raw_bytes": 73278227,
+  "archive_bytes": 11488718,
+  "files": {
+    "compact-imported-en.pdf": {
+      "sha256": "d50819539a64ac01f2353f86572d8aa6873dcf76daabc8f864a2f797768192e7",
+      "bytes": 3526972
+    },
+    "compact-imported-ru.pdf": {
+      "sha256": "b2516e67f05ef5872e76be22227e8141d1ca0d837ffebf1bd29ce460bdbb683c",
+      "bytes": 3735152
+    },
+    "compact-imported-ua.pdf": {
+      "sha256": "bc8f1418996033e2dc65c0fc18bbe9685b5c657877593559a0b6953e9554b2b9",
+      "bytes": 3696610
+    },
+    "compact-imported-uk.pdf": {
+      "sha256": "dcd0f0d51929a7aa03a54f37c2ad24bacbaee392471b612cf5d8f39c86c1e861",
+      "bytes": 3696610
+    },
+    "compact-supplied-en.pdf": {
+      "sha256": "2984b377e968146b1f2ef782cedebb13f29df7254ef5ec3f117a63c9a8eb3ef4",
+      "bytes": 3526956
+    },
+    "compact-supplied-ru.pdf": {
+      "sha256": "30c9f7fe50df7bcb527b79d83f066e72f171578e06b5014659a7aae728f70739",
+      "bytes": 3735233
+    },
+    "compact-supplied-ua.pdf": {
+      "sha256": "3c6cb3f38dab9bd3e76ad072abd47e2793d35233529ed1ff2af61083a3e0a327",
+      "bytes": 3696594
+    },
+    "compact-supplied-uk.pdf": {
+      "sha256": "50803012b9d361e32a2da3e02801a9e02a0e68ae17471a65eacd59f6c032403e",
+      "bytes": 3696594
+    },
+    "http-max/decline-max-en.pdf": {
+      "sha256": "77ea7730b945d3e4f4818586a12f07ca6d175050a616d346f5ab06ec1da407b9",
+      "bytes": 3526976
+    },
+    "http-max/decline-max-ru.pdf": {
+      "sha256": "cbb3bf7d66228fe9f622806e0aec7dfdc9c497198513e044581d84e6489991ce",
+      "bytes": 3735807
+    },
+    "http-max/decline-max-ua.pdf": {
+      "sha256": "00652ae2139772de433ced4c953f8ded8f1e9cfb44f1b9d56ceb33dafeaa24ba",
+      "bytes": 3696556
+    },
+    "http-max/decline-max-uk.pdf": {
+      "sha256": "40a4fee9f4fa42695cb9f6cf08a93a26a7df3b53406034158208fe57b2c74285",
+      "bytes": 3696556
+    },
+    "pdf-final/compact-imported-en.pdf": {
+      "sha256": "a59d5e9ac50c9fe906324ec1cf9a9ac34b19740199bbcbf2eed3681e4dccfeaa",
+      "bytes": 3526974
+    },
+    "pdf-final/compact-imported-ru.pdf": {
+      "sha256": "25c28c215d1240d59af66f0f5e6f5b5e919371b061a07c30c0640cb60328695c",
+      "bytes": 3735706
+    },
+    "pdf-final/compact-imported-ua.pdf": {
+      "sha256": "aefcb40ab67e5158190eacd6bfbd1802f7683657ff0ac1da212e12d1bc3872c3",
+      "bytes": 3696554
+    },
+    "pdf-final/compact-imported-uk.pdf": {
+      "sha256": "c5269d4afd9c886deedb645e35747752c5fcc0343a158fd6f6f599247d5000e0",
+      "bytes": 3696554
+    },
+    "pdf-final/compact-supplied-en.pdf": {
+      "sha256": "214c3ca771787adf2ec11b7bdc21b3a7c38ddfeebedd77b36b03527e42976fb5",
+      "bytes": 3526958
+    },
+    "pdf-final/compact-supplied-ru.pdf": {
+      "sha256": "9794800c1e9f538002cf7e62174e727d4e5fb0bf509bb06ce2ce0f833ea3dfb2",
+      "bytes": 3735789
+    },
+    "pdf-final/compact-supplied-ua.pdf": {
+      "sha256": "aaa6e06360af7e05076565f6922d05a86eb5561724ba28766bd8e8ad554ae453",
+      "bytes": 3696538
+    },
+    "pdf-final/compact-supplied-uk.pdf": {
+      "sha256": "82932e463b47fdabac3a22d09abf0df8d62f663f792cf8b15ee678e875a36c18",
+      "bytes": 3696538
+    }
+  },
+  "cleanup": "Only generated unsealed PDFs compressed reversibly; every archive entry checksum verified before removing its generated loose duplicate; no user data or prior sealed proofs touched"
+}

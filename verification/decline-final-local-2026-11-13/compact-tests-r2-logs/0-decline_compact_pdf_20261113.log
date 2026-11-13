@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught InvalidArgumentException: PDF_TOO_LARGE in /var/www/html/src/ServiceWorkbench/PdfBudget.php:14
+Stack trace:
+#0 /var/www/html/src/ServiceWorkbench/Pdf.php(23): AIVisiory\ServiceWorkbench\PdfBudget::assertFits()
+#1 /var/www/html/tests/decline_compact_pdf_20261113.php(12): AIVisiory\ServiceWorkbench\Pdf::render()
+#2 {main}
+  thrown in /var/www/html/src/ServiceWorkbench/PdfBudget.php on line 14
