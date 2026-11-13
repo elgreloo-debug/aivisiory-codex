@@ -1,0 +1,32 @@
+{
+  "version": "groq-project-queue-20261113-v1",
+  "scope": "Opt-in GroqJobService project queue only, synthetic disposable MySQL acceptance. Not all application queues, deadlines, RAM, production worker or live provider operations.",
+  "denominator": 3,
+  "current_completed": 3,
+  "tasks": [
+    {
+      "id": "project_admission",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Two QUEUED per tenant/project across users, reject before reservation, replay/cancel/busy lock handling",
+      "evidence": [
+        "verification/groq-pilot-queue-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "project_claim",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "One RUNNING or REVIEW_REQUIRED per tenant/project, independent claim race, no extra provider dispatch, active slot reuse",
+      "evidence": [
+        "verification/groq-pilot-queue-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "eligible_progress",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Blocked oldest project does not starve eligible other project; unresolved review holds exposure; local quota UI/financial regression",
+      "evidence": [
+        "verification/groq-pilot-queue-2026-11-13/receipt.json"
+      ]
+    }
+  ]
+}

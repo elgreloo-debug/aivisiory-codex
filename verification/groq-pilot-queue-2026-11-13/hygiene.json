@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "changed_text_secrets": "PASS",
+  "local_document_links": "PASS",
+  "diff_check": "PASS",
+  "python_compile": "PASS",
+  "php_syntax_files": 5,
+  "issues": [],
+  "fixture_cleanup": "PHP finally and browser cleanup completed; private synthetic pricing/key config removed",
+  "runtime_note": "Temporary exec-server disconnect; status refreshed and existing browser process collected successfully; no blind rerun"
+}

@@ -65,3 +65,5 @@ P0 decline: decline-strict-input-20261113 устраняет host-timezone за�
 Локальный decline **7/8 (+2)**:compact PDF иUIstates закрыты. 8PHPпрофилей/43398assertions,201HTTP/Chromiumchecks,20byte-identicallegacy/non-declinePDFpairs PASS. Остаётсяреальнаяmanualaccessibility/Firefox/Safari/PDF-UA. Полные0/35 и0/349,productionoff. [Receipt](../verification/decline-final-local-2026-11-13/receipt.json).
 
 P0 client source-file preflight: отдельныйэтап **3/3 (+3)**,2формы/EN/RU/UA/обафлага,697проверок PASS. 16MiB opt-in на File.size доreader/POST;не серверныйoriginal-byte enforcement. Флагглобально не включён. [Receipt](../verification/source-file-preflight-2026-11-13/receipt.json). Decline7/8безизменений;полные0/35 и0/349.
+
+Groq project queue opt-in: отдельныйлокальныйэтап **3/3 (+3)**,7PHPпрофилей/304assertions+42ChromiumHTTPchecks PASS. ProjectQUEUED2/active1(RUNNING/REVIEW_REQUIRED),cross-user races,financialrefusal/cancel/replay,workerprogress/busygate. ТолькоGroqJobService;другиеочереди/deadline/RAM/deployment остаютсяоткрыты. Flagsглобально не включены,providerAPI0. [Receipt](../verification/groq-pilot-queue-2026-11-13/receipt.json).
