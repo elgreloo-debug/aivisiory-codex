@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/ServiceWorkbench/Executor.php';require_once __DIR__.'/../src/ServiceWorkbench/View.php';
+use AIVisiory\ServiceWorkbench\{Executor,View};
+$f=json_decode(file_get_contents(__DIR__.'/fixtures/decline_quality_truth_table_20261113.json'),true,64,JSON_THROW_ON_ERROR);$n=0;
+function qt(bool $ok,string $name):void{global $n;if(!$ok)throw new RuntimeException($name);$n++;}
+foreach(['en','ru','uk','ua'] as $lang)foreach([false,true] as $imported){
+ foreach($f['valid'] as $case){$input=['history'=>$f['history']];if($case['context_present'])$input['_source_context']=$case['context'];if($imported)$input['_input_origin']='USER_IMPORTED';$before=serialize($input);$r=Executor::run('decline_detection',$input,7,$lang);$q=$r['detail']['data_quality'];$blocked=$case['expected_suppressed'];
+  qt($r['metrics']===['points_checked'=>3,'alerts'=>2],'observations not false zero');qt(array_column($r['detail']['alerts'],'date')===$f['expected_alert_dates'],'independent dates');qt(array_map('floatval',array_column($r['detail']['alerts'],'change_percent'))===array_map('floatval',$f['expected_change_percent']),'independent -20/-25 oracle');qt($q['recommendations_suppressed']===$blocked,'explicit truth table '.$case['id']);qt(array_column($q['reasons'],'code')===$case['expected_reasons'],'reason codes '.$case['id']);qt($q['independently_verified']===false,'caller cannot authenticate provider');
+  qt($case['context_present']?(isset($q['declared_contexts']['dataset'])&&$q['declared_contexts']['dataset']==$case['expected_declared']):$q['declared_contexts']===[],'only declared booleans retained as quality');qt(count($r['recommendations'])===($blocked?0:2)&&count($r['checks'])===($blocked?0:2),'advice/findings gate');qt(serialize($input)===$before,'input immutable');
+  foreach($r['recommendations'] as $rec)qt(($rec['confidence']['data_quality']??null)==='USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED'&&$rec['cost_basis']['amount']===null,'no verified or financial claim');
+  $html=View::render(['id'=>1,'created_at'=>'2026-11-13 10:00:00','result'=>$r],$lang);$dom=new DOMDocument();@$dom->loadHTML('<?xml encoding="UTF-8">'.$html);$x=new DOMXPath($dom);qt($x->query('//details[@class="recommendation"]')->length===($blocked?0:2),'UI gate');$warning=match($lang){'ru'=>'Рекомендации по снижению отключены','uk','ua'=>'Рекомендації щодо зниження вимкнено',default=>'Decline recommendations are disabled'};qt(str_contains($html,$warning)===$blocked,'localized warning follows truth table');
+ }
+ foreach($f['invalid'] as $case){$input=['history'=>$f['history'],'_source_context'=>$case['context']];if($imported)$input['_input_origin']='USER_IMPORTED';$before=serialize($input);try{Executor::run('decline_detection',$input,7,$lang);throw new LogicException('invalid quality accepted '.$case['id']);}catch(InvalidArgumentException $e){qt($e->getMessage()==='INVALID_SOURCE_CONTEXT','invalid typed quality '.$case['id']);}qt(serialize($input)===$before,'invalid input immutable');}
+}
+echo json_encode(['status'=>'PASS','checks'=>$n,'valid_cases'=>count($f['valid']),'invalid_cases'=>count($f['invalid']),'scope'=>'Independent declared-quality truth table both local origins EN/RU/UA;observations,reason codes,unverified provenance,UI and malformed types']).PHP_EOL;

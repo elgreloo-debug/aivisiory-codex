@@ -1,0 +1,10 @@
+[
+  {
+    "file": "tests/decline_quality_truth_table_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/decline_quality_truth_table_20261113.php",
+    "exit_code": 0
+  }
+]

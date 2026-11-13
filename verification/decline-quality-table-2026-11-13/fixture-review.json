@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "valid_cases": 12,
+  "invalid_cases": 22,
+  "boolean_combinations": 9,
+  "unique_case_ids": true,
+  "expectations": "Explicit fixture truth table,not a snapshot of implementation",
+  "prior_origin_runtime_sha256_unchanged": {
+    "src/ServiceWorkbench/PdfBudget.php": "b9423d2caaa6a8d55ad3b8610d0028a5c832ef06ad44f84937db6f046af12654",
+    "src/ServiceWorkbench/RecommendationValueText.php": "9d4f826c98eb3ab9202dc54a4a8fd8a77d56cd6bd402fa5bd2147458b216e040",
+    "src/ServiceWorkbench/ReportBudget.php": "596bd635c2e842a63a68d26ae7c6192101970c02a0fc7d49aa388247b6a32e31"
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "scope": "Independent declared-quality truth table;caller verification claims are not authentication. Sparse supplied endpoints remain observations,not complete daily series.",
+  "history": [
+    {
+      "date": "2026-10-01",
+      "value": 100
+    },
+    {
+      "date": "2026-10-02",
+      "value": 80
+    },
+    {
+      "date": "2026-10-05",
+      "value": 60
+    }
+  ],
+  "expected_alert_dates": [
+    "2026-10-02",
+    "2026-10-05"
+  ],
+  "expected_change_percent": [
+    -20,
+    -25
+  ],
+  "valid": [
+    {
+      "id": "absent",
+      "context_present": false,
+      "context": {},
+      "expected_suppressed": false,
+      "expected_reasons": [],
+      "expected_declared": {}
+    },
+    {
+      "id": "empty",
+      "context_present": true,
+      "context": {},
+      "expected_suppressed": false,
+      "expected_reasons": [],
+      "expected_declared": {}
+    },
+    {
+      "id": "complete_only",
+      "context_present": true,
+      "context": {
+        "complete": true
+      },
+      "expected_suppressed": false,
+      "expected_reasons": [],
+      "expected_declared": {
+        "complete": true
+      }
+    },
+    {
+      "id": "incomplete_only",
+      "context_present": true,
+      "context": {
+        "complete": false
+      },
+      "expected_suppressed": true,
+      "expected_reasons": [
+        "DECLARED_INCOMPLETE"
+      ],
+      "expected_declared": {
+        "complete": false
+      }
+    },
+    {
+      "id": "unsampled_only",
+      "context_present": true,
+      "context": {
+        "sampled": false
+      },
+      "expected_suppressed": false,
+      "expected_reasons": [],
+      "expected_declared": {
+        "sampled": false
+      }
+    },
+    {
+      "id": "sampled_only",
+      "context_present": true,
+      "context": {
+        "sampled": true
+      },
+      "expected_suppressed": true,
+      "expected_reasons": [
+        "DECLARED_SAMPLED"
+      ],
+      "expected_declared": {
+        "sampled": true
+      }
+    },
+    {
+      "id": "complete_unsampled",
+      "context_present": true,
+      "context": {
+        "complete": true,
+        "sampled": false
+      },
+      "expected_suppressed": false,
+      "expected_reasons": [],
+      "expected_declared": {
+        "complete": true,
+        "sampled": false
+      }
+    },
+    {
+      "id": "incomplete_unsampled",
+      "context_present": true,
+      "context": {
+        "complete": false,
+        "sampled": false
+      },
+      "expected_suppressed": true,
+      "expected_reasons": [
+        "DECLARED_INCOMPLETE"
+      ],
+      "expected_declared": {
+        "complete": false,
+        "sampled": false
+      }
+    },
+    {
+      "id": "complete_sampled",
+      "context_present": true,
+      "context": {
+        "complete": true,
+        "sampled": true
+      },
+      "expected_suppressed": true,
+      "expected_reasons": [
+        "DECLARED_SAMPLED"
+      ],
+      "expected_declared": {
+        "complete": true,
+        "sampled": true
+      }
+    },
+    {
+      "id": "incomplete_sampled",
+      "context_present": true,
+      "context": {
+        "complete": false,
+        "sampled": true
+      },
+      "expected_suppressed": true,
+      "expected_reasons": [
+        "DECLARED_INCOMPLETE",
+        "DECLARED_SAMPLED"
+      ],
+      "expected_declared": {
+        "complete": false,
+        "sampled": true
+      }
+    },
+    {
+      "id": "caller_verification_claim",
+      "context_present": true,
+      "context": {
+        "independently_verified": true,
+        "provider_verified": true,
+        "provider": "google_gsc"
+      },
+      "expected_suppressed": false,
+      "expected_reasons": [],
+      "expected_declared": {}
+    },
+    {
+      "id": "caller_claim_cannot_unblock",
+      "context_present": true,
+      "context": {
+        "complete": false,
+        "sampled": true,
+        "independently_verified": true
+      },
+      "expected_suppressed": true,
+      "expected_reasons": [
+        "DECLARED_INCOMPLETE",
+        "DECLARED_SAMPLED"
+      ],
+      "expected_declared": {
+        "complete": false,
+        "sampled": true
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "context_0",
+      "context": null
+    },
+    {
+      "id": "context_1",
+      "context": false
+    },
+    {
+      "id": "context_2",
+      "context": true
+    },
+    {
+      "id": "context_3",
+      "context": 0
+    },
+    {
+      "id": "context_4",
+      "context": "false"
+    },
+    {
+      "id": "context_5",
+      "context": [
+        true
+      ]
+    },
+    {
+      "id": "complete_0",
+      "context": {
+        "complete": null
+      }
+    },
+    {
+      "id": "complete_1",
+      "context": {
+        "complete": 0
+      }
+    },
+    {
+      "id": "complete_2",
+      "context": {
+        "complete": 1
+      }
+    },
+    {
+      "id": "complete_3",
+      "context": {
+        "complete": "true"
+      }
+    },
+    {
+      "id": "complete_4",
+      "context": {
+        "complete": "false"
+      }
+    },
+    {
+      "id": "complete_5",
+      "context": {
+        "complete": []
+      }
+    },
+    {
+      "id": "complete_6",
+      "context": {
+        "complete": {}
+      }
+    },
+    {
+      "id": "sampled_0",
+      "context": {
+        "sampled": null
+      }
+    },
+    {
+      "id": "sampled_1",
+      "context": {
+        "sampled": 0
+      }
+    },
+    {
+      "id": "sampled_2",
+      "context": {
+        "sampled": 1
+      }
+    },
+    {
+      "id": "sampled_3",
+      "context": {
+        "sampled": "true"
+      }
+    },
+    {
+      "id": "sampled_4",
+      "context": {
+        "sampled": "false"
+      }
+    },
+    {
+      "id": "sampled_5",
+      "context": {
+        "sampled": []
+      }
+    },
+    {
+      "id": "sampled_6",
+      "context": {
+        "sampled": {}
+      }
+    },
+    {
+      "id": "mixed_complete_bool_sampled_string",
+      "context": {
+        "complete": false,
+        "sampled": "true"
+      }
+    },
+    {
+      "id": "mixed_complete_number_sampled_bool",
+      "context": {
+        "complete": 1,
+        "sampled": false
+      }
+    }
+  ]
+}
