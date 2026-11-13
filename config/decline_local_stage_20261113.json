@@ -56,8 +56,11 @@
       "id": "comparison_reanalysis",
       "title_ru": "История и повторный анализ",
       "done_when": "Оба origin, методики/периоды/quality, причины несопоставимости, immutable history и UI/PDF. Никакой ложной причинности или автоматического исправления.",
-      "status": "OPEN",
-      "evidence": []
+      "status": "COMPLETE_LOCAL",
+      "evidence": [
+        "verification/decline-comparison-2026-11-13/receipt.json"
+      ],
+      "closed_at": "2026-11-13"
     },
     {
       "id": "compact_chronological_pdf",
@@ -81,5 +84,5 @@
       "evidence": []
     }
   ],
-  "current_completed": 4
+  "current_completed": 5
 }

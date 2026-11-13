@@ -1,0 +1,10 @@
+{
+  "scope": "Historical browser/API/scalar comparison implementation hashes; not a new browser run",
+  "unchanged": {
+    "public/api/local_reports.php": false,
+    "public/assets/js/dataset-comparison.js": true,
+    "src/ServiceWorkbench/DatasetComparisonText.php": true,
+    "src/ServiceWorkbench/DatasetComparisonView.php": true,
+    "src/ServiceWorkbench/SavedMetricComparison.php": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "php_syntax": "PASS",
+  "fixture_json": "PASS",
+  "changed_secret_patterns": "PASS",
+  "local_doc_links": "PASS",
+  "diff_check": "PASS",
+  "issues": []
+}

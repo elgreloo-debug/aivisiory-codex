@@ -1,0 +1,433 @@
+{
+  "scope": "Independent explicit scalar comparison expectations; no causal or dimension-level inference",
+  "cases": [
+    {
+      "id": "same_input",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ]
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ]
+      },
+      "expected_status": "COMPARABLE",
+      "expected_reason": null,
+      "mutation": null
+    },
+    {
+      "id": "shifted_equal_range",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ]
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-03",
+            "value": 100
+          }
+        ]
+      },
+      "expected_status": "COMPARABLE",
+      "expected_reason": null,
+      "mutation": null
+    },
+    {
+      "id": "different_duration",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ]
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-04",
+            "value": 100
+          }
+        ]
+      },
+      "expected_status": "INCOMPARABLE",
+      "expected_reason": "PERIOD_SCOPE_MISMATCH",
+      "mutation": null
+    },
+    {
+      "id": "quality_sampled",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ],
+        "_source_context": {
+          "property": "synthetic-property",
+          "timezone": "UTC",
+          "filters": {},
+          "complete": true,
+          "sampled": false
+        }
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-03",
+            "value": 100
+          }
+        ],
+        "_source_context": {
+          "property": "synthetic-property",
+          "timezone": "UTC",
+          "filters": {},
+          "complete": true,
+          "sampled": true
+        }
+      },
+      "expected_status": "INCOMPARABLE",
+      "expected_reason": "SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED",
+      "mutation": null
+    },
+    {
+      "id": "quality_complete",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ],
+        "_source_context": {
+          "property": "synthetic-property",
+          "timezone": "UTC",
+          "filters": {},
+          "complete": true,
+          "sampled": false
+        }
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-03",
+            "value": 100
+          }
+        ],
+        "_source_context": {
+          "property": "synthetic-property",
+          "timezone": "UTC",
+          "filters": {},
+          "complete": false,
+          "sampled": false
+        }
+      },
+      "expected_status": "INCOMPARABLE",
+      "expected_reason": "SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED",
+      "mutation": null
+    },
+    {
+      "id": "partial_context",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ],
+        "_source_context": {
+          "complete": true
+        }
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-03",
+            "value": 100
+          }
+        ],
+        "_source_context": {
+          "complete": true
+        }
+      },
+      "expected_status": "INCOMPARABLE",
+      "expected_reason": "INVALID_SOURCE_CONTEXT",
+      "mutation": null
+    },
+    {
+      "id": "timezone_scope",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ],
+        "_source_context": {
+          "property": "synthetic-property",
+          "timezone": "UTC",
+          "filters": {},
+          "complete": true,
+          "sampled": false
+        }
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-03",
+            "value": 100
+          }
+        ],
+        "_source_context": {
+          "property": "synthetic-property",
+          "timezone": "Europe/Kyiv",
+          "filters": {},
+          "complete": true,
+          "sampled": false
+        }
+      },
+      "expected_status": "INCOMPARABLE",
+      "expected_reason": "SAMPLE_SCOPE_MISMATCH",
+      "mutation": null
+    },
+    {
+      "id": "old_method",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ]
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-03",
+            "value": 100
+          }
+        ]
+      },
+      "expected_status": "INCOMPARABLE",
+      "expected_reason": "IDENTITY_MISMATCH",
+      "mutation": "version"
+    },
+    {
+      "id": "old_missing_provenance",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ]
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-03",
+            "value": 100
+          }
+        ]
+      },
+      "expected_status": "INCOMPARABLE",
+      "expected_reason": "MISSING_METRIC_PROVENANCE",
+      "mutation": "missing_provenance"
+    },
+    {
+      "id": "different_origin",
+      "baseline": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          },
+          {
+            "date": "2026-01-03",
+            "value": 60
+          }
+        ]
+      },
+      "current": {
+        "history": [
+          {
+            "date": "2026-02-01",
+            "value": 100
+          },
+          {
+            "date": "2026-02-02",
+            "value": 100
+          },
+          {
+            "date": "2026-02-03",
+            "value": 100
+          }
+        ]
+      },
+      "expected_status": "INCOMPARABLE",
+      "expected_reason": "IDENTITY_MISMATCH",
+      "mutation": "origin"
+    }
+  ]
+}
