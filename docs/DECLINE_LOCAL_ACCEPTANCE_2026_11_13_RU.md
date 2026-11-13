@@ -22,3 +22,11 @@
 - После возобновления MySQL был остановлен,PHP scheduler находился вrestart-backoff. Восстановлены существующие контейнеры без пересоздания БД/томов. Первые Docker exec не исполняли тесты;после healthy MySQL иrestart scheduler воспроизведение и проверки выполнены.
 
 Полный service gate остаётся OPEN:нужны независимое ревью остальных смысловых/качественных ветвей,пользовательские сообщения иполный UI/PDF/ручной объём,длительные нагрузки иподтверждённые реальные ряды при эксплуатации. Источник supplied,не проверенный провайдер;причина падения и бизнес-эффект не доказаны. Полные0/35 и0/349,production off,provider API0. [Receipt](../verification/decline-integer-2026-11-13/receipt.json).
+
+## Дополнение: максимальный сохраняемый отчёт
+
+Допустимые365точек/364decline alerts раньше не сохранялись:REPORT_TOO_LARGE при512KiB. Сам алгоритм отрабатывал корректно. [Baseline](../verification/decline-max-report-2026-11-13/before.json). Теперь ReportBudget допускает2MiB только для локальногоUSER_SUPPLIED_DATA decline_detection текущей методики безprovider execution. Проверяются service/source/version;прочим услугам,AI-import,provider execution и неизвестным identity прежние512KiB. Input/file limits не менялись,отчёты не обрезаются. Метод расчёта иего версия не меняются из-за исправления бюджета хранения.
+
+43 MySQL assertions подтверждают полное сохранение365/364 EN/RU/UK/UA,replay/immutability,ACL иatomic rejection366йточки;отдельный action_plan oversized control сохранил прежний отказ512KiB.13 budget assertions проверяют точную границу+1байт,UTF8 bytes иизоляцию исключения;ещё486 зависимых assertions PASS. Размеры сохранённых отчётов:EN1126907,RU1341194,UK/UA1324435bytes;peak процесса24MiB вэтой синтетической проверке,не гарантия дляproduction.
+
+Доисправления интеграционный профиль воспроизвёлREPORT_TOO_LARGE. Первый прогон послеисправления обнаружил неверное предположение оснастки опорядке JSON keys вMySQL;проверка значений/количества ключей сохранена,повторён только этот профиль. Фикстуры удалены. [Receipt](../verification/decline-max-report-2026-11-13/receipt.json). Максимальный сохранённый отчёт ещё нужно принять вUI/PDF;полный gate не закрыт.

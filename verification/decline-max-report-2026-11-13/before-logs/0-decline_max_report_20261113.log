@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught InvalidArgumentException: REPORT_TOO_LARGE in /var/www/html/src/ServiceWorkbench/Store.php:19
+Stack trace:
+#0 /var/www/html/src/ServiceWorkbench/Store.php(9): AIVisiory\ServiceWorkbench\Store::saveInternal()
+#1 /var/www/html/tests/integration/decline_max_report_20261113.php(14): AIVisiory\ServiceWorkbench\Store::save()
+#2 {main}
+  thrown in /var/www/html/src/ServiceWorkbench/Store.php on line 19

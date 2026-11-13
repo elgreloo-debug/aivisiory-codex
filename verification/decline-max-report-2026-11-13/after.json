@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/report_budget_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-max-report-2026-11-13/after-logs/0-report_budget_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Bounded report bytes,exact boundary,UTF8 and unchanged provider\\/import\\/other-service budgets\"}\n",
+      "seconds": 0.029
+    },
+    {
+      "file": "tests/integration/decline_max_report_20261113.php",
+      "status": "FAIL",
+      "log": "verification/decline-max-report-2026-11-13/after-logs/1-decline_max_report_20261113.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: all 364 half-value transitions retained en in /var/www/html/tests/integration/decline_max_report_20261113.php:8\nStack trace:\n#0 /var/www/html/tests/integration/decline_max_report_20261113.php(15): dmCheck()\n#1 {main}\n  thrown in /var/www/html/tests/integration/decline_max_report_20261113.php on line 8\n",
+      "seconds": 0.268
+    },
+    {
+      "file": "tests/integration/decline_integer_precision_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-max-report-2026-11-13/after-logs/2-decline_integer_precision_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":32,\"scope\":\"Actual disposable MySQL: precision rejection atomicity, method version, synthetic legacy read\\/replay\\/conflict\\/comparison EN\\/RU\\/UA\"}\n",
+      "seconds": 0.172
+    },
+    {
+      "file": "tests/integration/decline_quality_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-max-report-2026-11-13/after-logs/3-decline_quality_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":42,\"scope\":\"Actual MySQL saved decline quality, immutable replay, invalid-save atomicity, ACL and comparison gating EN\\/RU\\/UK\\/UA\"}\n",
+      "seconds": 0.161
+    },
+    {
+      "file": "tests/integration/metadata_syntax_store_20261112.php",
+      "status": "PASS",
+      "log": "verification/decline-max-report-2026-11-13/after-logs/4-metadata_syntax_store_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":412,\"own_fixtures_cleaned\":true,\"scope\":\"Disposable MySQL: new syntax, replay, reanalysis, immutable historical-shape fixture\"}\n",
+      "seconds": 1.909
+    }
+  ],
+  "assertions_enabled": true
+}

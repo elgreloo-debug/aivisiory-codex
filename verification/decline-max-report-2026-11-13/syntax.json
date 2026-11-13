@@ -1,0 +1,18 @@
+[
+  {
+    "file": "src/ServiceWorkbench/Store.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/ReportBudget.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/report_budget_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/decline_max_report_20261113.php",
+    "exit_code": 0
+  }
+]
