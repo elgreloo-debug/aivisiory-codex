@@ -1,0 +1,1 @@
+{"status":"PASS","checks":3,"seconds":2.015195846557617,"scope":"Actual child ignores SIGTERM; SIGKILL escalation and direct-child exit observed; no process-group guarantee"}

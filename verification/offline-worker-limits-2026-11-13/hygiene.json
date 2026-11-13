@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "php_syntax_files": 7,
+  "changed_text_secret_patterns": "PASS",
+  "local_document_links": "PASS",
+  "diff_check": "PASS",
+  "test_output_guard": "Unique output and sealed/existing protection added; batch0 rejected before DB setup",
+  "issues": [],
+  "no_project_wide_scan_or_regression": true
+}

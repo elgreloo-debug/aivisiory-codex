@@ -1,0 +1,32 @@
+{
+  "version": "offline-worker-limits-20261113-v1",
+  "scope": "Local offline JobSupervisor PHP child only. Not SEO/Groq workers, all project queues, process groups, OS RSS/CPU/disk limits or production SLA.",
+  "denominator": 3,
+  "current_completed": 3,
+  "tasks": [
+    {
+      "id": "php_heap_policy",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Normal worker command gets256M only with pilot flag; actual child heap failure256M/300MiB and reserve release tested",
+      "evidence": [
+        "verification/offline-worker-limits-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "deadline_policy",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Pilot requested timeout clamped≤300s, existing60s default retained; actual timeout/TERM-KILL/late success/financial outcomes verified",
+      "evidence": [
+        "verification/offline-worker-limits-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "bounded_supervisor_output",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Read chunks≤64KiB and retained stdout/stderr≤64KiB each; noisy child does not starve timer",
+      "evidence": [
+        "verification/offline-worker-limits-2026-11-13/receipt.json"
+      ]
+    }
+  ]
+}

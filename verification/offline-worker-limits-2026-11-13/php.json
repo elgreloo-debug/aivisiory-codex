@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/offline_worker_limits_20261113.php",
+      "status": "PASS",
+      "log": "verification/offline-worker-limits-2026-11-13/php-logs/0-offline_worker_limits_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":21,\"parent_peak_bytes\":2097152,\"scope\":\"Real PHP child256M heap\\/300MiB allocation failure, noisy-worker kill\\/64KiB outputs, selected deadline and default-off; not RSS\\/CPU\\/container or provider cancellation\"}\n",
+      "seconds": 1.074
+    },
+    {
+      "file": "tests/process_deadline_v516.php",
+      "status": "PASS",
+      "log": "verification/offline-worker-limits-2026-11-13/php-logs/1-process_deadline_v516.log",
+      "exit_code": 0,
+      "output": "PASS normal child, real deadline, confirmed stop, bounded input streaming\n",
+      "seconds": 1.114
+    },
+    {
+      "file": "tests/test_offline_batch_worker_v351.php",
+      "status": "PASS",
+      "log": "verification/offline-worker-limits-2026-11-13/php-logs/2-test_offline_batch_worker_v351.log",
+      "exit_code": 0,
+      "output": "PASS offline batch worker v351\n",
+      "seconds": 0.028
+    }
+  ],
+  "assertions_enabled": true
+}

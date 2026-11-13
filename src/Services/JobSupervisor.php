@@ -1,16 +1,16 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Services;
-require_once __DIR__.'/ProcessDeadline.php';require_once __DIR__.'/OfflineJobRunner.php';require_once __DIR__.'/../Finance/OfflineJobPostRun.php';
+require_once __DIR__.'/OfflineWorkerLimits.php';require_once __DIR__.'/ProcessDeadline.php';require_once __DIR__.'/OfflineJobRunner.php';require_once __DIR__.'/../Finance/OfflineJobPostRun.php';
 /** One local PHP child per claimed job. No external dispatch or automatic retry. */
 final class JobSupervisor {
  public static function run(\PDO $db,int $user,int $project,string $job,int $seconds=60):array {
-  $command=[PHP_SAPI==='cli'?PHP_BINARY:'/usr/local/bin/php',__DIR__.'/../../scripts/run_claimed_job.php',(string)$user,(string)$project,$job];
+  $command=OfflineWorkerLimits::command(__DIR__.'/../../scripts/run_claimed_job.php',[(string)$user,(string)$project,$job]);
   return self::runWithTrustedCommand($db,$user,$project,$job,$seconds,$command);
  }
- /** Internal/test boundary only. Command is server-owned, never HTTP input. */
+ /** Internal/test boundary only. Command is server-owned, never HTTP input. Custom commands supply their own memory policy; the deadline is shared. */
  public static function runWithTrustedCommand(\PDO $db,int $user,int $project,string $job,int $seconds,array $command):array {
-  if($seconds<1||$seconds>3600)throw new \InvalidArgumentException('INVALID_PROCESS_LIMIT');
+  $seconds=OfflineWorkerLimits::seconds($seconds);
   $q=$db->prepare('SELECT operation_id FROM offline_job_billing_links WHERE user_id=? AND project_id=? AND job_id=?');$q->execute([$user,$project,$job]);
   $claimed=$q->fetchColumn()!==false?\AIVisiory\Finance\OfflineJobStart::claim($db,$user,$project,$job):OfflineJobQueue::claim($db,$user,$project,$job);
   // This invocation owns the exclusive VALIDATED -> RUNNING transition before spawning.
