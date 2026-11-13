@@ -1,0 +1,18 @@
+[
+  {
+    "file": "src/ServiceWorkbench/RecommendationValueText.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/View.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/Pdf.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/recommendation_value_text_20261113.php",
+    "exit_code": 0
+  }
+]
