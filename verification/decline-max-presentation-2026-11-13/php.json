@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/pdf_budget_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-max-presentation-2026-11-13/php-logs/0-pdf_budget_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":11,\"scope\":\"Scoped PDF line bounds,exact boundary,provider\\/import\\/other-service isolation\"}\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/report_budget_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-max-presentation-2026-11-13/php-logs/1-report_budget_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Bounded report bytes,exact boundary,UTF8 and unchanged provider\\/import\\/other-service budgets\"}\n",
+      "seconds": 0.024
+    },
+    {
+      "file": "tests/pdf_pagination_20261106.php",
+      "status": "PASS",
+      "log": "verification/decline-max-presentation-2026-11-13/php-logs/2-pdf_pagination_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 766 pagination assertions\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/integration/decline_max_report_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-max-presentation-2026-11-13/php-logs/3-decline_max_report_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":43,\"report_bytes\":{\"en\":1126907,\"ru\":1341194,\"uk\":1324435,\"ua\":1324435},\"peak_bytes\":25165824,\"scope\":\"Actual disposable MySQL:365 points\\/364 alerts fully saved EN\\/RU\\/UA,replay,ACL,366 rejected; other service512KiB unchanged\"}\n",
+      "seconds": 0.673
+    }
+  ],
+  "assertions_enabled": true
+}

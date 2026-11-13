@@ -4,13 +4,15 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план. Этот этап — только документация:тесты приложения/контейнеры/API не запускались, статусы приёмки не менялись.
 
-## Последний этап P0: сохранение максимального decline-отчёта
+## Последний этап P0: максимальный decline в UI/PDF
 
-Воспроизведён REPORT_TOO_LARGE:допустимые365точек с50% падением накаждом шаге давали364рекомендации иотчёт>512KiB,который нельзя сохранить. Добавлен ReportBudget:до2MiB только текущий локальныйdecline_detection сUSER_SUPPLIED_DATA иего method identity;остальным услугам,AI-import иprovider execution прежние512KiB. Ничего не обрезается. Алгоритм/методика не менялись. [Критерий/остаток](DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md),[receipt](../verification/decline-max-report-2026-11-13/receipt.json).
+Проверен сохранённый отчёт 365/364 через HTTP/Chromium и PDF EN/RU/UK/UA. Воспроизведён PDF_TOO_LARGE при общем пределе 5000 строк. PdfBudget допускает до 25000 строк только текущему локальному decline (service/source/version, без provider execution); прочим услугам/import/provider оставлены 5000. Классификатор ReportBudget переиспользован; storage budget и алгоритм не менялись. [Receipt](../verification/decline-max-presentation-2026-11-13/receipt.json).
 
-13 budget checks +43 actual MySQL assertions PASS:365/364 воEN/RU/UK/UA,полное сохранение/replay/ACL,366 atomic refusal,чужой service budget неизменен. Реальные размеры1.13–1.34MB;peak24MiB в тестовом процессе,не SLA. Ещё32precision/42quality/412metadata-store assertions PASS;всего5профилей/542проверки. PHP syntax4файла PASS,финальная правка теста отдельно. Исходный REPORT_TOO_LARGE иошибка оснастки с порядком MySQL JSON keys сохранены;числовые ожидания не ослаблялись. Свои записи очищены. API0,production off,полные0/35 и0/349.
+69 browser/API/PDF checks PASS: 364 рекомендации и findings в UI, все даты, keyboard, viewport390/1280, PDF200/непустые страницы/метод. PDF234–257 страниц,4.05–4.25MB. Ещё8 read-only checks подтвердили364 заголовка рекомендаций и метода в каждой локали.11 PDF-budget/13 report-budget/766 pagination/43 storage assertions PASS; всего910 checks. PHP syntax4/Python compile PASS.
 
-Предыдущий P0:guard unsafe integers>9007199254740991,методdecline-safe-integers-20261113,legacy/replay/comparison;6профилей/519проверок. [Receipt](../verification/decline-integer-2026-11-13/receipt.json).
+Сбой cleanup оснастки при exception (закрытый Playwright loop) исправлен; оставшиеся собственные фикстуры и сервер первого запуска явно очищены. Финальный cleanup чистый. Просмотрены RU PDF1/129/257 и мобильный скрин: явной обрезки нет, но raw JSON/technical codes и повторяющийся общий текст остаются проблемой. Полная читаемость/PDF-UA/screen-reader/Safari/Firefox не приняты. API0, production off,0/35 и0/349.
+
+Предыдущие P0: storage максимум под2MiB,5 профилей/542 проверки ([receipt](../verification/decline-max-report-2026-11-13/receipt.json)); safe-integer guard/метод decline-safe-integers-20261113,6 профилей/519 проверок ([receipt](../verification/decline-integer-2026-11-13/receipt.json)). Старые артефакты не переписывались.
 
 ## Ранее подтверждённые локальные этапы
 
@@ -33,7 +35,7 @@
 
 ## Следующий шаг и блокеры
 
-Продолжать P0-приёмку decline_detection по [матрице](SERVICE_GAP_MATRIX_RU.md) и [контракту](DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md): максимальный сохранённый отчёт в UI/PDF, остальные смысловые/quality ветви и нагрузка. Не возвращаться постоянно к мелким UI-пакетам. Для следующей локальной работы внешние доступы не нужны. Реальные ряды нужны для подтверждения фактического источника; ручные Safari/screen-reader/PDF-UA требуют отдельного прохождения.
+Продолжать P0-приёмку decline_detection по [матрице](SERVICE_GAP_MATRIX_RU.md) и [контракту](DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md): понятное локализованное представление контракта рекомендаций вместо raw JSON/технических статусов, остальные смысловые/quality ветви и нагрузка. Не возвращаться постоянно к мелким UI-пакетам. Для следующей локальной работы внешние доступы не нужны. Реальные ряды нужны для подтверждения фактического источника; ручные Safari/screen-reader/PDF-UA требуют отдельного прохождения.
 
 Затем другие доступные P0: очередь/активные задания, source-file bytes, deadline/RAM и client preflight; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
 

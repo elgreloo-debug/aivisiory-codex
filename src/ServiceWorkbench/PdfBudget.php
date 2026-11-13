@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/ReportBudget.php';
+/** Bound rendered lines without truncating the maximum accepted local decline. */
+final class PdfBudget {
+ public const DEFAULT_LINES=5000,DECLINE_LINES=25000;
+ public static function limit(array $report):int{
+  return ReportBudget::isCurrentLocalDecline((string)($report['service']??''),$report,isset($report['detail']['provider_execution']))?self::DECLINE_LINES:self::DEFAULT_LINES;
+ }
+ public static function assertFits(array $report,int $lines):void{
+  if($lines<0||$lines>self::limit($report))throw new \InvalidArgumentException('PDF_TOO_LARGE');
+ }
+}

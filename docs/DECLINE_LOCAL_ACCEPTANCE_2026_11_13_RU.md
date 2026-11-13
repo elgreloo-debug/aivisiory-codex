@@ -30,3 +30,11 @@
 43 MySQL assertions подтверждают полное сохранение365/364 EN/RU/UK/UA,replay/immutability,ACL иatomic rejection366йточки;отдельный action_plan oversized control сохранил прежний отказ512KiB.13 budget assertions проверяют точную границу+1байт,UTF8 bytes иизоляцию исключения;ещё486 зависимых assertions PASS. Размеры сохранённых отчётов:EN1126907,RU1341194,UK/UA1324435bytes;peak процесса24MiB вэтой синтетической проверке,не гарантия дляproduction.
 
 Доисправления интеграционный профиль воспроизвёлREPORT_TOO_LARGE. Первый прогон послеисправления обнаружил неверное предположение оснастки опорядке JSON keys вMySQL;проверка значений/количества ключей сохранена,повторён только этот профиль. Фикстуры удалены. [Receipt](../verification/decline-max-report-2026-11-13/receipt.json). Максимальный сохранённый отчёт ещё нужно принять вUI/PDF;полный gate не закрыт.
+
+## Дополнение: UI иPDF максимума
+
+Максимальный сохранённый отчёт проверен настоящимиHTTP/Chromium/PDF EN/RU/UK/UA. UI показывал364рекомендации/364findings,ноPDFотказывалPDF_TOO_LARGE (5000строк). НовыйPdfBudget сохраняетэтотобщийпредел,допуская25000строк лишьдлялокальногоdeclineтекущейметодики сUSER_SUPPLIED_DATA безprovider execution. КлассификаторReportBudget общий;егоstorageлимиты13контрольныхпроверок и43MySQLassertions неизменны.
+
+69actualbrowser/API/PDF checks и8read-onlyPDForacles PASS:полныедаты/364recommendationheaders/364methodtags,keyboard,безгоризонтальногоoverflow390/1280. Экспорт234–257страниц,4.05–4.25MB.11budget/766paginationassertions PASS.Перваяошибкаcleanupоснастки исправлена,собственныеоставшиесязаписи/сервер очищены;финальныйcleanupчистый. [Доказательства](../verification/decline-max-presentation-2026-11-13/receipt.json).
+
+Визуальновыборочно просмотреныRUстраницы1/129/257 имобильныйскрин;явнойобрезкинет. ПриэтомостаютсяrawJSON/technicalcodesвконтракте рекомендаций,общиеповторяющиесядействия ибольшойобъёмPDF. Поэтому полнаясмысловая/языковаячитаемость иуслугаНЕприняты. СледующаяP0задача — человекочитаемое представление полей безизменениясохранённыхданных. Human screen-reader/actualSafari/Firefox/PDF-UA остаютсяотдельнымипроверками.

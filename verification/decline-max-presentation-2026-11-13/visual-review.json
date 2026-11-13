@@ -1,0 +1,19 @@
+{
+  "status": "SCOPED_REVIEW_COMPLETED",
+  "reviewed": [
+    "final/ru-first.png",
+    "final/ru-middle.png",
+    "final/ru-last.png",
+    "final/ui-last-ru.png"
+  ],
+  "findings": {
+    "layout": "Selected PDF pages and mobile screenshot have readable glyphs and no obvious clipped text/horizontal overflow",
+    "remaining": "Technical codes/raw JSON contract values remain visible; long generic repeated recommendations produce234–257pages. Full localization/editorial readability is NOT accepted."
+  },
+  "not_certified": [
+    "All pages visually",
+    "Screen reader",
+    "Actual Safari/Firefox",
+    "PDF-UA"
+  ]
+}

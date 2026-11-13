@@ -1,0 +1,92 @@
+{
+  "status": "PASS_SCOPED_DECLINE_MAX_PRESENTATION_EXPORT",
+  "created_utc": "2026-11-13T07:10:18.817325+00:00",
+  "priority": "P0 service acceptance",
+  "service": "decline_detection",
+  "completed": [
+    "Maximum saved report HTTP/Chromium with364 recommendations/findings",
+    "Scoped PDF export budget fixes PDF_TOO_LARGE",
+    "All364 dates/recommendation headers/method tags retained in PDF EN/RU/UK/UA"
+  ],
+  "checks": {
+    "browser_http_pdf": 69,
+    "retained_pdf": 8,
+    "pdf_budget": 11,
+    "report_budget": 13,
+    "pagination": 766,
+    "storage": 43,
+    "total": 910,
+    "php_syntax_files": 4,
+    "python_compile": "PASS"
+  },
+  "reports": [
+    "initial-failure.json",
+    "final/browser.json",
+    "php.json",
+    "retained-pdf-oracles.json",
+    "visual-review.json",
+    "syntax.json",
+    "hygiene.json"
+  ],
+  "pdf_pages": {
+    "en": 234,
+    "ru": 257,
+    "uk": 234,
+    "ua": 234
+  },
+  "pdf_lines": {
+    "default": 5000,
+    "current_local_decline": 25000
+  },
+  "remaining": [
+    "Raw JSON/technical codes and generic repeated actions remain a presentation defect",
+    "Full editorial readability not accepted",
+    "Only selected visual pages reviewed;manual screen-reader/Safari/Firefox/PDF-UA not certified"
+  ],
+  "cleanup": "Initial failed harness cleanup explicitly recovered;final own fixtures/server cleaned",
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "0ca0ba20771150c4d6c0a68cb12818f941f4f7e1766b8446b88e0d4d97408141",
+    "docs/CURRENT_STATUS_RU.md": "4f29936619cda1aa3a423f3fc14d4b8226b142e6e9768e9a8e2fbfd3f22c9898",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "8c56186958a7ff813947bd990b0bf12e139babbbd11dfc5f59231892690decb3",
+    "src/ServiceWorkbench/Pdf.php": "683515e08fcd2a6bfdb74bf4cd80617fb6bc3c92ebb79547e0d7792d5a38ffb4",
+    "src/ServiceWorkbench/PdfBudget.php": "d79cd4165dfbe7aa0c80f2011273f17f7164cf25ab35297d2503443ed741b3cb",
+    "src/ServiceWorkbench/ReportBudget.php": "c75ea803f6c70b6a259039f1c2e744d468a89a57129ec857c81a8eb3de28843f",
+    "src/ServiceWorkbench/View.php": "9e3cfe56854eceab88ddcb682fe01a8a16fd1fd65bf7ddc445ed84d1b6b13329",
+    "src/Services/LocalDataProcessors.php": "7a7f412395be5080505cfee6291f5e72f5d1d54cb265a7efea1f71803c216374",
+    "tests/browser_decline_maximum_20261113.py": "53dc06ec31c38786b7c831f45426ec27fa3768ed097886f065716777f376277a",
+    "tests/pdf_budget_20261113.php": "43593e6031df96558843e5c415ca8db46ac32e8a8e0f5a15c398e89a653174d9",
+    "tests/support/BrowserUploadFixture.php": "33a1d235e000ba0206d39d6021baa2d94e6258442106d3d790ff151beb212d30",
+    "verification/decline-max-presentation-2026-11-13/final/browser.json": "30ada7dba2b89a1a7c55251285663638ac64f9fa4e65e10e78009358b387b50c",
+    "verification/decline-max-presentation-2026-11-13/final/decline-max-en.pdf": "f4ade7fb23ccabf94fc6f75a640c92a6362b952d698cf320c7c68802efb77ab0",
+    "verification/decline-max-presentation-2026-11-13/final/decline-max-en.txt": "98f1c6a6f380d6bf1cd11901abf53649fe63fec542169ef2f2945823ff4a42df",
+    "verification/decline-max-presentation-2026-11-13/final/decline-max-ru.pdf": "9594413de37a75e74378a46e1a25b0c480006875624b215af937dee483a1c5b8",
+    "verification/decline-max-presentation-2026-11-13/final/decline-max-ru.txt": "7bdf78f9febcf13a5e5c8067126fc1c1dc3ce57d9d53951a96eba8dfbdee4d81",
+    "verification/decline-max-presentation-2026-11-13/final/decline-max-ua.pdf": "c9fed9b5970337d47526723ea366c9669ceea65df5fe12fc7d6cba8d0ab51ec9",
+    "verification/decline-max-presentation-2026-11-13/final/decline-max-ua.txt": "421eb2d697058c9f2368f8ef43f809943461b0c91d6155bc38d1bb94e0464819",
+    "verification/decline-max-presentation-2026-11-13/final/decline-max-uk.pdf": "4599cc0e30508a7eadb654036942a51e88c3096fb4c0cd7a539ed8686282e8a6",
+    "verification/decline-max-presentation-2026-11-13/final/decline-max-uk.txt": "12066274d58969f61b6ce254372beebdc6ce6cb2ddb33fbe83b7ec79e50fabe2",
+    "verification/decline-max-presentation-2026-11-13/final/ru-first.png": "9d757f3fc7f9a38776c69a45725ba039b8142f53be2c533b8d495c38dc6714e5",
+    "verification/decline-max-presentation-2026-11-13/final/ru-last.png": "8590928aed00719699b9030cee3a1246bcaac1b5fed269676ce5769ea8cccc2f",
+    "verification/decline-max-presentation-2026-11-13/final/ru-middle.png": "fe8eb533d6c14de9dea01b2eebec95b265aad08f0fd80b431bfd698c9c4304a3",
+    "verification/decline-max-presentation-2026-11-13/final/ui-last-en.png": "51cc5cc441ef80d4381953e0ec717f3fc596ef1eeb5d032af7a259b679507d3c",
+    "verification/decline-max-presentation-2026-11-13/final/ui-last-ru.png": "073ce34bbedf5d97f45bfef8e33e0febfbefff0ef9b219770069c09ebb73532d",
+    "verification/decline-max-presentation-2026-11-13/hygiene.json": "b64ab7ffe15265674a648f8005b093eddb6713738c5eff422cce8358a31c8b9d",
+    "verification/decline-max-presentation-2026-11-13/initial-failure.json": "e56b488ca0413d02d6a5c1849584cf41f8b57d6ca077efff98483d3f2746e2f8",
+    "verification/decline-max-presentation-2026-11-13/php-logs/0-pdf_budget_20261113.log": "a64d99fe11c72e11e46417f3219185fba0332a61e744fa6db047ef0f750e8fe5",
+    "verification/decline-max-presentation-2026-11-13/php-logs/1-report_budget_20261113.log": "30ee83168638e3516888efcfb5ace665af65a6e90eb1573ff3ed916e77681478",
+    "verification/decline-max-presentation-2026-11-13/php-logs/2-pdf_pagination_20261106.log": "c2d2f69ee221ddfabbe613b9c5eea73317a368533dc404568ea269780698dd8e",
+    "verification/decline-max-presentation-2026-11-13/php-logs/3-decline_max_report_20261113.log": "196c424408729d2692bd074b8c9cc90c00ff36bca93c52f8f461ce419f550e19",
+    "verification/decline-max-presentation-2026-11-13/php-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-max-presentation-2026-11-13/php.json": "fb518314bf22822b7822b3e46872d355c4fcb339025e001f1d963b7642f5450c",
+    "verification/decline-max-presentation-2026-11-13/retained-pdf-oracles.json": "e02a36aacc4c5ed4de58c9b1c4797f9e0eb15f3e7882eaba6c77991ee12e83ca",
+    "verification/decline-max-presentation-2026-11-13/syntax.json": "89ae8a031461649e36323b3554f35cbc70c6acfdf5aa77633925c62ca043a202",
+    "verification/decline-max-presentation-2026-11-13/ui-last-en.png": "8613c8d4045987610b3bb5b3483b66899c387b6378fd87a380de9e8d1394413e",
+    "verification/decline-max-presentation-2026-11-13/visual-review.json": "4b304cb625ff350e4200f1916e9adb423b45262b20f7676cbcc03b5b4c6f08c8"
+  }
+}
