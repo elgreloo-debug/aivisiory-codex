@@ -86,3 +86,12 @@ Root:history,optional _source_context и служебный _input_origin;точ
 1504runtime/HTML и928actualMySQL assertions PASS. Сохраняются3наблюдения/2сигнала иточные-20/-25процентов,дажееслисоветы/findings подавлены. Полнотаtrue не отменяетsampledtrue;неоценённая/отсутствующаядекларация не становитсяподтверждённой. Авторитетныеdata_quality.independently_verified иrec confidence остаютсяunverified дажеприcallerclaimtrue. Содержимоеисходного_source_context может содержатьзаявленияпользователя:это неаттестацияисточника.
 
 Провереныточныеreasons/declaredboolean scope,localizedHTMLwarnings,immutability,replay иatomicinvalidsave. Runtimeправкинепотребовались;старыйorigin proofсохранилактуальныерuntimehashes. НовыеPDF/browser/общаярегрессия не запускались,source/providerAPI невызывались. [Fixture](../tests/fixtures/decline_quality_truth_table_20261113.json),[receipt](../verification/decline-quality-table-2026-11-13/receipt.json). Полнаяуслуга/factor не приняты;следующийлокальныйпункт — concurrent_operations.
+
+## Конкурентные операции decline
+
+Закрыт concurrent_operations: **3/8 (+1)** фиксированного локального этапа. Независимые PHP-процессы против реальной disposable MySQL:48групп по4работника,408проверок,обаorigin иEN/RU/UK/UA. Same-key даёт один create/три replay;конфликтующий payload — один сохранённый вариант иIDEMPOTENCY_CONFLICT без открытой транзакции;разные ключи сохраняют4отчёта. Проверены user/project/tenant isolation,отзыв доступа во время удерживаемого project-lock,запрет replay послеrevocation ивозврат исходного отчёта послеrestore. Observations/quality/source сохранены.
+
+Потерянный результат моделируется отброшенным успешным ответом иповтором durable request_key:новая запись не создаётся. Это не HTTP/network fault injection. Cancel неприменим ксинхронному Store::save:нет durable decline-job/queued/cancel state;отмена запроса клиентом не гарантирует rollback ужеcommit. После неопределённого ответа клиент должен повторить тотже ключ/ввод,не генерировать новый. Длительная нагрузка иHTTP/UI states остаются отдельными пунктами.
+
+Все8собственныхfixtures очищены;PHP/Python syntax PASS. Product-код не менялся;предыдущиеruntime proofs сохраняют применимость. API0,production off,полнаяприёмка0/35 и0/349. [Receipt](../verification/decline-concurrency-2026-11-13/receipt.json). Следующий пункт — bounded_load.
+

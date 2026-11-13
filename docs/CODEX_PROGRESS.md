@@ -4,17 +4,15 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план. Этот этап — только документация:тесты приложения/контейнеры/API не запускались, статусы приёмки не менялись.
 
-## Последний этап P0: quality-контрпримеры
+## Последний этап P0: конкурентные операции
 
-Закрыт quality_counterexamples из [фиксированного этапа](DECLINE_STAGE_CHECKLIST_RU.md): **2/8 (+1)**. Следующий пункт — concurrent_operations. Предыдущийorigin parity остаётся подтверждённым:runtime hashes его3классов не изменились. Состав8задач не менялся.
+Закрыт concurrent_operations: **3/8 (+1)** фиксированного локального этапа. Независимые PHP-процессы против реальной disposable MySQL:48групп по4работника,408проверок,обаorigin иEN/RU/UK/UA. Same-key даёт один create/три replay;конфликтующий payload — один сохранённый вариант иIDEMPOTENCY_CONFLICT без открытой транзакции;разные ключи сохраняют4отчёта. Проверены user/project/tenant isolation,отзыв доступа во время удерживаемого project-lock,запрет replay послеrevocation ивозврат исходного отчёта послеrestore. Observations/quality/source сохранены.
 
-Независимый JSONfixture задаёт12корректныхконтекстов (все9сочетаний absent/true/false дляcomplete/sample плюсabsence/caller claims) и22ошибочныхтипа. Провереныобаorigin иEN/RU/UK/UA. Ожидания заданы явно,не скопированы изruntime. Приcomplete=true/sampled=true советы подавляются,наблюдения2alerts сохраняются;неполнота не превращается вfalse0. Caller verification claims не продвигаются вauthoritative data_quality/rec confidence. Исходный_source_context остаётся декларацией,неаутентификацией.
+Потерянный результат моделируется отброшенным успешным ответом иповтором durable request_key:новая запись не создаётся. Это не HTTP/network fault injection. Cancel неприменим ксинхронному Store::save:нет durable decline-job/queued/cancel state;отмена запроса клиентом не гарантирует rollback ужеcommit. После неопределённого ответа клиент должен повторить тотже ключ/ввод,не генерировать новый. Длительная нагрузка иHTTP/UI states остаются отдельными пунктами.
 
-1504runtime/HTML и928actualMySQL assertions PASS (2432),syntax2PHP PASS. Провереныreasons,quality booleans,localized warning/advice gates,immutable input/report,replay иatomic refusal. Каждыйorigin имеет отдельную собственнуюfixture,необходяrate limits;всесобственные записи очищены. Runtime уже соответствовалполитике,правокproduct-кода нет. PDF/Chromium/full regression не повторялись. [Receipt](../verification/decline-quality-table-2026-11-13/receipt.json).
+Все8собственныхfixtures очищены;PHP/Python syntax PASS. Product-код не менялся;предыдущиеruntime proofs сохраняют применимость. API0,production off,полнаяприёмка0/35 и0/349. [Receipt](../verification/decline-concurrency-2026-11-13/receipt.json). Следующий пункт — bounded_load.
 
-Остаток6пунктов:concurrency,load,comparison/reanalysis,compact PDF,UI states,manual accessibility/PDF-UA. API0,production off,полные0/35 и0/349. Source authenticity/real client files/production внеэтого локальногоэтапа.
-
-ПредыдущиеP0: [origin parity](../verification/decline-origin-parity-2026-11-13/receipt.json), [calendar/input](../verification/decline-input-calendar-2026-11-13/receipt.json), [specific advice](../verification/decline-specific-advice-2026-11-13/receipt.json), [readable contract](../verification/decline-readable-contract-2026-11-13/receipt.json), [max UI/PDF](../verification/decline-max-presentation-2026-11-13/receipt.json). Sealed proofs не переписывались.
+Предыдущие закрытые пункты: [origin parity](../verification/decline-origin-parity-2026-11-13/receipt.json), [quality table](../verification/decline-quality-table-2026-11-13/receipt.json). Осталось5/8:нагрузка,сравнение/повторный анализ,компактный PDF,состояния UI,ручнаядоступность/PDF-UA.
 
 ## Ранее подтверждённые локальные этапы
 
@@ -37,7 +35,7 @@
 
 ## Следующий шаг и блокеры
 
-Продолжать по [фиксированным8пунктам](DECLINE_STAGE_CHECKLIST_RU.md),сначала concurrent_operations,затем нагрузка иостальной остаток. Приоритеты иscope не менять молча. Дляследующей локальной работы внешние доступы не нужны. Ручнаядоступность/PDF-UA/actualSafari может требовать подходящегооборудования/прохождения;реальныйисточник остаётся внеэтого локальногоэтапа.
+Продолжать по [фиксированным8пунктам](DECLINE_STAGE_CHECKLIST_RU.md),сначала bounded_load,затем остальной остаток. Приоритеты иscope не менять молча. Дляследующей локальной работы внешние доступы не нужны. Ручнаядоступность/PDF-UA/actualSafari может требовать подходящегооборудования/прохождения;реальныйисточник остаётся внеэтого локальногоэтапа.
 
 
 Затем другие доступные P0: очередь/активные задания, source-file bytes, deadline/RAM и client preflight; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.

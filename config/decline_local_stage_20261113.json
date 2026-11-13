@@ -36,8 +36,11 @@
       "id": "concurrent_operations",
       "title_ru": "Конкурентные операции",
       "done_when": "Decline-specific same-key/different-key races, изоляция/revocation и восстановление потерянного ответа. Неприменимость cancel для синхронного пути документирована.",
-      "status": "OPEN",
-      "evidence": []
+      "status": "COMPLETE_LOCAL",
+      "evidence": [
+        "verification/decline-concurrency-2026-11-13/receipt.json"
+      ],
+      "closed_at": "2026-11-13"
     },
     {
       "id": "bounded_load",
@@ -75,5 +78,5 @@
       "evidence": []
     }
   ],
-  "current_completed": 2
+  "current_completed": 3
 }
