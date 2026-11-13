@@ -1,0 +1,19 @@
+{
+  "status": "SCOPED_REVIEW_COMPLETED",
+  "reviewed": [
+    "ru-advice-page148.png:initial wording",
+    "ru-advice-final-page148.png:final wording"
+  ],
+  "findings": [
+    "Specific dates,values,percentage and recheck instructions visible",
+    "Single-day grammar corrected to neutral calendar-day interval label",
+    "No obvious clipping on selected final page",
+    "Large267–296page PDF remains;compact presentation and chronology remain separate review topics"
+  ],
+  "not_certified": [
+    "Every PDF page",
+    "Human screen reader",
+    "Safari/Firefox",
+    "PDF-UA"
+  ]
+}

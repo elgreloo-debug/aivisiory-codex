@@ -1,4 +1,4 @@
-# Текущее состояние — 12 ноября 2026
+# Текущее состояние — 13 ноября 2026
 
 Источник продолжения: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Подробности текущего аудита: [PROJECT_AUDIT_2026_11_12_RU.md](PROJECT_AUDIT_2026_11_12_RU.md). Предыдущие состояния сохранены в истории Git и профильных receipts; старые числовые оценки не являются текущей приёмкой.
 
@@ -47,3 +47,5 @@ P0 decline:допустимый максимальный отчёт365точек
 P0 decline:исправленотказPDF максимума;scoped25000строк,остальнымпрежние5000. МаксимальныйUI/API/PDF проверенEN/RU/UK/UA,все364рекомендации/датысохранены;910адресныхchecks PASS.Выборочныевизуальныеобразцыбезявнойобрезки,ноrawJSON/technicalcodes/повторяющийсятекстостаютсяоткрытымдефектомпредставления. [Receipt](../verification/decline-max-presentation-2026-11-13/receipt.json).Полнаяприёмка/productionбезизменений.
 
 P0 decline: известные поля рекомендаций локализованы и представлены одинаково в HTML/PDF вместо raw JSON, с сохранением неизвестных/нулевых/добавочных значений.557 checks PASS; maximum API read-only/364 recommendations сохранены, PHPsyntax4/Pythoncompile PASS. [Receipt](../verification/decline-readable-contract-2026-11-13/receipt.json). Смысловая конкретность действий/полная ручная приёмка остаются открытыми.
+
+P0 decline: метод decline-evidence-advice-20261113,рекомендации с конкретными датами/значениями/процентом иUTC calendar gap,без причинных заявлений.922 адресные проверки PASS;max UI/PDF267–296страниц,old method read/replay conflict/PDF budget сохранены. [Receipt](../verification/decline-specific-advice-2026-11-13/receipt.json). Неоднозначные входы/timezones/нагрузка/компактность иполная приёмка ещё открыты.

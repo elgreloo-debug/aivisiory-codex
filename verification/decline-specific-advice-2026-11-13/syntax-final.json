@@ -1,0 +1,10 @@
+[
+  {
+    "file": "tests/decline_specific_advice_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/decline_integer_precision_20261113.php",
+    "exit_code": 0
+  }
+]

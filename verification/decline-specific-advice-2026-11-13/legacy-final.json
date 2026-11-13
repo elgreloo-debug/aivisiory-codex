@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/decline_integer_precision_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/legacy-final-logs/0-decline_integer_precision_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":32,\"scope\":\"Actual disposable MySQL: precision rejection atomicity, method version, synthetic legacy read\\/replay\\/conflict\\/comparison EN\\/RU\\/UA\"}\n",
+      "seconds": 0.202
+    }
+  ],
+  "assertions_enabled": true
+}

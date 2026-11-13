@@ -1,0 +1,8 @@
+PHP Warning:  Undefined array key "observation" in /var/www/html/tests/decline_specific_advice_20261113.php on line 9
+PHP Warning:  Trying to access array offset on null in /var/www/html/tests/decline_specific_advice_20261113.php on line 9
+PHP Warning:  Trying to access array offset on null in /var/www/html/tests/decline_specific_advice_20261113.php on line 9
+PHP Fatal error:  Uncaught TypeError: str_contains(): Argument #2 ($needle) must be of type string, null given in /var/www/html/tests/decline_specific_advice_20261113.php:9
+Stack trace:
+#0 /var/www/html/tests/decline_specific_advice_20261113.php(9): str_contains()
+#1 {main}
+  thrown in /var/www/html/tests/decline_specific_advice_20261113.php on line 9
