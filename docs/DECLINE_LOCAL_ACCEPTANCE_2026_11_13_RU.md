@@ -1,5 +1,7 @@
 # Decline detection: локальная приёмка
 
+Актуальная сводка — последнее дополнение и [фиксированный остаток этапа](DECLINE_STAGE_CHECKLIST_RU.md);предыдущие секции отражают историю проверок.
+
 13 ноября2026; первый кандидат для последовательной локальной приёмки услуг пилота. Это ограниченный критерий корректности, не полная приёмка услуги или изменение полного объёма35/349.
 
 ## Дефект и принятое поведение
@@ -68,3 +70,11 @@ Root:history,optional _source_context и служебный _input_origin;точ
 Метод изменён из-за нового acceptance-контракта. Старые отчёты не мигрировались;read/replay conflict/comparison проверены. PDF line budget сохраняется для предыдущих safe-integers иevidence-advice версий,без расширения на provider/import/другиеуслуги. БольшойPDF не генерировался заново:представление иформат результата не менялись;targeted quality-профиль проверил текущие малые экспорты,unit budget — legacy scope. Максимальное сохранение365точек проверено отдельно.
 
 Остаются другие quality/input ветви,нагрузка,компактность/хронология PDF,ручная доступность иреальный источник. Полнаяуслуга не принята. [Receipt](../verification/decline-input-calendar-2026-11-13/receipt.json).
+
+## Origin parity и счётчик оставшегося этапа
+
+После cb3c4f5 зафиксированы8оставшихся локальных задач;прежние исправления не сброшены. Origin parity закрыт первым:1/8 (+1). [Список](DECLINE_STAGE_CHECKLIST_RU.md) отделён от10полных service gates и35/349.
+
+Для текущего local decline USER_IMPORTED теперь получает теже bounded2MiB storage/25000PDF-lines,чтоdefault USER_SUPPLIED_DATA. Ранее признанный marker давалотчёт>512KiB,который нельзя сохранить. Различие source вмодели/rec/БД сохранено;это декларация импорта,непровайдернаяпроверка. Другие service/source,AI/provider execution бюджеты прежние. Визвестных контрактных полях обоих origins общийformatter,аimported source имеет отдельную локализованнуюподпись. Алгоритм/версия/SQLне менялись.
+
+454checks PASS:169runtime/HTML,73MySQL(max/replay/origin conflict/ACL/immutability),202regression,5output guards и5PDF-text. Actual imported RU maximum PDF288страницполон(364headers/method/source labels),неявляетсяполнойвизуальной/PDF-UAприёмкой. Test PDF output поумолчанию не записывается;опциональный путь валидируется ипишется exclusive-create,sealed/outside/existing targets отвергаются доfixture. ПервыйуспешныйPDFсохранён,неперезаписывался. [Receipt](../verification/decline-origin-parity-2026-11-13/receipt.json).

@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_origin_parity_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-origin-parity-2026-11-13/final-logs/0-decline_origin_parity_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":169,\"scope\":\"Both declared local origins:bounded budgets,provenance,numeric parity,unverified data,readable immutable HTML EN\\/RU\\/UA;other scopes unchanged\"}\n",
+      "seconds": 0.052
+    },
+    {
+      "file": "tests/integration/decline_origin_parity_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-origin-parity-2026-11-13/final-logs/1-decline_origin_parity_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":73,\"report_bytes\":{\"en\":{\"USER_SUPPLIED_DATA\":1324112,\"USER_IMPORTED\":1318632},\"ru\":{\"USER_SUPPLIED_DATA\":1616659,\"USER_IMPORTED\":1611179},\"uk\":{\"USER_SUPPLIED_DATA\":1621740,\"USER_IMPORTED\":1616260},\"ua\":{\"USER_SUPPLIED_DATA\":1621740,\"USER_IMPORTED\":1616260}},\"peak_bytes\":44986368,\"scope\":\"Actual disposable MySQL both origins\\/max365\\/364\\/provenance\\/replay\\/ACL;one actual imported maximum RU PDF;own rows removed\"}\n",
+      "seconds": 2.817
+    }
+  ],
+  "assertions_enabled": true
+}

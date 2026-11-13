@@ -4,15 +4,15 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план. Этот этап — только документация:тесты приложения/контейнеры/API не запускались, статусы приёмки не менялись.
 
-## Последний этап P0: календарь и строгий ввод decline
+## Последний этап P0: два разрешённых origin-режима
 
-Подтверждены два дефекта:2011-12-30 принималась вUTC иотклонялась приhost Pacific/Apia;неподдерживаемые currency/metric/unit поля могли молча игнорироваться. Метод decline-strict-input-20261113:дляdecline даты проверяются вUTC,root допускает history/_source_context/служебный _input_origin,точки только date/value. Origin можно опустить либо USER_IMPORTED;явныйnull ипрочие неподдерживаемые значения отклоняются до удаления маркера Executor. Другие услуги/series branches не меняют контракт. [Receipt](../verification/decline-input-calendar-2026-11-13/receipt.json).
+Зафиксирован [остаток локального этапа](DECLINE_STAGE_CHECKLIST_RU.md):8 независимых пунктов после cb3c4f5,доэтогопакета0/8. Закрыт origin_parity — теперь **1/8 (+1)**. Полная приёмка35/349 и10full gates этим не подменяются. Счётчик иправило отчёта сохранены вAGENTS.md/[JSON](../config/decline_local_stage_20261113.json).
 
-46 calendar/schema и40 MySQL checks PASS:5host timezones,skipped civil date,DST leap/calendar,неизменностьtimezone/input,неизвестныеполя,качество,atomic rejection иreplay междуhost zones. Ещё696 assertions в10профилях PASS;итог12профилей/782проверки. Ошибки первичной оснастки уточнили существующий INVALID_INPUT_ORIGIN ивыполнение origin guard доunset;числовые ожидания не ослаблялись. Syntax12PHP/Pythoncompile PASS.
+Воспроизведён дефект:365точек сUSER_IMPORTED давали>512KiB,норазрешённый origin получал только512KiB вместо2MiB. Теперь оба локальных origins (default USER_SUPPLIED_DATA/USER_IMPORTED) имеют bounded2MiB/25000PDF-lines ипонятные поля EN/RU/UK+UA;provenance остаётся разным инепроверенным. AI/unknown source/другиеservices/provider execution исключения не расширяются. Расчёт/версия не менялись. [Receipt](../verification/decline-origin-parity-2026-11-13/receipt.json).
 
-Новая версия даётold-key conflict/несопоставимость;старые отчёты читаются без миграции. PdfBudget сохраняет25000строк длядвух предыдущих локальных методик,исключаяprovider/import;прочим5000. Store максимум365 проверен,большойPDF/Chromium не повторялись:шаблон/данные результата не менялись,покрытытолькоinput guard/версия. Cleanup чистый,API0,production off,0/35 и0/349.
+169 runtime/HTML +73 actual MySQL +202 зависимых +5 proof-output guards +5 PDF-text checks PASS,итого454. Проверены максимум/replay/origin-change conflict/ACL,числовая эквивалентность иimmutable report. Один actual imported RU PDF288страниц сохраняет364recommendations/method/imported labels;это не полнаявизуальная/PDF-UAприёмка. Остальные большиеPDF не повторялись. Syntax5PHP PASS;cleanup чистый. Окружение послеresume восстановлено запуском прежнегоMySQL иrestart scheduler,безпересозданиятомов.
 
-ПредыдущиеP0: [конкретные рекомендации](../verification/decline-specific-advice-2026-11-13/receipt.json), [понятные контрактные поля](../verification/decline-readable-contract-2026-11-13/receipt.json), [max UI/PDF](../verification/decline-max-presentation-2026-11-13/receipt.json), [storage2MiB](../verification/decline-max-report-2026-11-13/receipt.json), [safe integers](../verification/decline-integer-2026-11-13/receipt.json). Sealed proofs не переписывались.
+Следующий пункт этапа — quality_counterexamples. ProviderAPI0,production off,полные0/35 и0/349. Предыдущие критерии/доказательства сохранены: [calendar/input](../verification/decline-input-calendar-2026-11-13/receipt.json), [specific advice](../verification/decline-specific-advice-2026-11-13/receipt.json), [readable contract](../verification/decline-readable-contract-2026-11-13/receipt.json), [max UI/PDF](../verification/decline-max-presentation-2026-11-13/receipt.json), [storage](../verification/decline-max-report-2026-11-13/receipt.json).
 
 ## Ранее подтверждённые локальные этапы
 
@@ -35,7 +35,8 @@
 
 ## Следующий шаг и блокеры
 
-Продолжать P0-приёмку decline_detection по [матрице](SERVICE_GAP_MATRIX_RU.md) и [контракту](DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md): оставшиеся quality/input ветви по матрице и ограниченный нагрузочный профиль услуги. Календарь host timezone и строгие поля закрыты в указанной области. Компактность и хронология больших PDF остаются открытыми. Не возвращаться постоянно к мелким UI-пакетам. Для следующей локальной работы внешние доступы не нужны. Реальные ряды нужны для подтверждения фактического источника; ручные Safari/screen-reader/PDF-UA требуют отдельного прохождения.
+Продолжать по [фиксированным8пунктам](DECLINE_STAGE_CHECKLIST_RU.md),сначала quality_counterexamples,затем конкурентные операции/нагрузка иостальной остаток. Приоритеты иscope не менять молча. Дляследующей локальной работы внешние доступы не нужны. Ручнаядоступность/PDF-UA/actualSafari может требовать подходящегооборудования/прохождения;реальныйисточник остаётся внеэтого локальногоэтапа.
+
 
 Затем другие доступные P0: очередь/активные задания, source-file bytes, deadline/RAM и client preflight; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
 

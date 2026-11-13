@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": {
+    "364_recommendations": true,
+    "364_method_tags": true,
+    "364_imported_labels": true,
+    "no_unknown_cost_JSON": true,
+    "not_empty": true
+  },
+  "pages": 288,
+  "bytes": 5139149,
+  "scope": "Actual imported RU maximum PDF;not full visual/PDF-UA certification"
+}
