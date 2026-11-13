@@ -1,0 +1,55 @@
+{
+  "status": "PASS_SCOPED_DECLINE_QUALITY_TRUTH_TABLE",
+  "stage_version": "decline-local-remaining-20261113-v1",
+  "closed_tasks": [
+    "quality_counterexamples"
+  ],
+  "stage_counter": {
+    "before": 1,
+    "after": 2,
+    "total": 8,
+    "delta": 1
+  },
+  "checks": {
+    "runtime_html": 1504,
+    "mysql": 928,
+    "total": 2432,
+    "php_syntax_files": 2
+  },
+  "fixture": {
+    "valid": 12,
+    "invalid": 22,
+    "origins": 2,
+    "locales": 4,
+    "boolean_state_combinations": 9
+  },
+  "runtime_changed": false,
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349"
+  },
+  "limits": [
+    "Synthetic independent expectations; no real provider authentication",
+    "Raw caller context remains declared metadata, not authoritative verification",
+    "No new browser/PDF/manual accessibility acceptance"
+  ],
+  "sha256": {
+    "config/decline_local_stage_20261113.json": "dd47eca20e6f26a2d98dde197c4465ddcaf3993436c4f46e087ba2f0e292ebca",
+    "docs/CODEX_PROGRESS.md": "6e52e5a1672d82eb715b5a3acc158ba05cd489029fc864eb2b5371240ffbf7c9",
+    "docs/CURRENT_STATUS_RU.md": "6386c7ad713de4765f6f8724170dbd278dd4460f1cf95072ef223677b0a099b9",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "e0e3d265326f3fd6cd3e1a96bb9f8e4c92101725ab5230b144f9ecfbedbcec62",
+    "docs/DECLINE_STAGE_CHECKLIST_RU.md": "c9837a90f4d18de8c0563d7393110d38faa01306da7f3ef5e98549a38a5d0d99",
+    "tests/decline_quality_truth_table_20261113.php": "419021ec88f274263499d0f67e47fdc3cca9f639374b7ac7c1bf644d32669232",
+    "tests/fixtures/decline_quality_truth_table_20261113.json": "aabdee569fe06783de783514f0cae88ce4fb3b52775fb3140c8583c36d0ef0cf",
+    "tests/integration/decline_quality_truth_table_20261113.php": "27d7c030e203f4bf5f07e616d16e018bf55ddeceab8fe863db0ea52f772aa0e1",
+    "verification/decline-quality-table-2026-11-13/fixture-review.json": "4cbde9c047d76586ffb0f5b932de49fbc969b17240e9eea4da8df4c3451197d6",
+    "verification/decline-quality-table-2026-11-13/hygiene.json": "9fab79bab54c5279555a43c071728cf9839c2157612027ab82c99f1e5005a65e",
+    "verification/decline-quality-table-2026-11-13/results-logs/0-decline_quality_truth_table_20261113.log": "780c5a152b5ae1737ee6bff6b7b6e655533bb035825de93c5eb91f27a41b8346",
+    "verification/decline-quality-table-2026-11-13/results-logs/1-decline_quality_truth_table_20261113.log": "6ab59429fbc6c3eb735101fd0df23bc18e0f70f2baccfbf8917e43bf1d0c631b",
+    "verification/decline-quality-table-2026-11-13/results-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-quality-table-2026-11-13/results.json": "af35a97b033c9853b9b929df176023da63d21be89e83336dfa8c7a6cbb5e54c9",
+    "verification/decline-quality-table-2026-11-13/syntax.json": "1f51da4dd172a0353e082390cc81e0100d351af452f7e73d9bdafbe0f1b10f1d"
+  }
+}

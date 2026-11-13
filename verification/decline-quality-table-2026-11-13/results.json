@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_quality_truth_table_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-quality-table-2026-11-13/results-logs/0-decline_quality_truth_table_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":1504,\"valid_cases\":12,\"invalid_cases\":22,\"scope\":\"Independent declared-quality truth table both local origins EN\\/RU\\/UA;observations,reason codes,unverified provenance,UI and malformed types\"}\n",
+      "seconds": 0.149
+    },
+    {
+      "file": "tests/integration/decline_quality_truth_table_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-quality-table-2026-11-13/results-logs/1-decline_quality_truth_table_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":928,\"scope\":\"Actual disposable MySQL truth table\\/flags\\/provenance\\/replay\\/immutability\\/invalid-save atomicity both origins EN\\/RU\\/UA;own fixtures cleaned\"}\n",
+      "seconds": 1.097
+    }
+  ],
+  "assertions_enabled": true
+}
