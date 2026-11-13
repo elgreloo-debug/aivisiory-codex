@@ -1,0 +1,3130 @@
+{
+  "status": "PASS",
+  "scope": "Real separate PHP/MySQL processes, two origins/four locales; logical lost caller result, not network fault injection",
+  "checks": [
+    {
+      "name": "USER_SUPPLIED_DATA/en/same-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/same-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/same-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en one create and three replay",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en observations/quality/source preserved",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/lost-result-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/lost-result-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/lost-result-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en lost response recovered",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/conflicting-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/conflicting-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/conflicting-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en conflicting payload one winner",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/different-keys lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/different-keys workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/different-keys lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en distinct keys persist independently",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en user project tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/revocation lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/revocation workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/revocation lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en revoked access denies replay without writes",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/restored-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/restored-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/restored-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en restored access returns immutable original",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleaned",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/same-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/same-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/same-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru one create and three replay",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru observations/quality/source preserved",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/lost-result-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/lost-result-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/lost-result-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru lost response recovered",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/conflicting-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/conflicting-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/conflicting-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru conflicting payload one winner",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/different-keys lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/different-keys workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/different-keys lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru distinct keys persist independently",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru user project tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/revocation lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/revocation workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/revocation lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru revoked access denies replay without writes",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/restored-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/restored-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/restored-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru restored access returns immutable original",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleaned",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/same-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/same-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/same-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk one create and three replay",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk observations/quality/source preserved",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/lost-result-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/lost-result-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/lost-result-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk lost response recovered",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/conflicting-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/conflicting-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/conflicting-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk conflicting payload one winner",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/different-keys lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/different-keys workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/different-keys lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk distinct keys persist independently",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk user project tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/revocation lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/revocation workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/revocation lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk revoked access denies replay without writes",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/restored-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/restored-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/restored-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk restored access returns immutable original",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleaned",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/same-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/same-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/same-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua one create and three replay",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua observations/quality/source preserved",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/lost-result-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/lost-result-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/lost-result-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua lost response recovered",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/conflicting-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/conflicting-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/conflicting-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua conflicting payload one winner",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/different-keys lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/different-keys workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/different-keys lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua distinct keys persist independently",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua user project tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/revocation lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/revocation workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/revocation lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua revoked access denies replay without writes",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/restored-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/restored-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/restored-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua restored access returns immutable original",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleaned",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/same-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/same-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/same-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en one create and three replay",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en observations/quality/source preserved",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/lost-result-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/lost-result-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/lost-result-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en lost response recovered",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/conflicting-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/conflicting-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/conflicting-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en conflicting payload one winner",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/different-keys lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/different-keys workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/different-keys lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en distinct keys persist independently",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en user project tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/revocation lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/revocation workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/revocation lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en revoked access denies replay without writes",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/restored-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/restored-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en/restored-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/en restored access returns immutable original",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleaned",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/same-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/same-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/same-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru one create and three replay",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru observations/quality/source preserved",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/lost-result-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/lost-result-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/lost-result-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru lost response recovered",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/conflicting-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/conflicting-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/conflicting-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru conflicting payload one winner",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/different-keys lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/different-keys workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/different-keys lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru distinct keys persist independently",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru user project tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/revocation lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/revocation workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/revocation lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru revoked access denies replay without writes",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/restored-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/restored-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru/restored-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ru restored access returns immutable original",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleaned",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/same-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/same-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/same-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk one create and three replay",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk observations/quality/source preserved",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/lost-result-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/lost-result-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/lost-result-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk lost response recovered",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/conflicting-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/conflicting-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/conflicting-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk conflicting payload one winner",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/different-keys lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/different-keys workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/different-keys lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk distinct keys persist independently",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk user project tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/revocation lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/revocation workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/revocation lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk revoked access denies replay without writes",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/restored-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/restored-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk/restored-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/uk restored access returns immutable original",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleaned",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/same-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/same-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/same-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/same-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua one create and three replay",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua observations/quality/source preserved",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/lost-result-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/lost-result-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/lost-result-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/lost-result-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua lost response recovered",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/conflicting-key lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/conflicting-key separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/conflicting-key workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/conflicting-key lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua conflicting payload one winner",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/different-keys lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/different-keys separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/different-keys workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/different-keys lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua distinct keys persist independently",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua user project tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/revocation lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/revocation separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/revocation workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/revocation lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua revoked access denies replay without writes",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/restored-retry lock acquired",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/restored-retry separate worker ready",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/restored-retry workers waiting on held project",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua/restored-retry lock committed",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED/ua restored access returns immutable original",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleaned",
+      "pass": true
+    }
+  ],
+  "batches": [
+    {
+      "name": "USER_SUPPLIED_DATA/en/same-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9018,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/lost-result-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/conflicting-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9019,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9019,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/different-keys",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9022,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9023,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9020,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9021,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/revocation",
+      "workers": 4,
+      "results": [
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/en/restored-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9018,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/same-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9024,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/lost-result-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/conflicting-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9025,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9025,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/different-keys",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9026,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9029,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9027,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9028,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/revocation",
+      "workers": 4,
+      "results": [
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ru/restored-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9024,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/same-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9030,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/lost-result-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/conflicting-key",
+      "workers": 4,
+      "results": [
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9031,
+          "replayed": false,
+          "alerts": 1,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9031,
+          "replayed": true,
+          "alerts": 1,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/different-keys",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9032,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9033,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9034,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9035,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/revocation",
+      "workers": 4,
+      "results": [
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/uk/restored-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9030,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/same-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/lost-result-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/conflicting-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9037,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9037,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/different-keys",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9039,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9038,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9041,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9040,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/revocation",
+      "workers": 4,
+      "results": [
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_SUPPLIED_DATA/ua/restored-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        },
+        {
+          "report_id": 9036,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_SUPPLIED_DATA",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/en/same-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/en/lost-result-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/en/conflicting-key",
+      "workers": 4,
+      "results": [
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9043,
+          "replayed": false,
+          "alerts": 1,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9043,
+          "replayed": true,
+          "alerts": 1,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/en/different-keys",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9044,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9045,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9047,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9046,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/en/revocation",
+      "workers": 4,
+      "results": [
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/en/restored-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9042,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ru/same-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9048,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ru/lost-result-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ru/conflicting-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9049,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9049,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ru/different-keys",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9050,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9051,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9052,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9053,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ru/revocation",
+      "workers": 4,
+      "results": [
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ru/restored-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9048,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/uk/same-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9054,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/uk/lost-result-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/uk/conflicting-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9055,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9055,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/uk/different-keys",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9057,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9056,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9058,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9059,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/uk/revocation",
+      "workers": 4,
+      "results": [
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/uk/restored-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9054,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ua/same-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9060,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ua/lost-result-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ua/conflicting-key",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9061,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        },
+        {
+          "report_id": 9061,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "error": "IDEMPOTENCY_CONFLICT",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ua/different-keys",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9063,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9062,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9065,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9064,
+          "replayed": false,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ua/revocation",
+      "workers": 4,
+      "results": [
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        },
+        {
+          "error": "FORBIDDEN",
+          "open_transaction": false
+        }
+      ]
+    },
+    {
+      "name": "USER_IMPORTED/ua/restored-retry",
+      "workers": 4,
+      "results": [
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        },
+        {
+          "report_id": 9060,
+          "replayed": true,
+          "alerts": 2,
+          "source": "USER_IMPORTED",
+          "suppressed": true
+        }
+      ]
+    }
+  ],
+  "fixtures_cleaned": 8,
+  "cancel": "Not applicable: synchronous Store save has no queued decline job or cancel state"
+}

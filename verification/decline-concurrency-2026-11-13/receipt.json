@@ -1,0 +1,39 @@
+{
+  "status": "PASS_SCOPED_DECLINE_CONCURRENT_OPERATIONS",
+  "stage_counter": {
+    "before": 2,
+    "after": 3,
+    "total": 8,
+    "delta": 1
+  },
+  "checks": 408,
+  "batches": 48,
+  "independent_processes_per_batch": 4,
+  "own_fixtures_cleaned": 8,
+  "origins": 2,
+  "locale_aliases": 4,
+  "runtime_changed": false,
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "limits": [
+    "Logical lost caller result after commit; not HTTP/network fault injection",
+    "No queued synchronous decline job to cancel",
+    "Bounded concurrency is not prolonged load acceptance"
+  ],
+  "runtime_sha256": {
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+    "src/LocalAnalysis/LocalReportStore.php": "fa55cf6dbbfc569d74baf58b7356ab38c1a162909be367f35acef58fb742f4ef"
+  },
+  "sha256": {
+    "config/decline_local_stage_20261113.json": "b7a224bc63bae6314996375749661b467de8dd693a7d1bc0cedabab738bf3a04",
+    "docs/CODEX_PROGRESS.md": "45858150f7de262fac48c16b7995d6458c131f2b298d098c21834284d10e68a7",
+    "docs/CURRENT_STATUS_RU.md": "e8ed921658db4be8525ee7b03aeafac88a8c3270593ce6049c2db550a1dfee40",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "4d5c368c703e04284f19a5e5d621cca3e306ddf8bbbb04cc7c0cd223754d8618",
+    "docs/DECLINE_STAGE_CHECKLIST_RU.md": "a3c3aec1169cd75c24b5ab882d3a7941ee449bd96469bd9f1c1959417b37212d",
+    "tests/integration/decline_concurrency_20261113.py": "ff3cf7bf7d9a91bfe231a8f1b3a535bac51c139f9919a99409ea7151ac1f0851",
+    "tests/support/DeclineRaceFixture20261113.php": "574f9e50f4521db50e64a3f9f362ed53f1109420f0bbfb2da4dfd425db52d5a5",
+    "verification/decline-concurrency-2026-11-13/hygiene.json": "10c3efbdbf874072dc63c478cf5e4b810cf7d51c353d50cfe0a8b89c7c061656",
+    "verification/decline-concurrency-2026-11-13/results.json": "02c870da178e4c7049a178f108f37776d4100823010092e86bec4ff799fc7cd9"
+  }
+}
