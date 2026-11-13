@@ -1,0 +1,46 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/groq_pilot_queue_20261113.php",
+      "status": "PASS",
+      "log": "verification/groq-pilot-queue-2026-11-13/php-logs/0-groq_pilot_queue_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":18,\"scope\":\"Actual disposable MySQL, opt-in queue2\\/active1, financial refusal rollback\\/replay\\/cancel, other-project progress, review hold and disabled policy; injected transport only\"}\n",
+      "seconds": 0.458
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-pilot-queue-2026-11-13/php-logs/1-groq_job_core_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":175,\"scope\":\"Nine durable jobs,complete-snapshot consent,atomic report+wallet+job completion,scope\\/replay\\/cancel\\/revocation\\/recovery and ledger fault;fake transport only;production disabled\"}\n",
+      "seconds": 0.881
+    },
+    {
+      "file": "tests/integration/groq_job_review_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-pilot-queue-2026-11-13/php-logs/2-groq_job_review_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":17,\"scope\":\"Operator waiver with active 2FA session\\/DB role,acknowledgement,evidence hash,audit failure rollback,idempotency;zero charge only;no provider refund claim\"}\n",
+      "seconds": 0.192
+    },
+    {
+      "file": "tests/integration/groq_job_request_20261111.php",
+      "status": "PASS",
+      "log": "verification/groq-pilot-queue-2026-11-13/php-logs/3-groq_job_request_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14,\"scope\":\"Authenticated route helper contract,strict fields,server prices,UA alias,consent,status,cancel,production and transaction guards;HTTP session\\/CSRF not exercised\"}\n",
+      "seconds": 0.177
+    }
+  ],
+  "assertions_enabled": true
+}

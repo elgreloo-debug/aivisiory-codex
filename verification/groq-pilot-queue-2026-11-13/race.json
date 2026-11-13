@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/groq_pilot_queue_race_20261113.php",
+      "status": "PASS",
+      "log": "verification/groq-pilot-queue-2026-11-13/race-logs/0-groq_pilot_queue_race_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Four independent PHP confirm workers across two users\\/wallets; two execute workers with held fake-provider barrier; same project queue2\\/active1; no external calls\"}\n",
+      "seconds": 0.753
+    }
+  ],
+  "assertions_enabled": true
+}

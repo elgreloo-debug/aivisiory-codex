@@ -4,17 +4,17 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: preflight исходных байтов
+## Последний этап P0: лимиты Groq-очереди
 
-Закрыт отдельный узкий [этап](../config/source_preflight_stage_20261113.json) **3/3 (+3)**:batch guard,large guard,независимые границы/режимы. Это не продолжение denominator decline:там остаётся7/8,ручной пункт открыт.
+Закрыт отдельный [локальныйэтап](../config/groq_queue_stage_20261113.json) **3/3 (+3)**:project admission,claim,eligible progress. ПриpilotYES GroqJobService допускает2QUEUED/1RUNNING-or-REVIEW_REQUIRED наtenant/project,включаяразныхпользователей. Confirm отказываетдоreserve;replay обходитповторныйподсчёт,отменаосвобождаетместо. MySQLnamedlock сериализуетconfirm/claim доначалаTX,неудерживаетсянаproviderIO;busy wait5s,finallyrelease. WorkNext пропускаетпроекты сRUNNING/REVIEW_REQUIRED,сохраняяпрогрессдругихпроектов. HTTP429 используетсуществующий EN/RU/UAquota UI.
 
-PilotLimits::sourceFileBytes выдаёт16MiB приYES,64MiB batch/256MiB large приNO/безфлага. SourceFilePreflight проверяет реальные File.size доreader/POST;обе формы используют его дляstart/resume. Тексты EN/RU/UA показывают действующий размер;batch FILE_SIZE больше не показывает64MiB приpilot16MiB. Пустой файл/cap+1 отклоняются;cap иcap-1 пропускаются кreader. Ошибочная конфигурация fail-closed. Native large parser сохраняет собственный64MiB cap. Production/env-флаг не включены.
+7различныхPHPпрофилей/304assertions и42ChromiumHTTPchecks PASS. 4confirm workers/2users+wallets →2QUEUED/2резерва;2execute workers cудержаннымfakeproviderbarrier →1dispatch,второйостаётсяQUEUED идальшепроходитпослеосвобождения. Провереныотмена,reviewhold,другойпроект,confirmreplay,defaultoff,busy gateбезreserve/TX;существующиелокальныеledgerfault/operatorrelease/recover проверкисохранены. НастоящийGroq/клиентскиеденьги неиспользовались. Browser42 проверяет429,focus/alert,прежнююлокализацию,повторпослеотмены иполныйвозвратсинтетическихрезервов. OwncleanupPASS. [Receipt](../verification/groq-pilot-queue-2026-11-13/receipt.json).
 
-Проверки: **7PHPпрофилей/371assertions,Node36,Chromium290 PASS**. Обафлага,4localealiases,2формы;реальные File объекты,reader spies останавливают parsing доимпорта;POST0. SSR/ошибочныйфлаг503/MySQL row10000/rollback/replay/legacycapacity перепроверены. Собственныеfixtures/server очищены;no provider API. Первыеошибкиоснастки (пустыедатыHTMLform,spy доcapturedreader) ипропущенноеassetподключениеlarge сохранены;ожиданияподсказок обновлены понамеренноновому16MiB контракту с сохранениемoff проверок. [Receipt](../verification/source-file-preflight-2026-11-13/receipt.json).
+Связьexec-server кратковременнопадала;status refreshed,рабочаякопия/живойbrowser-процесс сохранились. БраузерныйPASSполучениззавершившегосяпроцесса,а невыдуман/перезапущен.
 
-Клиентскийguard обходится прямымAPI и не считается сервернымenforcement original bytes. Не закрыты client rowpreflight,серверное подтверждениеисходного файла,queue/activejobs/deadline/RAM иполнаясемантикаимпортов. Существующие серверныеcanonical bytes/rows/chunks/ACL сохранены. Следующий P0 — ограничения очереди/ресурсов;клиентский rowpreflight остаётся вреестре.
+Глобальноpilot/production flags не включены. Policyтребуетодинаковогофлагаweb/worker иоднойMySQLprimary;этоещёнеприёмкаdeployment. Не закрытыдругиеочереди,harddeadline300s,RAM/CPU/disk,длительнаянагрузка,реальныйprovider/worker. REVIEW_REQUIREDзанимаетactivebudget намеренно,неповторяетнеопределённыйпровайдерныйвызов.
 
-Предыдущий decline: **7/8**,compactPDF/UI закрыты;manual screen-reader/Firefox/Safari/PDF-UA открыт. [Receipt](../verification/decline-final-local-2026-11-13/receipt.json). Полнаяприёмка **0/35 и0/349**,productionoff.
+Предыдущийsource-filepreflight **3/3** сохранён:клиентFile.size,неserveroriginalbytes. Decline **7/8**,ручнойпунктоткрыт. Полные **0/35 и0/349**,productionoff. СледующийP0:прочиеочереди/ресурсныеограничения иclientrowpreflight;приёмкасервисов/факторовостаётсявплане.
 
 ## Уточнение правил экономии
 
@@ -44,7 +44,7 @@ PilotLimits::sourceFileBytes выдаёт16MiB приYES,64MiB batch/256MiB larg
 В [фиксированном этапе](DECLINE_STAGE_CHECKLIST_RU.md) закрыто7/8;осталась ручная доступность/PDF-UA. Машинные локальные пункты закрыты;дляручного пункта нужен подходящийбраузер/screen-reader ифактическийпротокол,неAPI. Приоритеты иscope не менять молча. Дляследующей локальной работы внешние доступы не нужны. Ручнаядоступность/PDF-UA/actualSafari может требовать подходящегооборудования/прохождения;реальныйисточник остаётся внеэтого локальногоэтапа.
 
 
-Следующие доступные P0: очередь/активные задания, deadline/RAM, client row preflight и серверная проверка исходных байтов; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
+Следующие доступные P0: остальные очереди/активные задания, deadline/RAM, client row preflight и серверная проверка исходных байтов; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
 
 ## Экономия
 
