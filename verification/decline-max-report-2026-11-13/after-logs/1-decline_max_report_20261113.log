@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: all 364 half-value transitions retained en in /var/www/html/tests/integration/decline_max_report_20261113.php:8
+Stack trace:
+#0 /var/www/html/tests/integration/decline_max_report_20261113.php(15): dmCheck()
+#1 {main}
+  thrown in /var/www/html/tests/integration/decline_max_report_20261113.php on line 8

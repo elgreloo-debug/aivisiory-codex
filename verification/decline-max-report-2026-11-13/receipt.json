@@ -1,0 +1,65 @@
+{
+  "status": "PASS_SCOPED_DECLINE_MAX_REPORT_STORAGE",
+  "created_utc": "2026-11-13T06:59:49.377686+00:00",
+  "priority": "P0 service acceptance",
+  "service": "decline_detection",
+  "completed": "365-point/364-alert local report fully persisted under scoped2MiB cap",
+  "checks": {
+    "budget": 13,
+    "maximum_mysql": 43,
+    "precision_quality_metadata_mysql_regressions": 486,
+    "total": 542,
+    "profiles": 5,
+    "php_syntax_files": 4
+  },
+  "reports": [
+    "before.json:REPORT_TOO_LARGE reproduced",
+    "after.json:4PASS;MySQL-key-order test assumption corrected",
+    "maximum-final.json:43PASS",
+    "syntax.json",
+    "syntax-final.json",
+    "hygiene.json"
+  ],
+  "budgets": {
+    "default_bytes": 524288,
+    "current_local_decline_bytes": 2097152,
+    "provider_import_other_scopes_unchanged": true
+  },
+  "limits": [
+    "Storage criterion only;maximum report UI/PDF not newly accepted",
+    "Synthetic maximum sample;24MiB observed peak is not production SLA",
+    "No method or input-budget changes;no migration of saved user reports"
+  ],
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "7aa8792b43a05cd42bb4e3fad6127a27f4091d582a02dbdd008c648a66747482",
+    "docs/CURRENT_STATUS_RU.md": "1a8e77c87a6b2836c0ce6e05169902ad032892ae26e2fb38e747731cb110d845",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "2881d195b599f37aaeb0ba440f0d683a2f0f4384b5f5aa4fbc84fb43cb0a00d3",
+    "src/ServiceWorkbench/ReportBudget.php": "331767277251bdaf28e35750c33ffc1567e74fc3e7f71c97a071b8e549676abe",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/Services/LocalDataProcessors.php": "7a7f412395be5080505cfee6291f5e72f5d1d54cb265a7efea1f71803c216374",
+    "tests/integration/decline_max_report_20261113.php": "edac9e8de75f6e2cfc2661a64aa8217fa9725d29b830a7744a5d64771ac8f148",
+    "tests/report_budget_20261113.php": "34b7ec4a320d2d8d32c440066869f4f7664241ea10b42d8e20fb81a0859857d2",
+    "verification/decline-max-report-2026-11-13/after-logs/0-report_budget_20261113.log": "30ee83168638e3516888efcfb5ace665af65a6e90eb1573ff3ed916e77681478",
+    "verification/decline-max-report-2026-11-13/after-logs/1-decline_max_report_20261113.log": "0d5c02f17bfc29fe94f9bcf90e880938d381631b8ea0ae03de8cd8f7d470c8c1",
+    "verification/decline-max-report-2026-11-13/after-logs/2-decline_integer_precision_20261113.log": "a2a9ecf81d97dc8e6c6cc335ef69446b67b1b1356cc575a71dba21d743f1e607",
+    "verification/decline-max-report-2026-11-13/after-logs/3-decline_quality_20261110.log": "38ca16cd60c2604b2c037276e0466d44f65c9c1fb1f4fde276ae05c82b2df298",
+    "verification/decline-max-report-2026-11-13/after-logs/4-metadata_syntax_store_20261112.log": "c8218a24df76f0b4dc3e865bac39bf46cb70f9e5dc5f65fefe5de929d429b75b",
+    "verification/decline-max-report-2026-11-13/after-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-max-report-2026-11-13/after.json": "f0fc9e6f6dbb5a77927bae5ea249b4c532f802fe88026fed600f4cd975ca74b3",
+    "verification/decline-max-report-2026-11-13/before-logs/0-decline_max_report_20261113.log": "dd6a587231f8d00b151c199ed93524fb2467f559556d52b70288c6b26462a0a5",
+    "verification/decline-max-report-2026-11-13/before-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-max-report-2026-11-13/before.json": "c1212388b5875587c0e5248665520ce13b0ba9808ee17e7b30021822184f09c6",
+    "verification/decline-max-report-2026-11-13/hygiene.json": "8af799061cdd4a0a68bcb5ddbd5ede79e719decc094d48e92c7de8d420d9b97e",
+    "verification/decline-max-report-2026-11-13/maximum-final-logs/0-decline_max_report_20261113.log": "196c424408729d2692bd074b8c9cc90c00ff36bca93c52f8f461ce419f550e19",
+    "verification/decline-max-report-2026-11-13/maximum-final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-max-report-2026-11-13/maximum-final.json": "2063ee49de845070f42dab7eb93d1b3ecd82f59aa1911ba9c3924af4d36d5d6a",
+    "verification/decline-max-report-2026-11-13/syntax-final.json": "4ac02984044d9cb8ad62e21e27a756f652c9e561a35a548e4b32a48ac92e830a",
+    "verification/decline-max-report-2026-11-13/syntax.json": "97102b2a57e3b37ef65fbe7c30f9ce094f17ac9cdfcd4cdd023d54091eb466a9"
+  }
+}

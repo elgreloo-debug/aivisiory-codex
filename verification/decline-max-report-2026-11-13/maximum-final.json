@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/decline_max_report_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-max-report-2026-11-13/maximum-final-logs/0-decline_max_report_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":43,\"report_bytes\":{\"en\":1126907,\"ru\":1341194,\"uk\":1324435,\"ua\":1324435},\"peak_bytes\":25165824,\"scope\":\"Actual disposable MySQL:365 points\\/364 alerts fully saved EN\\/RU\\/UA,replay,ACL,366 rejected; other service512KiB unchanged\"}\n",
+      "seconds": 0.807
+    }
+  ],
+  "assertions_enabled": true
+}

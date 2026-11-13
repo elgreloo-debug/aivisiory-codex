@@ -1,0 +1,1 @@
+{"status":"PASS","checks":32,"scope":"Actual disposable MySQL: precision rejection atomicity, method version, synthetic legacy read\/replay\/conflict\/comparison EN\/RU\/UA"}

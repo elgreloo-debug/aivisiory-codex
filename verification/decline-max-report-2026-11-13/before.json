@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/decline_max_report_20261113.php",
+      "status": "FAIL",
+      "log": "verification/decline-max-report-2026-11-13/before-logs/0-decline_max_report_20261113.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught InvalidArgumentException: REPORT_TOO_LARGE in /var/www/html/src/ServiceWorkbench/Store.php:19\nStack trace:\n#0 /var/www/html/src/ServiceWorkbench/Store.php(9): AIVisiory\\ServiceWorkbench\\Store::saveInternal()\n#1 /var/www/html/tests/integration/decline_max_report_20261113.php(14): AIVisiory\\ServiceWorkbench\\Store::save()\n#2 {main}\n  thrown in /var/www/html/src/ServiceWorkbench/Store.php on line 19\n",
+      "seconds": 0.233
+    }
+  ],
+  "assertions_enabled": true
+}
