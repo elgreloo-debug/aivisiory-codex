@@ -7,7 +7,7 @@ final class PdfBudget {
  public const DEFAULT_LINES=5000,DECLINE_LINES=25000;
  public static function limit(array $report):int{
   $provider=isset($report['detail']['provider_execution']);
-  $legacy=!$provider&&($report['service']??null)==='decline_detection'&&($report['source']??null)==='USER_SUPPLIED_DATA'&&in_array($report['version']??null,['decline-safe-integers-20261113','decline-evidence-advice-20261113'],true);
+  $legacy=!$provider&&($report['service']??null)==='decline_detection'&&in_array($report['source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true)&&in_array($report['version']??null,['decline-safe-integers-20261113','decline-evidence-advice-20261113'],true);
   return $legacy||ReportBudget::isCurrentLocalDecline((string)($report['service']??''),$report,$provider)?self::DECLINE_LINES:self::DEFAULT_LINES;
  }
  public static function assertFits(array $report,int $lines):void{

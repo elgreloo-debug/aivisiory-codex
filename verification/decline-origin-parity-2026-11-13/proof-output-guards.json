@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": 5,
+  "rejections": [
+    "NEW_PROOF_REQUIRED",
+    "INVALID_PROOF_PATH",
+    "REFUSE_SEALED_OUTPUT"
+  ],
+  "existing_pdf_unchanged": true,
+  "sealed_output_not_created": true
+}

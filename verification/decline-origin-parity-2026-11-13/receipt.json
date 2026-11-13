@@ -1,0 +1,89 @@
+{
+  "status": "PASS_SCOPED_DECLINE_ORIGIN_PARITY",
+  "created_utc": "2026-11-13T08:31:37.218582+00:00",
+  "priority": "P0 service acceptance",
+  "service": "decline_detection",
+  "stage_version": "decline-local-remaining-20261113-v1",
+  "closed_tasks": [
+    "origin_parity"
+  ],
+  "stage_counter": {
+    "before": 0,
+    "after": 1,
+    "total": 8,
+    "delta": 1
+  },
+  "completed": [
+    "Both admitted declared origins use bounded storage/PDF limits",
+    "Source retained and independently_verified stays false",
+    "Localized imported provenance and known contract fields",
+    "Origin-change idempotency conflict/replay/ACL/immutability",
+    "Safe optional proof PDF output"
+  ],
+  "checks": {
+    "origin_html": 169,
+    "origin_mysql": 73,
+    "regression": 202,
+    "output_guards": 5,
+    "pdf_text": 5,
+    "total": 454,
+    "php_syntax_files": 5
+  },
+  "authoritative_reports": [
+    "before.json:origin budget inconsistency",
+    "after.json:unchanged regression profiles and first actual PDF generation",
+    "final.json:expanded origin169/MySQL73",
+    "proof-output-guards.json",
+    "pdf-text.json",
+    "syntax.json",
+    "syntax-final.json",
+    "hygiene.json"
+  ],
+  "pdf_provenance": "imported-ru.pdf generated in first successful integration run;runtime render code unchanged afterwards;later test output guard prevented overwrite",
+  "environment_recovery": "Existing stopped MySQL started and scheduler restart-backoff cleared;no recreated volumes",
+  "remaining": [
+    "Seven other local-stage items;manual accessibility may require appropriate hardware/human run",
+    "Real provider authenticity/files/production outside this local stage",
+    "RU PDF text and scoped HTML checks not full visual/PDF-UA acceptance"
+  ],
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "AGENTS.md": "ce2d0023b2f23000aa82b3dac7a49d6838f0865d2d5cf5096050ba38b66831fb",
+    "config/decline_local_stage_20261113.json": "b0378f5a8056819f27a2a9d921987c8e7b64d222d2bf68ffb1d478566ad8bd63",
+    "docs/CODEX_PROGRESS.md": "b9334612c191eb7fb77af1c39e7b5c0d261304dcc62442223b3f37ec420717e8",
+    "docs/CURRENT_STATUS_RU.md": "38dd4aa91acc87b6e9a6f3aeb93a15c7dae773ccc8b8c670cded2701161ca183",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "1cd5f30453d88067acf4aabbfcd9abdec8f5c514df94bd93d37b0bc69d182393",
+    "docs/DECLINE_STAGE_CHECKLIST_RU.md": "95bfe466115ce981cff5e18ff20a5941ece89eb201f2410366429ade6f7f9257",
+    "src/ServiceWorkbench/PdfBudget.php": "b9423d2caaa6a8d55ad3b8610d0028a5c832ef06ad44f84937db6f046af12654",
+    "src/ServiceWorkbench/RecommendationValueText.php": "9d4f826c98eb3ab9202dc54a4a8fd8a77d56cd6bd402fa5bd2147458b216e040",
+    "src/ServiceWorkbench/ReportBudget.php": "596bd635c2e842a63a68d26ae7c6192101970c02a0fc7d49aa388247b6a32e31",
+    "tests/decline_origin_parity_20261113.php": "0014440c39ef59b0ddd3c70d7543561264342579866c8f2d70e9bac9d0b084ce",
+    "tests/integration/decline_origin_parity_20261113.php": "f181ada3dd70672cadaa6d318bac112395e9d637f0d98e088b441649f879c52f",
+    "verification/decline-origin-parity-2026-11-13/after-logs/0-decline_origin_parity_20261113.log": "65857d20d85a3a30dffddeb5a95e8cafcf0f9535dbcc47e43af0cc14d1ca681f",
+    "verification/decline-origin-parity-2026-11-13/after-logs/1-decline_origin_parity_20261113.log": "ec95d54368acc35f9d2f7d606cfb0300fc1cd5db518e8dd0e1251c2f4acbdce2",
+    "verification/decline-origin-parity-2026-11-13/after-logs/2-report_budget_20261113.log": "30ee83168638e3516888efcfb5ace665af65a6e90eb1573ff3ed916e77681478",
+    "verification/decline-origin-parity-2026-11-13/after-logs/3-pdf_budget_20261113.log": "b9c8d459b46f6aa2273cc0c230218d1e85a29e328e08cd8e7687a4611ad1dcfd",
+    "verification/decline-origin-parity-2026-11-13/after-logs/4-recommendation_value_text_20261113.log": "f8bed37d603c5ec97107b46ffb855b4715b4ebbc20432190f898cca401caab4f",
+    "verification/decline-origin-parity-2026-11-13/after-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-origin-parity-2026-11-13/after.json": "4f91c3d594e6c050f83d7fa2e4167483ddaff27b50276f8c50dc7ad75dd8f123",
+    "verification/decline-origin-parity-2026-11-13/before-logs/0-decline_origin_parity_20261113.log": "3f21fc786a3dcba4a62f47724938a039aec7acaef70a839f455bda1cfa1eee37",
+    "verification/decline-origin-parity-2026-11-13/before-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-origin-parity-2026-11-13/before.json": "62f067d2f23bf7f67a9fcbf4492eb3568c1df4106dfdf40bf548d6b329ffae1f",
+    "verification/decline-origin-parity-2026-11-13/final-logs/0-decline_origin_parity_20261113.log": "4b99d8b273273b61f864262169e2a45eb2317350f12c31d4a43ddcabdef15bee",
+    "verification/decline-origin-parity-2026-11-13/final-logs/1-decline_origin_parity_20261113.log": "ec95d54368acc35f9d2f7d606cfb0300fc1cd5db518e8dd0e1251c2f4acbdce2",
+    "verification/decline-origin-parity-2026-11-13/final-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-origin-parity-2026-11-13/final.json": "09ddf58eee91d39561bab9b66348abd80e29b3410ecf6cb403efd9a574ef44a3",
+    "verification/decline-origin-parity-2026-11-13/hygiene.json": "2471a03cdbfc0009a92f2e2c38de07af2f51e34847ad08dc5122f525b8b498ba",
+    "verification/decline-origin-parity-2026-11-13/imported-ru.pdf": "f6349c0b811d6c5844f40dfcacebf438596da01d56a14bc36a83c28f40ea67f4",
+    "verification/decline-origin-parity-2026-11-13/imported-ru.txt": "8a1b3ccb495c258cdc7ea626e763493336f32b9e28856612713785d39f37c4e9",
+    "verification/decline-origin-parity-2026-11-13/pdf-text.json": "cb0da86ac0462bb7f66cb5afcb7d8c23b60d88712ee07f145691d78a7940830a",
+    "verification/decline-origin-parity-2026-11-13/proof-output-guards.json": "546491782db95e0a006fad57eec4f709c2695f16725a0741eab2933cf65ca4b7",
+    "verification/decline-origin-parity-2026-11-13/syntax-final.json": "8517ffdfe5adf21568104236620abe640db282e78333d818bbed5364c295fd19",
+    "verification/decline-origin-parity-2026-11-13/syntax.json": "892576e2226bf21404f2d145cd38dc3bbc525076f967cd8e5d8ff6edabaac619"
+  }
+}

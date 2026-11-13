@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "local_links": 81,
+  "findings": [],
+  "stage_counter": "1/8",
+  "closed_tasks": [
+    "origin_parity"
+  ]
+}
