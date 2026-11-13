@@ -95,3 +95,10 @@ Root:history,optional _source_context и служебный _input_origin;точ
 
 Все8собственныхfixtures очищены;PHP/Python syntax PASS. Product-код не менялся;предыдущиеruntime proofs сохраняют применимость. API0,production off,полнаяприёмка0/35 и0/349. [Receipt](../verification/decline-concurrency-2026-11-13/receipt.json). Следующий пункт — bounded_load.
 
+## Ограниченная нагрузка decline
+
+Закрыт bounded_load: **4/8 (+1)** фиксированного локального этапа. Профиль:365точек/364сигнала и364рекомендации,4независимых PHP-процесса наодин project,обаorigin,EN/RU/UK/UA. Наorigin32новыхотчёта,32replay и32ошибочныхзапроса с366точками;всего64сохранения,64повтора,64отказа. Провереныполнота/хронология,source,неподтверждённостьисточника,bytebudget,immutable replay иотсутствие лишнихстрок/открытыхтранзакций. **512worker+10parent=522проверки PASS**;собственные2fixtures очищены.
+
+USER_SUPPLIED_DATA:3.952s профиль,p95save272.762ms,max419.307ms;USER_IMPORTED:3.248s,p95save218.814ms,max332.167ms. Размеротчётов1,318,997–1,622,105bytes,ниже2MiB. КаждыйPHPпроцесс запущен сmemory_limit128M,watchdog90s. Фактическиеpeak allocations сохраненывresults. Это короткийлокальныйпрофиль,неendurance/production SLA;PHPallocation неcontainer RSS/CPU иwatchdog неruntime deadline. PDF/browser/fullregression/API не запускались.
+
+Оснастка исправлена:имя dl конфликтовало совстроеннойPHPфункцией;сохранённыйJSON сравнивается поименованнымчисловымполям,непорядкуключейMySQL. Первыйнеудачныйпрогон иегоcleanup сохраненыотдельно;финальныйпрогон PASS. Product-код не менялся. [Receipt](../verification/decline-bounded-load-2026-11-13/receipt.json). Следующий пункт — comparison_reanalysis. Полнаяприёмка0/35 и0/349,productionoff.

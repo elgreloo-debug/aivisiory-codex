@@ -1,0 +1,38 @@
+{
+  "status": "PASS_SCOPED_DECLINE_BOUNDED_LOAD",
+  "stage_counter": {
+    "before": 3,
+    "after": 4,
+    "total": 8,
+    "delta": 1
+  },
+  "checks": 522,
+  "writes": 64,
+  "replays": 64,
+  "overlimit_requests": 64,
+  "runtime_changed": false,
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "limits": [
+    "Short local workload, not endurance/production SLA",
+    "PHP peak allocation is not container RSS/CPU or a host resource limit",
+    "No PDF/browser/provider requests"
+  ],
+  "runtime_sha256": {
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/Services/LocalDataProcessors.php": "1fad2eb07f0adfb67d8f2f6913894c3782f88730f3a9fc7ea4561234e1de48e2",
+    "src/ServiceWorkbench/ReportBudget.php": "596bd635c2e842a63a68d26ae7c6192101970c02a0fc7d49aa388247b6a32e31"
+  },
+  "sha256": {
+    "config/decline_local_stage_20261113.json": "2b173c195295b26278fbd3a786ead9a70cbab64ada8a699ae04a3b41135bb967",
+    "docs/CODEX_PROGRESS.md": "35730db91bacac2a004410568e609f3610abd40fc762013a42d985809396a3a6",
+    "docs/CURRENT_STATUS_RU.md": "ce5867a9fd3fe2fe46e56d09b7ed3dfe9cc83cc3d92808220a71f35ec69a63b4",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "02e64957955bc9d78af1d648722376ff2949bbac757beeadaf48bf5a254d7e18",
+    "docs/DECLINE_STAGE_CHECKLIST_RU.md": "64e31fe7b1bcccbe46eb51b675a401b4e9c7c7373ac1e946cf2415a026611a6a",
+    "tests/integration/decline_bounded_load_20261113.py": "316faddb1a33270b5971e176ec856430b4205bcb836fbe00a890610dab59bf25",
+    "tests/support/DeclineLoadWorker20261113.php": "7692fcea9c64a1ea84b1167caeaf9432ec91d3f82a26f4064f58411f1b1b4026",
+    "verification/decline-bounded-load-2026-11-13/attempt1-results.json": "9ca23adf5d19bd11baad3a6bbb1bbe001127557efd5acb2f88140dbf3a1b7399",
+    "verification/decline-bounded-load-2026-11-13/hygiene.json": "5d88b4ef9d471fbf47804a718767ca4468a37216873f3e58e3729510a95f7f59",
+    "verification/decline-bounded-load-2026-11-13/results.json": "ea201dbcc8edd52740cb8cf5df3ab7c2ce91cafb60df0910805e7069131d5460"
+  }
+}

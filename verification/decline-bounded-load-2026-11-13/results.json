@@ -1,0 +1,397 @@
+{
+  "status": "PASS",
+  "profile": {
+    "points": 365,
+    "alerts": 364,
+    "workers": 4,
+    "writes_per_worker": 8,
+    "replays_per_worker": 8,
+    "overlimit_attempts_per_worker": 8,
+    "php_memory_limit_mib": 128,
+    "watchdog_seconds": 90,
+    "locales": [
+      "en",
+      "ru",
+      "uk",
+      "ua"
+    ]
+  },
+  "checks": [
+    {
+      "name": "USER_SUPPLIED_DATA 4 workers finish under local 90s watchdog",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA all worker checks pass",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA exact 32 distinct reports despite retries/errors",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA peak PHP allocation within 128MiB per worker",
+      "pass": true
+    },
+    {
+      "name": "USER_SUPPLIED_DATA own fixture cleaned",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED 4 workers finish under local 90s watchdog",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED all worker checks pass",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED exact 32 distinct reports despite retries/errors",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED peak PHP allocation within 128MiB per worker",
+      "pass": true
+    },
+    {
+      "name": "USER_IMPORTED own fixture cleaned",
+      "pass": true
+    }
+  ],
+  "profiles": [
+    {
+      "origin": "USER_SUPPLIED_DATA",
+      "wall_seconds": 3.952,
+      "save_ms": {
+        "min": 91.982,
+        "p95": 272.762,
+        "max": 419.307
+      },
+      "report_bytes": {
+        "min": 1324477,
+        "max": 1622105,
+        "total": 49485688
+      },
+      "workers": [
+        {
+          "status": "PASS",
+          "checks": 64,
+          "origin": "USER_SUPPLIED_DATA",
+          "saved_ids": [
+            9071,
+            9076,
+            9080,
+            9085,
+            9089,
+            9094,
+            9098,
+            9101
+          ],
+          "save_ms": [
+            256.191179,
+            204.242555,
+            126.367443,
+            217.411996,
+            100.936672,
+            158.063481,
+            114.90847,
+            101.131257
+          ],
+          "report_bytes": [
+            1324477,
+            1324477,
+            1617024,
+            1617024,
+            1622105,
+            1622105,
+            1622105,
+            1622105
+          ],
+          "php_peak_bytes": 27262976,
+          "php_memory_limit": "128M"
+        },
+        {
+          "status": "PASS",
+          "checks": 64,
+          "origin": "USER_SUPPLIED_DATA",
+          "saved_ids": [
+            9073,
+            9077,
+            9081,
+            9084,
+            9088,
+            9092,
+            9096,
+            9100
+          ],
+          "save_ms": [
+            419.306582,
+            91.982494,
+            114.39198,
+            110.551024,
+            223.801464,
+            94.136712,
+            99.868966,
+            158.937629
+          ],
+          "report_bytes": [
+            1324477,
+            1324477,
+            1617024,
+            1617024,
+            1622105,
+            1622105,
+            1622105,
+            1622105
+          ],
+          "php_peak_bytes": 27262976,
+          "php_memory_limit": "128M"
+        },
+        {
+          "status": "PASS",
+          "checks": 64,
+          "origin": "USER_SUPPLIED_DATA",
+          "saved_ids": [
+            9072,
+            9074,
+            9078,
+            9082,
+            9086,
+            9090,
+            9093,
+            9097
+          ],
+          "save_ms": [
+            272.761817,
+            94.90692,
+            131.296508,
+            216.242349,
+            124.740683,
+            109.49804,
+            94.191676,
+            185.227833
+          ],
+          "report_bytes": [
+            1324477,
+            1324477,
+            1617024,
+            1617024,
+            1622105,
+            1622105,
+            1622105,
+            1622105
+          ],
+          "php_peak_bytes": 27262976,
+          "php_memory_limit": "128M"
+        },
+        {
+          "status": "PASS",
+          "checks": 64,
+          "origin": "USER_SUPPLIED_DATA",
+          "saved_ids": [
+            9070,
+            9075,
+            9079,
+            9083,
+            9087,
+            9091,
+            9095,
+            9099
+          ],
+          "save_ms": [
+            156.700071,
+            122.606613,
+            310.761775,
+            106.514929,
+            117.226382,
+            181.913341,
+            105.021212,
+            94.282054
+          ],
+          "report_bytes": [
+            1324477,
+            1324477,
+            1617024,
+            1617024,
+            1622105,
+            1622105,
+            1622105,
+            1622105
+          ],
+          "php_peak_bytes": 27262976,
+          "php_memory_limit": "128M"
+        }
+      ]
+    },
+    {
+      "origin": "USER_IMPORTED",
+      "wall_seconds": 3.248,
+      "save_ms": {
+        "min": 73.292,
+        "p95": 218.814,
+        "max": 332.167
+      },
+      "report_bytes": {
+        "min": 1318997,
+        "max": 1616625,
+        "total": 49310328
+      },
+      "workers": [
+        {
+          "status": "PASS",
+          "checks": 64,
+          "origin": "USER_IMPORTED",
+          "saved_ids": [
+            9103,
+            9107,
+            9111,
+            9115,
+            9119,
+            9123,
+            9127,
+            9131
+          ],
+          "save_ms": [
+            218.813518,
+            81.976881,
+            161.928377,
+            93.958961,
+            111.600458,
+            152.690166,
+            85.295582,
+            93.37197
+          ],
+          "report_bytes": [
+            1318997,
+            1318997,
+            1611544,
+            1611544,
+            1616625,
+            1616625,
+            1616625,
+            1616625
+          ],
+          "php_peak_bytes": 27262976,
+          "php_memory_limit": "128M"
+        },
+        {
+          "status": "PASS",
+          "checks": 64,
+          "origin": "USER_IMPORTED",
+          "saved_ids": [
+            9102,
+            9108,
+            9112,
+            9117,
+            9121,
+            9125,
+            9128,
+            9132
+          ],
+          "save_ms": [
+            146.815383,
+            143.729631,
+            93.221977,
+            180.949206,
+            86.4733,
+            79.093292,
+            73.291833,
+            154.513314
+          ],
+          "report_bytes": [
+            1318997,
+            1318997,
+            1611544,
+            1611544,
+            1616625,
+            1616625,
+            1616625,
+            1616625
+          ],
+          "php_peak_bytes": 27262976,
+          "php_memory_limit": "128M"
+        },
+        {
+          "status": "PASS",
+          "checks": 64,
+          "origin": "USER_IMPORTED",
+          "saved_ids": [
+            9105,
+            9109,
+            9114,
+            9118,
+            9122,
+            9126,
+            9130,
+            9133
+          ],
+          "save_ms": [
+            332.167491,
+            83.714245,
+            188.137556,
+            85.859182,
+            85.014502,
+            138.38496,
+            102.476437,
+            108.690007
+          ],
+          "report_bytes": [
+            1318997,
+            1318997,
+            1611544,
+            1611544,
+            1616625,
+            1616625,
+            1616625,
+            1616625
+          ],
+          "php_peak_bytes": 27262976,
+          "php_memory_limit": "128M"
+        },
+        {
+          "status": "PASS",
+          "checks": 64,
+          "origin": "USER_IMPORTED",
+          "saved_ids": [
+            9104,
+            9106,
+            9110,
+            9113,
+            9116,
+            9120,
+            9124,
+            9129
+          ],
+          "save_ms": [
+            269.808857,
+            75.408504,
+            92.111591,
+            96.039948,
+            94.672446,
+            180.103081,
+            139.152749,
+            153.639897
+          ],
+          "report_bytes": [
+            1318997,
+            1318997,
+            1611544,
+            1611544,
+            1616625,
+            1616625,
+            1616625,
+            1616625
+          ],
+          "php_peak_bytes": 27262976,
+          "php_memory_limit": "128M"
+        }
+      ]
+    }
+  ],
+  "fixtures_cleaned": 2,
+  "limits": [
+    "Short local workload, not endurance/production SLA",
+    "PHP peak allocation is not container RSS/CPU or a host resource limit",
+    "No PDF/browser/provider requests"
+  ]
+}
