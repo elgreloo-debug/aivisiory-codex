@@ -1,0 +1,18 @@
+{
+  "status": "SCOPED_REVIEW_COMPLETED",
+  "reviewed": [
+    "ru-contract-page125.png",
+    "browser/ui-last-ru.png"
+  ],
+  "findings": [
+    "Known contract fields show readable Russian instead of JSON codes",
+    "Cost/dependency uncertainty explicit;no obvious clipping on selected page/mobile screenshot",
+    "Audit evidence remains technical;generic repeated actions and full semantic acceptance remain open"
+  ],
+  "not_certified": [
+    "Every PDF page",
+    "Screen reader",
+    "Safari/Firefox",
+    "PDF-UA"
+  ]
+}

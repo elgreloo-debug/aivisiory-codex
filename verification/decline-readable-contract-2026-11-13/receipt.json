@@ -1,0 +1,78 @@
+{
+  "status": "PASS_SCOPED_DECLINE_READABLE_CONTRACT",
+  "created_utc": "2026-11-13T07:19:22.543752+00:00",
+  "priority": "P0 service acceptance",
+  "service": "decline_detection",
+  "completed": [
+    "Known contract states rendered as shared localized HTML/PDF values",
+    "Unknown-cost-not-zero and dependency-not-assessed semantics preserved",
+    "Unknown shapes/extra fields/zero values retained with escaped HTML fallback",
+    "Saved report/API immutable across rendering"
+  ],
+  "checks": {
+    "unit_html": 174,
+    "quality_regression": 282,
+    "actual_maximum_browser_http_pdf": 89,
+    "retained_pdf_oracles": 12,
+    "total": 557,
+    "php_syntax_files": 4,
+    "python_compile": "PASS"
+  },
+  "reports": [
+    "php-initial.json",
+    "browser/browser.json",
+    "retained-text-oracles.json",
+    "visual-review.json",
+    "syntax.json",
+    "hygiene.json"
+  ],
+  "scope": "Only decline_detection recommendation values with USER_SUPPLIED_DATA;exact known shapes only",
+  "pdf_pages": {
+    "en": 226,
+    "ru": 249,
+    "uk": 226,
+    "ua": 226
+  },
+  "remaining": [
+    "Generic repeated recommended actions require semantic review",
+    "Technical audit evidence intentionally retained",
+    "Only selected visual page/mobile reviewed;full accessibility/PDF-UA and full service acceptance open"
+  ],
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "full_acceptance": {
+    "services": 0,
+    "factors": 0
+  },
+  "sha256": {
+    "docs/CODEX_PROGRESS.md": "da9a61c4938d5d14c82b74b37a2e74d7008f5af34a48be4bc5af9d80cc6ea6bf",
+    "docs/CURRENT_STATUS_RU.md": "04c24aee419be2e9d7bceda1c67b6cd3a319491c507f44ae31c4ca26493e8829",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "1d90ed203bb394e14acff11fc41d923b044726e7822382302e313e8a22cb1726",
+    "src/ServiceWorkbench/Pdf.php": "1f70e5840ccab2809142a76a242e5dc24eef3dd6436f9673c6d4b786cf211001",
+    "src/ServiceWorkbench/RecommendationValueText.php": "64e1a88d4cb7a0f63b861b39d4da3c8b6f26b4b9490b02c44086bf94d0673783",
+    "src/ServiceWorkbench/View.php": "76ecd2d1c771f4d7dee38ef4c93371af5415b9a10c449c92f3d9eda8e7a5f749",
+    "src/Services/LocalDataProcessors.php": "7a7f412395be5080505cfee6291f5e72f5d1d54cb265a7efea1f71803c216374",
+    "tests/browser_decline_maximum_20261113.py": "835b4ee0e22c056ab5891e88c03c9512d04e4d4432c7f3bece53966f80fa8b90",
+    "tests/recommendation_value_text_20261113.php": "352cc464694f83f60af0f59f050b1cb8282e24abefd603ed688fa830bea0bb81",
+    "verification/decline-readable-contract-2026-11-13/browser/browser.json": "7456dc7049f3f228d56687dd0f9966fc66dee9658636b59187521d541aae574b",
+    "verification/decline-readable-contract-2026-11-13/browser/decline-max-en.pdf": "9f04503bf36632d1c3ba0c2f12a76e8a389f8ec24ae56dcfc84448fdad062e79",
+    "verification/decline-readable-contract-2026-11-13/browser/decline-max-en.txt": "74e56026f570fcac0e0540ca8d16b08511eafb18e6f57327f37b78a623d4da76",
+    "verification/decline-readable-contract-2026-11-13/browser/decline-max-ru.pdf": "68ed9f7aae249661d39c6812d428f82a7e4528f6b0df3dfd27f11554f6456e86",
+    "verification/decline-readable-contract-2026-11-13/browser/decline-max-ru.txt": "3cef4fe3d43e3abe2fc30e928e72c02f105531309c4d27672f30fad4de3ff55f",
+    "verification/decline-readable-contract-2026-11-13/browser/decline-max-ua.pdf": "ebcd239010dcd7a2a3a2b9ceb950d1413474f130ff6521fa17985ddc313871ea",
+    "verification/decline-readable-contract-2026-11-13/browser/decline-max-ua.txt": "e8bf2cb140d38c537818353a28eaf60314fab678409cd4f4fc99f2a6540c640a",
+    "verification/decline-readable-contract-2026-11-13/browser/decline-max-uk.pdf": "88f555b9d998f55890f061a38d4cfbebf465d5914c5daf1139835d51ee9e53f6",
+    "verification/decline-readable-contract-2026-11-13/browser/decline-max-uk.txt": "169fc42a680fd0ab367481a64986703a34ad6c271c768786c232c7847c3d9888",
+    "verification/decline-readable-contract-2026-11-13/browser/ui-last-en.png": "93aadbff9ad1fed731037d54baf8dcffa6e3cc7dce62e5e3378ddf7d1cdb78c3",
+    "verification/decline-readable-contract-2026-11-13/browser/ui-last-ru.png": "9eea7b3d0e1c97baeb4454963e9765c910a9c39f193692666b02d2358b1d2e0e",
+    "verification/decline-readable-contract-2026-11-13/hygiene.json": "1ae2aadbbb2daa2d740abbf96d6c6a833c386c9e667fc5c23ba8d70b4ba55175",
+    "verification/decline-readable-contract-2026-11-13/php-initial-logs/0-recommendation_value_text_20261113.log": "f8bed37d603c5ec97107b46ffb855b4715b4ebbc20432190f898cca401caab4f",
+    "verification/decline-readable-contract-2026-11-13/php-initial-logs/1-decline_quality_20261110.log": "c762a14e3f3651a4c3d7392bbe86f12410bc927ac24b2582f7c9143d80f757e0",
+    "verification/decline-readable-contract-2026-11-13/php-initial-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-readable-contract-2026-11-13/php-initial.json": "051223b513af11bb46e7bc21a75e06e2be4f752e46d49246a1227de03172a70e",
+    "verification/decline-readable-contract-2026-11-13/retained-text-oracles.json": "739665903a0f2e64c9e23042ee6fbdb79efc6eac0a6206331335dba1753e203a",
+    "verification/decline-readable-contract-2026-11-13/ru-contract-page125.png": "6f1ab425eeeea5eaa9aeeea4006b4567877e001fc22500629787dd3958078237",
+    "verification/decline-readable-contract-2026-11-13/syntax.json": "48f6a4f09b8cba4ff0b5ccefaa5fa7b253d8524b97520df1f9ed181e63e5b9eb",
+    "verification/decline-readable-contract-2026-11-13/visual-review.json": "969102cff56c1e0555762a2873c8d605344687e0441239765a944a43eacb893e"
+  }
+}

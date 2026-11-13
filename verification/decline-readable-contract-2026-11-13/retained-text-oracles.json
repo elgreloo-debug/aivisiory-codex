@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "checks": 12,
+  "scope": "Read-only checks of generated PDFs;no rerender",
+  "locales": {
+    "en": {
+      "recommendations": 364,
+      "methods": 364,
+      "localized_cost": 364
+    },
+    "ru": {
+      "recommendations": 364,
+      "methods": 364,
+      "localized_cost": 364
+    },
+    "uk": {
+      "recommendations": 364,
+      "methods": 364,
+      "localized_cost": 364
+    },
+    "ua": {
+      "recommendations": 364,
+      "methods": 364,
+      "localized_cost": 364
+    }
+  }
+}

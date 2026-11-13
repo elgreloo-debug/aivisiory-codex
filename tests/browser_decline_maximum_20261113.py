@@ -23,6 +23,7 @@ tag = secrets.token_hex(8)
 state = '/tmp/aivisiory-browser-upload-max-' + tag + '.json'
 EXEC = ['exec', '-e', 'AIVISIORY_DISPOSABLE_DB=YES', '-e', 'AIVISIORY_BROWSER_FIXTURE_PATH=' + state, C]
 checks, details, cleanup_errors, page_errors = [], {}, [], []
+readable = os.getenv('AIVISIORY_DECLINE_READABLE') == 'YES'
 ids = pid = browser = None
 completed = False
 log = '/tmp/decline-max-' + tag + '.log'
@@ -85,6 +86,7 @@ $ids=[];foreach(['en','ru','uk','ua'] as $lang)$ids[$lang]=AIVisiory\\ServiceWor
             response = context.request.get(api)
             check('saved JSON HTTP200 ' + lang, response.status == 200)
             report = response.json()['result']
+            before = json.dumps(report, sort_keys=True)
             check('all API observations ' + lang, report['metrics']['points_checked'] == 365 and report['metrics']['alerts'] == 364)
             check('all API recommendation identities ' + lang, len(report['recommendations']) == 364 and len({r['recommendation_id'] for r in report['recommendations']}) == 364)
             check('all API alert dates ' + lang, [r['date'] for r in report['detail']['alerts']] == expected_dates)
@@ -95,6 +97,11 @@ $ids=[];foreach(['en','ru','uk','ua'] as $lang)$ids[$lang]=AIVisiory\\ServiceWor
             check('all UI findings ' + lang, evidence.count() == 364)
             texts = evidence.all_text_contents()
             check('each UI finding retains its date ' + lang, all(d in text for d, text in zip(expected_dates, texts)))
+            expected_cost = {'en': 'Cost is unknown; this does not mean zero cost.', 'ru': 'Стоимость неизвестна; это не означает нулевую стоимость.', 'uk': 'Вартість невідома; це не означає нульову вартість.', 'ua': 'Вартість невідома; це не означає нульову вартість.'}[lang]
+            if readable:
+                contract = page.locator('details.recommendation .recommendation-contract').first.text_content()
+                check('localized contract cost ' + lang, expected_cost in contract)
+                check('known contract avoids technical JSON ' + lang, all(code not in contract for code in ['{', 'UNKNOWN_NOT_ZERO', 'NOT_ASSESSED', 'USER_SUPPLIED_DATA', 'CAPTURE_OBSERVATION_ONLY']))
             for index in [0, 363]:
                 summary = page.locator('details.recommendation > summary').nth(index)
                 summary.focus()
@@ -117,6 +124,12 @@ $ids=[];foreach(['en','ru','uk','ua'] as $lang)$ids[$lang]=AIVisiory\\ServiceWor
             check('all 364 PDF dates retained ' + lang, all(d in text for d in expected_dates))
             check('PDF method retained ' + lang, 'decline-safe-integers-20261113' in text)
             check('PDF numeric decline retained ' + lang, '-50' in text)
+            if readable:
+                normalized = ' '.join(text.split())
+                check('localized PDF cost ' + lang, expected_cost in normalized)
+                check('PDF removes known contract JSON codes ' + lang, all(code not in text for code in ['UNKNOWN_NOT_ZERO', 'NOT_ASSESSED', 'CAPTURE_OBSERVATION_ONLY', 'USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED']))
+                after = context.request.get(api).json()['result']
+                check('HTML/PDF leave saved report unchanged ' + lang, json.dumps(after, sort_keys=True) == before)
             details[lang] = {'pages': len(reader.pages), 'pdf_bytes': len(pdf), 'text_characters': len(text)}
         check('no browser exceptions', not page_errors)
         context.close()
