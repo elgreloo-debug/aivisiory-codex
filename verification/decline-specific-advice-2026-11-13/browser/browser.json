@@ -1,0 +1,433 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "saved JSON HTTP200 en",
+      "status": "PASS"
+    },
+    {
+      "name": "all API observations en",
+      "status": "PASS"
+    },
+    {
+      "name": "all API recommendation identities en",
+      "status": "PASS"
+    },
+    {
+      "name": "all API alert dates en",
+      "status": "PASS"
+    },
+    {
+      "name": "all advice problems specific en",
+      "status": "PASS"
+    },
+    {
+      "name": "all advice has endpoint evidence en",
+      "status": "PASS"
+    },
+    {
+      "name": "saved UI HTTP200 en",
+      "status": "PASS"
+    },
+    {
+      "name": "all UI recommendations en",
+      "status": "PASS"
+    },
+    {
+      "name": "each UI advice has its own endpoints en",
+      "status": "PASS"
+    },
+    {
+      "name": "all UI findings en",
+      "status": "PASS"
+    },
+    {
+      "name": "each UI finding retains its date en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized contract cost en",
+      "status": "PASS"
+    },
+    {
+      "name": "known contract avoids technical JSON en",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens recommendation en 0",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens recommendation en 363",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal page overflow en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal page overflow en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF nonempty pages en",
+      "status": "PASS"
+    },
+    {
+      "name": "all 364 PDF dates retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF method retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF numeric decline retained en",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF cost en",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF removes known contract JSON codes en",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML/PDF leave saved report unchanged en",
+      "status": "PASS"
+    },
+    {
+      "name": "saved JSON HTTP200 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all API observations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all API recommendation identities ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all API alert dates ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all advice problems specific ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all advice has endpoint evidence ru",
+      "status": "PASS"
+    },
+    {
+      "name": "saved UI HTTP200 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all UI recommendations ru",
+      "status": "PASS"
+    },
+    {
+      "name": "each UI advice has its own endpoints ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all UI findings ru",
+      "status": "PASS"
+    },
+    {
+      "name": "each UI finding retains its date ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized contract cost ru",
+      "status": "PASS"
+    },
+    {
+      "name": "known contract avoids technical JSON ru",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens recommendation ru 0",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens recommendation ru 363",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal page overflow ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal page overflow ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF nonempty pages ru",
+      "status": "PASS"
+    },
+    {
+      "name": "all 364 PDF dates retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF method retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF numeric decline retained ru",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF cost ru",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF removes known contract JSON codes ru",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML/PDF leave saved report unchanged ru",
+      "status": "PASS"
+    },
+    {
+      "name": "saved JSON HTTP200 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all API observations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all API recommendation identities uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all API alert dates uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all advice problems specific uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all advice has endpoint evidence uk",
+      "status": "PASS"
+    },
+    {
+      "name": "saved UI HTTP200 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all UI recommendations uk",
+      "status": "PASS"
+    },
+    {
+      "name": "each UI advice has its own endpoints uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all UI findings uk",
+      "status": "PASS"
+    },
+    {
+      "name": "each UI finding retains its date uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized contract cost uk",
+      "status": "PASS"
+    },
+    {
+      "name": "known contract avoids technical JSON uk",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens recommendation uk 0",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens recommendation uk 363",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal page overflow uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal page overflow uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF nonempty pages uk",
+      "status": "PASS"
+    },
+    {
+      "name": "all 364 PDF dates retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF method retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF numeric decline retained uk",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF cost uk",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF removes known contract JSON codes uk",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML/PDF leave saved report unchanged uk",
+      "status": "PASS"
+    },
+    {
+      "name": "saved JSON HTTP200 ua",
+      "status": "PASS"
+    },
+    {
+      "name": "all API observations ua",
+      "status": "PASS"
+    },
+    {
+      "name": "all API recommendation identities ua",
+      "status": "PASS"
+    },
+    {
+      "name": "all API alert dates ua",
+      "status": "PASS"
+    },
+    {
+      "name": "all advice problems specific ua",
+      "status": "PASS"
+    },
+    {
+      "name": "all advice has endpoint evidence ua",
+      "status": "PASS"
+    },
+    {
+      "name": "saved UI HTTP200 ua",
+      "status": "PASS"
+    },
+    {
+      "name": "all UI recommendations ua",
+      "status": "PASS"
+    },
+    {
+      "name": "each UI advice has its own endpoints ua",
+      "status": "PASS"
+    },
+    {
+      "name": "all UI findings ua",
+      "status": "PASS"
+    },
+    {
+      "name": "each UI finding retains its date ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized contract cost ua",
+      "status": "PASS"
+    },
+    {
+      "name": "known contract avoids technical JSON ua",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens recommendation ua 0",
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard opens recommendation ua 363",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal page overflow ua 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal page overflow ua 390",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF HTTP200 ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF nonempty pages ua",
+      "status": "PASS"
+    },
+    {
+      "name": "all 364 PDF dates retained ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF method retained ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF numeric decline retained ua",
+      "status": "PASS"
+    },
+    {
+      "name": "localized PDF cost ua",
+      "status": "PASS"
+    },
+    {
+      "name": "PDF removes known contract JSON codes ua",
+      "status": "PASS"
+    },
+    {
+      "name": "HTML/PDF leave saved report unchanged ua",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser exceptions",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "en": {
+      "pages": 275,
+      "pdf_bytes": 4962347,
+      "text_characters": 659119
+    },
+    "ru": {
+      "pages": 296,
+      "pdf_bytes": 5160703,
+      "text_characters": 684652
+    },
+    "uk": {
+      "pages": 283,
+      "pdf_bytes": 5049418,
+      "text_characters": 672531
+    },
+    "ua": {
+      "pages": 283,
+      "pdf_bytes": 5049418,
+      "text_characters": 672531
+    }
+  },
+  "cleanup_errors": [],
+  "scope": "Actual saved maximum report/local HTTP/Chromium/PDF text; synthetic data; not full manual accessibility or PDF-UA"
+}

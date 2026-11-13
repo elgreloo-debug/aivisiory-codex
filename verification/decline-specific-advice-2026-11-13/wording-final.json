@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_specific_advice_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/wording-final-logs/0-decline_specific_advice_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":106,\"scope\":\"Observed dates\\/values\\/gaps,no causal claim,quality and zero-base counterexamples EN\\/RU\\/UA\"}\n",
+      "seconds": 0.035
+    }
+  ],
+  "assertions_enabled": true
+}

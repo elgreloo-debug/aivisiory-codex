@@ -1,0 +1,86 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 8,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_specific_advice_20261113.php",
+      "status": "FAIL",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/0-decline_specific_advice_20261113.log",
+      "exit_code": 255,
+      "output": "PHP Warning:  Undefined array key \"observation\" in /var/www/html/tests/decline_specific_advice_20261113.php on line 9\nPHP Warning:  Trying to access array offset on null in /var/www/html/tests/decline_specific_advice_20261113.php on line 9\nPHP Warning:  Trying to access array offset on null in /var/www/html/tests/decline_specific_advice_20261113.php on line 9\nPHP Fatal error:  Uncaught TypeError: str_contains(): Argument #2 ($needle) must be of type string, null given in /var/www/html/tests/decline_specific_advice_20261113.php:9\nStack trace:\n#0 /var/www/html/tests/decline_specific_advice_20261113.php(9): str_contains()\n#1 {main}\n  thrown in /var/www/html/tests/decline_specific_advice_20261113.php on line 9\n",
+      "seconds": 0.035
+    },
+    {
+      "file": "tests/decline_boundaries_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/1-decline_boundaries_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":67,\"scope\":\"Exact decimal20% threshold, adjacent values, extreme exponents, rational oracles,365\\/366 records, leap years, order and sparse observations\"}\n",
+      "seconds": 0.054
+    },
+    {
+      "file": "tests/decline_quality_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/2-decline_quality_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":282,\"scope\":\"Decline threshold, preserved observations, suppressed recommendations, invalid quality, method identity, immutable input, SSR and PDF EN\\/RU\\/UK\\/UA\"}\n",
+      "seconds": 0.97
+    },
+    {
+      "file": "tests/decline_integer_precision_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/3-decline_integer_precision_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":80,\"scope\":\"Unsafe supplied integers rejected; exact safe-integer\\/decimal\\/float boundaries preserved EN\\/RU\\/UA\"}\n",
+      "seconds": 0.04
+    },
+    {
+      "file": "tests/integration/decline_integer_precision_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/4-decline_integer_precision_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":32,\"scope\":\"Actual disposable MySQL: precision rejection atomicity, method version, synthetic legacy read\\/replay\\/conflict\\/comparison EN\\/RU\\/UA\"}\n",
+      "seconds": 0.224
+    },
+    {
+      "file": "tests/integration/decline_quality_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/5-decline_quality_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":42,\"scope\":\"Actual MySQL saved decline quality, immutable replay, invalid-save atomicity, ACL and comparison gating EN\\/RU\\/UK\\/UA\"}\n",
+      "seconds": 0.131
+    },
+    {
+      "file": "tests/report_budget_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/6-report_budget_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Bounded report bytes,exact boundary,UTF8 and unchanged provider\\/import\\/other-service budgets\"}\n",
+      "seconds": 0.021
+    },
+    {
+      "file": "tests/pdf_budget_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/7-pdf_budget_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Scoped PDF line bounds,exact boundary,provider\\/import\\/other-service isolation\"}\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/recommendation_value_text_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-specific-advice-2026-11-13/initial-logs/8-recommendation_value_text_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":174,\"scope\":\"Known decline contract values localized; unknown\\/zero\\/other-service values retained; immutable safe HTML EN\\/RU\\/UA\"}\n",
+      "seconds": 0.037
+    }
+  ],
+  "assertions_enabled": true
+}

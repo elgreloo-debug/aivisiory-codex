@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "checks": 12,
+  "scope": "Read-only PDF checks;normalize whitespace and remove exact repeated brand/page chrome for cross-page sentences;original text retained",
+  "initial_probe": "Raw-substring/whitespace-only checks undercounted sentences broken by page headers/footers;no PDF rerender or expectation changes",
+  "locales": {
+    "en": {
+      "recommendation_headers": 364,
+      "methods": 364,
+      "explicit_cause_limit": 364
+    },
+    "ru": {
+      "recommendation_headers": 364,
+      "methods": 364,
+      "explicit_cause_limit": 364
+    },
+    "uk": {
+      "recommendation_headers": 364,
+      "methods": 364,
+      "explicit_cause_limit": 364
+    },
+    "ua": {
+      "recommendation_headers": 364,
+      "methods": 364,
+      "explicit_cause_limit": 364
+    }
+  }
+}

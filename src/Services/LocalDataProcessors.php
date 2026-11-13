@@ -6,7 +6,7 @@ require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclaredQuality.php';
 /** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
 final class LocalDataProcessors {
- public const DECLINE_VERSION='decline-safe-integers-20261113';
+ public const DECLINE_VERSION='decline-evidence-advice-20261113';
  public const VERSION='local-data-series-20261104';
  public const SUPPORTED=['action_plan','decline_detection','post_fix_impact','ctr_opportunities','ranking_opportunities','growth_opportunities'];
  private static function numeric($value):float {
@@ -108,7 +108,8 @@ final class LocalDataProcessors {
    for($i=1;$i<count($history);$i++){
     $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
     if($previous>0&&$current<$previous&&self::declineThreshold($previous,$current)){
-     $alerts[]=['date'=>$history[$i]['date'],'previous'=>$previous,'current'=>$current,'change_percent'=>round(($current-$previous)/$previous*100,2),'severity'=>'high'];
+     $from=new \DateTimeImmutable($history[$i-1]['date'],new \DateTimeZone('UTC'));$to=new \DateTimeImmutable($history[$i]['date'],new \DateTimeZone('UTC'));
+     $alerts[]=['previous_date'=>$history[$i-1]['date'],'comparison_days'=>(int)$from->diff($to)->days,'date'=>$history[$i]['date'],'previous'=>$previous,'current'=>$current,'change_percent'=>round(($current-$previous)/$previous*100,2),'severity'=>'high'];
     }
    }
    $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'data_quality'=>$quality,'alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20,'metrics'=>['points_checked'=>count($history),'alerts'=>count($alerts)]];

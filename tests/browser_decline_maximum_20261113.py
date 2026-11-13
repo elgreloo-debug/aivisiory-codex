@@ -24,6 +24,7 @@ state = '/tmp/aivisiory-browser-upload-max-' + tag + '.json'
 EXEC = ['exec', '-e', 'AIVISIORY_DISPOSABLE_DB=YES', '-e', 'AIVISIORY_BROWSER_FIXTURE_PATH=' + state, C]
 checks, details, cleanup_errors, page_errors = [], {}, [], []
 readable = os.getenv('AIVISIORY_DECLINE_READABLE') == 'YES'
+specific = os.getenv('AIVISIORY_DECLINE_SPECIFIC') == 'YES'
 ids = pid = browser = None
 completed = False
 log = '/tmp/decline-max-' + tag + '.log'
@@ -90,9 +91,15 @@ $ids=[];foreach(['en','ru','uk','ua'] as $lang)$ids[$lang]=AIVisiory\\ServiceWor
             check('all API observations ' + lang, report['metrics']['points_checked'] == 365 and report['metrics']['alerts'] == 364)
             check('all API recommendation identities ' + lang, len(report['recommendations']) == 364 and len({r['recommendation_id'] for r in report['recommendations']}) == 364)
             check('all API alert dates ' + lang, [r['date'] for r in report['detail']['alerts']] == expected_dates)
+            if specific:
+                check('all advice problems specific ' + lang, len({r['problem'] for r in report['recommendations']}) == 364)
+                check('all advice has endpoint evidence ' + lang, all(r['evidence']['observations']['previous_date'] < r['evidence']['observations']['date'] and r['evidence']['observations']['comparison_days'] == 1 for r in report['recommendations']))
             response = page.goto(base + '/analysis-workspace?project_id=' + str(project) + '&service_report_id=' + str(report_id) + '&lang=' + lang)
             check('saved UI HTTP200 ' + lang, response.status == 200)
             check('all UI recommendations ' + lang, page.locator('details.recommendation').count() == 364)
+            if specific:
+                cards = page.locator('details.recommendation').all_text_contents()
+                check('each UI advice has its own endpoints ' + lang, all(r['evidence']['observations']['date'] in text and r['evidence']['observations']['previous_date'] in text for r, text in zip(report['recommendations'], cards)))
             evidence = page.locator('.service-evidence .evidence-item')
             check('all UI findings ' + lang, evidence.count() == 364)
             texts = evidence.all_text_contents()
@@ -122,7 +129,7 @@ $ids=[];foreach(['en','ru','uk','ua'] as $lang)$ids[$lang]=AIVisiory\\ServiceWor
             (OUT / ('decline-max-' + lang + '.txt')).write_text(text)
             check('PDF nonempty pages ' + lang, len(reader.pages) > 1 and all((x.extract_text() or '').strip() for x in reader.pages))
             check('all 364 PDF dates retained ' + lang, all(d in text for d in expected_dates))
-            check('PDF method retained ' + lang, 'decline-safe-integers-20261113' in text)
+            check('PDF method retained ' + lang, 'decline-evidence-advice-20261113' in text)
             check('PDF numeric decline retained ' + lang, '-50' in text)
             if readable:
                 normalized = ' '.join(text.split())

@@ -1,0 +1,46 @@
+[
+  {
+    "file": "src/Services/LocalDataProcessors.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/Executor.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/DeclineRecommendations.php",
+    "exit_code": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/PdfBudget.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/decline_specific_advice_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/decline_quality_20261110.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/decline_integer_precision_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/decline_quality_20261110.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/decline_integer_precision_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/report_budget_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/pdf_budget_20261113.php",
+    "exit_code": 0
+  }
+]

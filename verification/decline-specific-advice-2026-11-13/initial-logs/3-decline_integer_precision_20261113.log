@@ -1,0 +1,1 @@
+{"status":"PASS","checks":80,"scope":"Unsafe supplied integers rejected; exact safe-integer\/decimal\/float boundaries preserved EN\/RU\/UA"}
