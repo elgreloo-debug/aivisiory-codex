@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/decline_comparison_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-comparison-2026-11-13/results-r2-logs/0-decline_comparison_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":1064,\"pdf_text_checks\":80,\"fixtures_cleaned\":8,\"scope\":\"Actual disposable MySQL reanalysis and scalar comparisons both origins\\/four locale aliases; legacy snapshots are in-memory; actual HTML\\/PDF text, not browser\\/visual\\/PDF-UA\"}\n",
+      "seconds": 5.069
+    }
+  ],
+  "assertions_enabled": true
+}

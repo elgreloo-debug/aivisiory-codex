@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught Error: Call to undefined method AIVisiory\ServiceWorkbench\View::report() in /var/www/html/tests/integration/decline_comparison_20261113.php:27
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/integration/decline_comparison_20261113.php on line 27

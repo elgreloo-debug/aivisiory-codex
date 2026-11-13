@@ -1,0 +1,46 @@
+{
+  "status": "PASS_SCOPED_DECLINE_COMPARISON_REANALYSIS",
+  "stage_counter": {
+    "before": 4,
+    "after": 5,
+    "total": 8,
+    "delta": 1
+  },
+  "checks": 1064,
+  "pdf_text_presentations": 80,
+  "cases": 10,
+  "own_fixtures_cleaned": 8,
+  "runtime_changed": false,
+  "provider_api_calls": 0,
+  "production_enabled": false,
+  "limits": [
+    "Scalar comparison, not dimension or causal analysis",
+    "Legacy snapshots in memory",
+    "HTML/PDF text only; no new browser/visual/PDF-UA pass",
+    "Historical API hash changed; old browser result not reused as current HTTP proof"
+  ],
+  "runtime_sha256": {
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/ServiceWorkbench/SavedMetricComparison.php": "d18684ab958f59c4e0277682d64f87a4da45e11df99b86c26f00897197af2af5",
+    "src/ServiceWorkbench/ReportComparison.php": "57333af926dc294a438dbdcb754420da5833a17a0b80cd9a65686e211ca8c4ef",
+    "src/ServiceWorkbench/View.php": "76ecd2d1c771f4d7dee38ef4c93371af5415b9a10c449c92f3d9eda8e7a5f749",
+    "src/ServiceWorkbench/Pdf.php": "1f70e5840ccab2809142a76a242e5dc24eef3dd6436f9673c6d4b786cf211001"
+  },
+  "sha256": {
+    "config/decline_local_stage_20261113.json": "81bcec2ac5c5bfc3e70f7995bba748bac84f914fbf50eafd71c01a0cdc1d9931",
+    "docs/CODEX_PROGRESS.md": "2b9210b45a07dddac45f0c935b1a428c1f2acd1fb9263a6e95bcbff108704960",
+    "docs/CURRENT_STATUS_RU.md": "2778c36bdad2bc62aa8f09682a97343a74d942058853198a237f277f2a60402c",
+    "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md": "66ce1ea52deb72be242e216579e52e1aa756896ace265bb19029bb04ccf90719",
+    "docs/DECLINE_STAGE_CHECKLIST_RU.md": "9d74865d3bf7bea046eb1bc1b55117ca45ef903177d71a0b4558cd3062cf111c",
+    "tests/fixtures/decline_comparison_20261113.json": "0f3bb8d97ca7ed4b605e596328021018d058aecbcecaf003c647f1dcedafd38c",
+    "tests/integration/decline_comparison_20261113.php": "57ecbcb343f61aeb7c07e34ef4b85941ec796a246a1607ac3a9e2202328dd5c2",
+    "verification/decline-comparison-2026-11-13/hygiene.json": "ce5f67e24fc2820f1bd5b33cc4e341b3fecef5e50c00448b4555ccbdf1b66382",
+    "verification/decline-comparison-2026-11-13/prior-applicability.json": "8a55ff2850ab4a829487348ee06c94490acfe6bdca75540521db41c3f488cafb",
+    "verification/decline-comparison-2026-11-13/results-logs/0-decline_comparison_20261113.log": "7b7d41c1b63de8297833ef11ed9f970e74a40701d95ca5663837e84499765179",
+    "verification/decline-comparison-2026-11-13/results-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-comparison-2026-11-13/results-r2-logs/0-decline_comparison_20261113.log": "f81fccfae63f21e473347602a2bac89116c3130fd62616e86fc1c413ca7619ff",
+    "verification/decline-comparison-2026-11-13/results-r2-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-comparison-2026-11-13/results-r2.json": "5a2f7dd2cf6f280c4917a230846efcf22be193354611894b0a1989de1564d253",
+    "verification/decline-comparison-2026-11-13/results.json": "f5592ee9cb4b4ba93ed56e30818da262d11c0c6f0d4e7aaababec3248c01a7c8"
+  }
+}

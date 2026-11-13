@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/decline_comparison_20261113.php",
+      "status": "FAIL",
+      "log": "verification/decline-comparison-2026-11-13/results-logs/0-decline_comparison_20261113.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught Error: Call to undefined method AIVisiory\\ServiceWorkbench\\View::report() in /var/www/html/tests/integration/decline_comparison_20261113.php:27\nStack trace:\n#0 {main}\n  thrown in /var/www/html/tests/integration/decline_comparison_20261113.php on line 27\n",
+      "seconds": 0.106
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -59,3 +59,5 @@ P0 decline: decline-strict-input-20261113 устраняет host-timezone за�
 Локальный decline: **3/8 (+1)**, concurrent_operations закрыт:48групп/408проверок реальных PHP/MySQL,обаorigin/4localealiases;8fixtures очищены. Сетевой fault injection не заявляется. Следующий bounded_load. [Receipt](../verification/decline-concurrency-2026-11-13/receipt.json).
 
 Локальный decline: **4/8 (+1)**, bounded_load закрыт:522проверки,обаorigin/4localealiases,64максимальныхотчёта,64replay,64overlimit refusals;2fixtures очищены. Короткийлокальныйпрофиль неproduction SLA/endurance. [Receipt](../verification/decline-bounded-load-2026-11-13/receipt.json). Следующий comparison_reanalysis.
+
+Локальный decline: **5/8 (+1)**, comparison_reanalysis закрыт:1064проверки/10сценариев/обаorigin/4localealiases,80HTML/PDFtext;240явныхсохранений,immutablehistory,8fixtures очищены. Legacy snapshots in-memory;неbrowser/visual/PDF-UA. [Receipt](../verification/decline-comparison-2026-11-13/receipt.json). Следующий compact_chronological_pdf.
