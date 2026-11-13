@@ -63,3 +63,5 @@ P0 decline: decline-strict-input-20261113 устраняет host-timezone за�
 Локальный decline: **5/8 (+1)**, comparison_reanalysis закрыт:1064проверки/10сценариев/обаorigin/4localealiases,80HTML/PDFtext;240явныхсохранений,immutablehistory,8fixtures очищены. Legacy snapshots in-memory;неbrowser/visual/PDF-UA. [Receipt](../verification/decline-comparison-2026-11-13/receipt.json). Следующий compact_chronological_pdf.
 
 Локальный decline **7/8 (+2)**:compact PDF иUIstates закрыты. 8PHPпрофилей/43398assertions,201HTTP/Chromiumchecks,20byte-identicallegacy/non-declinePDFpairs PASS. Остаётсяреальнаяmanualaccessibility/Firefox/Safari/PDF-UA. Полные0/35 и0/349,productionoff. [Receipt](../verification/decline-final-local-2026-11-13/receipt.json).
+
+P0 client source-file preflight: отдельныйэтап **3/3 (+3)**,2формы/EN/RU/UA/обафлага,697проверок PASS. 16MiB opt-in на File.size доreader/POST;не серверныйoriginal-byte enforcement. Флагглобально не включён. [Receipt](../verification/source-file-preflight-2026-11-13/receipt.json). Decline7/8безизменений;полные0/35 и0/349.

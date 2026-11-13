@@ -1,0 +1,54 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 4,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/source_file_policy_20261113.php",
+      "status": "PASS",
+      "log": "verification/source-file-preflight-2026-11-13/php-logs/0-source_file_policy_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":27,\"scope\":\"Opt-in client source-file policy, localized hints, defaults and fail-closed flag; no server original-byte assertion\"}\n",
+      "seconds": 0.017
+    },
+    {
+      "file": "tests/batch_limit_hint_20261112.php",
+      "status": "PASS",
+      "log": "verification/source-file-preflight-2026-11-13/php-logs/1-batch_limit_hint_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":11,\"scope\":\"Localized active row limit and distinct source\\/normalized byte hints\"}\n",
+      "seconds": 0.018
+    },
+    {
+      "file": "tests/large_limit_hint_20261112.php",
+      "status": "FAIL",
+      "log": "verification/source-file-preflight-2026-11-13/php-logs/2-large_limit_hint_20261112.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: distinct byte limits en in /var/www/html/tests/large_limit_hint_20261112.php:6\nStack trace:\n#0 /var/www/html/tests/large_limit_hint_20261112.php(12): llCheck()\n#1 {main}\n  thrown in /var/www/html/tests/large_limit_hint_20261112.php on line 6\n",
+      "seconds": 0.015
+    },
+    {
+      "file": "tests/pilot_row_limits_20261112.php",
+      "status": "PASS",
+      "log": "verification/source-file-preflight-2026-11-13/php-logs/3-pilot_row_limits_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":27,\"scope\":\"Opt-in row ceiling, strict flag, GSC\\/GA4 native boundaries, localized errors\"}\n",
+      "seconds": 0.045
+    },
+    {
+      "file": "tests/integration/pilot_row_limits_20261112.php",
+      "status": "PASS",
+      "log": "verification/source-file-preflight-2026-11-13/php-logs/4-pilot_row_limits_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":28,\"scope\":\"Actual disposable MySQL: batch\\/large 10000 boundary, rollback, replay, finish, legacy >10000 and disabled capacity; own data removed\"}\n",
+      "seconds": 4.727
+    }
+  ],
+  "assertions_enabled": true
+}

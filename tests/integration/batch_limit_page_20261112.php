@@ -21,7 +21,7 @@ try{
    blCheck($code===200,'page available '.$lang.' '.$flag);$dom=new DOMDocument();@$dom->loadHTML($html);$x=new DOMXPath($dom);$hint=$x->query('//*[@id="import-limits"]');$text=$hint->item(0)?->textContent??'';
    $expected=$flag==='YES'?($lang==='en'?'10,000':'10 000'):($lang==='en'?'50,000':'50 000');$wrong=$flag==='YES'?($lang==='en'?'50,000':'50 000'):($lang==='en'?'10,000':'10 000');
    blCheck($hint->length===1&&str_contains($text,$expected)&&!str_contains($text,$wrong),'actual server row ceiling '.$lang.' '.$flag);
-   blCheck(str_contains($text,'64 MiB')&&str_contains($text,'32 MiB')&&str_contains($text,'16 MiB'),'byte limits remain distinct '.$lang.' '.$flag);
+   blCheck(str_contains($text,'32 MiB')&&($flag==='YES'?(str_contains($text,'16 MiB')&&!str_contains($text,'64 MiB')&&!str_contains($text,'256 MiB')):(str_contains($text,'64 MiB')&&str_contains($text,'16 MiB'))),'byte limits remain distinct '.$lang.' '.$flag);
    blCheck($x->query('//input[@id="import-file" and @aria-describedby="import-limits"]')->length===1,'file field description '.$lang.' '.$flag);
    blCheck($x->query('//label/input[@id="import-file"]')->length===1,'file retains label '.$lang.' '.$flag);
    blCheck($dom->documentElement->getAttribute('lang')===($lang==='ua'?'uk':$lang),'document language '.$lang.' '.$flag);

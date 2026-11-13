@@ -4,15 +4,17 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: PDF и состояния формы
+## Последний этап P0: preflight исходных байтов
 
-Закрыты compact_chronological_pdf и ui_error_states: **7/8 (+2)** фиксированного локального этапа. Новый presentation-only DeclinePdfSections применяется только к текущей local/imported методике. Общие одинаковые поля контракта печатаются один раз с явной областью применения; все364наблюдения, ID/проблемы/исправления/шаги и исходное evidence сохранены. Рекомендации сопоставлены с наблюдениями по дате: штатный producer сортирует их по приоритету. Хронологические заголовки удерживаются с началом блока. Другие версии/источники используют прежний exporter;20byte-identical legacy/non-decline PDF пар против f2eb1a1 PASS.
+Закрыт отдельный узкий [этап](../config/source_preflight_stage_20261113.json) **3/3 (+3)**:batch guard,large guard,независимые границы/режимы. Это не продолжение denominator decline:там остаётся7/8,ручной пункт открыт.
 
-Максимум365точек,обаorigin,EN/RU/UK/UA:40933содержательныхпроверки;новыеPDF187–211страниц против267–296вgeneric control (тотжеpayload,legacy method marker). PDF всё ещё длинный:содержимое не обрезано. Отдельно8PHPпрофилей PASS:pagination766,budget15,Unicode31,contract174,scalar222,context193,MySQL comparison1064. Всего43398PHPassertions. 101реальнаяHTTP/Chromium проверка максимального отчёта/PDF и100финальныхUIпроверок (4localealiases):строгиеошибки/empty/loading/offline,retry послеcommit+потерянногоHTTPответа,одинаковыйключ,фокус/aria/клавиатура/mobile;malformedJSON,HTMLguard иизоляциячужогоотчёта сохранены. API теперь пропускает только allowlisted безопасные коды истории/source-context;JS локализует их,помечаетполе,объявляетошибку иaria-busy. Production/API провайдеров0.
+PilotLimits::sourceFileBytes выдаёт16MiB приYES,64MiB batch/256MiB large приNO/безфлага. SourceFilePreflight проверяет реальные File.size доreader/POST;обе формы используют его дляstart/resume. Тексты EN/RU/UA показывают действующий размер;batch FILE_SIZE больше не показывает64MiB приpilot16MiB. Пустой файл/cap+1 отклоняются;cap иcap-1 пропускаются кreader. Ошибочная конфигурация fail-closed. Native large parser сохраняет собственный64MiB cap. Production/env-флаг не включены.
 
-Выборочно визуально просмотрены12финальныхстраницEN/RU/UA,проверенынепустыестраницы,Unicode,/Lang иstructure tree. Это не полная ручная/PDF-UAприёмка. Все20сгенерированныхPDF обратимо упакованы:73,278,227→11,488,718bytes;провереныкаждыйsha256 ичислозаписейархива. Старыеsealedproofs/рабочиеданные/ключи не тронуты. Ownfixtures/server cleanup PASS. [Receipt](../verification/decline-final-local-2026-11-13/receipt.json).
+Проверки: **7PHPпрофилей/371assertions,Node36,Chromium290 PASS**. Обафлага,4localealiases,2формы;реальные File объекты,reader spies останавливают parsing доимпорта;POST0. SSR/ошибочныйфлаг503/MySQL row10000/rollback/replay/legacycapacity перепроверены. Собственныеfixtures/server очищены;no provider API. Первыеошибкиоснастки (пустыедатыHTMLform,spy доcapturedreader) ипропущенноеassetподключениеlarge сохранены;ожиданияподсказок обновлены понамеренноновому16MiB контракту с сохранениемoff проверок. [Receipt](../verification/source-file-preflight-2026-11-13/receipt.json).
 
-Остался manual_accessibility_pdfua (NEEDS_MANUAL):реальное screen-reader прохождение,Firefox иSafari,полнаявизуальная/reading-order/PDF-UAматрица. Firefox/WebKit launch попробованы:нетbrowserexecutables;Orca отсутствует,Safari/macOSнет. Выполненнаяклавиатурная/выборочнаявизуальнаяпроверка — частичные evidence,не закрытиепункта. Нужен ручной протокол по нижнему чек-листу приёмки,а не API-ключ. Полнаяприёмка0/35 и0/349.
+Клиентскийguard обходится прямымAPI и не считается сервернымenforcement original bytes. Не закрыты client rowpreflight,серверное подтверждениеисходного файла,queue/activejobs/deadline/RAM иполнаясемантикаимпортов. Существующие серверныеcanonical bytes/rows/chunks/ACL сохранены. Следующий P0 — ограничения очереди/ресурсов;клиентский rowpreflight остаётся вреестре.
+
+Предыдущий decline: **7/8**,compactPDF/UI закрыты;manual screen-reader/Firefox/Safari/PDF-UA открыт. [Receipt](../verification/decline-final-local-2026-11-13/receipt.json). Полнаяприёмка **0/35 и0/349**,productionoff.
 
 ## Уточнение правил экономии
 
@@ -42,7 +44,7 @@
 В [фиксированном этапе](DECLINE_STAGE_CHECKLIST_RU.md) закрыто7/8;осталась ручная доступность/PDF-UA. Машинные локальные пункты закрыты;дляручного пункта нужен подходящийбраузер/screen-reader ифактическийпротокол,неAPI. Приоритеты иscope не менять молча. Дляследующей локальной работы внешние доступы не нужны. Ручнаядоступность/PDF-UA/actualSafari может требовать подходящегооборудования/прохождения;реальныйисточник остаётся внеэтого локальногоэтапа.
 
 
-Затем другие доступные P0: очередь/активные задания, source-file bytes, deadline/RAM и client preflight; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
+Следующие доступные P0: очередь/активные задания, deadline/RAM, client row preflight и серверная проверка исходных байтов; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
 
 ## Экономия
 

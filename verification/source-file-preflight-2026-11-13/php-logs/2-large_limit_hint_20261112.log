@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: distinct byte limits en in /var/www/html/tests/large_limit_hint_20261112.php:6
+Stack trace:
+#0 /var/www/html/tests/large_limit_hint_20261112.php(12): llCheck()
+#1 {main}
+  thrown in /var/www/html/tests/large_limit_hint_20261112.php on line 6

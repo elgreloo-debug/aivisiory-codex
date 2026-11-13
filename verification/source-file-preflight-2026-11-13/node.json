@@ -1,0 +1,1 @@
+{"status":"PASS","checks":36,"scope":"Independent exact byte boundaries, malformed limits, empty/missing file; browser preflight only"}

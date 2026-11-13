@@ -9,7 +9,7 @@ try{
   putenv('AIVISIORY_PILOT_LIMITS=NO');$off=T::upload($lang);$expected=T::dictionary($lang)['upload'];unset($expected['upload_help_pilot']);llCheck($off===$expected,'off preserves existing upload text '.$lang);
   $million=$lang==='en'?'1,000,000':'1 000 000';$native=$lang==='en'?'50,000':'50 000';$cap=$lang==='en'?'10,000':'10 000';llCheck(str_contains($off['upload_help'],$million)&&str_contains($off['upload_help'],$native),'technical maxima '.$lang);
   putenv('AIVISIORY_PILOT_LIMITS=YES');$on=T::upload($lang);llCheck(substr_count($on['upload_help'],$cap)===2&&!str_contains($on['upload_help'],$million)&&!str_contains($on['upload_help'],$native),'both active row caps '.$lang);
-  llCheck(str_contains($on['upload_help'],'256 MiB')&&str_contains($on['upload_help'],'64 MiB')&&str_contains($on['upload_help'],'32 MiB'),'distinct byte limits '.$lang);
+  llCheck(substr_count($on['upload_help'],'16 MiB')===2&&!str_contains($on['upload_help'],'256 MiB')&&!str_contains($on['upload_help'],'64 MiB')&&str_contains($on['upload_help'],'32 MiB'),'distinct byte limits '.$lang);
   $a=$on;$b=$off;unset($a['upload_help'],$b['upload_help']);llCheck($a===$b,'unrelated upload labels unchanged '.$lang);
   llCheck(!array_key_exists('upload_help_pilot',$on),'only effective hint exposed '.$lang);
   if($keys!==null)llCheck(array_keys($on)===$keys,'locale key parity '.$lang);$keys=array_keys($on);

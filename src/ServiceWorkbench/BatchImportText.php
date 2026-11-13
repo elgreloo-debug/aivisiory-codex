@@ -18,13 +18,17 @@ final class BatchImportText {
   $map=['IMPORT_NOT_FOUND'=>'NOT_FOUND','IMPORT_REPORT_REMOVED'=>'NOT_FOUND','IMPORT_REPORT_NOT_DELETABLE'=>'LARGE_NOT_OPEN','REPORT_TOO_LARGE'=>'LARGE_TOTAL_LIMIT','IMPORT_EMPTY'=>'INVALID_ROWS','IMPORT_ACTIVE_LIMIT'=>'LARGE_ACTIVE_QUOTA','IMPORT_REPLAY_CONFLICT'=>'LARGE_REPLAY_CONFLICT','IMPORT_SEQUENCE_CONFLICT'=>'LARGE_SEQUENCE_CONFLICT','IMPORT_COMPLETION_CONFLICT'=>'LARGE_COMPLETION_MISMATCH','IMPORT_METADATA_MISMATCH'=>'NATIVE_MANIFEST_MISMATCH','IMPORT_NOT_OPEN'=>'LARGE_NOT_OPEN','DUPLICATE_IMPORT_ROW'=>'DUPLICATE_LARGE_ROW'];
   return LargeDatasetText::message($map[$code]??$code,$lang);
  }
- public static function limitHint(int $rows,string $lang):string{
+ public static function sourceFileError(int $bytes,string $lang):string{
+  if(!in_array($bytes,[16777216,67108864],true))throw new \InvalidArgumentException('INVALID_SOURCE_FILE_LIMIT');
+  $text=match(self::locale($lang)){'ru'=>'Исходный файл должен содержать от 1 байта до %d MiB.','uk'=>'Вихідний файл має містити від 1 байта до %d MiB.',default=>'The source file must contain 1 byte to %d MiB.'};return sprintf($text,intdiv($bytes,1048576));
+ }
+ public static function limitHint(int $rows,string $lang,int $sourceBytes=67108864):string{
   if($rows<1||$rows>50000)throw new \InvalidArgumentException('INVALID_IMPORT_ROW_LIMIT');
-  $lang=self::locale($lang);$number=number_format($rows,0,'.',$lang==='en'?',':' ');
+  if(!in_array($sourceBytes,[16777216,67108864],true))throw new \InvalidArgumentException('INVALID_SOURCE_FILE_LIMIT');$lang=self::locale($lang);$number=number_format($rows,0,'.',$lang==='en'?',':' ');
   $text=[
-   'en'=>'Up to %s rows, 64 MiB per source file, 32 MiB normalized data. Up to 500 rows per request. CSV and JSON above 16 MiB are streamed, including supplied Google JSON.',
-   'ru'=>'До %s строк, 64 MiB на исходный файл, 32 MiB нормализованных данных. До 500 строк в запросе. CSV и JSON свыше 16 MiB читаются потоком, включая предоставленный Google JSON.',
-   'uk'=>'До %s рядків, 64 MiB на вихідний файл, 32 MiB нормалізованих даних. До 500 рядків у запиті. CSV і JSON понад 16 MiB читаються потоком, включно з наданим Google JSON.'
-  ];return sprintf($text[$lang],$number);
+   'en'=>'Up to %s rows, %d MiB per source file, 32 MiB normalized data. Up to 500 rows per request. CSV and JSON above 16 MiB are streamed, including supplied Google JSON.',
+   'ru'=>'До %s строк, %d MiB на исходный файл, 32 MiB нормализованных данных. До 500 строк в запросе. CSV и JSON свыше 16 MiB читаются потоком, включая предоставленный Google JSON.',
+   'uk'=>'До %s рядків, %d MiB на вихідний файл, 32 MiB нормалізованих даних. До 500 рядків у запиті. CSV і JSON понад 16 MiB читаються потоком, включно з наданим Google JSON.'
+  ];return sprintf($text[$lang],$number,intdiv($sourceBytes,1048576));
  }
 }

@@ -21,7 +21,7 @@ try{
    llPageCheck($code===200,'page available '.$lang.' '.$flag);$dom=new DOMDocument();@$dom->loadHTML($html);$x=new DOMXPath($dom);$hint=$x->query('//*[@id="upload-help"]');$text=$hint->item(0)?->textContent??'';
    $expected=$flag==='YES'?($lang==='en'?'10,000':'10 000'):($lang==='en'?'1,000,000':'1 000 000');$wrong=$flag==='YES'?($lang==='en'?'50,000':'50 000'):($lang==='en'?'10,000':'10 000');
    llPageCheck($hint->length===1&&str_contains($text,$expected)&&!str_contains($text,$wrong),'actual server row ceiling '.$lang.' '.$flag);
-   llPageCheck(str_contains($text,'64 MiB')&&str_contains($text,'32 MiB')&&str_contains($text,'256 MiB'),'byte limits remain distinct '.$lang.' '.$flag);
+   llPageCheck(str_contains($text,'32 MiB')&&($flag==='YES'?(str_contains($text,'16 MiB')&&!str_contains($text,'64 MiB')&&!str_contains($text,'256 MiB')):(str_contains($text,'64 MiB')&&str_contains($text,'256 MiB'))),'byte limits remain distinct '.$lang.' '.$flag);
    llPageCheck($x->query('//input[@id="upload-file" and @aria-describedby="upload-help"]')->length===1,'file field description '.$lang.' '.$flag);
    llPageCheck($x->query('//label[@for="upload-file"]')->length===1,'file retains label '.$lang.' '.$flag);
    llPageCheck($dom->documentElement->getAttribute('lang')===($lang==='ua'?'uk':$lang),'document language '.$lang.' '.$flag);
