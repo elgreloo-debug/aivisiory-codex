@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "javascript_syntax_files": 3,
+  "php_syntax_files": 5,
+  "python_compile": "PASS",
+  "diff_check": "PASS",
+  "changed_text_secret_patterns": "PASS",
+  "local_document_links": "PASS",
+  "issues": [],
+  "scope": "Source bytes browser-only; server byte enforcement and row preflight not claimed"
+}

@@ -13,7 +13,7 @@
  const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
  async function refresh(){const result=await api('list',{},false);c.items=result.items;window.dispatchEvent(new CustomEvent('large-datasets-changed',{detail:result.items}));}
  const same=(a,b)=>a.service===b.service&&JSON.stringify(a.metadata)===JSON.stringify(b.metadata)&&a.hash===b.hash;
- by('dataset-upload').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;clear();const file=by('upload-file').files[0];if(!file){error(new UploadError(t.choose_file,'upload-file'));return;}
+ by('dataset-upload').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;clear();const file=by('upload-file').files[0];if(!file){error(new UploadError(t.choose_file,'upload-file'));return;}try{SourceFilePreflight.validate(file,c.source_file_bytes);}catch(problem){error(problem.message==='FILE_SIZE'?new UploadError(t.source_size,'upload-file'):problem);return;}
   const service=by('upload-service').value,metadata={start:by('upload-start').value,end:by('upload-end').value};if(!by('upload-start').validity.valid||!metadata.start){error(new UploadError(t.settings,'upload-start'));return;}if(!by('upload-end').validity.valid||!metadata.end||metadata.end<metadata.start){error(new UploadError(t.settings,'upload-end'));return;}if(service==='ga4'){metadata.currency=by('upload-currency').value;if(!/^[A-Z]{3}$/.test(metadata.currency)){error(new UploadError(t.settings,'upload-currency'));return;}}
   stopped=false;working(true);by('upload-confirm').checked=false;
   try{

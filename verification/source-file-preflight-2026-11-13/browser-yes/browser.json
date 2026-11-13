@@ -1,0 +1,588 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "page HTTP200 batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchen0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchen0",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error batchen0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchen0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error batchen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchen16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchen16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchen16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchen16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchen16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchen16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile no page overflow batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "page HTTP200 largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeen0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeen0",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error largeen0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeen0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error largeen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeen16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeen16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeen16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeen16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeen16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeen16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile no page overflow largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "page HTTP200 batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchru0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchru0",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error batchru0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchru0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchru16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchru16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error batchru16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchru16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchru16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchru16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchru16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchru16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchru16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchru16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile no page overflow batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "page HTTP200 largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeru0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeru0",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error largeru0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeru0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeru16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeru16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error largeru16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeru16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeru16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeru16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeru16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeru16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeru16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeru16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile no page overflow largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "page HTTP200 batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchuk0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchuk0",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error batchuk0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchuk0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchuk16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchuk16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error batchuk16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchuk16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchuk16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchuk16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchuk16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchuk16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchuk16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchuk16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile no page overflow batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "page HTTP200 largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeuk0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeuk0",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error largeuk0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeuk0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeuk16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeuk16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error largeuk16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeuk16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeuk16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeuk16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeuk16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeuk16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeuk16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeuk16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile no page overflow largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "page HTTP200 batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchua0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchua0",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error batchua0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchua0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchua16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchua16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error batchua16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchua16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchua16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchua16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchua16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchua16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchua16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchua16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile no page overflow batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "page HTTP200 largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeua0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeua0",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error largeua0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeua0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeua16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeua16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "localized source error largeua16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeua16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeua16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeua16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeua16777216",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate largeua16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader largeua16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeua16777215",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile no page overflow largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser exceptions",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Real browser File.size and HTTP page policy; reader spies stop parsing; not import semantics or server original-byte verification"
+}

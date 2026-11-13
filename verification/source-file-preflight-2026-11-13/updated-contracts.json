@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/large_limit_hint_20261112.php",
+      "status": "PASS",
+      "log": "verification/source-file-preflight-2026-11-13/updated-contracts-logs/0-large_limit_hint_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":152,\"scope\":\"Large import active\\/off hint, upload locale keys\\/values and immutable other labels\"}\n",
+      "seconds": 0.02
+    },
+    {
+      "file": "tests/integration/large_limit_page_20261112.php",
+      "status": "PASS",
+      "log": "verification/source-file-preflight-2026-11-13/updated-contracts-logs/1-large_limit_page_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":71,\"scope\":\"Real large-dataset authenticated SSR: active\\/off canonical+native limits EN\\/RU\\/UA, JS config, file description, invalid config; no imports\\/provider calls\"}\n",
+      "seconds": 0.693
+    },
+    {
+      "file": "tests/integration/batch_limit_page_20261112.php",
+      "status": "PASS",
+      "log": "verification/source-file-preflight-2026-11-13/updated-contracts-logs/2-batch_limit_page_20261112.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":55,\"scope\":\"Real local authenticated SSR: active\\/off limits EN\\/RU\\/UA, file descriptions, invalid config 503; no imports\\/provider calls\"}\n",
+      "seconds": 0.633
+    }
+  ],
+  "assertions_enabled": true
+}

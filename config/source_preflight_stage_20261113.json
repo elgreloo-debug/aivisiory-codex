@@ -1,0 +1,32 @@
+{
+  "version": "source-file-preflight-20261113-v1",
+  "scope": "Client File.size preflight only for batch/large upload, including resume. Not server verification of original source bytes; not row preflight/queue/deadline/RAM/full import acceptance. Separate from decline 7/8.",
+  "denominator": 3,
+  "current_completed": 3,
+  "tasks": [
+    {
+      "id": "batch_file_gate",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Enabled 16MiB/default64MiB, rejects empty/oversize before reader/POST, source size error EN/RU/UA",
+      "evidence": [
+        "verification/source-file-preflight-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "large_file_gate",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Enabled16MiB/default256MiB canonical source policy, rejects before inspect/POST, localized hints/errors",
+      "evidence": [
+        "verification/source-file-preflight-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "independent_boundaries",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Exact cap, cap-1, cap+1, zero, invalid policy, both flags; SSR/browser, server row-cap regression",
+      "evidence": [
+        "verification/source-file-preflight-2026-11-13/receipt.json"
+      ]
+    }
+  ]
+}

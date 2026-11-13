@@ -1,0 +1,48 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "page HTTP200 batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "server active source limit batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "preflight script loaded batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchen0",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchen0",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchen0",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST before reader batchen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchen16777217",
+      "status": "PASS"
+    },
+    {
+      "name": "read gate batchen16777216",
+      "status": "FAIL"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Real browser File.size and HTTP page policy; reader spies stop parsing; not import semantics or server original-byte verification"
+}
