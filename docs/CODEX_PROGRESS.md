@@ -4,17 +4,15 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: лимиты Groq-очереди
+## Последний этап P0: offline-worker timeout и PHP-память
 
-Закрыт отдельный [локальныйэтап](../config/groq_queue_stage_20261113.json) **3/3 (+3)**:project admission,claim,eligible progress. ПриpilotYES GroqJobService допускает2QUEUED/1RUNNING-or-REVIEW_REQUIRED наtenant/project,включаяразныхпользователей. Confirm отказываетдоreserve;replay обходитповторныйподсчёт,отменаосвобождаетместо. MySQLnamedlock сериализуетconfirm/claim доначалаTX,неудерживаетсянаproviderIO;busy wait5s,finallyrelease. WorkNext пропускаетпроекты сRUNNING/REVIEW_REQUIRED,сохраняяпрогрессдругихпроектов. HTTP429 используетсуществующий EN/RU/UAquota UI.
+Закрыт отдельный [локальныйэтап](../config/offline_worker_stage_20261113.json) **3/3 (+3)**. OfflineWorkerLimits формируетштатнуюкоманду JobSupervisor PHPchild с256M приpilotYES;явныйtimeout ограничен300s,default60sосталсястроже. ПриNO/безфлага команда/диапазон1–3600s прежние. Invalidflag/limits отклоняютсядоclaim. Trustedcustomcommandвнутренний,самзадаётheap;общийdeadline применяетсякнему.
 
-7различныхPHPпрофилей/304assertions и42ChromiumHTTPchecks PASS. 4confirm workers/2users+wallets →2QUEUED/2резерва;2execute workers cудержаннымfakeproviderbarrier →1dispatch,второйостаётсяQUEUED идальшепроходитпослеосвобождения. Провереныотмена,reviewhold,другойпроект,confirmreplay,defaultoff,busy gateбезreserve/TX;существующиелокальныеledgerfault/operatorrelease/recover проверкисохранены. НастоящийGroq/клиентскиеденьги неиспользовались. Browser42 проверяет429,focus/alert,прежнююлокализацию,повторпослеотмены иполныйвозвратсинтетическихрезервов. OwncleanupPASS. [Receipt](../verification/groq-pilot-queue-2026-11-13/receipt.json).
+ProcessDeadline теперьчитаетstdout/stderr порциями≤65536bytes,неаллоцируяпроизвольныйготовыйпотокпередобрезкой;retainedstdout/stderr по65536bytes. ФактическипровереныPHPchild256M,OOMвыделения300MiB,непрерывныйвывод+таймер/confirmedstop,parentPHPpeak2MiB. ChildигнорирующийSIGTERM завершёнSIGKILL:остановкаподтверждена. Это неRSS/CPU/process-group/containerили provider-cancel гарантия.
 
-Связьexec-server кратковременнопадала;status refreshed,рабочаякопия/живойbrowser-процесс сохранились. БраузерныйPASSполучениззавершившегосяпроцесса,а невыдуман/перезапущен.
+**5PHPпрофилей PASS:**21явнаяpolicy/processпроверка,3escalation,36actualMySQLfinancial,прежниеdeadline/batchworkerпрофили. JobSupervisor normalrun выполняетреальныйofflinejob;OOM/timeout/exit7 освобождаютсинтетическийрезервпослеconfirmedexit;committedsuccess выигрываетdeadlineгонку;ledgerцелостен. Batchsmoke3задания,не повтор50/million/fullregression. Интеграционнаятестоваяоснастка параметризованановымoutput/batch-size,отказываетсяперезаписыватьsealed/existingproofs. OwnfixturecleanupPASS,настоящихденег/providerAPI0. [Receipt](../verification/offline-worker-limits-2026-11-13/receipt.json).
 
-Глобальноpilot/production flags не включены. Policyтребуетодинаковогофлагаweb/worker иоднойMySQLprimary;этоещёнеприёмкаdeployment. Не закрытыдругиеочереди,harddeadline300s,RAM/CPU/disk,длительнаянагрузка,реальныйprovider/worker. REVIEW_REQUIREDзанимаетactivebudget намеренно,неповторяетнеопределённыйпровайдерныйвызов.
-
-Предыдущийsource-filepreflight **3/3** сохранён:клиентFile.size,неserveroriginalbytes. Decline **7/8**,ручнойпунктоткрыт. Полные **0/35 и0/349**,productionoff. СледующийP0:прочиеочереди/ресурсныеограничения иclientrowpreflight;приёмкасервисов/факторовостаётсявплане.
+Flagsглобальноне включены. Не закрытыper-project admission/activecaps offline/SEO,harddeadlineSEO/Groqworkers,OSRSS/CPU/disk,длительнаянагрузка иproductiondeployment. Groqqueue/sourcepreflight прежниеотдельныеэтапы3/3;decline7/8ручнойпунктоткрыт. Полные0/35 и0/349. Следующий P0 — очередиoffline/SEO иресурсныесбои;clientrowpreflight/serveroriginalbytes остаютсявреестре.
 
 ## Уточнение правил экономии
 

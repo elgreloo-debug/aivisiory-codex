@@ -12,6 +12,13 @@ use AIVisiory\ServiceWorkbench\{Store,JobBridge};
 use AIVisiory\Services\{OfflineJobRunner,OfflineServiceGateway,OfflineJobCancellation,MySqlOfflineJobRepository};
 use AIVisiory\Finance\{ConfirmedJobReservation,FixedJobQuoteRegistry,QuoteConfirmation,OfflineJobPostRun,OfflineJobRecovery,OfflineJobSettlement,WalletRefund,WalletIntegrityAudit,OfflineJobStart};
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||!str_contains((string)getenv('AIVISIORY_DSN'),'dbname=aivisiory_integration_test;'))exit(77);
+$relative=getenv('AIVISIORY_PAID_WORKFLOW_OUT')?:'verification/v516';
+if(!preg_match('~^verification/[A-Za-z0-9_/-]+$~D',$relative)||str_contains($relative,'..'))throw new RuntimeException('INVALID_PROOF_PATH');
+$root=realpath(__DIR__.'/../..');$proof=$root.'/'.$relative;
+for($parent=$proof;$parent!==$root&&$parent!==dirname($parent);$parent=dirname($parent))if(is_link($parent)||is_file($parent.'/receipt.json')||is_file($parent.'/ledger.json'))throw new RuntimeException('REFUSE_SEALED_OUTPUT');
+foreach(['queue-load.json','paid-workflow.json'] as $file)if(file_exists($proof.'/'.$file))throw new RuntimeException('NEW_PROOF_REQUIRED');
+if(!is_dir($proof))mkdir($proof,0775,true);
+$batchSetting=getenv('AIVISIORY_PAID_WORKFLOW_BATCH');$batchLimit=filter_var($batchSetting===false||$batchSetting===''?50:$batchSetting,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>50]]);if($batchLimit===false)throw new RuntimeException('INVALID_TEST_BATCH');
 $db=\AIVisiory\Infrastructure\Db::connect();$tag=bin2hex(random_bytes(8));$tenant=$user=$project=$wallet=0;$checks=[];$pricing=tempnam(sys_get_temp_dir(),'DEMO-pricing-');
 function expect516(string $name,callable $f):void{global $checks;if(!$f())throw new RuntimeException($name);$checks[]=$name;}
 function reject516(string $name,callable $f):void{expect516($name,function()use($f){try{$f();}catch(DomainException|InvalidArgumentException|LengthException|RuntimeException $e){return true;}return false;});}
@@ -81,6 +88,12 @@ try{
  expect516('real timeout confirms child stop before reserve release',fn()=>$super['stop_confirmed']&&$super['timed_out']&&$super['status']==='FAILED'&&$super['billing']['result']['state']==='CANCELLED'&&microtime(true)-$began<6);
  [$rid,$job]=$prepare();$reserve($job['job_id']);$super=\AIVisiory\Services\JobSupervisor::runWithTrustedCommand($db,$user,$project,$job['job_id'],2,[PHP_BINARY,'-r','exit(7);']);
  expect516('actual worker crash releases confirmed stopped job',fn()=>$super['status']==='FAILED'&&$super['stop_confirmed']&&$super['exit_code']===7);
+ if(getenv('AIVISIORY_PILOT_LIMITS')==='YES'){
+  [$rid,$job]=$prepare();$reserve($job['job_id']);$command=\AIVisiory\Services\OfflineWorkerLimits::command(__DIR__.'/../fixtures/worker_limits_probe_20261113.php',['allocate']);
+  $super=\AIVisiory\Services\JobSupervisor::runWithTrustedCommand($db,$user,$project,$job['job_id'],5,$command);
+  expect516('real PHP heap failure releases reserve only after confirmed exit',fn()=>$super['status']==='FAILED'&&$super['stop_confirmed']&&!$super['timed_out']&&$super['billing']['result']['state']==='CANCELLED');
+ }
+
  [$rid,$job]=$prepare();$normal=$reserve($job['job_id']);$super=\AIVisiory\Services\JobSupervisor::run($db,$user,$project,$job['job_id'],10);
  expect516('supervised real workbench commits and settles',fn()=>$super['status']==='SUCCEEDED'&&$super['billing']['result']['state']==='CHARGED');
  WalletRefund::credit($db,$user,$normal['operation_id'],125,'demo-supervised-refund-01');
@@ -100,13 +113,13 @@ try{
  $audit=WalletIntegrityAudit::inspect($db,$wallet);expect516('ledger integrity after charge refund cancel timeout',fn()=>$audit['ok']);
  expect516('final DEMO balance unchanged',fn()=>$audit['available_cents']===5000);
  require_once __DIR__.'/../../src/Services/OfflineJobBatchWorker.php';require_once __DIR__.'/../../src/Services/QueueHealth.php';
- for($i=0;$i<50;$i++)$prepare();$start=microtime(true);
- $batch=\AIVisiory\Services\OfflineJobBatchWorker::drain($db,$gateway,$user,$project,50);$seconds=microtime(true)-$start;
- expect516('bounded queue drains 50 local jobs',fn()=>$batch['scanned']===50&&$batch['succeeded']===50&&$batch['failed_or_unresolved']===0);
- expect516('second queue drain executes nothing',fn()=>\AIVisiory\Services\OfflineJobBatchWorker::drain($db,$gateway,$user,$project,50)['scanned']===0);
+ for($i=0;$i<$batchLimit;$i++)$prepare();$start=microtime(true);
+ $batch=\AIVisiory\Services\OfflineJobBatchWorker::drain($db,$gateway,$user,$project,$batchLimit);$seconds=microtime(true)-$start;
+ expect516('bounded queue drains selected local jobs',fn()=>$batch['scanned']===$batchLimit&&$batch['succeeded']===$batchLimit&&$batch['failed_or_unresolved']===0);
+ expect516('second queue drain executes nothing',fn()=>\AIVisiory\Services\OfflineJobBatchWorker::drain($db,$gateway,$user,$project,$batchLimit)['scanned']===0);
  $health=\AIVisiory\Services\QueueHealth::inspect($db);expect516('queue health counters readable',fn()=>isset($health['queue_counts']['SUCCEEDED']));
- file_put_contents(__DIR__.'/../../verification/v516/queue-load.json',json_encode(['scope'=>'Bounded single-worker local 50-job drain, NOT production load certification','jobs'=>50,'seconds'=>$seconds,'jobs_per_second'=>50/max(.001,$seconds),'replay_scanned'=>0,'health'=>$health],JSON_PRETTY_PRINT));
- file_put_contents(__DIR__.'/../../verification/v516/paid-workflow.json',json_encode(['scope'=>'DEMO local MySQL; no provider calls, no production prices','checks'=>$checks,'audit'=>$audit],JSON_PRETTY_PRINT));echo 'PASS '.count($checks)." paid workflow assertions\n";
+ file_put_contents($proof.'/queue-load.json',json_encode(['scope'=>'Bounded selected single-worker local drain, NOT production load certification','jobs'=>$batchLimit,'seconds'=>$seconds,'jobs_per_second'=>$batchLimit/max(.001,$seconds),'replay_scanned'=>0,'health'=>$health],JSON_PRETTY_PRINT));
+ file_put_contents($proof.'/paid-workflow.json',json_encode(['scope'=>'DEMO local MySQL; no provider calls, no production prices','checks'=>$checks,'audit'=>$audit],JSON_PRETTY_PRINT));echo 'PASS '.count($checks)." paid workflow assertions\n";
 }finally{
  if($wallet){$db->prepare('DELETE FROM offline_job_billing_links WHERE user_id=?')->execute([$user]);$db->prepare('DELETE FROM wallet_ledger WHERE wallet_id=?')->execute([$wallet]);$db->prepare('DELETE FROM billable_operations WHERE wallet_id=?')->execute([$wallet]);$db->prepare('DELETE FROM wallet_topups WHERE wallet_id=?')->execute([$wallet]);$db->prepare('DELETE FROM wallet_accounts WHERE id=?')->execute([$wallet]);}
  if($project){foreach(['offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_jobs','service_runs','project_urls','project_memberships'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE project_id=?')->execute([$project]);$db->prepare('DELETE FROM projects WHERE id=?')->execute([$project]);}

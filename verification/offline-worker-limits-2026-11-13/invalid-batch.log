@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: INVALID_TEST_BATCH in /var/www/html/tests/integration/paid_workflow_v516.php:21
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/integration/paid_workflow_v516.php on line 21

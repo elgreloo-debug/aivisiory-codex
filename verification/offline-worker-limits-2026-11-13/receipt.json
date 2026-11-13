@@ -1,0 +1,72 @@
+{
+  "status": "PASS_SCOPED_OFFLINE_WORKER_LIMITS",
+  "baseline_commit": "a657a22",
+  "stage_version": "offline-worker-limits-20261113-v1",
+  "stage_counter": {
+    "before": 0,
+    "after": 3,
+    "total": 3,
+    "delta": 3,
+    "scope": "Offline JobSupervisor PHP child; separate from prior stages"
+  },
+  "checks": {
+    "php_profiles": 5,
+    "explicit_assertions": 60,
+    "legacy_profiles_without_numeric_count": 2,
+    "test_guard_negative": 1
+  },
+  "reports": [
+    "php.json",
+    "mysql.json",
+    "escalation.json",
+    "integration/paid-workflow.json",
+    "integration/queue-load.json",
+    "hygiene.json"
+  ],
+  "policy": {
+    "pilot_php_heap_mib": 256,
+    "pilot_max_requested_seconds": 300,
+    "normal_default_seconds": 60,
+    "read_chunk_bytes": 65536,
+    "retained_bytes_per_output_stream": 65536
+  },
+  "provider_api_calls": 0,
+  "real_customer_money": false,
+  "pilot_globally_enabled": false,
+  "production_enabled": false,
+  "limitations": [
+    "Normal offline PHP child only; custom trusted commands carry own memory policy",
+    "PHP allocation limit is not OS RSS/CPU/disk or parent-process limit",
+    "Direct child termination only, not process-group or external provider cancellation",
+    "No project admission/active caps for offline/SEO added",
+    "Three-job smoke, not endurance/performance/production SLA"
+  ],
+  "sha256": {
+    "config/offline_worker_stage_20261113.json": "708b7f28312597058828ae582e7a45b87436b3e197926f782937e62574a5e68a",
+    "docs/CODEX_PROGRESS.md": "f8ed0356f94135f0919ed1087e30faec9b46fbd4a98117c668c7a65c5f439d0c",
+    "docs/CURRENT_STATUS_RU.md": "27e4ccae80923face17a4610b76198ff811a4ee6f4e63e9fa26b01794909c756",
+    "docs/PILOT_BASELINE_RU.md": "354ee4ff35565aee0974eeb19a30b7c95c623520bf357d9c728777e978e96690",
+    "src/Services/JobSupervisor.php": "bc484ba2e323ebd6e99f4741db50deeb47838cc568fb181c337858324f3444d5",
+    "src/Services/OfflineWorkerLimits.php": "e2e713208c946a09dcf3fcdf62177f54fd65257740594f7859094469fac079c5",
+    "src/Services/ProcessDeadline.php": "6b362937b5cfa34e28395a2943e8f7ee81c20e338d71ad0d59500df2f6fc27c5",
+    "tests/fixtures/worker_limits_probe_20261113.php": "feda9b4ba14e28f3df92b4d8252cf7035cb0e5f9836568a0d927bc7ae36bfe79",
+    "tests/integration/paid_workflow_v516.php": "7b0ae112964c75f083975f3ac7f586542f7e8ff1df25b29d39424587e9268694",
+    "tests/offline_worker_limits_20261113.php": "ee438251a8d158b39974e3a65c5ade8e0e99ccfa70eff9fecd4c577fc3e0fc03",
+    "tests/process_escalation_20261113.php": "64eba116a594a9e7b3db433f363d2a66e1222ba3fcf3e4c73df38521c6f8d29f",
+    "verification/offline-worker-limits-2026-11-13/escalation-logs/0-process_escalation_20261113.log": "d76c0f53c3f6eeeead1dcc67a9cb923d397764b8645c6a2c4055170ff5650824",
+    "verification/offline-worker-limits-2026-11-13/escalation-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-worker-limits-2026-11-13/escalation.json": "dcf682a32cd782f0cb63c7f8ff3e603e6cdaa4203291fc2683816f10d8b6220e",
+    "verification/offline-worker-limits-2026-11-13/hygiene.json": "71eb853b360fe4b7f43f23207823588893109e3d441812f964f6f7a4ae829442",
+    "verification/offline-worker-limits-2026-11-13/integration/paid-workflow.json": "c8c4da1ebc33a6d821560ad563619f32dddfc026538d78081c2676e1c072e127",
+    "verification/offline-worker-limits-2026-11-13/integration/queue-load.json": "bfa9db4afc71c0109838debb2460113fd3229acd04893320c4e51278d1e58372",
+    "verification/offline-worker-limits-2026-11-13/invalid-batch.log": "acd1d98265627ee83b1f184f12264ccda63f77d59b11bff95a7977b03ae9e0ae",
+    "verification/offline-worker-limits-2026-11-13/mysql-logs/0-paid_workflow_v516.log": "28605fb22d5b997483d8dc06264219388355aaa57bd77b410e3da25e23d2480c",
+    "verification/offline-worker-limits-2026-11-13/mysql-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-worker-limits-2026-11-13/mysql.json": "e8c2bc6119ba0589226db9fc95c9a09731717626cd8ac900da6ec5c44265fbb0",
+    "verification/offline-worker-limits-2026-11-13/php-logs/0-offline_worker_limits_20261113.log": "df80edc673b9205fbbf320c2211fd0932ca56c41832966c1bd52e78461983594",
+    "verification/offline-worker-limits-2026-11-13/php-logs/1-process_deadline_v516.log": "b3fccfdb3f6487030da7438c2393d92db782b52931d73db1abc8b7d0a8095ecf",
+    "verification/offline-worker-limits-2026-11-13/php-logs/2-test_offline_batch_worker_v351.log": "57e6cec302386a6b08bb89d48aa209613e5997ada9fb40aff418662916556450",
+    "verification/offline-worker-limits-2026-11-13/php-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-worker-limits-2026-11-13/php.json": "96b368bbe9b431695113f096aedc8f14031f44383bc2fe6fbe9f670438266622"
+  }
+}

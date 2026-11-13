@@ -12,7 +12,7 @@ final class ProcessDeadline {
   try{
    while(true){
     $state=proc_get_status($p);$elapsed=(hrtime(true)-$start)/1e9;
-    foreach([1,2] as $i){$chunk=stream_get_contents($pipes[$i]);if(is_string($chunk)){if($i===1)$out.=substr($chunk,0,max(0,65536-strlen($out)));else $err.=substr($chunk,0,max(0,65536-strlen($err)));}}
+    foreach([1,2] as $i){$chunk=stream_get_contents($pipes[$i],65536);if(is_string($chunk)){if($i===1)$out.=substr($chunk,0,max(0,65536-strlen($out)));else $err.=substr($chunk,0,max(0,65536-strlen($err)));}}
     if(!$state['running']){$code=$state['exitcode'];break;}
     if($elapsed>=$seconds&&$termAt===null){$timedOut=true;$termAt=$elapsed;proc_terminate($p,15);}
     if($termAt!==null&&$elapsed-$termAt>=1&&$killAt===null){$killAt=$elapsed;proc_terminate($p,9);}
