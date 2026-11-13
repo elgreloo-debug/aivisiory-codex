@@ -6,7 +6,7 @@ require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclaredQuality.php';
 /** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
 final class LocalDataProcessors {
- public const DECLINE_VERSION='decline-decimal-threshold-20261110';
+ public const DECLINE_VERSION='decline-safe-integers-20261113';
  public const VERSION='local-data-series-20261104';
  public const SUPPORTED=['action_plan','decline_detection','post_fix_impact','ctr_opportunities','ranking_opportunities','growth_opportunities'];
  private static function numeric($value):float {
@@ -19,13 +19,15 @@ final class LocalDataProcessors {
   if(floor($n)!==$n||$n>9007199254740991)throw new \InvalidArgumentException('INVALID_COUNT_METRIC');
   return $n;
  }
- private static function series($history):array {
+ private static function series($history,bool $safeIntegers=false):array {
   if(!is_array($history)||!array_is_list($history)||count($history)<2||count($history)>365)throw new \InvalidArgumentException('INVALID_HISTORY');
   $last='';$result=[];
   foreach($history as $point){
    if(!is_array($point)||!is_string($point['date']??null)||!preg_match('/^\d{4}-\d{2}-\d{2}$/D',$point['date']))throw new \InvalidArgumentException('INVALID_HISTORY');
    $date=$point['date'];$dt=\DateTimeImmutable::createFromFormat('!Y-m-d',$date);
    if(!$dt||$dt->format('Y-m-d')!==$date||$date<=$last)throw new \InvalidArgumentException('INVALID_HISTORY');
+   // Do not silently round a supplied integer before testing the exact threshold.
+   if($safeIntegers&&is_int($point['value']??null)&&$point['value']>9007199254740991)throw new \InvalidArgumentException('INVALID_NUMERIC_METRIC');
    $result[]=['date'=>$date,'value'=>self::numeric($point['value']??null)];$last=$date;
   }
   return $result;
@@ -102,7 +104,7 @@ final class LocalDataProcessors {
    usort($actions,static fn($a,$b)=>($priority[$a['severity']]<=>$priority[$b['severity']])?:($a['source_index']<=>$b['source_index']));
    $result['result']=['actions'=>$actions,'count'=>count($actions),'metrics'=>['findings_count'=>count($findings),'actions_count'=>count($actions)]];
   } elseif($service==='decline_detection'){
-   $history=self::series($input['history']??null);$quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);$alerts=[];
+   $history=self::series($input['history']??null,true);$quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);$alerts=[];
    for($i=1;$i<count($history);$i++){
     $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
     if($previous>0&&$current<$previous&&self::declineThreshold($previous,$current)){

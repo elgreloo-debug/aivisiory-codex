@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/local_data_v238.php",
+      "status": "PASS",
+      "log": "verification/decline-integer-2026-11-13/shared-regression-logs/0-local_data_v238.log",
+      "exit_code": 0,
+      "output": "PASS 16 local data assertions\n",
+      "seconds": 0.047
+    }
+  ],
+  "assertions_enabled": true
+}

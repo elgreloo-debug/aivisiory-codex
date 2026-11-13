@@ -1,0 +1,8 @@
+{
+    "status": "REPRODUCED_PRECISION_DEFECT",
+    "previous": 9007199254740993,
+    "current": 7205759403792794,
+    "expected_exact_integer_alerts": 1,
+    "actual_alerts": 0,
+    "method": "decline-decimal-threshold-20261110"
+}

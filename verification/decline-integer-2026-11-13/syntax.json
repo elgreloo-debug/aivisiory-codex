@@ -1,0 +1,22 @@
+[
+  {
+    "file": "src/Services/LocalDataProcessors.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/decline_integer_precision_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/decline_integer_precision_20261113.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/decline_quality_20261110.php",
+    "exit_code": 0
+  },
+  {
+    "file": "tests/integration/decline_quality_20261110.php",
+    "exit_code": 0
+  }
+]
