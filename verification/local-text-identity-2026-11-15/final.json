@@ -1,0 +1,32 @@
+[
+  {
+    "test": "tests/local_text_identity_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":20,\"scope\":\"Literal Unicode overlap\\/text cases,URL path\\/query case,host\\/default port\\/fragment identity;no crawl\\/plagiarism claims\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/local_unicode_gateway_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Actual offline gateway paths,Unicode\\/URL correctness,versioned normalization,no dispatch or billing eligibility\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/test_duplicate_content_evidence_v391.php",
+    "exit": 0,
+    "output": "PASS duplicate content evidence v391\n",
+    "error": ""
+  },
+  {
+    "test": "tests/test_snapshot_write_and_cannibalization_v394.php",
+    "exit": 0,
+    "output": "PASS: trusted snapshot write guards and offline keyword-overlap evaluator; MySQL not tested\n",
+    "error": ""
+  },
+  {
+    "test": "tests/test_local_content_gap_v334.php",
+    "exit": 0,
+    "output": "PASS content gap evaluator v334\n",
+    "error": ""
+  }
+]

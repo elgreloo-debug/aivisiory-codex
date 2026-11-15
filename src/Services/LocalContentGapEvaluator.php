@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Services;
 /** Compares explicitly supplied keyword evidence, never infers rankings from URLs. */
 final class LocalContentGapEvaluator {
+ public const NORMALIZATION_VERSION='unicode-keywords-20261115';
  public static function evaluate(string $targetUrl,array $targetKeywords,array $competitorSnapshots):array {
   self::url($targetUrl);
   if(!array_is_list($targetKeywords)||count($targetKeywords)>5000||!array_is_list($competitorSnapshots)||!$competitorSnapshots||count($competitorSnapshots)>25)throw new \InvalidArgumentException('INVALID_CONTENT_GAP_INPUT');
@@ -18,11 +19,11 @@ final class LocalContentGapEvaluator {
   $gaps=array_values($all);
   // Deterministic lexical clusters: first two normalized tokens, not inferred search intent.
   $clusters=[];
-  foreach($gaps as $gap){$tokens=preg_split('/\s+/u',strtolower($gap['keyword']));if($tokens===false)throw new \InvalidArgumentException('INVALID_KEYWORD');$cluster=implode(' ',array_slice($tokens,0,2));$clusters[$cluster][]=$gap['keyword'];}
+  foreach($gaps as $gap){$tokens=preg_split('/\s+/u',mb_strtolower($gap['keyword'],'UTF-8'));if($tokens===false)throw new \InvalidArgumentException('INVALID_KEYWORD');$cluster=implode(' ',array_slice($tokens,0,2));$clusters[$cluster][]=$gap['keyword'];}
   ksort($clusters,SORT_STRING);foreach($clusters as &$terms)sort($terms,SORT_STRING);unset($terms);
   usort($gaps,static fn(array $a,array $b):int=>count($b['competitors'])<=>count($a['competitors']) ?: strcmp($a['keyword'],$b['keyword']));
   foreach($gaps as &$gap){$gap['competitor_count']=count($gap['competitors']);$gap['evidence']=['source'=>'USER_SUPPLIED_COMPETITOR_KEYWORDS','observed_competitor_urls'=>$gap['competitors'],'target_keyword_list_contains_term'=>false,'independent_serp_verification'=>false];$gap['recommendation']='Validate search intent and relevance before considering a new or improved target page; supplied keyword lists do not prove rankings.';}unset($gap);
-  return ['service'=>'content_gaps','source'=>'USER_SUPPLIED_DATA','status'=>'LOCAL_COMPARISON','execution_kind'=>'LOCAL_EVIDENCE_COMPARISON','observed_at'=>null,'billable'=>false,'limits'=>['Keywords are supplied by the caller; search rankings, search volume, traffic and topical relevance are not verified.','Absence from the target keyword list does not prove the target page cannot rank.','Lexical clusters are word-prefix groups, not semantic or SERP intent clusters.'],'result'=>['target_url'=>$targetUrl,'target_keyword_count'=>count($target),'competitor_count'=>count($competitors),'gap_count'=>count($gaps),'gaps'=>$gaps,'lexical_clusters'=>$clusters,'lexical_cluster_count'=>count($clusters),'competitor_support_distribution'=>self::supportDistribution($gaps,count($competitors))]];
+  return ['normalization_version'=>self::NORMALIZATION_VERSION,'service'=>'content_gaps','source'=>'USER_SUPPLIED_DATA','status'=>'LOCAL_COMPARISON','execution_kind'=>'LOCAL_EVIDENCE_COMPARISON','observed_at'=>null,'billable'=>false,'limits'=>['Keywords are supplied by the caller; search rankings, search volume, traffic and topical relevance are not verified.','Absence from the target keyword list does not prove the target page cannot rank.','Lexical clusters are word-prefix groups, not semantic or SERP intent clusters.'],'result'=>['target_url'=>$targetUrl,'target_keyword_count'=>count($target),'competitor_count'=>count($competitors),'gap_count'=>count($gaps),'gaps'=>$gaps,'lexical_clusters'=>$clusters,'lexical_cluster_count'=>count($clusters),'competitor_support_distribution'=>self::supportDistribution($gaps,count($competitors))]];
  }
  /** Counts observed competitor support; never substitutes for search volume or rankings. */
  private static function supportDistribution(array $gaps,int $competitorCount):array {
@@ -36,7 +37,7 @@ final class LocalContentGapEvaluator {
   foreach($items as $word){
    if(!is_string($word)||strlen($word)>200||preg_match('/[\x00-\x1F\x7F]/',$word)||trim($word)==='')throw new \InvalidArgumentException('INVALID_KEYWORD');
    $label=preg_replace('/\s+/u',' ',trim($word));if($label===null)throw new \InvalidArgumentException('INVALID_KEYWORD');
-   $key=strtolower($label);$result[$key]=$label;
+   $key=mb_strtolower($label,'UTF-8');$result[$key]=$label;
   }
   return $result;
  }

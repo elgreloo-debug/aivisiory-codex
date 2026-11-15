@@ -1,0 +1,201 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "one main en",
+      "status": "PASS"
+    },
+    {
+      "name": "one heading en",
+      "status": "PASS"
+    },
+    {
+      "name": "document language en",
+      "status": "PASS"
+    },
+    {
+      "name": "named links en",
+      "status": "PASS"
+    },
+    {
+      "name": "link contrast en",
+      "status": "PASS"
+    },
+    {
+      "name": "body contrast en",
+      "status": "PASS"
+    },
+    {
+      "name": "first link keyboard en",
+      "status": "PASS"
+    },
+    {
+      "name": "visible focus en",
+      "status": "PASS"
+    },
+    {
+      "name": "second link keyboard en",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow en 390",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow en 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "one main ru",
+      "status": "PASS"
+    },
+    {
+      "name": "one heading ru",
+      "status": "PASS"
+    },
+    {
+      "name": "document language ru",
+      "status": "PASS"
+    },
+    {
+      "name": "named links ru",
+      "status": "PASS"
+    },
+    {
+      "name": "link contrast ru",
+      "status": "PASS"
+    },
+    {
+      "name": "body contrast ru",
+      "status": "PASS"
+    },
+    {
+      "name": "first link keyboard ru",
+      "status": "PASS"
+    },
+    {
+      "name": "visible focus ru",
+      "status": "PASS"
+    },
+    {
+      "name": "second link keyboard ru",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow ru 390",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow ru 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "one main uk",
+      "status": "PASS"
+    },
+    {
+      "name": "one heading uk",
+      "status": "PASS"
+    },
+    {
+      "name": "document language uk",
+      "status": "PASS"
+    },
+    {
+      "name": "named links uk",
+      "status": "PASS"
+    },
+    {
+      "name": "link contrast uk",
+      "status": "PASS"
+    },
+    {
+      "name": "body contrast uk",
+      "status": "PASS"
+    },
+    {
+      "name": "first link keyboard uk",
+      "status": "PASS"
+    },
+    {
+      "name": "visible focus uk",
+      "status": "PASS"
+    },
+    {
+      "name": "second link keyboard uk",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow uk 390",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow uk 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "one main ua",
+      "status": "PASS"
+    },
+    {
+      "name": "one heading ua",
+      "status": "PASS"
+    },
+    {
+      "name": "document language ua",
+      "status": "PASS"
+    },
+    {
+      "name": "named links ua",
+      "status": "PASS"
+    },
+    {
+      "name": "link contrast ua",
+      "status": "PASS"
+    },
+    {
+      "name": "body contrast ua",
+      "status": "PASS"
+    },
+    {
+      "name": "first link keyboard ua",
+      "status": "PASS"
+    },
+    {
+      "name": "visible focus ua",
+      "status": "PASS"
+    },
+    {
+      "name": "second link keyboard ua",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow ua 390",
+      "status": "PASS"
+    },
+    {
+      "name": "no horizontal overflow ua 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "no JS errors",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "en": {
+      "link_contrast": 5.451
+    },
+    "ru": {
+      "link_contrast": 5.451
+    },
+    "uk": {
+      "link_contrast": 5.451
+    },
+    "ua": {
+      "link_contrast": 5.451
+    }
+  },
+  "cleanup_errors": [],
+  "scope": "Real Chromium report-list landmarks,link names,Tab/focus,computed contrast,mobile overflow;not manual screen-reader/Firefox/Safari"
+}

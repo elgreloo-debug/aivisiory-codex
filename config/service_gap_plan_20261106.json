@@ -17,7 +17,7 @@
     "metadata": {
       "family": "html",
       "runtime_branches_reviewed": "HTML: title/description + canonical conflict/target syntax;6 diagnostics+B01/B02",
-      "next_local_action": "12 ноября закрыт дефект canonical raw/encoded syntax:20 новых fixtures,737+915 unit/UI/PDF,412 MySQL,60 Chromium EN/RU/UK/UA. Остаток:длительная нагрузка/SLA, Firefox/Safari, human screen-reader/PDF-UA и полнота продукта за пределами supplied markup; реальная source/snapshot приёмка отдельно.",
+      "next_local_action": "15 ноября добавлен bounded load:4PHPworker/48отчётов/48replay/HTML>400000bytes,288checksPASS,1.551sec;неendurance/SLA. Остаток:длительнаянагрузка,Firefox/Safari,human screen-reader/PDF-UA и смысловой объём за пределами supplied markup. Предыдущие canonical/input proofs сохраняются в своей области.",
       "external_validation": "Реальный HTML/рендеринг, если приёмка включает живую страницу.",
       "local_review_ref": "config/metadata_local_review_20261106.json"
     },
@@ -132,7 +132,7 @@
     "content_gaps": {
       "family": "keywords",
       "runtime_branches_reviewed": "Предоставленные own/competitor keyword-наборы",
-      "next_local_action": "P1: input modes проверены; P2/дальнейшая семантика: Проверить разность наборов, полноту, Unicode и контрпримеры; отсутствие термина не доказывает content opportunity.",
+      "next_local_action": "15 ноября исправлен Unicode lowercase в OfflineServiceGateway snapshot-пути;24 независимых checks и gateway checks PASS,normalization_version явный. Проверять остальные quality/полноту/источники; отсутствие термина не доказывает content opportunity. Это не полная приёмка сервиса/факторов.",
       "external_validation": "Реальные конкурентные источники и смысловая проверка применимости."
     },
     "search_intent": {

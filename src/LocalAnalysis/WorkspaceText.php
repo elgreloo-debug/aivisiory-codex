@@ -3,6 +3,12 @@ declare(strict_types=1);
 namespace AIVisiory\LocalAnalysis;
 final class WorkspaceText {
  public static function locale(mixed $lang):string {return is_string($lang)&&in_array($lang,['en','ru','uk','ua'],true)?($lang==='ua'?'uk':$lang):'en';}
+ public static function reportErrors(string $lang):array {
+  return match(self::locale($lang)){
+   'ru'=>['not_found'=>'Отчёт не найден или недоступен.','invalid'=>'Проверьте ссылку на отчёт.','unauthenticated'=>'Сеанс завершён. Войдите снова.','denied'=>'Нет доступа к этому отчёту.','unavailable'=>'Отчёт временно недоступен. Повторите попытку позже.'],
+   'uk'=>['not_found'=>'Звіт не знайдено або він недоступний.','invalid'=>'Перевірте посилання на звіт.','unauthenticated'=>'Сеанс завершено. Увійдіть знову.','denied'=>'Немає доступу до цього звіту.','unavailable'=>'Звіт тимчасово недоступний. Спробуйте пізніше.'],
+   default=>['not_found'=>'Report not found or unavailable.','invalid'=>'Check the report link.','unauthenticated'=>'Your session expired. Sign in again.','denied'=>'You do not have access to this report.','unavailable'=>'Report is temporarily unavailable. Try again later.']};
+ }
  public static function get(string $lang):array {
   $keys=['title','intro','dashboard','project','choose','create','domain','add','urls','file','preview','save_urls','preview_note','saved_urls','search','apply','more','previous','next','total','select','html','run','limit','history','open','date','issues','summary','metrics','actions','empty','all','with_issues','clear','sort','newest','oldest','most_issues','fewest_issues','saved','loading','error','conflict','rate','copy','copied','copy_error','priority','evidence','selected','source','version','no_projects','ready','invalid','duplicate','valid','yes','no','save_failed','report_prefix'];
   $values=match(self::locale($lang)){

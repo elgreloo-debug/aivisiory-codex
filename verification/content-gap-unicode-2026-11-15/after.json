@@ -1,0 +1,20 @@
+[
+  {
+    "test": "tests/content_gap_unicode_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":24,\"scope\":\"Independent EN\\/RU\\/UA\\/accented Latin case examples,unique support,no false target absence;not semantic\\/SEO acceptance\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/test_local_content_gap_v334.php",
+    "exit": 0,
+    "output": "PASS content gap evaluator v334\n",
+    "error": ""
+  },
+  {
+    "test": "tests/content_gap_evidence_v292.php",
+    "exit": 0,
+    "output": "PASS content_gap_evidence_v292\n",
+    "error": ""
+  }
+]
