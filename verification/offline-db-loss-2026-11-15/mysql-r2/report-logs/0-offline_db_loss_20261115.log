@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught ArgumentCountError: dl() expects exactly 1 argument, 2 given in /var/www/html/tests/integration/offline_db_loss_20261115.php:18
+Stack trace:
+#0 /var/www/html/tests/integration/offline_db_loss_20261115.php(18): dl()
+#1 {main}
+  thrown in /var/www/html/tests/integration/offline_db_loss_20261115.php on line 18

@@ -1,0 +1,106 @@
+{
+    "scope": "DEMO local MySQL; no provider calls, no production prices",
+    "checks": [
+        "empty report cannot become a billable job",
+        "report to validated durable job",
+        "prepare replay same job",
+        "changed input rejected",
+        "cross user report denied",
+        "expired confirmation no reserve",
+        "expiry exact boundary rejected",
+        "concurrent confirmation reserves exactly once",
+        "reserve replay",
+        "worker executes workbench input",
+        "duplicate claim denied",
+        "concurrent settlement charges exactly once",
+        "verified completion charges mock cents",
+        "settle replay no duplicate charge",
+        "confirm replay after charge",
+        "concurrent refund credits exactly once",
+        "refund replay",
+        "refund changed replay rejected",
+        "refund above remaining charge rejected",
+        "cancel releases reserve",
+        "cancel replay",
+        "uncertain running job cannot cancel",
+        "worker crash keeps reserve pending review",
+        "definite timeout releases reserve",
+        "real timeout confirms child stop before reserve release",
+        "actual worker crash releases confirmed stopped job",
+        "real PHP heap failure releases reserve only after confirmed exit",
+        "supervised real workbench commits and settles",
+        "committed success wins deadline race",
+        "200 KiB supplied HTML persists and executes through large store",
+        "above 2 MiB remains bounded",
+        "DB loss confirms child stop but requires review",
+        "DB loss neither charges nor releases held fixture reserve",
+        "DB loss leaves operation running for reconciliation",
+        "uncertain durable job remains review-only",
+        "explicit confirmed-stop reconciliation releases fixture reserve",
+        "ledger integrity after charge refund cancel timeout",
+        "final DEMO balance unchanged",
+        "report bridge cannot bypass project pending cap",
+        "rejected report bridge creates no job",
+        "financial start cannot bypass active cap",
+        "blocked financial start preserves validated job",
+        "capacity skip is not failed job or reconciliation",
+        "all pilot-cap test funds released",
+        "bounded queue drains selected local jobs",
+        "second queue drain executes nothing",
+        "queue health counters readable"
+    ],
+    "audit": {
+        "ok": true,
+        "wallet_id": 142,
+        "available_cents": 5000,
+        "ledger_available_cents": 5000,
+        "operations": [
+            {
+                "ok": true,
+                "operation_id": 10964,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10965,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10966,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10967,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10968,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10969,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10970,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10971,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10972,
+                "issues": []
+            }
+        ],
+        "issues": []
+    }
+}

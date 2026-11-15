@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "stdout": "PASS 35 paid workflow assertions\n",
+  "stderr": "",
+  "batch": 2,
+  "scope": "Synthetic wallet/confirmed paid workflow only;no actual charges"
+}

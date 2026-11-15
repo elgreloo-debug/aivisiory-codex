@@ -1,0 +1,84 @@
+{
+    "scope": "DEMO local MySQL; no provider calls, no production prices",
+    "checks": [
+        "empty report cannot become a billable job",
+        "report to validated durable job",
+        "prepare replay same job",
+        "changed input rejected",
+        "cross user report denied",
+        "expired confirmation no reserve",
+        "expiry exact boundary rejected",
+        "concurrent confirmation reserves exactly once",
+        "reserve replay",
+        "worker executes workbench input",
+        "duplicate claim denied",
+        "concurrent settlement charges exactly once",
+        "verified completion charges mock cents",
+        "settle replay no duplicate charge",
+        "confirm replay after charge",
+        "concurrent refund credits exactly once",
+        "refund replay",
+        "refund changed replay rejected",
+        "refund above remaining charge rejected",
+        "cancel releases reserve",
+        "cancel replay",
+        "uncertain running job cannot cancel",
+        "worker crash keeps reserve pending review",
+        "definite timeout releases reserve",
+        "real timeout confirms child stop before reserve release",
+        "actual worker crash releases confirmed stopped job",
+        "supervised real workbench commits and settles",
+        "committed success wins deadline race",
+        "200 KiB supplied HTML persists and executes through large store",
+        "above 2 MiB remains bounded",
+        "ledger integrity after charge refund cancel timeout",
+        "final DEMO balance unchanged",
+        "bounded queue drains selected local jobs",
+        "second queue drain executes nothing",
+        "queue health counters readable"
+    ],
+    "audit": {
+        "ok": true,
+        "wallet_id": 140,
+        "available_cents": 5000,
+        "ledger_available_cents": 5000,
+        "operations": [
+            {
+                "ok": true,
+                "operation_id": 10946,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10947,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10948,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10949,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10950,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10951,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 10952,
+                "issues": []
+            }
+        ],
+        "issues": []
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "stdout": "PASS 47 paid workflow assertions\n",
+  "stderr": "",
+  "batch": 2,
+  "db_loss": true,
+  "pilot": true,
+  "scope": "Synthetic wallet only;no actual charges"
+}

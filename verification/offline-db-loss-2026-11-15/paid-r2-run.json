@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "stdout": "PASS 47 paid workflow assertions\n",
+  "stderr": "PHP Warning:  Undefined array key \"reserved_cents\" in /var/www/html/tests/integration/paid_workflow_v516.php on line 120\nPHP Warning:  Undefined array key \"reserved_cents\" in /var/www/html/tests/integration/paid_workflow_v516.php on line 120\n",
+  "batch": 2,
+  "db_loss": true,
+  "pilot": true,
+  "scope": "Synthetic wallet only;no actual charges"
+}
