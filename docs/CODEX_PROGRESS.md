@@ -4,17 +4,17 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: очереди и ресурсы worker — 15 ноября
+## Последний этап P0: PHP ↔ MySQL — 15 ноября
 
-Закрыт отдельный [локальный этап](../config/project_queue_resource_stage_20261115.json) **4/4 (+4)**: ограничения offline/SEO, bounded CLI и подготовка контейнерного профиля. При pilot YES — 2 ожидающих и 1 активное задание на проект **в каждой очереди отдельно**, включая разные аккаунты. Защищены repository/bridge/financial entry points; отказ не оставляет orphan job/резерв. SEO retry не переполняет очередь, expired lease сама не освобождает активный слот; другой проект продолжает работу.
+Отдельный локальный пакет **4/4 (+4)**: диагностика, bounded connection retry, новое PDO перед due-задачей scheduler, DB readiness/Compose policy. [Область](../config/db_recovery_stage_20261115.json), [проверки](../verification/db-recovery-2026-11-15/receipt.json), [инструкция](PHP_MYSQL_RECOVERY_RU.md).
 
-SEO/Groq/monitor используют штатный PHP child 256 MiB и deadline 120/300/300 s. Offline сохраняет ранее принятый default 60 s/max 300 s. Это heap/deadline, не RSS и не отмена на стороне провайдера.
+MySQL имел restart=no, scheduler 11 перезапусков. У существующего MySQL без остановки установлен unless-stopped. Историческая причина остановки не доказана; текущий OOM=false не исключает прошлого события. На диске около467MiB, контейнеры/тома не пересозданы.
 
-Подготовлен Compose overlay: memory+swap 512 MiB, CPU 1, PID 32, read-only root/source, tmpfs 16 MiB и ротация логов. **К рабочим контейнерам профиль не применён**, systemd unit не установлен. Изолированный маленький Docker probe подтвердил kernel limits и настоящий cgroup OOM (exit137/OOMKilled), без сети/ключей/БД. Полный PHP-контейнер не пересоздавался из-за нехватки диска.
+Db::connect: максимум3 новых соединения, timeout2s, backoff250/500ms только2002/2003/2006/2013. Бизнес-SQL/транзакции не повторяются. Scheduler открывает новое PDO перед каждой due-задачей; отказ сохраняется безопасно, RUNNING/NEEDS_REVIEW защиты сохранены. Долгоживущий scheduler не перезапущен: rollout после проверки отсутствия backup. Compose SQL/app readiness и runner depends_on валидированы, но текущие healthchecks не заменены.
 
-Проверки PASS: 6 PHP-профилей (47 queue, 8 CLI, 42 financial, 35 default-off assertions и 2 прежних контракта), 44 HTTP/Chromium проверки локалей/отмены/повтора, 21 Docker-проверка; Compose/systemd configuration checks. Исторические неудачи и исправления сохранены. [Receipt](../verification/project-queues-resources-2026-11-13/receipt.json), [границы и эксплуатация](WORKER_QUEUE_BUDGETS_RU.md). Внешних запросов/настоящих списаний 0.
+PASS:11 retry-policy,9 actualMySQL recovery,8 real scheduler/backup,11 scheduler-state,21 vendor cases, Compose contracts, реальный delayed TCP relay, DB_READY/DB_NOT_READY. Общая БД не останавливалась; только собственный PDO, временные scheduler fixtures и локальный backup. Внешние API/реальные списания0.
 
-Открыты суммарный межочередной лимит, применение профиля, recovery приложения после cgroup OOM, квоты DB/backup/host-диска и длительная нагрузка. Полная приёмка остаётся 0/35 и 0/349. Следующие доступные P0: client row preflight и серверная проверка исходных байтов.
+Предыдущий пакет queues/resources4/4 сохранён: per-project offline/SEO2pending/1active отдельно, bounded CLI256MiB, prepared container512MiB/CPU1/PID32/tmpfs16MiB;6PHP/44browser/21Docker PASS. [Receipt](../verification/project-queues-resources-2026-11-13/receipt.json). Профиль приложения не применён. Открыты rollout, диск/DB/backup quotas, worker interruption/cgroup OOM recovery/endurance и client row/source bytes preflight. Полные0/35,0/349 не изменены.
 
 ## Уточнение правил экономии
 
@@ -49,3 +49,5 @@ SEO/Groq/monitor используют штатный PHP child 256 MiB и deadli
 ## Экономия
 
 13 ноября добавлены10 правил в [CODEX_EFFICIENCY_RU.md](CODEX_EFFICIENCY_RU.md), ссылка закреплена в AGENTS.md. Журнал сокращён до рабочего состояния; подробности доступны в Git/receipts. Это историческое дополнение к правилам; результаты текущего рабочего пакета приведены выше.
+
+Дополнительная финансовая регрессия общего Db::connect: 35 paid-workflow assertions PASS на синтетических данных (batch3); настоящие средства не использованы.

@@ -8,8 +8,9 @@ try{
  $config=AIVisiory\Operations\OperationsConfig::load(substr($paths[0],9));
  if($check){echo "SCHEDULE_CONFIG_PARSED; tasks remain disabled until explicit activation\n";exit;}
  if(getenv('AIVISIORY_OPERATIONS_SCHEDULE_ENABLED')!=='YES')throw new RuntimeException('SCHEDULE_NOT_ENABLED');
- try{$db=AIVisiory\Infrastructure\Db::connect();}catch(Throwable $e){throw new RuntimeException('BACKUP_CONNECTION_FAILED');}
- $execute=static function(string $id)use($db,$config):array{
+ $execute=static function(string $id)use($config):array{
+  // Each due task gets a fresh connection; never replay a failed task in this callback.
+  try{$db=AIVisiory\Infrastructure\Db::connect();}catch(Throwable $e){throw new RuntimeException('BACKUP_CONNECTION_FAILED');}
   if($id==='health'){$health=AIVisiory\Services\QueueHealth::inspect($db);$alert=AIVisiory\Operations\AlertSpool::record($config['alert_directory'],$health);return ['requires_attention'=>$health['requires_attention'],'alert_emitted'=>$alert['emitted']];}
   if($id==='import_retention')return AIVisiory\ServiceWorkbench\BatchImport::retentionPreview($db,$config['import_retention_days']??30);
   $file=$config['backup_key_file']??null;if(!is_string($file)||is_link($file)||!is_file($file)||(fileperms($file)&0077)!==0)throw new RuntimeException('PRIVATE_BACKUP_KEY_REQUIRED');$key=base64_decode(trim((string)file_get_contents($file)),true);if(!is_string($key)||strlen($key)!==32)throw new RuntimeException('BACKUP_KEY_REQUIRED');

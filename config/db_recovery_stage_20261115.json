@@ -1,0 +1,24 @@
+{
+  "version": "db-recovery-20261115-v1",
+  "scope": "Local diagnosis, connection retry, scheduler reconnection and prepared readiness; not full deployment or fault endurance",
+  "denominator": 4,
+  "current_completed": 4,
+  "tasks": [
+    {
+      "id": "diagnosis",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "bounded_connection_retry",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "scheduler_fresh_connection",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "readiness_policy",
+      "status": "COMPLETE_LOCAL"
+    }
+  ]
+}
