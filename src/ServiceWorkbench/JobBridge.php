@@ -12,7 +12,7 @@ final class JobBridge {
  public static function prepare(\PDO $db,int $tenant,int $user,int $project,int $reportId,array $data,string $lang='en'):array {
   if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');
   $lang=\AIVisiory\LocalAnalysis\WorkspaceText::locale($lang);Input::clean($data);
-  $db->beginTransaction();
+  $gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'offline',$project);
   try {
    Security::lockProjectAccess($db,$tenant,$user,$project);
    $q=$db->prepare('SELECT service_id,url_id,input_sha256,analyzer_version,state FROM service_runs WHERE id=? AND tenant_id=? AND project_id=? AND user_id=? FOR UPDATE');
@@ -31,12 +31,12 @@ final class JobBridge {
    if($service==='history')$context['records']=Store::page($db,$tenant,$user,$project,1,'all')['items'];
    // Freeze the authorized context, including baseline/history, at preparation time.
    $input=Queue::encodeInput(['workbench_version'=>Executor::version($service),'report_id'=>$reportId,'data'=>$data,'lang'=>$lang,'context'=>$context]);
-   $record=Lifecycle::advance(Lifecycle::create($jobId,$service),'VALIDATED');
+   \AIVisiory\Services\ProjectQueueLimits::capacity($db,'offline',$project,false);$record=Lifecycle::advance(Lifecycle::create($jobId,$service),'VALIDATED');
    $q=$db->prepare('INSERT INTO offline_analysis_jobs(user_id,project_id,job_id,service_id,status,revision,snapshot_json) VALUES(?,?,?,?,?,?,?)');
    $q->execute([$user,$project,$jobId,$service,'VALIDATED',1,Lifecycle::encodeSnapshot($record)]);
    Queue::persistInput($db,$user,$project,$jobId,$input);
    $db->commit();return $record;
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{\AIVisiory\Services\ProjectQueueLimits::release($db,$gate);}
  }
  /** Called only by the trusted worker on durable report-prefixed jobs. */
  public static function execute(array $record,array $input,int $project):array {

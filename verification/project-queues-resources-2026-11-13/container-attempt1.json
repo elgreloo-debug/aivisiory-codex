@@ -1,0 +1,35 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "local static compiler",
+      "pass": true
+    },
+    {
+      "name": "tiny scratch image built without network",
+      "pass": true
+    },
+    {
+      "name": "disk-policy create isolated container",
+      "pass": true
+    },
+    {
+      "name": "disk-policy stopped",
+      "pass": true
+    },
+    {
+      "name": "disk-policy successful probe",
+      "pass": false
+    },
+    {
+      "name": "disk-policy own container removed",
+      "pass": true
+    },
+    {
+      "name": "own tiny image removed",
+      "pass": true
+    }
+  ],
+  "cases": [],
+  "scope": "Tiny local static probe, no application/production image clone, no network/no mounts/credentials/DB; cgroup allocation OOM, CPU quota/accounting, read-only root, tmpfs16MiB; not production deployment or DB/offsite disk limits"
+}

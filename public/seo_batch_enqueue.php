@@ -15,7 +15,7 @@ try{
  $result=[];foreach($valid as $url){
   if(!Security::urlAccess($db,$i['tenant_id'],$p,$url)){$result[]=['url_id'=>$url,'status'=>'forbidden'];continue;}
   try{$job=SeoJobQueue::enqueueLimited($db,$i['tenant_id'],$p,$url,$i['user_id']);$result[]=['url_id'=>$url,'status'=>'queued','job_id'=>$job];}
-  catch(Throwable $e){$result[]=['url_id'=>$url,'status'=>$e->getMessage()==='SEO_CHECK_RATE_LIMIT'?'rate_limited':'unavailable'];}
+  catch(Throwable $e){$result[]=['url_id'=>$url,'status'=>in_array($e->getMessage(),['SEO_CHECK_RATE_LIMIT','PROJECT_QUEUE_LIMIT','PROJECT_QUEUE_BUSY'],true)?'rate_limited':'unavailable'];}
  }
  http_response_code(207);echo json_encode(['results'=>$result,'charged'=>false]);
 }catch(InvalidArgumentException|JsonException $e){http_response_code(422);echo json_encode(['error'=>'INVALID_REQUEST']);}

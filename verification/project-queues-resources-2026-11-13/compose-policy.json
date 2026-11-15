@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "memory_bytes": 536870912,
+  "memory_and_swap_bytes": 536870912,
+  "cpus": 1,
+  "pids": 32,
+  "read_only": true,
+  "source_mount_read_only": true,
+  "tmpfs": [
+    "/tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777"
+  ],
+  "logging": {
+    "driver": "json-file",
+    "options": {
+      "max-file": "2",
+      "max-size": "1m"
+    }
+  },
+  "uniform_web_worker_pilot": true,
+  "production_dispatch_disabled": true,
+  "mock_and_destructive_tests_disabled": true,
+  "worker_admin_db_account": false,
+  "applied_to_working_containers": false
+}

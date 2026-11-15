@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/project_queue_limits_20261113.php",
+      "status": "PASS",
+      "log": "verification/project-queues-resources-2026-11-13/contracts-final-20261115-logs/0-project_queue_limits_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Actual disposable MySQL, independent admission\\/claim races across two users offline+SEO, bypass\\/replay\\/cancel\\/retry\\/expired lease\\/fence and disabled policy; no fetching\\/provider calls\"}\n",
+      "seconds": 0.277
+    },
+    {
+      "file": "tests/test_offline_job_queue_v348.php",
+      "status": "PASS",
+      "log": "verification/project-queues-resources-2026-11-13/contracts-final-20261115-logs/1-test_offline_job_queue_v348.log",
+      "exit_code": 0,
+      "output": "PASS offline job queue input contract v348\n",
+      "seconds": 0.013
+    },
+    {
+      "file": "tests/test_offline_batch_worker_v351.php",
+      "status": "PASS",
+      "log": "verification/project-queues-resources-2026-11-13/contracts-final-20261115-logs/2-test_offline_batch_worker_v351.log",
+      "exit_code": 0,
+      "output": "PASS offline batch worker v351\n",
+      "seconds": 0.017
+    }
+  ],
+  "assertions_enabled": true
+}

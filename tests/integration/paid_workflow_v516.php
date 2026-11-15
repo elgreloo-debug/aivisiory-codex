@@ -113,6 +113,19 @@ try{
  $audit=WalletIntegrityAudit::inspect($db,$wallet);expect516('ledger integrity after charge refund cancel timeout',fn()=>$audit['ok']);
  expect516('final DEMO balance unchanged',fn()=>$audit['available_cents']===5000);
  require_once __DIR__.'/../../src/Services/OfflineJobBatchWorker.php';require_once __DIR__.'/../../src/Services/QueueHealth.php';
+ if(getenv('AIVISIORY_PILOT_LIMITS')==='YES'){
+  [$rid,$first]=$prepare();$reserve($first['job_id']);OfflineJobStart::claim($db,$user,$project,$first['job_id']);
+  [$rid,$second]=$prepare();$reserve($second['job_id']);[$rid,$third]=$prepare();$beforeJobs=(int)$db->query('SELECT COUNT(*) FROM offline_analysis_jobs WHERE project_id='.$project)->fetchColumn();
+  expect516('report bridge cannot bypass project pending cap',function()use($prepare){try{$prepare();}catch(RuntimeException $e){return $e->getMessage()==='PROJECT_QUEUE_LIMIT';}return false;});
+  expect516('rejected report bridge creates no job',fn()=>(int)$db->query('SELECT COUNT(*) FROM offline_analysis_jobs WHERE project_id='.$project)->fetchColumn()===$beforeJobs);
+  expect516('financial start cannot bypass active cap',function()use($db,$user,$project,$second){try{OfflineJobStart::claim($db,$user,$project,$second['job_id']);}catch(RuntimeException $e){return $e->getMessage()==='PROJECT_ACTIVE_LIMIT';}return false;});
+  expect516('blocked financial start preserves validated job',fn()=>MySqlOfflineJobRepository::read($db,$user,$project,$second['job_id'])['status']==='VALIDATED');
+  $blocked=\AIVisiory\Services\OfflineJobBatchWorker::drain($db,$gateway,$user,$project,2);expect516('capacity skip is not failed job or reconciliation',fn()=>$blocked['skipped_concurrent']===2&&$blocked['failed_or_unresolved']===0&&count(array_filter($blocked['jobs'],fn($row)=>$row['status']==='SKIPPED_PROJECT_LIMIT'))===2);
+  MySqlOfflineJobRepository::advance($db,$user,$project,$first['job_id'],2,'FAILED','TEST_STOP_CONFIRMED');OfflineJobRecovery::reconcile($db,$user,$project,$first['job_id']);
+  OfflineJobStart::claim($db,$user,$project,$second['job_id']);MySqlOfflineJobRepository::advance($db,$user,$project,$second['job_id'],2,'FAILED','TEST_STOP_CONFIRMED');OfflineJobRecovery::reconcile($db,$user,$project,$second['job_id']);OfflineJobCancellation::cancel($db,$user,$project,$third['job_id']);
+  expect516('all pilot-cap test funds released',fn()=>WalletIntegrityAudit::inspect($db,$wallet)['available_cents']===5000);
+ }
+
  for($i=0;$i<$batchLimit;$i++)$prepare();$start=microtime(true);
  $batch=\AIVisiory\Services\OfflineJobBatchWorker::drain($db,$gateway,$user,$project,$batchLimit);$seconds=microtime(true)-$start;
  expect516('bounded queue drains selected local jobs',fn()=>$batch['scanned']===$batchLimit&&$batch['succeeded']===$batchLimit&&$batch['failed_or_unresolved']===0);

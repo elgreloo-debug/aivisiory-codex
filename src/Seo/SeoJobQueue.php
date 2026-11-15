@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Seo;
+require_once __DIR__.'/../Services/ProjectQueueLimits.php';
 final class SeoJobQueue {
  /** Recheck current membership before returning even an existing active job. */
  private static function assertActiveMembership(\PDO $db,int $tenant,int $project,int $user):void {
@@ -10,7 +11,7 @@ final class SeoJobQueue {
  }
  public static function enqueue(\PDO $db,int $tenant,int $project,int $url,int $user):int {
   if(min($tenant,$project,$url,$user)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
-  $db->beginTransaction();
+  $gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'seo',$project);
   try {
    // Serialize enqueue operations on the stable URL row (not on an absent job row).
    $lock=$db->prepare('SELECT id FROM project_urls WHERE id=:u AND project_id=:p AND tenant_id=:t FOR UPDATE');
@@ -20,18 +21,18 @@ final class SeoJobQueue {
    $q=$db->prepare("SELECT id FROM seo_jobs WHERE tenant_id=:t AND project_id=:p AND url_id=:u AND status IN ('queued','running') ORDER BY id DESC LIMIT 1 FOR UPDATE");
    $q->execute(['t'=>$tenant,'p'=>$project,'u'=>$url]);$existing=$q->fetchColumn();
    if($existing){$db->commit();return (int)$existing;}
-   $q=$db->prepare('INSERT INTO seo_jobs (tenant_id,project_id,url_id,user_id) SELECT :t,:p,:u,:actor FROM project_urls pu WHERE pu.id=:uid AND pu.project_id=:pid AND pu.tenant_id=:tid LIMIT 1');
+   \AIVisiory\Services\ProjectQueueLimits::capacity($db,'seo',$project,false);$q=$db->prepare('INSERT INTO seo_jobs (tenant_id,project_id,url_id,user_id) SELECT :t,:p,:u,:actor FROM project_urls pu WHERE pu.id=:uid AND pu.project_id=:pid AND pu.tenant_id=:tid LIMIT 1');
    $q->execute(['t'=>$tenant,'p'=>$project,'u'=>$url,'actor'=>$user,'uid'=>$url,'pid'=>$project,'tid'=>$tenant]);
    if($q->rowCount()!==1)throw new \RuntimeException('FORBIDDEN');
    $id=(int)$db->lastInsertId();$db->commit();return $id;
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{\AIVisiory\Services\ProjectQueueLimits::release($db,$gate);}
  }
  /** Single transaction: serialize on URL row, deduplicate, reserve all quotas, create job.
   * Caller must have checked project access; membership is rechecked by INSERT. */
  public static function enqueueLimited(\PDO $db,int $tenant,int $project,int $url,int $user):int {
   if(min($tenant,$project,$url,$user)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
   if($db->inTransaction())throw new \LogicException('ENQUEUE_TRANSACTION_NESTING');
-  $db->beginTransaction();
+  $gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'seo',$project);
   try {
    $q=$db->prepare('SELECT id FROM project_urls WHERE id=:u AND project_id=:p AND tenant_id=:t FOR UPDATE');
    $q->execute(['u'=>$url,'p'=>$project,'t'=>$tenant]);
@@ -41,11 +42,11 @@ final class SeoJobQueue {
    $q->execute(['t'=>$tenant,'p'=>$project,'u'=>$url]);$existing=$q->fetchColumn();
    if($existing){$db->commit();return (int)$existing;}
    PageCheckLimiter::reserve($db,$tenant,$user,$url);
-   $q=$db->prepare('INSERT INTO seo_jobs (tenant_id,project_id,url_id,user_id) SELECT :t,:p,:u,:actor FROM project_urls pu WHERE pu.id=:uid AND pu.project_id=:pid AND pu.tenant_id=:tid LIMIT 1');
+   \AIVisiory\Services\ProjectQueueLimits::capacity($db,'seo',$project,false);$q=$db->prepare('INSERT INTO seo_jobs (tenant_id,project_id,url_id,user_id) SELECT :t,:p,:u,:actor FROM project_urls pu WHERE pu.id=:uid AND pu.project_id=:pid AND pu.tenant_id=:tid LIMIT 1');
    $q->execute(['t'=>$tenant,'p'=>$project,'u'=>$url,'actor'=>$user,'uid'=>$url,'pid'=>$project,'tid'=>$tenant]);
    if($q->rowCount()!==1)throw new \RuntimeException('FORBIDDEN');
    $id=(int)$db->lastInsertId();$db->commit();return $id;
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{\AIVisiory\Services\ProjectQueueLimits::release($db,$gate);}
  }
  /** Return existing active job without creating a new request or consuming quota. */
  public static function activeJob(\PDO $db,int $tenant,int $project,int $url):?int {
@@ -82,13 +83,29 @@ final class SeoJobQueue {
  }
  public static function claim(\PDO $db,string $token):?array {
   if(!preg_match('/^[a-f0-9]{64}$/D',$token))throw new \InvalidArgumentException('INVALID_TOKEN');
+  if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled())return self::claimPilot($db,$token);
   // One atomic UPDATE claims at most one eligible job. Expired leases may be retried.
   $q=$db->prepare("UPDATE seo_jobs SET status='running',attempts=attempts+1,locked_until=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 180 SECOND),worker_token=:token WHERE (status='queued' AND available_at<=UTC_TIMESTAMP() OR status='running' AND locked_until<UTC_TIMESTAMP()) AND attempts<3 ORDER BY id LIMIT 1");
   $q->execute(['token'=>$token]);if($q->rowCount()!==1)return null;
   $q=$db->prepare("SELECT id,tenant_id,project_id,url_id,user_id,attempts FROM seo_jobs WHERE worker_token=:token AND status='running' LIMIT 1");$q->execute(['token'=>$token]);return $q->fetch(\PDO::FETCH_ASSOC)?:null;
  }
+ private static function claimPilot(\PDO $db,string $token):?array {
+  $gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'seo-claim',0);
+  try{
+   $q=$db->query("SELECT q.id FROM seo_jobs q WHERE q.status='queued' AND q.available_at<=UTC_TIMESTAMP() AND q.attempts<3 AND NOT EXISTS(SELECT 1 FROM seo_jobs a WHERE a.project_id=q.project_id AND a.status='running') ORDER BY q.id LIMIT 1");$id=$q->fetchColumn();
+   if(!$id){$db->commit();return null;}
+   $q=$db->prepare("UPDATE seo_jobs SET status='running',attempts=attempts+1,locked_until=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 180 SECOND),worker_token=? WHERE id=? AND status='queued'");$q->execute([$token,$id]);if($q->rowCount()!==1)throw new \RuntimeException('JOB_CLAIM_CONFLICT');
+   $q=$db->prepare('SELECT id,tenant_id,project_id,url_id,user_id,attempts FROM seo_jobs WHERE id=?');$q->execute([$id]);$job=$q->fetch(\PDO::FETCH_ASSOC);$db->commit();return $job;
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{\AIVisiory\Services\ProjectQueueLimits::release($db,$gate);}
+ }
+ /** Parent may fence only its stopped child's token; never called on uncertain termination. */
+ public static function stoppedWorker(\PDO $db,string $token,string $reason):int {
+  if(!preg_match('/^[a-f0-9]{64}$/D',$token)||!in_array($reason,['EXECUTION_TIMEOUT','WORKER_EXITED_WITHOUT_RESULT'],true))throw new \InvalidArgumentException('INVALID_WORKER_STOP');
+  $q=$db->prepare("UPDATE seo_jobs SET status='failed',error_code=?,worker_token=NULL,locked_until=NULL WHERE worker_token=? AND status='running'");$q->execute([$reason,$token]);return $q->rowCount();
+ }
  /** Mark abandoned exhausted leases terminal; prevent permanent 'running' entries. */
  public static function reapExhausted(\PDO $db):int {
+  if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled())return 0; // Expiry alone is not proof that an old process stopped.
   $q=$db->prepare("UPDATE seo_jobs SET status='failed',error_code='LEASE_EXHAUSTED',worker_token=NULL,locked_until=NULL WHERE status='running' AND locked_until<UTC_TIMESTAMP() AND attempts>=3");
   $q->execute();return $q->rowCount();
  }
@@ -110,10 +127,16 @@ final class SeoJobQueue {
   return false;
  }
  public static function retryOrFail(\PDO $db,int $id,string $token,int $attempts,bool $temporary=true,string $code='TEMPORARY_FAILURE'):void {
+  $pilot=\AIVisiory\ServiceWorkbench\PilotLimits::enabled();$gate=null;
+  if($pilot){$s=$db->prepare("SELECT project_id FROM seo_jobs WHERE id=? AND worker_token=? AND status='running'");$s->execute([$id,$token]);$project=$s->fetchColumn();if(!$project)throw new \RuntimeException('JOB_LEASE_LOST');$gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'seo',(int)$project);}
+  try{
   $retry=$temporary && $attempts<3;
+  if($pilot&&$retry)try{\AIVisiory\Services\ProjectQueueLimits::capacity($db,'seo',(int)$project,false);}catch(\RuntimeException $e){if($e->getMessage()!=='PROJECT_QUEUE_LIMIT')throw $e;$retry=false;$temporary=false;$code='PILOT_RETRY_QUEUE_FULL';}
   $delay=min(300,30*(2**max(0,$attempts-1)));
   $q=$db->prepare("UPDATE seo_jobs SET status=:status,available_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL :delay SECOND),error_code=:error,worker_token=NULL,locked_until=NULL WHERE id=:id AND worker_token=:token AND status='running' AND locked_until>UTC_TIMESTAMP()");
   $q->execute(['status'=>$retry?'queued':'failed','error'=>$retry?$code:($temporary?'RETRIES_EXHAUSTED':$code),'delay'=>$delay,'id'=>$id,'token'=>$token]);
   if($q->rowCount()!==1)throw new \RuntimeException('JOB_LEASE_LOST');
+  if($pilot)$db->commit();
+  }catch(\Throwable $e){if($pilot&&$db->inTransaction())$db->rollBack();throw $e;}finally{if($pilot)\AIVisiory\Services\ProjectQueueLimits::release($db,$gate);}
  }
 }

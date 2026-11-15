@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/project_queue_limits_20261113.php",
+      "status": "FAIL",
+      "log": "verification/project-queues-resources-2026-11-13/queues-logs/0-project_queue_limits_20261113.log",
+      "exit_code": 255,
+      "output": "PHP Warning:  Undefined array key \"status\" in /var/www/html/tests/integration/project_queue_limits_20261113.php on line 21\nPHP Fatal error:  Uncaught RuntimeException: cancel pending frees slot in /var/www/html/tests/integration/project_queue_limits_20261113.php:6\nStack trace:\n#0 /var/www/html/tests/integration/project_queue_limits_20261113.php(21): pq()\n#1 {main}\n  thrown in /var/www/html/tests/integration/project_queue_limits_20261113.php on line 6\n",
+      "seconds": 0.377
+    },
+    {
+      "file": "tests/test_offline_job_queue_v348.php",
+      "status": "PASS",
+      "log": "verification/project-queues-resources-2026-11-13/queues-logs/1-test_offline_job_queue_v348.log",
+      "exit_code": 0,
+      "output": "PASS offline job queue input contract v348\n",
+      "seconds": 0.023
+    },
+    {
+      "file": "tests/test_offline_batch_worker_v351.php",
+      "status": "PASS",
+      "log": "verification/project-queues-resources-2026-11-13/queues-logs/2-test_offline_batch_worker_v351.log",
+      "exit_code": 0,
+      "output": "PASS offline batch worker v351\n",
+      "seconds": 0.027
+    }
+  ],
+  "assertions_enabled": true
+}

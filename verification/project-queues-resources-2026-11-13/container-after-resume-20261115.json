@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "local static compiler",
+      "pass": true
+    },
+    {
+      "name": "tiny scratch image built without network",
+      "pass": true
+    },
+    {
+      "name": "disk-policy create isolated container",
+      "pass": true
+    },
+    {
+      "name": "disk-policy stopped",
+      "pass": true
+    },
+    {
+      "name": "disk-policy successful probe",
+      "pass": true
+    },
+    {
+      "name": "disk-policy own container removed",
+      "pass": true
+    },
+    {
+      "name": "root filesystem read-only",
+      "pass": true
+    },
+    {
+      "name": "tmpfs storage bounded16MiB",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup memory512MiB",
+      "pass": true
+    },
+    {
+      "name": "actual CPU quota1",
+      "pass": true
+    },
+    {
+      "name": "actual pids32",
+      "pass": true
+    },
+    {
+      "name": "cpu-policy create isolated container",
+      "pass": true
+    },
+    {
+      "name": "cpu-policy stopped",
+      "pass": true
+    },
+    {
+      "name": "cpu-policy successful probe",
+      "pass": true
+    },
+    {
+      "name": "cpu-policy own container removed",
+      "pass": true
+    },
+    {
+      "name": "CPU accounting available",
+      "pass": true
+    },
+    {
+      "name": "memory-policy create isolated container",
+      "pass": true
+    },
+    {
+      "name": "memory-policy stopped",
+      "pass": true
+    },
+    {
+      "name": "memory-policy real cgroup OOM kill",
+      "pass": true
+    },
+    {
+      "name": "memory-policy own container removed",
+      "pass": true
+    },
+    {
+      "name": "own tiny image removed",
+      "pass": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "disk-policy",
+      "seconds": 0.113,
+      "exit_code": 0,
+      "oom_killed": false,
+      "start_exit_code": 0,
+      "start_stderr": "",
+      "state_error": "",
+      "probe": {
+        "outside_denied": true,
+        "tmp_bytes": 16777216,
+        "memory_max": "536870912",
+        "cpu_max": "100000 100000",
+        "pids_max": "32"
+      }
+    },
+    {
+      "name": "cpu-policy",
+      "seconds": 2.099,
+      "exit_code": 0,
+      "oom_killed": false,
+      "start_exit_code": 0,
+      "start_stderr": "",
+      "state_error": "",
+      "probe": {
+        "cpu_stat": "usage_usec 2061831 user_usec 2058048 system_usec 3783 nice_usec 0 nr_periods 20 nr_throttled 20 throttled_usec 1873056 nr_bursts 0 burst_usec 0"
+      }
+    },
+    {
+      "name": "memory-policy",
+      "seconds": 0.273,
+      "exit_code": 137,
+      "oom_killed": true,
+      "start_exit_code": 137,
+      "start_stderr": "",
+      "state_error": "",
+      "probe": {}
+    }
+  ],
+  "scope": "Tiny local static probe, no application/production image clone, no network/no mounts/credentials/DB; cgroup allocation OOM, CPU quota/accounting, read-only root, tmpfs16MiB; not production deployment or DB/offsite disk limits"
+}

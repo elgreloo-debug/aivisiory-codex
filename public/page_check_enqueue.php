@@ -13,6 +13,6 @@ if(!Security::projectAccess($db,$i['tenant_id'],$i['user_id'],$p)||!Security::ur
 // for new requests. Stable URL-row lock inside enqueue prevents concurrent duplicates.
 $id=SeoJobQueue::enqueueLimited($db,$i['tenant_id'],$p,$u,$i['user_id']);
 http_response_code(202);echo json_encode(['status'=>'queued','job_id'=>$id,'charged'=>false]);
-}catch(Throwable $e){$m=$e->getMessage(); $status=$m==='SEO_CHECK_RATE_LIMIT'?429:Security::errorCode($e);
+}catch(Throwable $e){$m=$e->getMessage(); $status=in_array($m,['SEO_CHECK_RATE_LIMIT','PROJECT_QUEUE_LIMIT','PROJECT_QUEUE_BUSY'],true)?429:Security::errorCode($e);
  http_response_code($status===500?503:$status);
  echo json_encode(['error'=>match($status){429=>'SEO_CHECK_RATE_LIMIT',401=>'UNAUTHENTICATED',403=>'FORBIDDEN',default=>'QUEUE_UNAVAILABLE'}]);}

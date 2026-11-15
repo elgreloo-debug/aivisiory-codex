@@ -1,0 +1,40 @@
+{
+  "version": "project-queues-resources-20261115-v1",
+  "scope": "Local opt-in offline/SEO queue caps, bounded processing CLI, prepared resource profile and isolated kernel probes. Not production rollout, aggregate cross-queue cap or DB/disk/endurance acceptance.",
+  "denominator": 4,
+  "current_completed": 4,
+  "tasks": [
+    {
+      "id": "offline_project_limits",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Admission/claim paths including repository, report bridge and financial start; cross-user races, rollback/cancel/skip/NO-mode",
+      "evidence": [
+        "verification/project-queues-resources-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "seo_project_limits",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Project queue/active/retry bounds, progress of another project, no restart on expired lease alone, own-token fencing",
+      "evidence": [
+        "verification/project-queues-resources-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "bounded_processing_cli",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "SEO/Groq/local-monitor normal CLI bounded child memory/deadline; injected/empty CLI integration; remote cancellation not claimed",
+      "evidence": [
+        "verification/project-queues-resources-2026-11-13/receipt.json"
+      ]
+    },
+    {
+      "id": "container_budget_preparation",
+      "status": "COMPLETE_LOCAL",
+      "criterion": "Read-only/512MiB/CPU1/PID32/tmpfs16MiB/log limits validated in prepared Compose, actual isolated kernel OOM/CPU/storage probe; working application profile not deployed",
+      "evidence": [
+        "verification/project-queues-resources-2026-11-13/receipt.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "Own synthetic browser fixture only, disposable DB",
+  "tenant": 637,
+  "projects": [
+    1115,
+    1116
+  ],
+  "dependent_inputs_results_deleted_before_jobs": true,
+  "fixture_cleanup_confirmed": true,
+  "other_projects_or_user_data_touched": false
+}

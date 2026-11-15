@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Services;
-require_once __DIR__.'/OfflineJobLifecycle.php';
+require_once __DIR__.'/ProjectQueueLimits.php';require_once __DIR__.'/OfflineJobLifecycle.php';
 require_once __DIR__.'/MySqlOfflineJobRepository.php';
 /** Non-billable durable offline queue. Only a trusted worker may claim jobs. */
 final class OfflineJobQueue {
@@ -50,24 +50,24 @@ final class OfflineJobQueue {
  /** Atomically persist input and advance CREATED -> VALIDATED; scoped by tenant caller. */
  public static function enqueue(\PDO $db,int $userId,int $projectId,string $jobId,array $input):array {
   self::assertDb($db);$json=self::encodeInput($input);
-  $db->beginTransaction();
+  $gate=ProjectQueueLimits::begin($db,'offline',$projectId);
   try {
    $select=$db->prepare('SELECT snapshot_json,revision FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=? FOR UPDATE');
    $select->execute([$userId,$projectId,$jobId]);$row=$select->fetch(\PDO::FETCH_ASSOC);
    if(!$row)throw new \DomainException('JOB_NOT_FOUND');
    $record=OfflineJobLifecycle::decodeSnapshot((string)$row['snapshot_json']);
    if($record['status']!=='CREATED'||$record['revision']!==0||(int)$row['revision']!==0)throw new \DomainException('JOB_NOT_NEW');
-   $next=OfflineJobLifecycle::advance($record,'VALIDATED');
+   ProjectQueueLimits::capacity($db,'offline',$projectId,false);$next=OfflineJobLifecycle::advance($record,'VALIDATED');
    self::persistInput($db,$userId,$projectId,$jobId,$json);
    $update=$db->prepare('UPDATE offline_analysis_jobs SET status=?,revision=?,snapshot_json=? WHERE user_id=? AND project_id=? AND job_id=? AND revision=0');
    $update->execute(['VALIDATED',1,OfflineJobLifecycle::encodeSnapshot($next),$userId,$projectId,$jobId]);
    if($update->rowCount()!==1)throw new \DomainException('STALE_JOB_REVISION');
    $db->commit();return $next;
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{ProjectQueueLimits::release($db,$gate);}
  }
  /** Claim exactly one validated job. The worker is responsible for execution and completion. */
  public static function claim(\PDO $db,int $userId,int $projectId,string $jobId):array {
-  self::assertDb($db);$db->beginTransaction();
+  self::assertDb($db);$gate=ProjectQueueLimits::begin($db,'offline',$projectId);
   try {
    $select=$db->prepare('SELECT snapshot_json,revision FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=? FOR UPDATE');
    $select->execute([$userId,$projectId,$jobId]);$row=$select->fetch(\PDO::FETCH_ASSOC);
@@ -75,11 +75,11 @@ final class OfflineJobQueue {
    $record=OfflineJobLifecycle::decodeSnapshot((string)$row['snapshot_json']);
    if($record['status']!=='VALIDATED'||$record['revision']!==1||(int)$row['revision']!==1)throw new \DomainException('JOB_NOT_CLAIMABLE');
    $input=self::readInput($db,$userId,$projectId,$jobId);
-   $next=OfflineJobLifecycle::advance($record,'RUNNING');
+   ProjectQueueLimits::capacity($db,'offline',$projectId,true);$next=OfflineJobLifecycle::advance($record,'RUNNING');
    $update=$db->prepare('UPDATE offline_analysis_jobs SET status=?,revision=?,snapshot_json=? WHERE user_id=? AND project_id=? AND job_id=? AND revision=1');
    $update->execute(['RUNNING',2,OfflineJobLifecycle::encodeSnapshot($next),$userId,$projectId,$jobId]);
    if($update->rowCount()!==1)throw new \DomainException('STALE_JOB_REVISION');
    $db->commit();return ['record'=>$next,'input'=>$input];
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{ProjectQueueLimits::release($db,$gate);}
  }
 }

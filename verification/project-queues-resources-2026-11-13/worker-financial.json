@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/bounded_workers_20261113.php",
+      "status": "PASS",
+      "log": "verification/project-queues-resources-2026-11-13/worker-financial-logs/0-bounded_workers_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":7,\"scope\":\"Actual bounded CLI Groq parent\\/child with injected response, exact synthetic settlement\\/idempotency; actual empty SEO child without fetching; no external requests\"}\n",
+      "seconds": 0.599
+    },
+    {
+      "file": "tests/integration/paid_workflow_v516.php",
+      "status": "PASS",
+      "log": "verification/project-queues-resources-2026-11-13/worker-financial-logs/1-paid_workflow_v516.log",
+      "exit_code": 0,
+      "output": "PASS 36 paid workflow assertions\n",
+      "seconds": 4.335
+    }
+  ],
+  "assertions_enabled": true
+}

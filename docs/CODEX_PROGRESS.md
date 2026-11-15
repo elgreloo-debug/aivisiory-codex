@@ -1,18 +1,20 @@
-# Краткий журнал Codex — 13 ноября 2026
+# Краткий журнал Codex — 15 ноября 2026
 
 ## Согласованный порядок дальнейшей работы
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: offline-worker timeout и PHP-память
+## Последний этап P0: очереди и ресурсы worker — 15 ноября
 
-Закрыт отдельный [локальныйэтап](../config/offline_worker_stage_20261113.json) **3/3 (+3)**. OfflineWorkerLimits формируетштатнуюкоманду JobSupervisor PHPchild с256M приpilotYES;явныйtimeout ограничен300s,default60sосталсястроже. ПриNO/безфлага команда/диапазон1–3600s прежние. Invalidflag/limits отклоняютсядоclaim. Trustedcustomcommandвнутренний,самзадаётheap;общийdeadline применяетсякнему.
+Закрыт отдельный [локальный этап](../config/project_queue_resource_stage_20261115.json) **4/4 (+4)**: ограничения offline/SEO, bounded CLI и подготовка контейнерного профиля. При pilot YES — 2 ожидающих и 1 активное задание на проект **в каждой очереди отдельно**, включая разные аккаунты. Защищены repository/bridge/financial entry points; отказ не оставляет orphan job/резерв. SEO retry не переполняет очередь, expired lease сама не освобождает активный слот; другой проект продолжает работу.
 
-ProcessDeadline теперьчитаетstdout/stderr порциями≤65536bytes,неаллоцируяпроизвольныйготовыйпотокпередобрезкой;retainedstdout/stderr по65536bytes. ФактическипровереныPHPchild256M,OOMвыделения300MiB,непрерывныйвывод+таймер/confirmedstop,parentPHPpeak2MiB. ChildигнорирующийSIGTERM завершёнSIGKILL:остановкаподтверждена. Это неRSS/CPU/process-group/containerили provider-cancel гарантия.
+SEO/Groq/monitor используют штатный PHP child 256 MiB и deadline 120/300/300 s. Offline сохраняет ранее принятый default 60 s/max 300 s. Это heap/deadline, не RSS и не отмена на стороне провайдера.
 
-**5PHPпрофилей PASS:**21явнаяpolicy/processпроверка,3escalation,36actualMySQLfinancial,прежниеdeadline/batchworkerпрофили. JobSupervisor normalrun выполняетреальныйofflinejob;OOM/timeout/exit7 освобождаютсинтетическийрезервпослеconfirmedexit;committedsuccess выигрываетdeadlineгонку;ledgerцелостен. Batchsmoke3задания,не повтор50/million/fullregression. Интеграционнаятестоваяоснастка параметризованановымoutput/batch-size,отказываетсяперезаписыватьsealed/existingproofs. OwnfixturecleanupPASS,настоящихденег/providerAPI0. [Receipt](../verification/offline-worker-limits-2026-11-13/receipt.json).
+Подготовлен Compose overlay: memory+swap 512 MiB, CPU 1, PID 32, read-only root/source, tmpfs 16 MiB и ротация логов. **К рабочим контейнерам профиль не применён**, systemd unit не установлен. Изолированный маленький Docker probe подтвердил kernel limits и настоящий cgroup OOM (exit137/OOMKilled), без сети/ключей/БД. Полный PHP-контейнер не пересоздавался из-за нехватки диска.
 
-Flagsглобальноне включены. Не закрытыper-project admission/activecaps offline/SEO,harddeadlineSEO/Groqworkers,OSRSS/CPU/disk,длительнаянагрузка иproductiondeployment. Groqqueue/sourcepreflight прежниеотдельныеэтапы3/3;decline7/8ручнойпунктоткрыт. Полные0/35 и0/349. Следующий P0 — очередиoffline/SEO иресурсныесбои;clientrowpreflight/serveroriginalbytes остаютсявреестре.
+Проверки PASS: 6 PHP-профилей (47 queue, 8 CLI, 42 financial, 35 default-off assertions и 2 прежних контракта), 44 HTTP/Chromium проверки локалей/отмены/повтора, 21 Docker-проверка; Compose/systemd configuration checks. Исторические неудачи и исправления сохранены. [Receipt](../verification/project-queues-resources-2026-11-13/receipt.json), [границы и эксплуатация](WORKER_QUEUE_BUDGETS_RU.md). Внешних запросов/настоящих списаний 0.
+
+Открыты суммарный межочередной лимит, применение профиля, recovery приложения после cgroup OOM, квоты DB/backup/host-диска и длительная нагрузка. Полная приёмка остаётся 0/35 и 0/349. Следующие доступные P0: client row preflight и серверная проверка исходных байтов.
 
 ## Уточнение правил экономии
 
@@ -42,7 +44,7 @@ Flagsглобальноне включены. Не закрытыper-project adm
 В [фиксированном этапе](DECLINE_STAGE_CHECKLIST_RU.md) закрыто7/8;осталась ручная доступность/PDF-UA. Машинные локальные пункты закрыты;дляручного пункта нужен подходящийбраузер/screen-reader ифактическийпротокол,неAPI. Приоритеты иscope не менять молча. Дляследующей локальной работы внешние доступы не нужны. Ручнаядоступность/PDF-UA/actualSafari может требовать подходящегооборудования/прохождения;реальныйисточник остаётся внеэтого локальногоэтапа.
 
 
-Следующие доступные P0: остальные очереди/активные задания, deadline/RAM, client row preflight и серверная проверка исходных байтов; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
+Следующие доступные P0: client row preflight и серверная проверка исходных байтов; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
 
 ## Экономия
 
