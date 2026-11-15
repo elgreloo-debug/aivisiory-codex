@@ -1,0 +1,32 @@
+[
+  {
+    "test": "tests/integration/seo_job_read_access_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":9,\"scope\":\"Real MySQL project\\/tenant revocation,status and aggregate isolation,shared active membership\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/seo_queue_access_v85.php",
+    "exit": 0,
+    "output": "seo_queue_access_v85 static contract OK\n",
+    "error": ""
+  },
+  {
+    "test": "tests/seo_queue_v76.php",
+    "exit": 0,
+    "output": "SEO queue contract OK\n",
+    "error": ""
+  },
+  {
+    "test": "tests/seo_queue_reliability_v77.php",
+    "exit": 0,
+    "output": "seo_queue_reliability_v77 OK (unit/static; no MySQL concurrency test)\n",
+    "error": ""
+  },
+  {
+    "test": "tests/integration/project_queue_limits_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Actual disposable MySQL, independent admission\\/claim races across two users offline+SEO, bypass\\/replay\\/cancel\\/retry\\/expired lease\\/fence and disabled policy; no fetching\\/provider calls\"}\n",
+    "error": ""
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "operations_exit": 0,
+  "output": "OPERATIONS_READY\n",
+  "syntax": [
+    {
+      "file": "public/page_check_job.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Operations/AlertSpool.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Seo/SeoJobQueue.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/DeclinePdfSections.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Services/QueueHealth.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/decline_pdf_labels_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/integration/queue_health_review_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/integration/seo_job_read_access_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/support/render_decline_visual_20261115.php",
+      "exit": 0
+    }
+  ]
+}

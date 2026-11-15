@@ -45,3 +45,11 @@ App-user правильно ограничен своей БД. Новый resto
 Исправлены два пробела. Общий QueueHealth учитывает SEO-очередь и формирует локальный сигнал о зависших/старых заданиях;13 MySQL/alert проверок и47 проверок лимитов очередей PASS. Задания, деньги и результаты не изменяются.
 
 Readiness операций больше не скрывает failed/uncertain/missing/stale backup или ошибку уведомления. Правила:23 PASS, настоящийCLI7 PASS, backup-уведомления10 PASS. Свежий RUNNING допустим, отключённые задачи исключены. Для health сохранён180-секундный предел; для прочих задач interval плюс bounded grace. Это не подтверждение offsite/RPO/RTO/endurance. Административный restore остаётся заблокированным, права не менялись.
+
+## Продолжение: изоляция SEO, финансовые сигналы и PDF
+
+Обнаружен и воспроизведён дефект доступа: SEO status endpoint не проверял проект, библиотечные status/summary не учитывали project membership и отзыв tenant membership. Исправлены endpoint и SQL.9 MySQL+9 настоящих HTTP checks PASS;47 queue-limit regression и3 старых статических профиля PASS. Отзыв project membership даёт403, tenant membership инвалидирует сессию с401; другой project не раскрывает job. History/diff endpoints просмотрены адресно: project/url guards уже присутствуют.
+
+QueueHealth теперь немедленно сигнализирует REVIEW_REQUIRED даже у незавершённого offline job; прежний terminal_unreconciled сохраняет свой смысл. Sanitized alert содержит отдельный review_required.8 новых checks PASS: баланс и operation не изменены. SEO monitoring13/backup alerts10/readiness23+7 PASS. Реальных средств и провайдеров нет.
+
+Ассистент визуально просмотрел6 страниц небольших синтетических PDF EN/RU/UA. Найдены и исправлены ISSUE/SERVICE_OPPORTUNITY и английские подписи наблюдений в контентной ветке. После исправления видимых обрезаний/наложений и проблем с кириллицей на выбранных страницах не обнаружено.32 actual PDF labels+64 compact+47 dense profile PASS. Metadata Tagged=yes не означает PDF/UA certification. Screen-reader/Safari и полное35-service покрытие остаются открыты. Избыточные собственные unsealed pre-fix exports удалены; конкретный исходный RU-дефект и все актуальные образцы сохранены.
