@@ -114,3 +114,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября — client row preflight2/2 (+2)
 
 Обе формы проверяют действующий row limit до create/append;native file-change gate исправлен, oversized native не отправляет inspect.31Node+65realChromium/HTTP+3legacy PASS,локали/largefocus/cleanup. [Receipt](../verification/client-row-preflight-2026-11-15/receipt.json), [границы](CLIENT_ROW_PREFLIGHT_RU.md). Browser raw-byte receipt всё ещё открыта;0/35,0/349 прежние. Автономная очередь подтверждена владельцем.
+
+
+## 15 ноября: исходные байты и первый пилот
+
+Raw browser import локально 2/2: [контракт](RAW_SOURCE_IMPORT_RU.md). 46 MySQL+11 header+64 browser PASS. Только pilot-флаг, глобально выключен. [Первый пилот](FIRST_PILOT_ACCEPTANCE_RU.md) NO_GO: P05 требует идентичности контента/метрики, ручная доступность/PDF открыта. Полные0/35,0/349 не изменены.

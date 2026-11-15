@@ -23,6 +23,8 @@
    if(pending?.id){await refresh();if(!c.items.some(item=>item.id===pending.id)){pending=null;save();}}
    const candidate={version:1,key:random(),hash:info.hash,service,metadata};if(pending&&!same(pending,candidate))throw new UploadError(t.mismatch,'upload-file');
    if(!pending){const open=c.items.find(item=>item.state==='OPEN');if(open){const state=await api('status',{id:open.id},false);if(state.source_sha256!==info.hash||open.service!==service||open.period.start!==metadata.start||open.period.end!==metadata.end||(open.currency||null)!==(metadata.currency||null))throw new UploadError(t.mismatch,'upload-file');candidate.id=open.id;}pending=candidate;save();}
+   if(c.raw_source){if(pending.id){const prior=await api('status',{id:pending.id},false);if(!prior.source_file)throw new UploadError(c.raw_source_error,'upload-file');pending.key=prior.source_file.request_key;}
+    const done=await RawSourceUpload.send('/aivisiory/api/large-datasets',{csrf:c.csrf,project_id:c.project_id,service,metadata,request_key:pending.key,format:R.format(file),lang:c.lang,sha256:info.hash},file);pending.id=done.result.id;save();if(stopped)throw Error('paused');pending=null;save();by('upload-progress').value=100;message(t.done);await refresh();return;}
    const state=pending.id?await api('status',{id:pending.id},false):await api('create',{service,metadata:createMetadata,source_sha256:info.hash,request_key:pending.key});pending.id=state.id;save();if(state.source_sha256!==info.hash)throw new UploadError(t.mismatch,'upload-file');
    if(state.state!=='COMPLETED'){
     let sequence=0,count=0;by('upload-progress').value=0;

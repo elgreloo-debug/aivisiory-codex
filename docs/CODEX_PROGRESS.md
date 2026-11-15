@@ -4,21 +4,15 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: client row preflight — 15 ноября
+## Последний этап P0: исходные байты браузерного импорта — 15 ноября
 
-Владелец подтвердил автономную доступную очередь без повторного «продолжай»; обычные технические решения самостоятельно, реальные production/платежи/публикации не включать автоматически. Активный запуск не является бесконечным background service.
+[Этап](../config/raw_source_stage_20261115.json) 2/2 (+2): сервер принимает неизменённый File, проверяет размер/hash/семантику/дубликаты/суммы до создания импорта; обе формы используют этот транспорт под pilot-флагом. Прямые normalized create/append/finish под этим флагом закрыты. По умолчанию флаг выключен, внешние API и списания не включались.
 
-[Локальный этап](../config/client_row_preflight_stage_20261115.json) **2/2 (+2)**: batch иlarge client row gate. [Receipt](../verification/client-row-preflight-2026-11-15/receipt.json), [детали/остаток](CLIENT_ROW_PREFLIGHT_RU.md). Сервер передаёт10000pilot/50000batch/1000000large; CSV logical records/native actual rows проверяются доcreate/append. Large использует существующий inspect/hash pass. Больше лимита — понятные EN/RU/UA сообщения,large file focus/controls restored.
+PASS: 46 MySQL,11 header,64 Chromium/HTTP/MySQL; адресные прежние профили лимитов/парсеров 28/39/30/45/14. Реальные локальные сохранения и повтор подтверждены, включая ровно16MiB, превышения и cleanup. [Контракт](RAW_SOURCE_IMPORT_RU.md), [receipt](../verification/raw-source-import-2026-11-15/receipt.json). Нужен web reload настройки post_max_size=17M при deployment; node quotas не заменяют cluster/CPU/RSS/HTTP deadline.
 
-Найден и исправлен native change-handler: теперь File.size проверяется доnativeInfo иnative row count доreadonly POST inspect. Новое чтение не оставляет прежнюю error как текущий status. Resume снова проверяет выбранный файл доappend; pause закрывает iterator без создания импорта.
+Выбран кандидат первого бесплатного пилота decline_detection/P05. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md): NO_GO, accepted_services пуст. Проверена применимость шести прежних runtime hashes; независимый контрпример подтверждает, что числовой ряд не доказывает «Declining Content» без идентичности контента/метрики. Следующая реализация: этот смысловой контракт и вся цепочка доказательств. Ручной Safari/screen-reader/PDF-UA остаётся открытым. Полные0/35,0/349; decline7/8 без повышения.
 
-PASS:31Node checks,65реальных Chromium/HTTP checks(двеформы/ENRUUKUA/CSV+native10001noPOST/10000reachescreate/focus/controls),3прежних Nodeпрофиля включая26large+36source. PHPsyntax3/JSsyntax5. Browser POSTcreate mocked503:DB completion не заявляется. Own fixtures/session/HTTP process cleanup PASS. Старые r1/r2 bypass иr3fieldset-wait failures сохранены;последний browser-r4 PASS. Host Chromium уже установлен, образ не собирался.
-
-Server file preflight2/2 сохранён:actualraw16MiB/10000rows в canonical/native CLI доDB-create,39parser+16MySQL+4legacy PASS;[receipt](../verification/server-file-preflight-2026-11-15/receipt.json). Следующий P0:byte-preserving browser raw upload/chunks + счётчик/hash/ACL/quota/cleanup; normalized chunks не доказывают размероригинала.
-
-Storagebaseline3/3:one working copy/Git+oneencrypted verified DB backup keep1,emptytable662→18MiB,78tables175rows preserved,CHECK78/78+42financial PASS. [Receipt](../verification/consolidate-current-2026-11-15/receipt.json). Свободно≈3.4GiB;olddev/v512/binlog archives retired,sealed proofs сохранены.
-
-API/списания/production выключены;longload/host/COMMITackloss/offsite/PITR/targetaccess/HTTPS/secrets/roles открыты. Полные0/35,0/349 без изменений. Новые14 storage rules уже вAGENTS/Git.
+Storage: одна рабочая копия/Git и одна проверенная encrypted DB backup; sealed proofs сохранены. Миллионный импорт, PDF и общая регрессия повторно не запускались.
 
 ## Уточнение правил экономии
 
@@ -48,7 +42,7 @@ API/списания/production выключены;longload/host/COMMITackloss/o
 В [фиксированном этапе](DECLINE_STAGE_CHECKLIST_RU.md) закрыто7/8;осталась ручная доступность/PDF-UA. Машинные локальные пункты закрыты;дляручного пункта нужен подходящийбраузер/screen-reader ифактическийпротокол,неAPI. Приоритеты иscope не менять молча. Дляследующей локальной работы внешние доступы не нужны. Ручнаядоступность/PDF-UA/actualSafari может требовать подходящегооборудования/прохождения;реальныйисточник остаётся внеэтого локальногоэтапа.
 
 
-Следующие доступные P0: client row preflight и серверная проверка исходных байтов; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
+Следующие доступные P0: смысловой контракт decline/P05 и ручная приёмка; полный порядок — в плане приоритетов. Если нужна помощь владельца, назвать задачу, точные данные/права и цель проверки; секреты в чат не просить. Пока зависимая задача заблокирована, продолжать независимую разрешённую работу.
 
 ## Экономия
 

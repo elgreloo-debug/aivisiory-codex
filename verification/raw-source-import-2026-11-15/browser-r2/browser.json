@@ -1,0 +1,301 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "raw enabled batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "client original digest batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "lost-response retry same id batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own batch85f790d17a19339c25b35a786bf642cc",
+      "status": "PASS"
+    },
+    {
+      "name": "raw enabled largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "client original digest largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "lost-response retry same id largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own large83504c52a18f472985c3704a0be517fd",
+      "status": "PASS"
+    },
+    {
+      "name": "raw enabled batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "client original digest batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost-response retry same id batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own batch1a914c68d99cfa10999fbebe191197bb",
+      "status": "PASS"
+    },
+    {
+      "name": "raw enabled largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "client original digest largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "lost-response retry same id largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own large71600f8d34e0a1f0bf24c8572c5fae79",
+      "status": "PASS"
+    },
+    {
+      "name": "raw enabled batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "client original digest batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost-response retry same id batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own batchf7be04fb11266717ae2547a25df09f97",
+      "status": "PASS"
+    },
+    {
+      "name": "raw enabled largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "client original digest largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "lost-response retry same id largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own large236d9c822bee444bdf98490244bbd55b",
+      "status": "PASS"
+    },
+    {
+      "name": "raw enabled batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "client original digest batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "lost-response retry same id batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own batch5dc730409fbf20941085646e0f4cede6",
+      "status": "PASS"
+    },
+    {
+      "name": "raw enabled largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "client original digest largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "lost-response retry same id largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own largeaa9195b715e836e471bee133b59d4d90",
+      "status": "PASS"
+    },
+    {
+      "name": "normalized bypass blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "csrf rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong source hash rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "actual over16MiB rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "direct overrows rejected before import",
+      "status": "PASS"
+    },
+    {
+      "name": "exact16MiB HTTP accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "remove own larged785fe4a11f757260ce0f6b18cb7a398",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser exceptions",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "batchen": {
+      "http": 200,
+      "error": null
+    },
+    "largeen": {
+      "http": 200,
+      "error": null
+    },
+    "batchru": {
+      "http": 200,
+      "error": null
+    },
+    "largeru": {
+      "http": 200,
+      "error": null
+    },
+    "batchuk": {
+      "http": 200,
+      "error": null
+    },
+    "largeuk": {
+      "http": 200,
+      "error": null
+    },
+    "batchua": {
+      "http": 200,
+      "error": null
+    },
+    "largeua": {
+      "http": 200,
+      "error": null
+    },
+    "exact16": {
+      "http": 200,
+      "error": null
+    }
+  },
+  "cleanup_errors": [],
+  "scope": "Actual Chromium forms to real raw-byte HTTP/PDO persistence;byte receipt,replay,bypass,CSRF,raw/row limits;synthetic sources only"
+}

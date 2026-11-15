@@ -22,6 +22,7 @@ final class LargeImportFile {
   try{
    $process=static function(string $text)use($type,$service,$metadata,&$header,&$first):?array{
     if($first){$first=false;$text=preg_replace('/^\xEF\xBB\xBF/','',$text)??$text;}
+    if(trim($text)==='')return null;
     if($type==='csv'){
      if($header===null){$header=$text;return null;}
      $parsed=CsvDataset::parse($service,$header."\n".$text."\n",['period'=>$metadata]);

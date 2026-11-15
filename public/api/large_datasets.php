@@ -7,6 +7,7 @@ require_once __DIR__.'/../../src/ServiceWorkbench/LargeDataset.php';require_once
 use AIVisiory\Security\{Security,SessionGuard};
 use AIVisiory\Infrastructure\Db;
 use AIVisiory\ServiceWorkbench\LargeDataset as D;use AIVisiory\ServiceWorkbench\LargeDatasetText as T;
+if(($_SERVER['CONTENT_TYPE']??'')==='application/vnd.aivisiory.source'){require_once __DIR__.'/../../src/Http/RawSourceImportEndpoint.php';\AIVisiory\Http\RawSourceImportEndpoint::respond('large');}
 Security::headers();header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');
 $lang=T::locale($_GET['lang']??'en');$send=static function(string $error,int $status)use(&$lang):void{http_response_code($status);echo json_encode(['error'=>$error,'message'=>T::message($error,$lang),'language'=>$lang],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);};
 $method=$_SERVER['REQUEST_METHOD']??'';
@@ -23,6 +24,7 @@ try{
  $base=['csrf','project_id','action','id','lang'];$fields=match($action){'create'=>['service','metadata','source_sha256','request_key'],'append'=>['sequence','rows','csv','json_rows','native','native_json'],'finish'=>['rows','chunks','source_sha256'],'rows'=>['after','limit'],'groups'=>['dimension','after','limit'],'erase'=>['confirmation'],'status','summary','factors','list'=>[],default=>throw new InvalidArgumentException('INVALID_ACTION')};
  if(array_diff(array_keys($r),array_merge($base,$fields)))throw new InvalidArgumentException('UNKNOWN_DATASET_FIELD');
  $db=Db::connect();$t=$who['tenant_id'];$u=$who['user_id'];
+ if($method==='POST'&&\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&in_array($action,['create','append','finish'],true)){if(!Security::projectAccess($db,$t,$u,$project))throw new RuntimeException('FORBIDDEN');throw new DomainException('RAW_SOURCE_REQUIRED');}
  $integer=static function(string $field,int $default,int $min,int $max)use($r):int{$v=filter_var($r[$field]??$default,FILTER_VALIDATE_INT,['options'=>['min_range'=>$min,'max_range'=>$max]]);if($v===false)throw new InvalidArgumentException('INVALID_DATASET_INTEGER');return $v;};
  $text=static function(string $field)use($r):string{if(!is_string($r[$field]??null))throw new InvalidArgumentException('INVALID_BODY');return $r[$field];};
  if($method==='GET')$result=match($action){

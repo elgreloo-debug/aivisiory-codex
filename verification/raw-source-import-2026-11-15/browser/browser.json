@@ -1,0 +1,29 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "raw enabled batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "raw HTTP200 batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "complete source batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "independent raw receipt batchen",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "batchen": {
+      "http": 200,
+      "error": null
+    }
+  },
+  "cleanup_errors": [],
+  "scope": "Actual Chromium forms to real raw-byte HTTP/PDO persistence;byte receipt,replay,bypass,CSRF,raw/row limits;synthetic sources only"
+}

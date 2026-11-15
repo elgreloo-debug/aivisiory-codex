@@ -18,11 +18,11 @@ final class LargeDataset {
   if(!preg_match('/^[a-f0-9]{32}$/D',$id))throw new \InvalidArgumentException('INVALID_DATASET_ID');
   $q=$db->prepare('SELECT * FROM large_datasets WHERE id=? AND tenant_id=? AND project_id=? AND user_id=?'.($lock?' FOR UPDATE':''));$q->execute([$id,$t,$p,$u]);$r=$q->fetch(\PDO::FETCH_ASSOC);if(!$r)throw new \RuntimeException('LARGE_DATASET_NOT_FOUND');return $r;
  }
- private static function state(array $r,bool $replayed=false):array{return ['id'=>$r['id'],'service'=>$r['service_id'],'state'=>$r['state'],'rows'=>(int)$r['row_count'],'bytes'=>(int)$r['byte_count'],'next_sequence'=>(int)$r['next_sequence'],'source_sha256'=>$r['source_sha256'],'replayed'=>$replayed,'version'=>self::VERSION,'billing_status'=>'NOT_BILLABLE'];}
+ private static function state(array $r,bool $replayed=false):array{return ['id'=>$r['id'],'service'=>$r['service_id'],'state'=>$r['state'],'rows'=>(int)$r['row_count'],'bytes'=>(int)$r['byte_count'],'next_sequence'=>(int)$r['next_sequence'],'source_sha256'=>$r['source_sha256'],'replayed'=>$replayed,'version'=>self::VERSION,'billing_status'=>'NOT_BILLABLE']+((isset(json_decode($r['metadata_json'],true)['_source_file']))?['source_file'=>json_decode($r['metadata_json'],true)['_source_file']]:[]);}
  private static function add(int $a,int $b):int{if(($b>0&&$a>9007199254740991-$b)||($b<0&&$a< -9007199254740991-$b))throw new \InvalidArgumentException('IMPORT_TOTAL_TOO_LARGE');return $a+$b;}
- public static function create(\PDO $db,int $t,int $u,int $p,string $service,array $metadata,string $sourceHash,string $key):array{
+ public static function create(\PDO $db,int $t,int $u,int $p,string $service,array $metadata,string $sourceHash,string $key,?array $sourceFile=null):array{
   if(!preg_match('/^[a-f0-9]{64}$/D',$sourceHash)||!preg_match('/^[a-f0-9]{32}$/D',$key))throw new \InvalidArgumentException('INVALID_LARGE_METADATA');
-  $m=BatchImport::metadata($service,$metadata);$json=self::json($m);$digest=hash('sha256',$service.$json.$sourceHash,true);
+  require_once __DIR__.'/SourceFileReceipt.php';$m=SourceFileReceipt::attach(BatchImport::metadata($service,$metadata),$sourceFile);$json=self::json($m);$digest=hash('sha256',$service.$json.$sourceHash,true);
   try{self::begin($db,$t,$u,$p);$db->prepare('SELECT id FROM users WHERE id=? FOR UPDATE')->execute([$u]);
    $q=$db->prepare('SELECT * FROM large_datasets WHERE tenant_id=? AND project_id=? AND user_id=? AND request_key=?');$q->execute([$t,$p,$u,$key]);$old=$q->fetch(\PDO::FETCH_ASSOC);
    if($old){if(!hash_equals($old['metadata_sha256'],$digest))throw new \DomainException('LARGE_REPLAY_CONFLICT');$db->commit();return self::state($old,true);}

@@ -1,0 +1,11 @@
+{
+  "version": "raw-source-stage-20261115",
+  "completed": 2,
+  "total": 2,
+  "scope": [
+    "server original bytes validation and persistence",
+    "browser transport and pilot normalized bypass protection"
+  ],
+  "full_service_acceptance": false,
+  "globally_enabled": false
+}

@@ -1,0 +1,51 @@
+{
+  "status": "BLOCKED_FULL_ACCEPTANCE",
+  "candidate_service": "decline_detection",
+  "candidate_factor": "P05",
+  "factor_catalog_definition": {
+    "ID": "P05",
+    "Category": "P Growth Opportunities",
+    "Factor": "Declining Content"
+  },
+  "admissible_pilot_source": "USER_SUPPLIED_DATA or USER_IMPORTED supplied time series, never verified provider data",
+  "local_stage_counter": {
+    "completed": 7,
+    "total": 8,
+    "scope": "Existing bounded decline checklist, not10 full gates"
+  },
+  "calculation_proofs_reused_after_hash_check": {
+    "src/ServiceWorkbench/Store.php": {
+      "sha256": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+      "current_matches": true
+    },
+    "src/Services/LocalDataProcessors.php": {
+      "sha256": "1fad2eb07f0adfb67d8f2f6913894c3782f88730f3a9fc7ea4561234e1de48e2",
+      "current_matches": true
+    },
+    "src/ServiceWorkbench/Executor.php": {
+      "sha256": "3ae6aa8f5377188d29245e53d26ff950ad83d910f3737d57fbe91d93bf024891",
+      "current_matches": true
+    },
+    "src/ServiceWorkbench/View.php": {
+      "sha256": "76ecd2d1c771f4d7dee38ef4c93371af5415b9a10c449c92f3d9eda8e7a5f749",
+      "current_matches": true
+    },
+    "src/ServiceWorkbench/ReportBudget.php": {
+      "sha256": "596bd635c2e842a63a68d26ae7c6192101970c02a0fc7d49aa388247b6a32e31",
+      "current_matches": true
+    },
+    "src/ServiceWorkbench/PdfBudget.php": {
+      "sha256": "b9423d2caaa6a8d55ad3b8610d0028a5c832ef06ad44f84937db6f046af12654",
+      "current_matches": true
+    }
+  },
+  "manual_blockers": [
+    "Actual Safari/macOS session",
+    "Real screen-reader traversal",
+    "Full visual/reading-order/PDF-UA acceptance EN/RU/UA"
+  ],
+  "semantic_blocker": "Generic date/value history lacks mandatory content/page identity and metric binding required to prove Declining Content rather than an arbitrary supplied-number decrease",
+  "full_service_accepted": false,
+  "full_factor_accepted": false,
+  "production_enabled": false
+}
