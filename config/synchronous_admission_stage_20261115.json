@@ -1,0 +1,46 @@
+{
+  "version": "synchronous-admission-20261115-v1",
+  "scope": "Opt-in project-scoped synchronous POST admission at /api/local-reports only;independent of durable queue budget",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "nonblocking_authorized_gate",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "http_session_and_finally_lifecycle",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "localized_busy_and_retry",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "regression_cleanup_and_boundaries",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "max_sync_requests_per_project": 1,
+  "retry_after_seconds": 1,
+  "protected": [
+    "POST local",
+    "POST page_set",
+    "POST service",
+    "POST Groq response import"
+  ],
+  "excluded": [
+    "GET reads/exports/comparison",
+    "Groq prepare/job controls",
+    "monitor controls",
+    "other routes and CLI"
+  ],
+  "globally_enabled": false,
+  "combined_with_queue_budget": false,
+  "evidence": "verification/synchronous-analysis-gate-2026-11-15/receipt.json",
+  "remaining": [
+    "heavy GET exports/comparison admission",
+    "combined sync plus durable queue budget",
+    "host/cluster CPU/RSS/deadline and database-loss execution fencing"
+  ]
+}

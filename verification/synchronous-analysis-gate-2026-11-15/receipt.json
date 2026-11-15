@@ -1,0 +1,79 @@
+{
+  "status": "PASS_BOUNDED_SYNCHRONOUS_HTTP_ADMISSION",
+  "base_commit": "b44ffa27b42065c384ccce9f582f939712a3fb49",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "config": "config/synchronous_admission_stage_20261115.json"
+  },
+  "scope": "/api/local-reports POST local/page_set/service/response import,one synchronous request per authorized project under pilot flag",
+  "separate_from_durable_queue_limit": true,
+  "global_flag_enabled": false,
+  "authoritative_http_profile": "http-r3/browser.json",
+  "current_guard_checks": 33,
+  "unique_php_profiles": 9,
+  "http_checks": {
+    "two_server_same_session": 40,
+    "groq_controls": 42,
+    "legacy_off": 113
+  },
+  "safety": [
+    "authorization before busy",
+    "CSRF before admission",
+    "session close after CSRF under pilot",
+    "nonblocking429 withRetryAfter1",
+    "finally and process-death release",
+    "same-key replay and error cleanup"
+  ],
+  "known_initial_probe_failure": "Browser probe missing local DockerIP proxy bypass;test harness fixed,own cleanup confirmed",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "assessment": {
+    "bounded_functionality": "PASS in tested route/feature scope",
+    "remaining": [
+      "heavy GET exports/comparison and other routes",
+      "combined sync plus queued budget",
+      "host/cluster CPU/RSS/deadline;connection loss is not CPU-stop proof"
+    ],
+    "release": "NO_GO"
+  },
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "pilot": "NO_GO"
+  },
+  "sha256": {
+    "config/synchronous_admission_stage_20261115.json": "1280b5d8e47e466915bfa02c2e8fd47e00433d50bba7381d84e4a4a7b55bb312",
+    "docs/CODEX_PROGRESS.md": "b0e547308afb2ab3af9748e02d4d076dab1eb8a3192ce1cafbbb8e330352f377",
+    "docs/CURRENT_STATUS_RU.md": "5a1a7279ea643cb1002814441db89d6c4c781283e2de4ce42b31d9e0000165b0",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "74ec083f3428374ee4133d6b6253cb78c2eadfae16c9d50598b9c341eb1242a8",
+    "public/api/local_reports.php": "a0fd7577a6a6c433ec2f143d2a42b2eb95c9eedea4336262351ac40df805b198",
+    "public/assets/js/service-workbench.js": "5d59dade4d134826712983d7586bc0af53403661aebcfa2e3e25ee4e7132db90",
+    "src/LocalAnalysis/SynchronousAnalysisGate.php": "dcac5949356d840377ed0b6637b238eddfdfcb7a1c2a7444d1c387cd178727a1",
+    "src/ServiceWorkbench/Text.php": "ce0e57771afbef4807eb2c332b05545c917c6d4d783189bd9e1d0c3442e36f4f",
+    "tests/browser_synchronous_analysis_gate_20261115.py": "aceec3cbb3fb7e7bfabee226378594011e4ed01d8123dfdc45c7f2892297e771",
+    "tests/integration/synchronous_analysis_gate_20261115.php": "8da1303ee0090c04c10c4ae05ff3a2c2ffecdbdb5c1a782c850f1c400d9feba4",
+    "tests/support/SyncAdmissionHttpFixture20261115.php": "78cb8852de7c82712ef8d6d5b71106290a8fcb3ec0998e2f5f3b68323400c539",
+    "verification/synchronous-analysis-gate-2026-11-15/groq-http/result.json": "24f2a439f418107bb01c50c72d81025951ffed6762ac92a158dfe5c987f76afd",
+    "verification/synchronous-analysis-gate-2026-11-15/health.json": "aaa66b7513c0e5b89f800e302e1430264fbe60077aa40c371fc42b70003e47cb",
+    "verification/synchronous-analysis-gate-2026-11-15/http-r2/browser.json": "8ff820a9a73cc0a22aefbea661dfe2e9b0dbdc88257a9f11efd2041f9d58d92b",
+    "verification/synchronous-analysis-gate-2026-11-15/http-r3/browser.json": "c5669b1af158c4e4672cba57d04d434f64159fd07da93843dafb9d7e4ff2e800",
+    "verification/synchronous-analysis-gate-2026-11-15/http/browser.json": "011a6db5afc92b4f87023190240553c2696855cabf0ccee4db0645bed9359c5c",
+    "verification/synchronous-analysis-gate-2026-11-15/legacy-http/browser.json": "9d3023ffc3c4eb5b5608a52474c4f645890a1d2ba6b0634a66b408de9e4bc096",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/0-synchronous_analysis_gate_20261115.log": "1517b99c00200de92f75c0bf73da9d509e505aeaf51f62a4d9fa9bc8e6c25ddc",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/1-content_error_translations_20261115.log": "5a744ee914afaea7cadf7a0df44c877830d9a2dadae87faaa11726309090346f",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/2-groq_job_core_20261111.log": "9ce6c27bdd67b139411ccf527de7455ae63f9c2594e5ee1077a0d13ecca75b26",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/3-groq_pilot_queue_20261113.log": "2c1740f5df877221fad213fecf3fd98577b255bed1cf46071f3a4ac2782c0db1",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/4-project_queue_limits_20261113.log": "980cb915759fbe6a41a87f19095bd86b329eaa9d9c638cb7d6389a5380ffe59a",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/5-metadata_store_acceptance_20261106.log": "80c9461e5fbbd478df85f3b83249e6c3aea7f21255ba9169984a3a8eaebfb68a",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/6-content_store_acceptance_20261106.log": "8291abb283caa0048cbbefc9a13604d7608e41fff42c75f88d36e24ea354a4f4",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/synchronous-analysis-gate-2026-11-15/regression/report.json": "af94d4121311c3976c940c2cdc56566c3817ed4e4b8f505e1e525ad4e179f3c3",
+    "verification/synchronous-analysis-gate-2026-11-15/unit/report-logs/0-synchronous_analysis_gate_20261115.log": "63ce1d77accb736291a6ec2118280fd9bba8ebd99e6e4ab56de702be6ad3cadc",
+    "verification/synchronous-analysis-gate-2026-11-15/unit/report-logs/1-content_error_translations_20261115.log": "5a744ee914afaea7cadf7a0df44c877830d9a2dadae87faaa11726309090346f",
+    "verification/synchronous-analysis-gate-2026-11-15/unit/report-logs/2-shared_queue_budget_20261115.log": "8715339cff46c0b4d07ea37468d588fee5d238cfb7eb52f16d8bedbc1ea1adc4",
+    "verification/synchronous-analysis-gate-2026-11-15/unit/report-logs/3-groq_job_request_20261111.log": "5d1133fdd12fba4333c83aeae08018b0bf5c48c9334e8a1e5c7c3247a71f5b63",
+    "verification/synchronous-analysis-gate-2026-11-15/unit/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/synchronous-analysis-gate-2026-11-15/unit/report.json": "bea7738b2ff0ab3fa72f651112b45ebf29c51d1b32591b9bf057ffd6d3144a3e"
+  }
+}

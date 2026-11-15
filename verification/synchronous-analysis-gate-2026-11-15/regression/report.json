@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/synchronous_analysis_gate_20261115.php",
+      "status": "PASS",
+      "log": "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/0-synchronous_analysis_gate_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":33,\"scope\":\"Disposable MySQL;cross-user immediate busy,ACL-before-busy,reentrant\\/nested safeguards,other-project progress,off policy,process death and localization;separate from queue budget\"}\n",
+      "seconds": 0.217
+    },
+    {
+      "file": "tests/content_error_translations_20261115.php",
+      "status": "PASS",
+      "log": "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/1-content_error_translations_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"New error messages EN\\/RU\\/UK\\/UA nonempty,UA alias\"}\n",
+      "seconds": 0.067
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "PASS",
+      "log": "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/2-groq_job_core_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":175,\"scope\":\"Nine durable jobs,complete-snapshot consent,atomic report+wallet+job completion,scope\\/replay\\/cancel\\/revocation\\/recovery and ledger fault;fake transport only;production disabled\"}\n",
+      "seconds": 0.39
+    },
+    {
+      "file": "tests/integration/groq_pilot_queue_20261113.php",
+      "status": "PASS",
+      "log": "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/3-groq_pilot_queue_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Actual disposable MySQL, opt-in queue2\\/active1, financial refusal rollback\\/replay\\/cancel, other-project progress, review hold and disabled policy; injected transport only\"}\n",
+      "seconds": 5.254
+    },
+    {
+      "file": "tests/integration/project_queue_limits_20261113.php",
+      "status": "PASS",
+      "log": "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/4-project_queue_limits_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Actual disposable MySQL, independent admission\\/claim races across two users offline+SEO, bypass\\/replay\\/cancel\\/retry\\/expired lease\\/fence and disabled policy; no fetching\\/provider calls\"}\n",
+      "seconds": 1.015
+    },
+    {
+      "file": "tests/metadata_store_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/5-metadata_store_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 1008 metadata MySQL/ACL/replay assertions; own fixtures removed\n",
+      "seconds": 2.186
+    },
+    {
+      "file": "tests/content_store_acceptance_20261106.php",
+      "status": "PASS",
+      "log": "verification/synchronous-analysis-gate-2026-11-15/regression/report-logs/6-content_store_acceptance_20261106.log",
+      "exit_code": 0,
+      "output": "PASS 708 content MySQL/oracle/tenant/ACL/replay checks; own fixtures removed\n",
+      "seconds": 0.943
+    }
+  ],
+  "assertions_enabled": true
+}

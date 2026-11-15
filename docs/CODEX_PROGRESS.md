@@ -4,13 +4,9 @@
 
 Владелец поручил автономно выполнять доступные задачи по [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), не останавливаться после каждого пакета. Production, публикации, платежи и реальные API не включать. Полная приёмка 0/35 и 0/349; baseline146 bounded/203unproven не повышен. Старый decline7/8 — отдельный исторический scope.
 
-## Предыдущие проверки
+## Исторические проверки иинфраструктура
 
-SEO/local report61HTTP/74translation/45Chromium,metadata288,comparison72+54/193/1064,offline snapshots24+20+16gateway+13factorchain PASS. [Автономный отчёт и границы](AUTONOMOUS_WORK_2026_11_15_RU.md). Полные0/35,0/349 не повышены.
-
-## Ранее подтверждённая инфраструктура
-
-Raw staging fail-closed иbackupKEEP validation усилены;подробности в [автономном отчёте](AUTONOMOUS_WORK_2026_11_15_RU.md). Одна backup аутентифицирована,retention inventory78tables/unreviewed0 read-only. Новый restore BLOCKED:app-user не имеет прав на отдельную схему;создание временного wildcardALLPRIVILEGES пользователя отклонено auto-review и не исполнялось. Нужна разрешённая maintenance-конфигурация,отказ не обходить. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Ключи,одна копия,sealed proofs ирабочие данные сохранены.
+Предыдущие SEO/metadata/comparison/offline bounded проверки иraw/backup guards — в [автономном отчёте](AUTONOMOUS_WORK_2026_11_15_RU.md). Retention inventory78tables/unreviewed0 read-only. Новыйrestore BLOCKED правамиapp-user;временныйwildcardALLPRIVILEGES отклонён auto-review и неисполнен. Нужна разрешённая maintenance-конфигурация;отказ не обходить. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Ключи,однаbackup,sealedproofs ирабочие данные сохранены.
 
 ## Текущий P05
 
@@ -39,7 +35,7 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 - Полная приёмка **0/35 сервисов и 0/349 факторов**,146 bounded/203 unproven. Scoped PASS не повышает полную приёмку. [Baseline r22](../verification/acceptance-control-2026-11-10-r22/summary.json).
 - Production dispatch/клиентские списания выключены; verified_fixed_prices.json пуст. Baseline пилота выбран; применение всех runtime-настроек не доказано. [Текущий статус](CURRENT_STATUS_RU.md).
 - Groq реально проверен в Actions worker через GitHub Secret:24 запроса,13718 reported tokens, reference estimate3670microUSD — не invoice. Текущие bounded EN positives9/9 составлены из нескольких запусков; полный смысл, RU/UA/negative/boundary, постоянный deployment worker, invoice и длительная эксплуатация остаются открытыми. [Receipt](../verification/groq-worker-live-2026-11-11/receipt.json), [остаток](GROQ_CLOSURE_RU.md).
-- Новый [аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV;11исправлены,12адресныхпрофилейPASS,9MySQLпрофилейPASS.1195PHP/29JSsyntax,4SEOCLIguardPASS.119receiptmaps/9965hashrefs:verificationcorruption0,source drift отдельно. Удалены40файлов/2.15MiB,Gitgcprune=never,fsckPASS. DB/operationsREADY,queueclear,1backupvalid;free≈2.6GiB. Это не576PASS/неполнаяприёмка.4историческихмассовыхDBпрофиля не повторялись.
+- [Аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV;11исправлены адресно,9MySQLпрофилейPASS.1195PHP/29JSsyntax,119receiptmaps/9965hashrefs:artifact corruption0,source drift отдельно.40файлов/2.15MiB удалены,Gitgc/ fsckPASS. Не новый576PASS и не полнаяприёмка;массовыеDBпрофили не повторялись.
 - Последние закрытые дефекты:metadata canonical raw/encoded URL syntax иguards content UTF8/NUL/sentenceText≤2MiB. Проверенные valid алгоритмы сохранены. [Metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md), [content receipt](../verification/content-input-guards-2026-11-12/receipt.json).
 - Сохранённые HTML/PDF дополнительно проверены без rerender:216 сверок/21 пара,60artifact hashes, negative numeric/zero-baseline cases. [Receipt](../verification/saved-text-oracles-2026-11-12/receipt.json).
 
@@ -53,8 +49,12 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 ## Выбор кандидатов иmutex — текущий этап
 
-4/4:500blocked+1eligible проект,63checks;8DB contenders сискусственной20msсекцией безпересечений/ошибок. NOT EXISTS приcap1 уменьшил logical reads≈16% в10выборках. Полный counterSQL byte-identical;7parity/guards и7PHP regression PASS. [Receipt](../verification/queue-selection-contention-2026-11-15/receipt.json). Не production throughput/fairness/SLA. Owncleanup/DB/operationsREADY,pilot/production/billingoff. СледующийP0:допуск одновременных synchronous HTTP-анализов,затемhost/cluster budgets.
+4/4:500blocked+1eligible проект,63checks;8DB contenders сискусственной20msсекцией безпересечений/ошибок. NOT EXISTS приcap1 уменьшил logical reads≈16% в10выборках. Полный counterSQL byte-identical;7parity/guards и7PHP regression PASS. [Receipt](../verification/queue-selection-contention-2026-11-15/receipt.json). Не production throughput/fairness/SLA. Owncleanup/DB/operationsREADY,pilot/production/billingoff. Sync HTTP admission добавлен следующим этапом;host/cluster budgets остаются.
+
+## Синхронный HTTP admission — текущий этап
+
+4/4:pilotYES отдельный sync1/project для POST local/page_set/service/Groqimport. ACL-before-busy,429/RetryAfter1,PHPsession close послеCSRF,finally release/kill;GET/control не занимаютслот.33guards,9уникальныхPHP-профилей и40+42+113HTTP/Chromium PASS,owncleanup. [Receipt](../verification/synchronous-analysis-gate-2026-11-15/receipt.json). Не общийsync+queue/hostCPU/RSS/deadline;флагглобальноoff. СледующийP0:тяжёлыеGET export/compare иобъединённый ресурсный бюджет.
 
 ## Следующий шаг и блокеры
 
-Дальнейшая очередь — в плане P0–P4 и автономном отчёте. Ручная приёмка требует подходящего Safari/screen-reader и протокола; новый restore — согласованной maintenance-конфигурации. Независимая локальная разработка остальных услуг доступна. Не считать весь список выполненным и не обещать фоновую работу после ответа.
+Очередь — план P0–P4 и автономный отчёт. Ручная приёмка требует подходящего Safari/screen-reader и протокола; новый restore — согласованной maintenance-конфигурации. Не считать весь список выполненным и не обещать фоновую работу после ответа.
