@@ -8,9 +8,9 @@
 
 SEO/local report: UAalias,401/403/422/503,GET-only,membership guards;61HTTP/74словаря/45Chromium PASS. Контраст/focus исправлены;подробности в автономном отчёте.
 
-Metadata bounded load:4worker/48reports/48replay/HTML>400000bytes,288checks,1.551sec,PHPpeak12MiB/worker,owncleanupPASS. Независимые literals:полный/пустой/конфликтующий head. Неendurance/SLA/RSS. План metadata актуализирован.
+Metadata bounded load:288checks/4workers,1.551sec,12MiB/worker;owncleanupPASS. Неendurance/SLA/RSS;подробности в metadata плане.
 
-Сравнение HTML/PDF: статусы/изменения/ограничения переведены без изменения stored codes;72новых+54/193/1064regressionPASS.
+Сравнение HTML/PDF локализовано без изменения stored codes;72+54/193/1064PASS.
 
 Offline snapshot content gaps/cannibalization/duplicate text: Unicode lowercase,URLpath/querycase сохранены,host/defaultport/fragment identity исправлена. Пустой/короткий target неreview candidate приNOT_MEASURED.24+20 independent/16gateway/3legacy profilesPASS. Версии нормализации/методики явные и передаются в evidence B20/B26/B27;13 factor-chain checks PASS;никакихSERP/plagiarism/quality claims. Это не полная цепочка всехсервисов/факторов.
 
@@ -28,6 +28,8 @@ Own fixtures/processes очищены; пустая service_runs уплотне�
 
 ## Текущий P05
 
+Автозапуск: timezone-calendar guard исправлен — пропущенные локальные даты отклоняются; DST23/25h и leap day допустимы. Историческое сравнение валидирует весь период без rewrite.92новых+16MySQL,18PHP-профилей/113Chromium PASS,cleanupPASS. [Receipt](../verification/decline-content-calendar-2026-11-15/receipt.json). Полные0/35,0/349;NO_GO.
+
 URL guard исправлен: malformed escapes/raw URI characters отклоняются; exact URL сохраняется,2048/2049byte/type guards.7профилей PASS (116новых,30/40/1376/52/52/28регрессия). Матрица пилота актуализирована вместо устаревшего «контекст отсутствует»;NO_GO. [Receipt](../verification/decline-content-url-2026-11-15/receipt.json).
 
 decline-content-daily-20261115: одна страница/метрика/count/IANA/day/complete/user-declared,2..365 целых ежедневных точек. Отдельные поля формы+advanced JSON sync, evidence→recommendation→HTML/PDF→MySQL/replay. Разные page/metric/timezone несопоставимы; противоречивые quality declarations отклоняются, sampled подавляет советы.40 literal cases×4locales, независимая Fraction-сверка. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md).
@@ -40,7 +42,7 @@ decline-content-daily-20261115: одна страница/метрика/count/I
 
 PASS: 46 MySQL,11 header,64 Chromium/HTTP/MySQL; адресные прежние профили лимитов/парсеров 28/39/30/45/14. Реальные локальные сохранения и повтор подтверждены, включая ровно16MiB, превышения и cleanup. [Контракт](RAW_SOURCE_IMPORT_RU.md), [receipt](../verification/raw-source-import-2026-11-15/receipt.json). Нужен web reload настройки post_max_size=17M при deployment; node quotas не заменяют cluster/CPU/RSS/HTTP deadline.
 
-Выбран кандидат первого бесплатного пилота decline_detection/P05. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md): NO_GO, accepted_services пуст. Проверена применимость шести прежних runtime hashes; независимый контрпример подтверждает, что числовой ряд не доказывает «Declining Content» без идентичности контента/метрики. Следующая реализация: этот смысловой контракт и вся цепочка доказательств. Ручной Safari/screen-reader/PDF-UA остаётся открытым. Полные0/35,0/349; decline7/8 без повышения.
+Выбран кандидат первого бесплатного пилота decline_detection/P05. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md): NO_GO, accepted_services пуст. Первоначальный контрпример generic ряда устранён новой content-веткой; старые runtime hashes не доказывают последующие изменения. Ручной Safari/screen-reader/PDF-UA остаётся открытым. Полные0/35,0/349; decline7/8 без повышения.
 
 Storage: одна рабочая копия/Git и одна проверенная encrypted DB backup; sealed proofs сохранены. Миллионный импорт, PDF и общая регрессия повторно не запускались.
 

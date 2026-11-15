@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/content_error_translations_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/translations/report-logs/0-content_error_translations_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"New error messages EN\\/RU\\/UK\\/UA nonempty,UA alias\"}\n",
+      "seconds": 0.188
+    }
+  ],
+  "assertions_enabled": true
+}

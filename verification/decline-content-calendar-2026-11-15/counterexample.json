@@ -1,0 +1,12 @@
+{
+  "base_commit": "699d408",
+  "timezone": "Pacific/Apia",
+  "input_dates": [
+    "2011-12-29",
+    "2011-12-30"
+  ],
+  "before_fix_accepted": true,
+  "observed_php_normalized_day": "2011-12-31",
+  "after_fix": "INVALID_HISTORY",
+  "ordinary_DST_days_remain_valid": true
+}

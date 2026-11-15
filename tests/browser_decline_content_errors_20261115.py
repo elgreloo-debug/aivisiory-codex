@@ -116,6 +116,15 @@ try:
             page.wait_for_function('document.activeElement.id==="service-content-timezone"')
             check('visible error focus '+lang,page.locator('#service-content-timezone').get_attribute('aria-invalid')=='true')
             check('announced error '+lang,page.locator('#service-message').get_attribute('role')=='alert')
+            page.fill('#service-content-timezone','Pacific/Apia')
+            page.fill('#service-field-history',json.dumps([{'date':'2011-12-29','value':100},{'date':'2011-12-30','value':50}]))
+            with page.expect_response(lambda r:'/api/local-reports' in r.url and r.request.method=='POST') as skipped_day:
+                page.click('#service-run')
+            check('nonexistent local date rejected '+lang,skipped_day.value.status==422 and skipped_day.value.json()['error']=='INVALID_HISTORY')
+            page.wait_for_function('document.activeElement.id==="service-field-history"')
+            check('calendar error localized '+lang,page.locator('#service-message').inner_text()==error_labels['invalid_history'])
+            check('calendar history focus '+lang,page.locator('#service-field-history').get_attribute('aria-invalid')=='true')
+            page.fill('#service-field-history',json.dumps(history))
             page.fill('#service-content-timezone','UTC')
             with page.expect_response(lambda r:'/api/local-reports' in r.url and r.request.method=='POST') as reply:
                 page.click('#service-run')
