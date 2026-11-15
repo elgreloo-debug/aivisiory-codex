@@ -1,0 +1,41 @@
+{
+  "version": "offline-supervisor-parent-db-loss-20261115-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "bounded_health_probe_and_stop_reason",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "own_parent_connection_loss_and_review_hold",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "synthetic_financial_reserve_and_explicit_reconciliation",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "targeted_regression_health_and_documentation",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "scope": [
+    "JobSupervisor::run",
+    "JobSupervisor::runWithTrustedCommand",
+    "OfflineJobBatchWorker paths using JobSupervisor"
+  ],
+  "guard_enabled_in_supervisor": true,
+  "probe_interval_after_completion_seconds": 1,
+  "probe_deadline_seconds": 2,
+  "parent_connection_loss_only": true,
+  "pilot_globally_enabled": false,
+  "production_enabled": false,
+  "evidence": "verification/offline-db-loss-2026-11-15/receipt.json",
+  "remaining": [
+    "child own connection loss while parent remains healthy",
+    "Groq/SEO and synchronous HTTP guards",
+    "process-tree/host/cluster CPU/RSS/disk/deadline fencing",
+    "node/network/container outage and manual operational acceptance"
+  ]
+}

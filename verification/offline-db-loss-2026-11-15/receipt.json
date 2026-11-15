@@ -1,0 +1,100 @@
+{
+  "status": "PASS_BOUNDED_OFFLINE_SUPERVISOR_PARENT_CONNECTION_LOSS",
+  "base_commit": "d28a2a9a5cb96578b64cfd906ce0466a47951b4a",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "JobSupervisor run/runWithTrustedCommand and batch paths using it;observes only parent MySQL connection. No auto retry/reconnect settlement after guard failure.",
+  "final_profiles": {
+    "report": "final/report.json",
+    "php_profiles": 6,
+    "health_checks": 11,
+    "own_mysql_loss_checks": 6,
+    "queue_fault_checks": 111,
+    "heap_limit_checks": 21,
+    "paid_workflow": "paid-final-run.json",
+    "paid_assertions": 47,
+    "synthetic_batch": 2
+  },
+  "probe": {
+    "separate_cli_process": true,
+    "deadline_seconds": 2,
+    "interval_after_probe_seconds": 1,
+    "monotonic_clock_refreshed_after_probe": true,
+    "credentials_printed": false
+  },
+  "known_initial_test_failures": [
+    "mysql:helper dl collided with PHP built-in;renamed all calls in r3",
+    "paid-r2:WalletIntegrityAudit has no reserved_cents field;replaced invalid access with direct exact wallet reserved125 assertion;paid-final clean"
+  ],
+  "safety": {
+    "killed_only_own_disposable_connection": true,
+    "shared_container_or_server_stopped": false,
+    "no_auto_financial_release_on_db_loss": true,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "default_pilot_dispatch_billing_flags": false
+  },
+  "remaining": [
+    "Child PDO loss while parent remains healthy",
+    "Groq/SEO/synchronous HTTP guards",
+    "Process-tree and host/container CPU/RSS/disk/deadline",
+    "Real node/network/container outages and manual acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/offline_db_loss_stage_20261115.json": "b61e8803b540c70843d4dd9cef17af10b2a1abdff585b48c188e7a35ff2889ca",
+    "docs/CODEX_PROGRESS.md": "ff83dc474e4effe806b72fec6755d5258fe234c381a5e5a1aee2536428a0769b",
+    "docs/CURRENT_STATUS_RU.md": "9e17dbeb1a39bafe29b1e6f2333cdded1bddd61d36ab7b5dc5b44561cb210275",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "fe43098f6fb2ceb9a55d124f7849cefa59ea6463a26600c12ba601483ce77903",
+    "scripts/probe_mysql_connection.php": "d076d80462dc72f6bc2955b9577bf1a7c62ff1567dc3cd4a8256ed240011f3bb",
+    "src/Services/JobSupervisor.php": "7ca7f8447ecf4670afd9871a4b4b9e97a756eb3088394a0bc418528992c30989",
+    "src/Services/ProcessDeadline.php": "c41058717928a328cffcf6b6680b024403ba6c9bf329727a8d22589ebfcd7e97",
+    "tests/integration/offline_db_loss_20261115.php": "0f0b1cb3f0f38127a4db3dab5e7404cd7b6b5ae9722ae6751ba17cd66288a1f2",
+    "tests/integration/paid_workflow_v516.php": "c13c1cfb231cdecfcff8af1bc70291f1afd33278a876a910787919f878b710a5",
+    "tests/process_deadline_health_20261115.php": "77006f16189713e658875693b7568b18761e0f4c847cc1e469ed3ca815174123",
+    "verification/offline-db-loss-2026-11-15/final/report-logs/0-process_deadline_health_20261115.log": "a77c810d79183f7f064da026f16f59607441543ac3972aa6743459c620561a21",
+    "verification/offline-db-loss-2026-11-15/final/report-logs/1-process_deadline_v516.log": "b3fccfdb3f6487030da7438c2393d92db782b52931d73db1abc8b7d0a8095ecf",
+    "verification/offline-db-loss-2026-11-15/final/report-logs/2-offline_worker_limits_20261113.log": "df80edc673b9205fbbf320c2211fd0932ca56c41832966c1bd52e78461983594",
+    "verification/offline-db-loss-2026-11-15/final/report-logs/3-offline_db_loss_20261115.log": "ef34953e31a269b6a6b6d82b2b6a5c8e7e7af31678326f38dd7cb4b56f271623",
+    "verification/offline-db-loss-2026-11-15/final/report-logs/4-test_offline_batch_worker_v351.log": "57e6cec302386a6b08bb89d48aa209613e5997ada9fb40aff418662916556450",
+    "verification/offline-db-loss-2026-11-15/final/report-logs/5-queue_faults_20261109.log": "ccebec2e8b4f1f2abe31b695a9e7a88d249c4fc9bce99011bf68aa7447ab1625",
+    "verification/offline-db-loss-2026-11-15/final/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-db-loss-2026-11-15/final/report.json": "659d4256743889eaab33714ec660962b21ce6277e5d0bc477bab34857f0cdd47",
+    "verification/offline-db-loss-2026-11-15/health.json": "b6dfdbe8d0073ca947a563142d46904df0629ad5347a41980caa06fee92918af",
+    "verification/offline-db-loss-2026-11-15/mysql-r2/report-logs/0-offline_db_loss_20261115.log": "c23bafee6e30543be0631ba648bdb448bc34a64586fda84d57bbefa85e2cfe70",
+    "verification/offline-db-loss-2026-11-15/mysql-r2/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-db-loss-2026-11-15/mysql-r2/report.json": "e41df9a7b59ae31594c01afa4000cf5df91482fca78608d0d2b6133f0895de52",
+    "verification/offline-db-loss-2026-11-15/mysql-r3/report-logs/0-offline_db_loss_20261115.log": "ef34953e31a269b6a6b6d82b2b6a5c8e7e7af31678326f38dd7cb4b56f271623",
+    "verification/offline-db-loss-2026-11-15/mysql-r3/report-logs/1-test_offline_batch_worker_v351.log": "57e6cec302386a6b08bb89d48aa209613e5997ada9fb40aff418662916556450",
+    "verification/offline-db-loss-2026-11-15/mysql-r3/report-logs/2-queue_faults_20261109.log": "ccebec2e8b4f1f2abe31b695a9e7a88d249c4fc9bce99011bf68aa7447ab1625",
+    "verification/offline-db-loss-2026-11-15/mysql-r3/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-db-loss-2026-11-15/mysql-r3/report.json": "7a134cd26a8fbafc60955b2cdcac3988c49f4b16a407163bf922ef908df6e599",
+    "verification/offline-db-loss-2026-11-15/mysql/report-logs/0-offline_db_loss_20261115.log": "9f7ca129afe8ac36328e5fd9db0490bc00e23ad4ac0047f71fccca7f82bc44df",
+    "verification/offline-db-loss-2026-11-15/mysql/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-db-loss-2026-11-15/mysql/report.json": "c3f359c1b6fcc6b06171e0b6a10b2b8ddd6125f816448e5a8a7f163490283708",
+    "verification/offline-db-loss-2026-11-15/paid-final-run.json": "21f730354dfb80eaffbbe33026d6fc049323f512f4fe8ce26ebb260d9e3f0a1b",
+    "verification/offline-db-loss-2026-11-15/paid-final/paid-workflow.json": "e3293463f7c15deaf1002a4b4805b70c1663aef7fc74b5f6266bdcfc89f93c87",
+    "verification/offline-db-loss-2026-11-15/paid-final/queue-load.json": "5a081ef935ca0137d0dfacd7f88278fa3042e5138e47f76391da429408eefa6d",
+    "verification/offline-db-loss-2026-11-15/paid-r2-run.json": "b8f7e88157a7902d3829c8bb10e9f28313f315ccfd63a5224c18e4ea0047b354",
+    "verification/offline-db-loss-2026-11-15/paid-r2/paid-workflow.json": "05c28534648e4903dc9b7e81068d76f92ad07ead61090a1a31e1b6853d88e6a9",
+    "verification/offline-db-loss-2026-11-15/paid-r2/queue-load.json": "374ca1f85a40be2beb9b08bbe78b23cb70412a368c033c2a7a71c607d46d428e",
+    "verification/offline-db-loss-2026-11-15/paid-r3-run.json": "ebcdc8f846051c61f082a2dfb16bf1cc1a3da099c4665b3059756e8d0f4a5273",
+    "verification/offline-db-loss-2026-11-15/paid-r3/paid-workflow.json": "c920f491916d1489f0afcb02821be07c287f621cd920f9f6892a93a69f408644",
+    "verification/offline-db-loss-2026-11-15/paid-r3/queue-load.json": "48516a25ccc7452b85e5c187a6938af6e89a8bded864782dff139bf4e5db4d2d",
+    "verification/offline-db-loss-2026-11-15/paid-run.json": "5b323d7f84b6211fa2276880edb3fd47ad2475592c91f2f5dd4af45045044637",
+    "verification/offline-db-loss-2026-11-15/paid/paid-workflow.json": "9df45d94e56a196e04d39a23649146239ac4458365a31e7ce535b97f5ec9e575",
+    "verification/offline-db-loss-2026-11-15/paid/queue-load.json": "359e22594dd372e59cc8df542cd117f22c189c85a42dafb5580cb7bced2af879",
+    "verification/offline-db-loss-2026-11-15/unit/report-logs/0-process_deadline_health_20261115.log": "041cf0d6185fbe22a6bdec4f3a6bd2518e7f19450d2b4ab3f03c7a56c1e08368",
+    "verification/offline-db-loss-2026-11-15/unit/report-logs/1-process_deadline_v516.log": "b3fccfdb3f6487030da7438c2393d92db782b52931d73db1abc8b7d0a8095ecf",
+    "verification/offline-db-loss-2026-11-15/unit/report-logs/2-offline_worker_limits_20261113.log": "df80edc673b9205fbbf320c2211fd0932ca56c41832966c1bd52e78461983594",
+    "verification/offline-db-loss-2026-11-15/unit/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-db-loss-2026-11-15/unit/report.json": "79704d56fdf5eba9b41825df9547607caa6e6b7ae6e3393cebbfb36d1c3181ce"
+  }
+}

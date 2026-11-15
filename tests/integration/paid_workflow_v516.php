@@ -110,6 +110,20 @@ try{
  $super=\AIVisiory\Services\JobSupervisor::run($db,$user,$project,$largeJob['job_id'],15);
  expect516('200 KiB supplied HTML persists and executes through large store',fn()=>$super['status']==='SUCCEEDED');
  $oversize=['blob'=>str_repeat('x',\AIVisiory\Services\OfflineJobQueue::MAX_INPUT_BYTES+1)];reject516('above 2 MiB remains bounded',fn()=>\AIVisiory\Services\OfflineJobQueue::encodeInput($oversize));
+ if(getenv('AIVISIORY_PAID_WORKFLOW_DB_LOSS')==='YES'){
+  [$rid,$lostJob]=$prepare();$lostReservation=$reserve($lostJob['job_id']);$beforeLoss=WalletIntegrityAudit::inspect($db,$wallet);$reservedQuery=$db->prepare('SELECT reserved_cents FROM wallet_accounts WHERE id=?');$reservedQuery->execute([$wallet]);$beforeReserved=(int)$reservedQuery->fetchColumn();
+  $lostParent=\AIVisiory\Infrastructure\Db::connect();$lostConnection=(int)$lostParent->query('SELECT CONNECTION_ID()')->fetchColumn();
+  $killCode='require "src/Db.php";$db=AIVisiory\\Infrastructure\\Db::connect();$db->exec("KILL CONNECTION '.$lostConnection.'");while(true)usleep(10000);';
+  $lostResult=\AIVisiory\Services\JobSupervisor::runWithTrustedCommand($lostParent,$user,$project,$lostJob['job_id'],15,[PHP_BINARY,'-r',$killCode]);
+  expect516('DB loss confirms child stop but requires review',fn()=>$lostResult['stop_confirmed']&&$lostResult['status']==='RUNNING'&&$lostResult['reason']==='DEPENDENCY_UNAVAILABLE');
+  $afterLoss=WalletIntegrityAudit::inspect($db,$wallet);$reservedQuery->execute([$wallet]);$afterReserved=(int)$reservedQuery->fetchColumn();
+  expect516('DB loss neither charges nor releases held fixture reserve',fn()=>$afterLoss['available_cents']===$beforeLoss['available_cents']&&$afterReserved===$beforeReserved&&$afterReserved===125&&$afterLoss['ok']);
+  $q=$db->prepare('SELECT state FROM billable_operations WHERE id=?');$q->execute([$lostReservation['operation_id']]);
+  expect516('DB loss leaves operation running for reconciliation',fn()=>$q->fetchColumn()==='RUNNING');
+  expect516('uncertain durable job remains review-only',fn()=>OfflineJobRecovery::reconcile($db,$user,$project,$lostJob['job_id'])['decision']==='MANUAL_REVIEW');
+  MySqlOfflineJobRepository::advance($db,$user,$project,$lostJob['job_id'],2,'FAILED','TEST_CONFIRMED_CHILD_STOP');
+  expect516('explicit confirmed-stop reconciliation releases fixture reserve',fn()=>OfflineJobRecovery::reconcile($db,$user,$project,$lostJob['job_id'])['state']==='CANCELLED');
+ }
  $audit=WalletIntegrityAudit::inspect($db,$wallet);expect516('ledger integrity after charge refund cancel timeout',fn()=>$audit['ok']);
  expect516('final DEMO balance unchanged',fn()=>$audit['available_cents']===5000);
  require_once __DIR__.'/../../src/Services/OfflineJobBatchWorker.php';require_once __DIR__.'/../../src/Services/QueueHealth.php';

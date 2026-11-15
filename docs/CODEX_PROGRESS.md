@@ -37,17 +37,17 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 057:3 covering indexes,51migrations/INTEGRITY_VERIFIED;150k syntheticTEMP/64checks. Handler reads500k→30–40.500blocked+1eligible,63checks;8mutex contenders безoverlap. NOT EXISTS≈16%меньшеlogicalreads;counterSQLbyte-identical. [Index](../verification/shared-queue-index-2026-11-15/receipt.json),[selection](../verification/queue-selection-contention-2026-11-15/receipt.json). Однаbackup обновлена/verified;не новыйrestore,неproductionSLA.
 
-## Синхронный HTTP admission — текущий этап
+## HTTP admission и тяжёлые GET — завершённые локальные этапы
 
-4/4:pilotYES отдельный sync1/project для POST local/page_set/service/Groqimport. ACL-before-busy,429/RetryAfter1,PHPsession close послеCSRF,finally release/kill;На этом историческом этапе GET/control не занимали слот; тяжёлые GET охвачены ниже.33guards,9уникальныхPHP-профилей и40+42+113HTTP/Chromium PASS,owncleanup. [Receipt](../verification/synchronous-analysis-gate-2026-11-15/receipt.json). Не общийsync+queue/hostCPU/RSS/deadline;флагглобальноoff. ТяжёлыеGET добавлены следующим этапом; объединённый ресурсный бюджет остаётся.
-
-## Тяжёлые GET — текущий этап
-
-4/4 локально: PDF/CSV service,JSON/PDF compare иpage_set PDF делят sync1/project с POST приpilotYES. Обычные reads/control исключены по precedence. Busy navigation получает локализованный HTML429 безattachment; API сохраняет JSON/RetryAfter1. Найдена иисправлена отсутствующая зависимость PageSetText вPageSetPdf.47guards+5другихPHP-профилей и65HTTP/Chromium checks PASS;валидныеexports/compare,422/finally иowncleanup. ПервыйHTTPвыявилPDFдефект;не скрыт иисправлен. [Receipt](../verification/heavy-get-admission-2026-11-15/receipt.json). DB/operationsREADY,queues empty;production/billing/pilotoff. Общий sync+queue бюджет добавлен следующим этапом; CPU/RSS/deadline и другие endpoints остаются. Полные0/35,0/349;NO_GO.
+POST local/page_set/service/import иGET service PDF/CSV/compare/page_setPDF используют sync-slot; обычные reads/control исключены. ACL-before-busy,session close послеCSRF,429/RetryAfter1,локализованный HTML navigation/JSON API,finally/kill release. Исправлена зависимость PageSetText вPDF. [POST](../verification/synchronous-analysis-gate-2026-11-15/receipt.json),[GET](../verification/heavy-get-admission-2026-11-15/receipt.json). Независимость sync/queue этих исторических этапов заменена ниже общим бюджетом.
 
 ## Общий HTTP+worker бюджет — текущая точка
 
 4/4 локально, +4: при pilotYES один общий active/project для защищённых HTTP и offline/SEO/Groq; queued2 сохранён. HTTP проверяет очереди под коротким общим mutex, worker учитывает sync lock, SQL selection пропускает занятый проект.6 process races, held-slot/refusal/retry/финансы/другой проект;100 shared checks, всего9PHP-профилей PASS. HTTP72+Groq42+offline44=158 PASS, owncleanup, DB/operationsREADY, очереди пусты. Старый разрушительный SEO test защищённо SKIP/exit2 (runnerFAIL): пустая БД недоступна, защиту не обходили; реальные текущие SEO paths проверены безопасными профилями. [Receipt](../verification/combined-work-budget-2026-11-15/receipt.json),[rollout](WORKER_QUEUE_BUDGETS_RU.md). Pilot/production/billingoff; полные0/35,0/349 иNO_GO. Далее: deadline и fencing при DB-loss, CPU/RSS/disk и другие endpoints.
+
+## Offline supervisor и DB-loss — текущая точка
+
+4/4 локально,+4: ProcessDeadline поддерживает trusted bounded health probe; JobSupervisor наблюдает родительский connection ID отдельным CLI probe с2s deadline/1s паузой. При отказе останавливает child, сохраняет RUNNING/MANUAL_REVIEW и резерв; без автоповтора/settlement. Проверены только собственные disposable connections.6PHP-профилей PASS(11health/6DBloss/111fault/21heap плюс2контракта), DEMO paid47 assertions/pilotYES/batch2 PASS; финальные логи безwarnings. Ранние ошибки оснастки исправлены/сохранены. [Receipt](../verification/offline-db-loss-2026-11-15/receipt.json),[scope/rollout](WORKER_QUEUE_BUDGETS_RU.md). DB/operationsREADY,очереди пусты;production/billingoff. Далее:child PDO при живом parent,Groq/SEO/HTTP guards иhost/containerCPU/RSS/disk/deadline; не считать их закрытыми. Полные0/35,0/349;NO_GO.
 
 ## Следующий шаг и блокеры
 

@@ -1,6 +1,6 @@
 # Текущее состояние — 15 ноября 2026
 
-Текущий локальный этап общего HTTP+worker бюджета **4/4**: при pilotYES один active/project для защищённых синхронных запросов иoffline/SEO/Groq.9 PHP-профилей и158 HTTP/Chromium проверок PASS. [Доказательства](../verification/combined-work-budget-2026-11-15/receipt.json). Host/cluster пределы, DB-loss fencing и полная приёмка остаются открытыми; флаг глобально выключен.
+Текущий локальный этап offline supervisor DB-loss **4/4**: bounded probe родительского соединения, подтверждение остановки child и manual-review hold без автоматического settlement.6 PHP-профилей и47 DEMO финансовых assertions PASS. [Доказательства](../verification/offline-db-loss-2026-11-15/receipt.json). Child PDO при живом parent, Groq/SEO/HTTP, host/container пределы и полная приёмка остаются; production выключен.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 
