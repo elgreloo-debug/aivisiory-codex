@@ -1,0 +1,1 @@
+{"status":"PASS","checks":39,"scope":"Measured raw source16MiB boundary, growing source, canonical CSV\/NDJSON\/JSONL\/JSON rows10000\/10001, GSC+GA4 native rows, NO compatibility and locales"}

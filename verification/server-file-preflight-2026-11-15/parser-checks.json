@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "syntax_files": 6,
+  "results": [
+    {
+      "file": "tests/server_file_preflight_20261115.php",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":37,\"scope\":\"Measured raw source16MiB boundary, growing source, canonical CSV\\/NDJSON\\/JSONL\\/JSON rows10000\\/10001, GSC+GA4 native rows, NO compatibility and locales\"}"
+    },
+    {
+      "file": "tests/large_import_file_20261105.php",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14}"
+    },
+    {
+      "file": "tests/large_json_array_20261109.php",
+      "exit_code": 0,
+      "output": "PASS 45 streaming JSON-array transport assertions"
+    },
+    {
+      "file": "tests/native_large_file_20261110.php",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":30,\"scope\":\"Native bounded file parser;late metadata,hash,chunking,limits,duplicates andPHP number fidelity\"}"
+    },
+    {
+      "file": "tests/pilot_row_limits_20261112.php",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":27,\"scope\":\"Opt-in row ceiling, strict flag, GSC\\/GA4 native boundaries, localized errors\"}"
+    }
+  ]
+}

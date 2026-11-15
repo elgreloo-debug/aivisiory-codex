@@ -104,3 +104,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября — consolidation current baseline3/3 (+3)
 
 По требованию владельца старые retired-dev/v512 и historical binlog архивы выведены из хранения после verified current restore. Оставлен один текущий checkout/Git и одна encrypted DB backup, keep1 активен. Все175rows78tables сохранены;8пустых таблиц компактированы,662→18MiB;CHECK78/78+financial42 PASS, текущие digests совпали с backup. Свободно≈3.4GiB(+≈1.02GiB за пакет), прежний≥3GiB disk blocker устранён. [Receipt](../verification/consolidate-current-2026-11-15/receipt.json), [полный список](CURRENT_BASELINE_STORAGE_RU.md). Ссылки старых отчётов на retired archives исторические, не обещают их сохранность.0/35,0/349 прежние.
+
+
+## 15 ноября — server file preflight2/2 (+2)
+
+Реальные source16MiB/rows10000 в canonical/native file readers и CLI доDB-create,39parser+16CLI/MySQL+4legacy профиля PASS. Browser normalized-chunk API не получает оригинал: raw transport/client row preflight не закрыты. [Receipt](../verification/server-file-preflight-2026-11-15/receipt.json), [область](SERVER_FILE_PREFLIGHT_RU.md). AGENTS14 storage rules сохранены. Полные0/35,0/349 без изменений.
