@@ -1,0 +1,26 @@
+[
+  {
+    "test": "tests/decline_input_calendar_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":46,\"scope\":\"Host timezone independent Gregorian dates,DST,strict root\\/point keys,origin types,quality;no mutation\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_quality_truth_table_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":1504,\"valid_cases\":12,\"invalid_cases\":22,\"scope\":\"Independent declared-quality truth table both local origins EN\\/RU\\/UA;observations,reason codes,unverified provenance,UI and malformed types\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_integer_precision_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":80,\"scope\":\"Unsafe supplied integers rejected; exact safe-integer\\/decimal\\/float boundaries preserved EN\\/RU\\/UA\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_specific_advice_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":106,\"scope\":\"Observed dates\\/values\\/gaps,no causal claim,quality and zero-base counterexamples EN\\/RU\\/UA\"}\n",
+    "error": ""
+  }
+]

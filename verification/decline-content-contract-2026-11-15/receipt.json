@@ -1,0 +1,14 @@
+{
+  "status": "PASS_BOUNDED_CONTRACT",
+  "new_checks": 30,
+  "full_acceptance": false,
+  "sha256": {
+    "src/Services/LocalDataProcessors.php": "5a6def40057bbb623ba1652a78f311f9d54a310520a11bd6664f5a974c373613",
+    "src/ServiceWorkbench/DeclineContentContext.php": "4c679382319db9d07166c0b12a0e81f66a105d2239cf142ff7e982d6f52d6b04",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "tests/decline_content_context_20261115.php": "c7a7aab452f0f0b8b6f74ea4fe7152a55d4e828790932dec5f72cee3f02cc1c9",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "dce185d42f9a3db915c571e346ebfe19395adf1966d6599edb379e8457c1278b",
+    "docs/CODEX_PROGRESS.md": "52073ae24632ffcab892bd77487768e2604b18fd6722ac8695731d148183bd6b",
+    "verification/decline-content-contract-2026-11-15/checks.json": "4f85d714f95cbaf7c919421d16bc32bb51eee04cba5c3d47040a71a5f5e0aa5f"
+  }
+}
