@@ -1,0 +1,1 @@
+SKIP: set AIV_TEST_ALLOW_DESTRUCTIVE=YES only on an empty disposable database

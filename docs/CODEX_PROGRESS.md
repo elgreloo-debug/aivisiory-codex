@@ -8,19 +8,9 @@
 
 Предыдущие SEO/metadata/comparison/offline bounded проверки иraw/backup guards — в [автономном отчёте](AUTONOMOUS_WORK_2026_11_15_RU.md). Retention inventory78tables/unreviewed0 read-only. Новыйrestore BLOCKED правамиapp-user;временныйwildcardALLPRIVILEGES отклонён auto-review и неисполнен. Нужна разрешённая maintenance-конфигурация;отказ не обходить. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Ключи,однаbackup,sealedproofs ирабочие данные сохранены.
 
-## Текущий P05
+## Пилот decline/content — подтверждённая ограниченная область
 
-Content advice календаря исправлен отдельно от generic.7 профилей PASS:40новых/106/1376/40/64/28/47,включая dense365/358/2047URL,reportmax4835132bytes<6MiB,PHP56172544bytes. Текущий текст прошёл short persistent smoke,не новый300s. [Receipt](../verification/decline-content-advice-calendar-2026-11-15/receipt.json). Межочередной бюджет реализован следующим этапом ниже;production выключен.
-
-Sustained small-report profile:300.419s/4persistent workers/1200cycles/8408checks PASS. RSSmax29.26MiB,PHP6MiB,ростRSS≈1.34MiB. Guards/overlap/owncleanupPASS,DB/operationsREADY. Неmax-report endurance/SLA/контейнерныепределы. [Receipt](../verification/decline-content-sustained-2026-11-15/receipt.json). Замер относится к прежним runtime hashes;следующее изменение текста проверено отдельно. Runtime вовремя замера не менялся.
-
-Автозапуск: timezone-calendar guard исправлен — пропущенные локальные даты отклоняются; DST23/25h и leap day допустимы. Историческое сравнение валидирует весь период без rewrite.92новых+16MySQL,18PHP-профилей/113Chromium PASS,cleanupPASS. [Receipt](../verification/decline-content-calendar-2026-11-15/receipt.json). Полные0/35,0/349;NO_GO.
-
-URL guard исправлен: malformed escapes/raw URI characters отклоняются; exact URL сохраняется,2048/2049byte/type guards.7профилей PASS (116новых,30/40/1376/52/52/28регрессия). Матрица пилота актуализирована вместо устаревшего «контекст отсутствует»;NO_GO. [Receipt](../verification/decline-content-url-2026-11-15/receipt.json).
-
-decline-content-daily-20261115: одна страница/метрика/count/IANA/day/complete/user-declared,2..365 целых ежедневных точек. Отдельные поля формы+advanced JSON sync, evidence→recommendation→HTML/PDF→MySQL/replay. Разные page/metric/timezone несопоставимы; противоречивые quality declarations отклоняются, sampled подавляет советы.40 literal cases×4locales, независимая Fraction-сверка. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md).
-
-Открыты ручные Safari/screen-reader/PDF-UA, длительная эксплуатация/сбои узла и финальная полная критериальная сверка. Старые exact hashes не подтверждают изменённые runtime файлы; receipts сохраняются исторически.
+Контракт: одна страница/метрика/count/IANA/day/complete/user-declared,2..365 ежедневных точек; malformed URL/calendar/quality guards, evidence→recommendation→HTML/PDF→MySQL/replay. Источник user-declared не является внешней верификацией. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md). Длительный small-report профиль300s/4workers/1200cycles/8408checks относится к историческим runtime hashes; новый текст отдельно проверен. [Sustained](../verification/decline-content-sustained-2026-11-15/receipt.json),[advice](../verification/decline-content-advice-calendar-2026-11-15/receipt.json),[calendar](../verification/decline-content-calendar-2026-11-15/receipt.json),[URL](../verification/decline-content-url-2026-11-15/receipt.json). Ручные Safari/screen-reader/PDF-UA, максимальная длительная нагрузка и полная критериальная сверка открыты.
 
 ## Исходные байты браузерного импорта
 
@@ -53,7 +43,11 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 ## Тяжёлые GET — текущий этап
 
-4/4 локально: PDF/CSV service,JSON/PDF compare иpage_set PDF делят sync1/project с POST приpilotYES. Обычные reads/control исключены по precedence. Busy navigation получает локализованный HTML429 безattachment; API сохраняет JSON/RetryAfter1. Найдена иисправлена отсутствующая зависимость PageSetText вPageSetPdf.47guards+5другихPHP-профилей и65HTTP/Chromium checks PASS;валидныеexports/compare,422/finally иowncleanup. ПервыйHTTPвыявилPDFдефект;не скрыт иисправлен. [Receipt](../verification/heavy-get-admission-2026-11-15/receipt.json). DB/operationsREADY,queues empty;production/billing/pilotoff. СледующийP0:объединённый sync+queue бюджет,пределыCPU/RSS/deadline идругие endpoints. Полные0/35,0/349;NO_GO.
+4/4 локально: PDF/CSV service,JSON/PDF compare иpage_set PDF делят sync1/project с POST приpilotYES. Обычные reads/control исключены по precedence. Busy navigation получает локализованный HTML429 безattachment; API сохраняет JSON/RetryAfter1. Найдена иисправлена отсутствующая зависимость PageSetText вPageSetPdf.47guards+5другихPHP-профилей и65HTTP/Chromium checks PASS;валидныеexports/compare,422/finally иowncleanup. ПервыйHTTPвыявилPDFдефект;не скрыт иисправлен. [Receipt](../verification/heavy-get-admission-2026-11-15/receipt.json). DB/operationsREADY,queues empty;production/billing/pilotoff. Общий sync+queue бюджет добавлен следующим этапом; CPU/RSS/deadline и другие endpoints остаются. Полные0/35,0/349;NO_GO.
+
+## Общий HTTP+worker бюджет — текущая точка
+
+4/4 локально, +4: при pilotYES один общий active/project для защищённых HTTP и offline/SEO/Groq; queued2 сохранён. HTTP проверяет очереди под коротким общим mutex, worker учитывает sync lock, SQL selection пропускает занятый проект.6 process races, held-slot/refusal/retry/финансы/другой проект;100 shared checks, всего9PHP-профилей PASS. HTTP72+Groq42+offline44=158 PASS, owncleanup, DB/operationsREADY, очереди пусты. Старый разрушительный SEO test защищённо SKIP/exit2 (runnerFAIL): пустая БД недоступна, защиту не обходили; реальные текущие SEO paths проверены безопасными профилями. [Receipt](../verification/combined-work-budget-2026-11-15/receipt.json),[rollout](WORKER_QUEUE_BUDGETS_RU.md). Pilot/production/billingoff; полные0/35,0/349 иNO_GO. Далее: deadline и fencing при DB-loss, CPU/RSS/disk и другие endpoints.
 
 ## Следующий шаг и блокеры
 

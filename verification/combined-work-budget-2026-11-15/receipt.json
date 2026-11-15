@@ -1,0 +1,83 @@
+{
+  "status": "PASS_BOUNDED_COMBINED_ACTIVE_WORK_BUDGET",
+  "base_commit": "13b6cd538f2e94a2929b57e0785a5992248e9cba",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "Pilot-only one active work per project across protected synchronous HTTP, offline RUNNING, SEO running, Groq RUNNING/REVIEW_REQUIRED. Queued cap2 unchanged. One MySQL backend.",
+  "unique_php_profiles_passed": 9,
+  "shared_budget_checks": 100,
+  "sync_gate_checks": 47,
+  "process_races": 6,
+  "http_browser_checks": {
+    "two_server_http": 72,
+    "groq_queue_ui": 42,
+    "offline_queue_ui": 44,
+    "total": 158
+  },
+  "known_nonpasses": [
+    {
+      "profile": "tests/integration/seo_queue_mysql_v81.php",
+      "runner_status": "FAIL",
+      "actual_reason": "Guarded SKIP/exit2: destructive legacy profile requires separate empty aivisiory_test_* DB and explicit flag; not enabled, no DROP executed. Current SEO tested safely in shared/project queue profiles."
+    },
+    {
+      "profile": "combined/report.json",
+      "reason": "First extended race probe passed assertions but emitted test-harness broken-pipe notices; release protocol corrected, final regression log is clean."
+    }
+  ],
+  "health": "health.json",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "globally_enabled": false,
+  "rollout": "Drain and restart all web/worker processes with matching schema/flag before opt-in. Mixed old/new binaries not accepted.",
+  "remaining": [
+    "Other endpoints/CLI",
+    "Host/cluster CPU/RSS/disk/deadline",
+    "CPU execution fencing after MySQL connection loss",
+    "Sustained maximum-report and manual acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/combined_work_budget_stage_20261115.json": "e21c716598b5cdbb1bb4ac2f7d69116f5395b1ec4dcb7d90f867fc79fb1cb0cb",
+    "docs/CODEX_PROGRESS.md": "ba74eadf88706c515667a0bb9b5a900af892c132d479e2dbdfc33a8a8b9a01cb",
+    "docs/CURRENT_STATUS_RU.md": "b8a13db5bbea2db83e62a3c7c7e33b41f2afc701b568ef975e2094dae3efd5ea",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "2fc5c7d64333f2b16964843290f6df2a500cd52b8dcb1497458c170f51ef674b",
+    "src/LocalAnalysis/SynchronousAnalysisGate.php": "aacdd3b1ce9a1b765045b7dcb69100411318c8a0b4d0fe55f0195b659657f889",
+    "src/Services/ProjectQueueLimits.php": "f8c7addbc975344eaf6325592a72f24a911264d9b9432da92a51c1597926e6a9",
+    "tests/browser_synchronous_analysis_gate_20261115.py": "53a389618bddf664971593d7608408eb9bd686300fea4252abcf7dc6b4f8c152",
+    "tests/integration/shared_queue_budget_20261115.php": "43ad109fdc1952e2db20d1bfe7ff3036de58ae2cdd880c213b84582dab114dbe",
+    "tests/support/SyncAdmissionHttpFixture20261115.php": "9b2e88d0c2724355950abb5ca630a011991b7082561ee674b599dc7355365b5c",
+    "verification/combined-work-budget-2026-11-15/combined/report-logs/0-shared_queue_budget_20261115.log": "f071c85e858fb21777c9b390406ba2508a1d2d3e501f5b7c51c2610168c87dee",
+    "verification/combined-work-budget-2026-11-15/combined/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/combined-work-budget-2026-11-15/combined/report.json": "83ce085e7e9e96f6304357e4d832aa4f2664fbc8145f114e99397efcfd5a7c21",
+    "verification/combined-work-budget-2026-11-15/groq-ui/result.json": "24f2a439f418107bb01c50c72d81025951ffed6762ac92a158dfe5c987f76afd",
+    "verification/combined-work-budget-2026-11-15/health.json": "2118548cb4db36a8c78b59223d8924174d9ef7f0ab39a1c80a93bbc11355d61a",
+    "verification/combined-work-budget-2026-11-15/http/browser.json": "f9bfedb3feedaaf9049f9b83c0e7f3a1e5db73383f65e6e6690b77d438c77c77",
+    "verification/combined-work-budget-2026-11-15/initial/report-logs/0-synchronous_analysis_gate_20261115.log": "80e5b18447deb383bcacbd583a314e598d3434fb8d2ce768449e878760034148",
+    "verification/combined-work-budget-2026-11-15/initial/report-logs/1-shared_queue_budget_20261115.log": "8974a273104c7a3569bf831396743ba31db6393d449e945e9de9b9b22b45fd3f",
+    "verification/combined-work-budget-2026-11-15/initial/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/combined-work-budget-2026-11-15/initial/report.json": "2fe3d32ab3d9db191b0b0472751704958008f1332eb2e5d239b5dddb37c72b62",
+    "verification/combined-work-budget-2026-11-15/offline-regression/report-logs/0-test_offline_job_start_v358.log": "e702cc6273eaf13b6a625d3d032a286f5f5c357a1353cbdfc4ba75e8e13ceb45",
+    "verification/combined-work-budget-2026-11-15/offline-regression/report-logs/1-test_offline_job_queue_v348.log": "9276acc732cd6f4d2c6cbb437f99730032fa0ed62b5cbfe553d43fca59e8c814",
+    "verification/combined-work-budget-2026-11-15/offline-regression/report-logs/2-seo_queue_mysql_v81.log": "323402c9ac9bafd928d4ec6a289c3d8950ed689a24f153b3c7a9aba297d56846",
+    "verification/combined-work-budget-2026-11-15/offline-regression/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/combined-work-budget-2026-11-15/offline-regression/report.json": "1e48dd323e54895566d617863aca6d2da6fad1dfbdeb77dff127997d9b1bc6b7",
+    "verification/combined-work-budget-2026-11-15/offline-ui/browser.json": "a0a30c9de55de20dfef923d6b8cac84dfbf30149ba0a95ec6d2d908c29cc1f5f",
+    "verification/combined-work-budget-2026-11-15/regression/report-logs/0-shared_queue_budget_20261115.log": "f6716e5db0423c8d1cbd1ffc191245e7b15c90bc94b4472467b1fb6decaabaea",
+    "verification/combined-work-budget-2026-11-15/regression/report-logs/1-synchronous_analysis_gate_20261115.log": "80e5b18447deb383bcacbd583a314e598d3434fb8d2ce768449e878760034148",
+    "verification/combined-work-budget-2026-11-15/regression/report-logs/2-groq_job_core_20261111.log": "9ce6c27bdd67b139411ccf527de7455ae63f9c2594e5ee1077a0d13ecca75b26",
+    "verification/combined-work-budget-2026-11-15/regression/report-logs/3-groq_pilot_queue_20261113.log": "2c1740f5df877221fad213fecf3fd98577b255bed1cf46071f3a4ac2782c0db1",
+    "verification/combined-work-budget-2026-11-15/regression/report-logs/4-project_queue_limits_20261113.log": "980cb915759fbe6a41a87f19095bd86b329eaa9d9c638cb7d6389a5380ffe59a",
+    "verification/combined-work-budget-2026-11-15/regression/report-logs/5-groq_job_request_20261111.log": "5d1133fdd12fba4333c83aeae08018b0bf5c48c9334e8a1e5c7c3247a71f5b63",
+    "verification/combined-work-budget-2026-11-15/regression/report-logs/6-queue_selection_contention_20261115.log": "8cd30ff5160f89776dd99e9385af2eecde8fd13f93881901ce9c0e7a0843c2b8",
+    "verification/combined-work-budget-2026-11-15/regression/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/combined-work-budget-2026-11-15/regression/report.json": "20e05696486a3438b198497bd4f06390a751e7b51d4537eab8fc787a8bfad1c0"
+  }
+}

@@ -7,5 +7,13 @@ if($action==='row-hold'){$db->beginTransaction();$q=$db->prepare('SELECT project
 if($action==='held'){$schema=$db->query('SELECT DATABASE()')->fetchColumn();$name='aivisiory:sync:'.substr(hash('sha256',$schema.':'.$s['tenant'].':'.$project),0,40);$q=$db->prepare('SELECT IS_USED_LOCK(?)');$q->execute([$name]);echo json_encode(['held'=>$q->fetchColumn()!==null]);exit;}
 if($action==='count'){$q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');$q->execute([$s['tenant']]);echo json_encode(['reports'=>(int)$q->fetchColumn()]);exit;}
 if($action==='urls'){$ids=[];for($i=0;$i<2;$i++){$url='https://large.example/sync-'.$i;$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$s['tenant'],$project,$url,hash('sha256',$url,true)]);$ids[]=(int)$db->lastInsertId();}echo json_encode(['url_ids'=>$ids]);exit;}
+if(in_array($action,['worker-hold','worker-stop'],true)){
+ require_once __DIR__.'/../../src/Services/MySqlOfflineJobRepository.php';
+ $job='http-sync-budget-'.$project;$repo=AIVisiory\Services\MySqlOfflineJobRepository::class;
+ if($action==='worker-hold'){$repo::create($db,$s['user'],$project,AIVisiory\Services\OfflineJobLifecycle::create($job,'metadata'));$repo::advance($db,$s['user'],$project,$job,0,'VALIDATED');$repo::advance($db,$s['user'],$project,$job,1,'RUNNING');}
+ else{$repo::advance($db,$s['user'],$project,$job,2,'FAILED','TEST_CONFIRMED_NO_PROCESS');$db->prepare('DELETE FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=?')->execute([$s['user'],$project,$job]);}
+ echo json_encode(['state'=>$action]);exit;
+}
+if($action==='cleanup'){$db->prepare('DELETE FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=?')->execute([$s['user'],$project,'http-sync-budget-'.$project]);}
 if($action==='cleanup'){foreach(['service_runs','page_set_reports','local_page_reports','project_urls','user_notifications'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE tenant_id=?')->execute([$s['tenant']]);echo '{"cleaned":true}';exit;}
 throw new RuntimeException('FIXTURE_ACTION');

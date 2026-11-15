@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/shared_queue_budget_20261115.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/combined/report-logs/0-shared_queue_budget_20261115.log",
+      "exit_code": 0,
+      "output": "PHP Notice:  fwrite(): Write of 8 bytes failed with errno=32 Broken pipe in /var/www/html/tests/integration/shared_queue_budget_20261115.php on line 40\nPHP Notice:  fwrite(): Write of 8 bytes failed with errno=32 Broken pipe in /var/www/html/tests/integration/shared_queue_budget_20261115.php on line 40\nPHP Notice:  fwrite(): Write of 8 bytes failed with errno=32 Broken pipe in /var/www/html/tests/integration/shared_queue_budget_20261115.php on line 40\nPHP Notice:  fwrite(): Write of 8 bytes failed with errno=32 Broken pipe in /var/www/html/tests/integration/shared_queue_budget_20261115.php on line 40\nPHP Notice:  fwrite(): Write of 8 bytes failed with errno=32 Broken pipe in /var/www/html/tests/integration/shared_queue_budget_20261115.php on line 40\n{\"status\":\"PASS\",\"checks\":95,\"scope\":\"Actual disposable MySQL mixed admission\\/claim races across three queues\\/two users;shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only\"}\n",
+      "seconds": 1.382
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -1,0 +1,40 @@
+{
+  "version": "combined-work-budget-20261115-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "serialized_sync_worker_admission",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "worker_selection_and_financial_refusal",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "real_process_races_and_http_regression",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "cleanup_health_and_rollout_documentation",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "active_work_per_project": 1,
+  "queued_jobs_per_project": 2,
+  "sources": [
+    "protected synchronous HTTP",
+    "offline RUNNING",
+    "SEO running",
+    "Groq RUNNING/REVIEW_REQUIRED"
+  ],
+  "globally_enabled": false,
+  "production_enabled": false,
+  "evidence": "verification/combined-work-budget-2026-11-15/receipt.json",
+  "remaining": [
+    "other routes and CLI",
+    "host/cluster CPU/RSS/disk/deadline",
+    "execution fencing after DB connection loss",
+    "sustained maximum-report load and manual acceptance"
+  ]
+}
