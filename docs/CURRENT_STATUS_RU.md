@@ -28,7 +28,9 @@
 
 Пятиминутный small-report профиль P05:4 постоянных процесса,1200 циклов/8408 проверок PASS;RSSmax29.26MiB/PHP6MiB,owncleanupPASS. Не максимальные отчёты/productionSLA. [Receipt](../verification/decline-content-sustained-2026-11-15/receipt.json). Этот смысловой пункт исправлен следующим пакетом.
 
-Content-совет теперь соответствует строгому календарю;generic не изменён.7 целевых профилей PASS,включая максимальные HTML/PDF/MySQL. [Receipt](../verification/decline-content-advice-calendar-2026-11-15/receipt.json). Нового300s замера изменённого текста не было,только short smoke. Следующий локальный P0 — общий межочередной бюджет.
+Content-совет теперь соответствует строгому календарю;generic не изменён.7 целевых профилей PASS,включая максимальные HTML/PDF/MySQL. [Receipt](../verification/decline-content-advice-calendar-2026-11-15/receipt.json). Нового300s замера изменённого текста не было,только short smoke. Общий межочередной бюджет реализован следующим этапом.
+
+Общий opt-in бюджет offline/SEO/Groq:2 ожидающих/1 активное суммарно на проект,review hold,financial refusal доreserve,прогресс других проектов.15PHP-профилей и86Chromium/HTTP checks PASS. [Receipt](../verification/shared-queue-budget-2026-11-15/receipt.json),[rollout и performance-остаток](WORKER_QUEUE_BUDGETS_RU.md). Флаг глобально не включён;syncHTTP/cluster budgets не закрыты.
 
 ## Следующие блокеры
 

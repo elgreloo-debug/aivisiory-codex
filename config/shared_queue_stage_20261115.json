@@ -1,0 +1,37 @@
+{
+  "version": "shared-queue-budget-20261115-v1",
+  "scope": "Local opt-in budget for registered offline/SEO/Groq queued states;not production or global CPU/RSS/disk enforcement",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "shared_admission_and_active_budget",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "mixed_races_and_financial_safety",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "localized_client_refusal",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "regression_and_rollout_boundaries",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "limits": {
+    "queued_per_project_all_three": 2,
+    "active_per_project_all_three": 1,
+    "groq_review_holds_active_slot": true
+  },
+  "production_enabled": false,
+  "evidence": "verification/shared-queue-budget-2026-11-15/receipt.json",
+  "remaining": [
+    "large archive counter query/index performance",
+    "synchronous analysis resource admission",
+    "cluster/global host budgets",
+    "production deployment and uniform flag rollout"
+  ]
+}

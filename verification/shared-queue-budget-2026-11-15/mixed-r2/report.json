@@ -1,0 +1,78 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 8,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/shared_queue_budget_20261115.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/0-shared_queue_budget_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":49,\"scope\":\"Actual disposable MySQL mixed admission\\/claim races across three queues\\/two users;shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only\"}\n",
+      "seconds": 0.7
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/1-groq_job_core_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":175,\"scope\":\"Nine durable jobs,complete-snapshot consent,atomic report+wallet+job completion,scope\\/replay\\/cancel\\/revocation\\/recovery and ledger fault;fake transport only;production disabled\"}\n",
+      "seconds": 0.359
+    },
+    {
+      "file": "tests/integration/groq_job_request_20261111.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/2-groq_job_request_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14,\"scope\":\"Authenticated route helper contract,strict fields,server prices,UA alias,consent,status,cancel,production and transaction guards;HTTP session\\/CSRF not exercised\"}\n",
+      "seconds": 0.139
+    },
+    {
+      "file": "tests/integration/groq_job_review_20261111.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/3-groq_job_review_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":17,\"scope\":\"Operator waiver with active 2FA session\\/DB role,acknowledgement,evidence hash,audit failure rollback,idempotency;zero charge only;no provider refund claim\"}\n",
+      "seconds": 0.143
+    },
+    {
+      "file": "tests/integration/queue_health_review_20261115.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/4-queue_health_review_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":8,\"scope\":\"Synthetic zero-balance review operation,nonterminal job immediate attention,read-only,no actual money\\/provider\"}\n",
+      "seconds": 0.107
+    },
+    {
+      "file": "tests/integration/queue_health_seo_20261115.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/5-queue_health_seo_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Actual MySQL SEO counts,stale\\/queued attention,read-only snapshot,no job mutation\\/retry\"}\n",
+      "seconds": 0.114
+    },
+    {
+      "file": "tests/test_offline_job_http_worker_v349.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/6-test_offline_job_http_worker_v349.log",
+      "exit_code": 0,
+      "output": "PASS: API route contract, worker CLI guard, queue transaction contract, invalid worker arguments\n",
+      "seconds": 0.09
+    },
+    {
+      "file": "tests/test_offline_job_start_v358.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/7-test_offline_job_start_v358.log",
+      "exit_code": 0,
+      "output": "PASS v358 atomic-start contract (static; MySQL integration pending)\n",
+      "seconds": 0.086
+    }
+  ],
+  "assertions_enabled": true
+}

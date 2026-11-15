@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\AI;
-require_once __DIR__.'/../ServiceWorkbench/PilotLimits.php';require_once __DIR__.'/../DataLifecycle/Policy.php';require_once __DIR__.'/GroqTaskPrompts.php';require_once __DIR__.'/GroqWorkbenchAdapter.php';require_once __DIR__.'/GroqQuoteConsent.php';require_once __DIR__.'/GroqUsageCost.php';require_once __DIR__.'/GroqRuntimeSecret.php';require_once __DIR__.'/GroqTransport.php';require_once __DIR__.'/ProviderRequestBuilder.php';require_once __DIR__.'/../Finance/FixedJobQuoteRegistry.php';require_once __DIR__.'/../Finance/WalletReservationRepository.php';require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
+require_once __DIR__.'/../Services/ProjectQueueLimits.php';require_once __DIR__.'/../ServiceWorkbench/PilotLimits.php';require_once __DIR__.'/../DataLifecycle/Policy.php';require_once __DIR__.'/GroqTaskPrompts.php';require_once __DIR__.'/GroqWorkbenchAdapter.php';require_once __DIR__.'/GroqQuoteConsent.php';require_once __DIR__.'/GroqUsageCost.php';require_once __DIR__.'/GroqRuntimeSecret.php';require_once __DIR__.'/GroqTransport.php';require_once __DIR__.'/ProviderRequestBuilder.php';require_once __DIR__.'/../Finance/FixedJobQuoteRegistry.php';require_once __DIR__.'/../Finance/WalletReservationRepository.php';require_once __DIR__.'/../Integration/ExternalIntegrationPolicy.php';
 use AIVisiory\Finance\{CanonicalJson,FixedJobQuoteRegistry,WalletReservationRepository as Wallet};
 use AIVisiory\LocalAnalysis\LocalReportStore;use AIVisiory\ServiceWorkbench\Store;
 /** Durable queue. Real dispatch AND billing stay blocked by server flags and integration policy. */
@@ -26,12 +26,8 @@ final class GroqJobService {
  private function projectTransaction(array $r,callable $fn):array {
   if(!\AIVisiory\ServiceWorkbench\PilotLimits::enabled())return $this->transaction($fn);
   if($this->db->inTransaction())throw new \LogicException('NESTED_GROQ_TRANSACTION');
-  $name='aivisiory:groq:'.substr(hash('sha256',$r['tenant_id'].':'.$r['project_id']),0,48);
-  $lock=$this->db->prepare('SELECT GET_LOCK(?,5)');$lock->execute([$name]);if((int)$lock->fetchColumn()!==1)throw new \RuntimeException('GROQ_PROJECT_BUSY');
-  try{return $this->transaction($fn);}finally{$release=$this->db->prepare('SELECT RELEASE_LOCK(?)');$release->execute([$name]);}
- }
- private function projectCount(array $r,array $states):int {
-  $marks=implode(',',array_fill(0,count($states),'?'));$s=$this->db->prepare('SELECT COUNT(*) FROM groq_execution_jobs WHERE tenant_id=? AND project_id=? AND state IN('.$marks.')');$s->execute([(int)$r['tenant_id'],(int)$r['project_id'],...$states]);return (int)$s->fetchColumn();
+  try{$name=\AIVisiory\Services\ProjectQueueLimits::acquire($this->db,'groq',(int)$r['project_id']);}catch(\RuntimeException $e){if($e->getMessage()==='PROJECT_QUEUE_BUSY')throw new \RuntimeException('GROQ_PROJECT_BUSY');throw $e;}
+  try{return $this->transaction($fn);}finally{\AIVisiory\Services\ProjectQueueLimits::release($this->db,$name);}
  }
  private function row(string $id,bool $lock=false):array {
   if(!preg_match('/^[a-f0-9]{32}$/D',$id))throw new \InvalidArgumentException('INVALID_GROQ_JOB_ID');
@@ -76,7 +72,7 @@ final class GroqJobService {
   return $this->projectTransaction($initial,function()use($initial,$tenant,$user,$project,$token,$now,$id){$r=$this->lockFinancial($initial);\AIVisiory\Security\Security::lockProjectAccess($this->db,$tenant,$user,$project);
    $checkAt=$r['confirmed_at']===null?$now:self::time($r['confirmed_at']);GroqQuoteConsent::verify($token,$r,$r['snapshot'],$checkAt,$this->consentSecret);
    if(in_array($r['state'],['QUEUED','RUNNING','SUCCEEDED','REVIEW_REQUIRED'],true))return self::publicRow($r)+['replayed'=>true];if($r['state']!=='QUOTED'||self::time($r['expires_at'])<=$now)throw new \DomainException('GROQ_QUOTE_EXPIRED_OR_CANCELLED');
-   if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&$this->projectCount($r,['QUEUED'])>=\AIVisiory\ServiceWorkbench\PilotLimits::MAX_QUEUED_JOBS)throw new \RuntimeException('GROQ_PROJECT_QUEUE_LIMIT');
+   try{\AIVisiory\Services\ProjectQueueLimits::capacity($this->db,'groq',$project,false);}catch(\RuntimeException $e){if($e->getMessage()==='PROJECT_QUEUE_LIMIT')throw new \RuntimeException('GROQ_PROJECT_QUEUE_LIMIT');throw $e;}
    GroqUsageCost::pricing($r['snapshot']['provider_pricing'],GroqWorkbenchAdapter::MODEL,new \DateTimeImmutable('@'.$now));$reserved=Wallet::reserveWithinTransaction($this->db,$user,$r['service_id'],'groq-job:'.$r['id'],$r['snapshot']['quote']['client_price_cents'],$this->operationQuote($r));
    $s=$this->db->prepare("UPDATE groq_execution_jobs SET state='QUEUED',operation_id=?,confirmed_at=? WHERE id=? AND state='QUOTED'");$s->execute([$reserved['operation_id'],self::stamp($now),$id]);return self::publicRow($this->row($id))+['replayed'=>false];
   });
@@ -97,7 +93,7 @@ final class GroqJobService {
   $this->enabled();if($testTransport!==null&&!$this->testMode)throw new \LogicException('GROQ_TEST_TRANSPORT_FORBIDDEN');$r=$this->row($id);if($r['state']!=='QUEUED')return self::publicRow($r)+['dispatched'=>false];
   try{LocalReportStore::project($this->db,(int)$r['tenant_id'],(int)$r['user_id'],(int)$r['project_id']);}catch(\RuntimeException $e){if($e->getMessage()!=='FORBIDDEN')throw $e;return $this->cancelRow($r,false)+['dispatched'=>false];}if(self::time($r['expires_at'])<=time())return $this->cancelRow($r,false)+['dispatched'=>false];
   if($this->testMode&&$testTransport===null)throw new \LogicException('GROQ_TEST_TRANSPORT_REQUIRED');$key=GroqRuntimeSecret::load();GroqUsageCost::pricing($r['snapshot']['provider_pricing'],GroqWorkbenchAdapter::MODEL);
-  $claimed=$this->projectTransaction($r,function()use($r){$locked=$this->lockFinancial($r);if($locked['state']!=='QUEUED')return self::publicRow($locked)+['claimed'=>false];\AIVisiory\Security\Security::lockProjectAccess($this->db,(int)$locked['tenant_id'],(int)$locked['user_id'],(int)$locked['project_id']);if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&$this->projectCount($locked,['RUNNING','REVIEW_REQUIRED'])>=\AIVisiory\ServiceWorkbench\PilotLimits::MAX_ACTIVE_JOBS)return self::publicRow($locked)+['claimed'=>false,'blocked_by_project_limit'=>true];Wallet::startWithinTransaction($this->db,(int)$locked['user_id'],(int)$locked['operation_id']);$claim=bin2hex(random_bytes(16));$s=$this->db->prepare("UPDATE groq_execution_jobs SET state='RUNNING',claim_token=?,started_at=? WHERE id=?");$s->execute([$claim,self::stamp(time()),$locked['id']]);return ['claimed'=>true,'claim'=>$claim];});
+  $claimed=$this->projectTransaction($r,function()use($r){$locked=$this->lockFinancial($r);if($locked['state']!=='QUEUED')return self::publicRow($locked)+['claimed'=>false];\AIVisiory\Security\Security::lockProjectAccess($this->db,(int)$locked['tenant_id'],(int)$locked['user_id'],(int)$locked['project_id']);try{\AIVisiory\Services\ProjectQueueLimits::capacity($this->db,'groq',(int)$locked['project_id'],true);}catch(\RuntimeException $e){if($e->getMessage()==='PROJECT_ACTIVE_LIMIT')return self::publicRow($locked)+['claimed'=>false,'blocked_by_project_limit'=>true];throw $e;}Wallet::startWithinTransaction($this->db,(int)$locked['user_id'],(int)$locked['operation_id']);$claim=bin2hex(random_bytes(16));$s=$this->db->prepare("UPDATE groq_execution_jobs SET state='RUNNING',claim_token=?,started_at=? WHERE id=?");$s->execute([$claim,self::stamp(time()),$locked['id']]);return ['claimed'=>true,'claim'=>$claim];});
   if(!$claimed['claimed'])return $claimed+['dispatched'=>false];
   try{
    $raw=$testTransport!==null?$testTransport($r['snapshot']['template'],$key):GroqTransport::request($r['snapshot']['template'],$key,true)['raw'];if(!is_string($raw))throw new \RuntimeException('INVALID_GROQ_REPLY');
@@ -121,7 +117,7 @@ final class GroqJobService {
    $a=$this->db->prepare("UPDATE groq_execution_jobs SET state='CANCELLED',completed_at=UTC_TIMESTAMP(),error_code='GROQ_CUSTOMER_CHARGE_WAIVED' WHERE id=?");$a->execute([$r['id']]);$a=$this->db->prepare('INSERT INTO platform_admin_audit(admin_id,event) VALUES(?,?)');$a->execute([$admin['id'],'GROQ_CUSTOMER_CHARGE_WAIVED']);return self::publicRow($this->row($r['id']))+['replayed'=>false];
   });
  }
- public function workNext(?callable $testTransport=null):array{$this->enabled();$s=$this->db->query(\AIVisiory\ServiceWorkbench\PilotLimits::enabled()?"SELECT q.id FROM groq_execution_jobs q WHERE q.state='QUEUED' AND NOT EXISTS(SELECT 1 FROM groq_execution_jobs a WHERE a.tenant_id=q.tenant_id AND a.project_id=q.project_id AND a.state IN('RUNNING','REVIEW_REQUIRED')) ORDER BY q.created_at,q.id LIMIT 1":"SELECT id FROM groq_execution_jobs WHERE state='QUEUED' ORDER BY created_at,id LIMIT 1");$id=$s->fetchColumn();return $id?$this->execute($id,$testTransport):['state'=>'IDLE'];}
+ public function workNext(?callable $testTransport=null):array{$this->enabled();$s=$this->db->query(\AIVisiory\ServiceWorkbench\PilotLimits::enabled()?"SELECT q.id FROM groq_execution_jobs q WHERE q.state='QUEUED' AND ".\AIVisiory\Services\ProjectQueueLimits::eligibleSql()." ORDER BY q.created_at,q.id LIMIT 1":"SELECT id FROM groq_execution_jobs WHERE state='QUEUED' ORDER BY created_at,id LIMIT 1");$id=$s->fetchColumn();return $id?$this->execute($id,$testTransport):['state'=>'IDLE'];}
  public function recover(int $staleSeconds=300):array {
   $this->enabled();if($staleSeconds<60||$staleSeconds>86400)throw new \InvalidArgumentException('INVALID_GROQ_RECOVERY_INTERVAL');$s=$this->db->prepare("SELECT id FROM groq_execution_jobs WHERE (state IN('QUOTED','QUEUED') AND expires_at<=?) OR(state='RUNNING' AND started_at<=?) ORDER BY created_at,id LIMIT 50");$s->execute([self::stamp(time()),self::stamp(time()-$staleSeconds)]);$out=[];
   foreach($s->fetchAll(\PDO::FETCH_COLUMN) as $id){$r=$this->row($id);try{$out[]=$r['state']==='RUNNING'?$this->review($r,'GROQ_WORKER_LOST'):$this->cancelRow($r,false);}catch(\DomainException $e){if(!in_array($e->getMessage(),['GROQ_EXECUTION_ALREADY_STARTED','GROQ_REVIEW_STATE_CONFLICT'],true))throw $e;}}

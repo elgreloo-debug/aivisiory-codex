@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/shared_queue_budget_20261115.php",
+      "status": "FAIL",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed/report-logs/0-shared_queue_budget_20261115.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught DomainException: JOB_NOT_NEW in /var/www/html/src/Services/OfflineJobQueue.php:59\nStack trace:\n#0 /var/www/html/tests/integration/shared_queue_budget_20261115.php(8): AIVisiory\\Services\\OfflineJobQueue::enqueue()\n#1 /var/www/html/tests/integration/shared_queue_budget_20261115.php(40): invoke()\n#2 {main}\n  thrown in /var/www/html/src/Services/OfflineJobQueue.php on line 59\n",
+      "seconds": 0.413
+    },
+    {
+      "file": "tests/integration/groq_pilot_queue_20261113.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/mixed/report-logs/1-groq_pilot_queue_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Actual disposable MySQL, opt-in queue2\\/active1, financial refusal rollback\\/replay\\/cancel, other-project progress, review hold and disabled policy; injected transport only\"}\n",
+      "seconds": 5.224
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "API quote en0",
+      "pass": true
+    },
+    {
+      "name": "two admissions en0",
+      "pass": true
+    },
+    {
+      "name": "API quote en1",
+      "pass": true
+    },
+    {
+      "name": "two admissions en1",
+      "pass": true
+    },
+    {
+      "name": "queue limit is HTTP429 en",
+      "pass": true
+    },
+    {
+      "name": "localized quota focus/alert en",
+      "pass": true
+    },
+    {
+      "name": "denial stays quoted without reserve en",
+      "pass": true
+    },
+    {
+      "name": "cancel releases capacity for retry en",
+      "pass": true
+    },
+    {
+      "name": "remaining reservation cancelled en",
+      "pass": true
+    },
+    {
+      "name": "remaining reservation cancelled en",
+      "pass": true
+    },
+    {
+      "name": "API quote ru0",
+      "pass": true
+    },
+    {
+      "name": "two admissions ru0",
+      "pass": true
+    },
+    {
+      "name": "API quote ru1",
+      "pass": true
+    },
+    {
+      "name": "two admissions ru1",
+      "pass": true
+    },
+    {
+      "name": "queue limit is HTTP429 ru",
+      "pass": true
+    },
+    {
+      "name": "localized quota focus/alert ru",
+      "pass": true
+    },
+    {
+      "name": "denial stays quoted without reserve ru",
+      "pass": true
+    },
+    {
+      "name": "cancel releases capacity for retry ru",
+      "pass": true
+    },
+    {
+      "name": "remaining reservation cancelled ru",
+      "pass": true
+    },
+    {
+      "name": "remaining reservation cancelled ru",
+      "pass": true
+    },
+    {
+      "name": "API quote uk0",
+      "pass": true
+    },
+    {
+      "name": "two admissions uk0",
+      "pass": true
+    },
+    {
+      "name": "API quote uk1",
+      "pass": true
+    },
+    {
+      "name": "two admissions uk1",
+      "pass": true
+    },
+    {
+      "name": "queue limit is HTTP429 uk",
+      "pass": true
+    },
+    {
+      "name": "localized quota focus/alert uk",
+      "pass": true
+    },
+    {
+      "name": "denial stays quoted without reserve uk",
+      "pass": true
+    },
+    {
+      "name": "cancel releases capacity for retry uk",
+      "pass": true
+    },
+    {
+      "name": "remaining reservation cancelled uk",
+      "pass": true
+    },
+    {
+      "name": "remaining reservation cancelled uk",
+      "pass": true
+    },
+    {
+      "name": "API quote ua0",
+      "pass": true
+    },
+    {
+      "name": "two admissions ua0",
+      "pass": true
+    },
+    {
+      "name": "API quote ua1",
+      "pass": true
+    },
+    {
+      "name": "two admissions ua1",
+      "pass": true
+    },
+    {
+      "name": "queue limit is HTTP429 ua",
+      "pass": true
+    },
+    {
+      "name": "localized quota focus/alert ua",
+      "pass": true
+    },
+    {
+      "name": "denial stays quoted without reserve ua",
+      "pass": true
+    },
+    {
+      "name": "cancel releases capacity for retry ua",
+      "pass": true
+    },
+    {
+      "name": "remaining reservation cancelled ua",
+      "pass": true
+    },
+    {
+      "name": "remaining reservation cancelled ua",
+      "pass": true
+    },
+    {
+      "name": "all synthetic money restored",
+      "pass": true
+    },
+    {
+      "name": "no browser JS errors",
+      "pass": true
+    }
+  ],
+  "real_provider_calls": 0,
+  "scope": "Opt-in queue HTTP429/EN-RU-UA UI/consent/retry/cancel wallet restoration; no provider dispatch, not full queue or manual acceptance"
+}

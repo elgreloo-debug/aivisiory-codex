@@ -1,0 +1,93 @@
+{
+  "status": "PASS_BOUNDED_SHARED_QUEUE_BUDGET",
+  "base_commit": "dc908a533a9f42d5e735406389c2c6317f2b3081",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "config": "config/shared_queue_stage_20261115.json"
+  },
+  "limits": {
+    "queued_per_project_across_all_three": 2,
+    "active_per_project_across_all_three": 1,
+    "review_holds_active": true
+  },
+  "unique_php_profiles": 15,
+  "browser_checks": {
+    "groq_current": 42,
+    "offline_current": 44
+  },
+  "mixed_race_checks_latest": 51,
+  "financial_paid_workflow_checks": 42,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "globally_enabled": false,
+  "rollout": "All writers/claimers must be quiesced and upgraded together before pilot enablement;schema-wide short admission mutex,not held during work",
+  "known_initial_failures": [
+    "Old Groq test locked the retired per-queue mutex;updated to the actual shared mutex",
+    "New mixed test initially assumed offline enqueue is replayable;retained original JOB_NOT_NEW contract and checked persisted admission instead"
+  ],
+  "remaining": [
+    "Large archive counter/query/index performance",
+    "Synchronous HTTP admission and host/cluster CPU/RSS/disk budgets",
+    "Production rollout and endurance",
+    "Manual/full service and factor acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "pilot": "NO_GO"
+  },
+  "assessment": "Functional mixed-queue budget and financial/client boundaries confirmed locally;performance and production acceptance remain open",
+  "secrets_scan_current_files": "No high-confidence key/private-key pattern found",
+  "sha256": {
+    "config/shared_queue_stage_20261115.json": "f00f84488897ae205a8cb3e5c20ab07cecd9c0a2baf9840e35301778d236ba47",
+    "docs/CODEX_PROGRESS.md": "89e7bf027704fa78ef29b005c041ba7edfacdea36013e91eeb107ce2afa35c5b",
+    "docs/CURRENT_STATUS_RU.md": "daeb3fe88cbac159c3cb4992867e7edb938b7155923a857e9f656b80e866d118",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "f6154891c74a3a9642067977c91195f52ded2c288689b43d66bb47811ff08093",
+    "public/assets/js/offline-billing.js": "00bef15ba86313902432f33f8b697a922621c070cb5418876d881f3935cf1041",
+    "src/AI/GroqJobService.php": "bab3f53869457a4c0246f8d64d79ea8afafced4f998b5d25316ab5fd23640f87",
+    "src/AI/GroqJobView.php": "83c5090d6167cb5d987016ebe1cd7575307185c142c738845c947f0cc6ea8b7b",
+    "src/Seo/SeoJobQueue.php": "ddaa3a99e861b2efb1d738d63be7e46b86f3e8a4da6601e4252fb9f68f9b1d45",
+    "src/Services/ProjectQueueLimits.php": "05f4cd61719a75614feaf8717689138301303157ff13f075ba5ff52e618a3b7f",
+    "tests/browser_offline_queue_limits_20261113.py": "e099161034eee3ef214fbf4c999c5157fd072e43f1ca664da7526d1db0e5d311",
+    "tests/integration/groq_pilot_queue_20261113.php": "e598f1663d9dbc66c7fe26b5f53ecb498b63e2b65115aef185aa71dc5f088deb",
+    "tests/integration/shared_queue_budget_20261115.php": "a48cf5963bd646af04fdf830914a0b5defcd58bbd379bfe7c5f3737b236f09dd",
+    "verification/shared-queue-budget-2026-11-15/browser-current/result.json": "24f2a439f418107bb01c50c72d81025951ffed6762ac92a158dfe5c987f76afd",
+    "verification/shared-queue-budget-2026-11-15/browser/result.json": "24f2a439f418107bb01c50c72d81025951ffed6762ac92a158dfe5c987f76afd",
+    "verification/shared-queue-budget-2026-11-15/final/report-logs/0-shared_queue_budget_20261115.log": "8974a273104c7a3569bf831396743ba31db6393d449e945e9de9b9b22b45fd3f",
+    "verification/shared-queue-budget-2026-11-15/final/report-logs/1-project_queue_limits_20261113.log": "980cb915759fbe6a41a87f19095bd86b329eaa9d9c638cb7d6389a5380ffe59a",
+    "verification/shared-queue-budget-2026-11-15/final/report-logs/2-groq_pilot_queue_20261113.log": "2c1740f5df877221fad213fecf3fd98577b255bed1cf46071f3a4ac2782c0db1",
+    "verification/shared-queue-budget-2026-11-15/final/report-logs/3-groq_pilot_queue_race_20261113.log": "37df07c9f4c966ff09c5a676a5c2bd5f0faf3d408b6994e68b52b23d1e5ca3f8",
+    "verification/shared-queue-budget-2026-11-15/final/report-logs/4-seo_worker_preflight_v161.log": "6de7754f471e74c9231efcc9f9b0999f9581651e98beb9246dd9b47ccae0be38",
+    "verification/shared-queue-budget-2026-11-15/final/report-logs/5-seo_runtime_cli_guard_20261115.log": "c895b6a94d3409cbe68315d970daec41bd13e05330fabefd00e7c42e9c6741bd",
+    "verification/shared-queue-budget-2026-11-15/final/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/shared-queue-budget-2026-11-15/final/report.json": "7be14eac2279008b817011dc1f80f16c275b6923379722bcd41ee9a88755d063",
+    "verification/shared-queue-budget-2026-11-15/health.json": "46f504dea23ded3aa2e57e11bcc6727e55aff674274d1cc5c20204d1c3bc4299",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/0-shared_queue_budget_20261115.log": "a6b6eb67fce6237e86adf3444515a2600ea24b317eb7fe121230d67aeffe8729",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/1-groq_job_core_20261111.log": "9ce6c27bdd67b139411ccf527de7455ae63f9c2594e5ee1077a0d13ecca75b26",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/2-groq_job_request_20261111.log": "5d1133fdd12fba4333c83aeae08018b0bf5c48c9334e8a1e5c7c3247a71f5b63",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/3-groq_job_review_20261111.log": "ff11869f28d9f29f089d699e36c8774141c2164341fcfedf4b05a5b1f48b0bd8",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/4-queue_health_review_20261115.log": "dc4bc0bb818981669a0275e1e9d11ac47fecf5ecc5121b305084c4bfdc78b1f7",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/5-queue_health_seo_20261115.log": "51013c32494a2a12cd85f3f9e1e2c98f1d0be12bb941b6707b121bf78096bb0d",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/6-test_offline_job_http_worker_v349.log": "11202fa933ca3fc5f3bc3da3ff63095cf0248c80b3221047cf11a0aad3b02ed6",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/7-test_offline_job_start_v358.log": "e702cc6273eaf13b6a625d3d032a286f5f5c357a1353cbdfc4ba75e8e13ceb45",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/shared-queue-budget-2026-11-15/mixed-r2/report.json": "7e4a60e8104b28efbb62e7e3bbc2648a5ba98e00aca4467de1e4f2b797bffc5b",
+    "verification/shared-queue-budget-2026-11-15/mixed/report-logs/0-shared_queue_budget_20261115.log": "51ee1d215252276ba7f6401d1ad3972dc0313dc186721602d16066eca7d3e0b2",
+    "verification/shared-queue-budget-2026-11-15/mixed/report-logs/1-groq_pilot_queue_20261113.log": "2c1740f5df877221fad213fecf3fd98577b255bed1cf46071f3a4ac2782c0db1",
+    "verification/shared-queue-budget-2026-11-15/mixed/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/shared-queue-budget-2026-11-15/mixed/report.json": "aa9eb585a197d73455f571ad4d7ecd9a9b6c81f629beb8153fd28c253aa08322",
+    "verification/shared-queue-budget-2026-11-15/offline-browser/browser.json": "a0a30c9de55de20dfef923d6b8cac84dfbf30149ba0a95ec6d2d908c29cc1f5f",
+    "verification/shared-queue-budget-2026-11-15/paid-command.json": "d0aeefb860776e059d7da7b0d5f69f42be2b99466e71bc6aa1f7d2355d48b15f",
+    "verification/shared-queue-budget-2026-11-15/paid/paid-workflow.json": "1a3455e798c1b1538da7e9677afabbe03161f843fe7097f0f09ebd4c242810c1",
+    "verification/shared-queue-budget-2026-11-15/paid/queue-load.json": "52109043323034e5b9b1f47267f551695c02027df4bc3676a89a3076d700aab0",
+    "verification/shared-queue-budget-2026-11-15/regression/report-logs/0-project_queue_limits_20261113.log": "980cb915759fbe6a41a87f19095bd86b329eaa9d9c638cb7d6389a5380ffe59a",
+    "verification/shared-queue-budget-2026-11-15/regression/report-logs/1-groq_pilot_queue_20261113.log": "ac3ed6db47513d54cf6cbe1105fc4eda264b328c3d7cd9e1d7f5cf7d4c381ee5",
+    "verification/shared-queue-budget-2026-11-15/regression/report-logs/2-groq_pilot_queue_race_20261113.log": "37df07c9f4c966ff09c5a676a5c2bd5f0faf3d408b6994e68b52b23d1e5ca3f8",
+    "verification/shared-queue-budget-2026-11-15/regression/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/shared-queue-budget-2026-11-15/regression/report.json": "40c5f03112c867230100857f3633c1024d32d046d5904e475e152f3777916eba",
+    "verification/shared-queue-budget-2026-11-15/view/report-logs/0-groq_job_view_20261111.log": "eb3c361ed88d70e9b7aa1f93d0e25c517a56d5b4ade05bd8c85015bfa53d1a11",
+    "verification/shared-queue-budget-2026-11-15/view/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/shared-queue-budget-2026-11-15/view/report.json": "323182de00adc8ef48d8f3a7e534a72271ecb2206d76a8408807450b0f557a85"
+  }
+}

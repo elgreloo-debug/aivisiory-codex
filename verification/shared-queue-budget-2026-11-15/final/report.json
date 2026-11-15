@@ -1,0 +1,62 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/shared_queue_budget_20261115.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/final/report-logs/0-shared_queue_budget_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":51,\"scope\":\"Actual disposable MySQL mixed admission\\/claim races across three queues\\/two users;shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only\"}\n",
+      "seconds": 0.964
+    },
+    {
+      "file": "tests/integration/project_queue_limits_20261113.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/final/report-logs/1-project_queue_limits_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Actual disposable MySQL, independent admission\\/claim races across two users offline+SEO, bypass\\/replay\\/cancel\\/retry\\/expired lease\\/fence and disabled policy; no fetching\\/provider calls\"}\n",
+      "seconds": 0.382
+    },
+    {
+      "file": "tests/integration/groq_pilot_queue_20261113.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/final/report-logs/2-groq_pilot_queue_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Actual disposable MySQL, opt-in queue2\\/active1, financial refusal rollback\\/replay\\/cancel, other-project progress, review hold and disabled policy; injected transport only\"}\n",
+      "seconds": 5.251
+    },
+    {
+      "file": "tests/integration/groq_pilot_queue_race_20261113.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/final/report-logs/3-groq_pilot_queue_race_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Four independent PHP confirm workers across two users\\/wallets; two execute workers with held fake-provider barrier; same project queue2\\/active1; no external calls\"}\n",
+      "seconds": 0.44
+    },
+    {
+      "file": "tests/seo_worker_preflight_v161.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/final/report-logs/4-seo_worker_preflight_v161.log",
+      "exit_code": 0,
+      "output": "PASS: worker preflight ordering; integration requires configured MySQL\n",
+      "seconds": 0.105
+    },
+    {
+      "file": "tests/seo_runtime_cli_guard_20261115.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/final/report-logs/5-seo_runtime_cli_guard_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":4,\"scope\":\"missing curl capability; parent\\/child and pilot on\\/off; no DB or network\"}\n",
+      "seconds": 0.124
+    }
+  ],
+  "assertions_enabled": true
+}
