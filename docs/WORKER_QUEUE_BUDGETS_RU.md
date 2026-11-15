@@ -100,3 +100,17 @@ ProjectQueueLimits использует единый именованный mute
 7 регрессионных PHP-профилей PASS:смешанные бюджеты/гонки,175 проверок Groq atomic finance,отказы/rollback/review/прогресс другого проекта иpreflight.7SQL parity/guard checks PASS. Собственные проекты/задания/URL удалены,DB/operationsREADY,очереди пусты;pilot/production/billing глобальноoff. [Receipt](../verification/queue-selection-contention-2026-11-15/receipt.json). Полные0/35,0/349 иNO_GO не изменены.
 
 Следующий отдельный P0:допуск одновременных синхронных HTTP-анализов. Текущий budget покрывает зарегистрированные очереди,не все synchronous вызовы;host/cluster CPU/RSS/disk,длительнаянагрузка иproduction rollout также остаются открытыми.
+
+## Синхронный HTTP admission — отдельный opt-in предел
+
+При pilotYES SynchronousAnalysisGate допускает один новый синхронный запрос на проект в `/api/local-reports`: POST local,page_set,обычный service иGroq response import. Проверяются identity/CSRF ичленство до busy-ответа. Не допускается захват внутри транзакции или повторный захват той же PDO-сессией. Неблокирующий GET_LOCK возвращает429/SYNCHRONOUS_ANALYSIS_BUSY с Retry-After1 ипонятным сообщением EN/RU/UA;service UI показывает сообщение,alert/focus иоставляет возможность повтора.
+
+Допуск удерживается одной непостоянной PDO-сессией до finally. Нормальный ответ иошибка освобождают его;kill процесса/закрытие соединения также освобождает MySQL lock. Во время pilot-запроса PHP session записывается/закрывается после CSRF доанализа,поэтому другой HTTP-запрос с тем же cookie может получить busy иличитать отчёт,а не ждать session lock. При выключенном флаге прежний режим сохранён.
+
+GET чтение/экспорт,monitor controls иGroq prepare/job_quote/job_confirm/job_status/job_cancel не занимают этот admission-слот. Их обычная авторизация,бизнес-правила иDB-locks сохраняются;это не обещание отсутствия любого ожидания. Формат отчётов,цены,резервирование ипроизводственные вызовы не менялись.
+
+Фактическая проверка:два настоящих PHP HTTP-сервера,одна сессия,первый POST удерживается DB-барьером внутри Store. Второй сервер быстро возвращает429;GET иprepare доступны,ошибочныйCSRF403 проверяется раньше допуска. Проверены local/page_set/import busy,успех/replay local иpage_set,однократное service сохранение иsame-key повтор,422/finally release,EN/RU/UK/UA UI/error/focus.40 checks PASS. Отдельный Groq HTTP профиль42 иlegacy-off113 PASS;всего195 HTTP/Chromium checks.
+
+33 новых PHP guard checks:cross-user immediate busy,tenant/revocation,другой проект науровнеgate,caller transaction,reentrant rejection,off mode,kill/reacquire исловари.9 уникальных целевых PHP-профилей PASS сзависимостями,включая Store ACL/replay иGroq atomic finance. Первый browser probe не имел proxy bypass локального DockerIP;исправлена оснастка,fixtures очищены. [Receipt](../verification/synchronous-analysis-gate-2026-11-15/receipt.json).
+
+Это **отдельный** sync-предел,не объединённый с offline/SEO/Groq:один sync иодна queued работа могут выполняться одновременно. Не охвачены GET PDF/CSV/compare,другие HTTP endpoints,входной parse доauth/admission,CLI иhost/cluster CPU/RSS/deadline. При потере DB-соединения lock не является доказательством остановки всего CPU-кода. Применение требует единого флага иMySQL backend у web-процессов. Флаг глобальноoff,production/billingoff;полные0/35,0/349 иNO_GO сохранены. Следующий отдельный P0 — тяжёлые GET export/compare исуммарный sync+queue бюджет.

@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "checks": [],
+  "cleanup_errors": [],
+  "page_errors": [],
+  "scope": "Actual two-server/same-session HTTP,DB-blocked real POST,busy localization/UI/read/control/retry/error cleanup;not queued+sync combined budget or host CPU/RSS guarantee"
+}

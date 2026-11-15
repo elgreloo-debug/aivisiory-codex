@@ -1,0 +1,144 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "workspace200",
+      "pass": true
+    },
+    {
+      "name": "own DB barrier ready",
+      "pass": true
+    },
+    {
+      "name": "real first HTTP pending",
+      "pass": true
+    },
+    {
+      "name": "same-session GET proceeds while analysis blocked",
+      "pass": true
+    },
+    {
+      "name": "cross-server busy429 en",
+      "pass": true
+    },
+    {
+      "name": "short retry header en",
+      "pass": true
+    },
+    {
+      "name": "localized API and UI en",
+      "pass": true
+    },
+    {
+      "name": "alert and focus en",
+      "pass": true
+    },
+    {
+      "name": "cross-server busy429 ru",
+      "pass": true
+    },
+    {
+      "name": "short retry header ru",
+      "pass": true
+    },
+    {
+      "name": "localized API and UI ru",
+      "pass": true
+    },
+    {
+      "name": "alert and focus ru",
+      "pass": true
+    },
+    {
+      "name": "cross-server busy429 uk",
+      "pass": true
+    },
+    {
+      "name": "short retry header uk",
+      "pass": true
+    },
+    {
+      "name": "localized API and UI uk",
+      "pass": true
+    },
+    {
+      "name": "alert and focus uk",
+      "pass": true
+    },
+    {
+      "name": "cross-server busy429 ua",
+      "pass": true
+    },
+    {
+      "name": "short retry header ua",
+      "pass": true
+    },
+    {
+      "name": "localized API and UI ua",
+      "pass": true
+    },
+    {
+      "name": "alert and focus ua",
+      "pass": true
+    },
+    {
+      "name": "same slot covers local",
+      "pass": true
+    },
+    {
+      "name": "same slot covers page_set",
+      "pass": true
+    },
+    {
+      "name": "import analysis covered",
+      "pass": true
+    },
+    {
+      "name": "provider prepare remains usable without call",
+      "pass": true
+    },
+    {
+      "name": "CSRF checked before busy",
+      "pass": true
+    },
+    {
+      "name": "busy requests persist nothing",
+      "pass": true
+    },
+    {
+      "name": "barrier no error",
+      "pass": true
+    },
+    {
+      "name": "first completes once",
+      "pass": true
+    },
+    {
+      "name": "retry deduplicates across server/session",
+      "pass": true
+    },
+    {
+      "name": "invalid analysis422",
+      "pass": true
+    },
+    {
+      "name": "error releases gate",
+      "pass": true
+    },
+    {
+      "name": "UI retries after slot freed",
+      "pass": true
+    },
+    {
+      "name": "only two successful reports",
+      "pass": true
+    },
+    {
+      "name": "no page errors",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "page_errors": [],
+  "scope": "Actual two-server/same-session HTTP,DB-blocked real POST,busy localization/UI/read/control/retry/error cleanup;not queued+sync combined budget or host CPU/RSS guarantee"
+}

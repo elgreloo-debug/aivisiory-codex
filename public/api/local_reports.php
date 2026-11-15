@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../../src/Security.php';require_once __DIR__.'/../../src/SessionGuard.php';require_once __DIR__.'/../../src/Db.php';require_once __DIR__.'/../../src/LocalAnalysis/LocalReportStore.php';require_once __DIR__.'/../../src/LocalAnalysis/WorkspaceText.php';
+require_once __DIR__.'/../../src/LocalAnalysis/SynchronousAnalysisGate.php';
 require_once __DIR__.'/../../src/NetworkAnalysis/NetworkReportStore.php';
 require_once __DIR__.'/../../src/PageSet/PageSetStore.php';require_once __DIR__.'/../../src/PageSet/PageSetPdf.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';require_once __DIR__.'/../../src/ServiceWorkbench/MonitoringStore.php';require_once __DIR__.'/../../src/ServiceWorkbench/Csv.php';require_once __DIR__.'/../../src/ServiceWorkbench/Pdf.php';
@@ -10,6 +11,7 @@ Security::headers();header('Content-Type: application/json; charset=utf-8');head
 $method=$_SERVER['REQUEST_METHOD']??'';if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');echo '{"error":"METHOD_NOT_ALLOWED"}';exit;}
 if((int)($_SERVER['CONTENT_LENGTH']??0)>1100000){http_response_code(413);echo '{"error":"REQUEST_TOO_LARGE"}';exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
+$syncAdmission=null;$db=null;
 try {
  SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);$request=$_GET;
  if($method==='POST'){
@@ -18,8 +20,10 @@ try {
   $request=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($request)||array_is_list($request))throw new InvalidArgumentException('INVALID_BODY');Security::requireCsrf($request['csrf']??null);
  }
  $project=filter_var($request['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
+ if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&session_status()===PHP_SESSION_ACTIVE&&!@session_write_close())throw new RuntimeException('SESSION_RELEASE_FAILED');
  $db=Db::connect();$tenant=$identity['tenant_id'];$user=$identity['user_id'];
  $kind=$request['report_kind']??'local';if(!is_string($kind)||!in_array($kind,['local','network','page_set','service'],true)||($method==='POST'&&$kind==='network'))throw new InvalidArgumentException('INVALID_REPORT_KIND');
+ if(\AIVisiory\LocalAnalysis\SynchronousAnalysisGate::applies($method,$kind,$request))$syncAdmission=\AIVisiory\LocalAnalysis\SynchronousAnalysisGate::acquire($db,$tenant,$user,$project);
  if($kind==='service'){
   if(array_key_exists('groq_action',$request)){
    if($method!=='POST')throw new InvalidArgumentException('INVALID_GROQ_IMPORT');
@@ -61,4 +65,14 @@ try {
  }
 }catch(InvalidArgumentException|JsonException $e){http_response_code($e->getMessage()==='UNSUPPORTED_CONTENT_TYPE'?415:422);echo json_encode(['error'=>in_array($e->getMessage(),['INVALID_HISTORY','INVALID_CONTENT_CONTEXT','INVALID_SOURCE_CONTEXT','INVALID_SOURCE_TIMEZONE','INVALID_SOURCE_FILTERS','INVALID_GROQ_IMPORT','GROQ_INPUT_BINDING_MISMATCH','NATIVE_EVENT_METRIC_CONFLICT','INVALID_HTML','INVALID_HTML_INPUT','HTML_COMPLEXITY_LIMIT','INPUT_TOO_LARGE'],true)?$e->getMessage():'INVALID_REQUEST']);}
 catch(DomainException $e){http_response_code(409);$known=['GROQ_CONSENT_INVALID','GROQ_CONSENT_MISMATCH_OR_EXPIRED','GROQ_QUOTE_EXPIRED','GROQ_QUOTE_EXPIRED_OR_CANCELLED','GROQ_EXECUTION_ALREADY_STARTED','INSUFFICIENT_FUNDS'];echo json_encode(['error'=>in_array($e->getMessage(),$known,true)?$e->getMessage():'IDEMPOTENCY_CONFLICT']);}
-catch(Throwable $e){$code=match($e->getMessage()){'LOCAL_REPORT_NOT_FOUND','GROQ_JOB_NOT_FOUND'=>404,'LOCAL_ANALYSIS_RATE_LIMIT','GROQ_ACTIVE_QUOTA','GROQ_PROJECT_QUEUE_LIMIT','GROQ_PROJECT_BUSY'=>429,default=>Security::errorCode($e)};if($code===429)header('Retry-After: 600');http_response_code($code===500?503:$code);echo json_encode(['error'=>match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',429=>'RATE_LIMIT',default=>in_array($e->getMessage(),['GROQ_PRODUCTION_DISABLED','EXTERNAL_INTEGRATION_NOT_APPROVED','GROQ_TEST_DATABASE_REQUIRED'],true)?'GROQ_PRODUCTION_DISABLED':'SERVICE_UNAVAILABLE'}]);}
+catch(Throwable $e){
+ $busy=$e->getMessage()==='SYNCHRONOUS_ANALYSIS_BUSY';
+ $code=match($e->getMessage()){'SYNCHRONOUS_ANALYSIS_BUSY','LOCAL_ANALYSIS_RATE_LIMIT','GROQ_ACTIVE_QUOTA','GROQ_PROJECT_QUEUE_LIMIT','GROQ_PROJECT_BUSY'=>429,'LOCAL_REPORT_NOT_FOUND','GROQ_JOB_NOT_FOUND'=>404,default=>Security::errorCode($e)};
+ if($code===429)header('Retry-After: '.($busy?'1':'600'));
+ http_response_code($code===500?503:$code);
+ $body=['error'=>match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',429=>$busy?'SYNCHRONOUS_ANALYSIS_BUSY':'RATE_LIMIT',default=>in_array($e->getMessage(),['GROQ_PRODUCTION_DISABLED','EXTERNAL_INTEGRATION_NOT_APPROVED','GROQ_TEST_DATABASE_REQUIRED'],true)?'GROQ_PRODUCTION_DISABLED':'SERVICE_UNAVAILABLE'}];
+ if($busy)$body['message']=\AIVisiory\ServiceWorkbench\Text::errors(\AIVisiory\LocalAnalysis\WorkspaceText::locale(is_string($request['lang']??null)?$request['lang']:'en'))['analysis_busy'];
+ echo json_encode($body,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+}finally{
+ if($syncAdmission!==null&&$db instanceof PDO)try{\AIVisiory\LocalAnalysis\SynchronousAnalysisGate::release($db,$syncAdmission);}catch(Throwable $cleanup){error_log('SYNCHRONOUS_ADMISSION_RELEASE_FAILED');}
+}
