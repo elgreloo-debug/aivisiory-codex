@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught DomainException: JOB_NOT_NEW in /var/www/html/src/Services/OfflineJobQueue.php:59
+Stack trace:
+#0 /var/www/html/tests/integration/shared_queue_budget_20261115.php(8): AIVisiory\Services\OfflineJobQueue::enqueue()
+#1 /var/www/html/tests/integration/shared_queue_budget_20261115.php(40): invoke()
+#2 {main}
+  thrown in /var/www/html/src/Services/OfflineJobQueue.php on line 59

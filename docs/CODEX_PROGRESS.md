@@ -14,7 +14,7 @@ Raw staging fail-closed иbackupKEEP validation усилены;подробно�
 
 ## Текущий P05
 
-Content advice календаря исправлен отдельно от generic.7 профилей PASS:40новых/106/1376/40/64/28/47,включая dense365/358/2047URL,reportmax4835132bytes<6MiB,PHP56172544bytes. Текущий текст прошёл short persistent smoke,не новый300s. [Receipt](../verification/decline-content-advice-calendar-2026-11-15/receipt.json). Следующий доступный P0:общий межочередной бюджет offline/SEO/Groq;production не включать.
+Content advice календаря исправлен отдельно от generic.7 профилей PASS:40новых/106/1376/40/64/28/47,включая dense365/358/2047URL,reportmax4835132bytes<6MiB,PHP56172544bytes. Текущий текст прошёл short persistent smoke,не новый300s. [Receipt](../verification/decline-content-advice-calendar-2026-11-15/receipt.json). Межочередной бюджет реализован следующим этапом ниже;production выключен.
 
 Sustained small-report profile:300.419s/4persistent workers/1200cycles/8408checks PASS. RSSmax29.26MiB,PHP6MiB,ростRSS≈1.34MiB. Guards/overlap/owncleanupPASS,DB/operationsREADY. Неmax-report endurance/SLA/контейнерныепределы. [Receipt](../verification/decline-content-sustained-2026-11-15/receipt.json). Замер относится к прежним runtime hashes;следующее изменение текста проверено отдельно. Runtime вовремя замера не менялся.
 
@@ -49,6 +49,10 @@ Storage: одна рабочая копия/Git и одна проверенна
 - Новый [аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV;11исправлены,12адресныхпрофилейPASS,9MySQLпрофилейPASS.1195PHP/29JSsyntax,4SEOCLIguardPASS.119receiptmaps/9965hashrefs:verificationcorruption0,source drift отдельно. Удалены40файлов/2.15MiB,Gitgcprune=never,fsckPASS. DB/operationsREADY,queueclear,1backupvalid;free≈2.6GiB. Это не576PASS/неполнаяприёмка.4историческихмассовыхDBпрофиля не повторялись.
 - Последние закрытые дефекты:metadata canonical raw/encoded URL syntax иguards content UTF8/NUL/sentenceText≤2MiB. Проверенные valid алгоритмы сохранены. [Metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md), [content receipt](../verification/content-input-guards-2026-11-12/receipt.json).
 - Сохранённые HTML/PDF дополнительно проверены без rerender:216 сверок/21 пара,60artifact hashes, negative numeric/zero-baseline cases. [Receipt](../verification/saved-text-oracles-2026-11-12/receipt.json).
+
+## Общий бюджет очередей — текущий этап
+
+4/4 локально:при pilotYES суммарно2queued/1active на проект дляoffline/SEO/Groq;GroqREVIEW удерживает слот. Единый короткий schema mutex доtransaction,providerI/O внеблокировки;NO сохраняетlegacy.15PHPпрофилей и42Groq+44offlineChromium PASS;financial refusal/reserve/replay/paid batch2/rollback подтверждены. [Receipt](../verification/shared-queue-budget-2026-11-15/receipt.json),[rollout/границы](WORKER_QUEUE_BUDGETS_RU.md). Флаг глобально не включён. СледующийлокальныйP0:оценка запросов общего счётчика/индексов на больших архивах;syncHTTP/cluster CPU/RSS/disk не закрыты.
 
 ## Следующий шаг и блокеры
 

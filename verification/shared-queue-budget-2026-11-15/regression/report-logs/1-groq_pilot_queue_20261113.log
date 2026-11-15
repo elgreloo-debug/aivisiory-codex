@@ -1,0 +1,6 @@
+PHP Fatal error:  Uncaught RuntimeException: error GROQ_PROJECT_BUSY actual invalid job operation accepted in /var/www/html/tests/integration/groq_pilot_queue_20261113.php:5
+Stack trace:
+#0 /var/www/html/tests/integration/groq_pilot_queue_20261113.php(5): jc()
+#1 /var/www/html/tests/integration/groq_pilot_queue_20261113.php(31): jcFail()
+#2 {main}
+  thrown in /var/www/html/tests/integration/groq_pilot_queue_20261113.php on line 5

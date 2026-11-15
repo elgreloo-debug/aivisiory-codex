@@ -92,7 +92,7 @@ final class SeoJobQueue {
  private static function claimPilot(\PDO $db,string $token):?array {
   $gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'seo-claim',0);
   try{
-   $q=$db->query("SELECT q.id FROM seo_jobs q WHERE q.status='queued' AND q.available_at<=UTC_TIMESTAMP() AND q.attempts<3 AND NOT EXISTS(SELECT 1 FROM seo_jobs a WHERE a.project_id=q.project_id AND a.status='running') ORDER BY q.id LIMIT 1");$id=$q->fetchColumn();
+   $q=$db->query("SELECT q.id FROM seo_jobs q WHERE q.status='queued' AND q.available_at<=UTC_TIMESTAMP() AND q.attempts<3 AND ".\AIVisiory\Services\ProjectQueueLimits::eligibleSql()." ORDER BY q.id LIMIT 1");$id=$q->fetchColumn();
    if(!$id){$db->commit();return null;}
    $q=$db->prepare("UPDATE seo_jobs SET status='running',attempts=attempts+1,locked_until=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 180 SECOND),worker_token=? WHERE id=? AND status='queued'");$q->execute([$token,$id]);if($q->rowCount()!==1)throw new \RuntimeException('JOB_CLAIM_CONFLICT');
    $q=$db->prepare('SELECT id,tenant_id,project_id,url_id,user_id,attempts FROM seo_jobs WHERE id=?');$q->execute([$id]);$job=$q->fetch(\PDO::FETCH_ASSOC);$db->commit();return $job;

@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/project_queue_limits_20261113.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/regression/report-logs/0-project_queue_limits_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Actual disposable MySQL, independent admission\\/claim races across two users offline+SEO, bypass\\/replay\\/cancel\\/retry\\/expired lease\\/fence and disabled policy; no fetching\\/provider calls\"}\n",
+      "seconds": 0.382
+    },
+    {
+      "file": "tests/integration/groq_pilot_queue_20261113.php",
+      "status": "FAIL",
+      "log": "verification/shared-queue-budget-2026-11-15/regression/report-logs/1-groq_pilot_queue_20261113.log",
+      "exit_code": 255,
+      "output": "PHP Fatal error:  Uncaught RuntimeException: error GROQ_PROJECT_BUSY actual invalid job operation accepted in /var/www/html/tests/integration/groq_pilot_queue_20261113.php:5\nStack trace:\n#0 /var/www/html/tests/integration/groq_pilot_queue_20261113.php(5): jc()\n#1 /var/www/html/tests/integration/groq_pilot_queue_20261113.php(31): jcFail()\n#2 {main}\n  thrown in /var/www/html/tests/integration/groq_pilot_queue_20261113.php on line 5\n",
+      "seconds": 0.208
+    },
+    {
+      "file": "tests/integration/groq_pilot_queue_race_20261113.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-budget-2026-11-15/regression/report-logs/2-groq_pilot_queue_race_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Four independent PHP confirm workers across two users\\/wallets; two execute workers with held fake-provider barrier; same project queue2\\/active1; no external calls\"}\n",
+      "seconds": 0.369
+    }
+  ],
+  "assertions_enabled": true
+}

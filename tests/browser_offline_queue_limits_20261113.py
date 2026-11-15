@@ -83,7 +83,7 @@ try:
             button=page.locator('#billing-prepare');button.evaluate('(e)=>{for(let p=e.closest("details");p;p=p.parentElement?.closest("details"))p.open=true}')
             with page.expect_response(lambda r:'/api/offline-jobs' in r.url and r.request.method=='POST') as waited:button.click()
             r=waited.value;check('offline admission HTTP429 '+lang,r.status==429 and r.json()['error']=='PROJECT_QUEUE_LIMIT')
-            phrase={'en':'The project queue is full or busy.','ru':'Очередь проекта заполнена или занята.','uk':'Черга проєкту заповнена або зайнята.','ua':'Черга проєкту заповнена або зайнята.'}[lang]
+            phrase={'en':'The shared project queue is full or busy.','ru':'Общая очередь проекта заполнена или занята.','uk':'Спільна черга проєкту заповнена або зайнята.','ua':'Спільна черга проєкту заповнена або зайнята.'}[lang]
             page.wait_for_function('s=>document.getElementById("billing-status").textContent.includes(s)',arg=phrase);check('quota localized '+lang,phrase in page.locator('#billing-status').text_content() and button.is_enabled())
             check('cancel frees capacity '+lang,post('offline-jobs',action='cancel',job_id=queued[0]).status==200)
             button.click();page.wait_for_function('s=>document.getElementById("billing-job-id").value===s',arg='report-'+str(reports[-1]));check('retry same report succeeds '+lang,page.input_value('#billing-job-id')=='report-'+str(reports[-1]))
