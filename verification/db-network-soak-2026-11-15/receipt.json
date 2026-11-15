@@ -1,0 +1,55 @@
+{
+  "status": "PASS_SCOPED_DB_NETWORK_BOUNDED_SOAK",
+  "date": "2026-11-15",
+  "base_commit": "b0844cf",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "delta": 3,
+    "scope": "Isolated MySQL crash, private TCP reset and 60-second four-writer wallet soak"
+  },
+  "checks": {
+    "mysql_crash": 8,
+    "tcp_reset": 8,
+    "bounded_soak": 9
+  },
+  "soak": {
+    "seconds": 60.23435711860657,
+    "writers": 4,
+    "reserve_cancel_cycles": 944
+  },
+  "production_mysql_interrupted": false,
+  "provider_calls": 0,
+  "real_funds": false,
+  "temporary_credentials_removed": true,
+  "repeat_headroom_requirement_bytes": 3221225472,
+  "headroom_guard_changed_after_observation_not_full_rerun": true,
+  "limitations": [
+    "Not long-duration production load",
+    "No full host loss or production deployment",
+    "No server-committed but acknowledgement-lost scenario",
+    "Current disk headroom below repeat requirement"
+  ],
+  "sha256": {
+    "config/db_network_stage_20261115.json": "d05636e8c4e4d75c611164e13c42ac4e23405892c076616fff551dbecc7708b1",
+    "docs/CODEX_PROGRESS.md": "0c8f99d76e0a1476b4a335e98f63731659443d65048cbbf9bd96eb175cfbe4d9",
+    "docs/CURRENT_STATUS_RU.md": "cd8b26b6cd3098fb54cecf0864c67735af261a8d4c96faef72497e98f6a7472a",
+    "docs/DB_NETWORK_FAULTS_RU.md": "0c44c024a5eb3daf6ae20350b4294bc8a481a915891684ba78c825b73470f913",
+    "tests/db_network_relay_fault_20261115.py": "ba5e1390a7a11225dac6442ca296102a8782745f9e78d81cf46c48dc112b9a0a",
+    "tests/integration/db_fault_wallet_20261115.php": "a94f30af1061932714ab9414a5a7a402169b598fb22ebdfc87a050c99f4c2701",
+    "tests/mysql_network_soak_20261115.py": "b4590a2df46e7f33999e2899a92fc54188dfa9ce89a072ca4dae98195fce6b99",
+    "verification/db-network-soak-2026-11-15/checks.json": "a24b7d6b7c10289d3240f51aed42cf417ce2d00c34d5ceb4f6cd38e74a419890",
+    "verification/db-network-soak-2026-11-15/cleanup.json": "b287976d91d503e87f2aa0ecd42f08c0ac69670dc0b1d748a3259b6347e342b2",
+    "verification/db-network-soak-2026-11-15/disk-pressure-recovery.json": "4e01b6cab8dfb0045ff1baa0502b1db707230795237f0a428379ebe16686dd5a",
+    "verification/db-network-soak-2026-11-15/mysql/continue": "803a509f095bab5dcbdbd07be078a791761fb34040d8e895144579f423a4a53c",
+    "verification/db-network-soak-2026-11-15/mysql/instance.json": "cc9cef8f140d49f13b9ef166a84dbd35dc6c318915327a6c0bf43c9094674637",
+    "verification/db-network-soak-2026-11-15/mysql/ready.json": "9aa2964abe6d74954b4bf16443fbe4d4dd2c8303b3a08317672d54fc5740639e",
+    "verification/db-network-soak-2026-11-15/mysql/result.json": "f11af638794c68711f90991ee1dbfa2ecc7d8c6e6750a955e4e1d3c8ee01b9d4",
+    "verification/db-network-soak-2026-11-15/network/continue": "e4dabffc1116b32092e2e8dac17576e1d41ab378d68f52afdc44782417381d80",
+    "verification/db-network-soak-2026-11-15/network/ready.json": "f808d76f48a0facb3a25436a836f264f212e1f33c5d900f064116903d28d701f",
+    "verification/db-network-soak-2026-11-15/network/relay.json": "02857ab4d3a5e929bd5e8bc82aceb99fd3e70fae6f3d5289f10d4f37bc6e3510",
+    "verification/db-network-soak-2026-11-15/network/result.json": "cb932eda29f9a71df1fd6d8b69fcee7149f0f1aae8e5e3bc8647695ccd55c5dc",
+    "verification/db-network-soak-2026-11-15/soak/fixture.json": "2e175ba9685c6886bf575f165cdba33622f75cca4304b9e8bdaca4bab73df9be",
+    "verification/db-network-soak-2026-11-15/soak/result.json": "1b9f6043d2c15a4b51c23dd4a72d12d368e35ebb6db8964c72b1e6478992508f"
+  }
+}

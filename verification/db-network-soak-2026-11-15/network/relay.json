@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "private_tcp_sessions_severed": 1,
+  "outage_db_not_ready": true,
+  "original_mysql_not_interrupted": true
+}

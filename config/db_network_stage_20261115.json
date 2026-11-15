@@ -1,0 +1,23 @@
+{
+  "version": "db-network-soak-20261115-v1",
+  "scope": "Separate real MySQL crash recovery, private TCP reset and 60-second four-writer synthetic-wallet check; not long-duration or production deployment",
+  "denominator": 3,
+  "current_completed": 3,
+  "tasks": [
+    {
+      "id": "isolated_mysql_crash",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/db-network-soak-2026-11-15/receipt.json"
+    },
+    {
+      "id": "private_tcp_reset",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/db-network-soak-2026-11-15/receipt.json"
+    },
+    {
+      "id": "bounded_concurrent_wallet_soak",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/db-network-soak-2026-11-15/receipt.json"
+    }
+  ]
+}

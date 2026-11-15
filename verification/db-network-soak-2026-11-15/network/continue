@@ -1,0 +1,1 @@
+Restore via fresh direct PDO; old connection must not replay COMMIT

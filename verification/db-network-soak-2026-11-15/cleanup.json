@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "own_mysql_container_removed": true,
+  "own_volume_removed": true,
+  "temporary_credentials_removed": true,
+  "original_database_not_interrupted": true,
+  "free_after_bytes": 1972736000
+}

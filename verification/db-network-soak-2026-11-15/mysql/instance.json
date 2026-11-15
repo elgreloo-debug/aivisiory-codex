@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "separate_mysql_container": "aivisiory-fault-db-20261115",
+  "same_container_restarted": true,
+  "persistent_disposable_volume": "aivisiory-fault-db-20261115-data",
+  "schema_only_no_user_data_copied": true,
+  "outage_db_not_ready": true
+}

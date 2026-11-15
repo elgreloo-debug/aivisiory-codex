@@ -1,0 +1,23 @@
+{
+  "status": "PASS_SCOPED",
+  "mysql_crash_checks": 8,
+  "tcp_reset_checks": 8,
+  "bounded_soak_checks": 9,
+  "bounded_soak_seconds": 60.23435711860657,
+  "concurrent_writers": 4,
+  "reserve_cancel_cycles": 944,
+  "source_schema_only": true,
+  "production_database_interrupted": false,
+  "real_funds": false,
+  "provider_api_calls": 0,
+  "disk_pressure_observed_free_bytes": 110301184,
+  "repeat_preflight_minimum_bytes": 3221225472,
+  "historical_failure": "Initial relay script path was missing due to wrong cwd; corrected and resumed only network/soak; successful MySQL phase not repeated",
+  "privacy_hardening": "Subprocess failures now omit command arguments and temporary credentials were removed",
+  "not_accepted": [
+    "Long-duration production load",
+    "Entire host loss",
+    "Production deployment",
+    "Unknown COMMIT acknowledgement after actual server-side commit"
+  ]
+}

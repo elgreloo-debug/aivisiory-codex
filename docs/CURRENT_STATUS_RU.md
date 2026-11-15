@@ -89,3 +89,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября — disk monitoring / application worker drills3/3 (+3)
 
 Плановый scheduler теперь содержит disk thresholds/локальные уведомления, свежий цикл после guarded restart подтверждён. Resource profile применён к реальным изолированным application worker:42financial assertions, SIGKILL8checks и cgroup OOM8checks с rollback/сохранением неизвестного резерва/однократным освобождением после подтверждённого stop. Постоянный production daemon/автоматический recovery неизвестных операций не включён. [Receipt](../verification/worker-recovery-2026-11-15/receipt.json), [подробности](WORKER_CRASH_RECOVERY_RU.md). Полные0/35,0/349 прежние.
+
+
+## 15 ноября — isolated MySQL/TCP recovery и bounded soak3/3 (+3)
+
+8crash+8TCP checks и60.23s/4writer/944wallet cycles PASS; основной MySQL не останавливался. Собственная отдельная БД/volume/credentials удалены. Disk monitor доказал LOW→healthy при реальном временном disk pressure. Для повтора требуется≥3GiB, сейчас≈1.8GiB; долгую нагрузку/потерю хоста/COMMIT-ack loss и production не закрывать. [Receipt](../verification/db-network-soak-2026-11-15/receipt.json), [подробности/блокеры](DB_NETWORK_FAULTS_RU.md). Полные0/35,0/349 сохранены.

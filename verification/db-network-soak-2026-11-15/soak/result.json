@@ -1,0 +1,27 @@
+{
+    "status": "PASS",
+    "checks": 9,
+    "seconds": 60.23435711860657,
+    "writers": 4,
+    "reserve_cancel_cycles": 944,
+    "writer_metrics": [
+        {
+            "cycles": 236,
+            "max_cycle_seconds": 0.023975133895874023
+        },
+        {
+            "cycles": 236,
+            "max_cycle_seconds": 0.02033209800720215
+        },
+        {
+            "cycles": 236,
+            "max_cycle_seconds": 0.01848006248474121
+        },
+        {
+            "cycles": 236,
+            "max_cycle_seconds": 0.0231020450592041
+        }
+    ],
+    "ledger_integrity": true,
+    "scope": "60-second bounded concurrent soak, not long-duration production certification"
+}
