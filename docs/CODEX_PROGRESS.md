@@ -4,11 +4,9 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Форма P05: подтверждён полный локальный HTTP сценарий
+## Форма P05: отдельные поля контекста
 
-29 PASS: реальный PHP/HTTP/Chromium/MySQL,EN/RU/UK/UA; ввод history/content_context→201Created→точный body→методика→HTML→permalink reopen→DB context/alerts. Cleanup без ошибок. [Протокол](../verification/decline-content-http-2026-11-15/r4/browser.json), [матрица](FIRST_PILOT_ACCEPTANCE_RU.md). Изолированный renderer36 PASS сохранён. Пробные ошибки были в тесте (200вместо201,relative URL); продукт не изменён.
-
-Остаются отдельные поля вместо JSON, расширение смысловых fixtures и ручные Safari/screen-reader/PDF. Полные0/35,0/349; API/списания выключены.
+Обязательные URL/метрика/IANA timezone/подтверждение полноты заменили видимое JSON-поле; внутренний carrier сохраняет контракт. Advanced JSON синхронизируется с полями. EN/RU/UK/UA подписи и aria-describedby. PASS77 реальных Chromium/HTTP/MySQL:валидация,JSON sync,POST,сохранение,permalink reopen;own cleanup PASS. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),verification/decline-content-fields-2026-11-15/receipt.json. Старый изолированный renderer36 относится к прежнему JSON UI. Остаток: независимые смысловые примеры,ручные Safari/screen-reader/PDF. Полные0/35,0/349;API/списания выключены.
 
 ## Текущий P05: контекст, представление и согласование качества
 

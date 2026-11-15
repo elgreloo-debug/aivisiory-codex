@@ -52,3 +52,9 @@
 Форма content branch проверена через настоящий локальный PHP/HTTP/Chromium/MySQL: ручное заполнение полей history/content_context, POST с201 Created, сохранённая версия методики, отображение страницы, постоянная ссылка и повторное чтение из БД. EN/RU/UK/UA:29 PASS, page errors отсутствуют, own fixtures/process/session cleanup без ошибок. Последний протокол verification/decline-content-http-2026-11-15/r4/browser.json. Пробные падения теста сохранены: неверное ожидание200 вместо201 и relative URL без baseURL; продукт не менялся ради PASS.
 
 Пункт полного HTTP submit/reopen закрыт в этой ограниченной области. Остаются отдельные удобные поля вместо JSON-объекта, расширенные независимые смысловые примеры и ручная приёмка Safari/screen-reader/PDF. Полные0/35,0/349 не повышены.
+
+## Отдельные поля контекста
+
+JSON-поле контекста в content-ветке скрыто как внутренний carrier; пользователю доступны обязательные поля URL страницы, метрика с allowlist, IANA timezone и checkbox подтверждения полноты. Count/day/USER_DECLARED задаются контрактом, пояснение о неподтверждённом источнике видно и связано через aria-describedby. Advanced JSON остаётся совместимым: его значения синхронизируются с полями. Checkbox не отмечается автоматически для пустой формы.
+
+77 реальных Chromium/HTTP/MySQL проверок EN/RU/UK/UA: подписи, обязательность, JSON sync, блокировка неполной формы, точный POST, сохранение и permalink reopen PASS. Own fixtures очищены. Протокол verification/decline-content-fields-2026-11-15/r2/browser.json. Изолированный старый renderer test относится к прежнему JSON-интерфейсу и не доказывает новые поля. Остаются расширение независимых смысловых примеров и ручная приёмка Safari/screen-reader/PDF; полные0/35,0/349.
