@@ -1,30 +1,18 @@
 # Краткий журнал Codex — 15 ноября 2026
 
-## Согласованный порядок дальнейшей работы
+## Согласованный порядок
 
-Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
+[ПланP0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Владелец поручил автономно выполнять доступные технические задачи без повторных продолжений. Production/публикации/платежи/платныеAPI не включать. Реальные блокеры фиксировать;не выдавать частичные доказательства за полную приёмку.
 
-## P05: исправлены бюджеты плотного контентного отчёта
+## Последний пакет P05:устойчивость,ошибки,бюджеты
 
-365integerpoints/358alerts/2047byteURL обнаружили REPORT/PDF_TOO_LARGE новой ветки. Scoped budgets6MiB/50000lines,compact chronology;legacy/provider/other budgets сохранены. PASS47MySQL/PDF/replay/ACL/366rollback,regression13+15+40. Peak92160000PHPbytes;неcontainerRSS/SLA. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),verification/decline-content-maximum-2026-11-15/receipt.json. Ручнаядоступность/Safari/PDF и полная эксплуатация открыты;0/35,0/349.
+Контрактdecline-content-daily-20261115:однастраница/метрика/count/IANA/day/complete/userdeclared,2..365целыхдневныхточекбезпропусков. Отдельныеполяформы/advancedJSONsync,evidence→recommendation→HTML/PDF→MySQL/replay. Разныеpage/metric/timezoneнесопоставимы. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md).
 
-## P05: исправлена сопоставимость контентных отчётов
+Новые проверки:408конкурентных(48групп,8fixturescleanup),522boundedload(64записи+64replay+64ошибки,4worker/128MiB),89HTTPbrowsererrors,14exactbudgets,9translation. Локальныеошибкиконтекста/timezoneиfocusисправлены. ОбщийконтекстPDFтеперьодинраз,64compactchecks;плотный365/358/2047byteURL47PASS. PHPpeak55.6MBvs92.2MB;PDFbudget25000lines,storage6MiB. Нагрузочныйпрофиль4.90/4.06сек,неSLA/RSS/endurance.
 
-Финальная сверка обнаружила пропуск content_context в identity сравнения. Исправлено: page/metric/timezone mismatch→INCOMPARABLE;missing/invalid new-method context fail closed;key order irrelevant. Методика comparison обновлена. PASS52 новых+28/54/193/86 regression+1064MySQL(80PDFtext). Planning blockers актуализированы, NO_GO. [Остаток](FIRST_PILOT_ACCEPTANCE_RU.md):ручные Safari/screen-reader/PDF и полная эксплуатационная/критериальная сверка. Полные0/35,0/349.
+Подтверждённые прежние профили:40literalcases×4locale1376PHP+40Fractionoracles;52identitycomparison+1425regression;52qualityconsistency;77formHTTP. Новыйпакет не повторяет их без изменения зависимостей. Общаярегрессия/миллионныйимпорт не запускались.
 
-## P05: независимые смысловые fixtures
-
-40 фиксированных примеров/4метрики/4локали:1376 PHP PASS;40 независимых Python Fraction сверок ожиданий PASS. Порог,округление,zero-base,recovery,successive declines,sampled;даты/evidence/рекомендации/repeat. Код расчёта менять не потребовалось. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),verification/decline-content-semantics-2026-11-15/receipt.json. Следующее: итоговая сверка критериев и ручные Safari/screen-reader/PDF;подлинность источника и полная эксплуатация не заявлены. Полные0/35,0/349;API/списания выключены.
-
-## Форма P05: отдельные поля контекста
-
-Обязательные URL/метрика/IANA timezone/подтверждение полноты заменили видимое JSON-поле; внутренний carrier сохраняет контракт. Advanced JSON синхронизируется с полями. EN/RU/UK/UA подписи и aria-describedby. PASS77 реальных Chromium/HTTP/MySQL:валидация,JSON sync,POST,сохранение,permalink reopen;own cleanup PASS. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),verification/decline-content-fields-2026-11-15/receipt.json. Старый изолированный renderer36 относится к прежнему JSON UI. Остаток: независимые смысловые примеры,ручные Safari/screen-reader/PDF. Полные0/35,0/349;API/списания выключены.
-
-## Текущий P05: контекст, представление и согласование качества
-
-Новая ветка decline-content-daily-20261115 принимает page_url/metric/count/IANA/day/complete/source; целые ежедневные счётчики без пропусков. Старый generic history сохранён. Контекст проходит alerts/evidence→рекомендацию→HTML/PDF→MySQL/replay. Машинные PDF Unicode-проверки не заменяют ручную приёмку.
-
-Последний пакет: противоречивые complete/timezone в _source_context отклоняются; sampled=true сохраняет наблюдения и подавляет рекомендации. PASS52 новых,30контракт/40цепочка/28MySQL/1504 прежняя quality truth table. [Матрица и остаток](FIRST_PILOT_ACCEPTANCE_RU.md). Доказательства verification/decline-content-quality-2026-11-15/receipt.json. Следующий пункт — схема формы content_context с браузерной проверкой; затем ручные Safari/screen-reader/PDF. Полные0/35,0/349, NO_GO. API/списания выключены. Старые sealed receipts не изменены; exact runtime hashes прежнего этапа не подтверждают новую ветку.
+ОстатокP05:ручныеSafari/screen-reader/PDF-UA,длительнаянагрузка/сбоиузла,финальнаяполнаякритериальнаясверка. Полные0/35,0/349,146bounded/203unproven baseline не повышен. Старыйdecline7/8—отдельныйисторическийscope. Sealedreceiptsсохранены;старыеexacthashesнеподтверждаютизменённыйruntime.
 
 ## Последний этап P0: исходные байты браузерного импорта — 15 ноября
 

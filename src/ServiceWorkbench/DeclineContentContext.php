@@ -17,10 +17,11 @@ final class DeclineContentContext {
  }
  public static function validate(mixed $value):array {
   $keys=['page_url','metric','unit','timezone','period','complete','source'];
-  if(!is_array($value)||count($value)!==count($keys)||array_diff($keys,array_keys($value)))throw new \InvalidArgumentException('INVALID_HISTORY');
+  if(!is_array($value)||count($value)!==count($keys)||array_diff($keys,array_keys($value)))throw new \InvalidArgumentException('INVALID_CONTENT_CONTEXT');
   $url=$value['page_url'];
-  if(!is_string($url)||strlen($url)>2048||!filter_var($url,FILTER_VALIDATE_URL)||!in_array(strtolower((string)parse_url($url,PHP_URL_SCHEME)),['https','http'],true)||parse_url($url,PHP_URL_USER)!==null||parse_url($url,PHP_URL_PASS)!==null||parse_url($url,PHP_URL_FRAGMENT)!==null)throw new \InvalidArgumentException('INVALID_HISTORY');
-  if(!in_array($value['metric'],['clicks','impressions','sessions','page_views'],true)||$value['unit']!=='count'||$value['period']!=='day'||$value['complete']!==true||$value['source']!=='USER_DECLARED'||!is_string($value['timezone'])||!in_array($value['timezone'],\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC),true))throw new \InvalidArgumentException('INVALID_HISTORY');
+  if(!is_string($url)||strlen($url)>2048||!filter_var($url,FILTER_VALIDATE_URL)||!in_array(strtolower((string)parse_url($url,PHP_URL_SCHEME)),['https','http'],true)||parse_url($url,PHP_URL_USER)!==null||parse_url($url,PHP_URL_PASS)!==null||parse_url($url,PHP_URL_FRAGMENT)!==null)throw new \InvalidArgumentException('INVALID_CONTENT_CONTEXT');
+  if(!in_array($value['metric'],['clicks','impressions','sessions','page_views'],true)||$value['unit']!=='count'||$value['period']!=='day'||$value['complete']!==true||$value['source']!=='USER_DECLARED')throw new \InvalidArgumentException('INVALID_CONTENT_CONTEXT');
+  if(!is_string($value['timezone'])||!in_array($value['timezone'],\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC),true))throw new \InvalidArgumentException('INVALID_SOURCE_TIMEZONE');
   return array_replace(array_fill_keys($keys,null),$value);
  }
 }
