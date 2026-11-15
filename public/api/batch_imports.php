@@ -4,6 +4,7 @@ require_once __DIR__.'/../../src/Security.php';require_once __DIR__.'/../../src/
 require_once __DIR__.'/../../src/ServiceWorkbench/BatchImportText.php';
 use AIVisiory\Security\{Security,SessionGuard};use AIVisiory\Infrastructure\Db;use AIVisiory\ServiceWorkbench\BatchImport as B;
 use AIVisiory\ServiceWorkbench\BatchImportText as T;
+if(($_SERVER['CONTENT_TYPE']??'')==='application/vnd.aivisiory.source'){require_once __DIR__.'/../../src/Http/RawSourceImportEndpoint.php';\AIVisiory\Http\RawSourceImportEndpoint::respond('batch');}
 Security::headers();header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');$method=$_SERVER['REQUEST_METHOD']??'';
 $lang=T::locale($_GET['lang']??'en');$send=static function(string $code,int $status)use(&$lang):void{http_response_code($status);echo json_encode(['error'=>$code,'message'=>T::message($code,$lang),'language'=>$lang],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);};
 if(!in_array($method,['GET','POST'],true)){header('Allow: GET, POST');$send('METHOD_NOT_ALLOWED',405);exit;}
@@ -15,6 +16,7 @@ try{
  $fields=$method==='GET'?match($action){'list'=>[],'status'=>['id'],default=>throw new InvalidArgumentException('INVALID_ACTION')}:match($action){'inspect'=>['service','native'],'create'=>['service','metadata','request_key'],'append'=>['id','sequence','payload'],'finish'=>['id','expected_rows','expected_sequence'],'cancel','delete_completed'=>['id'],default=>throw new InvalidArgumentException('INVALID_ACTION')};
  if(array_diff(array_keys($r),array_merge(['csrf','project_id','action','lang'],$fields)))throw new InvalidArgumentException('UNKNOWN_IMPORT_FIELD');
  $project=filter_var($r['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');$action=$r['action']??'status';if(!is_string($action))throw new InvalidArgumentException('INVALID_ACTION');$db=Db::connect();$t=$who['tenant_id'];$u=$who['user_id'];$id=$r['id']??'';if(!is_string($id))throw new InvalidArgumentException('INVALID_IMPORT_ID');
+ if($method==='POST'&&\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&in_array($action,['create','append','finish'],true)){if(!Security::projectAccess($db,$t,$u,$project))throw new RuntimeException('FORBIDDEN');throw new DomainException('RAW_SOURCE_REQUIRED');}
  if($method==='GET'&&$action==='list')$result=B::listing($db,$t,$u,$project);
  elseif($method==='GET'&&$action==='status')$result=B::status($db,$t,$u,$project,$id);
  elseif($method==='POST'&&$action==='inspect'){if(!Security::projectAccess($db,$t,$u,$project))throw new RuntimeException('FORBIDDEN');if(!is_string($r['service']??null)||!is_array($r['native']??null)||!is_array($r['native']['header']??null)||!is_int($r['native']['rows']??null)||array_diff(array_keys($r['native']),['header','rows']))throw new InvalidArgumentException('INVALID_NATIVE_MANIFEST');$result=['service'=>$r['service'],'metadata'=>\AIVisiory\ServiceWorkbench\NativeBatchImport::describe($r['service'],$r['native']['header'],$r['native']['rows'])];}

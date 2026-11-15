@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "output": "{\"status\":\"PASS\",\"checks\":42,\"scope\":\"Actual source bytes,server parsing\\/persistence,receipt,replay\\/conflict,canonical\\/native,limits,invalid semantics,revoked access and source cleanup\"}\n",
+  "error": ""
+}

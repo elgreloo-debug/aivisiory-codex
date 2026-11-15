@@ -1,0 +1,35 @@
+{
+  "version": "first-pilot-20261115-v1",
+  "status": "NO_GO",
+  "billing": "FREE_ONLY",
+  "publication_authorized": false,
+  "customer_access_enabled": false,
+  "accepted_services": [],
+  "candidates": [
+    {
+      "service": "decline_detection",
+      "factor_ids": [
+        "P05"
+      ],
+      "input_origins": [
+        "USER_SUPPLIED_DATA",
+        "USER_IMPORTED"
+      ],
+      "source_authenticity": "UNVERIFIED_USER_DECLARATION",
+      "algorithm": "Consecutive Gregorian observations,previous>0,drop at least20 percent,2..365 points",
+      "excluded_claims": [
+        "Root cause",
+        "Content quality",
+        "Confirmed traffic/revenue identity without explicit source contract",
+        "Forecast or guaranteed improvement"
+      ],
+      "blockers": [
+        "P05 content/metric source contract",
+        "Manual screen-reader/Safari/PDF-UA acceptance"
+      ]
+    }
+  ],
+  "readiness_checklist": "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+  "configuration_is_planning_only_not_a_runtime_allowlist": true,
+  "all_35_services_and_349_factors_retained": true
+}
