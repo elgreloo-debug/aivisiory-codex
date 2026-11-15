@@ -8,19 +8,15 @@
 
 SEO/local report:61HTTP/74translation/45Chromium PASS,ACL/locale/contrast/focus исправлены. Metadata bounded288checks/4workers PASS,неSLA. Comparison labels72+54/193/1064PASS. Offline snapshot Unicode/URL identity/short evidence/versions24+20+16gateway+13factorchainPASS;неSERP/качество/причинность. Подробности иограничения: [автономный отчёт](AUTONOMOUS_WORK_2026_11_15_RU.md). Полные0/35,0/349 не повышены.
 
-## Последняя автономная работа
+## Ранее подтверждённая инфраструктура
 
-[Отчёт и весь остаток](AUTONOMOUS_WORK_2026_11_15_RU.md). P05:408 concurrency,522 bounded load,101 HTTP errors,14 exact budgets,64 compact PDF,9 translation PASS. Контекст PDF один раз; плотный профиль47PASS, PHPpeak55.6MB вместо92.2MB, PDFlimit25000/storage6MiB. Новый numeric guard16+80precision+1376semantic PASS. Новые сообщения контекста/timezone и focus исправлены.
-
-Raw staging: symlink/права/неуспешные flock/chmod/quota writes/flush fail closed;12 isolated+46rawchain+11header+29operations PASS. Backup CLI: строгий KEEP1..365 до ключа/БД,16+13PASS. Operations READY, один backup аутентифицирован. Retention inventory78tables,unreviewed0,read-only.
-
-Новый restore drill BLOCKED: app-user не имеет прав на отдельную схему; authenticated-before-DDL/cleanup=true. Автопроверка отклонила создание временного пользователя с широкими wildcard ALL PRIVILEGES; команда не выполнена. Нужна одобренная maintenance-конфигурация. Не обходить отказ и не расширять права приложения. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md).
-
-Own fixtures/processes очищены; пустая service_runs уплотнена без удаления записей. Ключи, одна копия и sealed proofs сохранены. API/списания не использовались. PDF повторялся только после изменения соответствующего layout; миллионный импорт/общая регрессия не запускались. Один push завершённого автономного прохода.
+Raw staging fail-closed иbackupKEEP validation усилены;подробности в [автономном отчёте](AUTONOMOUS_WORK_2026_11_15_RU.md). Одна backup аутентифицирована,retention inventory78tables/unreviewed0 read-only. Новый restore BLOCKED:app-user не имеет прав на отдельную схему;создание временного wildcardALLPRIVILEGES пользователя отклонено auto-review и не исполнялось. Нужна разрешённая maintenance-конфигурация,отказ не обходить. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Ключи,одна копия,sealed proofs ирабочие данные сохранены.
 
 ## Текущий P05
 
-Sustained small-report profile:300.419s/4persistent workers/1200cycles/8408checks PASS. RSSmax29.26MiB,PHP6MiB,ростRSS≈1.34MiB. Guards/overlap/owncleanupPASS,DB/operationsREADY. Неmax-report endurance/SLA/контейнерныепределы. [Receipt](../verification/decline-content-sustained-2026-11-15/receipt.json). Следующийлокальныйпункт:content advice содержитgeneric-текст опропусках;исправитьтолькоэтуветку,проверитьлокали/PDF. Runtime вовремязамеране менялся.
+Content advice календаря исправлен отдельно от generic.7 профилей PASS:40новых/106/1376/40/64/28/47,включая dense365/358/2047URL,reportmax4835132bytes<6MiB,PHP56172544bytes. Текущий текст прошёл short persistent smoke,не новый300s. [Receipt](../verification/decline-content-advice-calendar-2026-11-15/receipt.json). Следующий доступный P0:общий межочередной бюджет offline/SEO/Groq;production не включать.
+
+Sustained small-report profile:300.419s/4persistent workers/1200cycles/8408checks PASS. RSSmax29.26MiB,PHP6MiB,ростRSS≈1.34MiB. Guards/overlap/owncleanupPASS,DB/operationsREADY. Неmax-report endurance/SLA/контейнерныепределы. [Receipt](../verification/decline-content-sustained-2026-11-15/receipt.json). Замер относится к прежним runtime hashes;следующее изменение текста проверено отдельно. Runtime вовремя замера не менялся.
 
 Автозапуск: timezone-calendar guard исправлен — пропущенные локальные даты отклоняются; DST23/25h и leap day допустимы. Историческое сравнение валидирует весь период без rewrite.92новых+16MySQL,18PHP-профилей/113Chromium PASS,cleanupPASS. [Receipt](../verification/decline-content-calendar-2026-11-15/receipt.json). Полные0/35,0/349;NO_GO.
 

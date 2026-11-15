@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_content_advice_calendar_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-advice-calendar-2026-11-15/report-logs/0-decline_content_advice_calendar_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":40,\"scope\":\"Content-specific calendar advice EN\\/RU\\/UK\\/UA,both origins,actual HTML\\/PDF text;generic wording and stored input preserved\"}\n",
+      "seconds": 0.27
+    },
+    {
+      "file": "tests/decline_specific_advice_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-content-advice-calendar-2026-11-15/report-logs/1-decline_specific_advice_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":106,\"scope\":\"Observed dates\\/values\\/gaps,no causal claim,quality and zero-base counterexamples EN\\/RU\\/UA\"}\n",
+      "seconds": 0.084
+    },
+    {
+      "file": "tests/decline_content_semantics_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-advice-calendar-2026-11-15/report-logs/2-decline_content_semantics_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":1376,\"cases\":40,\"locales\":4,\"scope\":\"Literal independent semantic oracles;synthetic declared data;not external-source\\/full\\/manual acceptance\"}\n",
+      "seconds": 0.113
+    },
+    {
+      "file": "tests/decline_content_chain_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-advice-calendar-2026-11-15/report-logs/3-decline_content_chain_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":40,\"scope\":\"Content identity in observations,recommendation,HTML,PDF generation and repeat;no visual\\/manual PDF acceptance\"}\n",
+      "seconds": 0.172
+    },
+    {
+      "file": "tests/decline_content_pdf_compact_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-advice-calendar-2026-11-15/report-logs/4-decline_content_pdf_compact_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":64,\"pdf_bytes\":{\"en\":496192,\"ru\":506812,\"uk\":503502,\"ua\":503502},\"scope\":\"Shared content printed once,all finding IDs and endpoints retained,no mutation;not visual\\/manual acceptance\"}\n",
+      "seconds": 0.226
+    },
+    {
+      "file": "tests/integration/decline_content_chain_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-advice-calendar-2026-11-15/report-logs/5-decline_content_chain_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":28,\"scope\":\"Actual isolated MySQL content context,method,evidence,replay,immutable saved report,invalid rejection\"}\n",
+      "seconds": 0.133
+    },
+    {
+      "file": "tests/integration/decline_content_maximum_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-advice-calendar-2026-11-15/report-logs/6-decline_content_maximum_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"report_bytes\":{\"en\":4452533,\"ru\":4835132,\"uk\":4824377,\"ua\":4824377},\"peak_bytes\":56172544,\"scope\":\"Actual disposable MySQL:365 integer points\\/358 alerts with2047byteURL fully saved andPDF EN\\/RU\\/UA,replay,ACL,366 rejected; other service512KiB unchanged\"}\n",
+      "seconds": 2.014
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -26,7 +26,9 @@
 
 Календарь P05 теперь отклоняет несуществующие локальные даты и не сравнивает такие исторические периоды. DST/leap/generic совместимость проверена;18 PHP-профилей и113 Chromium/HTTP/MySQL PASS. [Доказательство](../verification/decline-content-calendar-2026-11-15/receipt.json). Полный статус не повышен.
 
-Пятиминутный small-report профиль P05:4 постоянных процесса,1200 циклов/8408 проверок PASS;RSSmax29.26MiB/PHP6MiB,owncleanupPASS. Не максимальные отчёты/productionSLA. [Receipt](../verification/decline-content-sustained-2026-11-15/receipt.json). Следующий смысловой пункт — убрать generic-пояснение о пропусках из content-совета.
+Пятиминутный small-report профиль P05:4 постоянных процесса,1200 циклов/8408 проверок PASS;RSSmax29.26MiB/PHP6MiB,owncleanupPASS. Не максимальные отчёты/productionSLA. [Receipt](../verification/decline-content-sustained-2026-11-15/receipt.json). Этот смысловой пункт исправлен следующим пакетом.
+
+Content-совет теперь соответствует строгому календарю;generic не изменён.7 целевых профилей PASS,включая максимальные HTML/PDF/MySQL. [Receipt](../verification/decline-content-advice-calendar-2026-11-15/receipt.json). Нового300s замера изменённого текста не было,только short smoke. Следующий локальный P0 — общий межочередной бюджет.
 
 ## Следующие блокеры
 

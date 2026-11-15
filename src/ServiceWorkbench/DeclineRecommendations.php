@@ -33,7 +33,14 @@ final class DeclineRecommendations {
     "Repeat the analysis with a checked export for $a and $b using the same units and settings. A confirmed decline does not establish its cause; missing new data does not mean resolved."
    ]
   };
-  if(isset($e['content_context']))$problem=implode(' · ',DeclineContentContext::lines($e['content_context'],$lang)).' — '.$problem;
+  if(isset($e['content_context'])){
+   $problem=implode(' · ',DeclineContentContext::lines($e['content_context'],$lang)).' — '.$problem;
+   $steps[1]=match($lang){
+    'ru'=>'Контентный ряд должен содержать последовательные полные календарные дни в заявленном часовом поясе. День перехода на летнее или зимнее время длительностью 23 или 25 часов остаётся одним днём; пропущенные и несуществующие локальные даты отклоняются.',
+    'uk'=>'Ряд даних контенту має містити послідовні повні календарні дні в заявленому часовому поясі. День переходу на літній або зимовий час тривалістю 23 або 25 годин залишається одним днем; пропущені та неіснуючі локальні дати відхиляються.',
+    default=>'The content series must contain consecutive complete calendar days in the declared timezone. A 23- or 25-hour DST day is still one day; missing or nonexistent local dates are rejected.'
+   };
+  }
   $rec['problem']=$problem;$rec['recommended_fix']=$fix;$rec['implementation_steps']=$steps;$rec['verification_method']=$verify;return $rec;
  }
 }
