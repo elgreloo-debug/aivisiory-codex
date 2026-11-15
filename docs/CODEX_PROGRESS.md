@@ -4,19 +4,19 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап: безопасная очистка диска — 15 ноября
+## Последний этап: одна текущая recovery baseline — 15 ноября
 
-[Локальный этап](../config/storage_cleanup_stage_20261115.json) **3/3 (+3)**: Git storage compaction, obsolete generated cache removal, verified closed-binlog archival. [Receipt](../verification/safe-storage-cleanup-2026-11-15/receipt.json), [границы](SAFE_STORAGE_CLEANUP_RU.md).
+По явному поручению владельца не хранить множество отставных копий: [локальный этап](../config/current_baseline_storage_stage_20261115.json) **3/3 (+3)** — current backup/restore+keep1, пустые InnoDB allocation, retirement старых архивов. [Receipt](../verification/consolidate-current-2026-11-15/receipt.json), [инвентаризация/границы](CURRENT_BASELINE_STORAGE_RU.md).
 
-Git352MiB→74MiB:gc --no-prune/reflog expiry disabled на время команды, все11395objects/refs сохранены,fsck до/после PASS. Удалён только unused build cache6.233MB,68untracked.pyc и пустой старый log. Активные образы/контейнеры/DB volume не удалялись. Closed binlog30/31 заархивированы приватно(≈16.6MiB), каждый member SHA-256 проверен перед PURGE до32; active32 и прежний archive1–29 сохранены.
+Сначала encrypted current snapshot восстановлен в новой isolated schema и проверен по всем строкам.78таблиц/175записей сохранены. OPTIMIZE8таблиц только при точном COUNT=0,DDL и все table row digests неизменны. Основная БД физически662→18MiB. CHECK TABLE78/78 и42paid-workflow assertions PASS; после теста current DB digests снова совпали с оставленной копией.
 
-Диск≈1.8→2.4GiB, выигрыш≈560MiB. DB_READY/OPERATIONS_READY PASS, MySQL/scheduler healthy, same DB volume. Verification/backup/key/config/source/history сохранены; old restore schema не удалена без доказательства ненужности. Приложение не менялось, общая регрессия/PDF/import не повторялись. Full isolated MySQL drill всё ещё требует≥3GiB: для дополнительного запаса расширение диска либо проверенный offsite, не удаление доказательств.
+Удалены отставные retired-dev source/DB и v512handoff, два архива прежних binlog1–31, старые stream/legacy snapshots и old test restore schema. Все после verified current restore. Исторические pre-baseline PITR points намеренно retired по новой политике, не обещать наличие этих старых архивов. Active binlog32/основнойvolume/ключи/config сохранены. Одна working copy+Git history и одна encrypted current DB copy; backup_keep1 применён через guarded scheduler restart, fresh health PASS.
 
-Предыдущий fault/soak3/3: separate MySQL crash8checks, private TCP reset8checks,60.23s/4writers/944reserve-cancel cycles9checks;ledger PASS. [Receipt](../verification/db-network-soak-2026-11-15/receipt.json). Не production benchmark/long soak/host loss/COMMIT-ack loss. Own instance/volume/credentials удалены; наблюдался LOW→healthy disk signal при временнóм давлении.
+Диск≈2.4→3.4GiB(+≈1.02GiB), теперь выше3GiB test preflight. Verification≈927MiB не backup версии проекта, а нужные доказательства;147duplicate groups≈56MiB не hardlinked из-за coupling записи, reflink unavailable. Приватные ключи/оригинальные требования и validator сохранены. Публичные runtime algorithms не менялись; операторская одноразовая maintenance CLI имеет disposable/maintenance/schema/proof guards.
 
-Worker/disk3/3: scheduled disk alerts, actual isolated512MiB/CPU1/PID32/RO/tmpfs16MiB worker, SIGKILL/OOM8+8recovery,42financial PASS. [Receipt](../verification/worker-recovery-2026-11-15/receipt.json). Runtime healthchecks applied,same DB volume;[receipt](../verification/runtime-rollout-2026-11-15/receipt.json). Browser image удалён как unused cache, перед browser tests rebuild. Production dispatch/billing выключены.
+Предыдущие storage gc/cache/binlog reports остаются историческими: внешние binlog-архивы впоследствии retired, хотя их hashes в proof сохранены. Fault/soak3/3:separate MySQL8checks/TCP8checks/60.23s4writers944cycles9checks;[receipt](../verification/db-network-soak-2026-11-15/receipt.json). Worker/disk3/3:actual isolated512MiB/CPU1/PID32, SIGKILL/OOM8+8,42financial;[receipt](../verification/worker-recovery-2026-11-15/receipt.json). Production dispatch/billing выключены.
 
-Открыты capacity/long load,host/partition/COMMIT-ack-loss recovery,offsite/PITR и production target/access/HTTPS/secrets/roles. Production NO-GO;client row/source bytes preflight доступен локально. Полные0/35,0/349 не изменены.
+Открыты long load/host/partition/COMMIT-ack-loss,offsite/PITR/production target/access/HTTPS/secrets/roles. Production NO-GO;client row/source bytes preflight доступен локально. Полные0/35,0/349 не изменены.
 
 ## Уточнение правил экономии
 

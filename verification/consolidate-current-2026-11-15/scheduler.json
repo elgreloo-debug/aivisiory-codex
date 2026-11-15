@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "backup_keep": 1,
+  "fresh_health": {
+    "state": "SUCCEEDED",
+    "completed_at": 1794705377,
+    "next_at": 1794705437,
+    "result": {
+      "requires_attention": false,
+      "alert_emitted": false,
+      "disk": {
+        "requires_attention": false,
+        "filesystems": {
+          "application": {
+            "state": "OK",
+            "requires_attention": false,
+            "free_bytes": 3653500928,
+            "total_bytes": 8417406976
+          },
+          "backup": {
+            "state": "OK",
+            "requires_attention": false,
+            "free_bytes": 3653500928,
+            "total_bytes": 8417406976
+          }
+        },
+        "policy": "Warn below 1 GiB or 10 percent; no automatic deletion"
+      }
+    },
+    "notification": null
+  },
+  "restart_under_execution_lock": true
+}

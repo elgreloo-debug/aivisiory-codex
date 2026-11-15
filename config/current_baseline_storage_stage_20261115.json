@@ -1,0 +1,23 @@
+{
+  "version": "current-baseline-storage-20261115-v1",
+  "scope": "Retain one current verified DB recovery baseline, compact empty InnoDB allocation and retire obsolete historical backup versions; no service acceptance claims",
+  "denominator": 3,
+  "current_completed": 3,
+  "tasks": [
+    {
+      "id": "current_backup_restore_and_single_retention",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/consolidate-current-2026-11-15/receipt.json"
+    },
+    {
+      "id": "empty_innodb_storage_compaction",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/consolidate-current-2026-11-15/receipt.json"
+    },
+    {
+      "id": "obsolete_historical_copy_retirement",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/consolidate-current-2026-11-15/receipt.json"
+    }
+  ]
+}

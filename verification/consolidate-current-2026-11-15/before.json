@@ -1,0 +1,5 @@
+{
+  "free_bytes": 2560053248,
+  "current_commit": "7078fa575ca34ce8c11a9986f96acb3c66951302",
+  "policy": "Keep current working checkout and one authenticated restored current DB backup; retire obsolete historical copies"
+}
