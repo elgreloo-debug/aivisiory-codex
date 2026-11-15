@@ -16,9 +16,17 @@ final class ProcessDeadline {
     if(!$state['running']){$code=$state['exitcode'];break;}
     // Trusted, bounded supervisor probe only; it must not perform unbounded I/O.
     if($healthCheck!==null&&$termAt===null&&$elapsed>=$nextHealth){
-     try{$healthy=$healthCheck()===true;}catch(\Throwable $e){$healthy=false;}
+     try{$healthy=$healthCheck($out)===true;}catch(\Throwable $e){$healthy=false;}
      $elapsed=(hrtime(true)-$start)/1e9;$nextHealth=$elapsed+1.0;
-     if(!$healthy){$guardFailed=true;$termAt=$elapsed;proc_terminate($p,15);}
+     if(!$healthy){
+      // A completed child normally closes its PDO; do not turn completion into dependency failure.
+      $after=proc_get_status($p);if(!$after['running']){
+       // The child may have produced its final output while the bounded probe was running.
+       foreach([1,2] as $i){$chunk=stream_get_contents($pipes[$i],65536);if(is_string($chunk)){if($i===1)$out.=substr($chunk,0,max(0,65536-strlen($out)));else $err.=substr($chunk,0,max(0,65536-strlen($err)));}}
+       $state=$after;$code=$after['exitcode'];break;
+      }
+      $guardFailed=true;$termAt=$elapsed;proc_terminate($p,15);
+     }
     }
     if($elapsed>=$seconds&&$termAt===null){$timedOut=true;$termAt=$elapsed;proc_terminate($p,15);}
     if($termAt!==null&&$elapsed-$termAt>=1&&$killAt===null){$killAt=$elapsed;proc_terminate($p,9);}

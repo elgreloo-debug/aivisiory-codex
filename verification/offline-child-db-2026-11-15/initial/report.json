@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/process_deadline_health_20261115.php",
+      "status": "PASS",
+      "log": "verification/offline-child-db-2026-11-15/initial/report-logs/0-process_deadline_health_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":11,\"scope\":\"Real local child termination and periodic trusted health probe;not process-tree\\/OS fencing\"}\n",
+      "seconds": 3.159
+    },
+    {
+      "file": "tests/integration/offline_db_loss_20261115.php",
+      "status": "PASS",
+      "log": "verification/offline-child-db-2026-11-15/initial/report-logs/1-offline_db_loss_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":6,\"scope\":\"Own disposable MySQL connection killed by trusted child;bounded separate-process probe;confirmed child stop,manual review hold,no automatic retry\\/settlement;healthy deadline\"}\n",
+      "seconds": 1.245
+    },
+    {
+      "file": "tests/test_offline_batch_worker_v351.php",
+      "status": "PASS",
+      "log": "verification/offline-child-db-2026-11-15/initial/report-logs/2-test_offline_batch_worker_v351.log",
+      "exit_code": 0,
+      "output": "PASS offline batch worker v351\n",
+      "seconds": 0.076
+    }
+  ],
+  "assertions_enabled": true
+}

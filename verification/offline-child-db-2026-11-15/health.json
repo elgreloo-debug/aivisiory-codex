@@ -1,0 +1,57 @@
+{
+  "src/Services/ProcessDeadline.php": {
+    "code": 0,
+    "stdout": "No syntax errors detected in src/Services/ProcessDeadline.php",
+    "stderr": ""
+  },
+  "src/Services/JobSupervisor.php": {
+    "code": 0,
+    "stdout": "No syntax errors detected in src/Services/JobSupervisor.php",
+    "stderr": ""
+  },
+  "scripts/probe_mysql_connection.php": {
+    "code": 0,
+    "stdout": "No syntax errors detected in scripts/probe_mysql_connection.php",
+    "stderr": ""
+  },
+  "scripts/run_claimed_job.php": {
+    "code": 0,
+    "stdout": "No syntax errors detected in scripts/run_claimed_job.php",
+    "stderr": ""
+  },
+  "tests/process_deadline_health_20261115.php": {
+    "code": 0,
+    "stdout": "No syntax errors detected in tests/process_deadline_health_20261115.php",
+    "stderr": ""
+  },
+  "tests/integration/offline_db_loss_20261115.php": {
+    "code": 0,
+    "stdout": "No syntax errors detected in tests/integration/offline_db_loss_20261115.php",
+    "stderr": ""
+  },
+  "tests/integration/paid_workflow_v516.php": {
+    "code": 0,
+    "stdout": "No syntax errors detected in tests/integration/paid_workflow_v516.php",
+    "stderr": ""
+  },
+  "db": {
+    "code": 0,
+    "stdout": "DB_READY",
+    "stderr": ""
+  },
+  "operations": {
+    "code": 0,
+    "stdout": "OPERATIONS_READY",
+    "stderr": ""
+  },
+  "queue": {
+    "code": 0,
+    "stdout": "{\"checked_at\":\"2026-11-15T22:10:21Z\",\"queue_counts\":[],\"groq_counts\":[],\"seo_counts\":[],\"seo_stale_running\":0,\"oldest_pending_seconds\":0,\"stale_running\":0,\"terminal_unreconciled\":0,\"review_required\":0,\"requires_attention\":false,\"policy\":\"Read-only; stale RUNNING needs worker\\/dependency investigation before any financial action\"}",
+    "stderr": ""
+  },
+  "flags": {
+    "code": 0,
+    "stdout": "{\"pilot\":false,\"dispatch\":false,\"billing\":false}",
+    "stderr": ""
+  }
+}

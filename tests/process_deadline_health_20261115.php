@@ -19,4 +19,6 @@ dh(!$r['guard_failed']&&$r['timed_out']&&$r['stop_confirmed'],'healthy probe pre
 $start=hrtime(true);$r=D::run($loop,15,'',static function()use($loop):bool{$probe=D::run($loop,1);return $probe['stop_confirmed']&&!$probe['timed_out'];});
 dh($r['guard_failed']&&$r['stop_confirmed']&&!$r['timed_out'],'hung probe has its own process deadline');
 dh((hrtime(true)-$start)/1e9<5,'hung probe cannot consume full work deadline');
+$r=D::run([PHP_BINARY,'-r','usleep(30000);echo "completed";fwrite(STDERR,"final-error");'],3,'',static function(){usleep(150000);return false;});
+dh(!$r['guard_failed']&&$r['stop_confirmed']&&$r['exit_code']===0&&$r['stdout']==='completed'&&$r['stderr']==='final-error','completion during probe wins dependency race');
 echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real local child termination and periodic trusted health probe;not process-tree/OS fencing']).PHP_EOL;

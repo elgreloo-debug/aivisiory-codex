@@ -1,0 +1,84 @@
+{
+  "status": "PASS_BOUNDED_SUPERVISED_OFFLINE_CHILD_CONNECTION",
+  "base_commit": "a7f7e749d30d477562acb0b948544d3034662395",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "Normal JobSupervisor::run requires child connection handshake. Trusted custom commands opt in explicitly. Parent and child checked by one bounded readonly probe. Not unsupervised CLI or other workers.",
+  "verification": {
+    "php_profiles": 6,
+    "process_health_checks": 12,
+    "own_db_loss_checks": 10,
+    "queue_fault_checks": 111,
+    "heap_checks": 21,
+    "paid_assertions": 52,
+    "paid_batch": 2,
+    "final_output_race_regression_profiles": 3
+  },
+  "reuse_note": "Paid and six-profile reports preceded final bounded stdout/stderr drain fix; finance and guard policy unchanged, final process race and dependency profiles validate the changed output path. No mass PDF/import/browser rerun.",
+  "fixed_defects": [
+    "Late connection close after successful child completion must not manufacture dependency failure",
+    "Preserve final stdout/stderr when child finishes during failed probe",
+    "Handshake grace starts after claim, not before mutex wait"
+  ],
+  "safety": {
+    "only_own_disposable_connections_killed": true,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "production_enabled": false,
+    "pilot_globally_enabled": false,
+    "automatic_retry_or_release_after_connection_loss": false
+  },
+  "remaining": [
+    "Groq/SEO/monitor/HTTP guards",
+    "Direct unsupervised paths",
+    "Host/container CPU/RSS/disk and process-tree fencing",
+    "Node/network/container faults and sustained maximum load"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/offline_child_connection_stage_20261115.json": "5fa1ae33f97c2a95710ada868512c1aa3db0f9f66bca2e75548489e844bff9f8",
+    "docs/CODEX_PROGRESS.md": "241ae01ad7d399de9b4d935886b2c75f45a18db85ae289feb6503cbc9870afb7",
+    "docs/CURRENT_STATUS_RU.md": "a80f7222b6e5f1b9c532818801e19629a4c62ace08112b7c69d28f5c8abe3d44",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "4b3ca2c6c20c064242d39a3bdbcdd83dc06f64a5f35b483c484e38365c147e75",
+    "scripts/probe_mysql_connection.php": "a3155778efba2342c83a35059593e6d01092a2112a5d143cf2497f02f80c9d6b",
+    "scripts/run_claimed_job.php": "40db6324758c6390064a7fce3bbff046506513ec78d9d84fad333f38c8b6bddc",
+    "src/Services/JobSupervisor.php": "d6690309f9a56e71c09d7a18dbf4cb34fcee8aa1aeaf652e343ce40e8b62a3b2",
+    "src/Services/ProcessDeadline.php": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+    "tests/integration/offline_db_loss_20261115.php": "6f458b3eadb3176e0cd3c93378d8bf758916f62d17cfe3f4b75ccca0e8eaaa5d",
+    "tests/integration/paid_workflow_v516.php": "84e2d51cda75d283e13d55294aff59ef80449415e243f100bab6fd358e8d94f0",
+    "tests/process_deadline_health_20261115.php": "22d27b74c2ba6f9eca9a5a5255b60028e4a782e391981ffbf7342764389187c1",
+    "verification/offline-child-db-2026-11-15/child/report-logs/0-process_deadline_health_20261115.log": "d1311d8d915eb63c753903c5dd25910068a18d03f27ed7064518ad47aad0db7f",
+    "verification/offline-child-db-2026-11-15/child/report-logs/1-offline_db_loss_20261115.log": "8f11ec91ff737127c9aa284c49e58457fba0b4f3918435008ef41d92614bc689",
+    "verification/offline-child-db-2026-11-15/child/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-child-db-2026-11-15/child/report.json": "35860ba5d7c4816cf38a5a74af31d9a24957a608226f346f124c4492796697bf",
+    "verification/offline-child-db-2026-11-15/final/report-logs/0-process_deadline_health_20261115.log": "d1311d8d915eb63c753903c5dd25910068a18d03f27ed7064518ad47aad0db7f",
+    "verification/offline-child-db-2026-11-15/final/report-logs/1-process_deadline_v516.log": "b3fccfdb3f6487030da7438c2393d92db782b52931d73db1abc8b7d0a8095ecf",
+    "verification/offline-child-db-2026-11-15/final/report-logs/2-offline_worker_limits_20261113.log": "df80edc673b9205fbbf320c2211fd0932ca56c41832966c1bd52e78461983594",
+    "verification/offline-child-db-2026-11-15/final/report-logs/3-offline_db_loss_20261115.log": "8f11ec91ff737127c9aa284c49e58457fba0b4f3918435008ef41d92614bc689",
+    "verification/offline-child-db-2026-11-15/final/report-logs/4-test_offline_batch_worker_v351.log": "57e6cec302386a6b08bb89d48aa209613e5997ada9fb40aff418662916556450",
+    "verification/offline-child-db-2026-11-15/final/report-logs/5-queue_faults_20261109.log": "ccebec2e8b4f1f2abe31b695a9e7a88d249c4fc9bce99011bf68aa7447ab1625",
+    "verification/offline-child-db-2026-11-15/final/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-child-db-2026-11-15/final/report.json": "892a7a16089101883fb51a81d0103a3dafb532d14dc3444d2df2a3f45a3e64e2",
+    "verification/offline-child-db-2026-11-15/health.json": "3ccdb68399ca4a23dacf8af016d20b138b7a67291152a63700d15089d92d3d79",
+    "verification/offline-child-db-2026-11-15/initial/report-logs/0-process_deadline_health_20261115.log": "a77c810d79183f7f064da026f16f59607441543ac3972aa6743459c620561a21",
+    "verification/offline-child-db-2026-11-15/initial/report-logs/1-offline_db_loss_20261115.log": "ef34953e31a269b6a6b6d82b2b6a5c8e7e7af31678326f38dd7cb4b56f271623",
+    "verification/offline-child-db-2026-11-15/initial/report-logs/2-test_offline_batch_worker_v351.log": "57e6cec302386a6b08bb89d48aa209613e5997ada9fb40aff418662916556450",
+    "verification/offline-child-db-2026-11-15/initial/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-child-db-2026-11-15/initial/report.json": "2ef621eab90fd7816d6f862f8e84eeb1c220b3183c91730c742da05e8f920428",
+    "verification/offline-child-db-2026-11-15/output-race/report-logs/0-process_deadline_health_20261115.log": "d1311d8d915eb63c753903c5dd25910068a18d03f27ed7064518ad47aad0db7f",
+    "verification/offline-child-db-2026-11-15/output-race/report-logs/1-process_deadline_v516.log": "b3fccfdb3f6487030da7438c2393d92db782b52931d73db1abc8b7d0a8095ecf",
+    "verification/offline-child-db-2026-11-15/output-race/report-logs/2-offline_worker_limits_20261113.log": "df80edc673b9205fbbf320c2211fd0932ca56c41832966c1bd52e78461983594",
+    "verification/offline-child-db-2026-11-15/output-race/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/offline-child-db-2026-11-15/output-race/report.json": "297952ae30c6ef9b7e051b288f14806811d8e3a3ccc6c9a7c1c985a1d8f44039",
+    "verification/offline-child-db-2026-11-15/paid-run.json": "726ab9f75353eddbc76a7231676ba2c58e8cbf3f24fcd46eeed5a06035a5811a",
+    "verification/offline-child-db-2026-11-15/paid/paid-workflow.json": "d827de543c7c665fdc22ac4b9d2446618b17da9f254354e7ca9cc42ec6fd63c4",
+    "verification/offline-child-db-2026-11-15/paid/queue-load.json": "8d0ec8fdc9f797a2441c93446094e8c89dc085eea97df4125d91c281d2faae43"
+  }
+}

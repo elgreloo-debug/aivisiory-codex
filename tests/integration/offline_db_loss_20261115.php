@@ -21,6 +21,16 @@ try{
  $parent=AIVisiory\Infrastructure\Db::connect();$job=$make();$out=S::runWithTrustedCommand($parent,$f->user,$f->projects[0],$job,1,[PHP_BINARY,'-r','while(true)usleep(10000);']);
  dbLossCheck($out['status']==='FAILED'&&$out['timed_out']&&$out['stop_confirmed'],'healthy DB preserves deadline failure');
  dbLossCheck(array_slice(R::read($db,$f->user,$f->projects[0],$job)['events'],-1)[0]['error']==='EXECUTION_TIMEOUT','timeout reason persisted');
+ $parent=AIVisiory\Infrastructure\Db::connect();$job=$make();
+ $childBody='require '.var_export(realpath(__DIR__.'/../../src/Db.php'),true).';$own=AIVisiory\\Infrastructure\\Db::connect();$id=(int)$own->query("SELECT CONNECTION_ID()")->fetchColumn();echo "AIVISIORY_CHILD_DB ".$id."\\n";flush();$killer=AIVisiory\\Infrastructure\\Db::connect();$killer->exec("KILL CONNECTION ".$id);while(true)usleep(10000);';
+ $out=S::runWithTrustedCommand($parent,$f->user,$f->projects[0],$job,15,[PHP_BINARY,'-r',$childBody],true);
+ dbLossCheck($out['status']==='RUNNING'&&$out['stop_confirmed']&&$out['reason']==='DEPENDENCY_UNAVAILABLE'&&$out['child_connection_reported'],'child connection loss stops computing child');
+ dbLossCheck((int)$parent->query('SELECT 1')->fetchColumn()===1,'parent connection remains healthy');
+ dbLossCheck(R::read($db,$f->user,$f->projects[0],$job)['status']==='RUNNING','child loss preserves durable review hold');
+ R::advance($db,$f->user,$f->projects[0],$job,2,'FAILED','TEST_CONFIRMED_CHILD_STOP');
+ $job=$make();$out=S::runWithTrustedCommand($parent,$f->user,$f->projects[0],$job,10,[PHP_BINARY,'-r','while(true)usleep(10000);'],true);
+ dbLossCheck($out['status']==='RUNNING'&&$out['stop_confirmed']&&$out['reason']==='DEPENDENCY_UNAVAILABLE'&&!$out['child_connection_reported'],'missing required handshake fails closed');
+ R::advance($db,$f->user,$f->projects[0],$job,2,'FAILED','TEST_CONFIRMED_CHILD_STOP');
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Own disposable MySQL connection killed by trusted child;bounded separate-process probe;confirmed child stop,manual review hold,no automatic retry/settlement;healthy deadline']).PHP_EOL;
 }finally{
  if($db->inTransaction())$db->rollBack();
