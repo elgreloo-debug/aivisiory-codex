@@ -25,7 +25,7 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 - Полная приёмка **0/35 сервисов и 0/349 факторов**,146 bounded/203 unproven. Scoped PASS не повышает полную приёмку. [Baseline r22](../verification/acceptance-control-2026-11-10-r22/summary.json).
 - Production dispatch/клиентские списания выключены; verified_fixed_prices.json пуст. Baseline пилота выбран; применение всех runtime-настроек не доказано. [Текущий статус](CURRENT_STATUS_RU.md).
 - Groq реально проверен в Actions worker через GitHub Secret:24 запроса,13718 reported tokens, reference estimate3670microUSD — не invoice. Текущие bounded EN positives9/9 составлены из нескольких запусков; полный смысл, RU/UA/negative/boundary, постоянный deployment worker, invoice и длительная эксплуатация остаются открытыми. [Receipt](../verification/groq-worker-live-2026-11-11/receipt.json), [остаток](GROQ_CLOSURE_RU.md).
-- [Аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV;11исправлены адресно,9MySQLпрофилейPASS.1195PHP/29JSsyntax,119receiptmaps/9965hashrefs:artifact corruption0,source drift отдельно.40файлов/2.15MiB удалены,Gitgc/ fsckPASS. Не новый576PASS и не полнаяприёмка;массовыеDBпрофили не повторялись.
+- [Аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV;11исправлены адресно,9DBпрофилейPASS. Исторические syntax/receipt/cleanup результаты там; не новая общая регрессия.
 - Последние закрытые дефекты:metadata canonical raw/encoded URL syntax иguards content UTF8/NUL/sentenceText≤2MiB. Проверенные valid алгоритмы сохранены. [Metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md), [content receipt](../verification/content-input-guards-2026-11-12/receipt.json).
 - Сохранённые HTML/PDF дополнительно проверены без rerender:216 сверок/21 пара,60artifact hashes, negative numeric/zero-baseline cases. [Receipt](../verification/saved-text-oracles-2026-11-12/receipt.json).
 
@@ -45,9 +45,13 @@ POST local/page_set/service/import иGET service PDF/CSV/compare/page_setPDF и�
 
 4/4 локально, +4: при pilotYES один общий active/project для защищённых HTTP и offline/SEO/Groq; queued2 сохранён. HTTP проверяет очереди под коротким общим mutex, worker учитывает sync lock, SQL selection пропускает занятый проект.6 process races, held-slot/refusal/retry/финансы/другой проект;100 shared checks, всего9PHP-профилей PASS. HTTP72+Groq42+offline44=158 PASS, owncleanup, DB/operationsREADY, очереди пусты. Старый разрушительный SEO test защищённо SKIP/exit2 (runnerFAIL): пустая БД недоступна, защиту не обходили; реальные текущие SEO paths проверены безопасными профилями. [Receipt](../verification/combined-work-budget-2026-11-15/receipt.json),[rollout](WORKER_QUEUE_BUDGETS_RU.md). Pilot/production/billingoff; полные0/35,0/349 иNO_GO. Далее: deadline и fencing при DB-loss, CPU/RSS/disk и другие endpoints.
 
-## Offline supervisor и DB-loss — текущая точка
+## Offline DB-loss — завершённый parent-этап
 
-4/4 локально,+4: ProcessDeadline поддерживает trusted bounded health probe; JobSupervisor наблюдает родительский connection ID отдельным CLI probe с2s deadline/1s паузой. При отказе останавливает child, сохраняет RUNNING/MANUAL_REVIEW и резерв; без автоповтора/settlement. Проверены только собственные disposable connections.6PHP-профилей PASS(11health/6DBloss/111fault/21heap плюс2контракта), DEMO paid47 assertions/pilotYES/batch2 PASS; финальные логи безwarnings. Ранние ошибки оснастки исправлены/сохранены. [Receipt](../verification/offline-db-loss-2026-11-15/receipt.json),[scope/rollout](WORKER_QUEUE_BUDGETS_RU.md). DB/operationsREADY,очереди пусты;production/billingoff. Далее:child PDO при живом parent,Groq/SEO/HTTP guards иhost/containerCPU/RSS/disk/deadline; не считать их закрытыми. Полные0/35,0/349;NO_GO.
+4/4: bounded probe родительского PDO, child stop иRUNNING/MANUAL_REVIEW безавтоповтора/settlement.6PHP-профилей+47DEMO assertions, [receipt](../verification/offline-db-loss-2026-11-15/receipt.json). Наблюдение child при живомparent добавлено ниже; исторические доказательства не переписаны.
+
+## Offline child PDO — текущая точка
+
+4/4,+4: штатный JobSupervisor/run_claimed_job сообщает child connection ID до вычислений, supervisor проверяет parent+child одним bounded probe. Handshake grace3s послеclaim; custom trusted commands — явныйopt-in, unsupervised paths не покрыты. Учтена гонка штатного завершения/закрытияPDO, финальныйstdout/stderr сохранён.6PHP-профилейPASS(12health/10DBloss/111fault/21heap+2контракта), DEMO52 assertions/pilotYES/batch2 PASS; output-race отдельно3профиляPASS безповторафинансов. [Receipt](../verification/offline-child-db-2026-11-15/receipt.json),[границы](WORKER_QUEUE_BUDGETS_RU.md). DB/operationsREADY,очереди пусты;production/billing/pilotoff. ДалееGroq/SEO/monitor/HTTP guards,host/containerCPU/RSS/disk/deadline иизолированные сбои. Полные0/35,0/349;NO_GO.
 
 ## Следующий шаг и блокеры
 

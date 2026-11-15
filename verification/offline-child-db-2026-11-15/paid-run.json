@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "PASS 52 paid workflow assertions\n",
+  "stderr": "",
+  "batch": 2,
+  "db_loss_sides": [
+    "parent",
+    "child"
+  ],
+  "pilot": true,
+  "scope": "Synthetic wallet and real local child only;no actual charges"
+}

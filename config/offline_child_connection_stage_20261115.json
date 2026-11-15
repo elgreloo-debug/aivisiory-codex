@@ -1,0 +1,37 @@
+{
+  "version": "offline-child-connection-20261115-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "required_normal_child_connection_handshake",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "bounded_dual_connection_probe",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "completion_race_and_synthetic_financial_hold",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "targeted_regression_health_and_continuation",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "normal_run_child_probe_required": true,
+  "trusted_custom_commands_require_explicit_opt_in": true,
+  "handshake_grace_seconds": 3,
+  "probe_deadline_seconds": 2,
+  "probe_checks_parent_and_child_in_one_process": true,
+  "globally_enabled_pilot": false,
+  "production_enabled": false,
+  "evidence": "verification/offline-child-db-2026-11-15/receipt.json",
+  "remaining": [
+    "Groq/SEO/monitor/synchronous HTTP guards",
+    "direct unsupervised execution",
+    "host/container CPU/RSS/disk and process-tree fencing",
+    "node/network/container failure and sustained maximum load"
+  ]
+}

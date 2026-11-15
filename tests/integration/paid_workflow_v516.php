@@ -110,12 +110,13 @@ try{
  $super=\AIVisiory\Services\JobSupervisor::run($db,$user,$project,$largeJob['job_id'],15);
  expect516('200 KiB supplied HTML persists and executes through large store',fn()=>$super['status']==='SUCCEEDED');
  $oversize=['blob'=>str_repeat('x',\AIVisiory\Services\OfflineJobQueue::MAX_INPUT_BYTES+1)];reject516('above 2 MiB remains bounded',fn()=>\AIVisiory\Services\OfflineJobQueue::encodeInput($oversize));
- if(getenv('AIVISIORY_PAID_WORKFLOW_DB_LOSS')==='YES'){
+ if(getenv('AIVISIORY_PAID_WORKFLOW_DB_LOSS')==='YES')foreach(['parent','child'] as $lostSide){
   [$rid,$lostJob]=$prepare();$lostReservation=$reserve($lostJob['job_id']);$beforeLoss=WalletIntegrityAudit::inspect($db,$wallet);$reservedQuery=$db->prepare('SELECT reserved_cents FROM wallet_accounts WHERE id=?');$reservedQuery->execute([$wallet]);$beforeReserved=(int)$reservedQuery->fetchColumn();
   $lostParent=\AIVisiory\Infrastructure\Db::connect();$lostConnection=(int)$lostParent->query('SELECT CONNECTION_ID()')->fetchColumn();
   $killCode='require "src/Db.php";$db=AIVisiory\\Infrastructure\\Db::connect();$db->exec("KILL CONNECTION '.$lostConnection.'");while(true)usleep(10000);';
-  $lostResult=\AIVisiory\Services\JobSupervisor::runWithTrustedCommand($lostParent,$user,$project,$lostJob['job_id'],15,[PHP_BINARY,'-r',$killCode]);
-  expect516('DB loss confirms child stop but requires review',fn()=>$lostResult['stop_confirmed']&&$lostResult['status']==='RUNNING'&&$lostResult['reason']==='DEPENDENCY_UNAVAILABLE');
+  if($lostSide==='child')$killCode='require "src/Db.php";$own=AIVisiory\\Infrastructure\\Db::connect();$id=(int)$own->query("SELECT CONNECTION_ID()")->fetchColumn();echo "AIVISIORY_CHILD_DB ".$id."\\n";flush();$killer=AIVisiory\\Infrastructure\\Db::connect();$killer->exec("KILL CONNECTION ".$id);while(true)usleep(10000);';
+  $lostResult=\AIVisiory\Services\JobSupervisor::runWithTrustedCommand($lostParent,$user,$project,$lostJob['job_id'],15,[PHP_BINARY,'-r',$killCode],$lostSide==='child');
+  expect516('DB loss confirms child stop but requires review',fn()=>$lostResult['stop_confirmed']&&$lostResult['status']==='RUNNING'&&$lostResult['reason']==='DEPENDENCY_UNAVAILABLE'&&($lostSide!=='child'||$lostResult['child_connection_reported']));
   $afterLoss=WalletIntegrityAudit::inspect($db,$wallet);$reservedQuery->execute([$wallet]);$afterReserved=(int)$reservedQuery->fetchColumn();
   expect516('DB loss neither charges nor releases held fixture reserve',fn()=>$afterLoss['available_cents']===$beforeLoss['available_cents']&&$afterReserved===$beforeReserved&&$afterReserved===125&&$afterLoss['ok']);
   $q=$db->prepare('SELECT state FROM billable_operations WHERE id=?');$q->execute([$lostReservation['operation_id']]);

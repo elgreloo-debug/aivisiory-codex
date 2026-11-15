@@ -1,0 +1,1 @@
+{"status":"PASS","checks":10,"scope":"Own disposable MySQL connection killed by trusted child;bounded separate-process probe;confirmed child stop,manual review hold,no automatic retry\/settlement;healthy deadline"}

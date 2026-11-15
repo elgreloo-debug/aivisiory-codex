@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/process_deadline_health_20261115.php",
+      "status": "PASS",
+      "log": "verification/offline-child-db-2026-11-15/output-race/report-logs/0-process_deadline_health_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":12,\"scope\":\"Real local child termination and periodic trusted health probe;not process-tree\\/OS fencing\"}\n",
+      "seconds": 3.346
+    },
+    {
+      "file": "tests/process_deadline_v516.php",
+      "status": "PASS",
+      "log": "verification/offline-child-db-2026-11-15/output-race/report-logs/1-process_deadline_v516.log",
+      "exit_code": 0,
+      "output": "PASS normal child, real deadline, confirmed stop, bounded input streaming\n",
+      "seconds": 1.143
+    },
+    {
+      "file": "tests/offline_worker_limits_20261113.php",
+      "status": "PASS",
+      "log": "verification/offline-child-db-2026-11-15/output-race/report-logs/2-offline_worker_limits_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":21,\"parent_peak_bytes\":2097152,\"scope\":\"Real PHP child256M heap\\/300MiB allocation failure, noisy-worker kill\\/64KiB outputs, selected deadline and default-off; not RSS\\/CPU\\/container or provider cancellation\"}\n",
+      "seconds": 1.103
+    }
+  ],
+  "assertions_enabled": true
+}

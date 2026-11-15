@@ -5,22 +5,31 @@ require_once __DIR__.'/OfflineWorkerLimits.php';require_once __DIR__.'/ProcessDe
 /** One local PHP child per claimed job. No external dispatch or automatic retry. */
 final class JobSupervisor {
  public static function run(\PDO $db,int $user,int $project,string $job,int $seconds=60):array {
-  $command=OfflineWorkerLimits::command(__DIR__.'/../../scripts/run_claimed_job.php',[(string)$user,(string)$project,$job]);
-  return self::runWithTrustedCommand($db,$user,$project,$job,$seconds,$command);
+  $command=OfflineWorkerLimits::command(__DIR__.'/../../scripts/run_claimed_job.php',[(string)$user,(string)$project,$job,'--report-connection']);
+  return self::runWithTrustedCommand($db,$user,$project,$job,$seconds,$command,true);
  }
  /** Internal/test boundary only. Command is server-owned, never HTTP input. Custom commands supply their own memory policy; the deadline is shared. */
- public static function runWithTrustedCommand(\PDO $db,int $user,int $project,string $job,int $seconds,array $command):array {
+ public static function runWithTrustedCommand(\PDO $db,int $user,int $project,string $job,int $seconds,array $command,bool $requireChildConnection=false):array {
   $seconds=OfflineWorkerLimits::seconds($seconds);
   $connection=(int)$db->query('SELECT CONNECTION_ID()')->fetchColumn();
-  $probe=OfflineWorkerLimits::command(__DIR__.'/../../scripts/probe_mysql_connection.php',[(string)$connection]);
+  $childConnection=null;
   $q=$db->prepare('SELECT operation_id FROM offline_job_billing_links WHERE user_id=? AND project_id=? AND job_id=?');$q->execute([$user,$project,$job]);
   $claimed=$q->fetchColumn()!==false?\AIVisiory\Finance\OfflineJobStart::claim($db,$user,$project,$job):OfflineJobQueue::claim($db,$user,$project,$job);
+  $started=hrtime(true);
   // This invocation owns the exclusive VALIDATED -> RUNNING transition before spawning.
-  try{$process=ProcessDeadline::run($command,$seconds,'',static function()use($probe):bool{$r=ProcessDeadline::run($probe,2);return $r['stop_confirmed']&&!$r['timed_out']&&$r['exit_code']===0;});}
+  try{$process=ProcessDeadline::run($command,$seconds,'',static function(string $stdout)use($connection,$requireChildConnection,$started,&$childConnection):bool{
+   if($requireChildConnection&&$childConnection===null){
+    if(preg_match('/^AIVISIORY_CHILD_DB ([1-9][0-9]{0,19})\n/D',$stdout,$m))$childConnection=$m[1];
+    elseif((hrtime(true)-$started)/1e9>=3)return false;
+   }
+   $ids=[(string)$connection];if($childConnection!==null)$ids[]=$childConnection;
+   $probe=OfflineWorkerLimits::command(__DIR__.'/../../scripts/probe_mysql_connection.php',$ids);
+   $r=ProcessDeadline::run($probe,2);return $r['stop_confirmed']&&!$r['timed_out']&&$r['exit_code']===0;
+  });}
   catch(\Throwable $e){$process=['timed_out'=>false,'stop_confirmed'=>$e->getMessage()==='WORKER_NOT_STARTED','exit_code'=>-1,'pid'=>null];}
   // Lost parent connection is not permission to retry/settle on a fresh connection.
   // Keep the durable RUNNING hold until an operator reconciles the confirmed child stop.
-  if($process['guard_failed']??false)return ['job_id'=>$job,'status'=>'RUNNING','stop_confirmed'=>$process['stop_confirmed'],'recovery'=>'MANUAL_REVIEW','reason'=>'DEPENDENCY_UNAVAILABLE'];
+  if($process['guard_failed']??false)return ['job_id'=>$job,'status'=>'RUNNING','stop_confirmed'=>$process['stop_confirmed'],'recovery'=>'MANUAL_REVIEW','reason'=>'DEPENDENCY_UNAVAILABLE','child_connection_reported'=>$childConnection!==null];
   if(!$process['stop_confirmed'])return ['job_id'=>$job,'status'=>'RUNNING','stop_confirmed'=>false,'recovery'=>'MANUAL_REVIEW'];
   $record=MySqlOfflineJobRepository::read($db,$user,$project,$job);
   if($record['status']==='RUNNING')$record=MySqlOfflineJobRepository::advance($db,$user,$project,$job,2,'FAILED',$process['timed_out']?'EXECUTION_TIMEOUT':'WORKER_EXITED_WITHOUT_RESULT');
