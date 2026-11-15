@@ -4,17 +4,9 @@
 
 Владелец поручил автономно выполнять доступные задачи по [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), не останавливаться после каждого пакета. Production, публикации, платежи и реальные API не включать. Полная приёмка 0/35 и 0/349; baseline146 bounded/203unproven не повышен. Старый decline7/8 — отдельный исторический scope.
 
-## Последний последовательный проход
+## Предыдущие связанные проверки
 
-SEO/local report: UAalias,401/403/422/503,GET-only,membership guards;61HTTP/74словаря/45Chromium PASS. Контраст/focus исправлены;подробности в автономном отчёте.
-
-Metadata bounded load:288checks/4workers,1.551sec,12MiB/worker;owncleanupPASS. Неendurance/SLA/RSS;подробности в metadata плане.
-
-Сравнение HTML/PDF локализовано без изменения stored codes;72+54/193/1064PASS.
-
-Offline snapshot content gaps/cannibalization/duplicate text: Unicode lowercase,URLpath/querycase сохранены,host/defaultport/fragment identity исправлена. Пустой/короткий target неreview candidate приNOT_MEASURED.24+20 independent/16gateway/3legacy profilesPASS. Версии нормализации/методики явные и передаются в evidence B20/B26/B27;13 factor-chain checks PASS;никакихSERP/plagiarism/quality claims. Это не полная цепочка всехсервисов/факторов.
-
-[Общий отчёт и остаток](AUTONOMOUS_WORK_2026_11_15_RU.md). API/production/списания выключены,restore blocker не обходился. Полные0/35,0/349;базовые146bounded/203unproven не переоценивались. Выполнены несколько связанных задач подряд;старыеproofs не перезаписывались.
+SEO/local report:61HTTP/74translation/45Chromium PASS,ACL/locale/contrast/focus исправлены. Metadata bounded288checks/4workers PASS,неSLA. Comparison labels72+54/193/1064PASS. Offline snapshot Unicode/URL identity/short evidence/versions24+20+16gateway+13factorchainPASS;неSERP/качество/причинность. Подробности иограничения: [автономный отчёт](AUTONOMOUS_WORK_2026_11_15_RU.md). Полные0/35,0/349 не повышены.
 
 ## Последняя автономная работа
 
@@ -27,6 +19,8 @@ Raw staging: symlink/права/неуспешные flock/chmod/quota writes/fl
 Own fixtures/processes очищены; пустая service_runs уплотнена без удаления записей. Ключи, одна копия и sealed proofs сохранены. API/списания не использовались. PDF повторялся только после изменения соответствующего layout; миллионный импорт/общая регрессия не запускались. Один push завершённого автономного прохода.
 
 ## Текущий P05
+
+Sustained small-report profile:300.419s/4persistent workers/1200cycles/8408checks PASS. RSSmax29.26MiB,PHP6MiB,ростRSS≈1.34MiB. Guards/overlap/owncleanupPASS,DB/operationsREADY. Неmax-report endurance/SLA/контейнерныепределы. [Receipt](../verification/decline-content-sustained-2026-11-15/receipt.json). Следующийлокальныйпункт:content advice содержитgeneric-текст опропусках;исправитьтолькоэтуветку,проверитьлокали/PDF. Runtime вовремязамеране менялся.
 
 Автозапуск: timezone-calendar guard исправлен — пропущенные локальные даты отклоняются; DST23/25h и leap day допустимы. Историческое сравнение валидирует весь период без rewrite.92новых+16MySQL,18PHP-профилей/113Chromium PASS,cleanupPASS. [Receipt](../verification/decline-content-calendar-2026-11-15/receipt.json). Полные0/35,0/349;NO_GO.
 

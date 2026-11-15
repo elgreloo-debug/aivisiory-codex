@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "requested_seconds": 2,
+  "elapsed_seconds": 0.037,
+  "workers": [],
+  "own_fixture_cleaned": false,
+  "failure": "CalledProcessError: Command '['php', 'tests/support/DeclineContentRaceFixture20261115.php', 'create']' returned non-zero exit status 255.",
+  "scope": "Four persistent workers,1 cycle/sec each,small reports,alternating origins,locales,DST,write/read/replay/reject/own delete;not large-report endurance,production SLA or container limit enforcement",
+  "provider_calls": 0
+}

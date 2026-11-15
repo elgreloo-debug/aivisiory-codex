@@ -1,0 +1,303 @@
+{
+  "status": "PASS",
+  "requested_seconds": 300,
+  "elapsed_seconds": 300.419,
+  "workers": [
+    {
+      "status": "PASS",
+      "worker": 0,
+      "seconds": 300.048824402,
+      "cycles": 300,
+      "checks": 2102,
+      "report_bytes_written": 3082500,
+      "cycle_ms": {
+        "p95": 21.803146,
+        "max": 94.526283
+      },
+      "warm_rss_bytes": 28643328,
+      "final_rss_bytes": 30052352,
+      "max_sampled_rss_bytes": 30052352,
+      "php_peak_bytes": 6291456,
+      "samples": [
+        {
+          "cycle": 1,
+          "rss_bytes": 28561408,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 30,
+          "rss_bytes": 28753920,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 60,
+          "rss_bytes": 28909568,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 90,
+          "rss_bytes": 29016064,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 120,
+          "rss_bytes": 29102080,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 150,
+          "rss_bytes": 29261824,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 180,
+          "rss_bytes": 29437952,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 210,
+          "rss_bytes": 29605888,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 240,
+          "rss_bytes": 29736960,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 270,
+          "rss_bytes": 29896704,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 300,
+          "rss_bytes": 30052352,
+          "php_bytes": 6291456
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "worker": 1,
+      "seconds": 300.060539297,
+      "cycles": 300,
+      "checks": 2102,
+      "report_bytes_written": 3082500,
+      "cycle_ms": {
+        "p95": 23.309188,
+        "max": 108.626734
+      },
+      "warm_rss_bytes": 28803072,
+      "final_rss_bytes": 30195712,
+      "max_sampled_rss_bytes": 30195712,
+      "php_peak_bytes": 6291456,
+      "samples": [
+        {
+          "cycle": 1,
+          "rss_bytes": 28741632,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 30,
+          "rss_bytes": 28913664,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 60,
+          "rss_bytes": 29069312,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 90,
+          "rss_bytes": 29179904,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 120,
+          "rss_bytes": 29261824,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 150,
+          "rss_bytes": 29421568,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 180,
+          "rss_bytes": 29573120,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 210,
+          "rss_bytes": 29757440,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 240,
+          "rss_bytes": 29888512,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 270,
+          "rss_bytes": 30048256,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 300,
+          "rss_bytes": 30195712,
+          "php_bytes": 6291456
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "worker": 2,
+      "seconds": 300.030799508,
+      "cycles": 300,
+      "checks": 2102,
+      "report_bytes_written": 3082500,
+      "cycle_ms": {
+        "p95": 10.356518,
+        "max": 62.592355
+      },
+      "warm_rss_bytes": 29216768,
+      "final_rss_bytes": 30609408,
+      "max_sampled_rss_bytes": 30609408,
+      "php_peak_bytes": 6291456,
+      "samples": [
+        {
+          "cycle": 1,
+          "rss_bytes": 29147136,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 30,
+          "rss_bytes": 29327360,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 60,
+          "rss_bytes": 29478912,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 90,
+          "rss_bytes": 29593600,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 120,
+          "rss_bytes": 29679616,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 150,
+          "rss_bytes": 29835264,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 180,
+          "rss_bytes": 30015488,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 210,
+          "rss_bytes": 30167040,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 240,
+          "rss_bytes": 30302208,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 270,
+          "rss_bytes": 30461952,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 300,
+          "rss_bytes": 30609408,
+          "php_bytes": 6291456
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "worker": 3,
+      "seconds": 300.053710432,
+      "cycles": 300,
+      "checks": 2102,
+      "report_bytes_written": 3082500,
+      "cycle_ms": {
+        "p95": 19.887451,
+        "max": 93.60691
+      },
+      "warm_rss_bytes": 29274112,
+      "final_rss_bytes": 30679040,
+      "max_sampled_rss_bytes": 30679040,
+      "php_peak_bytes": 6291456,
+      "samples": [
+        {
+          "cycle": 1,
+          "rss_bytes": 29204480,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 30,
+          "rss_bytes": 29384704,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 60,
+          "rss_bytes": 29544448,
+          "php_bytes": 4194304
+        },
+        {
+          "cycle": 90,
+          "rss_bytes": 29650944,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 120,
+          "rss_bytes": 29732864,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 150,
+          "rss_bytes": 29892608,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 180,
+          "rss_bytes": 30068736,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 210,
+          "rss_bytes": 30212096,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 240,
+          "rss_bytes": 30347264,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 270,
+          "rss_bytes": 30527488,
+          "php_bytes": 6291456
+        },
+        {
+          "cycle": 300,
+          "rss_bytes": 30679040,
+          "php_bytes": 6291456
+        }
+      ]
+    }
+  ],
+  "own_fixture_cleaned": true,
+  "failure": null,
+  "scope": "Four persistent workers,1 cycle/sec each,small reports,alternating origins,locales,DST,write/read/replay/reject/own delete;not large-report endurance,production SLA or container limit enforcement",
+  "provider_calls": 0
+}

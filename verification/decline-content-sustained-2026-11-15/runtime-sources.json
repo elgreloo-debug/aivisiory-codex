@@ -1,0 +1,16 @@
+{
+  "base_commit": "127f1d3d4500a6625c5bd6c08b0f1aa8101d76b9",
+  "runtime_sources_unchanged_during_run": true,
+  "sha256": {
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "f5acbd1c2a0a5097058aac8e3dc559d24bcc89dd5220887b2d567c628b5dc66c",
+    "src/ServiceWorkbench/ReportComparison.php": "16bf2a2299a2e1000a68cd6923d7be15b3f0a1362dc77ae0ba973195bd4e7455",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/Text.php": "0524e078c91fba72e4cf826a363f530821aa35a96911ab2ec085c36f7ba2ec7c",
+    "src/Db.php": "f87ffe0a590a8187b1dcde5b3832e2da3a050876c63179b9924998fdd7c39dcf",
+    "src/ConnectionRetry.php": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+    "src/MySqlServerPolicy.php": "aac54809e43d57b28e32bb3f3bedae9ab5b38c8751855005c629c6eab57b1040"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "first-pilot-20261115-v4",
+  "version": "first-pilot-20261115-v5",
   "status": "NO_GO",
   "billing": "FREE_ONLY",
   "publication_authorized": false,
@@ -43,7 +43,8 @@
       "store_acl_replay",
       "content_identity",
       "comparison",
-      "html_pdf_machine_checks"
+      "html_pdf_machine_checks",
+      "small_report_persistent_workers_300_seconds"
     ],
     "partial": [
       "source_authenticity_and_recommendation_scope",
@@ -57,6 +58,8 @@
       "full_visual_reading_order_PDFUA"
     ],
     "evidence": "verification/decline-content-url-2026-11-15/receipt.json",
-    "calendar_evidence": "verification/decline-content-calendar-2026-11-15/receipt.json"
+    "calendar_evidence": "verification/decline-content-calendar-2026-11-15/receipt.json",
+    "sustained_evidence": "verification/decline-content-sustained-2026-11-15/receipt.json",
+    "next_local_semantic_issue": "Content advice inherits generic gaps wording although content input rejects gaps"
   }
 }
