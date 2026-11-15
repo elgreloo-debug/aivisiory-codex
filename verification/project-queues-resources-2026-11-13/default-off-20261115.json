@@ -1,0 +1,22 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 1,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/paid_workflow_v516.php",
+      "status": "PASS",
+      "log": "verification/project-queues-resources-2026-11-13/default-off-20261115-logs/0-paid_workflow_v516.log",
+      "exit_code": 0,
+      "output": "PASS 35 paid workflow assertions\n",
+      "seconds": 3.712
+    }
+  ],
+  "assertions_enabled": true
+}

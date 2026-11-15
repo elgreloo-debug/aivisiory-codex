@@ -1,0 +1,21 @@
+{
+    "scope": "Bounded selected single-worker local drain, NOT production load certification",
+    "jobs": 2,
+    "seconds": 0.06530117988586426,
+    "jobs_per_second": 30.62731796723538,
+    "replay_scanned": 0,
+    "health": {
+        "checked_at": "2026-11-15T00:02:20Z",
+        "queue_counts": {
+            "SUCCEEDED": 6,
+            "REJECTED": 2,
+            "FAILED": 6
+        },
+        "groq_counts": [],
+        "oldest_pending_seconds": 0,
+        "stale_running": 0,
+        "terminal_unreconciled": 0,
+        "requires_attention": false,
+        "policy": "Read-only; stale RUNNING needs worker\/dependency investigation before any financial action"
+    }
+}

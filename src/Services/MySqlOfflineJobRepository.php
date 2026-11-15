@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Services;
-require_once __DIR__.'/OfflineJobLifecycle.php';
+require_once __DIR__.'/ProjectQueueLimits.php';require_once __DIR__.'/OfflineJobLifecycle.php';
 /** Tenant-scoped persistence boundary. No wallet operations and no provider dispatch. */
 final class MySqlOfflineJobRepository {
  private static function scope(int $userId,int $projectId):void {
@@ -40,18 +40,18 @@ final class MySqlOfflineJobRepository {
  public static function advance(\PDO $db,int $userId,int $projectId,string $jobId,int $expectedRevision,string $next,?string $error=null):array {
   self::scope($userId,$projectId);self::assertJobId($jobId);self::assertDb($db);
   if($expectedRevision<0)throw new \InvalidArgumentException('INVALID_JOB_REVISION');
-  $db->beginTransaction();
+  $gate=null;if(in_array($next,['VALIDATED','RUNNING'],true))$gate=ProjectQueueLimits::begin($db,'offline',$projectId);else $db->beginTransaction();
   try {
    $stmt=$db->prepare('SELECT snapshot_json,revision,status,service_id FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=? FOR UPDATE');
    $stmt->execute([$userId,$projectId,$jobId]);$row=$stmt->fetch(\PDO::FETCH_ASSOC);
    if(!$row)throw new \DomainException('JOB_NOT_FOUND');
    $record=self::decodeRow($row);
    $nextRecord=OfflineJobLifecycle::advanceIfRevision($record,$expectedRevision,$next,$error);
-   $json=OfflineJobLifecycle::encodeSnapshot($nextRecord);
+   if(in_array($next,['VALIDATED','RUNNING'],true))ProjectQueueLimits::capacity($db,'offline',$projectId,$next==='RUNNING');$json=OfflineJobLifecycle::encodeSnapshot($nextRecord);
    $update=$db->prepare('UPDATE offline_analysis_jobs SET status=?,revision=?,snapshot_json=? WHERE user_id=? AND project_id=? AND job_id=? AND revision=?');
    $update->execute([$nextRecord['status'],$nextRecord['revision'],$json,$userId,$projectId,$jobId,$expectedRevision]);
    if($update->rowCount()!==1)throw new \DomainException('STALE_JOB_REVISION');
    $db->commit();return $nextRecord;
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{ProjectQueueLimits::release($db,$gate);}
  }
 }

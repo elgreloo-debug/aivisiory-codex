@@ -69,3 +69,8 @@ P0 client source-file preflight: отдельныйэтап **3/3 (+3)**,2фор
 Groq project queue opt-in: отдельныйлокальныйэтап **3/3 (+3)**,7PHPпрофилей/304assertions+42ChromiumHTTPchecks PASS. ProjectQUEUED2/active1(RUNNING/REVIEW_REQUIRED),cross-user races,financialrefusal/cancel/replay,workerprogress/busygate. ТолькоGroqJobService;другиеочереди/deadline/RAM/deployment остаютсяоткрыты. Flagsглобально не включены,providerAPI0. [Receipt](../verification/groq-pilot-queue-2026-11-13/receipt.json).
 
 Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5PHPпрофилей PASS;штатныйPHPchild256M/timeout≤300s толькоpilotYES,default60s сохранён. РеальныйheapOOM/TERM-KILL/шумныйвывод/синтетическаяfinancialreconciliation проверены. НеRSS/CPU/process-group/прочиеworkerqueues. Flagsглобальноне включены. [Receipt](../verification/offline-worker-limits-2026-11-13/receipt.json).
+
+
+## 15 ноября 2026 — очереди и ресурсы worker
+
+Отдельный локальный этап **4/4 (+4)**: offline/SEO per-project caps (2 ожидающих/1 активное, раздельно по очередям), bounded SEO/Groq/monitor CLI и подготовленный контейнерный профиль. Проверены 6 PHP-профилей, 44 HTTP/Chromium и 21 изолированная Docker-проверка. [Доказательства](../verification/project-queues-resources-2026-11-13/receipt.json), [границы](WORKER_QUEUE_BUDGETS_RU.md). Профиль приложения не развёрнут; unit не включён. Настоящие API/списания не выполнялись. Общий межочередной предел, DB/backup/host disk quotas, app OOM recovery и endurance остаются открыты. Полные 0/35 и 0/349 не изменились.

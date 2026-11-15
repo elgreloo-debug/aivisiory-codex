@@ -1,0 +1,186 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "save fixture en0",
+      "status": "PASS"
+    },
+    {
+      "name": "two queued en0",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture en1",
+      "status": "PASS"
+    },
+    {
+      "name": "two queued en1",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture en2",
+      "status": "PASS"
+    },
+    {
+      "name": "offline admission HTTP429 en",
+      "status": "PASS"
+    },
+    {
+      "name": "quota localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel frees capacity en",
+      "status": "PASS"
+    },
+    {
+      "name": "retry same report succeeds en",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel own queued job en",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel own queued job en",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture ru0",
+      "status": "PASS"
+    },
+    {
+      "name": "two queued ru0",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture ru1",
+      "status": "PASS"
+    },
+    {
+      "name": "two queued ru1",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture ru2",
+      "status": "PASS"
+    },
+    {
+      "name": "offline admission HTTP429 ru",
+      "status": "PASS"
+    },
+    {
+      "name": "quota localized ru",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel frees capacity ru",
+      "status": "PASS"
+    },
+    {
+      "name": "retry same report succeeds ru",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel own queued job ru",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel own queued job ru",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture uk0",
+      "status": "PASS"
+    },
+    {
+      "name": "two queued uk0",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture uk1",
+      "status": "PASS"
+    },
+    {
+      "name": "two queued uk1",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture uk2",
+      "status": "PASS"
+    },
+    {
+      "name": "offline admission HTTP429 uk",
+      "status": "PASS"
+    },
+    {
+      "name": "quota localized uk",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel frees capacity uk",
+      "status": "PASS"
+    },
+    {
+      "name": "retry same report succeeds uk",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel own queued job uk",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel own queued job uk",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture ua0",
+      "status": "PASS"
+    },
+    {
+      "name": "two queued ua0",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture ua1",
+      "status": "PASS"
+    },
+    {
+      "name": "two queued ua1",
+      "status": "PASS"
+    },
+    {
+      "name": "save fixture ua2",
+      "status": "PASS"
+    },
+    {
+      "name": "offline admission HTTP429 ua",
+      "status": "PASS"
+    },
+    {
+      "name": "quota localized ua",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel frees capacity ua",
+      "status": "PASS"
+    },
+    {
+      "name": "retry same report succeeds ua",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel own queued job ua",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel own queued job ua",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [
+    "RuntimeError"
+  ],
+  "scope": "Actual offline project admission HTTP429/EN-RU-UA UI and cancel/retry on synthetic reports; no providers or customer funds"
+}

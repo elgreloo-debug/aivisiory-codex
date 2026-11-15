@@ -38,10 +38,10 @@ final class OfflineJobBatchWorker {
     }catch(\Throwable $billingError){$status='NEEDS_RECONCILIATION';}
    }catch(\Throwable $e){
     // No retries or internal exception details. Operator reconciliation required.
-    $status=in_array($e->getMessage(),['JOB_NOT_CLAIMABLE','RESERVATION_NOT_READY'],true)?'SKIPPED_ALREADY_CLAIMED':'NEEDS_RECONCILIATION';
+    $status=in_array($e->getMessage(),['PROJECT_ACTIVE_LIMIT','PROJECT_QUEUE_BUSY'],true)?'SKIPPED_PROJECT_LIMIT':(in_array($e->getMessage(),['JOB_NOT_CLAIMABLE','RESERVATION_NOT_READY'],true)?'SKIPPED_ALREADY_CLAIMED':'NEEDS_RECONCILIATION');
    }
    $items[]=['job_id'=>$id,'status'=>$status];
-   if($status==='SUCCEEDED')$succeeded++;elseif($status==='SKIPPED_ALREADY_CLAIMED')$skipped++;else $failed++;
+   if($status==='SUCCEEDED')$succeeded++;elseif(in_array($status,['SKIPPED_ALREADY_CLAIMED','SKIPPED_PROJECT_LIMIT'],true))$skipped++;else $failed++;
   }
   return ['execution_kind'=>'OFFLINE_BATCH_WORKER','billable'=>false,'scanned'=>count($ids),'succeeded'=>$succeeded,'skipped_concurrent'=>$skipped,'failed_or_unresolved'=>$failed,'jobs'=>$items];
  }

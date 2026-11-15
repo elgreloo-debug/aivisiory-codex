@@ -11,7 +11,7 @@ final class OfflineJobStart {
   JobBillingPolicy::bindingKey($userId,$projectId,$jobId);
   if($db->getAttribute(\PDO::ATTR_DRIVER_NAME)!=='mysql')throw new \DomainException('MYSQL_REQUIRED');
   if($db->inTransaction())throw new \DomainException('NESTED_START_TRANSACTION');
-  $db->beginTransaction();
+  $gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'offline',$projectId);
   try {
    $s=$db->prepare('SELECT id FROM wallet_accounts WHERE user_id=? AND currency=? FOR UPDATE');
    $s->execute([$userId,'USD']);$walletId=(int)$s->fetchColumn();
@@ -28,7 +28,7 @@ final class OfflineJobStart {
    if(!$job||$job['service_id']!==$op['service_id'])throw new \DomainException('JOB_SERVICE_MISMATCH');
    $record=OfflineJobLifecycle::decodeSnapshot((string)$job['snapshot_json']);
    if($record['status']!=='VALIDATED'||$record['revision']!==1||(int)$job['revision']!==1)throw new \DomainException('JOB_NOT_CLAIMABLE');
-   $input=OfflineJobQueue::readInput($db,$userId,$projectId,$jobId);
+   \AIVisiory\Services\ProjectQueueLimits::capacity($db,'offline',$projectId,true);$input=OfflineJobQueue::readInput($db,$userId,$projectId,$jobId);
    $next=OfflineJobLifecycle::advance($record,'RUNNING');
    $s=$db->prepare("UPDATE billable_operations SET state='RUNNING' WHERE id=? AND wallet_id=? AND state='RESERVED'");
    $s->execute([$operationId,$walletId]);if($s->rowCount()!==1)throw new \RuntimeException('START_OPERATION_CONFLICT');
@@ -36,6 +36,6 @@ final class OfflineJobStart {
    $s->execute(['RUNNING',2,OfflineJobLifecycle::encodeSnapshot($next),$userId,$projectId,$jobId]);
    if($s->rowCount()!==1)throw new \RuntimeException('START_JOB_CONFLICT');
    $db->commit();return ['record'=>$next,'input'=>$input,'operation_id'=>$operationId];
-  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{\AIVisiory\Services\ProjectQueueLimits::release($db,$gate);}
  }
 }
