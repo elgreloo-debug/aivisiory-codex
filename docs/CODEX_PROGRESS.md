@@ -26,16 +26,9 @@ decline-content-daily-20261115: одна страница/метрика/count/I
 
 Открыты ручные Safari/screen-reader/PDF-UA, длительная эксплуатация/сбои узла и финальная полная критериальная сверка. Старые exact hashes не подтверждают изменённые runtime файлы; receipts сохраняются исторически.
 
-## Последний этап P0: исходные байты браузерного импорта — 15 ноября
+## Исходные байты браузерного импорта
 
-[Этап](../config/raw_source_stage_20261115.json) 2/2 (+2): сервер принимает неизменённый File, проверяет размер/hash/семантику/дубликаты/суммы до создания импорта; обе формы используют этот транспорт под pilot-флагом. Прямые normalized create/append/finish под этим флагом закрыты. По умолчанию флаг выключен, внешние API и списания не включались.
-
-PASS: 46 MySQL,11 header,64 Chromium/HTTP/MySQL; адресные прежние профили лимитов/парсеров 28/39/30/45/14. Реальные локальные сохранения и повтор подтверждены, включая ровно16MiB, превышения и cleanup. [Контракт](RAW_SOURCE_IMPORT_RU.md), [receipt](../verification/raw-source-import-2026-11-15/receipt.json). Нужен web reload настройки post_max_size=17M при deployment; node quotas не заменяют cluster/CPU/RSS/HTTP deadline.
-
-Выбран кандидат первого бесплатного пилота decline_detection/P05. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md): NO_GO, accepted_services пуст. Первоначальный контрпример generic ряда устранён новой content-веткой; старые runtime hashes не доказывают последующие изменения. Ручной Safari/screen-reader/PDF-UA остаётся открытым. Полные0/35,0/349; decline7/8 без повышения.
-
-Storage: одна рабочая копия/Git и одна проверенная encrypted DB backup; sealed proofs сохранены. Миллионный импорт, PDF и общая регрессия повторно не запускались.
-
+Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/семантика/rows доcreate,normalized обход подpilot закрыт. Default flag off;deployment post_max_size17M требуется. [Контракт](RAW_SOURCE_IMPORT_RU.md),[receipt](../verification/raw-source-import-2026-11-15/receipt.json). CLI/native иclient preflight предыдущих этапов не заменяют raw transport. Это не cluster/CPU/RSS/deadline приёмка. Кандидат пилотаdecline/P05 NO_GO;общий объём35/349 сохранён,storage — одна копия/Git/одна backup/sealed proofs.
 
 ## Ранее подтверждённые этапы
 
@@ -52,7 +45,11 @@ Storage: одна рабочая копия/Git и одна проверенна
 
 ## Общий бюджет очередей — текущий этап
 
-4/4 локально:при pilotYES суммарно2queued/1active на проект дляoffline/SEO/Groq;GroqREVIEW удерживает слот. Единый короткий schema mutex доtransaction,providerI/O внеблокировки;NO сохраняетlegacy.15PHPпрофилей и42Groq+44offlineChromium PASS;financial refusal/reserve/replay/paid batch2/rollback подтверждены. [Receipt](../verification/shared-queue-budget-2026-11-15/receipt.json),[rollout/границы](WORKER_QUEUE_BUDGETS_RU.md). Флаг глобально не включён. СледующийлокальныйP0:оценка запросов общего счётчика/индексов на больших архивах;syncHTTP/cluster CPU/RSS/disk не закрыты.
+4/4 локально:при pilotYES суммарно2queued/1active на проект дляoffline/SEO/Groq;GroqREVIEW удерживает слот. Единый короткий schema mutex доtransaction,providerI/O внеблокировки;NO сохраняетlegacy.15PHPпрофилей и42Groq+44offlineChromium PASS;financial refusal/reserve/replay/paid batch2/rollback подтверждены. [Receipt](../verification/shared-queue-budget-2026-11-15/receipt.json),[rollout/границы](WORKER_QUEUE_BUDGETS_RU.md). Флаг глобально не включён. Индексы и bounded архивный профиль завершены следующим этапом;syncHTTP/cluster CPU/RSS/disk не закрыты.
+
+## Индексы счётчика — текущий локальный этап
+
+4/4:057 с3 covering indexes применена кdisposableDB,51migration/INTEGRITY_VERIFIED.150k synthetic TEMP LIKE rows/64checks PASS:10queries handler reads500030→30(queued),500040→40(active). [r3/receipt](../verification/shared-queue-index-2026-11-15/receipt.json).6postDDL PHP profiles PASS. Одна encrypted backup обновлена послеverify,keep1;не новыйrestore. [Границы](WORKER_QUEUE_BUDGETS_RU.md). СледующийP0:нагрузка candidate selection/много blocked projects иschema mutex contention;production/pilot/billingoff.
 
 ## Следующий шаг и блокеры
 

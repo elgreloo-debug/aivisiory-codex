@@ -32,6 +32,8 @@ Content-совет теперь соответствует строгому ка
 
 Общий opt-in бюджет offline/SEO/Groq:2 ожидающих/1 активное суммарно на проект,review hold,financial refusal доreserve,прогресс других проектов.15PHP-профилей и86Chromium/HTTP checks PASS. [Receipt](../verification/shared-queue-budget-2026-11-15/receipt.json),[rollout и performance-остаток](WORKER_QUEUE_BUDGETS_RU.md). Флаг глобально не включён;syncHTTP/cluster budgets не закрыты.
 
+057 с3 индексами общего счётчика применена только клокальной disposable БД;51 миграция/INTEGRITY_VERIFIED.150k synthetic TEMP rows/64checks,6postDDLпрофилей PASS;handler reads на10queries≈500k→30–40. [Receipt](../verification/shared-queue-index-2026-11-15/receipt.json). Одна encrypted backup обновлена/verified,keep1. Это не production SLA/новыйrestore;candidate-selection иlock-contention нагрузка остаются.
+
 ## Следующие блокеры
 
 1. Полная сверка первого пилота исвязанныхфакторов,ручнаядоступность/PDF;дальшесогласованнаяочередь35/349.

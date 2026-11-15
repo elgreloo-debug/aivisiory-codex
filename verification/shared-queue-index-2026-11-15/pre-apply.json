@@ -1,0 +1,22 @@
+{
+  "preflight": {
+    "queues": {
+      "offline_analysis_jobs": 0,
+      "seo_jobs": 0,
+      "groq_execution_jobs": 0
+    },
+    "backup": {
+      "files": [
+        {
+          "file": "stream-20261115-011356-e30f22ef2bb8.aivs",
+          "valid": true
+        }
+      ],
+      "ok": true
+    }
+  },
+  "pending": [
+    "PENDING 057_shared_queue_budget_indexes.sql"
+  ],
+  "status_stderr": ""
+}

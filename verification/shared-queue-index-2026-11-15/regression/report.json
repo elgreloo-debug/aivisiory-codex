@@ -1,0 +1,62 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/shared_queue_budget_20261115.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-index-2026-11-15/regression/report-logs/0-shared_queue_budget_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":51,\"scope\":\"Actual disposable MySQL mixed admission\\/claim races across three queues\\/two users;shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only\"}\n",
+      "seconds": 1.037
+    },
+    {
+      "file": "tests/integration/project_queue_limits_20261113.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-index-2026-11-15/regression/report-logs/1-project_queue_limits_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Actual disposable MySQL, independent admission\\/claim races across two users offline+SEO, bypass\\/replay\\/cancel\\/retry\\/expired lease\\/fence and disabled policy; no fetching\\/provider calls\"}\n",
+      "seconds": 0.468
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-index-2026-11-15/regression/report-logs/2-groq_job_core_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":175,\"scope\":\"Nine durable jobs,complete-snapshot consent,atomic report+wallet+job completion,scope\\/replay\\/cancel\\/revocation\\/recovery and ledger fault;fake transport only;production disabled\"}\n",
+      "seconds": 0.576
+    },
+    {
+      "file": "tests/integration/groq_pilot_queue_race_20261113.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-index-2026-11-15/regression/report-logs/3-groq_pilot_queue_race_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Four independent PHP confirm workers across two users\\/wallets; two execute workers with held fake-provider barrier; same project queue2\\/active1; no external calls\"}\n",
+      "seconds": 0.299
+    },
+    {
+      "file": "tests/migration_cli_v124.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-index-2026-11-15/regression/report-logs/4-migration_cli_v124.log",
+      "exit_code": 0,
+      "output": "migration_cli_v124 OK\n",
+      "seconds": 0.124
+    },
+    {
+      "file": "tests/sql_migration_splitter_v199.php",
+      "status": "PASS",
+      "log": "verification/shared-queue-index-2026-11-15/regression/report-logs/5-sql_migration_splitter_v199.log",
+      "exit_code": 0,
+      "output": "PASS: parsed 51 migration files, 100 statements; malformed SQL rejected\n",
+      "seconds": 0.096
+    }
+  ],
+  "assertions_enabled": true
+}

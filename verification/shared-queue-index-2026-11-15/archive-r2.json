@@ -1,0 +1,269 @@
+{
+  "status": "PASS",
+  "checks": 64,
+  "rows_per_table": 50000,
+  "total_synthetic_rows": 150000,
+  "source_schema": "actual LIKE copies;unique connection-local temporary tables",
+  "query_source": "Actual ProjectQueueLimits::countSql via reflection;only fixed table identifiers mapped,all predicates unchanged",
+  "measurements": {
+    "before": {
+      "queued": {
+        "ten_queries_ms": 120.729055,
+        "handler_reads": 550040,
+        "explain": [
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": null,
+            "partitions": null,
+            "type": null,
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": null,
+            "filtered": null,
+            "Extra": "No tables used"
+          },
+          {
+            "id": 4,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_0c09b11b57_groq_execution_jobs",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "idx_groq_queue,idx_groq_recovery,fk_groq_project",
+            "key": "idx_groq_queue",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 2500,
+            "filtered": 49.999000549316406,
+            "Extra": "Using index condition; Using where"
+          },
+          {
+            "id": 3,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_03da2f21fc_seo_jobs",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "idx_seo_jobs_claim,fk_lifecycle_seo_job_project",
+            "key": "idx_seo_jobs_claim",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 2500,
+            "filtered": 49.99900436401367,
+            "Extra": "Using index condition; Using where"
+          },
+          {
+            "id": 2,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_3ac11e5e6f_offline_analysis_jobs",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 50161,
+            "filtered": 1.0000001192092896,
+            "Extra": "Using where"
+          }
+        ],
+        "analyze": "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=551e-6..781e-6 rows=1 loops=1)\n-> Select #2 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=5419 rows=1) (actual time=6.05..6.05 rows=1 loops=1)\n        -> Filter: ((idxprobe_3ac11e5e6f_offline_analysis_jobs.`status` = 'VALIDATED') and (idxprobe_3ac11e5e6f_offline_analysis_jobs.project_id = '900001'))  (cost=5369 rows=502) (actual time=6.05..6.05 rows=0 loops=1)\n            -> Table scan on idxprobe_3ac11e5e6f_offline_analysis_jobs  (cost=5369 rows=50161) (actual time=0.0413..4.41 rows=50000 loops=1)\n-> Select #3 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=1117 rows=1) (actual time=4.94..4.94 rows=1 loops=1)\n        -> Filter: (idxprobe_03da2f21fc_seo_jobs.project_id = '900001')  (cost=992 rows=1250) (actual time=4.94..4.94 rows=0 loops=1)\n            -> Index lookup on idxprobe_03da2f21fc_seo_jobs using idx_seo_jobs_claim (status='queued'), with index condition: (idxprobe_03da2f21fc_seo_jobs.`status` = 'queued')  (cost=992 rows=2500) (actual time=0.242..2.52 rows=2500 loops=1)\n-> Select #4 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=2278 rows=1) (actual time=3.73..3.73 rows=1 loops=1)\n        -> Filter: (idxprobe_0c09b11b57_groq_execution_jobs.project_id = '900001')  (cost=2153 rows=1250) (actual time=3.73..3.73 rows=0 loops=1)\n            -> Index lookup on idxprobe_0c09b11b57_groq_execution_jobs using idx_groq_queue (state='QUEUED'), with index condition: (idxprobe_0c09b11b57_groq_execution_jobs.state = 'QUEUED')  (cost=2153 rows=2500) (actual time=0.323..3.66 rows=2500 loops=1)\n"
+      },
+      "active": {
+        "ten_queries_ms": 104.481026,
+        "handler_reads": 550050,
+        "explain": [
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": null,
+            "partitions": null,
+            "type": null,
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": null,
+            "filtered": null,
+            "Extra": "No tables used"
+          },
+          {
+            "id": 4,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_0c09b11b57_groq_execution_jobs",
+            "partitions": null,
+            "type": "range",
+            "possible_keys": "idx_groq_queue,idx_groq_recovery,fk_groq_project",
+            "key": "idx_groq_queue",
+            "key_len": "1",
+            "ref": null,
+            "rows": 2501,
+            "filtered": 49.999000549316406,
+            "Extra": "Using index condition; Using where"
+          },
+          {
+            "id": 3,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_03da2f21fc_seo_jobs",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "idx_seo_jobs_claim,fk_lifecycle_seo_job_project",
+            "key": "idx_seo_jobs_claim",
+            "key_len": "1",
+            "ref": "const",
+            "rows": 2500,
+            "filtered": 49.99900436401367,
+            "Extra": "Using index condition; Using where"
+          },
+          {
+            "id": 2,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_3ac11e5e6f_offline_analysis_jobs",
+            "partitions": null,
+            "type": "ALL",
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": 50161,
+            "filtered": 1.0000001192092896,
+            "Extra": "Using where"
+          }
+        ],
+        "analyze": "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=440e-6..480e-6 rows=1 loops=1)\n-> Select #2 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=5419 rows=1) (actual time=5.85..5.85 rows=1 loops=1)\n        -> Filter: ((idxprobe_3ac11e5e6f_offline_analysis_jobs.`status` = 'RUNNING') and (idxprobe_3ac11e5e6f_offline_analysis_jobs.project_id = '900001'))  (cost=5369 rows=502) (actual time=5.85..5.85 rows=0 loops=1)\n            -> Table scan on idxprobe_3ac11e5e6f_offline_analysis_jobs  (cost=5369 rows=50161) (actual time=0.0403..4.24 rows=50000 loops=1)\n-> Select #3 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=1117 rows=1) (actual time=2.21..2.21 rows=1 loops=1)\n        -> Filter: (idxprobe_03da2f21fc_seo_jobs.project_id = '900001')  (cost=992 rows=1250) (actual time=2.21..2.21 rows=0 loops=1)\n            -> Index lookup on idxprobe_03da2f21fc_seo_jobs using idx_seo_jobs_claim (status='running'), with index condition: (idxprobe_03da2f21fc_seo_jobs.`status` = 'running')  (cost=992 rows=2500) (actual time=0.215..2.14 rows=2500 loops=1)\n-> Select #4 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=3128 rows=1) (actual time=3.83..3.83 rows=1 loops=1)\n        -> Filter: (idxprobe_0c09b11b57_groq_execution_jobs.project_id = '900001')  (cost=3003 rows=1250) (actual time=3.83..3.83 rows=0 loops=1)\n            -> Index range scan on idxprobe_0c09b11b57_groq_execution_jobs using idx_groq_queue over (state = 'RUNNING') OR (state = 'REVIEW_REQUIRED'), with index condition: (idxprobe_0c09b11b57_groq_execution_jobs.state in ('RUNNING','REVIEW_REQUIRED'))  (cost=3003 rows=2501) (actual time=0.317..3.77 rows=2500 loops=1)\n"
+      }
+    },
+    "after": {
+      "queued": {
+        "ten_queries_ms": 0.842067,
+        "handler_reads": 30,
+        "explain": [
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": null,
+            "partitions": null,
+            "type": null,
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": null,
+            "filtered": null,
+            "Extra": "No tables used"
+          },
+          {
+            "id": 4,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_0c09b11b57_groq_execution_jobs",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "idx_groq_queue,idx_groq_recovery,fk_groq_project,idx_groq_shared_budget",
+            "key": "idx_groq_shared_budget",
+            "key_len": "9",
+            "ref": "const,const",
+            "rows": 1,
+            "filtered": 100,
+            "Extra": "Using where; Using index"
+          },
+          {
+            "id": 3,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_03da2f21fc_seo_jobs",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "idx_seo_jobs_claim,fk_lifecycle_seo_job_project,idx_seo_shared_budget",
+            "key": "idx_seo_shared_budget",
+            "key_len": "9",
+            "ref": "const,const",
+            "rows": 1,
+            "filtered": 100,
+            "Extra": "Using where; Using index"
+          },
+          {
+            "id": 2,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_3ac11e5e6f_offline_analysis_jobs",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "idx_offline_shared_budget",
+            "key": "idx_offline_shared_budget",
+            "key_len": "30",
+            "ref": "const,const",
+            "rows": 1,
+            "filtered": 100,
+            "Extra": "Using index"
+          }
+        ],
+        "analyze": "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=421e-6..451e-6 rows=1 loops=1)\n-> Select #2 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=1.2 rows=1) (actual time=0.00359..0.00367 rows=1 loops=1)\n        -> Covering index lookup on idxprobe_3ac11e5e6f_offline_analysis_jobs using idx_offline_shared_budget (project_id='900001', status='VALIDATED')  (cost=1.1 rows=1) (actual time=0.00267..0.00267 rows=0 loops=1)\n-> Select #3 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=1.2 rows=1) (actual time=0.00174..0.00178 rows=1 loops=1)\n        -> Filter: (idxprobe_03da2f21fc_seo_jobs.`status` = 'queued')  (cost=1.1 rows=1) (actual time=0.0011..0.0011 rows=0 loops=1)\n            -> Covering index lookup on idxprobe_03da2f21fc_seo_jobs using idx_seo_shared_budget (project_id='900001', status='queued')  (cost=1.1 rows=1) (actual time=971e-6..971e-6 rows=0 loops=1)\n-> Select #4 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=1.2 rows=1) (actual time=0.00118..0.0012 rows=1 loops=1)\n        -> Filter: (idxprobe_0c09b11b57_groq_execution_jobs.state = 'QUEUED')  (cost=1.1 rows=1) (actual time=0.00104..0.00104 rows=0 loops=1)\n            -> Covering index lookup on idxprobe_0c09b11b57_groq_execution_jobs using idx_groq_shared_budget (project_id='900001', state='QUEUED')  (cost=1.1 rows=1) (actual time=951e-6..951e-6 rows=0 loops=1)\n"
+      },
+      "active": {
+        "ten_queries_ms": 0.696558,
+        "handler_reads": 40,
+        "explain": [
+          {
+            "id": 1,
+            "select_type": "PRIMARY",
+            "table": null,
+            "partitions": null,
+            "type": null,
+            "possible_keys": null,
+            "key": null,
+            "key_len": null,
+            "ref": null,
+            "rows": null,
+            "filtered": null,
+            "Extra": "No tables used"
+          },
+          {
+            "id": 4,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_0c09b11b57_groq_execution_jobs",
+            "partitions": null,
+            "type": "range",
+            "possible_keys": "idx_groq_queue,idx_groq_recovery,fk_groq_project,idx_groq_shared_budget",
+            "key": "idx_groq_shared_budget",
+            "key_len": "9",
+            "ref": null,
+            "rows": 2,
+            "filtered": 100,
+            "Extra": "Using where; Using index"
+          },
+          {
+            "id": 3,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_03da2f21fc_seo_jobs",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "idx_seo_jobs_claim,fk_lifecycle_seo_job_project,idx_seo_shared_budget",
+            "key": "idx_seo_shared_budget",
+            "key_len": "9",
+            "ref": "const,const",
+            "rows": 1,
+            "filtered": 100,
+            "Extra": "Using where; Using index"
+          },
+          {
+            "id": 2,
+            "select_type": "SUBQUERY",
+            "table": "idxprobe_3ac11e5e6f_offline_analysis_jobs",
+            "partitions": null,
+            "type": "ref",
+            "possible_keys": "idx_offline_shared_budget",
+            "key": "idx_offline_shared_budget",
+            "key_len": "30",
+            "ref": "const,const",
+            "rows": 1,
+            "filtered": 100,
+            "Extra": "Using index"
+          }
+        ],
+        "analyze": "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=80e-6..120e-6 rows=1 loops=1)\n-> Select #2 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=1.2 rows=1) (actual time=0.00264..0.00273 rows=1 loops=1)\n        -> Covering index lookup on idxprobe_3ac11e5e6f_offline_analysis_jobs using idx_offline_shared_budget (project_id='900001', status='RUNNING')  (cost=1.1 rows=1) (actual time=0.00232..0.00232 rows=0 loops=1)\n-> Select #3 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=1.2 rows=1) (actual time=0.00128..0.00131 rows=1 loops=1)\n        -> Filter: (idxprobe_03da2f21fc_seo_jobs.`status` = 'running')  (cost=1.1 rows=1) (actual time=0.00105..0.00105 rows=0 loops=1)\n            -> Covering index lookup on idxprobe_03da2f21fc_seo_jobs using idx_seo_shared_budget (project_id='900001', status='running')  (cost=1.1 rows=1) (actual time=922e-6..922e-6 rows=0 loops=1)\n-> Select #4 (subquery in projection; run only once)\n    -> Aggregate: count(0)  (cost=1.61 rows=1) (actual time=0.00334..0.00337 rows=1 loops=1)\n        -> Filter: ((idxprobe_0c09b11b57_groq_execution_jobs.project_id = '900001') and (idxprobe_0c09b11b57_groq_execution_jobs.state in ('RUNNING','REVIEW_REQUIRED')))  (cost=1.41 rows=2) (actual time=0.00321..0.00321 rows=0 loops=1)\n            -> Covering index range scan on idxprobe_0c09b11b57_groq_execution_jobs using idx_groq_shared_budget over (project_id = 900001 AND state = 'RUNNING') OR (project_id = 900001 AND state = 'REVIEW_REQUIRED')  (cost=1.41 rows=2) (actual time=0.0024..0.0024 rows=0 loops=1)\n"
+      }
+    }
+  },
+  "production_rows_touched": false,
+  "cleanup": "temporary tables dropped in finally;connection-scoped fallback on exit",
+  "scope": "Synthetic archive counter/covering-index proof,not whole scheduler throughput or production SLA"
+}

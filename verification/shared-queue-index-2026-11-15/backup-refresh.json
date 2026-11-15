@@ -1,0 +1,20 @@
+{
+  "created": "stream-20261115-161821-04102d9897ac.aivs",
+  "format": "aivisiory-stream-v1",
+  "verified": true,
+  "retained": 1,
+  "removed": [
+    "stream-20261115-011356-e30f22ef2bb8.aivs"
+  ],
+  "unverified_preserved": [],
+  "requires_attention": false,
+  "backup": {
+    "format": "aivisiory-stream-v1",
+    "tables": 78,
+    "rows": 177,
+    "bytes": 130143,
+    "sha256": "0f8fb937d32a62dd5b80e725a13b16a05a960427406a0ffdfb73553ea3b15dc6",
+    "encrypted": true,
+    "verified": true
+  }
+}

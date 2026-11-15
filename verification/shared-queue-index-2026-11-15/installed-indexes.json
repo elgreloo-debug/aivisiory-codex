@@ -1,0 +1,17 @@
+[
+  {
+    "TABLE_NAME": "groq_execution_jobs",
+    "INDEX_NAME": "idx_groq_shared_budget",
+    "cols": "project_id,state"
+  },
+  {
+    "TABLE_NAME": "offline_analysis_jobs",
+    "INDEX_NAME": "idx_offline_shared_budget",
+    "cols": "project_id,status"
+  },
+  {
+    "TABLE_NAME": "seo_jobs",
+    "INDEX_NAME": "idx_seo_shared_budget",
+    "cols": "project_id,status"
+  }
+]

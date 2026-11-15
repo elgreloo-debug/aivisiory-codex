@@ -1,0 +1,5 @@
+{
+  "exit_code": 255,
+  "stdout": "",
+  "stderr": "PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1066 Not unique table/alias: 'offline_analysis_jobs' in /var/www/html/tests/integration/shared_queue_index_archive_20261115.php:13\nStack trace:\n#0 /var/www/html/tests/integration/shared_queue_index_archive_20261115.php(13): PDO->exec()\n#1 {main}\n  thrown in /var/www/html/tests/integration/shared_queue_index_archive_20261115.php on line 13\n"
+}

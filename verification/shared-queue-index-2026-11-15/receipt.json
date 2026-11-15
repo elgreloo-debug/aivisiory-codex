@@ -1,0 +1,86 @@
+{
+  "status": "PASS_BOUNDED_QUEUE_INDEX_ARCHIVE",
+  "base_commit": "8e1ff7679cf533cea1a79365c4f2cb7acea7f53b",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "config": "config/shared_queue_index_stage_20261115.json"
+  },
+  "authoritative_profile": "archive-r3.json",
+  "archive_rows": 150000,
+  "archive_checks": 64,
+  "post_ddl_php_profiles": 6,
+  "migration": {
+    "name": "057_shared_queue_budget_indexes.sql",
+    "local_disposable_applied": true,
+    "production_applied": false,
+    "applied_migration_count": 51,
+    "integrity_verified": true
+  },
+  "ten_query_handler_reads": {
+    "queued": {
+      "before": 500030,
+      "after": 30
+    },
+    "active": {
+      "before": 500040,
+      "after": 40
+    }
+  },
+  "application_row_deletion": false,
+  "test_data_scope": "Connection-local unique TEMPORARY LIKE copies only;predicates unchanged,table names mapped;finally DROP TEMPORARY and connection close cleanup",
+  "baseline_corrections": [
+    "Initial same-name LIKE smoke rejected by MySQL,switched to unique names",
+    "After057 InnoDB may replace the old implicit offline FK index;restore it only in the temporary baseline,r3 supersedes r2"
+  ],
+  "backup": {
+    "refreshed": true,
+    "verified": true,
+    "retained": 1,
+    "new_restore_drill": false
+  },
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "pilot_enabled": false,
+  "assessment": {
+    "counter_query_improvement": "Measured on bounded synthetic archive;not service-wide speedup/SLA",
+    "data_and_finance_regression": "Six targeted profiles PASS",
+    "next": "Candidate selection with many blocked projects and schema mutex contention"
+  },
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "pilot": "NO_GO"
+  },
+  "sha256": {
+    "config/shared_queue_index_stage_20261115.json": "2625be90703c727905036c58f6ff96b3b9f544659c92185ccb3497cd7b63fdba",
+    "docs/CODEX_PROGRESS.md": "965246eecebd1ab30db3e44bad09c82964b31632e4e33a5a17bef913c0091d77",
+    "docs/CURRENT_STATUS_RU.md": "00f181e6bfbfbc5d1c9942efa66db0f4b0a965af1a9ed3b4ae178ac6a058f4b6",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "2e74a1027bb9af69d7c477f4ce303469d274a1a4dc99aa9544b3bc9240b7a336",
+    "sql/057_shared_queue_budget_indexes.sql": "f8a6cd3b7841a67e5e40aadde8397f39e5ff98a6b759e9c73ae3ed55590833cc",
+    "tests/integration/shared_queue_index_archive_20261115.php": "b6e355d832d0ac364a43a368cd1e444498a14740aaea0101c0019d20d74d2ce5",
+    "verification/shared-queue-index-2026-11-15/apply.json": "a7077e7f4ec1fe0d6517e671bb3eeed1bfe325a61e57c1e095a70adc01f588f3",
+    "verification/shared-queue-index-2026-11-15/archive-command.json": "030fc3878daaa0471dd27944f0a46e1b1dfa4fcdbdf97fd885c66ce2cf574619",
+    "verification/shared-queue-index-2026-11-15/archive-r2-command.json": "030fc3878daaa0471dd27944f0a46e1b1dfa4fcdbdf97fd885c66ce2cf574619",
+    "verification/shared-queue-index-2026-11-15/archive-r2.json": "29379796fa7d6809510f6883f72a683bb4100b12d5e05b6e480a83007c453962",
+    "verification/shared-queue-index-2026-11-15/archive-r3-command.json": "030fc3878daaa0471dd27944f0a46e1b1dfa4fcdbdf97fd885c66ce2cf574619",
+    "verification/shared-queue-index-2026-11-15/archive-r3.json": "fe238d68ae65e46050ceed74f0a5ae962842f0b3fa2eec1dbb6997faff8b8fbf",
+    "verification/shared-queue-index-2026-11-15/archive.json": "8c97a4acf99bbc40e1a7cb5eff3bdab8cf486ca0ba0c82329b01bf65e3ab32b0",
+    "verification/shared-queue-index-2026-11-15/backup-refresh.json": "dbb6a071bf15528e3b3fd67614e4d7bf7c0e40d4a120a33bd18064a5a865dc36",
+    "verification/shared-queue-index-2026-11-15/health.json": "a86f4b6c8cf807139408a21dc89b56aeea0dd375dc0f1a6926cd21f6d67efbc5",
+    "verification/shared-queue-index-2026-11-15/installed-indexes.json": "9d3a26e1dbbb669ada89759565fb4eb24cbbece435e48c099fe2e1eb7d20283b",
+    "verification/shared-queue-index-2026-11-15/migration-status.json": "aed07315c72b38f2a882f3510346e6a8d30269d035c8e2816b88bfde5032962e",
+    "verification/shared-queue-index-2026-11-15/pre-apply.json": "454a87884925fa460cc1453e170f2ef867c4135ddec28eead33df237b1dcd818",
+    "verification/shared-queue-index-2026-11-15/regression/report-logs/0-shared_queue_budget_20261115.log": "8974a273104c7a3569bf831396743ba31db6393d449e945e9de9b9b22b45fd3f",
+    "verification/shared-queue-index-2026-11-15/regression/report-logs/1-project_queue_limits_20261113.log": "980cb915759fbe6a41a87f19095bd86b329eaa9d9c638cb7d6389a5380ffe59a",
+    "verification/shared-queue-index-2026-11-15/regression/report-logs/2-groq_job_core_20261111.log": "9ce6c27bdd67b139411ccf527de7455ae63f9c2594e5ee1077a0d13ecca75b26",
+    "verification/shared-queue-index-2026-11-15/regression/report-logs/3-groq_pilot_queue_race_20261113.log": "37df07c9f4c966ff09c5a676a5c2bd5f0faf3d408b6994e68b52b23d1e5ca3f8",
+    "verification/shared-queue-index-2026-11-15/regression/report-logs/4-migration_cli_v124.log": "8c03ec10c854d3df4388fc6bd6328b01def9be503aa7e01693c450b3c1e8ff52",
+    "verification/shared-queue-index-2026-11-15/regression/report-logs/5-sql_migration_splitter_v199.log": "bd2af69245ddca3affc2822b3a8dded385443ad4264bb6e6268d6ee87606aabb",
+    "verification/shared-queue-index-2026-11-15/regression/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/shared-queue-index-2026-11-15/regression/report.json": "2016cc6db8fcc1b87563a30f0a3990d0f5cf0b3887ae7209ff623ea2a247954a",
+    "verification/shared-queue-index-2026-11-15/smoke-command.json": "8202e81aeff37ac088ef24b80d8955adedc6a0d55a2c3226b3be7c93afdd1f2a",
+    "verification/shared-queue-index-2026-11-15/smoke-r2-command.json": "f1172db2b3be3a4b71a325d604d2170d8ab5043b35ff02139fe7851f2808d47c",
+    "verification/shared-queue-index-2026-11-15/static-migrations.json": "d495f2c34881371f9a9cc31dfb1ea30c653afbd4d1b2a0b18d1dd8990b2d5895"
+  }
+}
