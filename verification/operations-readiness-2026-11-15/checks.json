@@ -1,0 +1,20 @@
+[
+  {
+    "test": "tests/schedule_health_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":23,\"scope\":\"Failed\\/missing\\/uncertain enabled tasks,notification failure,stale\\/future timestamps;disabled task excluded\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/integration/operations_readiness_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":7,\"scope\":\"Actual health CLI,healthy DB connection;failed\\/missing\\/stale backup or alert failure blocks before DB;disabled ignored\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/backup_notifications_20261106.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"assertions\":10}\n",
+    "error": ""
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "test": "tests/integration/queue_health_seo_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Actual MySQL SEO counts,stale\\/queued attention,read-only snapshot,no job mutation\\/retry\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/integration/project_queue_limits_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Actual disposable MySQL, independent admission\\/claim races across two users offline+SEO, bypass\\/replay\\/cancel\\/retry\\/expired lease\\/fence and disabled policy; no fetching\\/provider calls\"}\n",
+    "error": ""
+  }
+]

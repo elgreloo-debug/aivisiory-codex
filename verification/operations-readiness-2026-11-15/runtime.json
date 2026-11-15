@@ -1,0 +1,30 @@
+{
+  "exit": 0,
+  "output": "OPERATIONS_READY\n",
+  "syntax": [
+    {
+      "file": "src/Services/QueueHealth.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Operations/ScheduleHealth.php",
+      "exit": 0
+    },
+    {
+      "file": "scripts/operations_health.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/integration/queue_health_seo_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/schedule_health_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/integration/operations_readiness_20261115.php",
+      "exit": 0
+    }
+  ]
+}

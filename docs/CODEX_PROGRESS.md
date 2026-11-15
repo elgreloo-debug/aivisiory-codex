@@ -4,6 +4,14 @@
 
 Владелец поручил автономно выполнять доступные задачи по [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), не останавливаться после каждого пакета. Production, публикации, платежи и реальные API не включать. Полная приёмка 0/35 и 0/349; baseline146 bounded/203unproven не повышен. Старый decline7/8 — отдельный исторический scope.
 
+## Последний пакет: мониторинг SEO и readiness операций
+
+Общий QueueHealth теперь учитывает SEO counts, старые queued и stale running по updated_at. Только чтение; задания не перезапускаются и не завершаются автоматически.13 MySQL/alert checks+47 queue-limit regression PASS. Локальное уведомление без URL задания.
+
+operations_health проверяет все включённые задачи: FAILED/NEEDS_REVIEW/missing/stale и ошибку уведомления нельзя скрыть успешным health. Health freshness180сек сохранён, другие задачи имеют interval+grace (60..3600сек); disabled исключены, свежий RUNNING допускается.23 rules+7 CLI+10 backup alerts PASS. Неправильное первоначальное повторное применение health grace исправлено до сохранения; это не изменение SLA.
+
+Новые доказательства: verification/seo-queue-health-2026-11-15/receipt.json и verification/operations-readiness-2026-11-15/receipt.json. Restore privilege blocker не обходился; текущий планировщик проверен отдельно. Полная приёмка0/35,0/349 не повышена.
+
 ## Последняя автономная работа
 
 [Отчёт и весь остаток](AUTONOMOUS_WORK_2026_11_15_RU.md). P05:408 concurrency,522 bounded load,101 HTTP errors,14 exact budgets,64 compact PDF,9 translation PASS. Контекст PDF один раз; плотный профиль47PASS, PHPpeak55.6MB вместо92.2MB, PDFlimit25000/storage6MiB. Новый numeric guard16+80precision+1376semantic PASS. Новые сообщения контекста/timezone и focus исправлены.
@@ -31,15 +39,9 @@ PASS: 46 MySQL,11 header,64 Chromium/HTTP/MySQL; адресные прежние
 Storage: одна рабочая копия/Git и одна проверенная encrypted DB backup; sealed proofs сохранены. Миллионный импорт, PDF и общая регрессия повторно не запускались.
 
 
-## Ранее подтверждённые локальные этапы
+## Ранее подтверждённые этапы
 
-Подробности прежних записей сохранены в истории Git; исходные артефакты и sealed receipts не удалялись. Это ссылки на отдельные ограниченные области, не полная приёмка.
-
-- Row cap10000 для batch/large/native под AIVISIORY_PILOT_LIMITS=YES, по умолчанию выключен. Границы/rollback/replay/finish проверены: [receipt](../verification/pilot-row-limits-2026-11-12/receipt.json). Прочие pilot limits не приняты целиком.
-- Формы обычного/большого импорта показывают активные лимиты EN/RU/UA и связанные file hints: [batch](../verification/batch-limit-page-2026-11-12/receipt.json), [large](../verification/large-limit-page-2026-11-12/receipt.json). Source/canonical bytes не взаимозаменяемы.
-- Batch API: безопасные локализованные ошибки, allowlist полей и освобождение session lock: [HTTP/MySQL](../verification/batch-import-http-2026-11-12/receipt.json). Клиент передаёт lang и использует message через textContent: [Chromium](../verification/batch-client-errors-2026-11-12/receipt.json).
-- Блог: sitemap, published hreflang, SSR fallback, атомарный draft import: [receipt](../verification/blog-seo-import-2026-11-12/receipt.json). Related invalid-slug starvation/empty section: [receipt](../verification/blog-related-contract-2026-11-12/receipt.json). Фильтры убраны по указанию владельца: [receipt](../verification/blog-no-filters-2026-11-12/receipt.json); не возвращать.
-- Инвентаризация/CTA/выбранные таблицы/локали/доступность: [пакет](BLOG_PACKAGE_2026_11_12_RU.md).18 черновиков/6 групп не опубликованы;12 тем не приняты редакторски, найденные повторы остаются в работе. Полный реестр: [24направления](../config/master_requirement_review_20261112.json).
+Подробности сохранены в Git и [автономном отчёте](AUTONOMOUS_WORK_2026_11_15_RU.md). Старые receipts не переписываются; проверять применимость source hashes перед повторным использованием. Полные статусы не повышаются по scoped tests.
 
 ## Сохранённое состояние и ограничения
 
