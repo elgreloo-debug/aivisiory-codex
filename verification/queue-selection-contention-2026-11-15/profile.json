@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "checks": 63,
+  "blocked_projects": 500,
+  "eligible_projects": 1,
+  "active_sources": [
+    "offline RUNNING",
+    "SEO running",
+    "Groq RUNNING/REVIEW_REQUIRED"
+  ],
+  "selection": {
+    "seo": {
+      "ten_queries_ms": 30.131075,
+      "handler_reads": 31720,
+      "plan": "-> Limit: 1 row(s)  (cost=0.0754 rows=0.25) (actual time=2.51..2.51 rows=1 loops=1)\n    -> Filter: ((q.`status` = 'queued') and (q.available_at <= <cache>(utc_timestamp())) and (q.attempts < 3) and ((((select #2) + (select #3)) + (select #4)) < 1))  (cost=0.0754 rows=0.25) (actual time=2.5..2.5 rows=1 loops=1)\n        -> Index scan on q using PRIMARY  (cost=0.0754 rows=1) (actual time=0.0114..0.092 rows=668 loops=1)\n        -> Select #2 (subquery in condition; dependent)\n            -> Aggregate: count(0)  (cost=1.05 rows=1) (actual time=952e-6..975e-6 rows=1 loops=501)\n                -> Covering index lookup on offline_analysis_jobs using idx_offline_shared_budget (project_id=q.project_id, status='RUNNING')  (cost=0.653 rows=4) (actual time=773e-6..827e-6 rows=0.333 loops=501)\n        -> Select #3 (subquery in condition; dependent)\n            -> Aggregate: count(0)  (cost=33.7 rows=1) (actual time=846e-6..869e-6 rows=1 loops=501)\n                -> Filter: (seo_jobs.`status` = 'running')  (cost=17 rows=167) (actual time=647e-6..720e-6 rows=0.333 loops=501)\n                    -> Covering index lookup on seo_jobs using idx_seo_shared_budget (project_id=q.project_id, status='running')  (cost=17 rows=167) (actual time=547e-6..605e-6 rows=0.333 loops=501)\n        -> Select #4 (subquery in condition; dependent)\n            -> Aggregate: count(0)  (cost=0.3 rows=1) (actual time=0.00223..0.00225 rows=1 loops=501)\n                -> Filter: (groq_execution_jobs.state in ('RUNNING','REVIEW_REQUIRED'))  (cost=0.275 rows=0.249) (actual time=0.00201..0.00207 rows=0.331 loops=501)\n                    -> Index lookup on groq_execution_jobs using fk_groq_project (project_id=q.project_id)  (cost=0.275 rows=1) (actual time=0.00162..0.00179 rows=1.33 loops=501)\n"
+    },
+    "groq": {
+      "ten_queries_ms": 25.438043,
+      "handler_reads": 30050,
+      "plan": "-> Limit: 1 row(s)  (cost=50.9 rows=1) (actual time=2.81..2.81 rows=1 loops=1)\n    -> Filter: ((((select #2) + (select #3)) + (select #4)) < 1)  (cost=50.9 rows=501) (actual time=2.81..2.81 rows=1 loops=1)\n        -> Index lookup on q using idx_groq_queue (state='QUEUED'), with index condition: (q.state = 'QUEUED')  (cost=50.9 rows=501) (actual time=0.0381..0.385 rows=501 loops=1)\n        -> Select #2 (subquery in condition; dependent)\n            -> Aggregate: count(0)  (cost=1.05 rows=1) (actual time=0.00107..0.00109 rows=1 loops=501)\n                -> Covering index lookup on offline_analysis_jobs using idx_offline_shared_budget (project_id=q.project_id, status='RUNNING')  (cost=0.653 rows=4) (actual time=700e-6..939e-6 rows=0.333 loops=501)\n        -> Select #3 (subquery in condition; dependent)\n            -> Aggregate: count(0)  (cost=33.7 rows=1) (actual time=844e-6..867e-6 rows=1 loops=501)\n                -> Filter: (seo_jobs.`status` = 'running')  (cost=17 rows=167) (actual time=647e-6..720e-6 rows=0.333 loops=501)\n                    -> Covering index lookup on seo_jobs using idx_seo_shared_budget (project_id=q.project_id, status='running')  (cost=17 rows=167) (actual time=542e-6..600e-6 rows=0.333 loops=501)\n        -> Select #4 (subquery in condition; dependent)\n            -> Aggregate: count(0)  (cost=33.9 rows=1) (actual time=0.00237..0.0024 rows=1 loops=501)\n                -> Filter: (groq_execution_jobs.state in ('RUNNING','REVIEW_REQUIRED'))  (cost=17.3 rows=166) (actual time=0.00217..0.00225 rows=0.331 loops=501)\n                    -> Index lookup on groq_execution_jobs using fk_groq_project (project_id=q.project_id)  (cost=17.3 rows=667) (actual time=0.00174..0.00193 rows=1.33 loops=501)\n"
+    }
+  },
+  "contenders": [
+    {
+      "status": "PASS",
+      "project": 1407,
+      "acquired_ns": 62130106763456,
+      "critical_end_ns": 62130126951482,
+      "wait_ms": 1.212664
+    },
+    {
+      "status": "PASS",
+      "project": 1404,
+      "acquired_ns": 62130128029600,
+      "critical_end_ns": 62130148287162,
+      "wait_ms": 22.60615
+    },
+    {
+      "status": "PASS",
+      "project": 1409,
+      "acquired_ns": 62130148834560,
+      "critical_end_ns": 62130169170205,
+      "wait_ms": 43.204649
+    },
+    {
+      "status": "PASS",
+      "project": 1408,
+      "acquired_ns": 62130169756923,
+      "critical_end_ns": 62130189913653,
+      "wait_ms": 63.736324
+    },
+    {
+      "status": "PASS",
+      "project": 1405,
+      "acquired_ns": 62130192323678,
+      "critical_end_ns": 62130212499878,
+      "wait_ms": 86.572044
+    },
+    {
+      "status": "PASS",
+      "project": 1406,
+      "acquired_ns": 62130213102965,
+      "critical_end_ns": 62130233281819,
+      "wait_ms": 107.286483
+    },
+    {
+      "status": "PASS",
+      "project": 1410,
+      "acquired_ns": 62130237106022,
+      "critical_end_ns": 62130257343183,
+      "wait_ms": 130.916038
+    },
+    {
+      "status": "PASS",
+      "project": 1403,
+      "acquired_ns": 62130259907200,
+      "critical_end_ns": 62130280079233,
+      "wait_ms": 154.495838
+    }
+  ],
+  "scope": "Actual SQL candidate selection only;own query-only Groq snapshot stubs are never dispatched,no wallet/provider calls;Linux same-host monotonic critical intervals,not distributed timing or production throughput",
+  "cleanup": "own fixture rows deleted in finally"
+}

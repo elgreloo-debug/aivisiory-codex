@@ -19,13 +19,25 @@ final class ProjectQueueLimits {
   $schema=(string)$db->query('SELECT DATABASE()')->fetchColumn();$name='aivisiory:queue:shared:'.substr(hash('sha256',$schema),0,32);
   $s=$db->prepare('SELECT GET_LOCK(?,5)');$s->execute([$name]);if((int)$s->fetchColumn()!==1)throw new \RuntimeException('PROJECT_QUEUE_BUSY');return $name;
  }
- /** Project expression is server-owned: either a parameter or the fixed candidate alias. */
- private static function countSql(bool $active,string $project):string {
+ /** Project/select expressions are private server-owned constants, never browser input. */
+ private static function stateQueries(bool $active,string $project,string $select):array {
   $offline=$active?"'RUNNING'":"'VALIDATED'";$seo=$active?"'running'":"'queued'";$groq=$active?"'RUNNING','REVIEW_REQUIRED'":"'QUEUED'";
-  return "((SELECT COUNT(*) FROM offline_analysis_jobs WHERE project_id=$project AND status IN($offline))+(SELECT COUNT(*) FROM seo_jobs WHERE project_id=$project AND status IN($seo))+(SELECT COUNT(*) FROM groq_execution_jobs WHERE project_id=$project AND state IN($groq)))";
+  return ["SELECT $select FROM offline_analysis_jobs WHERE project_id=$project AND status IN($offline)","SELECT $select FROM seo_jobs WHERE project_id=$project AND status IN($seo)","SELECT $select FROM groq_execution_jobs WHERE project_id=$project AND state IN($groq)"];
  }
- /** Used only with the server-owned queue candidate alias q. Claim must recheck under mutex. */
- public static function eligibleSql():string {return self::countSql(true,'q.project_id').'<'.P::MAX_ACTIVE_JOBS;}
+ private static function countSql(bool $active,string $project):string {return '('.implode('+',array_map(static fn($sql)=>'('.$sql.')',self::stateQueries($active,$project,'COUNT(*)'))).')';}
+ /** At active cap1 all three sources must be empty. Claim rechecks under mutex. */
+ public static function eligibleSql():string {
+  if(P::MAX_ACTIVE_JOBS!==1)return self::countSql(true,'q.project_id').'<'.P::MAX_ACTIVE_JOBS;
+  return implode(' AND ',array_map(static fn($sql)=>'NOT EXISTS('.$sql.')',self::stateQueries(true,'q.project_id','1')));
+ }
+ /** Authoritative pilot selection queries; identifiers/ordering are server-owned. */
+ public static function candidateSql(string $queue):string {
+  return match($queue){
+   'seo'=>"SELECT q.id FROM seo_jobs q WHERE q.status='queued' AND q.available_at<=UTC_TIMESTAMP() AND q.attempts<3 AND ".self::eligibleSql()." ORDER BY q.id LIMIT 1",
+   'groq'=>"SELECT q.id FROM groq_execution_jobs q WHERE q.state='QUEUED' AND ".self::eligibleSql()." ORDER BY q.created_at,q.id LIMIT 1",
+   default=>throw new \InvalidArgumentException('INVALID_QUEUE_SCOPE')
+  };
+ }
  public static function release(\PDO $db,?string $name):void {if($name!==null){$s=$db->prepare('SELECT RELEASE_LOCK(?)');$s->execute([$name]);}}
  public static function capacity(\PDO $db,string $queue,int $project,bool $active):void {
   if(!P::enabled())return;

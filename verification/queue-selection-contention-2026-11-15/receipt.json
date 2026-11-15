@@ -1,0 +1,80 @@
+{
+  "status": "PASS_BOUNDED_QUEUE_SELECTION_CONTENTION",
+  "base_commit": "d8bfe14cfc1a85b8f6c3d0cf72a9ce2e51487663",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "config": "config/queue_selection_stage_20261115.json"
+  },
+  "profile_checks": 63,
+  "blocked_projects": 500,
+  "eligible_projects": 1,
+  "contenders": 8,
+  "artificial_critical_hold_ms": 20,
+  "regression_php_profiles": 7,
+  "sql_parity_guard_checks": 7,
+  "counter_sql_byte_identical": true,
+  "selection_read_comparison": {
+    "seo": {
+      "handler_reads_before": 31720,
+      "handler_reads_after": 26770,
+      "ten_queries_ms_before": 30.131075,
+      "ten_queries_ms_after": 15.1791
+    },
+    "groq": {
+      "handler_reads_before": 30050,
+      "handler_reads_after": 25100,
+      "ten_queries_ms_before": 25.438043,
+      "ten_queries_ms_after": 11.737091
+    }
+  },
+  "scoped_reuse": {
+    "receipt": "verification/shared-queue-index-2026-11-15/receipt.json",
+    "scope": "Only unchanged queued/active counter SQL;candidate SQL and contention tested separately",
+    "proof": "verification/queue-selection-contention-2026-11-15/sql-parity-guards.json",
+    "not_full_runtime_revalidation": true
+  },
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "query_only_groq_stubs_never_dispatched": true,
+  "own_fixture_cleanup": "All queues empty and readiness verified after test",
+  "assessment": {
+    "selection_progress": "PASS in bounded500-blocked fixture",
+    "mutex": "Non-overlapping same-host critical sections;not fairness/distributed timing or production throughput",
+    "release": "NO_GO;next synchronous HTTP admission and host/cluster budgets"
+  },
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "pilot": "NO_GO"
+  },
+  "sha256": {
+    "config/queue_selection_stage_20261115.json": "5cc6d3e4fac345c083d8b794b1896761799dda2711648c27ba40c60001a721cc",
+    "docs/CODEX_PROGRESS.md": "b1c6b13d8c2ccbf048285297fa027a17ffe19429a3d65952b14c8e368b3aa1b7",
+    "docs/CURRENT_STATUS_RU.md": "6fb3031a7b24b52e6f7fb05afd7788a07df1bed5e985b925b25d1b5de0400dfa",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "a4292dc9c53e3c2d465758f087cd5d52af0e3c033bc5961ea3fd989155ef665e",
+    "src/AI/GroqJobService.php": "abb48414940cbb4d99bcc29a48873f25104c0d50e194c70cf57e916ef5f2abb1",
+    "src/Seo/SeoJobQueue.php": "fbcc9ac4b9ff580519a56f00c0bcd403f400d848657e911fe2ea82cd3d3db4b5",
+    "src/Services/ProjectQueueLimits.php": "52887c5e102288d5651275cb6258b403b988ccb8a2608021aec703b53211a4f2",
+    "tests/integration/queue_selection_contention_20261115.php": "db9ac5118cb9238d7e6ecd52bdaaf949917063eb590816ea2437762f9f128306",
+    "verification/queue-selection-contention-2026-11-15/baseline-source.json": "b4b26572e9d7f9c22ab58bfcb013c8002de8360aec04d31dbc197286f352c24f",
+    "verification/queue-selection-contention-2026-11-15/baseline.patch": "4a1decdef8d424c8e8394110bfdeb1fed0b9b93a5cb616f10bcb02f85b7849a5",
+    "verification/queue-selection-contention-2026-11-15/command.json": "030fc3878daaa0471dd27944f0a46e1b1dfa4fcdbdf97fd885c66ce2cf574619",
+    "verification/queue-selection-contention-2026-11-15/comparison.json": "503d116e357c68556ac6fc13d7a07cbfea67c1f5479a7d559cc8c7600a7ec77f",
+    "verification/queue-selection-contention-2026-11-15/count-sql-before.json": "6effe7cc620885bc68275ea9ec50df8a64fe01d18bf74edec98aecf473d86fa9",
+    "verification/queue-selection-contention-2026-11-15/health.json": "d53e242dd0e55b961cdc97b89ca2e983fe180a66081061f7b4674655ae073bc8",
+    "verification/queue-selection-contention-2026-11-15/optimized-command.json": "030fc3878daaa0471dd27944f0a46e1b1dfa4fcdbdf97fd885c66ce2cf574619",
+    "verification/queue-selection-contention-2026-11-15/optimized-profile.json": "69506c47df96657c7b018e39dc00e23affe49e7a0bb2d8fd4a53eff06ecdc277",
+    "verification/queue-selection-contention-2026-11-15/profile.json": "3e17bd52b13c1040c78692446f87ac16b8b3795e0369a88b52fb6ef65de5ff28",
+    "verification/queue-selection-contention-2026-11-15/regression/report-logs/0-shared_queue_budget_20261115.log": "8974a273104c7a3569bf831396743ba31db6393d449e945e9de9b9b22b45fd3f",
+    "verification/queue-selection-contention-2026-11-15/regression/report-logs/1-project_queue_limits_20261113.log": "980cb915759fbe6a41a87f19095bd86b329eaa9d9c638cb7d6389a5380ffe59a",
+    "verification/queue-selection-contention-2026-11-15/regression/report-logs/2-groq_job_core_20261111.log": "9ce6c27bdd67b139411ccf527de7455ae63f9c2594e5ee1077a0d13ecca75b26",
+    "verification/queue-selection-contention-2026-11-15/regression/report-logs/3-groq_pilot_queue_20261113.log": "2c1740f5df877221fad213fecf3fd98577b255bed1cf46071f3a4ac2782c0db1",
+    "verification/queue-selection-contention-2026-11-15/regression/report-logs/4-groq_pilot_queue_race_20261113.log": "37df07c9f4c966ff09c5a676a5c2bd5f0faf3d408b6994e68b52b23d1e5ca3f8",
+    "verification/queue-selection-contention-2026-11-15/regression/report-logs/5-seo_worker_preflight_v161.log": "6de7754f471e74c9231efcc9f9b0999f9581651e98beb9246dd9b47ccae0be38",
+    "verification/queue-selection-contention-2026-11-15/regression/report-logs/6-seo_runtime_cli_guard_20261115.log": "c895b6a94d3409cbe68315d970daec41bd13e05330fabefd00e7c42e9c6741bd",
+    "verification/queue-selection-contention-2026-11-15/regression/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/queue-selection-contention-2026-11-15/regression/report.json": "e782e941b628983ba48cfddf6381c62d137ceb435640cedb43216b3355083a70",
+    "verification/queue-selection-contention-2026-11-15/sql-parity-guards.json": "dd1f391dd78e0123bb0b16d20678cffc0a47f23657a127966a01c217ae183cf9"
+  }
+}

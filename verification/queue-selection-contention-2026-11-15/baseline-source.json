@@ -1,0 +1,8 @@
+{
+  "sha256": {
+    "src/Services/ProjectQueueLimits.php": "2c27f941deb5f1532d4ba6ff5930b346b21bd6cca493f3ce2bb6548aa878db1a",
+    "src/Seo/SeoJobQueue.php": "fbcc9ac4b9ff580519a56f00c0bcd403f400d848657e911fe2ea82cd3d3db4b5",
+    "src/AI/GroqJobService.php": "abb48414940cbb4d99bcc29a48873f25104c0d50e194c70cf57e916ef5f2abb1",
+    "tests/integration/queue_selection_contention_20261115.php": "db9ac5118cb9238d7e6ecd52bdaaf949917063eb590816ea2437762f9f128306"
+  }
+}
