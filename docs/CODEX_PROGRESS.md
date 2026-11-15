@@ -4,9 +4,11 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Форма P05: отдельная ветка структурированного ввода
+## Форма P05: подтверждён полный локальный HTTP сценарий
 
-FormSchemas добавляет второй decline-вариант с обязательным content_context JSON. EN/RU/UK/UA подпись/описание, пример только placeholder, aria-describedby. Renderer использует локализованные schema titles. Chromium36 PASS (изолированный реальный renderer, не HTTP submit), JSsyntax PASS. [Остаток](FIRST_PILOT_ACCEPTANCE_RU.md): полный HTTP submit/reopen, удобные отдельные поля объекта и ручная доступность/PDF. Полные0/35,0/349; API/списания выключены.
+29 PASS: реальный PHP/HTTP/Chromium/MySQL,EN/RU/UK/UA; ввод history/content_context→201Created→точный body→методика→HTML→permalink reopen→DB context/alerts. Cleanup без ошибок. [Протокол](../verification/decline-content-http-2026-11-15/r4/browser.json), [матрица](FIRST_PILOT_ACCEPTANCE_RU.md). Изолированный renderer36 PASS сохранён. Пробные ошибки были в тесте (200вместо201,relative URL); продукт не изменён.
+
+Остаются отдельные поля вместо JSON, расширение смысловых fixtures и ручные Safari/screen-reader/PDF. Полные0/35,0/349; API/списания выключены.
 
 ## Текущий P05: контекст, представление и согласование качества
 

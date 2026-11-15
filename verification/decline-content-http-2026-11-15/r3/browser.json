@@ -1,0 +1,24 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "real save HTTP en",
+      "status": "PASS"
+    },
+    {
+      "name": "form body preserved en",
+      "status": "PASS"
+    },
+    {
+      "name": "result method en",
+      "status": "PASS"
+    },
+    {
+      "name": "visible identity en",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual content form HTTP create,body,persistence,permalink reopen EN/RU/UK/UA;synthetic;not offline/manual/Safari/PDF acceptance"
+}
