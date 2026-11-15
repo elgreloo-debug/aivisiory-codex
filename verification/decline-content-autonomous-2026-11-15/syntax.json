@@ -1,0 +1,86 @@
+[
+  {
+    "file": "public/api/local_reports.php",
+    "exit": 0
+  },
+  {
+    "file": "scripts/backup_schedule.php",
+    "exit": 0
+  },
+  {
+    "file": "scripts/stream_backup.php",
+    "exit": 0
+  },
+  {
+    "file": "src/Operations/BackupArguments.php",
+    "exit": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/DeclineContentContext.php",
+    "exit": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/DeclinePdfSections.php",
+    "exit": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/PdfBudget.php",
+    "exit": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/RawSourceImport.php",
+    "exit": 0
+  },
+  {
+    "file": "src/ServiceWorkbench/Text.php",
+    "exit": 0
+  },
+  {
+    "file": "src/Services/LocalDataProcessors.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/backup_cli_arguments_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/backup_cli_preflight_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/content_error_translations_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/decline_content_budgets_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/decline_content_context_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/decline_content_numeric_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/decline_content_pdf_compact_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/integration/decline_content_chain_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/integration/raw_source_storage_20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/support/DeclineContentLoadWorker20261115.php",
+    "exit": 0
+  },
+  {
+    "file": "tests/support/DeclineContentRaceFixture20261115.php",
+    "exit": 0
+  }
+]

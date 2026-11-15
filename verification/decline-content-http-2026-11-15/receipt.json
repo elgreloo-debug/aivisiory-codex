@@ -1,0 +1,15 @@
+{
+  "status": "PASS_SCOPED_HTTP_FORM",
+  "checks": 29,
+  "final": "r4/browser.json",
+  "full_acceptance": false,
+  "sha256": {
+    "tests/browser_decline_content_http_20261115.py": "b52ed784ec3340f81e2e63b960d11d8f46781857c5fc0b05ea5d6d92813b9355",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "84b8a4c8d61ec627babfe6ad1ba1c0fff36c5bf45892aec53a3f540400176b37",
+    "docs/CODEX_PROGRESS.md": "0331bef80e3f0dcdc67803b4cf650005d465ec64918c9e772bf48d1becbe3115",
+    "verification/decline-content-http-2026-11-15/browser.json": "a21eb46c73d112b7c06d88913a7f3318528d22ee7362b55797c440ce393c70cf",
+    "verification/decline-content-http-2026-11-15/r2/browser.json": "80a4145407f9db7871bc427b723db68d614cd2b9e30c2d095f294a552e17a930",
+    "verification/decline-content-http-2026-11-15/r4/browser.json": "39c29501d752bdb4e9c581fb78915bc805bb670b94d3331ea94a310c6bc33761",
+    "verification/decline-content-http-2026-11-15/r3/browser.json": "401e31f887abf37e44d3d39d0e39ad81224813fc03469e4345fb07a619d15516"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "BLOCKED_MAINTENANCE_PRIVILEGES",
+  "operations_health": "OPERATIONS_READY",
+  "current_backup_authenticated": true,
+  "current_backup_count": 1,
+  "application_privileges_unchanged": true,
+  "initial_restore_receipt": {
+    "status": "FAILED",
+    "authenticated_before_ddl": true,
+    "cleanup": true
+  },
+  "temporary_user_creation": "NOT_EXECUTED_AUTO_REVIEW_REJECTED",
+  "reason": "Broad wildcard ALL PRIVILEGES and possibility of residual account after partial grant failure",
+  "new_backup_created": false,
+  "offsite_or_production_dr_accepted": false
+}

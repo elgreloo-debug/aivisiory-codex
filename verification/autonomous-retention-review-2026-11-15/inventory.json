@@ -1,0 +1,692 @@
+{
+  "version": "retention-inventory-20261109",
+  "policy_version": "data-lifecycle-groq-20261111",
+  "read_only": true,
+  "deletes_data": false,
+  "authorizes_automatic_retention": false,
+  "tables": [
+    {
+      "table": "account_action_limits",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "account_mail_outbox",
+      "scope_columns": [
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "ERASE_AUTH_OR_CONNECTION",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "account_tokens",
+      "scope_columns": [
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "ERASE_AUTH_OR_CONNECTION",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "ai_registry_admin_permissions",
+      "scope_columns": [
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "ai_registry_proposals",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "ai_registry_review_events",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "ai_registry_review_state",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "billable_operations",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "blog_posts",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "data_deletion_events",
+      "scope_columns": [
+        "tenant_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "data_legal_holds",
+      "scope_columns": [
+        "tenant_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "data_lifecycle_mutex",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "demo_service_prices",
+      "scope_columns": [
+        "tenant_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "google_connections",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "ERASE_AUTH_OR_CONNECTION",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "google_login_identities",
+      "scope_columns": [
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "ERASE_AUTH_OR_CONNECTION",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "google_resource_bindings",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "ERASE_AUTH_OR_CONNECTION",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "groq_execution_jobs",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "growth_actions",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "impact_daily_metrics",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "large_dataset_chunks",
+      "scope_columns": [],
+      "project_policy": "DERIVED_CHILD",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "large_dataset_rows",
+      "scope_columns": [],
+      "project_policy": "DERIVED_CHILD",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "large_datasets",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "local_page_reports",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "login_attempts",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "login_events",
+      "scope_columns": [
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "network_analysis_runs",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "offline_analysis_job_inputs",
+      "scope_columns": [
+        "project_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "offline_analysis_job_large_inputs",
+      "scope_columns": [
+        "project_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "offline_analysis_job_results",
+      "scope_columns": [
+        "project_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "offline_analysis_jobs",
+      "scope_columns": [
+        "project_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "offline_job_billing_links",
+      "scope_columns": [
+        "project_id",
+        "user_id"
+      ],
+      "project_policy": "PROTECTED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "operator_wallet_actions",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "page_set_reports",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "payment_webhook_events",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_admin_audit",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_administrators",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_price_draft_audit",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_provider_audit",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_provider_credentials",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_provider_diagnostics",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_provider_profile_audit",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_provider_profiles",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "platform_service_price_drafts",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "project_comparison_reports",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "project_lifecycle_events",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "PROTECTED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "project_memberships",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "REVOKE_ACCESS",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "project_urls",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "projects",
+      "scope_columns": [
+        "tenant_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "provider_catalog",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "provider_usage_daily",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "recommendation_events",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "recommendations",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "schema_migration_integrity",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "schema_migrations",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "seo_action_progress",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "seo_check_limits",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "seo_jobs",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "seo_page_checks",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "seo_page_link_snapshots",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "seo_page_text_snapshots",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "service_alerts",
+      "scope_columns": [
+        "project_id",
+        "tenant_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "service_import_chunks",
+      "scope_columns": [],
+      "project_policy": "DERIVED_CHILD",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "service_import_row_keys",
+      "scope_columns": [],
+      "project_policy": "DERIVED_CHILD",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "service_import_sessions",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "service_monitor_rules",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "service_price_versions",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "service_runs",
+      "scope_columns": [
+        "project_id",
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "CONFIRMED_PROJECT_PURGE",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "support_ticket_messages",
+      "scope_columns": [
+        "tenant_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "support_tickets",
+      "scope_columns": [
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "tenant_memberships",
+      "scope_columns": [
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "REVOKE_ACCESS",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "tenants",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "user_notifications",
+      "scope_columns": [
+        "tenant_id",
+        "user_id"
+      ],
+      "project_policy": "DERIVED_CHILD",
+      "account_policy": "ERASE_AUTH_OR_CONNECTION",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "user_preferences",
+      "scope_columns": [
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "ERASE_AUTH_OR_CONNECTION",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "users",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "PSEUDONYMIZE_LOGIN",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "wallet_accounts",
+      "scope_columns": [
+        "user_id"
+      ],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "wallet_ledger",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "wallet_reconciliation_audit",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    },
+    {
+      "table": "wallet_topups",
+      "scope_columns": [],
+      "project_policy": "NOT_PROJECT_SCOPED",
+      "account_policy": "RETENTION_REVIEW_REQUIRED",
+      "automatic_duration_approved": null
+    }
+  ],
+  "unreviewed_project_tables": [],
+  "note": "Schema classification only; no business/legal retention duration is inferred. Existing temporary-import expiry/preview is a separate operation; shared/financial/audit records require policy review."
+}

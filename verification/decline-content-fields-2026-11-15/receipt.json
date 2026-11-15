@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SCOPED_FIELDS_HTTP",
+  "checks": 77,
+  "full_acceptance": false,
+  "sha256": {
+    "public/assets/js/service-workbench.js": "b16d3bee5c674307dd4565513aa87c77abc5aa8d6b63ecba5f6127f13e3acf7b",
+    "tests/browser_decline_content_fields_20261115.py": "9d755c13ec1fff37e27262b1c8b375df3646f00510a3acccbd5576c92b8821f9",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "8a6749ead5ef21c59deadffd3842795ffa577227a4d84982ab040d8064e955d4",
+    "docs/CODEX_PROGRESS.md": "0f7737ce50419fe1069218e44483da0184ec011f0149746ccced3307d6c0012f",
+    "verification/decline-content-fields-2026-11-15/browser.json": "0ebfd223168bcef6fa8dfeace0476ba92eb03623c72f2f8e8d676cbc247fc680",
+    "verification/decline-content-fields-2026-11-15/r2/browser.json": "442afa5c6335482cb740acdea3aa67994f3c6d60f851c42e1819377ba169e589"
+  }
+}

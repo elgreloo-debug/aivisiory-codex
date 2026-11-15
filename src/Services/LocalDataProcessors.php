@@ -4,6 +4,7 @@ namespace AIVisiory\Services;
 require_once __DIR__.'/../ServiceWorkbench/Input.php';
 require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclaredQuality.php';
+require_once __DIR__.'/../ServiceWorkbench/DeclineContentContext.php';
 /** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
 final class LocalDataProcessors {
  public const DECLINE_VERSION='decline-strict-input-20261113';
@@ -104,8 +105,10 @@ final class LocalDataProcessors {
    usort($actions,static fn($a,$b)=>($priority[$a['severity']]<=>$priority[$b['severity']])?:($a['source_index']<=>$b['source_index']));
    $result['result']=['actions'=>$actions,'count'=>count($actions),'metrics'=>['findings_count'=>count($findings),'actions_count'=>count($actions)]];
   } elseif($service==='decline_detection'){
-   if(array_diff(array_keys($input),['history','_source_context','_input_origin'])||(array_key_exists('_input_origin',$input)&&$input['_input_origin']!=='USER_IMPORTED'))throw new \InvalidArgumentException('INVALID_HISTORY');
-   $history=self::series($input['history']??null,true);$quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);$alerts=[];
+   if(array_diff(array_keys($input),['history','_source_context','_input_origin','content_context'])||(array_key_exists('_input_origin',$input)&&$input['_input_origin']!=='USER_IMPORTED'))throw new \InvalidArgumentException('INVALID_HISTORY');
+   $content=null;if(array_key_exists('content_context',$input))$content=\AIVisiory\ServiceWorkbench\DeclineContentContext::validate($input['content_context']);
+   if($content!==null&&array_key_exists('_source_context',$input))\AIVisiory\ServiceWorkbench\DeclineContentContext::reconcile($content,$input['_source_context']);
+   $history=self::series($input['history']??null,true);if($content!==null){foreach($history as $i=>$point){if($point['value']>9007199254740991)throw new \InvalidArgumentException('INVALID_NUMERIC_METRIC');if(!is_int($point['value'])&&floor($point['value'])!==$point['value'])throw new \InvalidArgumentException('INVALID_HISTORY');if($i>0&&(new \DateTimeImmutable($history[$i-1]['date'],new \DateTimeZone('UTC')))->diff(new \DateTimeImmutable($point['date'],new \DateTimeZone('UTC')))->days!==1)throw new \InvalidArgumentException('INVALID_HISTORY');}}$quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);$alerts=[];
    for($i=1;$i<count($history);$i++){
     $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
     if($previous>0&&$current<$previous&&self::declineThreshold($previous,$current)){
@@ -114,6 +117,7 @@ final class LocalDataProcessors {
     }
    }
    $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'data_quality'=>$quality,'alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20,'metrics'=>['points_checked'=>count($history),'alerts'=>count($alerts)]];
+   if($content!==null){$result['result']['content_context']=$content;foreach($result['result']['alerts'] as &$alert)$alert['content_context']=$content;unset($alert);}
   } else {
    $baseline=$input['baseline']??null;$gsc=$input['gsc']??null;$ga4=$input['ga4']??null;
    if(!is_array($baseline)||!is_array($gsc)||!is_array($ga4)||!is_array($baseline['gsc']??null)||!is_array($baseline['ga4']??null))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');

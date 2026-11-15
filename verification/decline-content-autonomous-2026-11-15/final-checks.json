@@ -1,0 +1,38 @@
+[
+  {
+    "test": "tests/decline_content_budgets_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":14,\"scope\":\"Exact content byte\\/line budgets and+1;provider\\/other scope isolation\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_content_pdf_compact_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":64,\"pdf_bytes\":{\"en\":489580,\"ru\":497752,\"uk\":495835,\"ua\":495835},\"scope\":\"Shared content printed once,all finding IDs and endpoints retained,no mutation;not visual\\/manual acceptance\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_content_chain_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":40,\"scope\":\"Content identity in observations,recommendation,HTML,PDF generation and repeat;no visual\\/manual PDF acceptance\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/pdf_budget_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":15,\"scope\":\"Scoped PDF line bounds,exact boundary,provider\\/import\\/other-service isolation\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/report_budget_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Bounded report bytes,exact boundary,UTF8 and unchanged provider\\/import\\/other-service budgets\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/content_error_translations_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":9,\"scope\":\"New error messages EN\\/RU\\/UK\\/UA nonempty,UA alias\"}\n",
+    "error": ""
+  }
+]

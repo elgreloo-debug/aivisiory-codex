@@ -1,0 +1,32 @@
+[
+  {
+    "test": "tests/decline_content_quality_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Conflicting completeness\\/timezone rejected,sampled advice suppressed,absence not provider verification\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_content_context_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":30}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_content_chain_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":40,\"scope\":\"Content identity in observations,recommendation,HTML,PDF generation and repeat;no visual\\/manual PDF acceptance\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/integration/decline_content_chain_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":28,\"scope\":\"Actual isolated MySQL content context,method,evidence,replay,immutable saved report,invalid rejection\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_quality_truth_table_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":1504,\"valid_cases\":12,\"invalid_cases\":22,\"scope\":\"Independent declared-quality truth table both local origins EN\\/RU\\/UA;observations,reason codes,unverified provenance,UI and malformed types\"}\n",
+    "error": ""
+  }
+]

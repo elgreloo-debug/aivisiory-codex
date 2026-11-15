@@ -1,0 +1,17 @@
+{
+  "status": "PASS_SCOPED_CHAIN",
+  "full_acceptance": false,
+  "sha256": {
+    "src/Services/LocalDataProcessors.php": "009c3195e60edf38008732587b4d1c545ed8ad7d604e63f6a9ccb0a56009fda3",
+    "src/ServiceWorkbench/DeclineContentContext.php": "50d7e7c930a22f6c2a735c04c9d92cff4afa2c269a3ad7c92d6667fbe33b03ad",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "f5acbd1c2a0a5097058aac8e3dc559d24bcc89dd5220887b2d567c628b5dc66c",
+    "src/ServiceWorkbench/View.php": "1211de77631325cbaa5ad72efaf2d0c3a531bd4f15f82c4d19448f77c5f94308",
+    "src/ServiceWorkbench/Pdf.php": "1201b1c9f8bc0ef65b1eee43f3c94aa8c471079c0af8e02a1752c1e74da91219",
+    "tests/decline_content_chain_20261115.php": "e9d7020f1458013802e7ebf238d3da65f623e5bcfc5e76f5a82d7ebd937f65b3",
+    "tests/integration/decline_content_chain_20261115.php": "9cbd6883d6b9969a090b2bd2e5354633cfb2eaffee9e3eb992a8dfe647ddcac1",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "3adc212fe96aa5d3261b647c6c0c9631129a7f75d2e12646660f67c5b42d4967",
+    "docs/CODEX_PROGRESS.md": "5ff2f70b2f7b2c28f8b1fbaa7ee57f7c603e44980612c396811ce1818fc41d02",
+    "verification/decline-content-chain-2026-11-15/checks.json": "4acb305e13c12cc610a84defe1707706d8dcea20fe78c823453b527dcba476bd",
+    "verification/decline-content-chain-2026-11-15/final.json": "41c728cf668aeed5cc84768ee7928248f6c873a7f97b3f09114e178c70306874"
+  }
+}

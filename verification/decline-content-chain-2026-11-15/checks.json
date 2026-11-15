@@ -1,0 +1,32 @@
+[
+  {
+    "test": "tests/decline_content_context_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":30}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_content_chain_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":32,\"scope\":\"Content identity in observations,recommendation,HTML,PDF generation and repeat;no visual\\/manual PDF acceptance\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/integration/decline_content_chain_20261115.php",
+    "exit": 255,
+    "output": "",
+    "error": "PHP Fatal error:  Uncaught RuntimeException: DB content chain 0 in /var/www/html/tests/integration/decline_content_chain_20261115.php:7\nStack trace:\n#0 /var/www/html/tests/integration/decline_content_chain_20261115.php(11): ci()\n#1 {main}\n  thrown in /var/www/html/tests/integration/decline_content_chain_20261115.php on line 7\n"
+  },
+  {
+    "test": "tests/decline_input_calendar_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":46,\"scope\":\"Host timezone independent Gregorian dates,DST,strict root\\/point keys,origin types,quality;no mutation\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_specific_advice_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":106,\"scope\":\"Observed dates\\/values\\/gaps,no causal claim,quality and zero-base counterexamples EN\\/RU\\/UA\"}\n",
+    "error": ""
+  }
+]

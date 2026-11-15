@@ -1,0 +1,316 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "JSON sync page en",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync metric en",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync confirmation en",
+      "status": "PASS"
+    },
+    {
+      "name": "incomplete form blocked en",
+      "status": "PASS"
+    },
+    {
+      "name": "field label page_url en",
+      "status": "PASS"
+    },
+    {
+      "name": "field required page_url en",
+      "status": "PASS"
+    },
+    {
+      "name": "field label metric en",
+      "status": "PASS"
+    },
+    {
+      "name": "field required metric en",
+      "status": "PASS"
+    },
+    {
+      "name": "field label timezone en",
+      "status": "PASS"
+    },
+    {
+      "name": "field required timezone en",
+      "status": "PASS"
+    },
+    {
+      "name": "field label complete en",
+      "status": "PASS"
+    },
+    {
+      "name": "field required complete en",
+      "status": "PASS"
+    },
+    {
+      "name": "real save HTTP en",
+      "status": "PASS"
+    },
+    {
+      "name": "form body preserved en",
+      "status": "PASS"
+    },
+    {
+      "name": "result method en",
+      "status": "PASS"
+    },
+    {
+      "name": "visible identity en",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened saved identity en",
+      "status": "PASS"
+    },
+    {
+      "name": "persisted context en",
+      "status": "PASS"
+    },
+    {
+      "name": "one saved alert en",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync page ru",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync metric ru",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync confirmation ru",
+      "status": "PASS"
+    },
+    {
+      "name": "incomplete form blocked ru",
+      "status": "PASS"
+    },
+    {
+      "name": "field label page_url ru",
+      "status": "PASS"
+    },
+    {
+      "name": "field required page_url ru",
+      "status": "PASS"
+    },
+    {
+      "name": "field label metric ru",
+      "status": "PASS"
+    },
+    {
+      "name": "field required metric ru",
+      "status": "PASS"
+    },
+    {
+      "name": "field label timezone ru",
+      "status": "PASS"
+    },
+    {
+      "name": "field required timezone ru",
+      "status": "PASS"
+    },
+    {
+      "name": "field label complete ru",
+      "status": "PASS"
+    },
+    {
+      "name": "field required complete ru",
+      "status": "PASS"
+    },
+    {
+      "name": "real save HTTP ru",
+      "status": "PASS"
+    },
+    {
+      "name": "form body preserved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "result method ru",
+      "status": "PASS"
+    },
+    {
+      "name": "visible identity ru",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened saved identity ru",
+      "status": "PASS"
+    },
+    {
+      "name": "persisted context ru",
+      "status": "PASS"
+    },
+    {
+      "name": "one saved alert ru",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync page uk",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync metric uk",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync confirmation uk",
+      "status": "PASS"
+    },
+    {
+      "name": "incomplete form blocked uk",
+      "status": "PASS"
+    },
+    {
+      "name": "field label page_url uk",
+      "status": "PASS"
+    },
+    {
+      "name": "field required page_url uk",
+      "status": "PASS"
+    },
+    {
+      "name": "field label metric uk",
+      "status": "PASS"
+    },
+    {
+      "name": "field required metric uk",
+      "status": "PASS"
+    },
+    {
+      "name": "field label timezone uk",
+      "status": "PASS"
+    },
+    {
+      "name": "field required timezone uk",
+      "status": "PASS"
+    },
+    {
+      "name": "field label complete uk",
+      "status": "PASS"
+    },
+    {
+      "name": "field required complete uk",
+      "status": "PASS"
+    },
+    {
+      "name": "real save HTTP uk",
+      "status": "PASS"
+    },
+    {
+      "name": "form body preserved uk",
+      "status": "PASS"
+    },
+    {
+      "name": "result method uk",
+      "status": "PASS"
+    },
+    {
+      "name": "visible identity uk",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened saved identity uk",
+      "status": "PASS"
+    },
+    {
+      "name": "persisted context uk",
+      "status": "PASS"
+    },
+    {
+      "name": "one saved alert uk",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync page ua",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync metric ua",
+      "status": "PASS"
+    },
+    {
+      "name": "JSON sync confirmation ua",
+      "status": "PASS"
+    },
+    {
+      "name": "incomplete form blocked ua",
+      "status": "PASS"
+    },
+    {
+      "name": "field label page_url ua",
+      "status": "PASS"
+    },
+    {
+      "name": "field required page_url ua",
+      "status": "PASS"
+    },
+    {
+      "name": "field label metric ua",
+      "status": "PASS"
+    },
+    {
+      "name": "field required metric ua",
+      "status": "PASS"
+    },
+    {
+      "name": "field label timezone ua",
+      "status": "PASS"
+    },
+    {
+      "name": "field required timezone ua",
+      "status": "PASS"
+    },
+    {
+      "name": "field label complete ua",
+      "status": "PASS"
+    },
+    {
+      "name": "field required complete ua",
+      "status": "PASS"
+    },
+    {
+      "name": "real save HTTP ua",
+      "status": "PASS"
+    },
+    {
+      "name": "form body preserved ua",
+      "status": "PASS"
+    },
+    {
+      "name": "result method ua",
+      "status": "PASS"
+    },
+    {
+      "name": "visible identity ua",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened saved identity ua",
+      "status": "PASS"
+    },
+    {
+      "name": "persisted context ua",
+      "status": "PASS"
+    },
+    {
+      "name": "one saved alert ua",
+      "status": "PASS"
+    },
+    {
+      "name": "no page errors",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual content form HTTP create,body,persistence,permalink reopen EN/RU/UK/UA;synthetic;not offline/manual/Safari/PDF acceptance"
+}

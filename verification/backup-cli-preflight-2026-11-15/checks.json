@@ -1,0 +1,14 @@
+[
+  {
+    "test": "tests/backup_cli_arguments_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Strict CLI keep1..365,no implicit casts\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/backup_cli_preflight_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Actual CLI children,invalid keep rejected before secret\\/DB;no export\\/rotate performed\"}\n",
+    "error": ""
+  }
+]
