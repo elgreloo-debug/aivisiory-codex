@@ -92,6 +92,17 @@ try:
    compared=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&report_kind=service&compare_baseline='+str(saved['report_id'])+'&compare_current='+str(retried.value.json()['report_id'])+'&group_by=__metrics&format='+fmt+'&lang=ru')
    check('valid comparison '+fmt,compared.status==200 and ('application/pdf' if fmt=='pdf' else 'application/json') in compared.headers.get('content-type','') and len(compared.body())>0)
    check('comparison releases slot '+fmt,not support('held')['held'])
+  support('worker-hold')
+  for lang in ['en','ru','uk','ua']:
+   blocked=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id'])+'&format=pdf&lang='+lang)
+   check('active worker blocks HTTP export '+lang,blocked.status==429 and blocked.json()['error']=='SYNCHRONOUS_ANALYSIS_BUSY' and bool(blocked.json()['message']))
+  blocked=context.request.post(b+'/api/local-reports',data=first)
+  check('active worker blocks HTTP analysis',blocked.status==429 and blocked.json()['error']=='SYNCHRONOUS_ANALYSIS_BUSY')
+  read=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id']))
+  check('active worker allows ordinary reads',read.status==200)
+  support('worker-stop')
+  retried_after_worker=context.request.post(b+'/api/local-reports',data=first)
+  check('terminal worker releases HTTP admission',retried_after_worker.status==200 and retried_after_worker.json()['replayed'])
   check('no page errors',not page_errors);browser.close()
  done=True
 finally:

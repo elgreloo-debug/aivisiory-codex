@@ -1,0 +1,1 @@
+{"status":"PASS","checks":100,"scope":"Actual disposable MySQL mixed admission\/claim races across three queues\/two users;sync-worker races and held-slot exclusion,shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only"}

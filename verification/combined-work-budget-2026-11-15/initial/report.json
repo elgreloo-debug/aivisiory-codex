@@ -1,0 +1,30 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/synchronous_analysis_gate_20261115.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/initial/report-logs/0-synchronous_analysis_gate_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Disposable MySQL;cross-user immediate busy,ACL-before-busy,reentrant\\/nested safeguards,other-project progress,off policy,process death and localization;separate from queue budget\"}\n",
+      "seconds": 0.255
+    },
+    {
+      "file": "tests/integration/shared_queue_budget_20261115.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/initial/report-logs/1-shared_queue_budget_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":51,\"scope\":\"Actual disposable MySQL mixed admission\\/claim races across three queues\\/two users;shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only\"}\n",
+      "seconds": 0.828
+    }
+  ],
+  "assertions_enabled": true
+}

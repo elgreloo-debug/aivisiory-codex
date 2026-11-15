@@ -1,0 +1,296 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "workspace200",
+      "pass": true
+    },
+    {
+      "name": "own DB barrier ready",
+      "pass": true
+    },
+    {
+      "name": "real first HTTP pending",
+      "pass": true
+    },
+    {
+      "name": "same-session GET proceeds while analysis blocked",
+      "pass": true
+    },
+    {
+      "name": "heavy GET shares POST slot report_kind=service&report_id=1&format=pdf",
+      "pass": true
+    },
+    {
+      "name": "busy exports have no download header report_kind=service&report_id=1&format=pdf",
+      "pass": true
+    },
+    {
+      "name": "heavy GET shares POST slot report_kind=service&report_id=1&format=csv",
+      "pass": true
+    },
+    {
+      "name": "busy exports have no download header report_kind=service&report_id=1&format=csv",
+      "pass": true
+    },
+    {
+      "name": "heavy GET shares POST slot report_kind=service&compare_baseline=1&compare_current=2",
+      "pass": true
+    },
+    {
+      "name": "busy exports have no download header report_kind=service&compare_baseline=1&compare_current=2",
+      "pass": true
+    },
+    {
+      "name": "heavy GET shares POST slot report_kind=service&compare_baseline=1&compare_current=2&format=pdf",
+      "pass": true
+    },
+    {
+      "name": "busy exports have no download header report_kind=service&compare_baseline=1&compare_current=2&format=pdf",
+      "pass": true
+    },
+    {
+      "name": "heavy GET shares POST slot report_kind=page_set&report_id=1&format=pdf",
+      "pass": true
+    },
+    {
+      "name": "busy exports have no download header report_kind=page_set&report_id=1&format=pdf",
+      "pass": true
+    },
+    {
+      "name": "localized navigation busy en",
+      "pass": true
+    },
+    {
+      "name": "cross-server busy429 en",
+      "pass": true
+    },
+    {
+      "name": "short retry header en",
+      "pass": true
+    },
+    {
+      "name": "localized API and UI en",
+      "pass": true
+    },
+    {
+      "name": "alert and focus en",
+      "pass": true
+    },
+    {
+      "name": "localized navigation busy ru",
+      "pass": true
+    },
+    {
+      "name": "cross-server busy429 ru",
+      "pass": true
+    },
+    {
+      "name": "short retry header ru",
+      "pass": true
+    },
+    {
+      "name": "localized API and UI ru",
+      "pass": true
+    },
+    {
+      "name": "alert and focus ru",
+      "pass": true
+    },
+    {
+      "name": "localized navigation busy uk",
+      "pass": true
+    },
+    {
+      "name": "cross-server busy429 uk",
+      "pass": true
+    },
+    {
+      "name": "short retry header uk",
+      "pass": true
+    },
+    {
+      "name": "localized API and UI uk",
+      "pass": true
+    },
+    {
+      "name": "alert and focus uk",
+      "pass": true
+    },
+    {
+      "name": "localized navigation busy ua",
+      "pass": true
+    },
+    {
+      "name": "cross-server busy429 ua",
+      "pass": true
+    },
+    {
+      "name": "short retry header ua",
+      "pass": true
+    },
+    {
+      "name": "localized API and UI ua",
+      "pass": true
+    },
+    {
+      "name": "alert and focus ua",
+      "pass": true
+    },
+    {
+      "name": "same slot covers local",
+      "pass": true
+    },
+    {
+      "name": "same slot covers page_set",
+      "pass": true
+    },
+    {
+      "name": "import analysis covered",
+      "pass": true
+    },
+    {
+      "name": "provider prepare remains usable without call",
+      "pass": true
+    },
+    {
+      "name": "CSRF checked before busy",
+      "pass": true
+    },
+    {
+      "name": "busy requests persist nothing",
+      "pass": true
+    },
+    {
+      "name": "barrier no error",
+      "pass": true
+    },
+    {
+      "name": "first completes once",
+      "pass": true
+    },
+    {
+      "name": "retry deduplicates across server/session",
+      "pass": true
+    },
+    {
+      "name": "invalid analysis422",
+      "pass": true
+    },
+    {
+      "name": "error releases gate",
+      "pass": true
+    },
+    {
+      "name": "UI retries after slot freed",
+      "pass": true
+    },
+    {
+      "name": "only two successful reports",
+      "pass": true
+    },
+    {
+      "name": "local analysis saves with gate",
+      "pass": true
+    },
+    {
+      "name": "local success releases gate",
+      "pass": true
+    },
+    {
+      "name": "local replay unchanged",
+      "pass": true
+    },
+    {
+      "name": "page-set saves with gate",
+      "pass": true
+    },
+    {
+      "name": "page-set success releases gate",
+      "pass": true
+    },
+    {
+      "name": "page-set replay unchanged",
+      "pass": true
+    },
+    {
+      "name": "valid export after release servicepdf",
+      "pass": true
+    },
+    {
+      "name": "export releases slot servicepdf",
+      "pass": true
+    },
+    {
+      "name": "valid export after release servicecsv",
+      "pass": true
+    },
+    {
+      "name": "export releases slot servicecsv",
+      "pass": true
+    },
+    {
+      "name": "valid export after release page_setpdf",
+      "pass": true
+    },
+    {
+      "name": "export releases slot page_setpdf",
+      "pass": true
+    },
+    {
+      "name": "invalid comparison releases slot",
+      "pass": true
+    },
+    {
+      "name": "valid comparison json",
+      "pass": true
+    },
+    {
+      "name": "comparison releases slot json",
+      "pass": true
+    },
+    {
+      "name": "valid comparison pdf",
+      "pass": true
+    },
+    {
+      "name": "comparison releases slot pdf",
+      "pass": true
+    },
+    {
+      "name": "active worker blocks HTTP export en",
+      "pass": true
+    },
+    {
+      "name": "active worker blocks HTTP export ru",
+      "pass": true
+    },
+    {
+      "name": "active worker blocks HTTP export uk",
+      "pass": true
+    },
+    {
+      "name": "active worker blocks HTTP export ua",
+      "pass": true
+    },
+    {
+      "name": "active worker blocks HTTP analysis",
+      "pass": true
+    },
+    {
+      "name": "active worker allows ordinary reads",
+      "pass": true
+    },
+    {
+      "name": "terminal worker releases HTTP admission",
+      "pass": true
+    },
+    {
+      "name": "no page errors",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "page_errors": [],
+  "scope": "Actual two-server/same-session HTTP,DB-blocked real POST,busy localization/UI/read/control/retry/error cleanup;not queued+sync combined budget or host CPU/RSS guarantee"
+}

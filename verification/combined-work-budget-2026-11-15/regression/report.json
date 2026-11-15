@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/shared_queue_budget_20261115.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/regression/report-logs/0-shared_queue_budget_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":100,\"scope\":\"Actual disposable MySQL mixed admission\\/claim races across three queues\\/two users;sync-worker races and held-slot exclusion,shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only\"}\n",
+      "seconds": 1.195
+    },
+    {
+      "file": "tests/integration/synchronous_analysis_gate_20261115.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/regression/report-logs/1-synchronous_analysis_gate_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Disposable MySQL;cross-user immediate busy,ACL-before-busy,reentrant\\/nested safeguards,other-project progress,off policy,process death and localization;separate from queue budget\"}\n",
+      "seconds": 0.181
+    },
+    {
+      "file": "tests/integration/groq_job_core_20261111.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/regression/report-logs/2-groq_job_core_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":175,\"scope\":\"Nine durable jobs,complete-snapshot consent,atomic report+wallet+job completion,scope\\/replay\\/cancel\\/revocation\\/recovery and ledger fault;fake transport only;production disabled\"}\n",
+      "seconds": 0.401
+    },
+    {
+      "file": "tests/integration/groq_pilot_queue_20261113.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/regression/report-logs/3-groq_pilot_queue_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":22,\"scope\":\"Actual disposable MySQL, opt-in queue2\\/active1, financial refusal rollback\\/replay\\/cancel, other-project progress, review hold and disabled policy; injected transport only\"}\n",
+      "seconds": 5.204
+    },
+    {
+      "file": "tests/integration/project_queue_limits_20261113.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/regression/report-logs/4-project_queue_limits_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Actual disposable MySQL, independent admission\\/claim races across two users offline+SEO, bypass\\/replay\\/cancel\\/retry\\/expired lease\\/fence and disabled policy; no fetching\\/provider calls\"}\n",
+      "seconds": 0.289
+    },
+    {
+      "file": "tests/integration/groq_job_request_20261111.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/regression/report-logs/5-groq_job_request_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":14,\"scope\":\"Authenticated route helper contract,strict fields,server prices,UA alias,consent,status,cancel,production and transaction guards;HTTP session\\/CSRF not exercised\"}\n",
+      "seconds": 0.125
+    },
+    {
+      "file": "tests/integration/queue_selection_contention_20261115.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/regression/report-logs/6-queue_selection_contention_20261115.log",
+      "exit_code": 0,
+      "output": "tual time=309e-6..309e-6 rows=0.499 loops=335)\\n                -> Materialize with deduplication  (cost=33.6..33.6 rows=167) (actual time=0.0428..0.0428 rows=167 loops=1)\\n                    -> Filter: (offline_analysis_jobs.project_id is not null)  (cost=16.9 rows=167) (actual time=0.0036..0.0312 rows=167 loops=1)\\n                        -> Filter: (offline_analysis_jobs.`status` = 'RUNNING')  (cost=16.9 rows=167) (actual time=0.00346..0.024 rows=167 loops=1)\\n                            -> Covering index scan on offline_analysis_jobs using idx_offline_shared_budget  (cost=16.9 rows=167) (actual time=0.00293..0.0158 rows=167 loops=1)\\n        -> Single-row index lookup on <subquery3> using <auto_distinct_key> (project_id=q.project_id)  (cost=34.3..34.3 rows=1) (actual time=862e-6..862e-6 rows=0.994 loops=168)\\n            -> Materialize with deduplication  (cost=34.1..34.1 rows=167) (actual time=0.113..0.113 rows=167 loops=1)\\n                -> Filter: (seo_jobs.project_id is not null)  (cost=17.4 rows=167) (actual time=0.0535..0.102 rows=167 loops=1)\\n                    -> Index lookup on seo_jobs using idx_seo_jobs_claim (status='running'), with index condition: (seo_jobs.`status` = 'running')  (cost=17.4 rows=167) (actual time=0.0534..0.0947 rows=167 loops=1)\\n\"}},\"contenders\":[{\"status\":\"PASS\",\"project\":2495,\"acquired_ns\":72851607412134,\"critical_end_ns\":72851627582773,\"wait_ms\":0.776148},{\"status\":\"PASS\",\"project\":2496,\"acquired_ns\":72851627859355,\"critical_end_ns\":72851648043881,\"wait_ms\":21.050068},{\"status\":\"PASS\",\"project\":2494,\"acquired_ns\":72851650179415,\"critical_end_ns\":72851670293695,\"wait_ms\":43.471661},{\"status\":\"PASS\",\"project\":2493,\"acquired_ns\":72851670535639,\"critical_end_ns\":72851690747536,\"wait_ms\":63.97739},{\"status\":\"PASS\",\"project\":2492,\"acquired_ns\":72851691163922,\"critical_end_ns\":72851711313245,\"wait_ms\":84.540204},{\"status\":\"PASS\",\"project\":2491,\"acquired_ns\":72851713622100,\"critical_end_ns\":72851733811823,\"wait_ms\":107.170752},{\"status\":\"PASS\",\"project\":2490,\"acquired_ns\":72851734073096,\"critical_end_ns\":72851754209560,\"wait_ms\":127.720186},{\"status\":\"PASS\",\"project\":2489,\"acquired_ns\":72851756198813,\"critical_end_ns\":72851776538543,\"wait_ms\":149.825953}],\"scope\":\"Actual SQL candidate selection only;own query-only Groq snapshot stubs are never dispatched,no wallet\\/provider calls;Linux same-host monotonic critical intervals,not distributed timing or production throughput\",\"cleanup\":\"own fixture rows deleted in finally\"}\n",
+      "seconds": 2.57
+    }
+  ],
+  "assertions_enabled": true
+}

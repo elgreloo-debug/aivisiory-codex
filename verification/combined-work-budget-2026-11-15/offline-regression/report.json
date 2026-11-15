@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 2,
+    "FAIL": 1,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/test_offline_job_start_v358.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/offline-regression/report-logs/0-test_offline_job_start_v358.log",
+      "exit_code": 0,
+      "output": "PASS v358 atomic-start contract (static; MySQL integration pending)\n",
+      "seconds": 0.078
+    },
+    {
+      "file": "tests/test_offline_job_queue_v348.php",
+      "status": "PASS",
+      "log": "verification/combined-work-budget-2026-11-15/offline-regression/report-logs/1-test_offline_job_queue_v348.log",
+      "exit_code": 0,
+      "output": "PASS offline job queue input contract v348\n",
+      "seconds": 0.076
+    },
+    {
+      "file": "tests/integration/seo_queue_mysql_v81.php",
+      "status": "FAIL",
+      "log": "verification/combined-work-budget-2026-11-15/offline-regression/report-logs/2-seo_queue_mysql_v81.log",
+      "exit_code": 2,
+      "output": "SKIP: set AIV_TEST_ALLOW_DESTRUCTIVE=YES only on an empty disposable database\n",
+      "seconds": 0.086
+    }
+  ],
+  "assertions_enabled": true
+}
