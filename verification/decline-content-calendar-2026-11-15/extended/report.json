@@ -1,0 +1,70 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_content_calendar_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/extended/report-logs/0-decline_content_calendar_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":92,\"scope\":\"Literal DST\\/leap\\/skipped-day examples;Gregorian generic path preserved;no provider authentication\"}\n",
+      "seconds": 0.092
+    },
+    {
+      "file": "tests/comparison_integrity_20261105.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/extended/report-logs/1-comparison_integrity_20261105.log",
+      "exit_code": 0,
+      "output": "PASS 14 comparison integrity and independent Unicode assertions\n",
+      "seconds": 0.078
+    },
+    {
+      "file": "tests/comparison_source_context_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/extended/report-logs/2-comparison_source_context_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}\n",
+      "seconds": 0.185
+    },
+    {
+      "file": "tests/comparison_periods_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/extended/report-logs/3-comparison_periods_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":86,\"producer_metrics\":16,\"scope\":\"Compound parent\\/child consistency,overlap,snapshot shape,calendar boundaries,actual producers andHTML\\/PDF reasons\"}\n",
+      "seconds": 0.166
+    },
+    {
+      "file": "tests/comparison_nested_metrics_20261110.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/extended/report-logs/4-comparison_nested_metrics_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":28,\"scope\":\"Actual nested producer leaves,dotted collision guard,missing\\/null\\/provenance integrity andresource caps\"}\n",
+      "seconds": 0.076
+    },
+    {
+      "file": "tests/decline_integer_precision_20261113.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/extended/report-logs/5-decline_integer_precision_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":80,\"scope\":\"Unsafe supplied integers rejected; exact safe-integer\\/decimal\\/float boundaries preserved EN\\/RU\\/UA\"}\n",
+      "seconds": 0.079
+    },
+    {
+      "file": "tests/decline_content_numeric_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/extended/report-logs/6-decline_content_numeric_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Content count safe-integer maximum includes float\\/exponent forms;legacy descriptive floats unchanged\"}\n",
+      "seconds": 0.084
+    }
+  ],
+  "assertions_enabled": true
+}

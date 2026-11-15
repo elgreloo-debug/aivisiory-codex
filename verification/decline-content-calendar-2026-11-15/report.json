@@ -1,0 +1,86 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/decline_content_calendar_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/0-decline_content_calendar_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":64,\"scope\":\"Literal DST\\/leap\\/skipped-day examples;Gregorian generic path preserved;no provider authentication\"}\n",
+      "seconds": 0.088
+    },
+    {
+      "file": "tests/integration/decline_content_calendar_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/1-decline_content_calendar_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Own disposable fixtures only;reject\\/rollback,no poisoned key,DST roundtrip and replay\"}\n",
+      "seconds": 0.145
+    },
+    {
+      "file": "tests/decline_content_context_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/2-decline_content_context_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":30}\n",
+      "seconds": 0.088
+    },
+    {
+      "file": "tests/decline_content_quality_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/3-decline_content_quality_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Conflicting completeness\\/timezone rejected,sampled advice suppressed,absence not provider verification\"}\n",
+      "seconds": 0.077
+    },
+    {
+      "file": "tests/decline_content_url_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/4-decline_content_url_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":116,\"scope\":\"URI syntax and exact identity; no reachability or source authenticity claim\"}\n",
+      "seconds": 0.101
+    },
+    {
+      "file": "tests/decline_content_comparison_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/5-decline_content_comparison_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Different content,metric,timezone incomparable;missing\\/malformed context fail closed;JSON key order immaterial\"}\n",
+      "seconds": 0.1
+    },
+    {
+      "file": "tests/decline_content_semantics_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/6-decline_content_semantics_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":1376,\"cases\":40,\"locales\":4,\"scope\":\"Literal independent semantic oracles;synthetic declared data;not external-source\\/full\\/manual acceptance\"}\n",
+      "seconds": 0.115
+    },
+    {
+      "file": "tests/decline_content_chain_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/7-decline_content_chain_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":40,\"scope\":\"Content identity in observations,recommendation,HTML,PDF generation and repeat;no visual\\/manual PDF acceptance\"}\n",
+      "seconds": 0.175
+    },
+    {
+      "file": "tests/integration/decline_content_chain_20261115.php",
+      "status": "PASS",
+      "log": "verification/decline-content-calendar-2026-11-15/report-logs/8-decline_content_chain_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":28,\"scope\":\"Actual isolated MySQL content context,method,evidence,replay,immutable saved report,invalid rejection\"}\n",
+      "seconds": 0.117
+    }
+  ],
+  "assertions_enabled": true
+}

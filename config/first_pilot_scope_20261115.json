@@ -1,5 +1,5 @@
 {
-  "version": "first-pilot-20261115-v3",
+  "version": "first-pilot-20261115-v4",
   "status": "NO_GO",
   "billing": "FREE_ONLY",
   "publication_authorized": false,
@@ -27,7 +27,8 @@
         "Manual screen-reader/Safari/PDF-UA acceptance",
         "Final full criteria review including operational limits and source authenticity claims"
       ],
-      "local_method": "decline-content-daily-20261115"
+      "local_method": "decline-content-daily-20261115",
+      "calendar_policy": "Gregorian dates must exist in declared IANA timezone;23/25-hour DST days allowed;skipped dates rejected;historical comparisons revalidate full2..365-day period"
     }
   ],
   "readiness_checklist": "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
@@ -55,6 +56,7 @@
       "Safari_Firefox_screen_reader",
       "full_visual_reading_order_PDFUA"
     ],
-    "evidence": "verification/decline-content-url-2026-11-15/receipt.json"
+    "evidence": "verification/decline-content-url-2026-11-15/receipt.json",
+    "calendar_evidence": "verification/decline-content-calendar-2026-11-15/receipt.json"
   }
 }
