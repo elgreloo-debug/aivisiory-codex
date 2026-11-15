@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "during_drill_observed_free_bytes": 110301184,
+  "during_drill_disk_state": "LOW",
+  "during_drill_scheduler_health": "unhealthy",
+  "after_cleanup_disk": {
+    "requires_attention": false,
+    "filesystems": {
+      "application": {
+        "state": "OK",
+        "requires_attention": false,
+        "free_bytes": 1972731904,
+        "total_bytes": 8417406976
+      },
+      "backup": {
+        "state": "OK",
+        "requires_attention": false,
+        "free_bytes": 1972731904,
+        "total_bytes": 8417406976
+      }
+    },
+    "policy": "Warn below 1 GiB or 10 percent; no automatic deletion"
+  },
+  "after_cleanup_scheduler_health": "healthy",
+  "automatic_cleanup_enabled": false,
+  "manual_resource_cleanup_was_required": true
+}

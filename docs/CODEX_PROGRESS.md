@@ -4,19 +4,19 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: диск и аварийная остановка worker — 15 ноября
+## Последний этап P0: MySQL/TCP faults и bounded soak — 15 ноября
 
-Отдельный [локальный этап](../config/disk_worker_stage_20261115.json) **3/3 (+3)**: scheduled disk monitoring, реальный изолированный worker resource profile, SIGKILL/cgroup OOM recovery с подтверждением оператора. [Receipt](../verification/worker-recovery-2026-11-15/receipt.json), [границы и инструкции](WORKER_CRASH_RECOVERY_RU.md).
+[Локальный этап](../config/db_network_stage_20261115.json) **3/3 (+3)**: crash отдельной MySQL, private TCP reset и60s four-writer wallet soak. [Receipt](../verification/db-network-soak-2026-11-15/receipt.json), [границы](DB_NETWORK_FAULTS_RU.md). Это не длительная production-нагрузка/потеря хоста/production deployment.
 
-Scheduler проверяет application/backup filesystem: LOW при <1GiB или <10%, UNKNOWN при ошибке. Локальный AlertSpool дедуплицирует disk state, пишет attention/recovered без путей/секретов; автоматического удаления нет. Scheduler перезапущен под execution lock, свежая scheduled health запись содержит disk metrics. Не заменяет мониторинг хоста/отдельного MySQL volume; при DB outage health FAILED, независимая disk sample не гарантирована.
+Из существующего образа создана отдельная MySQL512MiB/CPU1 с собственным labelled volume; скопирована только схема. Основные MySQL/scheduler не останавливались. SIGKILL отдельной БД→NOT_READY→restart same container/volume;8checks: durable reserve сохранился, открытая транзакция откатилась, reserve replay тот же, отмена один раз. Private TCP relay reset ещё8checks с теми же инвариантами. Бизнес COMMIT не повторяется. Случай server committed/ack lost не доказан и требует отдельного review.
 
-В реальных отдельных application/drill контейнерах применён профиль512MiB RAM+swap/CPU1/PID32/RO root+source/tmpfs16MiB, RW только proof directory. Paid workflow выполнял настоящий JobSupervisor с synthetic MySQL wallet:42 assertions PASS. Groq обычный guarded запуск DISABLED, API0. Постоянный production daemon не включён; test-only disposable override явно ограничен оснасткой.
+60.23s/4writer:944 reserve/cancel cycles(236каждый), ledger=1+2×944, баланс5000/0reserved,9checks PASS. Локальный maxcycle≈24ms не production SLO. Все собственные DB/container/volume и временные credentials удалены.
 
-Реальные SIGKILL и cgroup OOM(768MiB,exit137/OOMKilled) прервали worker с RUNNING job/резервом и открытой транзакцией. Новое соединение подтвердило rollback; UNKNOWN остаётся MANUAL_REVIEW без CHARGE. Только после подтверждённого stop точного контейнера тестовый оператор завершил собственный job и освободил резерв один раз; replay ALREADY_RELEASED, ledger целостен, cleanup PASS.8+8 проверок recovery;15disk/alert,11scheduler-state,8real scheduler/backup PASS. Собственные drill-контейнеры удалены.
+Обнаружен VFS capacity risk: временный отдельный MySQL+полная схема оставили≈105MiB из1.8GiB. Scheduled monitor корректно дал LOW/unhealthy; после cleanup снова≈1.8GiB и healthy. Повторный drill guard повышен до3GiB, subprocess exceptions/timeouts безопасны; сейчас повтор заблокирован запасом диска. Успешный MySQL phase после исправления пути relay не повторялся.
 
-Предыдущий runtime rollout3/3 сохранён: SQL/operations healthchecks healthy, same DB volume, закрытые29binlog архивированы/проверены, диск около1.8GiB. [Receipt](../verification/runtime-rollout-2026-11-15/receipt.json). Приватный архив не удалять; browser image требует rebuild перед будущими browser tests. DB bounded retry/fresh PDO и queues2pending/1active остаются ранее проверенными этапами.
+Прежние этапы: disk/worker3/3 — плановые disk alerts, isolated512MiB/CPU1/PID32/RO/tmpfs16MiB worker, реальные SIGKILL/OOM8+8recovery и42financial PASS. [Receipt](../verification/worker-recovery-2026-11-15/receipt.json). Runtime rollout3/3: SQL/operations healthchecks, same DB volume,29binlog private archive;[receipt](../verification/runtime-rollout-2026-11-15/receipt.json). Архив не удалять; browser image требует rebuild. Production dispatch/customer billing выключены.
 
-Открыты production-wide rollout, автоматизированный fencing/operator recovery, host/volume monitoring/retention/PITR, потеря MySQL/сети/хоста и длительная нагрузка; client row/source bytes preflight. Полные0/35,0/349 не изменены.
+Открыты увеличение capacity/длительная нагрузка, COMMIT-ack loss/partition/host recovery, offsite/PITR/host monitoring и production target/access/HTTPS/secrets/roles. Production NO-GO;client row/source bytes preflight доступен локально. Полные0/35,0/349 не изменены.
 
 ## Уточнение правил экономии
 

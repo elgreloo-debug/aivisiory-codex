@@ -1,0 +1,10 @@
+{
+    "status": "PASS",
+    "mode": "mysql",
+    "checks": 8,
+    "committed_reservation_survived": true,
+    "uncommitted_change_rolled_back": true,
+    "reserve_replay_same_operation": true,
+    "release_once": true,
+    "business_commit_not_retried": true
+}
