@@ -1,0 +1,19 @@
+{
+  "status": "PASS_SCOPED_SEO_QUEUE_MONITORING",
+  "real_provider_calls": 0,
+  "administrative_privileges_changed": false,
+  "full_acceptance": false,
+  "sha256": {
+    "src/Operations/ScheduleHealth.php": "d2ed46754d3164dac386711c9ed855065b22a9763feb20ad906d7ff910bb7abe",
+    "tests/integration/operations_readiness_20261115.php": "bc7121d65c991feb716104ac40680bc8dc95207634175d2a03ccf3d2a3fcf552",
+    "tests/integration/queue_health_seo_20261115.php": "a4e4ca2c6013b04e4a5ba01a376434866b7804a5da30c7802873940a40d07ad6",
+    "tests/schedule_health_20261115.php": "7c1d19099bd1fe41920fceabdf5a7b34ed102d3019438b3bc0bf4c698c6ba8c7",
+    "verification/operations-readiness-2026-11-15/checks.json": "7c406f7098a07e8beed1658173084d43a5e7043c2c6e5a756f20e0c31d8f36e1",
+    "verification/operations-readiness-2026-11-15/runtime.json": "6e297a36b8e62da1ba1311bf4a82fd6231d82d8ba9175ef630ef07ebd6b5e07c",
+    "verification/seo-queue-health-2026-11-15/checks.json": "58994885fc33232e338aa372b2f9c6f013363ed5523f7c3f45b2061749a373c4",
+    "docs/AUTONOMOUS_WORK_2026_11_15_RU.md": "281b388fc4e7edb99d8ab61e9bfb2963f6cb97b2b35008d95490f28f17d0a833",
+    "docs/CODEX_PROGRESS.md": "e0ef0056ade3ac714f1d53a202ae722d3661fbb60df7cff8306f273a493100b9",
+    "scripts/operations_health.php": "36d7d6a45fb841dc15987981546f78f0421e762104503e170f4b6c4acf763a5b",
+    "src/Services/QueueHealth.php": "5273669b6188c25da3070020b20678e5e7310de5fb48ab0693a9585634f7e87c"
+  }
+}
