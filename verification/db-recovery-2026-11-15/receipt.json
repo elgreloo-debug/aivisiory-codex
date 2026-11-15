@@ -1,0 +1,37 @@
+{
+  "status": "PASS_LOCAL_DB_RECOVERY",
+  "date": "2026-11-15",
+  "base_commit": "b3dcd81",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "delta": 4,
+    "scope": "Diagnosis, new connection retry, scheduler fresh PDO and prepared DB readiness"
+  },
+  "checks": "checks.json",
+  "runtime_applied": "MySQL restart policy only; no restart/recreation",
+  "remaining": [
+    "Historical stop root cause not established",
+    "Controlled scheduler restart and Compose healthcheck deployment",
+    "Disk capacity, full host restart, worker interruption and cgroup OOM recovery"
+  ],
+  "provider_calls": 0,
+  "real_funds": false,
+  "sha256": {
+    "config/db_recovery_stage_20261115.json": "0f94a1e65d03747134a1f70d547cdf53980771290d64cc34f0ac942ff9354514",
+    "docs/CODEX_PROGRESS.md": "0bd2a63e96e6d62e668d9702767259c0b98735e5ba310b94e2b54e35eaa8092b",
+    "docs/CURRENT_STATUS_RU.md": "a3c190c3e274b7c64913f2ea5dc0185663bc55752aa07ee511378a4b87818032",
+    "docs/PHP_MYSQL_RECOVERY_RU.md": "66332a48c2c2a3e213efdef48378c30fa0e6361cc69309239cd2a9dca12b9fd0",
+    "infra/compose.cloud.yml": "22634df0dc9c883a33efd05fc6e5e845b71a6cf03b8694545d50939845c330ef",
+    "scripts/db_ready.php": "e8eb90248d616b75714620018fb6adb15199f6a171a1a9158116998f11349ab5",
+    "scripts/operations_schedule.php": "6bfa8686526703dd53f8231ee233dd4a1eac0bd5bd5407f62737e2825a07bc7f",
+    "src/ConnectionRetry.php": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+    "src/Db.php": "f87ffe0a590a8187b1dcde5b3832e2da3a050876c63179b9924998fdd7c39dcf",
+    "tests/connection_retry_20261115.php": "a15cb3956a9aa9e6cefebf239fa18e324c6765535eca5fe3b15b5e8730175fa9",
+    "tests/db_delayed_connection_20261115.py": "ceee382ae1b7af91493d090c5df1c67d5094a2dc493f470fd60ac427c6901e04",
+    "tests/integration/db_recovery_20261115.php": "5986bda1fffbd7df49491d010898c546c0015de5d8e3e16941689f63161d8d0a",
+    "verification/db-recovery-2026-11-15/checks.json": "98c432c8cb76bbe78061fb31fde2748507ad9e4525c301942f6c7e6c1111d853",
+    "verification/db-recovery-2026-11-15/financial/paid-workflow.json": "e9723c93cc54e4121ec07080ab23d6214bfba4b1aef27601c2e8aa8cfbdca458",
+    "verification/db-recovery-2026-11-15/financial/queue-load.json": "05c4caa2287f904edead8c112f9088a5ec1ac00524ce4e96df462fa49734a301"
+  }
+}

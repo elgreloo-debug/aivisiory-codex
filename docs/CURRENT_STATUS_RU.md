@@ -74,3 +74,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября 2026 — очереди и ресурсы worker
 
 Отдельный локальный этап **4/4 (+4)**: offline/SEO per-project caps (2 ожидающих/1 активное, раздельно по очередям), bounded SEO/Groq/monitor CLI и подготовленный контейнерный профиль. Проверены 6 PHP-профилей, 44 HTTP/Chromium и 21 изолированная Docker-проверка. [Доказательства](../verification/project-queues-resources-2026-11-13/receipt.json), [границы](WORKER_QUEUE_BUDGETS_RU.md). Профиль приложения не развёрнут; unit не включён. Настоящие API/списания не выполнялись. Общий межочередной предел, DB/backup/host disk quotas, app OOM recovery и endurance остаются открыты. Полные 0/35 и 0/349 не изменились.
+
+
+## 15 ноября — PHP/MySQL recovery, локальный этап 4/4 (+4)
+
+Подтверждены bounded retry нового соединения, fresh PDO каждой due-задачи scheduler, безопасный outage/recovery и DB readiness. Restart policy существующего MySQL изменена без остановки; rollout долгоживущего scheduler/новых Compose healthchecks остаётся открытым. Историческая причина остановки не доказана. [Отчёт и ограничения](PHP_MYSQL_RECOVERY_RU.md), [receipt](../verification/db-recovery-2026-11-15/receipt.json). Полная приёмка 0/35 и0/349 не изменена.

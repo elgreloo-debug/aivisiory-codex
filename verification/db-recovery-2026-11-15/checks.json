@@ -1,0 +1,40 @@
+{
+  "status": "PASS_LOCAL",
+  "tests": {
+    "connection_retry_policy": 11,
+    "real_mysql_recovery": 9,
+    "scheduler_real_health_backup": 8,
+    "scheduler_state_machine": 11,
+    "mysql_vendor_policy_cases": 21,
+    "compose_contract": "PASS",
+    "compose_readiness_policy": "PASS",
+    "delayed_tcp_mysql_readiness": "PASS",
+    "readiness_available": "DB_READY",
+    "readiness_unavailable": "DB_NOT_READY, exit 1",
+    "synthetic_paid_workflow_assertions": 35
+  },
+  "diagnosis": {
+    "mysql_restart_policy_before": "no",
+    "mysql_restart_policy_after": "unless-stopped",
+    "scheduler_restart_count_observed": 11,
+    "mysql_oom_current_state": false,
+    "disk_free_observed_mib": 467,
+    "historical_mysql_stop_root_cause": "Not established; prior daemon/host logs unavailable. Current start included XA crash recovery; not proof of OOM."
+  },
+  "failed_attempts": [
+    {
+      "test": "db_recovery_20261115",
+      "result": "FAIL",
+      "cause": "KILL own connection returns MySQL 1317 immediately; fixture corrected to accept this specific interruption before checking disconnected handle"
+    }
+  ],
+  "runtime_changes": [
+    "Existing MySQL restart policy updated without stop or volume change"
+  ],
+  "not_applied": [
+    "Long-running scheduler process not restarted; new callback used by tested fresh CLI processes",
+    "Compose healthchecks require controlled deployment, existing containers not recreated"
+  ],
+  "external_calls": 0,
+  "real_funds": false
+}
