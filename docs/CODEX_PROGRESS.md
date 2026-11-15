@@ -43,17 +43,17 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 4/4 локально:при pilotYES суммарно2queued/1active на проект дляoffline/SEO/Groq;GroqREVIEW удерживает слот. Единый короткий schema mutex доtransaction,providerI/O внеблокировки;NO сохраняетlegacy.15PHPпрофилей и42Groq+44offlineChromium PASS;financial refusal/reserve/replay/paid batch2/rollback подтверждены. [Receipt](../verification/shared-queue-budget-2026-11-15/receipt.json),[rollout/границы](WORKER_QUEUE_BUDGETS_RU.md). Флаг глобально не включён. Индексы и bounded архивный профиль завершены следующим этапом;syncHTTP/cluster CPU/RSS/disk не закрыты.
 
-## Индексы счётчика — текущий локальный этап
+## Индексы и выбор worker — завершённые локальные этапы
 
-4/4:057 с3 covering indexes применена кdisposableDB,51migration/INTEGRITY_VERIFIED.150k synthetic TEMP LIKE rows/64checks PASS:10queries handler reads500030→30(queued),500040→40(active). [r3/receipt](../verification/shared-queue-index-2026-11-15/receipt.json).6postDDL PHP profiles PASS. Одна encrypted backup обновлена послеverify,keep1;не новыйrestore. [Границы](WORKER_QUEUE_BUDGETS_RU.md). Candidate selection иmutex проверены следующим этапом;production/pilot/billingoff.
-
-## Выбор кандидатов иmutex — текущий этап
-
-4/4:500blocked+1eligible проект,63checks;8DB contenders сискусственной20msсекцией безпересечений/ошибок. NOT EXISTS приcap1 уменьшил logical reads≈16% в10выборках. Полный counterSQL byte-identical;7parity/guards и7PHP regression PASS. [Receipt](../verification/queue-selection-contention-2026-11-15/receipt.json). Не production throughput/fairness/SLA. Owncleanup/DB/operationsREADY,pilot/production/billingoff. Sync HTTP admission добавлен следующим этапом;host/cluster budgets остаются.
+057:3 covering indexes,51migrations/INTEGRITY_VERIFIED;150k syntheticTEMP/64checks. Handler reads500k→30–40.500blocked+1eligible,63checks;8mutex contenders безoverlap. NOT EXISTS≈16%меньшеlogicalreads;counterSQLbyte-identical. [Index](../verification/shared-queue-index-2026-11-15/receipt.json),[selection](../verification/queue-selection-contention-2026-11-15/receipt.json). Однаbackup обновлена/verified;не новыйrestore,неproductionSLA.
 
 ## Синхронный HTTP admission — текущий этап
 
-4/4:pilotYES отдельный sync1/project для POST local/page_set/service/Groqimport. ACL-before-busy,429/RetryAfter1,PHPsession close послеCSRF,finally release/kill;GET/control не занимаютслот.33guards,9уникальныхPHP-профилей и40+42+113HTTP/Chromium PASS,owncleanup. [Receipt](../verification/synchronous-analysis-gate-2026-11-15/receipt.json). Не общийsync+queue/hostCPU/RSS/deadline;флагглобальноoff. СледующийP0:тяжёлыеGET export/compare иобъединённый ресурсный бюджет.
+4/4:pilotYES отдельный sync1/project для POST local/page_set/service/Groqimport. ACL-before-busy,429/RetryAfter1,PHPsession close послеCSRF,finally release/kill;На этом историческом этапе GET/control не занимали слот; тяжёлые GET охвачены ниже.33guards,9уникальныхPHP-профилей и40+42+113HTTP/Chromium PASS,owncleanup. [Receipt](../verification/synchronous-analysis-gate-2026-11-15/receipt.json). Не общийsync+queue/hostCPU/RSS/deadline;флагглобальноoff. ТяжёлыеGET добавлены следующим этапом; объединённый ресурсный бюджет остаётся.
+
+## Тяжёлые GET — текущий этап
+
+4/4 локально: PDF/CSV service,JSON/PDF compare иpage_set PDF делят sync1/project с POST приpilotYES. Обычные reads/control исключены по precedence. Busy navigation получает локализованный HTML429 безattachment; API сохраняет JSON/RetryAfter1. Найдена иисправлена отсутствующая зависимость PageSetText вPageSetPdf.47guards+5другихPHP-профилей и65HTTP/Chromium checks PASS;валидныеexports/compare,422/finally иowncleanup. ПервыйHTTPвыявилPDFдефект;не скрыт иисправлен. [Receipt](../verification/heavy-get-admission-2026-11-15/receipt.json). DB/operationsREADY,queues empty;production/billing/pilotoff. СледующийP0:объединённый sync+queue бюджет,пределыCPU/RSS/deadline идругие endpoints. Полные0/35,0/349;NO_GO.
 
 ## Следующий шаг и блокеры
 

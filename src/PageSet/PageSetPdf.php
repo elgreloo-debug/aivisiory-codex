@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\PageSet;
 require_once __DIR__.'/../ServiceWorkbench/Pdf.php';
+require_once __DIR__.'/PageSetText.php';
 
 /** Reuse the existing PHP PDF renderer to export the authorized page-set evidence. */
 final class PageSetPdf {

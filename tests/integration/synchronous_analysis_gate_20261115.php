@@ -10,6 +10,19 @@ function sgFail(callable $fn,string $code):void{try{$fn();throw new LogicExcepti
 try{
  foreach([['GET','service',[]],['POST','network',[]],['POST','service',['groq_action'=>'job_confirm']],['POST','service',['groq_action'=>'job_status']],['POST','service',['groq_action'=>'prepare']],['POST','service',['monitor_action'=>'toggle']]] as [$m,$k,$r])sg(!G::applies($m,$k,$r),'read/control excluded');
  foreach([['local',[]],['page_set',[]],['service',[]],['service',['groq_action'=>'import']],['service',['groq_action'=>'import','monitor_action'=>'toggle']]] as [$k,$r])sg(G::applies('POST',$k,$r),'analysis protected');
+ foreach([
+  ['service',['compare_baseline'=>1]],['service',['compare_baseline'=>1,'format'=>'pdf']],
+  ['service',['report_id'=>1,'format'=>'pdf']],['service',['report_id'=>1,'format'=>'csv']],
+  ['page_set',['report_id'=>1,'format'=>'pdf']]
+ ] as [$k,$r])sg(G::applies('GET',$k,$r),'heavy GET protected');
+ foreach([
+  ['service',['report_id'=>1]],['service',['format'=>'pdf']],
+  ['service',['report_id'=>1,'format'=>'json']],['page_set',['report_id'=>1,'format'=>'csv']],
+  ['local',['report_id'=>1,'format'=>'pdf']],['network',['report_id'=>1,'format'=>'pdf']],
+  ['service',['groq_action'=>'job_status','compare_baseline'=>1,'format'=>'pdf']],
+  ['service',['monitor_action'=>'status','report_id'=>1,'format'=>'csv']]
+ ] as [$k,$r])sg(!G::applies('GET',$k,$r),'ordinary GET/control excluded');
+ sg(!G::applies('HEAD','service',['report_id'=>1,'format'=>'pdf']),'unsupported method excluded');
  putenv('AIVISIORY_PILOT_LIMITS=YES');$held=G::acquire($db,$f->tenant,$f->user,$f->projects[0]);sg(is_string($held)&&strlen($held)<=64&&!$db->inTransaction(),'lock without transaction');
  sgFail(fn()=>G::acquire($db,$f->tenant,$f->user,$f->projects[0]),'SYNCHRONOUS_ADMISSION_REENTRANT');
  $start=hrtime(true);sgFail(fn()=>G::acquire($peer,$f->tenant,$f->other,$f->projects[0]),'SYNCHRONOUS_ANALYSIS_BUSY');sg((hrtime(true)-$start)/1e9<1,'other user refused immediately');

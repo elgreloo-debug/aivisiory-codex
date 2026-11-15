@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-11-15T19:11:07Z",
+  "db": "DB_READY",
+  "operations": "OPERATIONS_READY",
+  "queue_counts": [],
+  "groq_counts": [],
+  "seo_counts": [],
+  "requires_attention": false,
+  "pilot": false,
+  "production_dispatch": false,
+  "customer_billing": false,
+  "php_syntax_files": 5,
+  "python_ast": "PASS",
+  "source": "Local Docker CLI checks in this run; no provider requests"
+}

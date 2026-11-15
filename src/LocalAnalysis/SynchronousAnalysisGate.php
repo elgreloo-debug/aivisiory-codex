@@ -5,6 +5,15 @@ require_once __DIR__.'/LocalReportStore.php';require_once __DIR__.'/../ServiceWo
 /** Connection-scoped pilot HTTP admission, independent of durable queue accounting. */
 final class SynchronousAnalysisGate {
  public static function applies(string $method,string $kind,array $request):bool {
+  if($method==='GET'){
+   // Match route precedence: controls do not render reports, even with export parameters.
+   if($kind==='service'){
+    if(array_key_exists('groq_action',$request)||isset($request['monitor_action']))return false;
+    if(isset($request['compare_baseline']))return true;
+    return isset($request['report_id'])&&in_array($request['format']??null,['pdf','csv'],true);
+   }
+   return $kind==='page_set'&&isset($request['report_id'])&&($request['format']??null)==='pdf';
+  }
   if($method!=='POST')return false;
   if(in_array($kind,['local','page_set'],true))return true;
   if($kind!=='service')return false;

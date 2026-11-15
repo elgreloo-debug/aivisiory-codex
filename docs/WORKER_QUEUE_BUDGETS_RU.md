@@ -114,3 +114,13 @@ GET чтение/экспорт,monitor controls иGroq prepare/job_quote/job_co
 33 новых PHP guard checks:cross-user immediate busy,tenant/revocation,другой проект науровнеgate,caller transaction,reentrant rejection,off mode,kill/reacquire исловари.9 уникальных целевых PHP-профилей PASS сзависимостями,включая Store ACL/replay иGroq atomic finance. Первый browser probe не имел proxy bypass локального DockerIP;исправлена оснастка,fixtures очищены. [Receipt](../verification/synchronous-analysis-gate-2026-11-15/receipt.json).
 
 Это **отдельный** sync-предел,не объединённый с offline/SEO/Groq:один sync иодна queued работа могут выполняться одновременно. Не охвачены GET PDF/CSV/compare,другие HTTP endpoints,входной parse доauth/admission,CLI иhost/cluster CPU/RSS/deadline. При потере DB-соединения lock не является доказательством остановки всего CPU-кода. Применение требует единого флага иMySQL backend у web-процессов. Флаг глобальноoff,production/billingoff;полные0/35,0/349 иNO_GO сохранены. Следующий отдельный P0 — тяжёлые GET export/compare исуммарный sync+queue бюджет.
+
+## Продолжение: тяжёлые GET,15 ноября2026
+
+Текущий gate дополнительно охватывает GET service report PDF/CSV, service comparison JSON/PDF иpage_set PDF. Precedence совпадает сAPI:groq_action/monitor_action обрабатываются раньше export/compare;простое чтение/списки исключены. Все защищённые запросы делят прежний sync1/project,ACL проверяется раньшеbusy. Исторические исключения GET выше относятся кпредыдущему этапу.
+
+При прямой браузерной навигации(Sec-Fetch-Mode:navigate) busy429 — HTML EN/RU/UK/UA сmain/h1,без внутренних кодов,отраженияURL,attachment илиавторетрайцикла. Fetch/API сохраняетJSON,Retry-After1 иno-store. Сообщения теперь явно называют анализ,экспорт исравнение. PageSetPdf исправлен:явно подключён PageSetText;реальныйHTTPexport доисправления падал.
+
+47PHPguards+5зависимыхPHP-профилей PASS.65HTTP/Chromium checks:реальные2PHPservers/onecookie/DBbarrier,отказтяжёлымGET приPOST,обычныеreads,локали,валидныеservicePDF/CSV/page_setPDF,JSON/PDFcomparison,ошибочныйcomparison422 иrelease. Раннийнеуспешныйпрогон сохранён,авторитетныйhttp-r3. [Receipt](../verification/heavy-get-admission-2026-11-15/receipt.json). OwncleanupPASS;DB/operationsREADY,queues empty. Флагглобальноoff;production/billingoff.
+
+Остаётся независимостьsync отdurablequeues:одинsync иодинworker могутработатьодновременно. Другиеroutes/CLI,host/clusterCPU/RSS/disk/deadline иостановкаCPUприDBloss не приняты. Это локальныйэтап4/4,а не полные35/349;NO_GO сохраняется.

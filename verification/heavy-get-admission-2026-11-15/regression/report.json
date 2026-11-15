@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/content_error_translations_20261115.php",
+      "status": "PASS",
+      "log": "verification/heavy-get-admission-2026-11-15/regression/report-logs/0-content_error_translations_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"New error messages EN\\/RU\\/UK\\/UA nonempty,UA alias\"}\n",
+      "seconds": 0.065
+    },
+    {
+      "file": "tests/comparison_display_labels_20261115.php",
+      "status": "PASS",
+      "log": "verification/heavy-get-admission-2026-11-15/regression/report-logs/1-comparison_display_labels_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":72,\"scope\":\"HTML comparison section and actual PDF localized states\\/change\\/limitations,immutable stored codes EN\\/RU\\/UK\\/UA\"}\n",
+      "seconds": 0.34
+    },
+    {
+      "file": "tests/comparison_source_context_20261110.php",
+      "status": "PASS",
+      "log": "verification/heavy-get-admission-2026-11-15/regression/report-logs/2-comparison_source_context_20261110.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}\n",
+      "seconds": 0.182
+    }
+  ],
+  "assertions_enabled": true
+}
