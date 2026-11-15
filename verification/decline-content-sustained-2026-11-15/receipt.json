@@ -1,0 +1,93 @@
+{
+  "status": "PASS_BOUNDED_SUSTAINED",
+  "base_commit": "127f1d3d4500a6625c5bd6c08b0f1aa8101d76b9",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "items": [
+      "rate-limited sustained harness",
+      "300-second four-worker verification and guards",
+      "cleanup health and continuation recorded"
+    ]
+  },
+  "results": {
+    "seconds": 300.419,
+    "cycles": 1200,
+    "checks": 8408,
+    "max_sampled_rss_bytes": 30679040,
+    "php_peak_bytes": 6291456,
+    "max_rss_growth_after_warmup_bytes": 1409024
+  },
+  "production_runtime_changed": false,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "own_fixture_cleanup": "PASS",
+  "known_probe_failures": {
+    "smoke": "Missing Db require in new test worker,fixed;fixture cleaned",
+    "overlap-probe": "Expected refusal;active fixture unchanged and not cleaned by second process"
+  },
+  "assessment": {
+    "bounded_small_report_persistence": "PASS",
+    "maximum_report_endurance": "OPEN",
+    "production_SLA_and_node_failure": "OPEN",
+    "manual_accessibility_PDFUA": "OPEN"
+  },
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "pilot": "NO_GO"
+  },
+  "next_task": "Specialize content advice gaps wording;preserve generic advice and verify locale/PDF impact",
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "f3ab352a1c6c0e7a7c3ea03df77b291931a5389ce4841ae53b3f43b6b886a252",
+    "docs/CODEX_PROGRESS.md": "d4855d8b52661921b17d1ac4d310e2b5d645146ca593b685fd13c2142577fc59",
+    "docs/CURRENT_STATUS_RU.md": "a9dd47ef7ad53075db5dc234523aa09c96d958a15714b6bd7ee5347f803a694f",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "194ac6907aa30384995d21422687b1011d612901368a030768ad19fdef16b69d",
+    "tests/integration/decline_content_sustained_20261115.py": "70a543a887b4df0d48b7c3f548926d4317ada77378684c0e8383579f88a15ce5",
+    "tests/support/DeclineContentSoakWorker20261115.php": "b60eb4cd44c4d45f08be454ab76dbc2e38ab49897bba89f8f400284693f3afd0",
+    "verification/decline-content-sustained-2026-11-15/five-minute/plan.json": "1117609bff8cc3887e82e8bfda897e09f627d3fb784c035d74fc5d6ff4b4e694",
+    "verification/decline-content-sustained-2026-11-15/five-minute/results.json": "1ac915ac5c74b6ded7c610b99fc28f126f01c4551dbcfbbc590a39d0c87762b2",
+    "verification/decline-content-sustained-2026-11-15/five-minute/worker-0.json": "af091cbca19914b3e8ea519d54e8074484e18647c564dada8fc3eb1ff94fcdd8",
+    "verification/decline-content-sustained-2026-11-15/five-minute/worker-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/five-minute/worker-1.json": "0cd6344bdf0860f3c7b1ddb0ac589e6999b0535dcf4b1073c2d0febf4db73f3e",
+    "verification/decline-content-sustained-2026-11-15/five-minute/worker-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/five-minute/worker-2.json": "c0ad47a9927b2abc8c91ce95d2af46b0b92eb415cfd775037ac212db9626dffb",
+    "verification/decline-content-sustained-2026-11-15/five-minute/worker-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/five-minute/worker-3.json": "5859d8e518ff8ab6527ef401cfc2e82674f5a74b0af7cfc2eaa5b237834babe0",
+    "verification/decline-content-sustained-2026-11-15/five-minute/worker-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/guards.json": "2eb325e1a6747679f03a355fda9cac6df1d8caeab70fd7f10237aa0f6f234b03",
+    "verification/decline-content-sustained-2026-11-15/health.json": "01c02f0f8e9afa4cd19499028a512cb8a15076d86b6a79a1d10eddbfb5fc318a",
+    "verification/decline-content-sustained-2026-11-15/overlap-probe/plan.json": "31c4b045fbd46357cf519906a5ce2f8966048ab9f520f3552f8f603457bb33f0",
+    "verification/decline-content-sustained-2026-11-15/overlap-probe/results.json": "1b35d55c89cd074e9513a8219d3a04aae0d0aced8654a9834aabc3c4d5a0a08c",
+    "verification/decline-content-sustained-2026-11-15/runtime-sources.json": "0aee7bcaca91128d5d6e842286004789b9d3ecd508dc86ced4c9a501bb598843",
+    "verification/decline-content-sustained-2026-11-15/scope.json": "bdd5b6ff276a8bd872d282c5e3da8a8d6566e0682ad66f862b1a1a48e538b5b8",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/results.json": "d3941100a8996ea23d4a611aba6911f49998b03329e89a8a3b8ec9ebc95db020",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/worker-0.json": "ea88570a3bae94901491954a10aba65450289fa66cab4637f843c8a4988cefc4",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/worker-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/worker-1.json": "52123df67c734f20e8f3211b7c75b8aa92f85629575a609531e5c9c94acfc3bd",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/worker-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/worker-2.json": "9af702ab12f6e8fd622de93176b2a6092bccaec0286a2bbc3abeb060293f7968",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/worker-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/worker-3.json": "ac654b8b6e1f37e391fca0a1ea0d3ae70d336b92d6915163df2a357a1b00c1f6",
+    "verification/decline-content-sustained-2026-11-15/smoke-r2/worker-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/smoke/results.json": "05302eaeb8ed31309feb9376bc3a85b9f8e91ff3c0fab1672097aa601d2763df",
+    "verification/decline-content-sustained-2026-11-15/smoke/worker-0.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/smoke/worker-0.stderr": "7ba9d9455c7826810416630493377bdeb5e080a38899b36e441b28316d550f81",
+    "verification/decline-content-sustained-2026-11-15/smoke/worker-1.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/smoke/worker-1.stderr": "7ba9d9455c7826810416630493377bdeb5e080a38899b36e441b28316d550f81",
+    "verification/decline-content-sustained-2026-11-15/smoke/worker-2.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/smoke/worker-2.stderr": "7ba9d9455c7826810416630493377bdeb5e080a38899b36e441b28316d550f81",
+    "verification/decline-content-sustained-2026-11-15/smoke/worker-3.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-sustained-2026-11-15/smoke/worker-3.stderr": "7ba9d9455c7826810416630493377bdeb5e080a38899b36e441b28316d550f81",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "f5acbd1c2a0a5097058aac8e3dc559d24bcc89dd5220887b2d567c628b5dc66c",
+    "src/ServiceWorkbench/ReportComparison.php": "16bf2a2299a2e1000a68cd6923d7be15b3f0a1362dc77ae0ba973195bd4e7455",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/Text.php": "0524e078c91fba72e4cf826a363f530821aa35a96911ab2ec085c36f7ba2ec7c",
+    "src/Db.php": "f87ffe0a590a8187b1dcde5b3832e2da3a050876c63179b9924998fdd7c39dcf",
+    "src/ConnectionRetry.php": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+    "src/MySqlServerPolicy.php": "aac54809e43d57b28e32bb3f3bedae9ab5b38c8751855005c629c6eab57b1040"
+  }
+}

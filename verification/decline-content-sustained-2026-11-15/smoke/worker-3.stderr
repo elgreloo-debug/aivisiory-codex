@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught Error: Class "AIVisiory\Infrastructure\Db" not found in /var/www/html/tests/support/DeclineContentSoakWorker20261115.php:8
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/support/DeclineContentSoakWorker20261115.php on line 8

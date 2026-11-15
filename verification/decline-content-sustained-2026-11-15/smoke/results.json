@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "requested_seconds": 2,
+  "elapsed_seconds": 0.331,
+  "workers": [],
+  "own_fixture_cleaned": true,
+  "failure": "RuntimeError: WORKER_ERROR",
+  "scope": "Four persistent workers,1 cycle/sec each,small reports,alternating origins,locales,DST,write/read/replay/reject/own delete;not large-report endurance,production SLA or container limit enforcement",
+  "provider_calls": 0
+}

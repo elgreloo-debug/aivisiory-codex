@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "seconds": "0",
+      "exit_code": 2,
+      "expected": "argparse rejection before fixture creation"
+    },
+    {
+      "seconds": "301",
+      "exit_code": 2,
+      "expected": "argparse rejection before fixture creation"
+    },
+    {
+      "seconds": "abc",
+      "exit_code": 2,
+      "expected": "argparse rejection before fixture creation"
+    },
+    {
+      "disposable_guard": true,
+      "exit_code": 77
+    }
+  ],
+  "rejected_output_directories_absent": true,
+  "worker_php_syntax": "PASS",
+  "overlap_probe": {
+    "status": "PASS_EXPECTED_REFUSAL",
+    "exit_code": 1,
+    "existing_private_fixture_unchanged": true,
+    "other_fixture_cleanup_not_attempted": true,
+    "probe_failure_is_expected": true
+  }
+}

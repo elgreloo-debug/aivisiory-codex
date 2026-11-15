@@ -1,0 +1,22 @@
+{
+  "runtime_base_commit": "127f1d3",
+  "reason": "Prior P05 workload lasted seconds; persistent-process mixed operation duration was not checked",
+  "duration_seconds": 300,
+  "workers": 4,
+  "fixed_rate_cycles_per_worker_per_second": 1,
+  "required": [
+    "independent one-alert DST oracle",
+    "fresh writes and immutable replay",
+    "invalid input rollback",
+    "bounded PHP memory and sampled RSS growth",
+    "zero residual own reports and fixture cleanup"
+  ],
+  "exclusions": [
+    "maximum-size report endurance",
+    "host/container outage",
+    "production SLA or percentile guarantee",
+    "screen-reader and PDF-UA",
+    "source authenticity"
+  ],
+  "followup_semantic_review": "Content recommendations still inherit a generic gaps explanation although the content contract rejects gaps;review separately without changing source during this run."
+}
