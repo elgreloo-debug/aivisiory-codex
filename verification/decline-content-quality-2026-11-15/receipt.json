@@ -1,0 +1,12 @@
+{
+  "status": "PASS_SCOPED_QUALITY_CONSISTENCY",
+  "full_acceptance": false,
+  "sha256": {
+    "src/ServiceWorkbench/DeclineContentContext.php": "7c3924d62b39db54d4a31557218c3407d1b939de87b25b111747c654b1aa5e5f",
+    "src/Services/LocalDataProcessors.php": "05cd130bb5cfd8f6a6412f198da51476eac7b97f56975589bc7a73ccea8ba2a0",
+    "tests/decline_content_quality_20261115.php": "cff80fdff18ca4c0cfd9620738ce58f38154191f68042c3a11ee11f8dfaf62c7",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "8accfa7f481dda3d7d49dcb5e7a8e602748aa2bbc147ceb6eee8cc28bbb12f4a",
+    "docs/CODEX_PROGRESS.md": "bee793c531ab9a2da256a9208ad3a459f6e6fd1a5d0ec26171c8cc3d529cbb8a",
+    "verification/decline-content-quality-2026-11-15/checks.json": "cd257a1d09679f0d2ca78c753a1e12b7014fcae8a0838a42b5c0195b43094465"
+  }
+}

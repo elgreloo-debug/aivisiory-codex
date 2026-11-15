@@ -107,6 +107,7 @@ final class LocalDataProcessors {
   } elseif($service==='decline_detection'){
    if(array_diff(array_keys($input),['history','_source_context','_input_origin','content_context'])||(array_key_exists('_input_origin',$input)&&$input['_input_origin']!=='USER_IMPORTED'))throw new \InvalidArgumentException('INVALID_HISTORY');
    $content=null;if(array_key_exists('content_context',$input))$content=\AIVisiory\ServiceWorkbench\DeclineContentContext::validate($input['content_context']);
+   if($content!==null&&array_key_exists('_source_context',$input))\AIVisiory\ServiceWorkbench\DeclineContentContext::reconcile($content,$input['_source_context']);
    $history=self::series($input['history']??null,true);if($content!==null){foreach($history as $i=>$point){if(!is_int($point['value'])&&floor($point['value'])!==$point['value'])throw new \InvalidArgumentException('INVALID_HISTORY');if($i>0&&(new \DateTimeImmutable($history[$i-1]['date'],new \DateTimeZone('UTC')))->diff(new \DateTimeImmutable($point['date'],new \DateTimeZone('UTC')))->days!==1)throw new \InvalidArgumentException('INVALID_HISTORY');}}$quality=\AIVisiory\ServiceWorkbench\DeclaredQuality::assess(['dataset'=>$input]);$alerts=[];
    for($i=1;$i<count($history);$i++){
     $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
