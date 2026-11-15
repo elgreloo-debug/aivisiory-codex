@@ -8,6 +8,7 @@
  // Large datasets are scanned twice: validate the whole document before
  // uploading, then replay rows with bounded token and batch memory.
  async function* datasetStream(file,options={}){
+  const rowLimit=options.rowLimit??MAX_ROWS;if(!Number.isSafeInteger(rowLimit)||rowLimit<1)throw Error('ROW_LIMIT_CONFIGURATION');
   let byteOffset=0,lastRaw='';const rawHeaders=new WeakMap(),stop=options.stop||(()=>false);
   const reader=options.bounded?{async read(){if(stop())throw Error('paused');if(byteOffset>=file.size)return {done:true};const bytes=new Uint8Array(await file.slice(byteOffset,byteOffset+65536).arrayBuffer());byteOffset+=bytes.length;options.onBytes?.(bytes);return {value:bytes,done:false};},async cancel(){},releaseLock(){}}:file.stream().getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
   let text='',offset=0,ended=false;
@@ -34,7 +35,7 @@
    for(;;){const key=await value();if(typeof key!=='string'||keys.has(key)||(kind==='root'&&![...canonicalKeys,...nativeKeys].includes(key)))throw Error('CANONICAL_JSON_REQUIRED');keys.add(key);await expect(':');let field,rawField;
     if(key==='rows'){
      if(rowLocation!==null)throw Error('CANONICAL_JSON_REQUIRED');rowLocation=kind;await expect('[');await space();
-     if(await peek()!==']')for(;;){if(stop())throw Error('paused');const row=await value(),raw_row=lastRaw;if(++count>MAX_ROWS)throw Error('IMPORT_TOTAL_LIMIT');yield {row,raw_row};await space();const sep=await take();if(sep===']')break;if(sep!==',')throw Error('CANONICAL_JSON_REQUIRED');}else await take();
+     if(await peek()!==']')for(;;){if(stop())throw Error('paused');const row=await value(),raw_row=lastRaw;if(++count>MAX_ROWS)throw Error('IMPORT_TOTAL_LIMIT');if(count>rowLimit)throw Error('ROW_LIMIT');yield {row,raw_row};await space();const sep=await take();if(sep===']')break;if(sep!==',')throw Error('CANONICAL_JSON_REQUIRED');}else await take();
      field=[];rawField='[]';
     }else if(kind==='root'&&key==='response'){field=yield* object('response');rawField=rawHeaders.get(field);}else{field=await value();rawField=lastRaw;}
     rawFields.push(JSON.stringify(key)+':'+rawField);

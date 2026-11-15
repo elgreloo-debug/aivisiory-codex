@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "new_node_checks": 31,
+  "new_command": "node tests/client_row_preflight_20261115.cjs",
+  "regression_profiles": [
+    {
+      "command": "node tests/batch_import_reader_v519.js",
+      "status": "PASS"
+    },
+    {
+      "command": "node tests/large_upload_reader_20261106.cjs",
+      "status": "PASS",
+      "assertions": 26
+    },
+    {
+      "command": "node tests/source_file_preflight_20261113.cjs",
+      "status": "PASS",
+      "checks": 36
+    }
+  ],
+  "scope": "Actual bounded client readers and row aggregation; no browser source-byte server attestation"
+}

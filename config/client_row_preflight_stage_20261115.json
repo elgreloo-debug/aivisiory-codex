@@ -1,0 +1,18 @@
+{
+  "version": "client-row-preflight-20261115-v1",
+  "scope": "Client row preflight in batch and large upload forms before POST/creation; not independent server original-byte attestation",
+  "denominator": 2,
+  "current_completed": 2,
+  "tasks": [
+    {
+      "id": "batch_row_preflight_and_native_change_gate",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/client-row-preflight-2026-11-15/receipt.json"
+    },
+    {
+      "id": "large_row_preflight_and_localized_file_error",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/client-row-preflight-2026-11-15/receipt.json"
+    }
+  ]
+}

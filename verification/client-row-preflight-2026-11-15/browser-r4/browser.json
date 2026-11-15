@@ -1,0 +1,333 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "HTTP200 batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP200 largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus enover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus ennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP200 batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchruover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchruover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchrunative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchrunative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create batchru",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP200 largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeruover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeruover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus ruover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largerunative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largerunative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus runative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create largeru",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP200 batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchukover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchukover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchuknative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchuknative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create batchuk",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP200 largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeukover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeukover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus ukover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeuknative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeuknative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus uknative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create largeuk",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP200 batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchuaover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchuaover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchuanative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchuanative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create batchua",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP200 largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeuaover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeuaover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus uaover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeuanative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeuanative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus uanative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create largeua",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser exceptions",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "batchenover.csv": {
+      "post_actions": [],
+      "message": "Import failed. Temporary state is preserved; fix data or resume/discard. The file contains more than 10000 rows. Reduce the dataset before importing."
+    },
+    "batchennative.json": {
+      "post_actions": [],
+      "message": "Import failed. Temporary state is preserved; fix data or resume/discard. The file contains more than 10000 rows. Reduce the dataset before importing."
+    },
+    "largeenover.csv": {
+      "post_actions": [],
+      "message": "The file contains more than 10000 rows. Reduce the dataset before importing."
+    },
+    "largeennative.json": {
+      "post_actions": [],
+      "message": "The file contains more than 10000 rows. Reduce the dataset before importing."
+    },
+    "batchruover.csv": {
+      "post_actions": [],
+      "message": "Ошибка импорта. Временное состояние сохранено; исправьте данные либо продолжите/удалите импорт. В файле больше 10000 строк. Уменьшите набор данных перед импортом."
+    },
+    "batchrunative.json": {
+      "post_actions": [],
+      "message": "Ошибка импорта. Временное состояние сохранено; исправьте данные либо продолжите/удалите импорт. В файле больше 10000 строк. Уменьшите набор данных перед импортом."
+    },
+    "largeruover.csv": {
+      "post_actions": [],
+      "message": "В файле больше 10000 строк. Уменьшите набор данных перед импортом."
+    },
+    "largerunative.json": {
+      "post_actions": [],
+      "message": "В файле больше 10000 строк. Уменьшите набор данных перед импортом."
+    },
+    "batchukover.csv": {
+      "post_actions": [],
+      "message": "Помилка імпорту. Тимчасовий стан збережено; виправте дані або продовжте/видаліть імпорт. У файлі більше 10000 рядків. Зменште набір даних перед імпортом."
+    },
+    "batchuknative.json": {
+      "post_actions": [],
+      "message": "Помилка імпорту. Тимчасовий стан збережено; виправте дані або продовжте/видаліть імпорт. У файлі більше 10000 рядків. Зменште набір даних перед імпортом."
+    },
+    "largeukover.csv": {
+      "post_actions": [],
+      "message": "У файлі більше 10000 рядків. Зменште набір даних перед імпортом."
+    },
+    "largeuknative.json": {
+      "post_actions": [],
+      "message": "У файлі більше 10000 рядків. Зменште набір даних перед імпортом."
+    },
+    "batchuaover.csv": {
+      "post_actions": [],
+      "message": "Помилка імпорту. Тимчасовий стан збережено; виправте дані або продовжте/видаліть імпорт. У файлі більше 10000 рядків. Зменште набір даних перед імпортом."
+    },
+    "batchuanative.json": {
+      "post_actions": [],
+      "message": "Помилка імпорту. Тимчасовий стан збережено; виправте дані або продовжте/видаліть імпорт. У файлі більше 10000 рядків. Зменште набір даних перед імпортом."
+    },
+    "largeuaover.csv": {
+      "post_actions": [],
+      "message": "У файлі більше 10000 рядків. Зменште набір даних перед імпортом."
+    },
+    "largeuanative.json": {
+      "post_actions": [],
+      "message": "У файлі більше 10000 рядків. Зменште набір даних перед імпортом."
+    }
+  },
+  "cleanup_errors": [],
+  "scope": "Real HTTP pages/Chromium parsing:localized overrows/no POST,exact10000 reaches create;create mocked503,no server import or original-byte guarantee"
+}

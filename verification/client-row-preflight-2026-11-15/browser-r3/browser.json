@@ -1,0 +1,89 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "HTTP200 batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP200 largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy largeen",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus enover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows largeennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored largeennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "file error focus ennative.json",
+      "status": "PASS"
+    },
+    {
+      "name": "exact10000 reaches create largeen",
+      "status": "FAIL"
+    }
+  ],
+  "details": {
+    "batchenover.csv": {
+      "post_actions": [],
+      "message": "Import failed. Temporary state is preserved; fix data or resume/discard. The file contains more than 10000 rows. Reduce the dataset before importing."
+    },
+    "batchennative.json": {
+      "post_actions": [],
+      "message": "Import failed. Temporary state is preserved; fix data or resume/discard. The file contains more than 10000 rows. Reduce the dataset before importing."
+    },
+    "largeenover.csv": {
+      "post_actions": [],
+      "message": ""
+    },
+    "largeennative.json": {
+      "post_actions": [],
+      "message": ""
+    }
+  },
+  "cleanup_errors": [],
+  "scope": "Real HTTP pages/Chromium parsing:localized overrows/no POST,exact10000 reaches create;create mocked503,no server import or original-byte guarantee"
+}

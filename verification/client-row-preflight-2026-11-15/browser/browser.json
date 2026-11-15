@@ -1,0 +1,28 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "HTTP200 batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "server row policy batchen",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "controls restored batchenover.csv",
+      "status": "PASS"
+    },
+    {
+      "name": "no POST for overrows batchennative.json",
+      "status": "FAIL"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Real HTTP pages/Chromium parsing:localized overrows/no POST,exact10000 reaches create;create mocked503,no server import or original-byte guarantee"
+}
