@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
-require_once __DIR__.'/../src/ServiceWorkbench/BatchImport.php';require_once __DIR__.'/../src/Operations/StreamBackupRotation.php';require_once __DIR__.'/../src/Operations/OperationsConfig.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Operations/LocalSchedule.php';require_once __DIR__.'/../src/Operations/BackupRotation.php';require_once __DIR__.'/../src/Services/QueueHealth.php';require_once __DIR__.'/../src/Operations/AlertSpool.php';
+require_once __DIR__.'/../src/ServiceWorkbench/BatchImport.php';require_once __DIR__.'/../src/Operations/StreamBackupRotation.php';require_once __DIR__.'/../src/Operations/OperationsConfig.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Operations/DiskHealth.php';require_once __DIR__.'/../src/Operations/LocalSchedule.php';require_once __DIR__.'/../src/Operations/BackupRotation.php';require_once __DIR__.'/../src/Services/QueueHealth.php';require_once __DIR__.'/../src/Operations/AlertSpool.php';
 $args=array_slice($argv,1);$loop=in_array('--loop',$args,true);$check=in_array('--check',$args,true);$paths=array_values(array_filter($args,fn($v)=>str_starts_with($v,'--config=')));
 if((int)$loop+(int)$check+(int)in_array('--once',$args,true)!==1||count($paths)!==1||array_filter($args,fn($v)=>!in_array($v,['--loop','--check','--once'],true)&&!str_starts_with($v,'--config='))){fwrite(STDERR,"Usage: php scripts/operations_schedule.php --config=PRIVATE_JSON --check|--once|--loop\n");exit(2);}
 try{
@@ -11,7 +11,7 @@ try{
  $execute=static function(string $id)use($config):array{
   // Each due task gets a fresh connection; never replay a failed task in this callback.
   try{$db=AIVisiory\Infrastructure\Db::connect();}catch(Throwable $e){throw new RuntimeException('BACKUP_CONNECTION_FAILED');}
-  if($id==='health'){$health=AIVisiory\Services\QueueHealth::inspect($db);$alert=AIVisiory\Operations\AlertSpool::record($config['alert_directory'],$health);return ['requires_attention'=>$health['requires_attention'],'alert_emitted'=>$alert['emitted']];}
+  if($id==='health'){$health=AIVisiory\Services\QueueHealth::inspect($db);$paths=['application'=>dirname(__DIR__)];if(isset($config['backup_directory']))$paths['backup']=$config['backup_directory'];$health['disk']=AIVisiory\Operations\DiskHealth::inspect($paths);$health['requires_attention']=$health['requires_attention']||$health['disk']['requires_attention'];$alert=AIVisiory\Operations\AlertSpool::record($config['alert_directory'],$health);return ['requires_attention'=>$health['requires_attention'],'alert_emitted'=>$alert['emitted'],'disk'=>$health['disk']];}
   if($id==='import_retention')return AIVisiory\ServiceWorkbench\BatchImport::retentionPreview($db,$config['import_retention_days']??30);
   $file=$config['backup_key_file']??null;if(!is_string($file)||is_link($file)||!is_file($file)||(fileperms($file)&0077)!==0)throw new RuntimeException('PRIVATE_BACKUP_KEY_REQUIRED');$key=base64_decode(trim((string)file_get_contents($file)),true);if(!is_string($key)||strlen($key)!==32)throw new RuntimeException('BACKUP_KEY_REQUIRED');
   if(($config['backup_format']??'legacy')==='stream-v1')return AIVisiory\Operations\StreamBackupRotation::run($db,$config['backup_directory'],$key,$config['backup_keep']??7);

@@ -4,17 +4,19 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: применение runtime-исправлений — 15 ноября
+## Последний этап P0: диск и аварийная остановка worker — 15 ноября
 
-Отдельный [локальный этап](../config/runtime_rollout_stage_20261115.json) **3/3 (+3)**: безопасное освобождение диска, контролируемый scheduler rollout и healthchecks существующих сервисов. [Receipt](../verification/runtime-rollout-2026-11-15/receipt.json), [инструкция](PHP_MYSQL_RECOVERY_RU.md).
+Отдельный [локальный этап](../config/disk_worker_stage_20261115.json) **3/3 (+3)**: scheduled disk monitoring, реальный изолированный worker resource profile, SIGKILL/cgroup OOM recovery с подтверждением оператора. [Receipt](../verification/worker-recovery-2026-11-15/receipt.json), [границы и инструкции](WORKER_CRASH_RECOVERY_RU.md).
 
-Закрытые29 binlog архивированы приватно, каждый SHA-256 сверён перед штатным PURGE до000030. Предыдущий000030/активный000031, БД, backup/ключи/доказательства сохранены; replication channels отсутствуют. Архив190MiB в ignored.local, не публичный артефакт и не замена базовому backup/PITR. Неиспользуемый browser image удалён; Dockerfile сохранён, будущие browser tests требуют сборки. Диск:466MiB→около1.8GiB, автоматическая retention не включена.
+Scheduler проверяет application/backup filesystem: LOW при <1GiB или <10%, UNKNOWN при ошибке. Локальный AlertSpool дедуплицирует disk state, пишет attention/recovered без путей/секретов; автоматического удаления нет. Scheduler перезапущен под execution lock, свежая scheduled health запись содержит disk metrics. Не заменяет мониторинг хоста/отдельного MySQL volume; при DB outage health FAILED, независимая disk sample не гарантирована.
 
-Scheduler остановлен под реальным execution lock, RUNNING/NEEDS_REVIEW запрещают остановку. Новый процесс дал свежий SUCCEEDED tick. MySQL пересоздан с тем же volume; authenticated SQL healthcheck применён. Scheduler healthcheck проверяет свежесть и DB connection. Оба healthy; web-контейнера нет, его readiness остаётся prepared.13 lock/readiness checks и9 post-deployment MySQL recovery PASS. Не выполнялись внешние API/реальные списания.
+В реальных отдельных application/drill контейнерах применён профиль512MiB RAM+swap/CPU1/PID32/RO root+source/tmpfs16MiB, RW только proof directory. Paid workflow выполнял настоящий JobSupervisor с synthetic MySQL wallet:42 assertions PASS. Groq обычный guarded запуск DISABLED, API0. Постоянный production daemon не включён; test-only disposable override явно ограничен оснасткой.
 
-Предыдущий DB recovery4/4 сохранён: bounded connection retry(3×timeout2s,250/500ms только transient), fresh PDO due-task; бизнес-SQL/финансы не повторяются.11policy/9MySQL/8backup/11state/21vendor/35financial PASS. [Receipt](../verification/db-recovery-2026-11-15/receipt.json). Историческая причина остановки не доказана.
+Реальные SIGKILL и cgroup OOM(768MiB,exit137/OOMKilled) прервали worker с RUNNING job/резервом и открытой транзакцией. Новое соединение подтвердило rollback; UNKNOWN остаётся MANUAL_REVIEW без CHARGE. Только после подтверждённого stop точного контейнера тестовый оператор завершил собственный job и освободил резерв один раз; replay ALREADY_RELEASED, ledger целостен, cleanup PASS.8+8 проверок recovery;15disk/alert,11scheduler-state,8real scheduler/backup PASS. Собственные drill-контейнеры удалены.
 
-Queues/resources4/4: offline/SEO2pending/1active отдельно, bounded processing CLI256MiB; container profile512MiB/CPU1/PID32/tmpfs16MiB prepared, не применён к processing workers. [Receipt](../verification/project-queues-resources-2026-11-13/receipt.json). Открыты disk monitoring/retention/PITR, processing-worker limits/OOM recovery/endurance, host restart, client row/source byte preflight. Полные0/35,0/349 не изменены.
+Предыдущий runtime rollout3/3 сохранён: SQL/operations healthchecks healthy, same DB volume, закрытые29binlog архивированы/проверены, диск около1.8GiB. [Receipt](../verification/runtime-rollout-2026-11-15/receipt.json). Приватный архив не удалять; browser image требует rebuild перед будущими browser tests. DB bounded retry/fresh PDO и queues2pending/1active остаются ранее проверенными этапами.
+
+Открыты production-wide rollout, автоматизированный fencing/operator recovery, host/volume monitoring/retention/PITR, потеря MySQL/сети/хоста и длительная нагрузка; client row/source bytes preflight. Полные0/35,0/349 не изменены.
 
 ## Уточнение правил экономии
 

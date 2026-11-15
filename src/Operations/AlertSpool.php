@@ -9,6 +9,11 @@ final class AlertSpool {
   chmod($real,0700);$lock=fopen($real.'/tick.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new \RuntimeException('ALERT_LOCK_FAILED');chmod($real.'/tick.lock',0600);
   try{
    $signal=['requires_attention'=>($health['requires_attention']??false)===true,'stale_running'=>(int)($health['stale_running']??0),'terminal_unreconciled'=>(int)($health['terminal_unreconciled']??0),'queue_backlog'=>($health['oldest_pending_seconds']??0)>900];
+   if(isset($health['disk'])){
+    $states=[];foreach($health['disk']['filesystems']??[] as $sample)$states[]=in_array($sample['state']??null,['OK','LOW','UNKNOWN'],true)?$sample['state']:'UNKNOWN';
+    $signal['disk_state']=in_array('UNKNOWN',$states,true)?'UNKNOWN':(in_array('LOW',$states,true)?'LOW':'OK');
+    $signal['requires_attention']=$signal['requires_attention']||$signal['disk_state']!=='OK';
+   }
    $key=hash('sha256',json_encode($signal,JSON_THROW_ON_ERROR));$state=$real.'/last.sha256';$old=is_file($state)?trim((string)file_get_contents($state)):null;
    if($old===$key)return ['emitted'=>false,'requires_attention'=>$signal['requires_attention']||$signal['queue_backlog']];
    $log=$real.'/alerts.jsonl';if(is_file($log)&&filesize($log)>1048576)rename($log,$real.'/alerts.previous.jsonl');

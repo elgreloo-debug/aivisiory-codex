@@ -1,0 +1,23 @@
+{
+  "version": "disk-worker-20261115-v1",
+  "scope": "Scheduled local disk alerts, real isolated resource-profiled application execution, confirmed-container-stop recovery drills; not automatic recovery of uncertain remote operations",
+  "denominator": 3,
+  "current_completed": 3,
+  "tasks": [
+    {
+      "id": "scheduled_disk_monitoring",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/worker-recovery-2026-11-15/receipt.json"
+    },
+    {
+      "id": "isolated_worker_resource_profile",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/worker-recovery-2026-11-15/receipt.json"
+    },
+    {
+      "id": "sigkill_oom_operator_recovery",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/worker-recovery-2026-11-15/receipt.json"
+    }
+  ]
+}
