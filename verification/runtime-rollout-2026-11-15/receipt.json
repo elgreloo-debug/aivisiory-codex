@@ -1,0 +1,49 @@
+{
+  "status": "PASS_LOCAL_RUNTIME_ROLLOUT",
+  "date": "2026-11-15",
+  "base_commit": "ca20867",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "delta": 3,
+    "scope": "Disk reclamation, controlled scheduler restart and existing services healthchecks"
+  },
+  "checks": {
+    "rollout": 13,
+    "post_deployment_db_recovery": 9
+  },
+  "reports": [
+    "disk.json",
+    "cache-cleanup.json",
+    "rollout.json",
+    "checks.json"
+  ],
+  "provider_calls": 0,
+  "real_funds": false,
+  "preserved": [
+    "Same MySQL named volume",
+    "Database contents, keys, backups and sealed evidence",
+    "Verified private archive of29 closed binlogs"
+  ],
+  "limitations": [
+    "Web not running; web health remains prepared",
+    "Processing-worker resource profile not applied",
+    "Historical MySQL stop root cause not established",
+    "Permanent disk monitoring/retention/PITR and endurance remain open",
+    "Browser image requires rebuild before future browser tests"
+  ],
+  "sha256": {
+    "config/runtime_rollout_stage_20261115.json": "8a296be574a40d81cd3adf186753bfb3efe15b2815d22d11ea4daa2893d984c8",
+    "docs/CODEX_PROGRESS.md": "530cd46035caabda1f14511f0c8de09ab74c55d7e0ea2ea92c8f189a34a07efd",
+    "docs/CURRENT_STATUS_RU.md": "309bca62f56dd5ff9b1ca1c1dd45e671aaf0542f9dbe933ce26cea5914f79584",
+    "docs/PHP_MYSQL_RECOVERY_RU.md": "378339fd2350d8b379773e82de4f2e4df92e5f6b539562db9ca1cbbc8804b35d",
+    "infra/compose.operations.yml": "5963bbf0593329177d3f99c4f39db957c4aca065e1da40e20d09285884a61770",
+    "scripts/operations_health.php": "ab9409027c9d5e7917f47e26bb54eda3ff4bafdacd23473e4b04d87c1afaf215",
+    "scripts/operations_quiesce.php": "2d8ad2c68079cf2d00d067057c32540dbf527fa7352e37fe921126ab4e9683eb",
+    "tests/integration/operations_rollout_20261115.php": "5880c7f0281ddeda9e184aff6130b8e15a595a118dc1311912f12f75c4828801",
+    "verification/runtime-rollout-2026-11-15/cache-cleanup.json": "7e5a496c491d7452e3978ed9d236c6a5a830dec8a0943061268229a4e784858f",
+    "verification/runtime-rollout-2026-11-15/checks.json": "8fc8ed698e77bccab6e94cbc09866a3c36cf85660c564e690af0005012aa61d7",
+    "verification/runtime-rollout-2026-11-15/disk.json": "5f49e80e208eaebc04e0c2788e15daf74188e58ae74b2bd304087562d1852441",
+    "verification/runtime-rollout-2026-11-15/rollout.json": "7a6d965cec2e22874e8419e2eeae1df4d01a4f5f0f56bd6b98c063deff3c6478"
+  }
+}

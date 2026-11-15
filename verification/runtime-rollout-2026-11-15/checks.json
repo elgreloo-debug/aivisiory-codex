@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "rollout_checks": 13,
+  "post_deployment_mysql_recovery_checks": 9,
+  "mysql": "healthy",
+  "scheduler": "healthy",
+  "operations_health": "OPERATIONS_READY",
+  "free_final_bytes": 1974538240,
+  "own_temporary_scripts_removed": true,
+  "production_calls": 0,
+  "customer_billing": false,
+  "historical_test_failure": "Quiesce created lock with process umask0644; corrected chmod0600 and all11 checks passed",
+  "scope": "Existing local MySQL and scheduler only; web container absent, its readiness remains prepared",
+  "missing_and_corrupt_health_state": "PASS_SAFE_OUTPUT"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "same_mysql_volume": true,
+  "scheduler_quiesced": true,
+  "production_calls": 0,
+  "fresh_scheduler_health": {
+    "state": "SUCCEEDED",
+    "completed_at": 1794702847
+  },
+  "mysql_health": "healthy",
+  "scheduler_health": "healthy",
+  "mysql_restart_policy": "unless-stopped",
+  "scheduler_db_healthcheck": [
+    "CMD",
+    "php",
+    "scripts/operations_health.php",
+    "/var/www/html/.local/local-operations/schedule.json"
+  ],
+  "mysql_sql_healthcheck_applied": true,
+  "free_after_bytes": 1974554624
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS_UNUSED_REBUILDABLE_IMAGE_REMOVED",
+  "image": "aivisiory-browser:v513",
+  "image_id": "sha256:83eaf652c07ea20a3fa21869350d76e4d68e0c1ae9075d7bbcc20a1c952bd742",
+  "image_size": 1328477503,
+  "active_or_stopped_containers": 0,
+  "recipe": "infra/cloud-browser.Dockerfile",
+  "future_browser_tests_require_rebuild": true,
+  "free_before_bytes": 1974550528,
+  "free_after_bytes": 1974550528,
+  "volumes_removed": false,
+  "blanket_prune": false
+}
