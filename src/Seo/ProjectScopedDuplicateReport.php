@@ -27,7 +27,7 @@ final class ProjectScopedDuplicateReport {
   if(($factor['status']??null)!=='NOT_MEASURED')throw new \DomainException('B20_ALREADY_MEASURED');
   $factor['status']=$result['factor_status'];
   $factor['source']='PROJECT_SCOPED_TEXT_SNAPSHOTS';
-  $factor['evidence']=['compared_pages'=>$result['result']['compared_pages'],
+  $factor['evidence']=['normalization_version'=>$result['normalization_version'],'method_version'=>$result['method_version'],'compared_pages'=>$result['result']['compared_pages'],
    'target_token_count'=>$result['result']['target_token_count'],
    'target_shingle_count'=>$result['result']['target_shingle_count'],
    'review_candidates'=>count(array_filter($result['result']['comparisons'],static fn(array $row):bool=>$row['review_candidate'])),
@@ -44,7 +44,7 @@ final class ProjectScopedDuplicateReport {
   $report['canonical_factor_report']['sources'][]='PROJECT_SCOPED_TEXT_SNAPSHOTS';
   $report['factor_coverage_summary']=FactorCoverageSummary::build($report['canonical_factor_report']);
   $report['actionable_summary']=PageReportPresenter::build($report);
-  $report['cross_page_evidence']=['factor_id'=>'B20','source'=>$result['source'],'status'=>$result['status'],'scope_verified'=>'CALLER_SUPPLIED_SCOPE_MATCH_ONLY',
+  $report['cross_page_evidence']=['normalization_version'=>$result['normalization_version'],'method_version'=>$result['method_version'],'factor_id'=>'B20','source'=>$result['source'],'status'=>$result['status'],'scope_verified'=>'CALLER_SUPPLIED_SCOPE_MATCH_ONLY',
    'comparison_count'=>$result['result']['compared_pages'],'limitations'=>$result['limitations']];
   PageReportContract::assertConsistent($report);
   return $report;

@@ -1,0 +1,26 @@
+[
+  {
+    "test": "tests/unicode_factor_chain_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"Synthetic trusted-scope B20\\/B26\\/B27 evidence\\/counts\\/version\\/action integration;not SQL authorization or full factor acceptance\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/test_project_scoped_duplicate_report_v392.php",
+    "exit": 0,
+    "output": "PASS project-scoped B20 report integration\n",
+    "error": ""
+  },
+  {
+    "test": "tests/test_project_keyword_report_contract_v396.php",
+    "exit": 0,
+    "output": "PASS project keyword report preflight\n",
+    "error": ""
+  },
+  {
+    "test": "tests/local_unicode_gateway_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Actual offline gateway paths,Unicode\\/URL correctness,versioned normalization,no dispatch or billing eligibility\"}\n",
+    "error": ""
+  }
+]

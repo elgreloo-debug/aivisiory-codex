@@ -1,0 +1,74 @@
+{
+  "php_syntax": [
+    {
+      "file": "public/page_report.php",
+      "exit": 0
+    },
+    {
+      "file": "public/seo_reports.php",
+      "exit": 0
+    },
+    {
+      "file": "src/LocalAnalysis/WorkspaceText.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Seo/ReportListText.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/ComparisonPresentation.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/Pdf.php",
+      "exit": 0
+    },
+    {
+      "file": "src/ServiceWorkbench/View.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Services/LocalCannibalizationEvaluator.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Services/LocalContentGapEvaluator.php",
+      "exit": 0
+    },
+    {
+      "file": "src/Services/LocalDuplicateContentEvaluator.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/comparison_display_labels_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/content_gap_unicode_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/local_text_identity_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/local_unicode_gateway_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/report_navigation_text_20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/support/MetadataLoadFixture20261115.php",
+      "exit": 0
+    },
+    {
+      "file": "tests/support/MetadataLoadWorker20261115.php",
+      "exit": 0
+    }
+  ],
+  "python_compile": "PASS",
+  "disabled_assertions_rejected": true
+}

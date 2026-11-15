@@ -1,0 +1,140 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "title en",
+      "status": "PASS"
+    },
+    {
+      "name": "empty en",
+      "status": "PASS"
+    },
+    {
+      "name": "html language en",
+      "status": "PASS"
+    },
+    {
+      "name": "dashboard locale en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "title ru",
+      "status": "PASS"
+    },
+    {
+      "name": "empty ru",
+      "status": "PASS"
+    },
+    {
+      "name": "html language ru",
+      "status": "PASS"
+    },
+    {
+      "name": "dashboard locale ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid localized ru",
+      "status": "PASS"
+    },
+    {
+      "name": "title uk",
+      "status": "PASS"
+    },
+    {
+      "name": "empty uk",
+      "status": "PASS"
+    },
+    {
+      "name": "html language uk",
+      "status": "PASS"
+    },
+    {
+      "name": "dashboard locale uk",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid localized uk",
+      "status": "PASS"
+    },
+    {
+      "name": "title ua",
+      "status": "PASS"
+    },
+    {
+      "name": "empty ua",
+      "status": "PASS"
+    },
+    {
+      "name": "html language ua",
+      "status": "PASS"
+    },
+    {
+      "name": "dashboard locale ua",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid localized ua",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report en",
+      "status": "PASS"
+    },
+    {
+      "name": "action link locale en",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report ru",
+      "status": "PASS"
+    },
+    {
+      "name": "action link locale ru",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report uk",
+      "status": "PASS"
+    },
+    {
+      "name": "action link locale uk",
+      "status": "PASS"
+    },
+    {
+      "name": "saved report ua",
+      "status": "PASS"
+    },
+    {
+      "name": "action link locale ua",
+      "status": "PASS"
+    },
+    {
+      "name": "denied localized en",
+      "status": "PASS"
+    },
+    {
+      "name": "denied localized ru",
+      "status": "PASS"
+    },
+    {
+      "name": "denied localized uk",
+      "status": "PASS"
+    },
+    {
+      "name": "denied localized ua",
+      "status": "PASS"
+    },
+    {
+      "name": "unsupported method",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual report-list HTTP EN/RU/UK/UA,empty/saved/invalid/revoked states and locale links;synthetic own fixtures"
+}

@@ -18,6 +18,7 @@ final class CrossPageFactorIntegration {
    $intentCounts=['SAME_DECLARED_INTENT'=>0,'DIFFERENT_DECLARED_INTENTS'=>0,'INSUFFICIENT_INTENT_DATA'=>0];
    foreach($overlaps as $overlap){$status=$overlap['declared_intent_status']??'INSUFFICIENT_INTENT_DATA';if(!isset($intentCounts[$status]))throw new \InvalidArgumentException('INVALID_DECLARED_INTENT');$intentCounts[$status]++;}
    if($overlaps!==[])$factors['B26']['evidence']['declared_intent_breakdown']=$intentCounts;
+   $factors['B26']['evidence']['normalization_version']=$cannibalization['normalization_version']??'LEGACY_UNSPECIFIED';
    $factors['B26']['evidence']['intent_source']='USER_DECLARED_NOT_VERIFIED';
 
   }
@@ -27,6 +28,7 @@ final class CrossPageFactorIntegration {
    self::set($factors,'B27',$count,'USER_SUPPLIED_DATA','Check the relevance and search demand of competitor keywords before creating content.');
    $clusters=$contentGap['result']['lexical_clusters']??[];
    if(!is_array($clusters))throw new \InvalidArgumentException('INVALID_GAP_CLUSTERS');
+   $factors['B27']['evidence']['normalization_version']=$contentGap['normalization_version']??'LEGACY_UNSPECIFIED';
    $factors['B27']['evidence']['lexical_cluster_count']=count($clusters);
    $factors['B27']['evidence']['cluster_method']='FIRST_TWO_TOKENS_NOT_SEMANTIC';
 

@@ -129,3 +129,8 @@ Raw browser import локально 2/2: [контракт](RAW_SOURCE_IMPORT_RU
 ## Продолжение P0: доступ к SEO и неопределённые операции
 
 Исправлен воспроизведённый пропуск project/revocation guard в SEO status и library read.9 MySQL+9 HTTP,47 queue-limit regression PASS. REVIEW_REQUIRED теперь даёт немедленный health/alert сигнал для незавершённых offline jobs,без финансовых изменений;8 новых checks PASS. Контентный PDF P05 получил локализованные подписи;ассистент просмотрел6 страниц выбранного EN/RU/UA примера,32labels+64compact+47dense PASS. Это не полная визуальная/PDF-UA приёмка. Полные0/35,0/349;production/API/списания выключены.
+
+
+## Последовательный проход: навигация и локальные алгоритмы
+
+SEO report list/permalink:61HTTPchecks/74translationchecks/45Chromiuma11yPASS;UA alias,401/403/422/503,язык ссылок,GET-only,SQLmembership и контраст/focus исправлены. Metadata:4worker/48reports/48replay/HTML>400000bytes,288checks,1.551sec,PHPpeak12MiB/worker;неendurance/SLA. Сравнение HTML/PDF:72 новых+54/193/1064 regressionPASS,stored codes неизменны. Offline snapshot gaps/cannibalization/duplicate:Unicode lowercase,URLcase,short evidence и версии исправлены;24+20+16gateway+13factorchainPASS. Полные0/35,0/349 не повышены. Подробнее — в общем автономном отчёте и CODEX_PROGRESS.md.

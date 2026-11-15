@@ -1,0 +1,26 @@
+[
+  {
+    "test": "tests/comparison_display_labels_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":72,\"scope\":\"HTML comparison section and actual PDF localized states\\/change\\/limitations,immutable stored codes EN\\/RU\\/UK\\/UA\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/comparison_top_level_reasons.php",
+    "exit": 0,
+    "output": "PASS 54 top-level comparison branch/HTML/PDF/immutability checks\n",
+    "error": ""
+  },
+  {
+    "test": "tests/comparison_source_context_20261110.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"assertions\":193,\"scope\":\"Invalid\\/missing source context on either side;no manufactured changes;HTML\\/PDF locale andimmutable evidence\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/integration/decline_comparison_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":1064,\"pdf_text_checks\":80,\"fixtures_cleaned\":8,\"scope\":\"Actual disposable MySQL reanalysis and scalar comparisons both origins\\/four locale aliases; legacy snapshots are in-memory; actual HTML\\/PDF text, not browser\\/visual\\/PDF-UA\"}\n",
+    "error": ""
+  }
+]
