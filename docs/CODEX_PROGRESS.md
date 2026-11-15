@@ -4,6 +4,10 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
+## P05: исправлены бюджеты плотного контентного отчёта
+
+365integerpoints/358alerts/2047byteURL обнаружили REPORT/PDF_TOO_LARGE новой ветки. Scoped budgets6MiB/50000lines,compact chronology;legacy/provider/other budgets сохранены. PASS47MySQL/PDF/replay/ACL/366rollback,regression13+15+40. Peak92160000PHPbytes;неcontainerRSS/SLA. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),verification/decline-content-maximum-2026-11-15/receipt.json. Ручнаядоступность/Safari/PDF и полная эксплуатация открыты;0/35,0/349.
+
 ## P05: исправлена сопоставимость контентных отчётов
 
 Финальная сверка обнаружила пропуск content_context в identity сравнения. Исправлено: page/metric/timezone mismatch→INCOMPARABLE;missing/invalid new-method context fail closed;key order irrelevant. Методика comparison обновлена. PASS52 новых+28/54/193/86 regression+1064MySQL(80PDFtext). Planning blockers актуализированы, NO_GO. [Остаток](FIRST_PILOT_ACCEPTANCE_RU.md):ручные Safari/screen-reader/PDF и полная эксплуатационная/критериальная сверка. Полные0/35,0/349.

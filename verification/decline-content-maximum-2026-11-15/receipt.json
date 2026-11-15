@@ -1,0 +1,13 @@
+{
+  "status": "PASS_BOUNDED_MAXIMUM_PROFILE",
+  "full_acceptance": false,
+  "sha256": {
+    "src/ServiceWorkbench/ReportBudget.php": "8df3b2de0b06034bbb344c67a62ab60dae1f4b2d32f4663f1b9eef8e9f4a548e",
+    "src/ServiceWorkbench/PdfBudget.php": "19d811eeaa28edbbc11cab09554edb5acdde0a77e199b876474ff430570a2310",
+    "src/ServiceWorkbench/DeclinePdfSections.php": "9d7795e6c287ff37dbbdf304db280019a28fc31bf5dd7884b43b241c256a0be8",
+    "tests/integration/decline_content_maximum_20261115.php": "96755c25672c778bcfc8ffc7853f46e6cdeb18c3e85fe7632a37805e512286a1",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "d674640dd46dbe882111c50fb4632cbe771798d03cb877728069608fbb02f5dd",
+    "docs/CODEX_PROGRESS.md": "9f606d75765fb3d70a45d3107c0892d7cd9178951d0f6e66cc6653a0f94d91ef",
+    "verification/decline-content-maximum-2026-11-15/checks.json": "a39994436db50b889fcfdc2e79a0883443bffa632818ef56184c468c0a04cc48"
+  }
+}
