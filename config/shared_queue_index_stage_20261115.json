@@ -1,0 +1,35 @@
+{
+  "version": "shared-queue-index-20261115-v1",
+  "scope": "Bounded counter/index proof plus migration057 on disposable local DB;not production scheduler throughput",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "archive_counter_baseline",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "index_migration_and_integrity",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "post_ddl_queue_finance_regression",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "verified_backup_health_and_runbook",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "archive_rows": 150000,
+  "authoritative_profile": "verification/shared-queue-index-2026-11-15/archive-r3.json",
+  "migration": "sql/057_shared_queue_budget_indexes.sql",
+  "local_migration_applied": true,
+  "production_applied": false,
+  "remaining": [
+    "candidate selection with many blocked projects",
+    "schema mutex contention and scheduling throughput",
+    "host/cluster resource budgets and endurance"
+  ],
+  "evidence": "verification/shared-queue-index-2026-11-15/receipt.json"
+}

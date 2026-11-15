@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":22,"scope":"Four independent PHP confirm workers across two users\/wallets; two execute workers with held fake-provider barrier; same project queue2\/active1; no external calls"}
