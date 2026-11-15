@@ -4,19 +4,21 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: server file preflight — 15 ноября
+## Последний этап P0: client row preflight — 15 ноября
 
-Отдельный [файловый этап](../config/server_file_preflight_stage_20261115.json) **2/2 (+2)**: реальные source byte limits и streaming row guard до создания dataset в CLI. [Receipt](../verification/server-file-preflight-2026-11-15/receipt.json), [область и остаток](SERVER_FILE_PREFLIGHT_RU.md).
+Владелец подтвердил автономную доступную очередь без повторного «продолжай»; обычные технические решения самостоятельно, реальные production/платежи/публикации не включать автоматически. Активный запуск не является бесконечным background service.
 
-ПриpilotYES LargeImportFile CSV/NDJSON/JSONL/canonical JSON и NativeLargeImportFile GSC/GA4 независимо измеряют16MiB исходника до parsing и по фактически прочитанным блокам; растущий файл/recognition/second pass охвачены.10001-я строка отвергается доyield. CLI выполняет preflight доDb::connect/create. NO/безфлага технические пределы сохранены; новая ошибка локализованаEN/RU/UA. Глобальные flags не включались.
+[Локальный этап](../config/client_row_preflight_stage_20261115.json) **2/2 (+2)**: batch иlarge client row gate. [Receipt](../verification/client-row-preflight-2026-11-15/receipt.json), [детали/остаток](CLIENT_ROW_PREFLIGHT_RU.md). Сервер передаёт10000pilot/50000batch/1000000large; CSV logical records/native actual rows проверяются доcreate/append. Large использует существующий inspect/hash pass. Больше лимита — понятные EN/RU/UA сообщения,large file focus/controls restored.
 
-PASS:39parser checks,16actualCLI/MySQL checks (отказ без dataset/report/rows при этих лимитах, valid10000 завершён, содержимое/cleanup проверены),4прежних профиля14/45/30/27assertions. Без browser/PDF/million/fullregression/API. AGENTS дополнен14 утверждёнными правилами хранения/диска, прежний текст сохранён.
+Найден и исправлен native change-handler: теперь File.size проверяется доnativeInfo иnative row count доreadonly POST inspect. Новое чтение не оставляет прежнюю error как текущий status. Resume снова проверяет выбранный файл доappend; pause закрывает iterator без создания импорта.
 
-Browser API получает normalized chunks и не доказывает размер оригинала; source_sha256/declared bytes не заменяют raw receipt. Следующая P0:byte-preserving upload/chunks + независимый счётчик/quota/cleanup, client row preflight. Не считать файловую защиту полной гарантией browser API или rollback любогоsemantic/source-change failure.
+PASS:31Node checks,65реальных Chromium/HTTP checks(двеформы/ENRUUKUA/CSV+native10001noPOST/10000reachescreate/focus/controls),3прежних Nodeпрофиля включая26large+36source. PHPsyntax3/JSsyntax5. Browser POSTcreate mocked503:DB completion не заявляется. Own fixtures/session/HTTP process cleanup PASS. Старые r1/r2 bypass иr3fieldset-wait failures сохранены;последний browser-r4 PASS. Host Chromium уже установлен, образ не собирался.
 
-Storagebaseline3/3: одна working copy/Git и одна encrypted verified DB copy,keep1;8пустых таблиц compact662→18MiB,78tables175rows сохранены,CHECK78/78+financial42 PASS. [Receipt](../verification/consolidate-current-2026-11-15/receipt.json). Свободно≈3.4GiB,отставные dev/v512/binlog archives retired по поручению владельца. Исторические указания о сохранности удалённых архивов неактуальны;sealed proofs сохранены.
+Server file preflight2/2 сохранён:actualraw16MiB/10000rows в canonical/native CLI доDB-create,39parser+16MySQL+4legacy PASS;[receipt](../verification/server-file-preflight-2026-11-15/receipt.json). Следующий P0:byte-preserving browser raw upload/chunks + счётчик/hash/ACL/quota/cleanup; normalized chunks не доказывают размероригинала.
 
-Прежние MySQL/TCP/60ssoak и SIGKILL/OOM proofs не повторялись без основания. Production dispatch/billing выключены. Long load/host/partition/COMMIT-ack-loss,offsite/PITR/production target/access/HTTPS/secrets/roles открыты. Полные0/35,0/349 не изменены.
+Storagebaseline3/3:one working copy/Git+oneencrypted verified DB backup keep1,emptytable662→18MiB,78tables175rows preserved,CHECK78/78+42financial PASS. [Receipt](../verification/consolidate-current-2026-11-15/receipt.json). Свободно≈3.4GiB;olddev/v512/binlog archives retired,sealed proofs сохранены.
+
+API/списания/production выключены;longload/host/COMMITackloss/offsite/PITR/targetaccess/HTTPS/secrets/roles открыты. Полные0/35,0/349 без изменений. Новые14 storage rules уже вAGENTS/Git.
 
 ## Уточнение правил экономии
 

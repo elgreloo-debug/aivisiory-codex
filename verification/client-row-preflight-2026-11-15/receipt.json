@@ -1,0 +1,53 @@
+{
+  "status": "PASS_SCOPED_CLIENT_ROW_PREFLIGHT",
+  "date": "2026-11-15",
+  "base_commit": "dbe68e1",
+  "stage": {
+    "completed": 2,
+    "total": 2,
+    "delta": 2,
+    "scope": "Client preflight in batch and large forms; server original-source transport excluded"
+  },
+  "checks": {
+    "node_new": 31,
+    "real_chromium_http": 65,
+    "legacy_node_profiles": 3,
+    "php_syntax_files": 3,
+    "js_syntax_files": 5
+  },
+  "successful_browser_report": "browser-r4/browser.json",
+  "historical_failed_attempts_preserved": true,
+  "no_post_for_tested_overrow_inputs": true,
+  "native_change_handler_source_and_row_gate_fixed": true,
+  "create_post_mocked_503": true,
+  "semantic_server_import_completion_claimed": false,
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "production_enabled": false,
+  "free_bytes": 3636514816,
+  "remaining": [
+    "Independent server receipt of browser original bytes",
+    "Full service/factor semantic and manual acceptance"
+  ],
+  "sha256": {
+    "config/client_row_preflight_stage_20261115.json": "d898df486622b52f7d9ec27467420ef7c86461901134e5d53c73a871eaa04a70",
+    "docs/CLIENT_ROW_PREFLIGHT_RU.md": "0c253fa95a43be21f4e5f59f7262b3e2a7b44015c26fccc8246d51414d84099c",
+    "docs/CODEX_PROGRESS.md": "e2a364e7291f7805216609a80cfb22af4a678ba0d9881db418ff99a7f169a630",
+    "docs/CURRENT_STATUS_RU.md": "92290f925d9e95812e1364110b97e2d88d75caf5b5a02d21eab8bc75649f81c1",
+    "public/assets/js/batch-import-reader.js": "f84f48343cda47cd1436cc5e4fc92d0af33c1443c8037ec6f202d456dd61294e",
+    "public/assets/js/batch-imports.js": "d005bc5f61c76f03e28a383c02fef62e58bd39549acfc8d616849304c594b7c9",
+    "public/assets/js/large-upload-reader.js": "16a1f89318a163307cc1ec1489c8d2da98791d73c4d9c4daeb6b60141616f101",
+    "public/assets/js/large-upload.js": "9ff5ec8fcc19d0d270cc66ce8ba2b4a343973e8547eaece7bb47f84fdfb9f114",
+    "public/assets/js/source-file-preflight.js": "1c41779f441869b759ee97addbe17e8d3a8ed46203345ff3892c8f6cb0171b81",
+    "public/batch_imports.php": "b5fded05f16d5f28611a59f5964949217cf5407bff5d120ac6840059e137d928",
+    "public/large_datasets.php": "e9494dac517ddcb44103a788e59a0b97a1f6cc493139611c03a3dbcfa17bace2",
+    "src/ServiceWorkbench/LargeDatasetText.php": "f1030578548bd9bdac9f814a72c928ef7cd95ba19b55bc7692f476e5721256e9",
+    "tests/browser_client_row_preflight_20261115.py": "bacfa47670ae9eea7cfed9a0ca8dfdb9150be75b9e3a1f5a9d236077ca252ece",
+    "tests/client_row_preflight_20261115.cjs": "dd12258d8520ebc5f62c8031f8897e3198df8423e897bbfabbb8ec23448d0f99",
+    "verification/client-row-preflight-2026-11-15/browser-r2/browser.json": "59298005ec58699e06b5804d22b6568c4b25222346d815186084c729091ff482",
+    "verification/client-row-preflight-2026-11-15/browser-r3/browser.json": "bf1c18170273eb3b28555a91068869880d5a5fe8351980b0b58db778054b272b",
+    "verification/client-row-preflight-2026-11-15/browser-r4/browser.json": "6ae244939fe5f9ee384ce9accab8d72069a31a50cec5fa76171d5f525cf2c69d",
+    "verification/client-row-preflight-2026-11-15/browser/browser.json": "1012348ec170305b8e61c147624aa2baae7fb61a6b4df2e609779213a6177951",
+    "verification/client-row-preflight-2026-11-15/parser-checks.json": "9ed18a09296b58d57a331ef3cdb224fff55917dee64c84f29151a1a3415d310e"
+  }
+}

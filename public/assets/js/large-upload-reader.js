@@ -69,13 +69,14 @@
   }
   if(rows.length)yield {payload:part(),rows:rows.length};if(count===0)fail('empty');
  }
- async function inspect(file,stop=()=>false,progress=()=>{}){
+ async function inspect(file,stop=()=>false,progress=()=>{},rowLimit=1000000){
+  if(!Number.isSafeInteger(rowLimit)||rowLimit<1)fail('ROW_LIMIT_CONFIGURATION');
   if(format(file)==='json'&&await nativeObject(file,stop)){
    if(file.size>67108864)fail('native_size');const hash=new SHA256();let info,bytes=0;
-   try{for await(const item of globalThis.BatchImportReader.datasetStream(file,{bounded:true,stop,onBytes:b=>{hash.update(b);bytes+=b.length;progress(bytes/file.size);}}))if(item.header)info=item;}catch(e){nativeError(e);}
+   try{for await(const item of globalThis.BatchImportReader.datasetStream(file,{bounded:true,stop,rowLimit,onBytes:b=>{hash.update(b);bytes+=b.length;progress(bytes/file.size);}}))if(item.header)info=item;}catch(e){nativeError(e);}
    if(!info?.native)fail('format');const result={hash:hash.hex(),rows:info.count,chunks:0,format:'native',service:info.header.provider==='google_gsc'?'gsc':'ga4',native:{header:info.header,rows:info.count},raw_header:info.raw_header};
    for await(const chunk of nativeChunks(file,result,stop))result.chunks++;return result;
   }
-  const hash=new SHA256();let rows=0,parts=0,bytes=0;for await(const chunk of chunks(file,stop,b=>{hash.update(b);bytes+=b.length;progress(bytes/file.size);})){rows+=chunk.rows;parts++;if(parts>4096)fail('limit');}return {hash:hash.hex(),rows,chunks:parts,format:format(file)};}
+  const hash=new SHA256();let rows=0,parts=0,bytes=0;for await(const chunk of chunks(file,stop,b=>{hash.update(b);bytes+=b.length;progress(bytes/file.size);})){rows+=chunk.rows;if(rows>rowLimit)fail('ROW_LIMIT');parts++;if(parts>4096)fail('limit');}return {hash:hash.hex(),rows,chunks:parts,format:format(file)};}
  globalThis.LargeUploadReader={SHA256,chunks,inspect,format};
 })();
