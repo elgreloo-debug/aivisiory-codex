@@ -1,0 +1,13 @@
+{
+  "status": "PASS_ISOLATED_FORM_RENDERER",
+  "full_http_acceptance": false,
+  "sha256": {
+    "src/ServiceWorkbench/FormSchemas.php": "88aa33ca229fbe9f523f967cff217d75f4312cae05d38839da71a4e68437533d",
+    "public/assets/js/service-workbench.js": "8094c12f71c03070fc73b0077507bb88958ece21725213ed6d0946fcc2685b19",
+    "tests/browser_decline_content_form_20261115.py": "352671a6a01dd6b83a73091c10c7b54128026f1a65e58b0960850f0e7293e793",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "5926bf535e80f59e807e75c93c9c09f02a9a18d0d9509861eb0c506da0c52376",
+    "docs/CODEX_PROGRESS.md": "2c162a3c93c20abbca58c0bfe57fd201942faf07dce3cc7b6b02d19efd4ca92b",
+    "verification/decline-content-form-2026-11-15/schema.json": "4b3b2d2738bf52399dce8ba2a01061f5a7d548dff325b6d9b6b94c0bd3c500cb",
+    "verification/decline-content-form-2026-11-15/browser.json": "fbe6a85ca036fee5635464139efcedfc9206695f23f4fc2817e4dd6eef948b36"
+  }
+}
