@@ -4,6 +4,10 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
+## P05: независимые смысловые fixtures
+
+40 фиксированных примеров/4метрики/4локали:1376 PHP PASS;40 независимых Python Fraction сверок ожиданий PASS. Порог,округление,zero-base,recovery,successive declines,sampled;даты/evidence/рекомендации/repeat. Код расчёта менять не потребовалось. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),verification/decline-content-semantics-2026-11-15/receipt.json. Следующее: итоговая сверка критериев и ручные Safari/screen-reader/PDF;подлинность источника и полная эксплуатация не заявлены. Полные0/35,0/349;API/списания выключены.
+
 ## Форма P05: отдельные поля контекста
 
 Обязательные URL/метрика/IANA timezone/подтверждение полноты заменили видимое JSON-поле; внутренний carrier сохраняет контракт. Advanced JSON синхронизируется с полями. EN/RU/UK/UA подписи и aria-describedby. PASS77 реальных Chromium/HTTP/MySQL:валидация,JSON sync,POST,сохранение,permalink reopen;own cleanup PASS. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),verification/decline-content-fields-2026-11-15/receipt.json. Старый изолированный renderer36 относится к прежнему JSON UI. Остаток: независимые смысловые примеры,ручные Safari/screen-reader/PDF. Полные0/35,0/349;API/списания выключены.

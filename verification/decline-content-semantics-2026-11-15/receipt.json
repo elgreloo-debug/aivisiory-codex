@@ -1,0 +1,11 @@
+{
+  "status": "PASS_BOUNDED_SEMANTIC_FIXTURES",
+  "full_acceptance": false,
+  "sha256": {
+    "tests/fixtures/decline_content_semantics_20261115.json": "06d3e84383d579fa588c4bc96cd197add0bc47dedf78b87425c30b94dc762dba",
+    "tests/decline_content_semantics_20261115.php": "6806bee66a412922f5ee97d62f2b0b39bb45677b4c0bc9a6263f0885ec12251e",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "c920fbecb6fba655fdfe6935905586fffd4db0c6752453f7254e93685f61aec1",
+    "docs/CODEX_PROGRESS.md": "f63e9e4464384e15656ad5f8c185ea02b8644fbacab0523c337178a453f42b8d",
+    "verification/decline-content-semantics-2026-11-15/checks.json": "a3190b3062b6b5fd3ca8a0509371491caa6bac2e14359269e8f4d9b8665ec69c"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "php_checks": 1376,
+  "literal_cases": 40,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "independent_fraction_fixture_checks": 40,
+  "external_sources": false,
+  "full_acceptance": false
+}
