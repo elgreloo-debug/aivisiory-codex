@@ -1,0 +1,7 @@
+{
+  "copied_source_hashes": 1826,
+  "exit_code": 1,
+  "execution_mode": "existing_container_empty_environment",
+  "scope": "Separate code copy and retained output;existing-container mode is for trusted local tests only and is NOT a filesystem sandbox;default dedicated runner mounts only the copy",
+  "filesystem_security_boundary": false
+}

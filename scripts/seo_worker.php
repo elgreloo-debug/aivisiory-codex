@@ -4,6 +4,12 @@ if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 require_once __DIR__.'/../src/Services/OfflineWorkerLimits.php';require_once __DIR__.'/../src/Services/ProcessDeadline.php';
 $child=$argc===3&&$argv[1]==='--bounded-child'&&preg_match('/^[a-f0-9]{64}$/D',$argv[2]);
 if($argc!==1&&!$child){fwrite(STDERR,"INVALID_WORKER_OPTIONS\n");exit(2);}
+require_once __DIR__.'/../src/Seo/SeoRuntimeGate.php';
+// Do not claim a queued job when the PHP runtime cannot execute an HTML check.
+try { \AIVisiory\Seo\SeoRuntimeGate::assertReady(); } catch (\RuntimeException $e) {
+ fwrite(STDERR, "SEO_RUNTIME_UNAVAILABLE: enable DOM, mbstring and cURL before starting the worker\n");
+ exit(78);
+}
 if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&!$child){
  $token=bin2hex(random_bytes(32));$result=\AIVisiory\Services\ProcessDeadline::run(\AIVisiory\Services\OfflineWorkerLimits::command(__FILE__,['--bounded-child',$token]),120);
  echo $result['stdout'];if($result['stderr']!=='')fwrite(STDERR,$result['stderr']);
@@ -14,12 +20,6 @@ if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled()&&!$child){
   try{\AIVisiory\Seo\SeoJobQueue::stoppedWorker(\AIVisiory\Infrastructure\Db::connect(),$token,$result['timed_out']?'EXECUTION_TIMEOUT':'WORKER_EXITED_WITHOUT_RESULT');}catch(Throwable $e){fwrite(STDERR,"SEO_WORKER_RECOVERY_REQUIRED\n");}exit(1);
  }
  exit(0);
-}
-require_once __DIR__.'/../src/Seo/SeoRuntimeGate.php';
-// Do not claim a queued job when the PHP runtime cannot execute an HTML check.
-try { \AIVisiory\Seo\SeoRuntimeGate::assertReady(); } catch (\RuntimeException $e) {
- fwrite(STDERR, "SEO_RUNTIME_UNAVAILABLE: enable DOM, mbstring and cURL before starting the worker\n");
- exit(78);
 }
 require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Seo/SeoJobQueue.php';require_once __DIR__.'/../src/Seo/PageCheckHistory.php';require_once __DIR__.'/../src/Seo/SafePageFetcher.php';require_once __DIR__.'/../src/Seo/PageReportPipeline.php';require_once __DIR__.'/../src/Seo/PageScore.php';
 use AIVisiory\Infrastructure\Db;use AIVisiory\Seo\SeoJobQueue;use AIVisiory\Seo\PageCheckHistory;use AIVisiory\Seo\SafePageFetcher;use AIVisiory\Seo\PageAnalyzer;use AIVisiory\Seo\PageScore;

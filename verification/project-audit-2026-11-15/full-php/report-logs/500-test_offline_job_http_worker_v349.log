@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: QUEUE_TRANSACTION_MISSING in /var/www/html/.local/isolated-regression-9bauoi0z/tests/test_offline_job_http_worker_v349.php:8
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/.local/isolated-regression-9bauoi0z/tests/test_offline_job_http_worker_v349.php on line 8

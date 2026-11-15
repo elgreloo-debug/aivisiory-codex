@@ -1,0 +1,110 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 0,
+    "FAIL": 12,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/clean_app_routes_v119.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/0-clean_app_routes_v119.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/clean_app_routes_v119.php\n",
+      "seconds": 0.07
+    },
+    {
+      "file": "tests/decline_compact_pdf_20261113.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/1-decline_compact_pdf_20261113.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/decline_compact_pdf_20261113.php\n",
+      "seconds": 0.077
+    },
+    {
+      "file": "tests/export_service_pdfs_20261104.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/2-export_service_pdfs_20261104.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/export_service_pdfs_20261104.php\n",
+      "seconds": 0.056
+    },
+    {
+      "file": "tests/p0_export_chain_20261106.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/3-p0_export_chain_20261106.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/p0_export_chain_20261106.php\n",
+      "seconds": 0.06
+    },
+    {
+      "file": "tests/public_documentroot_routes_v120.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/4-public_documentroot_routes_v120.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/public_documentroot_routes_v120.php\n",
+      "seconds": 0.073
+    },
+    {
+      "file": "tests/seo_worker_preflight_v161.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/5-seo_worker_preflight_v161.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/seo_worker_preflight_v161.php\n",
+      "seconds": 0.062
+    },
+    {
+      "file": "tests/service_semantics_v278.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/6-service_semantics_v278.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/service_semantics_v278.php\n",
+      "seconds": 0.058
+    },
+    {
+      "file": "tests/service_semantics_v516.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/7-service_semantics_v516.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/service_semantics_v516.php\n",
+      "seconds": 0.055
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/8-service_workbench_v276.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/service_workbench_v276.php\n",
+      "seconds": 0.068
+    },
+    {
+      "file": "tests/test_offline_job_http_worker_v349.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/9-test_offline_job_http_worker_v349.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/test_offline_job_http_worker_v349.php\n",
+      "seconds": 0.058
+    },
+    {
+      "file": "tests/test_offline_job_start_v358.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/10-test_offline_job_start_v358.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/test_offline_job_start_v358.php\n",
+      "seconds": 0.062
+    },
+    {
+      "file": "tests/apache_route_parity_20261115.php",
+      "status": "FAIL",
+      "log": "verification/project-audit-2026-11-15/fixed/report-logs/11-apache_route_parity_20261115.log",
+      "exit_code": 1,
+      "output": "Could not open input file: /workspace/aivisiory-codex/tests/apache_route_parity_20261115.php\n",
+      "seconds": 0.067
+    }
+  ],
+  "assertions_enabled": true
+}

@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: comparison reaches UI/PDF in /var/www/html/.local/isolated-regression-9bauoi0z/tests/p0_export_chain_20261106.php:6
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-9bauoi0z/tests/p0_export_chain_20261106.php(9): pe()
+#1 {main}
+  thrown in /var/www/html/.local/isolated-regression-9bauoi0z/tests/p0_export_chain_20261106.php on line 6

@@ -1,0 +1,16 @@
+{
+  "php": {
+    "files": 1195,
+    "failures": []
+  },
+  "javascript": {
+    "files": 29,
+    "failures": []
+  },
+  "seo_preflight": {
+    "status": "PASS",
+    "checks": 4,
+    "scope": "missing curl capability; parent/child and pilot on/off; no DB or network"
+  },
+  "sealed_compact_export_refused": true
+}

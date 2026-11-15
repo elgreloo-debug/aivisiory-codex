@@ -1,0 +1,43 @@
+{
+    "pass": 80,
+    "executed_service_fixtures": [
+        "rank_tracking",
+        "competitor_analysis",
+        "pagespeed",
+        "backlinks"
+    ],
+    "contract_only_services": [
+        "page_seo",
+        "technical_seo",
+        "metadata",
+        "content",
+        "keyword_recommendations",
+        "gsc_queries",
+        "content_gaps",
+        "search_intent",
+        "ai_page_analysis",
+        "geo_readiness",
+        "ai_mentions",
+        "mobile",
+        "schema",
+        "images",
+        "internal_links",
+        "broken_links",
+        "indexability",
+        "robots_sitemap",
+        "gsc",
+        "ga4",
+        "ctr_opportunities",
+        "ranking_opportunities",
+        "conversion_opportunities",
+        "decline_detection",
+        "growth_opportunities",
+        "action_plan",
+        "fix_verification",
+        "post_fix_impact",
+        "history",
+        "monitoring",
+        "reports"
+    ],
+    "functional_e2e_verified": 0
+}

@@ -1,0 +1,52 @@
+PASS reservation new operation
+PASS reservation transaction committed
+PASS wallet and idempotency reads locked
+PASS single reserve ledger event
+PASS same-key replay recognized
+PASS replay makes no financial writes
+PASS changed quote rejected on same key
+PASS conflicting replay rolls back
+PASS injected write failure propagates
+PASS write failure rolls back transaction
+PASS missing wallet fails closed
+PASS missing wallet rollback
+PASS running operation cannot cancel
+PASS running cancellation rolls back
+PASS same settlement replay
+PASS different settlement replay rejected
+PASS reconcile requires review state
+PASS reconciliation overcharge rejected
+PASS overcharge rollback
+PASS invalid scope denied without SQL
+PASS 429 normalized with provider retry policy groq
+PASS write retry blocked groq
+PASS 429 normalized with provider retry policy anthropic
+PASS write retry blocked anthropic
+PASS 429 normalized with provider retry policy dataforseo
+PASS write retry blocked dataforseo
+PASS 429 normalized with provider retry policy google_gsc
+PASS write retry blocked google_gsc
+PASS 429 normalized with provider retry policy google_ga4
+PASS write retry blocked google_ga4
+PASS 429 normalized with provider retry policy pagespeed
+PASS write retry blocked pagespeed
+PASS 429 normalized with provider retry policy paypal
+PASS write retry blocked paypal
+PASS HTTP failure 400
+PASS HTTP failure 401
+PASS HTTP failure 403
+PASS HTTP failure 408
+PASS HTTP failure 429
+PASS HTTP failure 500
+PASS HTTP failure 503
+PASS malformed provider JSON
+PASS invalid provider payload
+PASS missing Anthropic usage
+PASS missing lighthouse data
+PASS partial DataForSEO task failure
+PASS missing DataForSEO task status
+PASS GSC empty valid
+PASS GA4 empty valid
+PASS GA4 invalid rows rejected
+PASS PayPal error inside 200 rejected
+TOTAL 51 PASS

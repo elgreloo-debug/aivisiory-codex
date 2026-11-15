@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/support/ApacheRouteParity.php';
 $root=dirname(__DIR__);
 $registry=json_decode((string)file_get_contents($root.'/config/app_clean_routes_v119.json'),true,512,JSON_THROW_ON_ERROR);
 $rules=(string)file_get_contents($root.'/public/.htaccess');
@@ -10,7 +11,7 @@ foreach($registry['routes'] as $r){
  if(str_contains($pattern,'\\{id\\}'))$pattern=str_replace('\\{id\\}','([1-9][0-9]*)',$pattern);
  if(str_contains($pattern,'\\{dataset\\}'))$pattern=str_replace('\\{dataset\\}','([a-z0-9_-]+)',$pattern);
  $expected='RewriteRule ^'.$pattern.'/?$ '.substr($r['script'],7).' [END,NC]';
- if(!str_contains($rules,$expected))throw new RuntimeException('APACHE_ROUTE_MISSING: '.$r['path']);
+ ApacheRouteParity::assertRoute($rules,$r);
 }
 assert(str_contains($rules,'^admin/login/?$ platform-admin/login.php [END,NC]'));
 assert(str_contains($rules,'^api/ai/offline\-demo/?$ ai_offline_demo.php [END,NC]'));

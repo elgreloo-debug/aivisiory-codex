@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: Worker must check extensions before DB or claim in /var/www/html/.local/isolated-regression-9bauoi0z/tests/seo_worker_preflight_v161.php:8
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/.local/isolated-regression-9bauoi0z/tests/seo_worker_preflight_v161.php on line 8

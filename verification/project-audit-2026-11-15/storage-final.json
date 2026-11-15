@@ -1,0 +1,8 @@
+{
+  "available_bytes": 2784133120,
+  "total_bytes": 8417406976,
+  "git_count_objects": "count: 0\nsize: 0 bytes\nin-pack: 12058\npacks: 2\nsize-pack: 72.22 MiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes\n",
+  "git_connectivity_exit": 0,
+  "isolated_regression_residuals": [],
+  "git_gc_policy": "gc.reflogExpire=never gc.reflogExpireUnreachable=never gc --prune=never"
+}

@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught RuntimeException: APACHE_ROUTE_MISSING: /blog-sitemap.xml in /var/www/html/.local/isolated-regression-9bauoi0z/tests/public_documentroot_routes_v120.php:13
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/.local/isolated-regression-9bauoi0z/tests/public_documentroot_routes_v120.php on line 13

@@ -1,0 +1,110 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 12,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/clean_app_routes_v119.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/0-clean_app_routes_v119.log",
+      "exit_code": 0,
+      "output": "v119 clean app route contract OK: 100 routes\n",
+      "seconds": 0.085
+    },
+    {
+      "file": "tests/decline_compact_pdf_20261113.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/1-decline_compact_pdf_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":40939,\"profiles\":[{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"en\",\"pages\":187,\"generic_control_pages\":267,\"pdf_bytes\":3526958,\"file\":\"compact-supplied-en.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"ru\",\"pages\":211,\"generic_control_pages\":296,\"pdf_bytes\":3735789,\"file\":\"compact-supplied-ru.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"uk\",\"pages\":203,\"generic_control_pages\":283,\"pdf_bytes\":3696538,\"file\":\"compact-supplied-uk.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"ua\",\"pages\":203,\"generic_control_pages\":283,\"pdf_bytes\":3696538,\"file\":\"compact-supplied-ua.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"en\",\"pages\":187,\"generic_control_pages\":267,\"pdf_bytes\":3526974,\"file\":\"compact-imported-en.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"ru\",\"pages\":211,\"generic_control_pages\":288,\"pdf_bytes\":3735706,\"file\":\"compact-imported-ru.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"uk\",\"pages\":203,\"generic_control_pages\":283,\"pdf_bytes\":3696554,\"file\":\"compact-imported-uk.pdf\"},{\"origin\":\"USER_IMPORTED\",\"lang\":\"ua\",\"pages\":203,\"generic_control_pages\":283,\"pdf_bytes\":3696554,\"file\":\"compact-imported-ua.pdf\"}]}\n",
+      "seconds": 5.9
+    },
+    {
+      "file": "tests/export_service_pdfs_20261104.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/2-export_service_pdfs_20261104.log",
+      "exit_code": 0,
+      "output": "PASS rendered 117 representative service PDFs\n",
+      "seconds": 3.012
+    },
+    {
+      "file": "tests/p0_export_chain_20261106.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/3-p0_export_chain_20261106.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":54,\"pdfs\":9,\"scope\":\"P0 fix and both keyword branches, EN\\/RU\\/UK, real Unicode PDF and immutable reanalysis. Not PDF-UA\\/full visual certification.\"}\n",
+      "seconds": 0.34
+    },
+    {
+      "file": "tests/public_documentroot_routes_v120.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/4-public_documentroot_routes_v120.log",
+      "exit_code": 0,
+      "output": "v120 public DocumentRoot route parity OK: 100 routes\n",
+      "seconds": 0.092
+    },
+    {
+      "file": "tests/seo_worker_preflight_v161.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/5-seo_worker_preflight_v161.log",
+      "exit_code": 0,
+      "output": "PASS: worker preflight ordering; integration requires configured MySQL\n",
+      "seconds": 0.123
+    },
+    {
+      "file": "tests/service_semantics_v278.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/6-service_semantics_v278.log",
+      "exit_code": 0,
+      "output": "PASS service semantics v278: 921 assertions;117 new service/language PDF renders plus legacy; no provider calls\n",
+      "seconds": 3.005
+    },
+    {
+      "file": "tests/service_semantics_v516.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/7-service_semantics_v516.log",
+      "exit_code": 0,
+      "output": "PASS 35 bounded service semantic oracles\n",
+      "seconds": 0.107
+    },
+    {
+      "file": "tests/service_workbench_v276.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/8-service_workbench_v276.log",
+      "exit_code": 0,
+      "output": "PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate\n",
+      "seconds": 0.105
+    },
+    {
+      "file": "tests/test_offline_job_http_worker_v349.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/9-test_offline_job_http_worker_v349.log",
+      "exit_code": 0,
+      "output": "PASS: API route contract, worker CLI guard, queue transaction contract, invalid worker arguments\n",
+      "seconds": 0.083
+    },
+    {
+      "file": "tests/test_offline_job_start_v358.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/10-test_offline_job_start_v358.log",
+      "exit_code": 0,
+      "output": "PASS v358 atomic-start contract (static; MySQL integration pending)\n",
+      "seconds": 0.07
+    },
+    {
+      "file": "tests/apache_route_parity_20261115.php",
+      "status": "PASS",
+      "log": "verification/project-audit-2026-11-15/fixed-r2/report-logs/11-apache_route_parity_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":8}\n",
+      "seconds": 0.068
+    }
+  ],
+  "assertions_enabled": true
+}
