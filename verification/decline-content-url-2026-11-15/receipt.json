@@ -1,0 +1,56 @@
+{
+  "status": "PASS_BOUNDED_URL_CONTRACT",
+  "base_commit": "4856a66d0b083bac1da92dcc1c564755489e2b3d",
+  "stage_completed": 3,
+  "stage_total": 3,
+  "stage_items": [
+    "URL contract fixed",
+    "independent counterexamples and seven integration/regression profiles",
+    "pilot gate review brought up to date"
+  ],
+  "checks": {
+    "url": 116,
+    "context": 30,
+    "presentation": 40,
+    "semantics": 1376,
+    "quality": 52,
+    "comparison": 52,
+    "mysql": 28
+  },
+  "assessment": {
+    "implementation": "confirmed for URL syntax and byte boundary",
+    "regression": "seven targeted profiles PASS",
+    "release": "NO_GO;manual acceptance and sustained operations remain"
+  },
+  "provider_calls": 0,
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349"
+  },
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "5f173d2697a01b328347ce30dddc33da437beecadb7da556c0f66ce64a3680d9",
+    "docs/CODEX_PROGRESS.md": "dbb01e5827e8f9e1ccea6f7c7301ac6f4d09242b9b477c79dfbc6ed1ebd6f767",
+    "docs/CURRENT_STATUS_RU.md": "a255b11813f1e485ede1bc7c248a8d35d114d6ebb6af76a63e30af31dbd5db96",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "dfcba3d963e56a4bdc96937754b21da182ce78622f660a1e0c13a868f3eb780c",
+    "src/ServiceWorkbench/DeclineContentContext.php": "eb2bc0f07c42815221f019c75d07c76453db05d8f002fcafcdfb0c2a381b5ac1",
+    "tests/decline_content_url_20261115.php": "593b0b897c6d79dc14b287e367088faad2f554dc7c2854509331a505d6078619",
+    "verification/decline-content-url-2026-11-15/r2/report-logs/0-decline_content_url_20261115.log": "df821b1ddf5f27d48946c0284dc2943ddda4369ed7822d90d7b7ff06b2aea205",
+    "verification/decline-content-url-2026-11-15/r2/report-logs/1-decline_content_context_20261115.log": "188af89c107ecd88b71275c6c1b8edfacc4694a5ca92f2e560e31b81954888e5",
+    "verification/decline-content-url-2026-11-15/r2/report-logs/2-decline_content_chain_20261115.log": "3d292bb0c1d4ffbf1a1b4c99afaa1cb21ac5423e51050d5a2d75fd7c8c27f64a",
+    "verification/decline-content-url-2026-11-15/r2/report-logs/3-decline_content_semantics_20261115.log": "d51e4e7eef0596e08115d4376ad72021609f30577f43ab9c67ccb59db3d514c0",
+    "verification/decline-content-url-2026-11-15/r2/report-logs/4-decline_content_quality_20261115.log": "315196f8a0c6f3fc27ae9911fc25cba53b80d6efaf04f906adddc44dfce47c78",
+    "verification/decline-content-url-2026-11-15/r2/report-logs/5-decline_content_comparison_20261115.log": "b7b3c2c7dd10056cf2eac9cef6154a8ff005189b70ec8bbaec47a7b7a5da6c82",
+    "verification/decline-content-url-2026-11-15/r2/report-logs/6-decline_content_chain_20261115.log": "f2abea94048c91fdd2e9d01f04413391917620b8e82c0e0752cb630a62551f6c",
+    "verification/decline-content-url-2026-11-15/r2/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-content-url-2026-11-15/r2/report.json": "519c1f4b6e71ee3464166005795101964b754547681bf2fea56f8d7ec3fe35b0",
+    "verification/decline-content-url-2026-11-15/report-logs/0-decline_content_url_20261115.log": "067d0c84e4e1ce5313f499a682cb4b1bda7d70e72e6e01487da344059b3d4000",
+    "verification/decline-content-url-2026-11-15/report-logs/1-decline_content_context_20261115.log": "188af89c107ecd88b71275c6c1b8edfacc4694a5ca92f2e560e31b81954888e5",
+    "verification/decline-content-url-2026-11-15/report-logs/2-decline_content_chain_20261115.log": "3d292bb0c1d4ffbf1a1b4c99afaa1cb21ac5423e51050d5a2d75fd7c8c27f64a",
+    "verification/decline-content-url-2026-11-15/report-logs/3-decline_content_semantics_20261115.log": "d51e4e7eef0596e08115d4376ad72021609f30577f43ab9c67ccb59db3d514c0",
+    "verification/decline-content-url-2026-11-15/report-logs/4-decline_content_quality_20261115.log": "315196f8a0c6f3fc27ae9911fc25cba53b80d6efaf04f906adddc44dfce47c78",
+    "verification/decline-content-url-2026-11-15/report-logs/5-decline_content_comparison_20261115.log": "b7b3c2c7dd10056cf2eac9cef6154a8ff005189b70ec8bbaec47a7b7a5da6c82",
+    "verification/decline-content-url-2026-11-15/report-logs/6-decline_content_chain_20261115.log": "f2abea94048c91fdd2e9d01f04413391917620b8e82c0e0752cb630a62551f6c",
+    "verification/decline-content-url-2026-11-15/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-content-url-2026-11-15/report.json": "f4951d4e374bfc0cd2e619baeee8401d51df9ae5a537b09d1918581323b6f0d2"
+  }
+}

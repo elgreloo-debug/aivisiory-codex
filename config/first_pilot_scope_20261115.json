@@ -1,5 +1,5 @@
 {
-  "version": "first-pilot-20261115-v2",
+  "version": "first-pilot-20261115-v3",
   "status": "NO_GO",
   "billing": "FREE_ONLY",
   "publication_authorized": false,
@@ -16,7 +16,7 @@
         "USER_IMPORTED"
       ],
       "source_authenticity": "UNVERIFIED_USER_DECLARATION",
-      "algorithm": "Consecutive Gregorian observations,previous>0,drop at least20 percent,2..365 points",
+      "algorithm": "One user-declared content page/metric/unit/timezone,2..365 consecutive complete daily integer counts,previous>0,drop at least20 percent;strict URL syntax,no source authentication",
       "excluded_claims": [
         "Root cause",
         "Content quality",
@@ -32,5 +32,29 @@
   ],
   "readiness_checklist": "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
   "configuration_is_planning_only_not_a_runtime_allowlist": true,
-  "all_35_services_and_349_factors_retained": true
+  "all_35_services_and_349_factors_retained": true,
+  "current_gate_review": {
+    "date": "2026-11-15",
+    "scope": "Planning review only;bounded evidence is not full acceptance",
+    "local_bounded": [
+      "numeric_oracles",
+      "input_boundaries",
+      "store_acl_replay",
+      "content_identity",
+      "comparison",
+      "html_pdf_machine_checks"
+    ],
+    "partial": [
+      "source_authenticity_and_recommendation_scope",
+      "full_semantic_acceptance"
+    ],
+    "open": [
+      "sustained_operations_and_node_failures"
+    ],
+    "needs_manual": [
+      "Safari_Firefox_screen_reader",
+      "full_visual_reading_order_PDFUA"
+    ],
+    "evidence": "verification/decline-content-url-2026-11-15/receipt.json"
+  }
 }

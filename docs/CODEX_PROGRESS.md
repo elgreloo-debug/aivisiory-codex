@@ -6,7 +6,7 @@
 
 ## Последний последовательный проход
 
-Навигация SEO/local report: UAalias,локализованные401/403/422/503,GET-only,язык ссылок и query-level membership guards.61HTTP checks с отдельным bad-DB сервером PASS,74словари PASS. Контраст ссылок4.349→5.451,focus-visible;45 Chromium landmarks/Tab/focus/contrast/mobile checks PASS.
+SEO/local report: UAalias,401/403/422/503,GET-only,membership guards;61HTTP/74словаря/45Chromium PASS. Контраст/focus исправлены;подробности в автономном отчёте.
 
 Metadata bounded load:4worker/48reports/48replay/HTML>400000bytes,288checks,1.551sec,PHPpeak12MiB/worker,owncleanupPASS. Независимые literals:полный/пустой/конфликтующий head. Неendurance/SLA/RSS. План metadata актуализирован.
 
@@ -27,6 +27,8 @@ Raw staging: symlink/права/неуспешные flock/chmod/quota writes/fl
 Own fixtures/processes очищены; пустая service_runs уплотнена без удаления записей. Ключи, одна копия и sealed proofs сохранены. API/списания не использовались. PDF повторялся только после изменения соответствующего layout; миллионный импорт/общая регрессия не запускались. Один push завершённого автономного прохода.
 
 ## Текущий P05
+
+URL guard исправлен: malformed escapes/raw URI characters отклоняются; exact URL сохраняется,2048/2049byte/type guards.7профилей PASS (116новых,30/40/1376/52/52/28регрессия). Матрица пилота актуализирована вместо устаревшего «контекст отсутствует»;NO_GO. [Receipt](../verification/decline-content-url-2026-11-15/receipt.json).
 
 decline-content-daily-20261115: одна страница/метрика/count/IANA/day/complete/user-declared,2..365 целых ежедневных точек. Отдельные поля формы+advanced JSON sync, evidence→recommendation→HTML/PDF→MySQL/replay. Разные page/metric/timezone несопоставимы; противоречивые quality declarations отклоняются, sampled подавляет советы.40 literal cases×4locales, независимая Fraction-сверка. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md).
 
