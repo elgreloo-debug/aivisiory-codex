@@ -1,0 +1,23 @@
+{
+  "blocked_projects": 500,
+  "eligible_projects": 1,
+  "contenders": 8,
+  "artificial_critical_hold_ms": 20,
+  "same_host_monotonic_timestamps": true,
+  "scope": "Two bounded fixture runs with same distribution;not an end-to-end throughput or fairness guarantee",
+  "counter_sql_byte_identical": true,
+  "measurements": {
+    "seo": {
+      "handler_reads_before": 31720,
+      "handler_reads_after": 26770,
+      "ten_queries_ms_before": 30.131075,
+      "ten_queries_ms_after": 15.1791
+    },
+    "groq": {
+      "handler_reads_before": 30050,
+      "handler_reads_after": 25100,
+      "ten_queries_ms_before": 25.438043,
+      "ten_queries_ms_after": 11.737091
+    }
+  }
+}

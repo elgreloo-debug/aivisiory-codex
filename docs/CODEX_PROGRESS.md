@@ -4,9 +4,9 @@
 
 Владелец поручил автономно выполнять доступные задачи по [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), не останавливаться после каждого пакета. Production, публикации, платежи и реальные API не включать. Полная приёмка 0/35 и 0/349; baseline146 bounded/203unproven не повышен. Старый decline7/8 — отдельный исторический scope.
 
-## Предыдущие связанные проверки
+## Предыдущие проверки
 
-SEO/local report:61HTTP/74translation/45Chromium PASS,ACL/locale/contrast/focus исправлены. Metadata bounded288checks/4workers PASS,неSLA. Comparison labels72+54/193/1064PASS. Offline snapshot Unicode/URL identity/short evidence/versions24+20+16gateway+13factorchainPASS;неSERP/качество/причинность. Подробности иограничения: [автономный отчёт](AUTONOMOUS_WORK_2026_11_15_RU.md). Полные0/35,0/349 не повышены.
+SEO/local report61HTTP/74translation/45Chromium,metadata288,comparison72+54/193/1064,offline snapshots24+20+16gateway+13factorchain PASS. [Автономный отчёт и границы](AUTONOMOUS_WORK_2026_11_15_RU.md). Полные0/35,0/349 не повышены.
 
 ## Ранее подтверждённая инфраструктура
 
@@ -36,8 +36,8 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 ## Сохранённое состояние и ограничения
 
-- Полная приёмка **0/35 сервисов и 0/349 факторов**,146 bounded/203 unproven. Наличие маршрутов или пройденные scoped тесты не повышают полный статус. [Baseline r22](../verification/acceptance-control-2026-11-10-r22/summary.json).
-- Production dispatch/клиентские списания выключены; verified_fixed_prices.json пуст. Бесплатный пилот/retention baseline выбран, но не является доказательством применения всех runtime настроек. [Текущий статус](CURRENT_STATUS_RU.md).
+- Полная приёмка **0/35 сервисов и 0/349 факторов**,146 bounded/203 unproven. Scoped PASS не повышает полную приёмку. [Baseline r22](../verification/acceptance-control-2026-11-10-r22/summary.json).
+- Production dispatch/клиентские списания выключены; verified_fixed_prices.json пуст. Baseline пилота выбран; применение всех runtime-настроек не доказано. [Текущий статус](CURRENT_STATUS_RU.md).
 - Groq реально проверен в Actions worker через GitHub Secret:24 запроса,13718 reported tokens, reference estimate3670microUSD — не invoice. Текущие bounded EN positives9/9 составлены из нескольких запусков; полный смысл, RU/UA/negative/boundary, постоянный deployment worker, invoice и длительная эксплуатация остаются открытыми. [Receipt](../verification/groq-worker-live-2026-11-11/receipt.json), [остаток](GROQ_CLOSURE_RU.md).
 - Новый [аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV;11исправлены,12адресныхпрофилейPASS,9MySQLпрофилейPASS.1195PHP/29JSsyntax,4SEOCLIguardPASS.119receiptmaps/9965hashrefs:verificationcorruption0,source drift отдельно. Удалены40файлов/2.15MiB,Gitgcprune=never,fsckPASS. DB/operationsREADY,queueclear,1backupvalid;free≈2.6GiB. Это не576PASS/неполнаяприёмка.4историческихмассовыхDBпрофиля не повторялись.
 - Последние закрытые дефекты:metadata canonical raw/encoded URL syntax иguards content UTF8/NUL/sentenceText≤2MiB. Проверенные valid алгоритмы сохранены. [Metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md), [content receipt](../verification/content-input-guards-2026-11-12/receipt.json).
@@ -49,7 +49,11 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 ## Индексы счётчика — текущий локальный этап
 
-4/4:057 с3 covering indexes применена кdisposableDB,51migration/INTEGRITY_VERIFIED.150k synthetic TEMP LIKE rows/64checks PASS:10queries handler reads500030→30(queued),500040→40(active). [r3/receipt](../verification/shared-queue-index-2026-11-15/receipt.json).6postDDL PHP profiles PASS. Одна encrypted backup обновлена послеverify,keep1;не новыйrestore. [Границы](WORKER_QUEUE_BUDGETS_RU.md). СледующийP0:нагрузка candidate selection/много blocked projects иschema mutex contention;production/pilot/billingoff.
+4/4:057 с3 covering indexes применена кdisposableDB,51migration/INTEGRITY_VERIFIED.150k synthetic TEMP LIKE rows/64checks PASS:10queries handler reads500030→30(queued),500040→40(active). [r3/receipt](../verification/shared-queue-index-2026-11-15/receipt.json).6postDDL PHP profiles PASS. Одна encrypted backup обновлена послеverify,keep1;не новыйrestore. [Границы](WORKER_QUEUE_BUDGETS_RU.md). Candidate selection иmutex проверены следующим этапом;production/pilot/billingoff.
+
+## Выбор кандидатов иmutex — текущий этап
+
+4/4:500blocked+1eligible проект,63checks;8DB contenders сискусственной20msсекцией безпересечений/ошибок. NOT EXISTS приcap1 уменьшил logical reads≈16% в10выборках. Полный counterSQL byte-identical;7parity/guards и7PHP regression PASS. [Receipt](../verification/queue-selection-contention-2026-11-15/receipt.json). Не production throughput/fairness/SLA. Owncleanup/DB/operationsREADY,pilot/production/billingoff. СледующийP0:допуск одновременных synchronous HTTP-анализов,затемhost/cluster budgets.
 
 ## Следующий шаг и блокеры
 

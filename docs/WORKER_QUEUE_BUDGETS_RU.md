@@ -86,3 +86,17 @@ ProjectQueueLimits использует единый именованный mute
 После локальной DDL прошли6 адресных PHP-профилей: смешанные гонки,project gates,Groq atomic finance/races иmigration CLI/splitter. Одна encrypted backup обновлена:новая копия проверена до удаления предыдущей,keep1;новыйrestore этим не подтверждён. [Receipt](../verification/shared-queue-index-2026-11-15/receipt.json).
 
 Для другого окружения057 выполняется штатным migrate CLI после проверки хешей,backup,размеров таблиц/свободного места ивыбора окна DDL. Индексы можно оставить при откате кода;автоматически удалять их не нужно. Общая производительность candidate selection,много проектов/lock contention,длительность очереди иhost/cluster CPU/RSS/disk остаются отдельной приёмкой.
+
+## Выбор после занятого префикса и конкуренция mutex
+
+Запросы pilot-выбора SEO/Groq вынесены в ProjectQueueLimits::candidateSql, чтобы тестировать SQL приложения. При active cap1 eligibility использует три NOT EXISTS: достаточно отсутствия активного задания в каждом источнике. Списки состояний едины с countSql;полный SQL queued/active счётчика остался побайтно прежним. Groq REVIEW_REQUIRED учитывается;окончательный допуск/claim по-прежнему проверяется под mutex. Default/off не менялся.
+
+Профиль:500 занятых проектов с источниками offline RUNNING,SEO running,Groq RUNNING/REVIEW_REQUIRED иодин свободный вконце. SEO/Groq выбирают свободный хвост,возвращают IDLE когда заняты все,после подтверждённого terminal снова находят тот же хвост. Только собственные disposable fixtures;Groq snapshot stubs используются для SELECT иникогда не передаются исполнителю.63 проверки PASS. [Итоговый профиль](../verification/queue-selection-contention-2026-11-15/optimized-profile.json).
+
+Для10 выборок logical reads:SEO31720→26770,Groq30050→25100. Локальное время30.13→15.18мс и25.44→11.74мс соответственно;cache/нагрузка влияют на время,это не скорость всего приложения. Базовый SQL/patch ихеши сохранены; [сравнение](../verification/queue-selection-contention-2026-11-15/comparison.json). [Parity](../verification/queue-selection-contention-2026-11-15/sql-parity-guards.json) позволяет повторно использовать только прежний архивный профиль самого счётчика;новый фильтр кандидатов проверен отдельно.
+
+Восемь независимых DB-клиентов разных проектов/очередей одновременно получают общий gate. Каждый намеренно держит критическую секцию20мс. Интервалы Linux monotonic не пересеклись,ошибок нет;максимальное ожидание≈155мс именно вэтом искусственном профиле,не production latency/SLA. После завершения gate повторно доступен. Подтверждена сериализация коротких транзакций,не справедливость распределения и не throughput длительных реальных задач.
+
+7 регрессионных PHP-профилей PASS:смешанные бюджеты/гонки,175 проверок Groq atomic finance,отказы/rollback/review/прогресс другого проекта иpreflight.7SQL parity/guard checks PASS. Собственные проекты/задания/URL удалены,DB/operationsREADY,очереди пусты;pilot/production/billing глобальноoff. [Receipt](../verification/queue-selection-contention-2026-11-15/receipt.json). Полные0/35,0/349 иNO_GO не изменены.
+
+Следующий отдельный P0:допуск одновременных синхронных HTTP-анализов. Текущий budget покрывает зарегистрированные очереди,не все synchronous вызовы;host/cluster CPU/RSS/disk,длительнаянагрузка иproduction rollout также остаются открытыми.

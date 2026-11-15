@@ -34,6 +34,8 @@ Content-совет теперь соответствует строгому ка
 
 057 с3 индексами общего счётчика применена только клокальной disposable БД;51 миграция/INTEGRITY_VERIFIED.150k synthetic TEMP rows/64checks,6postDDLпрофилей PASS;handler reads на10queries≈500k→30–40. [Receipt](../verification/shared-queue-index-2026-11-15/receipt.json). Одна encrypted backup обновлена/verified,keep1. Это не production SLA/новыйrestore;candidate-selection иlock-contention нагрузка остаются.
 
+Выбор pilot-кандидатов проверен после500 занятых проектов;8контендентов mutex безпересечений при20msискусственном hold.63checks/7PHP-профилей/7SQL guards PASS;counterSQL неизменён,NOT EXISTS уменьшил logical reads≈16% вэтомпрофиле. [Receipt](../verification/queue-selection-contention-2026-11-15/receipt.json). Не throughput/SLA. СледующийP0 — synchronousHTTP admission.
+
 ## Следующие блокеры
 
 1. Полная сверка первого пилота исвязанныхфакторов,ручнаядоступность/PDF;дальшесогласованнаяочередь35/349.

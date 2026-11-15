@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "checks": 63,
+  "blocked_projects": 500,
+  "eligible_projects": 1,
+  "active_sources": [
+    "offline RUNNING",
+    "SEO running",
+    "Groq RUNNING/REVIEW_REQUIRED"
+  ],
+  "selection": {
+    "seo": {
+      "ten_queries_ms": 15.1791,
+      "handler_reads": 26770,
+      "plan": "-> Limit: 1 row(s)  (cost=467854 rows=1) (actual time=0.947..0.947 rows=1 loops=1)\n    -> Nested loop antijoin  (cost=467854 rows=4.65e+6) (actual time=0.919..0.919 rows=1 loops=1)\n        -> Nested loop antijoin  (cost=2835 rows=27844) (actual time=0.352..0.726 rows=168 loops=1)\n            -> Nested loop antijoin  (cost=33.4 rows=167) (actual time=0.213..0.502 rows=335 loops=1)\n                -> Filter: ((q.`status` = 'queued') and (q.available_at <= <cache>(utc_timestamp())) and (q.attempts < 3))  (cost=0.0754 rows=0.25) (actual time=0.00776..0.158 rows=501 loops=1)\n                    -> Index scan on q using PRIMARY  (cost=0.0754 rows=1) (actual time=0.00467..0.0971 rows=668 loops=1)\n                -> Single-row index lookup on <subquery4> using <auto_distinct_key> (project_id=q.project_id)  (cost=570..570 rows=1) (actual time=569e-6..569e-6 rows=0.331 loops=501)\n                    -> Materialize with deduplication  (cost=570..570 rows=667) (actual time=0.188..0.188 rows=166 loops=1)\n                        -> Filter: (groq_execution_jobs.project_id is not null)  (cost=504 rows=667) (actual time=0.0203..0.145 rows=166 loops=1)\n                            -> Filter: (groq_execution_jobs.state in ('RUNNING','REVIEW_REQUIRED'))  (cost=504 rows=667) (actual time=0.02..0.137 rows=166 loops=1)\n                                -> Table scan on groq_execution_jobs  (cost=504 rows=667) (actual time=0.0089..0.0771 rows=667 loops=1)\n            -> Single-row index lookup on <subquery2> using <auto_distinct_key> (project_id=q.project_id)  (cost=33.8..33.8 rows=1) (actual time=587e-6..587e-6 rows=0.499 loops=335)\n                -> Materialize with deduplication  (cost=33.6..33.6 rows=167) (actual time=0.135..0.135 rows=167 loops=1)\n                    -> Filter: (offline_analysis_jobs.project_id is not null)  (cost=16.9 rows=167) (actual time=0.00444..0.121 rows=167 loops=1)\n                        -> Filter: (offline_analysis_jobs.`status` = 'RUNNING')  (cost=16.9 rows=167) (actual time=0.00427..0.11 rows=167 loops=1)\n                            -> Covering index scan on offline_analysis_jobs using idx_offline_shared_budget  (cost=16.9 rows=167) (actual time=0.00366..0.1 rows=167 loops=1)\n        -> Single-row index lookup on <subquery3> using <auto_distinct_key> (project_id=q.project_id)  (cost=34.3..34.3 rows=1) (actual time=0.00107..0.00107 rows=0.994 loops=168)\n            -> Materialize with deduplication  (cost=34.1..34.1 rows=167) (actual time=0.123..0.123 rows=167 loops=1)\n                -> Filter: (seo_jobs.project_id is not null)  (cost=17.4 rows=167) (actual time=0.0584..0.111 rows=167 loops=1)\n                    -> Index lookup on seo_jobs using idx_seo_jobs_claim (status='running'), with index condition: (seo_jobs.`status` = 'running')  (cost=17.4 rows=167) (actual time=0.0581..0.103 rows=167 loops=1)\n"
+    },
+    "groq": {
+      "ten_queries_ms": 11.737091,
+      "handler_reads": 25100,
+      "plan": "-> Limit: 1 row(s)  (cost=938e+6 rows=1) (actual time=1.03..1.03 rows=1 loops=1)\n    -> Nested loop antijoin  (cost=938e+6 rows=9.32e+9) (actual time=1.03..1.03 rows=1 loops=1)\n        -> Nested loop antijoin  (cost=5.61e+6 rows=55.8e+6) (actual time=0.269..0.87 rows=168 loops=1)\n            -> Nested loop antijoin  (cost=33518 rows=334167) (actual time=0.221..0.738 rows=335 loops=1)\n                -> Index lookup on q using idx_groq_queue (state='QUEUED'), with index condition: (q.state = 'QUEUED')  (cost=50.9 rows=501) (actual time=0.0744..0.424 rows=501 loops=1)\n                -> Single-row index lookup on <subquery4> using <auto_distinct_key> (project_id=q.project_id)  (cost=571..571 rows=1) (actual time=540e-6..540e-6 rows=0.331 loops=501)\n                    -> Materialize with deduplication  (cost=570..570 rows=667) (actual time=0.144..0.144 rows=166 loops=1)\n                        -> Filter: (groq_execution_jobs.project_id is not null)  (cost=504 rows=667) (actual time=0.00842..0.129 rows=166 loops=1)\n                            -> Filter: (groq_execution_jobs.state in ('RUNNING','REVIEW_REQUIRED'))  (cost=504 rows=667) (actual time=0.00825..0.121 rows=166 loops=1)\n                                -> Table scan on groq_execution_jobs  (cost=504 rows=667) (actual time=0.00678..0.0713 rows=667 loops=1)\n            -> Single-row index lookup on <subquery2> using <auto_distinct_key> (project_id=q.project_id)  (cost=33.8..33.8 rows=1) (actual time=313e-6..313e-6 rows=0.499 loops=335)\n                -> Materialize with deduplication  (cost=33.6..33.6 rows=167) (actual time=0.045..0.045 rows=167 loops=1)\n                    -> Filter: (offline_analysis_jobs.project_id is not null)  (cost=16.9 rows=167) (actual time=0.00382..0.0328 rows=167 loops=1)\n                        -> Filter: (offline_analysis_jobs.`status` = 'RUNNING')  (cost=16.9 rows=167) (actual time=0.00367..0.0251 rows=167 loops=1)\n                            -> Covering index scan on offline_analysis_jobs using idx_offline_shared_budget  (cost=16.9 rows=167) (actual time=0.00272..0.0159 rows=167 loops=1)\n        -> Single-row index lookup on <subquery3> using <auto_distinct_key> (project_id=q.project_id)  (cost=34.3..34.3 rows=1) (actual time=903e-6..903e-6 rows=0.994 loops=168)\n            -> Materialize with deduplication  (cost=34.1..34.1 rows=167) (actual time=0.12..0.12 rows=167 loops=1)\n                -> Filter: (seo_jobs.project_id is not null)  (cost=17.4 rows=167) (actual time=0.0567..0.108 rows=167 loops=1)\n                    -> Index lookup on seo_jobs using idx_seo_jobs_claim (status='running'), with index condition: (seo_jobs.`status` = 'running')  (cost=17.4 rows=167) (actual time=0.0566..0.101 rows=167 loops=1)\n"
+    }
+  },
+  "contenders": [
+    {
+      "status": "PASS",
+      "project": 1905,
+      "acquired_ns": 62294919877024,
+      "critical_end_ns": 62294940200324,
+      "wait_ms": 1.152654
+    },
+    {
+      "status": "PASS",
+      "project": 1911,
+      "acquired_ns": 62294943031894,
+      "critical_end_ns": 62294963225919,
+      "wait_ms": 24.071849
+    },
+    {
+      "status": "PASS",
+      "project": 1909,
+      "acquired_ns": 62294963576277,
+      "critical_end_ns": 62294983803441,
+      "wait_ms": 44.691015
+    },
+    {
+      "status": "PASS",
+      "project": 1907,
+      "acquired_ns": 62294986552267,
+      "critical_end_ns": 62295006937319,
+      "wait_ms": 67.73061
+    },
+    {
+      "status": "PASS",
+      "project": 1906,
+      "acquired_ns": 62295007728680,
+      "critical_end_ns": 62295028275856,
+      "wait_ms": 88.682015
+    },
+    {
+      "status": "PASS",
+      "project": 1908,
+      "acquired_ns": 62295029403223,
+      "critical_end_ns": 62295049791530,
+      "wait_ms": 110.27766
+    },
+    {
+      "status": "PASS",
+      "project": 1910,
+      "acquired_ns": 62295052527441,
+      "critical_end_ns": 62295072810440,
+      "wait_ms": 133.289889
+    },
+    {
+      "status": "PASS",
+      "project": 1904,
+      "acquired_ns": 62295073456742,
+      "critical_end_ns": 62295093784739,
+      "wait_ms": 154.716448
+    }
+  ],
+  "scope": "Actual SQL candidate selection only;own query-only Groq snapshot stubs are never dispatched,no wallet/provider calls;Linux same-host monotonic critical intervals,not distributed timing or production throughput",
+  "cleanup": "own fixture rows deleted in finally"
+}

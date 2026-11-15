@@ -1,0 +1,1 @@
+{"status":"PASS","checks":4,"scope":"missing curl capability; parent\/child and pilot on\/off; no DB or network"}

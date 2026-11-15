@@ -1,0 +1,4 @@
+[
+    "((SELECT COUNT(*) FROM offline_analysis_jobs WHERE project_id=? AND status IN('VALIDATED'))+(SELECT COUNT(*) FROM seo_jobs WHERE project_id=? AND status IN('queued'))+(SELECT COUNT(*) FROM groq_execution_jobs WHERE project_id=? AND state IN('QUEUED')))",
+    "((SELECT COUNT(*) FROM offline_analysis_jobs WHERE project_id=? AND status IN('RUNNING'))+(SELECT COUNT(*) FROM seo_jobs WHERE project_id=? AND status IN('running'))+(SELECT COUNT(*) FROM groq_execution_jobs WHERE project_id=? AND state IN('RUNNING','REVIEW_REQUIRED')))"
+]

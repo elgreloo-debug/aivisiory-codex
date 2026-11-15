@@ -1,0 +1,7 @@
+{
+    "status": "PASS",
+    "checks": 7,
+    "counter_sql_byte_identical": true,
+    "invalid_queues_refused": true,
+    "empty_selection": true
+}

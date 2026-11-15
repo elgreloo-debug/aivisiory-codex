@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../support/LargeDatasetFixture.php';require_once __DIR__.'/../../src/Services/ProjectQueueLimits.php';require_once __DIR__.'/../../src/Services/MySqlOfflineJobRepository.php';
+use AIVisiory\Services\{ProjectQueueLimits as Q,OfflineJobLifecycle as L,MySqlOfflineJobRepository as R};
+if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')exit(77);
+if(($argv[1]??'')==='--gate-child'){
+ $db=AIVisiory\Infrastructure\Db::connect();if($db->query('SELECT DATABASE()')->fetchColumn()!=='aivisiory_integration_test')exit(77);$project=(int)($argv[2]??0);$kind=$argv[3]??'';if($project<1||!in_array($kind,['seo','groq','offline'],true))exit(2);
+ echo "READY\n";flush();fgets(STDIN);$start=hrtime(true);$gate=null;
+ try{$gate=Q::begin($db,$kind,$project);$acquired=hrtime(true);usleep(20000);$db->commit();$end=hrtime(true);echo json_encode(['status'=>'PASS','project'=>$project,'acquired_ns'=>$acquired,'critical_end_ns'=>$end,'wait_ms'=>($acquired-$start)/1e6]);}
+ catch(Throwable $e){if($db->inTransaction())$db->rollBack();fwrite(STDERR,get_class($e));exit(1);}finally{Q::release($db,$gate);}exit;
+}
+$f=new LargeDatasetFixture();$db=$f->db;$old=getenv('AIVISIORY_PILOT_LIMITS');$n=0;$children=[];$profiles=[];$measurements=[];$tag=bin2hex(random_bytes(5));$blocked=500;$free=$f->projects[1];$freeIds=[];
+function qc(bool $ok,string $why):void{global $n;if(!$ok)throw new RuntimeException($why);$n++;}
+function reads(PDO $db):int{$n=0;foreach($db->query("SHOW SESSION STATUS WHERE Variable_name IN('Handler_read_next','Handler_read_key','Handler_read_rnd_next')")->fetchAll(PDO::FETCH_ASSOC) as $r)$n+=(int)$r['Value'];return $n;}
+$groq=function(int $project,string $state,int $id)use($db,$f){$id=sprintf('%032x',$id);$s=$db->prepare("INSERT INTO groq_execution_jobs(id,tenant_id,project_id,user_id,request_key,service_id,language,snapshot_json,snapshot_sha256,state,expires_at) VALUES(?,?,?,?,?,'content','en','{}',?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 1 HOUR))");$s->execute([$id,$f->tenant,$project,$f->user,$id,str_repeat('0',64),$state]);return $id;};
+$seo=function(int $project,string $state)use($db,$f,$tag){$url='https://selection.example/'.$tag.'/'.$project.'/'.$state;$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$f->tenant,$project,$url,hash('sha256',$url,true)]);$url=(int)$db->lastInsertId();$db->prepare('INSERT INTO seo_jobs(tenant_id,project_id,url_id,user_id,status) VALUES(?,?,?,?,?)')->execute([$f->tenant,$project,$url,$f->user,$state]);return (int)$db->lastInsertId();};
+$offline=function(int $project,string $id)use($db,$f){$r=L::advance(L::advance(L::create($id,'metadata'),'VALIDATED'),'RUNNING');$db->prepare('INSERT INTO offline_analysis_jobs(user_id,project_id,job_id,service_id,status,revision,snapshot_json) VALUES(?,?,?,?,?,?,?)')->execute([$f->user,$project,$id,'metadata','RUNNING',2,L::encodeSnapshot($r)]);};
+try{
+ putenv('AIVISIORY_PILOT_LIMITS=YES');foreach(['offline_analysis_jobs','seo_jobs','groq_execution_jobs'] as $table)qc((int)$db->query('SELECT COUNT(*) FROM '.$table)->fetchColumn()===0,'disposable queues initially empty');
+ $keys=$db->query("SELECT DISTINCT index_name FROM information_schema.statistics WHERE table_schema=DATABASE() AND index_name IN('idx_offline_shared_budget','idx_seo_shared_budget','idx_groq_shared_budget')")->fetchAll(PDO::FETCH_COLUMN);qc(count($keys)===3,'057 required');
+ $db->beginTransaction();for($i=0;$i<$blocked;$i++){
+  if($i===0)$project=$f->projects[0];else{$db->prepare('INSERT INTO projects(tenant_id,hostname) VALUES(?,?)')->execute([$f->tenant,'selection-'.$tag.'-'.$i.'.example']);$project=(int)$db->lastInsertId();$f->projects[]=$project;$db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$f->tenant,$project,$f->user]);}
+  match($i%3){0=>$offline($project,'selection-'.$tag.'-'.$i),1=>$seo($project,'running'),2=>$groq($project,$i%2?'RUNNING':'REVIEW_REQUIRED',2*$i+2)};
+  $seo($project,'queued');$groq($project,'QUEUED',2*$i+1);
+ }
+ $freeIds['seo']=$seo($free,'queued');$freeIds['groq']=$groq($free,'QUEUED',2*$blocked+1);$db->commit();
+ foreach(['seo','groq'] as $kind){$sql=Q::candidateSql($kind);qc((string)$db->query($sql)->fetchColumn()===(string)$freeIds[$kind],'eligible tail after500 cross-queue blockers '.$kind);$before=reads($db);$start=hrtime(true);for($j=0;$j<10;$j++)qc((string)$db->query($sql)->fetchColumn()===(string)$freeIds[$kind],'stable tail order '.$kind);$elapsed=(hrtime(true)-$start)/1e6;$logical=reads($db)-$before;$plan=$db->query('EXPLAIN ANALYZE '.$sql)->fetchColumn();$measurements[$kind]=['ten_queries_ms'=>$elapsed,'handler_reads'=>$logical,'plan'=>$plan];}
+ $id='selection-free-'.$tag;$offline($free,$id);foreach(['seo','groq'] as $kind)qc($db->query(Q::candidateSql($kind))->fetchColumn()===false,'all blocked returns idle '.$kind);R::advance($db,$f->user,$free,$id,2,'FAILED','TEST_CONFIRMED_NO_PROCESS');foreach(['seo','groq'] as $kind)qc((string)$db->query(Q::candidateSql($kind))->fetchColumn()===(string)$freeIds[$kind],'terminal restores eligibility '.$kind);
+ // Eight independent DB connections, across projects and queue types, begin together.
+ $started=hrtime(true);for($i=0;$i<8;$i++){$kind=['offline','seo','groq'][$i%3];$project=$f->projects[$i];$p=proc_open([PHP_BINARY,'-d','zend.exception_ignore_args=1',__FILE__,'--gate-child',(string)$project,$kind],[0=>['pipe','r'],1=>['pipe','w'],2=>['pipe','w']],$pipes);if(!is_resource($p))throw new RuntimeException('SPAWN_FAILED');stream_set_timeout($pipes[1],20);$children[]=[$p,$pipes];qc(trim((string)fgets($pipes[1]))==='READY','independent contender ready');}
+ foreach($children as [$p,$pipes]){fwrite($pipes[0],"GO\n");fflush($pipes[0]);}foreach($children as [$p,$pipes]){$body=stream_get_contents($pipes[1]);qc(stream_get_contents($pipes[2])==='','no contender error');$r=json_decode($body,true,32,JSON_THROW_ON_ERROR);qc($r['status']==='PASS','contender commits');$profiles[]=$r;}
+ usort($profiles,fn($a,$b)=>$a['acquired_ns']<=>$b['acquired_ns']);for($i=1;$i<count($profiles);$i++)qc($profiles[$i]['acquired_ns']>=$profiles[$i-1]['critical_end_ns'],'schema mutex serializes critical sections across projects');qc((hrtime(true)-$started)/1e9<15,'bounded contention watchdog');
+ $gate=Q::begin($db,'offline',$free);$db->rollBack();Q::release($db,$gate);qc(!$db->inTransaction(),'mutex usable after contenders');
+ echo json_encode(['status'=>'PASS','checks'=>$n,'blocked_projects'=>$blocked,'eligible_projects'=>1,'active_sources'=>['offline RUNNING','SEO running','Groq RUNNING/REVIEW_REQUIRED'],'selection'=>$measurements,'contenders'=>$profiles,'scope'=>'Actual SQL candidate selection only;own query-only Groq snapshot stubs are never dispatched,no wallet/provider calls;Linux same-host monotonic critical intervals,not distributed timing or production throughput','cleanup'=>'own fixture rows deleted in finally']).PHP_EOL;
+}finally{
+ foreach($children as [$p,$pipes]){foreach($pipes as $pipe)if(is_resource($pipe))fclose($pipe);if(proc_get_status($p)['running'])proc_terminate($p);proc_close($p);}if($db->inTransaction())$db->rollBack();foreach($f->projects as $project)foreach(['offline_analysis_jobs','seo_jobs','groq_execution_jobs','project_urls'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE project_id=?')->execute([$project]);$f->cleanup();$old===false?putenv('AIVISIORY_PILOT_LIMITS'):putenv('AIVISIORY_PILOT_LIMITS='.$old);
+}
