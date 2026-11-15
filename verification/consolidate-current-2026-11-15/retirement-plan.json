@@ -1,0 +1,48 @@
+{
+  "verified_current_backup": "/workspace/aivisiory-codex/.local/local-operations/backups/stream-20261115-011356-e30f22ef2bb8.aivs",
+  "old_copies": [
+    {
+      "path": "/workspace/aivisiory-backups/retired-dev-db-20261105.tar.gz",
+      "bytes": 166477156,
+      "sha256": "505af644bc15d136ae868de3b63c959581a2f69a1a92d29eca3cdd09f1f34bc8",
+      "reason": "Retired historical version replaced by current working checkout/Git and full authenticated row-verified DB restore point"
+    },
+    {
+      "path": "/workspace/aivisiory-backups/retired-dev-source-20261105.tar.gz",
+      "bytes": 24045060,
+      "sha256": "18723169fd7a85e620644f5b3872290f8929fbbb5a372f84600c04a08e6933db",
+      "reason": "Retired historical version replaced by current working checkout/Git and full authenticated row-verified DB restore point"
+    },
+    {
+      "path": "/workspace/aivisiory-backups/AIVisiory_Codex_Handoff_v512_2026-10-29.zip",
+      "bytes": 7398248,
+      "sha256": "93a4000b1ae3e37919f175c21576a8f119462d4c5929f60ce675b46009851bd1",
+      "reason": "Retired historical version replaced by current working checkout/Git and full authenticated row-verified DB restore point"
+    },
+    {
+      "path": "/workspace/aivisiory-codex/.local/binlog-archive-20261115/closed-binlogs-000001-000029.tar.gz",
+      "bytes": 199784264,
+      "sha256": "a44eab7cccac8f681b8ca8aab43699975948635ad2b3ac107af5ac427c6d0b7f",
+      "reason": "Historical pre-baseline binlogs retired after verified full current DB restore; historical PITR points deliberately not retained"
+    },
+    {
+      "path": "/workspace/aivisiory-codex/.local/binlog-archive-20261115/manifest.json",
+      "bytes": 2723,
+      "sha256": "40269a40b9ba827d4ff91824acc538e371eca5fe155776160ef8788cb84f63f6",
+      "reason": "Historical pre-baseline binlogs retired after verified full current DB restore; historical PITR points deliberately not retained"
+    },
+    {
+      "path": "/workspace/aivisiory-codex/.local/binlog-archive-20261115-closed30-31/manifest.json",
+      "bytes": 321,
+      "sha256": "c01f7ad361fc8930fe3ae6b9607167d90df688f3b57dc4f15d13cc42ab47ff66",
+      "reason": "Historical pre-baseline binlogs retired after verified full current DB restore; historical PITR points deliberately not retained"
+    },
+    {
+      "path": "/workspace/aivisiory-codex/.local/binlog-archive-20261115-closed30-31/closed-binlogs-000030-000031.tar.gz",
+      "bytes": 17431207,
+      "sha256": "2ed83298af456886388b0fbb74a12cf94c3280407efdcb3d9a9d25aebb22afba",
+      "reason": "Historical pre-baseline binlogs retired after verified full current DB restore; historical PITR points deliberately not retained"
+    }
+  ],
+  "historical_point_in_time_restore_before_new_baseline_retired": true
+}

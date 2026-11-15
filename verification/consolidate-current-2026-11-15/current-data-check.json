@@ -1,0 +1,7 @@
+{
+    "status": "PASS",
+    "tables": 78,
+    "rows": 175,
+    "exact_one_backup": true,
+    "after_financial_checks_matches_retained_backup": true
+}

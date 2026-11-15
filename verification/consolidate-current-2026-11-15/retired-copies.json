@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "files_deleted": 7,
+  "bytes_deleted": 415138979,
+  "free_before_bytes": 3247304704,
+  "free_after_bytes": 3655073792,
+  "current_backup_preserved": true,
+  "current_keys_preserved": true,
+  "sealed_evidence_files_deleted": false
+}

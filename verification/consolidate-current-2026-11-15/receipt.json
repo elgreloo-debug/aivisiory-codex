@@ -1,0 +1,56 @@
+{
+  "status": "PASS_ONE_CURRENT_RECOVERY_BASELINE",
+  "date": "2026-11-15",
+  "base_commit": "7078fa5",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "delta": 3,
+    "scope": "Verified current single-backup baseline, empty InnoDB compaction and retirement of obsolete historical copies"
+  },
+  "database": {
+    "tables_preserved": 78,
+    "rows_preserved": 175,
+    "empty_tables_compacted": 8,
+    "row_digests_unchanged": true,
+    "current_backup_restored_and_row_verified": true
+  },
+  "checks": {
+    "check_table": 78,
+    "financial_assertions": 42,
+    "post_test_data_matches_retained_backup": true
+  },
+  "historical_backup_pitr_points_deliberately_retired_per_owner_request": true,
+  "current_database_backup_count": 1,
+  "scheduled_backup_keep": 1,
+  "keys_preserved": true,
+  "sealed_evidence_preserved": true,
+  "real_provider_calls": 0,
+  "real_funds": false,
+  "limitations": [
+    "Single local backup is not accepted offsite or production DR",
+    "Full35-service/349-factor acceptance unchanged",
+    "Heavy evidence remains needed for service/factor acceptance"
+  ],
+  "sha256": {
+    "config/current_baseline_storage_stage_20261115.json": "abb25c20fe123ab4522b95e02732c73d385416ba86a87d25a75792dcc5eb682e",
+    "docs/CODEX_PROGRESS.md": "712097155cf78333ae0982a80949586ae7c88b66e0c74b4a53a174e0de6d339f",
+    "docs/CURRENT_BASELINE_STORAGE_RU.md": "d72b17c244a47b089178e82997eadc4436b663c7dcebcb6c6994c6864314d869",
+    "docs/CURRENT_STATUS_RU.md": "4827900259549acbe90d18d2d6cfda5b6d7a45009ab3cee1074a4f42999b7b22",
+    "docs/DISK_CLEANUP_2026_11_05_RU.md": "3a4fa6cd5951d9757193cb75329a484ea81953a14c4490de9762f48aca78b2fc",
+    "docs/PHP_MYSQL_RECOVERY_RU.md": "f8771576bdfe2db56bd839b53e129f8ea9ae707362ad09760f9a332d34a772a9",
+    "docs/SAFE_STORAGE_CLEANUP_RU.md": "825af1d26b60b606a8cd89855785a70fc7eb3f17682046ea8e572d11682c20fb",
+    "scripts/compact_disposable_storage_20261115.php": "5f39a46f26b9c47c5cb090c6e600cd42bd8e8b0b73a4a3683fe8696af6d63d22",
+    "verification/consolidate-current-2026-11-15/before.json": "c05ee2e4e0e9c69443158a29acdd96c05ad00f76a796c899635f9ad1dc31ebe5",
+    "verification/consolidate-current-2026-11-15/current-data-check.json": "a2f39f67511a95a4e9234a73e71ba43dba4167af609a0a7e3ae1505da4cab540",
+    "verification/consolidate-current-2026-11-15/financial/paid-workflow.json": "a78cf88e6a22bea324037864d62f24530b0219a603c4aeac86478f5bfbf33e17",
+    "verification/consolidate-current-2026-11-15/financial/queue-load.json": "70612873111835c70d4e252ecabad11ca072dd8183ac260dfad73309637caa55",
+    "verification/consolidate-current-2026-11-15/maintenance.json": "63f75439d4f764171458c52e59d00e45be3b34ffb17add98df42459f2269f428",
+    "verification/consolidate-current-2026-11-15/mysqlcheck.log": "1cf98ed2a063378aaf2e026b43905686a8375afb8ac7c5749461b8e84966f30d",
+    "verification/consolidate-current-2026-11-15/retired-copies.json": "1373ff0885dbc93359a34d6611a0f72dc85e5cced3aeb7c4894b0b76a3f36056",
+    "verification/consolidate-current-2026-11-15/retirement-plan.json": "b0f54fefe8b7732544c22345d0ea0a5d8eb9822f3dd9bd0079f83f628fc6f354",
+    "verification/consolidate-current-2026-11-15/scheduler.json": "0d00a6be647733fa05141b1374a33457679d3fed8858e6c52488ebc72e44cf6b",
+    "verification/consolidate-current-2026-11-15/summary.json": "457787a15010412f3c0d5659f53a97041a81997d67e410e18b47f3df69630dbe",
+    "verification/consolidate-current-2026-11-15/table-check.json": "3c198fa08c344ce33aecec1202a91ac4223cd6efc82879e190a9b85edd9beb3c"
+  }
+}

@@ -99,3 +99,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября — safe storage cleanup3/3 (+3)
 
 Свободный диск≈2.4GiB вместо1.8GiB:Git упакован без удаления11395objects/refs/reflog, unused build cache/pyc удалены, closed binlog30/31 приватно заархивированы с SHA-256 перед штатным PURGE. Активный32, DB volume, backup/ключи/доказательства сохранены. DB/operations READY, оба контейнера healthy. [Receipt](../verification/safe-storage-cleanup-2026-11-15/receipt.json), [подробности и предел очистки](SAFE_STORAGE_CLEANUP_RU.md). Для full MySQL drill всё ещё нужен запас≥3GiB; уникальные данные ради этого не удалять. Полные0/35,0/349 прежние.
+
+
+## 15 ноября — consolidation current baseline3/3 (+3)
+
+По требованию владельца старые retired-dev/v512 и historical binlog архивы выведены из хранения после verified current restore. Оставлен один текущий checkout/Git и одна encrypted DB backup, keep1 активен. Все175rows78tables сохранены;8пустых таблиц компактированы,662→18MiB;CHECK78/78+financial42 PASS, текущие digests совпали с backup. Свободно≈3.4GiB(+≈1.02GiB за пакет), прежний≥3GiB disk blocker устранён. [Receipt](../verification/consolidate-current-2026-11-15/receipt.json), [полный список](CURRENT_BASELINE_STORAGE_RU.md). Ссылки старых отчётов на retired archives исторические, не обещают их сохранность.0/35,0/349 прежние.
