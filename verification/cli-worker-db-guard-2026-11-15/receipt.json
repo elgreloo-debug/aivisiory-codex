@@ -1,0 +1,71 @@
+{
+  "status": "PASS_BOUNDED_CLI_WORKER_CHILD_DB_GUARD",
+  "base_commit": "1a2eb7a9bbcecc6929a31e0581d6c390c772112f",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "Pilot-only bounded Groq/SEO/monitor CLI parent paths. Shared loss mechanism and actual wrapper happy paths tested separately. No real provider outage certification.",
+  "php_profiles": 8,
+  "checks": {
+    "shared_guard": 11,
+    "bounded_real_cli": 8,
+    "cli_options": 7,
+    "groq_core": 175,
+    "groq_queue": 22,
+    "project_queue": 47,
+    "process_health": 12,
+    "heap_limits": 21
+  },
+  "semantics": [
+    "Announce before claim/recover/tick",
+    "Handshake grace3s,probe2s",
+    "Remove only initial private handshake from parent business stdout",
+    "Groq guard failure ends parent loop without resend",
+    "SEO guard failure preserves review and skips stoppedWorker/reset",
+    "Monitor guard failure exits nonzero"
+  ],
+  "safety": {
+    "only_own_disposable_connection_killed": true,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "globally_enabled": false,
+    "production_enabled": false
+  },
+  "remaining": [
+    "Synchronous HTTP and direct unsupervised paths",
+    "Real provider uncertainty and quotas",
+    "Host/container CPU/RSS/disk and process-tree fencing",
+    "Node/network/container failure and sustained maximum load"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/cli_worker_connection_stage_20261115.json": "665da720ff43a79af5650e1720f429450ba17bb709f2e5e16fdaeed538d604b2",
+    "docs/CODEX_PROGRESS.md": "c0fd31333baf0f78f8c449fa0b3be32e36c779ca79dc5a2e8f2ba9dea52a84ba",
+    "docs/CURRENT_STATUS_RU.md": "7cf69ec56085bb2ac750ba95fa854e2596d835cfe1a14e47d9baef77b102ec4e",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "ae79b161bd23f22783384fdbbfe1660a3896c4a3651d02598be7e979a21e7769",
+    "scripts/groq_worker.php": "1ddc8a3482f34418a33d0544e981ae58ab7260ecfe4082f64a8c9063ae5b6b9d",
+    "scripts/seo_worker.php": "155faad39bbc94120be3d16cad403e672d8b738c75780e2b60847012303f2d82",
+    "scripts/service_monitor_worker_v276.php": "685b3657b2c04a3557fa6ddda003046c988a08cf719b3a6f9251d40ea3dba265",
+    "src/Services/ChildConnectionGuard.php": "b10fc153e9ea43e63ad6d9a7f163c4a432c6d9ccf5f09f3c69ecbd376025141b",
+    "tests/integration/child_connection_guard_20261115.php": "d2f33ec039cfe189e2c3d6577ec4515a9788f3e17c01337dfcd11278e1ac031d",
+    "verification/cli-worker-db-guard-2026-11-15/health.json": "026d992aaf7aed71b80415dc258228eba95ecd1f1799f1c8a1cedbe05bdd367b",
+    "verification/cli-worker-db-guard-2026-11-15/initial/report-logs/0-child_connection_guard_20261115.log": "612f290c8ec9d22c37a10d8d596974307b6c4073029f1fb56221e7df74ba1bc1",
+    "verification/cli-worker-db-guard-2026-11-15/initial/report-logs/1-bounded_workers_20261113.log": "f39f4a12bd66f3428607e6f339766298d74ff7c7b4c211bc21a88983e24c9855",
+    "verification/cli-worker-db-guard-2026-11-15/initial/report-logs/2-groq_worker_cli_20261111.log": "c5396da439d89f921c90cb4bbe0a30a39a9c9fc365381878de1a05f8b3c65e4d",
+    "verification/cli-worker-db-guard-2026-11-15/initial/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/cli-worker-db-guard-2026-11-15/initial/report.json": "7e2003b81b5acc881454bb0b3d33123aac91c40febea7a3348f7471d98365609",
+    "verification/cli-worker-db-guard-2026-11-15/regression/report-logs/0-groq_job_core_20261111.log": "9ce6c27bdd67b139411ccf527de7455ae63f9c2594e5ee1077a0d13ecca75b26",
+    "verification/cli-worker-db-guard-2026-11-15/regression/report-logs/1-groq_pilot_queue_20261113.log": "2c1740f5df877221fad213fecf3fd98577b255bed1cf46071f3a4ac2782c0db1",
+    "verification/cli-worker-db-guard-2026-11-15/regression/report-logs/2-project_queue_limits_20261113.log": "980cb915759fbe6a41a87f19095bd86b329eaa9d9c638cb7d6389a5380ffe59a",
+    "verification/cli-worker-db-guard-2026-11-15/regression/report-logs/3-process_deadline_health_20261115.log": "d1311d8d915eb63c753903c5dd25910068a18d03f27ed7064518ad47aad0db7f",
+    "verification/cli-worker-db-guard-2026-11-15/regression/report-logs/4-offline_worker_limits_20261113.log": "df80edc673b9205fbbf320c2211fd0932ca56c41832966c1bd52e78461983594",
+    "verification/cli-worker-db-guard-2026-11-15/regression/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/cli-worker-db-guard-2026-11-15/regression/report.json": "3b9f9b8d9cd4fc7b2f8d1a76e798360abe509a9ead129901e96b819713769320"
+  }
+}
