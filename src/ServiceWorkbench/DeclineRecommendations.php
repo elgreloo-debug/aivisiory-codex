@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/DeclineContentContext.php';
 /** Review supplied observations; never infer a cause, metric identity or a repair. */
 final class DeclineRecommendations {
  private static function number(int|float $value):string{
@@ -32,6 +33,7 @@ final class DeclineRecommendations {
     "Repeat the analysis with a checked export for $a and $b using the same units and settings. A confirmed decline does not establish its cause; missing new data does not mean resolved."
    ]
   };
+  if(isset($e['content_context']))$problem=implode(' · ',DeclineContentContext::lines($e['content_context'],$lang)).' — '.$problem;
   $rec['problem']=$problem;$rec['recommended_fix']=$fix;$rec['implementation_steps']=$steps;$rec['verification_method']=$verify;return $rec;
  }
 }

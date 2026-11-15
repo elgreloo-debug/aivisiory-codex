@@ -116,7 +116,7 @@ final class LocalDataProcessors {
     }
    }
    $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'data_quality'=>$quality,'alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20,'metrics'=>['points_checked'=>count($history),'alerts'=>count($alerts)]];
-   if($content!==null)$result['result']['content_context']=$content;
+   if($content!==null){$result['result']['content_context']=$content;foreach($result['result']['alerts'] as &$alert)$alert['content_context']=$content;unset($alert);}
   } else {
    $baseline=$input['baseline']??null;$gsc=$input['gsc']??null;$ga4=$input['ga4']??null;
    if(!is_array($baseline)||!is_array($gsc)||!is_array($ga4)||!is_array($baseline['gsc']??null)||!is_array($baseline['ga4']??null))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');

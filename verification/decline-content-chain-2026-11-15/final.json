@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SCOPED",
+  "contract_checks": 30,
+  "chain_checks": 40,
+  "mysql_checks": 28,
+  "legacy_checks": [
+    46,
+    106
+  ],
+  "mysql_initial_failure": "JSON object key order normalized by MySQL; test compares object values, not insertion order",
+  "manual_pdf_acceptance": false,
+  "form_controls_complete": false
+}
