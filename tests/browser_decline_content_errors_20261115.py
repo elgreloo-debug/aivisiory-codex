@@ -99,6 +99,16 @@ try:
                 check('field label '+key+' '+lang,bool(field.evaluate('(e)=>e.labels?.[0]?.textContent.trim()')))
                 check('field required '+key+' '+lang,field.get_attribute('required') is not None)
             labels=page.locator('#workspace-config').evaluate('(e)=>JSON.parse(e.textContent).service_text')
+            invalid_source=dict(content,source='PROVIDER_VERIFIED')
+            page.locator('#service-data').evaluate('(e,value)=>{e.value=JSON.stringify(value);e.dispatchEvent(new Event("input",{bubbles:true}));}',{'history':history,'content_context':invalid_source})
+            with page.expect_response(lambda r:'/api/local-reports' in r.url and r.request.method=='POST') as rejected_context:
+                page.click('#service-run')
+            check('invalid context rejected '+lang,rejected_context.value.status==422 and rejected_context.value.json()['error']=='INVALID_CONTENT_CONTEXT')
+            page.wait_for_function('document.activeElement.id==="service-content-page_url"')
+            error_labels=page.locator('#workspace-config').evaluate('(e)=>JSON.parse(e.textContent).service_errors')
+            check('context localized '+lang,page.locator('#service-message').inner_text()==error_labels['invalid_content_context'])
+            check('context error visible focus '+lang,page.locator('#service-content-page_url').get_attribute('aria-invalid')=='true')
+            page.fill('#service-content-page_url',content['page_url'])
             page.fill('#service-content-timezone','bad/timezone')
             with page.expect_response(lambda r:'/api/local-reports' in r.url and r.request.method=='POST') as rejected:
                 page.click('#service-run')

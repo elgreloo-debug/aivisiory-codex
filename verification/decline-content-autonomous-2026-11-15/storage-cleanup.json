@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "output": "{\"status\":\"PASS\",\"rows_before\":0,\"rows_after\":0,\"operation\":\"Reclaim own cleaned load-test allocation, no DELETE\",\"result\":[{\"Table\":\"aivisiory_integration_test.service_runs\",\"Op\":\"optimize\",\"Msg_type\":\"note\",\"Msg_text\":\"Table does not support optimize, doing recreate + analyze instead\"},{\"Table\":\"aivisiory_integration_test.service_runs\",\"Op\":\"optimize\",\"Msg_type\":\"status\",\"Msg_text\":\"OK\"}]}",
+  "error": ""
+}

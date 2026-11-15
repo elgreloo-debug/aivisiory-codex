@@ -119,3 +119,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября: исходные байты и первый пилот
 
 Raw browser import локально 2/2: [контракт](RAW_SOURCE_IMPORT_RU.md). 46 MySQL+11 header+64 browser PASS. Только pilot-флаг, глобально выключен. [Первый пилот](FIRST_PILOT_ACCEPTANCE_RU.md) NO_GO: P05 требует идентичности контента/метрики, ручная доступность/PDF открыта. Полные0/35,0/349 не изменены.
+
+
+## Автономный проход 15 ноября: актуальное дополнение
+
+[Отчёт и остаток](AUTONOMOUS_WORK_2026_11_15_RU.md). P05: конкуренция/ограниченная нагрузка, локализованные ошибки и focus, компактный PDF, safe-integer float guard. Raw staging fail-closed и backup CLI KEEP validation усилены. Operations READY; одна копия аутентифицирована. Новый restore drill BLOCKED административными правами; создание временного пользователя отклонено auto-review и не выполнялось. Retention inventory read-only78tables/unreviewed0. Полные0/35,0/349 не повышены; API/production/списания выключены.

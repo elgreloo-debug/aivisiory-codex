@@ -1,0 +1,20 @@
+[
+  {
+    "test": "tests/integration/raw_source_import_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":46,\"scope\":\"Actual source bytes,server parsing\\/persistence,receipt,replay\\/conflict,canonical\\/native,limits,invalid semantics,revoked access and source cleanup\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/raw_source_header_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":11,\"scope\":\"Actual bounded framing,32KiB exact\\/+1,opaque body bytes,malformed\\/truncated\\/unknown fields and strict types\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/operations_preflight_20261106.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"assertions\":29}\n",
+    "error": ""
+  }
+]

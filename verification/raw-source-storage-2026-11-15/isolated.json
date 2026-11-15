@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": 12,
+  "isolated_tmp": true,
+  "scope": [
+    "allocation symlink target preserved",
+    "unsafe existing file permissions rejected",
+    "attempt symlink target preserved",
+    "attempt directory rejected",
+    "valid storage reaches hash check",
+    "source cleanup",
+    "DB project lock released",
+    "oversized quota cache rejected and preserved instead of silent reset"
+  ]
+}

@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
-require_once __DIR__.'/../src/Db.php';
+require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Operations/BackupArguments.php';
 require_once __DIR__.'/../src/Operations/StreamSnapshot.php';require_once __DIR__.'/../src/Operations/StreamBackupRotation.php';
 use AIVisiory\Operations\StreamSnapshot as S;
 try{
  $action=$argv[1]??'';if(!in_array($action,['export','verify','restore','rotate','verify-directory'],true)||($action==='rotate'?($argc<3||$argc>4):$argc!==($action==='restore'?4:3)))throw new InvalidArgumentException('STREAM_BACKUP_ARGUMENTS');
+ $keep=$action==='rotate'?AIVisiory\Operations\BackupArguments::keep($argv[3]??'7'):7;
  $key=base64_decode((string)getenv('AIVISIORY_BACKUP_KEY'),true);if(!is_string($key)||strlen($key)!==32)throw new RuntimeException('BACKUP_KEY_REQUIRED');
- if($action==='rotate'){$keep=$argv[3]??'7';if(!preg_match('/^[1-9][0-9]{0,2}$/D',$keep))throw new InvalidArgumentException('INVALID_BACKUP_ROTATION');$result=AIVisiory\Operations\StreamBackupRotation::run(AIVisiory\Infrastructure\Db::connect(),$argv[2],$key,(int)$keep);}
+ if($action==='rotate'){$result=AIVisiory\Operations\StreamBackupRotation::run(AIVisiory\Infrastructure\Db::connect(),$argv[2],$key,(int)$keep);}
  elseif($action==='verify-directory')$result=AIVisiory\Operations\StreamBackupRotation::verifyDirectory($argv[2],$key);
  elseif($action==='verify')$result=S::verify($argv[2],$key);
  elseif($action==='export')$result=S::export(AIVisiory\Infrastructure\Db::connect(),$argv[2],$key);

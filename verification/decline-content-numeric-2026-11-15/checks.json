@@ -1,0 +1,20 @@
+[
+  {
+    "test": "tests/decline_content_numeric_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Content count safe-integer maximum includes float\\/exponent forms;legacy descriptive floats unchanged\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_integer_precision_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":80,\"scope\":\"Unsafe supplied integers rejected; exact safe-integer\\/decimal\\/float boundaries preserved EN\\/RU\\/UA\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_content_semantics_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":1376,\"cases\":40,\"locales\":4,\"scope\":\"Literal independent semantic oracles;synthetic declared data;not external-source\\/full\\/manual acceptance\"}\n",
+    "error": ""
+  }
+]
