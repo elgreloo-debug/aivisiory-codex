@@ -1,0 +1,38 @@
+{
+  "state": "COMPLETE",
+  "php_extensions_missing": [],
+  "summary": {
+    "PASS": 3,
+    "FAIL": 0,
+    "BLOCKED_ENV": 0,
+    "TIMEOUT": 0,
+    "OUTPUT_LIMIT": 0
+  },
+  "results": [
+    {
+      "file": "tests/integration/child_connection_guard_20261115.php",
+      "status": "PASS",
+      "log": "verification/cli-worker-db-guard-2026-11-15/initial/report-logs/0-child_connection_guard_20261115.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":11,\"scope\":\"Actual own disposable child connection loss,healthy JSON worker,missing\\/malformed handshake;no rows modified,no provider dispatch\"}\n",
+      "seconds": 8.749
+    },
+    {
+      "file": "tests/integration/bounded_workers_20261113.php",
+      "status": "PASS",
+      "log": "verification/cli-worker-db-guard-2026-11-15/initial/report-logs/1-bounded_workers_20261113.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"assertions\":8,\"scope\":\"Actual bounded CLI Groq parent\\/child with injected response, exact synthetic settlement\\/idempotency; actual empty SEO child without fetching; no external requests\"}\n",
+      "seconds": 0.481
+    },
+    {
+      "file": "tests/groq_worker_cli_20261111.php",
+      "status": "PASS",
+      "log": "verification/cli-worker-db-guard-2026-11-15/initial/report-logs/2-groq_worker_cli_20261111.log",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":7,\"scope\":\"Disabled mode,conflicting options,sanitised structured failure;no DB mutation or provider request\"}\n",
+      "seconds": 0.244
+    }
+  ],
+  "assertions_enabled": true
+}

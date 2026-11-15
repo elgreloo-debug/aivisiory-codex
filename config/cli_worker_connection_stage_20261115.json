@@ -1,0 +1,40 @@
+{
+  "version": "cli-worker-child-connection-20261115-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "shared_bounded_child_connection_guard",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "groq_seo_monitor_bounded_integration",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "protocol_compatibility_and_dependency_regression",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "health_proofs_and_rollout_boundaries",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "workers": [
+    "Groq",
+    "SEO",
+    "service monitor"
+  ],
+  "activation": "AIVISIORY_PILOT_LIMITS=YES parent bounded CLI paths only",
+  "handshake_grace_seconds": 3,
+  "probe_deadline_seconds": 2,
+  "globally_enabled": false,
+  "production_enabled": false,
+  "evidence": "verification/cli-worker-db-guard-2026-11-15/receipt.json",
+  "remaining": [
+    "synchronous HTTP and direct unsupervised execution",
+    "actual provider unavailability during real dispatch",
+    "host/container CPU/RSS/disk and process-tree fencing",
+    "node/network/container failure and sustained maximum load"
+  ]
+}
