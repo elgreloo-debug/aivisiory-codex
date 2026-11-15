@@ -1,0 +1,11 @@
+{
+    "services": 35,
+    "positive_pass": 23,
+    "positive_uncovered": 12,
+    "positive_failed": 0,
+    "positive_blocked_env": 0,
+    "negative_pass": 35,
+    "negative_failed": 0,
+    "oversize_pass": 23,
+    "oversize_failed": 0
+}

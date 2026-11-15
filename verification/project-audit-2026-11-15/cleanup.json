@@ -1,0 +1,693 @@
+{
+  "status": "COMPLETE",
+  "before_available_bytes": 2774999040,
+  "files": [
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/action_plan.png",
+      "bytes": 31996,
+      "sha256": "807c5e86a2d78574223d86f6b75601d09be3703683445935f2a5d8e0e9c2a672",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/action_plan-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/ai_mentions.png",
+      "bytes": 27181,
+      "sha256": "ffa9d0d72d3f8f7d3a24c1ba6dcf4ff7c12bd688c531ded89aede95393611269",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/ai_mentions-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/ai_page_analysis.png",
+      "bytes": 34189,
+      "sha256": "f36e9b046d776dcaa9ddc9390cd2ae0f815683d9223f3b860c58b5b5f0ec67c6",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/ai_page_analysis-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/backlinks.png",
+      "bytes": 25633,
+      "sha256": "2e80230b4b01e9c8f08d25ef31bf113f37b4234e0316be11252f8713ad982808",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/backlinks-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/broken_links.png",
+      "bytes": 24957,
+      "sha256": "828e786207d3c96cdca6a01dd9dc4572f1e3aed7a1c5e66f947acc6ab5012826",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/broken_links-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/competitor_analysis.png",
+      "bytes": 33295,
+      "sha256": "3f072390d9229b791b5d5e0ea69d9a79a321872b78cf02ba539b6090d7594295",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/competitor_analysis-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/content.png",
+      "bytes": 26545,
+      "sha256": "28884ed1b766581cabdf7209c48c6651bec0772159fd1a0d7cfc03c3a6e6dbf9",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/content-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/content_gaps.png",
+      "bytes": 33238,
+      "sha256": "cebfc9e209dd2c4fd1859bb8156a557064f613442bce8ec71a65b2ddbf0a90bf",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/content_gaps-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/conversion_opportunities.png",
+      "bytes": 26488,
+      "sha256": "bd19f0baf6bbf32d9b1e0f7ac3d97b237595f3fe4dc4f42c22ea85f3c60252d3",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/conversion_opportunities-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/ctr_opportunities.png",
+      "bytes": 26671,
+      "sha256": "c27b85974a641e8911f4e8b7f0abd5242befc0edd2689609b320d08bd992a6a5",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/ctr_opportunities-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/decline_detection.png",
+      "bytes": 32082,
+      "sha256": "c954b59170b64a3f761788cf81b2939af81bce59c244c091a033b13251ddd18a",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/decline_detection-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/fix_verification.png",
+      "bytes": 26349,
+      "sha256": "44d0793753af6d1393e267bb67ec731ea7029986f9de759bc96ed589f172103f",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/fix_verification-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/ga4.png",
+      "bytes": 27927,
+      "sha256": "a977383b7a0e69786cf9c9d70853dcf7273f6e6534a2cff9a3f73419240b20f3",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/ga4-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/geo_readiness.png",
+      "bytes": 25703,
+      "sha256": "70dea421f9c6d50a50a39fb461e1c818fafa1afc8d4e16d000b80603602dc5d2",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/geo_readiness-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/growth_opportunities.png",
+      "bytes": 15027,
+      "sha256": "ca17b7f3ea156308fd532f1f4068be03f414a66479ac9a8660cf2894eedf34cc",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/growth_opportunities-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/gsc-en.png",
+      "bytes": 169250,
+      "sha256": "a235977bf6eca38c46df9d592c15b21f1ae3f9644db445847823a3450a4676ed",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/gsc-en.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/gsc-ru.png",
+      "bytes": 170741,
+      "sha256": "5e2b9bb17065a459b1f6412af615cd81d5295c4b5f6559fc2943a133560373bf",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/gsc-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/gsc-uk.png",
+      "bytes": 184159,
+      "sha256": "5ca939e45ff9e529c7fb5e56abac0ea01094cd7292784351cc66a4483bc8672d",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/gsc-uk.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/gsc.png",
+      "bytes": 28942,
+      "sha256": "50e820125b027598528a7d3814d0332a9732d77a2033c707e9dda05213d5046f",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/gsc-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/gsc_queries.png",
+      "bytes": 28919,
+      "sha256": "3c8554635d898588a83a794a419f09b2df5270168a73ea7098e60140b4e4df1a",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/gsc_queries-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/history.png",
+      "bytes": 11730,
+      "sha256": "3ec37affab53b7499626f69033a2c4a43e55147d59f2eafe01a789ef7d719087",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/history-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/images.png",
+      "bytes": 29012,
+      "sha256": "163b7df7cd8b16e3bcca12ff65db3b221d65e34883e7596cee265efc3ae5bd44",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/images-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/indexability.png",
+      "bytes": 17320,
+      "sha256": "2b9b7ce8c52a3081a58cf66150cedb7616eabc3f38b81130837edfa41267679f",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/indexability-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/internal_links.png",
+      "bytes": 18727,
+      "sha256": "e3718ffe880faf0801ef4a0934379bb541d87ea6e91d78656a89a83afff5aec6",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/internal_links-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/keyword_recommendations.png",
+      "bytes": 29333,
+      "sha256": "7b76c135d24ca3be0f0d2584ffb444b388f77d0c1053cf55f0adcecf45ce1a5c",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/keyword_recommendations-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/metadata.png",
+      "bytes": 25555,
+      "sha256": "26510c696f49563c42a292a19671ad1292929e241bb6c3590296838dc22aac31",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/metadata-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/mobile.png",
+      "bytes": 31235,
+      "sha256": "b7013e395ac12beaab2c7d00e44ee4756d7775c1a0973932d5415f03ccdc5e7c",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/mobile-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/monitoring.png",
+      "bytes": 30941,
+      "sha256": "436085e1b7921eb6190edba7613495f5dff34ec0066762ec6ae80fe804fc9523",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/monitoring-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/page_seo.png",
+      "bytes": 23156,
+      "sha256": "2de8ab8da904a38326c6dc0587db140386c70d150985d93e3fa1d58feeb5bb22",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/page_seo-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/pagespeed.png",
+      "bytes": 26576,
+      "sha256": "99738d735e6a99b31300ea7a1f3875e5313e24c379ec2b5ed005cfa8f25fde88",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/pagespeed-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/post_fix_impact.png",
+      "bytes": 15416,
+      "sha256": "3ca09d56f7639468611f0cda61a5a2a07bd1d1283904f7cc665764d8a42aff57",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/post_fix_impact-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/rank_tracking.png",
+      "bytes": 19322,
+      "sha256": "19eecbf344d1f857ac18260796b4a3a9e6ec829d3e27b1a95d1cceb2bc7d3a85",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/rank_tracking-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/ranking_opportunities.png",
+      "bytes": 26752,
+      "sha256": "d0fbe76e7237ae4107f375acff3d60d0352667604cf0e91aa42ab4cbf31379c7",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/ranking_opportunities-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/reports.png",
+      "bytes": 23059,
+      "sha256": "487b5121f4c448595c4e0ef12bed609b66c083917e0d2c7b82e126ff0bd147f7",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/reports-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/robots_sitemap.png",
+      "bytes": 15432,
+      "sha256": "66ae1dd70894c605c1b8d6434b2a2a13b1d11c55167cc717085582354c3a85b5",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/robots_sitemap-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/schema.png",
+      "bytes": 18789,
+      "sha256": "aefe7e3e25f2b9cc23e3fd1af0449c3ac5d09787bda828e1c73d374558ee67d6",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/schema-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/search_intent.png",
+      "bytes": 34225,
+      "sha256": "7416ebef2c59ba3e7f88a364cfe48564c0e5d704fb531be6992bdc5d8ca9ecd4",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/search_intent-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/services-35-ru-first-pages.png",
+      "bytes": 752457,
+      "sha256": "e2347dc082a1f3dbd119eacdcd81d7e0c7fead1eedbfcc8d8b703d73090e961c",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/action_plan-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/ai_mentions-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/ai_page_analysis-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/backlinks-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/broken_links-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/competitor_analysis-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/content-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/content_gaps-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/conversion_opportunities-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/ctr_opportunities-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/decline_detection-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/fix_verification-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/ga4-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/geo_readiness-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/growth_opportunities-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/gsc-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/gsc_queries-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/history-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/images-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/indexability-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/internal_links-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/keyword_recommendations-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/metadata-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/mobile-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/monitoring-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/page_seo-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/pagespeed-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/post_fix_impact-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/rank_tracking-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/ranking_opportunities-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/reports-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/robots_sitemap-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/schema-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/search_intent-ru.pdf",
+        "verification/current-services-pdf-2026-11-05/technical_seo-ru.pdf"
+      ]
+    },
+    {
+      "file": "work/verification/current-services-pdf-2026-11-05/technical_seo.png",
+      "bytes": 24701,
+      "sha256": "2607803997f7cbdee0fd1d51f2788010157c8a04e3249851ae4fa99f429a2d32",
+      "reason": "reproducible ignored preview; source PDFs and generator retained",
+      "source_pdfs": [
+        "verification/current-services-pdf-2026-11-05/technical_seo-ru.pdf"
+      ]
+    },
+    {
+      "file": "/workspace/deliverables/AIVisiory_infrastructure_history_2026-10-29.zip",
+      "bytes": 84666,
+      "sha256": "7fb852dac6611c3d1dfe3984991a6a368d97f00e11ecb9ddae326c584d73c15c",
+      "reason": "obsolete inactive 2026-10-29 infrastructure/debug/log archive, not the current database backup; historical generated logs are not current acceptance",
+      "entries": [
+        {
+          "name": "start.sh",
+          "bytes": 387,
+          "sha256": "42ceb130ef9b2b5e56c7eb7c5bacd77fb614c9334fd56750c223cc21eedd4d04"
+        },
+        {
+          "name": "overflow-tablet.py",
+          "bytes": 685,
+          "sha256": "e056c0a82758fa70f73e179676e282f2a8c3fd008c64868f738e438ad486bdaf"
+        },
+        {
+          "name": "compose.yml",
+          "bytes": 2225,
+          "sha256": "9af433faa9fb4a7afe21efa7acafa83147fce204eeb1fc9ef3f3ffcc53fcfda4"
+        },
+        {
+          "name": "integration.log",
+          "bytes": 2830,
+          "sha256": "528a9dfc8966c84eb9d35d7e7bac835f6735b516c31238b36dd295895d8a3951"
+        },
+        {
+          "name": "schema.log",
+          "bytes": 64,
+          "sha256": "92253b1de5b77b29990534c8e92e53b6977d1d836131658f6e9426ca7f6ecbb3"
+        },
+        {
+          "name": "browser-runner.yml",
+          "bytes": 54,
+          "sha256": "06d5901c86efee50cf4728637097eee77ce8efe3cc3394ecd4efecdf625da150"
+        },
+        {
+          "name": "regression-v514-baseline.log",
+          "bytes": 63,
+          "sha256": "de383e527457cbe2f1a086ae38692a58d66780e94c9271dd0b401c476c7ea23d"
+        },
+        {
+          "name": "pull.log",
+          "bytes": 31117,
+          "sha256": "1bc83b224e89aa36d6f7708dc356a8c1af6331a1abc5e18f7e63a26c84921a90"
+        },
+        {
+          "name": "final-start.log",
+          "bytes": 1614,
+          "sha256": "e74538518e33f5cb5dbd76ea01341063cddcb00ceccd0b9f2f25ebb8edcc1701"
+        },
+        {
+          "name": "portable-up.log",
+          "bytes": 1776,
+          "sha256": "26975b38ee71a7f9cce4c4ff0577668cb14f56ceafc4735ddf27a7f54f6534f1"
+        },
+        {
+          "name": "bounded514.log",
+          "bytes": 98,
+          "sha256": "d9d8b6ba91b0a4a95313e1ebf4ba868a77d129d6ed89c6c789291e7674eecd50"
+        },
+        {
+          "name": "overflow.py",
+          "bytes": 685,
+          "sha256": "408c564e251dd1b8f15f855c882a56ca3e779afb3e921ae659890e95ee727344"
+        },
+        {
+          "name": "portable-up-final.log",
+          "bytes": 1900,
+          "sha256": "caa507dd52e88f27f4dbbeabc8ee8715fb6f9accaa730fd52ab36863420e3a3c"
+        },
+        {
+          "name": "performance.log",
+          "bytes": 253,
+          "sha256": "e55d1c5e7c5cee8a8dab0d0ec7dcdd643d7946f056d8ca626f0ed557f3fc9572"
+        },
+        {
+          "name": "overflow-ru.py",
+          "bytes": 685,
+          "sha256": "afde0718bebf7001d60930d8adf0f6172b3f00bcc0e74e9295cf949d2aefabb2"
+        },
+        {
+          "name": "public-route.log",
+          "bytes": 122,
+          "sha256": "a5443a9708b45197d733991c97a62feb7c4df8e94c4b8d2641e72d57e5ca468f"
+        },
+        {
+          "name": "browser-build.log",
+          "bytes": 75440,
+          "sha256": "afa700dc35448d04bc753551d15d0cb0655b3604632faaecdca564cba0e83267"
+        },
+        {
+          "name": "run-final-checks.sh",
+          "bytes": 330,
+          "sha256": "c6787e45fe2ef0617de31252a787441907d37bda1c752c5e11ab080f1812f541"
+        },
+        {
+          "name": "portable-test.log",
+          "bytes": 63,
+          "sha256": "de383e527457cbe2f1a086ae38692a58d66780e94c9271dd0b401c476c7ea23d"
+        },
+        {
+          "name": "reinstall.log",
+          "bytes": 1843,
+          "sha256": "f7ac6f2d936af8605ea68e931c4790a0556faf338b67a4e46dc0820e97e4e02c"
+        },
+        {
+          "name": "additional-tests.py",
+          "bytes": 993,
+          "sha256": "35dc35fbe345f64129cd6db25bcceed3e8a9c553c1a69f3245e962e21e05c122"
+        },
+        {
+          "name": "start.log",
+          "bytes": 1944,
+          "sha256": "b1bc1c871d22be6246c3f94cb07f157aceffde2dff6d13bffaa74b388095d20e"
+        },
+        {
+          "name": "regression-v513.log",
+          "bytes": 7155,
+          "sha256": "2687bc9cca9cd52afa45b1984c5a54e49490d99b807c3176dabba54caed67a08"
+        },
+        {
+          "name": "browser-smoke.log",
+          "bytes": 122,
+          "sha256": "97078570d5694fc599e52164d92c04dfe6ee223e946670c2febc78acd109cc35"
+        },
+        {
+          "name": "additional.log",
+          "bytes": 184,
+          "sha256": "de98f0d4e08f52597e7dfb0c99e9e3ce0d481c8cde35b2f8319e3c89ac76d2b9"
+        },
+        {
+          "name": "run-browser.sh",
+          "bytes": 340,
+          "sha256": "db695b2f3a942b5b1b137c99d9e8a05555e0ed8c6aa9ab7406dddf8adde0a5be"
+        },
+        {
+          "name": "regression-v514-final.log",
+          "bytes": 64,
+          "sha256": "610dd8d02c212868c36e91a841c19a9c2cfa196360c6e5f3304f5c71e0bf0569"
+        },
+        {
+          "name": "visual.log",
+          "bytes": 20,
+          "sha256": "1263a399c062cbd24939fb696613fc24ed36dd102fb316f85e9c5ebac82b85bb"
+        },
+        {
+          "name": "browser514-auth.log",
+          "bytes": 530,
+          "sha256": "0d1b366e2e33044651c64fccb5d8cf4ed683f21b837d48757fd54ee1963a1bd2"
+        },
+        {
+          "name": "matrix-summary.json",
+          "bytes": 737,
+          "sha256": "b2d6dbb2e58dce243fe14be125bc180682de9479c6be529475939935a2ce601d"
+        },
+        {
+          "name": "RESULTS.md",
+          "bytes": 2267,
+          "sha256": "4d54e163b6069dc1e8ed6cf60c814730d2c265f4910782b2594522856c81dea3"
+        },
+        {
+          "name": "tests.log",
+          "bytes": 132,
+          "sha256": "68a33b01feee86319b3a2a892839b2617640b307567934a90f75fbb6e4d6e015"
+        },
+        {
+          "name": "csp-audit.py",
+          "bytes": 536,
+          "sha256": "a3073c244e1f28e036850933277b9ae308d6eef827bb3b1eed38521fa7101a3f"
+        },
+        {
+          "name": "factor-persistence.log",
+          "bytes": 91,
+          "sha256": "2c1d290859931440e368fc8c15cde94b23e545cad08e243e2246c97d2035d8b1"
+        },
+        {
+          "name": "portable-browser-install.log",
+          "bytes": 77112,
+          "sha256": "8a81b01f30f9aa39e098c20e53c82fd703f78bf6b23626c93ad4be2450397e48"
+        },
+        {
+          "name": "build.log",
+          "bytes": 194923,
+          "sha256": "c7c349e33839035a93b522458c0d1d2811d88879f2f19b35b448dc29971c6285"
+        },
+        {
+          "name": "restored-generated-files.json",
+          "bytes": 213,
+          "sha256": "e8b45100f56dbfbd956fdfa4aa6ec3a1aeac3e9009d76a2231d797dcb2e9d406"
+        },
+        {
+          "name": "start-repeat.log",
+          "bytes": 1738,
+          "sha256": "04a277404b3b923a3b5e3ff840c1b7e9d8768fd8abcb7b6ca1f92e2c0d4831de"
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 597,
+          "sha256": "7d63f23c3bf2a578a8578633a8c94ba7ee7839edaff65f87430b6ab59f6f75d0"
+        },
+        {
+          "name": "install.sh",
+          "bytes": 1009,
+          "sha256": "03354acedcf6d69a4cc81bb29a15ac016bdfc5f9a6ddced14ce08432a8510284"
+        },
+        {
+          "name": "regression-final.log",
+          "bytes": 5773,
+          "sha256": "30c6ca32b3a4957e01e63a9ee801947b8b5c67ec5c3377f529d3621a2bc64166"
+        },
+        {
+          "name": "export-prototype.py",
+          "bytes": 1152,
+          "sha256": "b1da4646323aaee5b5288103125734556d50dd26a1ed5463fbad46fee9a60d51"
+        },
+        {
+          "name": "phpmyadmin.log",
+          "bytes": 6909,
+          "sha256": "15b96e20cada15cd5c9b7bc95c891f6fb45d89ff1e97c167727f66bd4173d625"
+        },
+        {
+          "name": "portable-install.log",
+          "bytes": 2002,
+          "sha256": "54913d91d72e3d33c4695ca7200ee8a76bec083d0759bfac8dddae36a0703ed5"
+        },
+        {
+          "name": "Browser.Dockerfile",
+          "bytes": 334,
+          "sha256": "0ce2702da1f3e1a84d0c99167683e506bfa241f64383cb1f3e25b73ec24a1308"
+        },
+        {
+          "name": "browser-authenticated.log",
+          "bytes": 16,
+          "sha256": "ed648a55cb7f4adbd78a822676d8409a302c00072a88d2f8b225d26b0bba7fc2"
+        },
+        {
+          "name": "admin-v513.log",
+          "bytes": 931,
+          "sha256": "e5640a73f23924a6d828e801c70800a691a1ebdb7d3ee17a2bb5e86e3dc04292"
+        },
+        {
+          "name": "portable-browser-final.log",
+          "bytes": 309,
+          "sha256": "9db47d0fee5dd9ee7d30e64e08ac0c4d13a1ee7bb68525257ee43397fb99a882"
+        },
+        {
+          "name": "package-v513.py",
+          "bytes": 3993,
+          "sha256": "a29db5ace38fca530ac51b8ef99f65f50c7012b04acbe241c5908c873abba392"
+        },
+        {
+          "name": "release-static.log",
+          "bytes": 67,
+          "sha256": "167fe418281cf2470e852f8f820a1b3786121ff0bde2edeaedbe839c295b5a56"
+        },
+        {
+          "name": "remaining-integration.log",
+          "bytes": 141,
+          "sha256": "f2cf97a1c6b2039c06029b3c816a2f83b43bf097118b747b0a987505fec5489d"
+        },
+        {
+          "name": "portable-browser.log",
+          "bytes": 157,
+          "sha256": "2c90eff235c11ad1d1d3d55d3d124f0d4cf9f95222304dc34f132006823b3dac"
+        },
+        {
+          "name": "browser-extended.log",
+          "bytes": 15,
+          "sha256": "9bdc8ab652c2a6ad18f93c734fe4ebd9ce5c321266505cc67c1a8256aab19888"
+        },
+        {
+          "name": "generated-evidence/AIVisiory/verification/v423/release_gates.json",
+          "bytes": 5302,
+          "sha256": "9a9c49f3cce40c9b8a2c02af11437c7047e7f612d3fc03729210ce5f3713be15"
+        },
+        {
+          "name": "generated-evidence/AIVisiory/verification/v408/service_batch.json",
+          "bytes": 10181,
+          "sha256": "27daef30ee178ae0b30f2a2fd05eeb48b2550098e951c1193e87c8b66e09bf9e"
+        },
+        {
+          "name": "generated-evidence/AIVisiory/verification/v422/service_pipeline.json",
+          "bytes": 25178,
+          "sha256": "be7c33919d0cebdc61b716a916294742682e43227f00beb622cf51ca492696bb"
+        },
+        {
+          "name": "generated-evidence/AIVisiory/verification/v407/service_batch.json",
+          "bytes": 8979,
+          "sha256": "7ef6e8b9b877d0672c8f16c573a4d32ed41cb70396c2f9c692e61d4f0ced0588"
+        }
+      ]
+    }
+  ],
+  "total_file_bytes": 2257696,
+  "preserved": [
+    "one current checkout and full Git history",
+    "current encrypted database backup and keys",
+    "all sealed verification evidence",
+    "all database records, active binlog and Docker volume"
+  ],
+  "deleted_files": 40,
+  "after_available_bytes": 2777231360
+}

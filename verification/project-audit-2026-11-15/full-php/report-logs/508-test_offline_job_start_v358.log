@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: transaction boundaries in /var/www/html/.local/isolated-regression-9bauoi0z/tests/test_offline_job_start_v358.php:7
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-9bauoi0z/tests/test_offline_job_start_v358.php(12): ensure()
+#1 {main}
+  thrown in /var/www/html/.local/isolated-regression-9bauoi0z/tests/test_offline_job_start_v358.php on line 7

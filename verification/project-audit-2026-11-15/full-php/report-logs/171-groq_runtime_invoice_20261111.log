@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":27,"scope":"Secret env\/private mount\/redacted metadata;synthetic canonical invoice match\/mismatch\/duplicates;no network,no actual invoice or credentials"}

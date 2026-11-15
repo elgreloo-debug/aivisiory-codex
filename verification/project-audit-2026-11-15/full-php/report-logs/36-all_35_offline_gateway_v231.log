@@ -1,0 +1,9 @@
+{
+    "status": "PASS",
+    "assertions": 247,
+    "registered": 35,
+    "fixture_processors": 4,
+    "fixture_replays_not_functional_executors": 31,
+    "live_api_calls": 0,
+    "billing_calls": 0
+}

@@ -1,0 +1,7 @@
+PHP Fatal error:  Uncaught InvalidArgumentException: INVALID_HISTORY in /var/www/html/.local/isolated-regression-9bauoi0z/src/Services/LocalDataProcessors.php:108
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-9bauoi0z/src/ServiceWorkbench/Analyses.php(82): AIVisiory\Services\LocalDataProcessors::run()
+#1 /var/www/html/.local/isolated-regression-9bauoi0z/src/ServiceWorkbench/Executor.php(78): AIVisiory\ServiceWorkbench\Analyses::run()
+#2 /var/www/html/.local/isolated-regression-9bauoi0z/tests/service_workbench_v276.php(10): AIVisiory\ServiceWorkbench\Executor::run()
+#3 {main}
+  thrown in /var/www/html/.local/isolated-regression-9bauoi0z/src/Services/LocalDataProcessors.php on line 108

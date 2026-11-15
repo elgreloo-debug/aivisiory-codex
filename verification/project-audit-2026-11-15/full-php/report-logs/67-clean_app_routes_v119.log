@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught AssertionError: assert(str_contains($publicRules, 'RewriteRule ^' . $pattern . '/?$ ' . substr($route['script'], 7) . ' [END,NC]')) in /var/www/html/.local/isolated-regression-9bauoi0z/tests/clean_app_routes_v119.php:14
+Stack trace:
+#0 /var/www/html/.local/isolated-regression-9bauoi0z/tests/clean_app_routes_v119.php(14): assert()
+#1 {main}
+  thrown in /var/www/html/.local/isolated-regression-9bauoi0z/tests/clean_app_routes_v119.php on line 14

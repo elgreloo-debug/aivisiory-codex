@@ -1,0 +1,1 @@
+PASS 86 retention inventory/read-only/new-schema checks; probe table and fixtures removed
