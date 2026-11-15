@@ -1,5 +1,5 @@
 {
-  "version": "first-pilot-20261115-v1",
+  "version": "first-pilot-20261115-v2",
   "status": "NO_GO",
   "billing": "FREE_ONLY",
   "publication_authorized": false,
@@ -24,9 +24,10 @@
         "Forecast or guaranteed improvement"
       ],
       "blockers": [
-        "P05 content/metric source contract",
-        "Manual screen-reader/Safari/PDF-UA acceptance"
-      ]
+        "Manual screen-reader/Safari/PDF-UA acceptance",
+        "Final full criteria review including operational limits and source authenticity claims"
+      ],
+      "local_method": "decline-content-daily-20261115"
     }
   ],
   "readiness_checklist": "docs/FIRST_PILOT_ACCEPTANCE_RU.md",

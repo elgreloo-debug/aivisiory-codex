@@ -1,0 +1,38 @@
+[
+  {
+    "test": "tests/decline_content_comparison_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Different content,metric,timezone incomparable;missing\\/malformed context fail closed;JSON key order immaterial\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/comparison_nested_metrics_20261110.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"assertions\":28,\"scope\":\"Actual nested producer leaves,dotted collision guard,missing\\/null\\/provenance integrity andresource caps\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/comparison_top_level_reasons.php",
+    "exit": 0,
+    "output": "PASS 54 top-level comparison branch/HTML/PDF/immutability checks\n",
+    "error": ""
+  },
+  {
+    "test": "tests/comparison_source_context_20261110.php",
+    "exit": 255,
+    "output": "",
+    "error": "PHP Fatal error:  Uncaught RuntimeException: isolated comparison versions in /var/www/html/tests/comparison_source_context_20261110.php:6\nStack trace:\n#0 /var/www/html/tests/comparison_source_context_20261110.php(17): cx()\n#1 {main}\n  thrown in /var/www/html/tests/comparison_source_context_20261110.php on line 6\n"
+  },
+  {
+    "test": "tests/comparison_periods_20261110.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"assertions\":86,\"producer_metrics\":16,\"scope\":\"Compound parent\\/child consistency,overlap,snapshot shape,calendar boundaries,actual producers andHTML\\/PDF reasons\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/integration/decline_comparison_20261113.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":1064,\"pdf_text_checks\":80,\"fixtures_cleaned\":8,\"scope\":\"Actual disposable MySQL reanalysis and scalar comparisons both origins\\/four locale aliases; legacy snapshots are in-memory; actual HTML\\/PDF text, not browser\\/visual\\/PDF-UA\"}\n",
+    "error": ""
+  }
+]

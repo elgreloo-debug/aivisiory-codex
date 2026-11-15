@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SCOPED_COMPARISON",
+  "sha256": {
+    "src/ServiceWorkbench/ReportComparison.php": "cae7dd3af81036129fbfcfd30a19881d87b50db52f602cce3623bdf8e8ad4155",
+    "tests/decline_content_comparison_20261115.php": "072f8842c36e7035b8feca941280d9122e5f2d258f3e8e86cdbb747d7b9edf60",
+    "tests/comparison_source_context_20261110.php": "40031bc6986c26ff0a8f860eca1aa6556b75c5db4a4a9ad1ce3334f784d2a1e3",
+    "config/first_pilot_scope_20261115.json": "85782c9838fb4799b9893808ed0401ee10e3c9acbe030d14af4c6145fc59a752",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "6a37c567bf66f691e5a0bc20b72c6e3938ab680fddf2fa9ebb27d3235de89824",
+    "docs/CODEX_PROGRESS.md": "780cf8dc0eab8c7f6ee0ade989a3184ecacb5f8c5ea425aec897a3d231a22dba",
+    "verification/decline-content-comparison-2026-11-15/checks.json": "f91354086b390427e2ce69b34563557e6756e963999c3c68b91af0b8104326b1",
+    "verification/decline-content-comparison-2026-11-15/final.json": "bb2492c23aee27c877c250738ebe199b2fec47b01509e94954ca8a780d93f298"
+  }
+}

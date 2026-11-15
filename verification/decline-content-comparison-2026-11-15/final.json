@@ -1,0 +1,13 @@
+{
+  "status": "PASS_SCOPED",
+  "new_checks": 52,
+  "regression_checks": [
+    28,
+    54,
+    193,
+    86,
+    1064
+  ],
+  "version_assertion_updated": true,
+  "full_acceptance": false
+}
