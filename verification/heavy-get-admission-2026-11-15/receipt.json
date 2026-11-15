@@ -1,0 +1,53 @@
+{
+  "status": "PASS_BOUNDED_HEAVY_GET_ADMISSION",
+  "base_commit": "9e2b85be2d72aec0e8ca1eb091bb928152e36b99",
+  "stage": {
+    "completed": 4,
+    "total": 4
+  },
+  "guard_checks": 47,
+  "unique_php_profiles": 6,
+  "authoritative_http_profile": "http-r3/browser.json",
+  "http_checks": 65,
+  "known_failure": "Initial HTTP test exposed missing PageSetText dependency in PageSetPdf; dependency added and actual export passed in r2/r3. Failed probe retained.",
+  "scope": "Pilot project synchronous slot shared by POST analyses and selected GET exports/comparisons; ordinary reads and control routes excluded",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "global_flags_enabled": false,
+  "remaining": [
+    "Combined synchronous and durable queue budget",
+    "Other endpoints/CLI and host/cluster CPU/RSS/disk/deadline",
+    "Manual accessibility and full service/factor acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/heavy_get_admission_stage_20261115.json": "aff1fc368c43ba6fc4fb30e4f40557b24c8fadca75e6ae8c1f30432b53be1c2f",
+    "docs/CODEX_PROGRESS.md": "0d07c32a09e226370ccbde76bb810e9159362ef8deb4321c1516ae019c17f7d3",
+    "docs/CURRENT_STATUS_RU.md": "09971de84d8762e35bd22a843f55100c17c612ef416c9fa9936c1ac1d2a612bb",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "d0d9b037bb2dd05f7195c039ddeea71577b9e395e75f0df8c7f543d11e837df6",
+    "public/api/local_reports.php": "006b18eeab7acb0294216fd7530201be70d44a3571fa98e83f5e5a097d276693",
+    "src/LocalAnalysis/SynchronousAnalysisGate.php": "91900809aedc5103f2c0474acb978c7f417afa0c7ee88123f6fb9b0feba29bac",
+    "src/PageSet/PageSetPdf.php": "4fa90aa1ad0a3caf58075f1b8ca2e4cc9a4cb28e855427014fa095f8a338d118",
+    "src/ServiceWorkbench/Text.php": "ea4be566f419874691d6ed2c31f1c7e7404a70ea0a10f49087f907ac8452ac39",
+    "tests/browser_synchronous_analysis_gate_20261115.py": "e61d9ed7514cde53a47501d7f03512228bc273d2b9defd2235d8adebbb3b44ce",
+    "tests/integration/synchronous_analysis_gate_20261115.php": "a751a77ad7ec84e2e430dbe648b99f7833ed1bd0814f137bf20fe29ec178b926",
+    "verification/heavy-get-admission-2026-11-15/health.json": "3e5b9adf7ea20186915093328b87ff4545b47614e0c6fadf98576b289a952304",
+    "verification/heavy-get-admission-2026-11-15/http-r2/browser.json": "195ebde2c62869dfcd3a9c67c1bf4dc01ad3d7e5f9980eca71666b84c0d0c4c1",
+    "verification/heavy-get-admission-2026-11-15/http-r3/browser.json": "cf44859b13c5679bae5c47dd8a89a1b3c29c4ffeb231cd16b7116fcb470a887c",
+    "verification/heavy-get-admission-2026-11-15/http/browser.json": "b11da29fb02a801d1e229aa7c070c8027b28c1d6b816f4645c7aa6e9397319f2",
+    "verification/heavy-get-admission-2026-11-15/php/report-logs/0-synchronous_analysis_gate_20261115.log": "80e5b18447deb383bcacbd583a314e598d3434fb8d2ce768449e878760034148",
+    "verification/heavy-get-admission-2026-11-15/php/report-logs/1-comparison_integrity_20261105.log": "503e481c9aa68358e278df98f701257a8a7648ab438fc1bb98fb0b242c73ab5a",
+    "verification/heavy-get-admission-2026-11-15/php/report-logs/2-comparison_nested_metrics_20261110.log": "f61555cd2aa5dbed178744f8d0cbaa0b457088e63f19580032bd45f9b377f514",
+    "verification/heavy-get-admission-2026-11-15/php/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/heavy-get-admission-2026-11-15/php/report.json": "03a008978072da32945391fc52aa4c77fd77df35a9c890baec5c25d59d03465d",
+    "verification/heavy-get-admission-2026-11-15/regression/report-logs/0-content_error_translations_20261115.log": "5a744ee914afaea7cadf7a0df44c877830d9a2dadae87faaa11726309090346f",
+    "verification/heavy-get-admission-2026-11-15/regression/report-logs/1-comparison_display_labels_20261115.log": "17070f47ff5110e11adae350e64e5c8b5ba524213c98ea6770b355786eaf80ce",
+    "verification/heavy-get-admission-2026-11-15/regression/report-logs/2-comparison_source_context_20261110.log": "711a075c153674eb300150e640749638d47a5c941492c459b46c1f5a9242ad24",
+    "verification/heavy-get-admission-2026-11-15/regression/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/heavy-get-admission-2026-11-15/regression/report.json": "effacff2ff9e1e5a19469a218d8a216645b02d9138b055cb64fa299972e94d00"
+  }
+}

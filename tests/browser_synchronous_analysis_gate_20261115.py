@@ -53,7 +53,13 @@ try:
   else:raise RuntimeError('REAL_HTTP_DID_NOT_ACQUIRE_GATE')
   check('real first HTTP pending',not future.done())
   start=time.monotonic();read=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&report_kind=service');check('same-session GET proceeds while analysis blocked',read.status==200 and time.monotonic()-start<3)
+  for query in ['report_kind=service&report_id=1&format=pdf','report_kind=service&report_id=1&format=csv','report_kind=service&compare_baseline=1&compare_current=2','report_kind=service&compare_baseline=1&compare_current=2&format=pdf','report_kind=page_set&report_id=1&format=pdf']:
+   r=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&'+query)
+   check('heavy GET shares POST slot '+query,r.status==429 and r.json()['error']=='SYNCHRONOUS_ANALYSIS_BUSY' and r.headers.get('retry-after')=='1')
+   check('busy exports have no download header '+query,'content-disposition' not in r.headers)
   for lang in ['en','ru','uk','ua']:
+   nav=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id=1&format=pdf&lang='+lang,headers={'Sec-Fetch-Mode':'navigate'})
+   check('localized navigation busy '+lang,nav.status==429 and 'text/html' in nav.headers.get('content-type','') and 'SYNCHRONOUS_' not in nav.text() and '<main><h1>' in nav.text() and 'content-disposition' not in nav.headers)
    page.goto(b+'/analysis-workspace?project_id='+str(project)+'&lang='+lang);panel=page.locator('#service-form').locator('xpath=ancestor::details[1]');panel.evaluate('(e)=>e.open=true');page.select_option('#service-select','decline_detection');page.fill('#service-field-history',json.dumps(history));c=page.locator('#workspace-config').evaluate('(e)=>JSON.parse(e.textContent)')
    with page.expect_response(lambda r:'/api/local-reports' in r.url and r.request.method=='POST') as response:page.click('#service-run')
    r=response.value;check('cross-server busy429 '+lang,r.status==429 and r.json()['error']=='SYNCHRONOUS_ANALYSIS_BUSY');check('short retry header '+lang,r.headers.get('retry-after')=='1');page.wait_for_function('(text)=>document.getElementById("service-message").textContent===text',arg=c['service_errors']['analysis_busy']);check('localized API and UI '+lang,r.json()['message']==c['service_errors']['analysis_busy']);check('alert and focus '+lang,page.locator('#service-message').evaluate('(e)=>e===document.activeElement&&e.getAttribute("role")==="alert"'))
@@ -75,6 +81,17 @@ try:
   r=context.request.post(b+'/api/local-reports',data=local);check('local analysis saves with gate',r.status==201);check('local success releases gate',not support('held')['held']);r=context.request.post(b+'/api/local-reports',data=local);check('local replay unchanged',r.status==200 and r.json()['replayed'])
   pages={'csrf':csrf,'project_id':project,'report_kind':'page_set','pages':[{'url_id':u,'html':html} for u in urls],'request_key':secrets.token_hex(16),'lang':'ua'}
   r=context.request.post(b+'/api/local-reports',data=pages);check('page-set saves with gate',r.status==201);check('page-set success releases gate',not support('held')['held']);r=context.request.post(b+'/api/local-reports',data=pages);check('page-set replay unchanged',r.status==200 and r.json()['replayed'])
+  page_set_id=r.json()['report_id']
+  for kind,rid,fmt,mime in [('service',saved['report_id'],'pdf','application/pdf'),('service',saved['report_id'],'csv','text/csv'),('page_set',page_set_id,'pdf','application/pdf')]:
+   exported=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&report_kind='+kind+'&report_id='+str(rid)+'&format='+fmt+'&lang=ua')
+   check('valid export after release '+kind+fmt,exported.status==200 and mime in exported.headers.get('content-type','') and len(exported.body())>0)
+   check('export releases slot '+kind+fmt,not support('held')['held'])
+  compared=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&report_kind=service&compare_baseline='+str(saved['report_id'])+'&compare_current='+str(saved['report_id']))
+  check('invalid comparison releases slot',compared.status==422 and not support('held')['held'])
+  for fmt in ['json','pdf']:
+   compared=context.request.get(b+'/api/local-reports?project_id='+str(project)+'&report_kind=service&compare_baseline='+str(saved['report_id'])+'&compare_current='+str(retried.value.json()['report_id'])+'&group_by=__metrics&format='+fmt+'&lang=ru')
+   check('valid comparison '+fmt,compared.status==200 and ('application/pdf' if fmt=='pdf' else 'application/json') in compared.headers.get('content-type','') and len(compared.body())>0)
+   check('comparison releases slot '+fmt,not support('held')['held'])
   check('no page errors',not page_errors);browser.close()
  done=True
 finally:

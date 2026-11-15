@@ -1,0 +1,38 @@
+{
+  "version": "heavy-get-admission-20261115-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "route_precedence_and_shared_slot",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "localized_navigation_and_api_busy",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "exports_comparison_release_and_regression",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "proof_cleanup_and_health",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "protected": [
+    "GET service PDF/CSV by report_id",
+    "GET service comparison JSON/PDF",
+    "GET page_set PDF by report_id"
+  ],
+  "ordinary_reads_excluded": true,
+  "pilot_globally_enabled": false,
+  "combined_with_queue_budget": false,
+  "evidence": "verification/heavy-get-admission-2026-11-15/receipt.json",
+  "remaining": [
+    "combined synchronous and durable queue resource budget",
+    "other endpoints and CLI",
+    "host/cluster CPU/RSS/disk/deadline",
+    "manual browser and PDF accessibility acceptance"
+  ]
+}
