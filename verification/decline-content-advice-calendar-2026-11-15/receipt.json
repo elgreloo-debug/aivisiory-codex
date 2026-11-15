@@ -1,0 +1,75 @@
+{
+  "status": "PASS_BOUNDED_ADVICE_CALENDAR",
+  "base_commit": "fd8f3f9dbfd586093c375c27adae8fec21b62057",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "items": [
+      "content advice corrected without generic expansion",
+      "literal locale/origin and actual HTML/PDF checks",
+      "MySQL maximum report and current-text smoke"
+    ]
+  },
+  "targeted_profiles": 7,
+  "checks": [
+    40,
+    106,
+    1376,
+    40,
+    64,
+    28,
+    47
+  ],
+  "current_text_smoke": {
+    "seconds": 2.325,
+    "cycles": 8,
+    "checks": 64
+  },
+  "prior_sustained_scope": {
+    "receipt": "verification/decline-content-sustained-2026-11-15/receipt.json",
+    "changed_source_files": [
+      "src/ServiceWorkbench/DeclineRecommendations.php"
+    ],
+    "new_sustained_run_on_current_text": false,
+    "reason": "Only content advice wording changed afterward;dense budgets and short persistence tested,prior timing/RSS not advertised as new current-text endurance"
+  },
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "pilot": "NO_GO"
+  },
+  "assessment": {
+    "functional_scope": "PASS for targeted advice,locale,persistence and PDF profiles",
+    "full_release": "Still blocked by manual acceptance,full semantic review and operations",
+    "next_priority": "Shared per-project budget across offline/SEO/Groq queues"
+  },
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "0e836ecd01b573d646fc0bba5f4774f28e75e834422038420dd5f0b47355ff88",
+    "docs/CODEX_PROGRESS.md": "885f8081b7bf1c78adcaeab4b356bd844fecbfc21b3e16a793e6a220f75a074c",
+    "docs/CURRENT_STATUS_RU.md": "aa0600c9f84cba1141e1d001ec146766066c5a7c92237af1679768a61fca8fef",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "412915bad1ecd8213d3ffbdd3fa4fa56959440d6f2d512c7996415904ed2e7f6",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "d565c32bd0d213b25d0bfbfb4c39111c1c644f7af4eae8dca47d7113ebd1bee0",
+    "tests/decline_content_advice_calendar_20261115.php": "3bcf6668cff5e2493707a73476f00e302c6dffae70fed2cf329a83474d4dab8a",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/plan.json": "ef04078aa262ea4dd70dbc3b78b4a284839a15f75d2ceb7f4dd04e72c841b522",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/results.json": "0979fe369d5a39bf31845dd87bb95b65c919b519e316c443db9f4bec15460655",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/worker-0.json": "9125fdd397b6eea23e6c8378b15431efc33a6ac03e86fc2e405e99d26e9911c3",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/worker-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/worker-1.json": "df748d496ccd6c099b2292de10be2218e91904567cec64dd8dc20e131ea8ee79",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/worker-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/worker-2.json": "8656fa2b869fbe26f3000e7e6b4970d2d14eea9a861ea232335dc985d03de114",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/worker-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/worker-3.json": "ebf9e3b3290fafd5720833c16ebc8b5bc56b72ea90ace1107908fbc493ff7c87",
+    "verification/decline-content-advice-calendar-2026-11-15/current-text-smoke/worker-3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/decline-content-advice-calendar-2026-11-15/report-logs/0-decline_content_advice_calendar_20261115.log": "3ed069819f350a9119923f85b6992a89ec3aa0ba9252e7cd9deb8b0b74180467",
+    "verification/decline-content-advice-calendar-2026-11-15/report-logs/1-decline_specific_advice_20261113.log": "b7a6a533096ce0c59e8e729705c9f3f88e675045aa403b0f5a17cee4c527fde0",
+    "verification/decline-content-advice-calendar-2026-11-15/report-logs/2-decline_content_semantics_20261115.log": "d51e4e7eef0596e08115d4376ad72021609f30577f43ab9c67ccb59db3d514c0",
+    "verification/decline-content-advice-calendar-2026-11-15/report-logs/3-decline_content_chain_20261115.log": "3d292bb0c1d4ffbf1a1b4c99afaa1cb21ac5423e51050d5a2d75fd7c8c27f64a",
+    "verification/decline-content-advice-calendar-2026-11-15/report-logs/4-decline_content_pdf_compact_20261115.log": "1b1717feb73a5ce66606abc11e865bc4f83d6f9133b5e19e59f8849c985f14b1",
+    "verification/decline-content-advice-calendar-2026-11-15/report-logs/5-decline_content_chain_20261115.log": "f2abea94048c91fdd2e9d01f04413391917620b8e82c0e0752cb630a62551f6c",
+    "verification/decline-content-advice-calendar-2026-11-15/report-logs/6-decline_content_maximum_20261115.log": "fc9a4b2e96c68af504b85e880c59046cbcef260adf92de28a1b72da946eb8009",
+    "verification/decline-content-advice-calendar-2026-11-15/report-logs/environment.log": "22f4e00a64d212ffe84b41345a6efab20b658f3ab35522cd510a81bcb5d767c2",
+    "verification/decline-content-advice-calendar-2026-11-15/report.json": "870600627eccbfffa9058bd3fb793f332d5a9bd4f778203c79a38ffd5096189c"
+  }
+}

@@ -1,0 +1,1 @@
+{"status":"PASS","worker":2,"seconds":2.000369106,"cycles":2,"checks":16,"report_bytes_written":24283,"cycle_ms":{"p95":11.223202,"max":12.308635},"warm_rss_bytes":null,"final_rss_bytes":28971008,"max_sampled_rss_bytes":28971008,"php_peak_bytes":4194304,"samples":[{"cycle":1,"rss_bytes":28925952,"php_bytes":4194304}]}
