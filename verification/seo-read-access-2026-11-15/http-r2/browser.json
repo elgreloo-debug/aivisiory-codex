@@ -1,0 +1,44 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "active status HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "active aggregate HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "other project job hidden",
+      "status": "PASS"
+    },
+    {
+      "name": "project revoke page-check-job",
+      "status": "PASS"
+    },
+    {
+      "name": "project revoke seo-queue-summary",
+      "status": "PASS"
+    },
+    {
+      "name": "tenant revoke page-check-job",
+      "status": "PASS"
+    },
+    {
+      "name": "tenant revoke seo-queue-summary",
+      "status": "PASS"
+    },
+    {
+      "name": "restored membership HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "write method rejected",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual local HTTP SEO status/summary,project and tenant revocation,restore,wrong-project hiding;synthetic own fixtures"
+}

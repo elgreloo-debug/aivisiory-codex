@@ -1,0 +1,20 @@
+[
+  {
+    "test": "tests/decline_pdf_labels_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":32,\"scope\":\"Actual PDF Unicode evidence labels,percentage and review status EN\\/RU\\/UK\\/UA\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/decline_content_pdf_compact_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":64,\"pdf_bytes\":{\"en\":490456,\"ru\":499763,\"uk\":497670,\"ua\":497670},\"scope\":\"Shared content printed once,all finding IDs and endpoints retained,no mutation;not visual\\/manual acceptance\"}\n",
+    "error": ""
+  },
+  {
+    "test": "tests/integration/decline_content_maximum_20261115.php",
+    "exit": 0,
+    "output": "{\"status\":\"PASS\",\"checks\":47,\"report_bytes\":{\"en\":4419597,\"ru\":4754582,\"uk\":4758863,\"ua\":4758863},\"peak_bytes\":55734272,\"scope\":\"Actual disposable MySQL:365 integer points\\/358 alerts with2047byteURL fully saved andPDF EN\\/RU\\/UA,replay,ACL,366 rejected; other service512KiB unchanged\"}\n",
+    "error": ""
+  }
+]

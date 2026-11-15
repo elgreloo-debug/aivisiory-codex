@@ -1,0 +1,29 @@
+[
+  {
+    "locale": "en",
+    "pages": 2,
+    "tagged": "yes",
+    "review_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "locale": "ru",
+    "pages": 2,
+    "tagged": "yes",
+    "review_pages": [
+      1,
+      2
+    ]
+  },
+  {
+    "locale": "uk",
+    "pages": 2,
+    "tagged": "yes",
+    "review_pages": [
+      1,
+      2
+    ]
+  }
+]

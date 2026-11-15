@@ -1,0 +1,5 @@
+{
+  "exit": 255,
+  "output": "",
+  "error": "PHP Fatal error:  Uncaught RuntimeException: nonterminal review must be counted in /var/www/html/tests/integration/queue_health_review_20261115.php:6\nStack trace:\n#0 /var/www/html/tests/integration/queue_health_review_20261115.php(9): qr()\n#1 {main}\n  thrown in /var/www/html/tests/integration/queue_health_review_20261115.php on line 6\n"
+}

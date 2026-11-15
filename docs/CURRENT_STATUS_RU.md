@@ -124,3 +124,8 @@ Raw browser import локально 2/2: [контракт](RAW_SOURCE_IMPORT_RU
 ## Автономный проход 15 ноября: актуальное дополнение
 
 [Отчёт и остаток](AUTONOMOUS_WORK_2026_11_15_RU.md). P05: конкуренция/ограниченная нагрузка, локализованные ошибки и focus, компактный PDF, safe-integer float guard. Raw staging fail-closed и backup CLI KEEP validation усилены. Operations READY; одна копия аутентифицирована. Новый restore drill BLOCKED административными правами; создание временного пользователя отклонено auto-review и не выполнялось. Retention inventory read-only78tables/unreviewed0. Полные0/35,0/349 не повышены; API/production/списания выключены.
+
+
+## Продолжение P0: доступ к SEO и неопределённые операции
+
+Исправлен воспроизведённый пропуск project/revocation guard в SEO status и library read.9 MySQL+9 HTTP,47 queue-limit regression PASS. REVIEW_REQUIRED теперь даёт немедленный health/alert сигнал для незавершённых offline jobs,без финансовых изменений;8 новых checks PASS. Контентный PDF P05 получил локализованные подписи;ассистент просмотрел6 страниц выбранного EN/RU/UA примера,32labels+64compact+47dense PASS. Это не полная визуальная/PDF-UA приёмка. Полные0/35,0/349;production/API/списания выключены.

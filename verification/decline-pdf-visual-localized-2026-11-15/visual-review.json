@@ -1,0 +1,28 @@
+{
+  "status": "PASS_SELECTED_SYNTHETIC_PAGES",
+  "reviewer": "assistant visual inspection via view_image",
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "pages_reviewed": 6,
+  "findings_fixed": [
+    "RU/UA technical field labels",
+    "ISSUE and SERVICE_OPPORTUNITY replaced with localized content-branch labels"
+  ],
+  "observations": [
+    "No clipped or overlapping text observed on these six pages",
+    "Cyrillic Unicode rendered legibly",
+    "Dates and percent values preserved",
+    "A finding can continue onto next page;sequence remains chronological"
+  ],
+  "tagged_metadata": "yes;not a PDF/UA conformance certification",
+  "not_accepted": [
+    "All35 service PDF visual coverage",
+    "Actual screen-reader reading order",
+    "Safari",
+    "Full PDF/UA conformance",
+    "All boundary layouts"
+  ]
+}

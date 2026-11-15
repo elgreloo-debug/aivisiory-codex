@@ -1,0 +1,5 @@
+{
+  "exit": 255,
+  "output": "",
+  "error": "PHP Fatal error:  Uncaught RuntimeException: revoked project peer must not read job in /var/www/html/tests/integration/seo_job_read_access_20261115.php:6\nStack trace:\n#0 /var/www/html/tests/integration/seo_job_read_access_20261115.php(10): sra()\n#1 {main}\n  thrown in /var/www/html/tests/integration/seo_job_read_access_20261115.php on line 6\n"
+}

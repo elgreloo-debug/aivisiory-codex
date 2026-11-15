@@ -71,14 +71,14 @@ final class SeoJobQueue {
  }
  /** Tenant-scoped aggregate, no cross-tenant information. */
  public static function summary(\PDO $db,int $tenant,int $project,int $user):array {
-  $q=$db->prepare("SELECT j.status,COUNT(*) AS total FROM seo_jobs j JOIN tenant_memberships tm ON tm.tenant_id=j.tenant_id AND tm.user_id=:actor WHERE j.tenant_id=:tenant AND j.project_id=:project GROUP BY j.status");
+  $q=$db->prepare("SELECT j.status,COUNT(*) AS total FROM seo_jobs j JOIN tenant_memberships tm ON tm.tenant_id=j.tenant_id AND tm.user_id=:actor AND tm.revoked_at IS NULL JOIN project_memberships pm ON pm.tenant_id=j.tenant_id AND pm.project_id=j.project_id AND pm.user_id=tm.user_id AND pm.revoked_at IS NULL JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id WHERE j.tenant_id=:tenant AND j.project_id=:project GROUP BY j.status");
   $q->execute(['actor'=>$user,'tenant'=>$tenant,'project'=>$project]);
   $out=['queued'=>0,'running'=>0,'completed'=>0,'failed'=>0];
   foreach($q->fetchAll(\PDO::FETCH_ASSOC) as $row){if(array_key_exists($row['status'],$out))$out[$row['status']]=(int)$row['total'];}
   return $out;
  }
  public static function status(\PDO $db,int $tenant,int $project,int $user,int $id):?array {
-  $q=$db->prepare('SELECT j.id,j.status,j.attempts,j.check_id,j.error_code,j.created_at,j.updated_at FROM seo_jobs j JOIN tenant_memberships tm ON tm.tenant_id=j.tenant_id AND tm.user_id=:actor WHERE j.id=:id AND j.tenant_id=:t AND j.project_id=:p LIMIT 1');
+  $q=$db->prepare('SELECT j.id,j.status,j.attempts,j.check_id,j.error_code,j.created_at,j.updated_at FROM seo_jobs j JOIN tenant_memberships tm ON tm.tenant_id=j.tenant_id AND tm.user_id=:actor AND tm.revoked_at IS NULL JOIN project_memberships pm ON pm.tenant_id=j.tenant_id AND pm.project_id=j.project_id AND pm.user_id=tm.user_id AND pm.revoked_at IS NULL JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id WHERE j.id=:id AND j.tenant_id=:t AND j.project_id=:p LIMIT 1');
   $q->execute(['actor'=>$user,'id'=>$id,'t'=>$tenant,'p'=>$project]);$row=$q->fetch(\PDO::FETCH_ASSOC);return $row?:null;
  }
  public static function claim(\PDO $db,string $token):?array {

@@ -4,13 +4,13 @@
 
 Владелец поручил автономно выполнять доступные задачи по [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), не останавливаться после каждого пакета. Production, публикации, платежи и реальные API не включать. Полная приёмка 0/35 и 0/349; baseline146 bounded/203unproven не повышен. Старый decline7/8 — отдельный исторический scope.
 
-## Последний пакет: мониторинг SEO и readiness операций
+## Последний автономный проход: SEO ACL,review monitoring,PDF
 
-Общий QueueHealth теперь учитывает SEO counts, старые queued и stale running по updated_at. Только чтение; задания не перезапускаются и не завершаются автоматически.13 MySQL/alert checks+47 queue-limit regression PASS. Локальное уведомление без URL задания.
+Воспроизведён P0-дефект SEO status: endpoint безproject guard,library read безproject/revoked membership. Исправлены endpoint иSQL status/summary.9MySQL+9HTTP+47queue races PASS,3 staticprofiles PASS. History/diff уже имеют project/url guards. Проверки доисправления сохранены;tenantrevoke401/projectrevoke403.
 
-operations_health проверяет все включённые задачи: FAILED/NEEDS_REVIEW/missing/stale и ошибку уведомления нельзя скрыть успешным health. Health freshness180сек сохранён, другие задачи имеют interval+grace (60..3600сек); disabled исключены, свежий RUNNING допускается.23 rules+7 CLI+10 backup alerts PASS. Неправильное первоначальное повторное применение health grace исправлено до сохранения; это не изменение SLA.
+Review monitoring: REVIEW_REQUIRED немедленно сигнализируется даже для незавершённого offlinejob;8 новых checks,баланс/operation неизменены. SEO13/backup alerts10/readiness23+7 regression PASS. Автоперезапуска/снятия резерва нет.
 
-Новые доказательства: verification/seo-queue-health-2026-11-15/receipt.json и verification/operations-readiness-2026-11-15/receipt.json. Restore privilege blocker не обходился; текущий планировщик проверен отдельно. Полная приёмка0/35,0/349 не повышена.
+Визуально просмотрены6 страниц синтетического P05 PDF EN/RU/UA. Исправлены технические статусы/подписи наблюдений только контентнойветки.32labels+64compact+47dense PASS;навыбранныхстраницах кириллица/переносы читаемы,обрезаний/наложений не обнаружено. Tagged=yes неравноPDF/UA;screen-reader/Safari/полнаяматрица остаются открыты. [Отчёт и остаток](AUTONOMOUS_WORK_2026_11_15_RU.md). Own obsolete unsealed pre-fix exports удалены,исходныйRU-дефект иактуальные образцы сохранены.
 
 ## Последняя автономная работа
 

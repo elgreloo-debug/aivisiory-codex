@@ -1,0 +1,17 @@
+{
+  "kept_before_fix": [
+    "ru.pdf",
+    "ru-page-1.png",
+    "metadata.json"
+  ],
+  "removed_own_superseded_unsealed_files": [
+    "en.pdf",
+    "en-page-1.png",
+    "en-page-2.png",
+    "uk-page-2.png",
+    "uk-page-1.png",
+    "uk.pdf",
+    "ru-page-2.png"
+  ],
+  "reason": "Retain concrete original localization defect and all current localized samples,avoid redundant pre-fix exports"
+}
