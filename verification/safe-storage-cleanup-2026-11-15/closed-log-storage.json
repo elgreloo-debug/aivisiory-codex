@@ -1,0 +1,21 @@
+{
+  "status": "PASS_VERIFIED_ARCHIVE_AND_PURGE",
+  "archived_files": [
+    "binlog.000030",
+    "binlog.000031"
+  ],
+  "file_sha256": {
+    "binlog.000030": "3526240db9c0e298a124da4e7f463c1ab7dd4c550b5c389a0a22433d4d2d8e2b",
+    "binlog.000031": "65746a98abc5160aac0fdfc65f9677c233fb905d7d8e31ee560c9182866ef239"
+  },
+  "archive_sha256": "2ed83298af456886388b0fbb74a12cf94c3280407efdcb3d9a9d25aebb22afba",
+  "archive_bytes": 17431207,
+  "retained_current_binlog": "binlog.000032",
+  "replication_channels": 0,
+  "replicas": 0,
+  "free_before_bytes": 2270130176,
+  "free_after_bytes": 2559311872,
+  "data_volume_removed": false,
+  "automatic_expiry_enabled": false,
+  "private_archive_git_ignored": true
+}

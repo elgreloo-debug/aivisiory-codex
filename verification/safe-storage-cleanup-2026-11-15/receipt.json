@@ -1,0 +1,32 @@
+{
+  "status": "PASS_SAFE_STORAGE_CLEANUP",
+  "date": "2026-11-15",
+  "base_commit": "096e50e",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "delta": 3,
+    "scope": "Safe Git storage compaction, obsolete generated cache removal and verified closed-binlog archival"
+  },
+  "git_objects_preserved": 11395,
+  "refs_preserved": true,
+  "reflog_expiry_disabled_for_gc": true,
+  "working_mysql_volume_preserved": true,
+  "active_binlog_preserved": "binlog.000032",
+  "private_archives_preserved": true,
+  "provider_calls": 0,
+  "app_tests_repeated": false,
+  "remaining": "Current free space about2.4GiB is below3GiB full-drill preflight; unique data retained",
+  "sha256": {
+    "config/storage_cleanup_stage_20261115.json": "6b3bfd3998758472c6e2c3cb176908809683c973134fb9140b2f3de3e5ba11a8",
+    "docs/CODEX_PROGRESS.md": "c837818e28c31449b347257ae57ce436f0b27a4ae80e9c09eb55d97bc48db6b1",
+    "docs/CURRENT_STATUS_RU.md": "21d5bb58b1ee997e0db9e0cc0b6d2a374dec8ab88b3e6d6525e6d9570978dc3b",
+    "docs/PHP_MYSQL_RECOVERY_RU.md": "7ad730ff3c70c434b1b7d99974420a426761afaaeae60508e6f394274ad47907",
+    "docs/SAFE_STORAGE_CLEANUP_RU.md": "788dfc7cae4b2ad300ce3b08c709a5372e7904b681830f9aa0a9b1443cb91c14",
+    "verification/safe-storage-cleanup-2026-11-15/closed-log-storage.json": "86338bb30ace9072d2b19dc9e1114e45d3a4889ff8d8c49386661539c86cb740",
+    "verification/safe-storage-cleanup-2026-11-15/git-storage.json": "6647b3ab675bff002c082d82d2848bec93d12ed17970e6b47331c95e90a1eadb",
+    "verification/safe-storage-cleanup-2026-11-15/python-cache.json": "906307c7bb0c3f09a88454abecdad3c99597cb6694fe021124b6a1cabcbcaaac",
+    "verification/safe-storage-cleanup-2026-11-15/runtime.json": "b9078e87d47d4dad9d8b7244152c39c5641f9edbfe56a85ee093b660e43e53a3",
+    "verification/safe-storage-cleanup-2026-11-15/summary.json": "c6141b310d3f5bf6dffe50eaf8cc7a4e727e312b3f3f28575379178a43861f86"
+  }
+}

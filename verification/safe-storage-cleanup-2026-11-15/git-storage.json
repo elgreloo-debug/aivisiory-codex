@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "method": "git gc --no-prune; reflog expiry disabled",
+  "object_count_before": 11395,
+  "object_count_after": 11395,
+  "object_set_unchanged": true,
+  "refs_unchanged": true,
+  "object_list_sha256": "5967c67107e91348c43f5b7e60820ec9786aa115179c7254a7869f2e79b06c12",
+  "before_count_objects": "count: 6634\nsize: 326528\nin-pack: 4761\npacks: 1\nsize-pack: 30033\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0\n",
+  "after_count_objects": "count: 0\nsize: 0\nin-pack: 11395\npacks: 2\nsize-pack: 73116\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0\n",
+  "free_before_bytes": 1972428800,
+  "free_after_bytes": 2270126080,
+  "fsck_before": "PASS",
+  "fsck_after": "PASS",
+  "prune_enabled": false
+}

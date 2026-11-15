@@ -94,3 +94,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября — isolated MySQL/TCP recovery и bounded soak3/3 (+3)
 
 8crash+8TCP checks и60.23s/4writer/944wallet cycles PASS; основной MySQL не останавливался. Собственная отдельная БД/volume/credentials удалены. Disk monitor доказал LOW→healthy при реальном временном disk pressure. Для повтора требуется≥3GiB, сейчас≈1.8GiB; долгую нагрузку/потерю хоста/COMMIT-ack loss и production не закрывать. [Receipt](../verification/db-network-soak-2026-11-15/receipt.json), [подробности/блокеры](DB_NETWORK_FAULTS_RU.md). Полные0/35,0/349 сохранены.
+
+
+## 15 ноября — safe storage cleanup3/3 (+3)
+
+Свободный диск≈2.4GiB вместо1.8GiB:Git упакован без удаления11395objects/refs/reflog, unused build cache/pyc удалены, closed binlog30/31 приватно заархивированы с SHA-256 перед штатным PURGE. Активный32, DB volume, backup/ключи/доказательства сохранены. DB/operations READY, оба контейнера healthy. [Receipt](../verification/safe-storage-cleanup-2026-11-15/receipt.json), [подробности и предел очистки](SAFE_STORAGE_CLEANUP_RU.md). Для full MySQL drill всё ещё нужен запас≥3GiB; уникальные данные ради этого не удалять. Полные0/35,0/349 прежние.

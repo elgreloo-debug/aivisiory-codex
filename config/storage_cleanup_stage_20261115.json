@@ -1,0 +1,23 @@
+{
+  "version": "storage-cleanup-20261115-v1",
+  "scope": "Safe Git compaction, unused generated caches and verified closed-binlog storage optimization; no removal of unique data or sealed proof",
+  "denominator": 3,
+  "current_completed": 3,
+  "tasks": [
+    {
+      "id": "git_storage_compaction",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/safe-storage-cleanup-2026-11-15/receipt.json"
+    },
+    {
+      "id": "obsolete_generated_cache_removal",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/safe-storage-cleanup-2026-11-15/receipt.json"
+    },
+    {
+      "id": "verified_closed_binlog_archival",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/safe-storage-cleanup-2026-11-15/receipt.json"
+    }
+  ]
+}

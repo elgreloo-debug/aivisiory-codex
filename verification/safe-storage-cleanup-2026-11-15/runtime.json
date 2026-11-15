@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "containers": [
+    {
+      "name": "aivisiory-audit-20261103-mysql-1",
+      "status": "healthy"
+    },
+    {
+      "name": "aivisiory-audit-20261103-scheduler-1",
+      "status": "healthy"
+    }
+  ],
+  "db_ready": true,
+  "operations_ready": true,
+  "existing_data_volume_preserved": true,
+  "active_images_preserved": [
+    "mysql:8.4",
+    "aivisiory-dev:php83"
+  ],
+  "build_cache_reclaimed_reported_bytes": 6233000,
+  "free_after_bytes": 2560348160,
+  "remaining_below_3_gib": true
+}
