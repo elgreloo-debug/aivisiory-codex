@@ -4,19 +4,19 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: MySQL/TCP faults и bounded soak — 15 ноября
+## Последний этап: безопасная очистка диска — 15 ноября
 
-[Локальный этап](../config/db_network_stage_20261115.json) **3/3 (+3)**: crash отдельной MySQL, private TCP reset и60s four-writer wallet soak. [Receipt](../verification/db-network-soak-2026-11-15/receipt.json), [границы](DB_NETWORK_FAULTS_RU.md). Это не длительная production-нагрузка/потеря хоста/production deployment.
+[Локальный этап](../config/storage_cleanup_stage_20261115.json) **3/3 (+3)**: Git storage compaction, obsolete generated cache removal, verified closed-binlog archival. [Receipt](../verification/safe-storage-cleanup-2026-11-15/receipt.json), [границы](SAFE_STORAGE_CLEANUP_RU.md).
 
-Из существующего образа создана отдельная MySQL512MiB/CPU1 с собственным labelled volume; скопирована только схема. Основные MySQL/scheduler не останавливались. SIGKILL отдельной БД→NOT_READY→restart same container/volume;8checks: durable reserve сохранился, открытая транзакция откатилась, reserve replay тот же, отмена один раз. Private TCP relay reset ещё8checks с теми же инвариантами. Бизнес COMMIT не повторяется. Случай server committed/ack lost не доказан и требует отдельного review.
+Git352MiB→74MiB:gc --no-prune/reflog expiry disabled на время команды, все11395objects/refs сохранены,fsck до/после PASS. Удалён только unused build cache6.233MB,68untracked.pyc и пустой старый log. Активные образы/контейнеры/DB volume не удалялись. Closed binlog30/31 заархивированы приватно(≈16.6MiB), каждый member SHA-256 проверен перед PURGE до32; active32 и прежний archive1–29 сохранены.
 
-60.23s/4writer:944 reserve/cancel cycles(236каждый), ledger=1+2×944, баланс5000/0reserved,9checks PASS. Локальный maxcycle≈24ms не production SLO. Все собственные DB/container/volume и временные credentials удалены.
+Диск≈1.8→2.4GiB, выигрыш≈560MiB. DB_READY/OPERATIONS_READY PASS, MySQL/scheduler healthy, same DB volume. Verification/backup/key/config/source/history сохранены; old restore schema не удалена без доказательства ненужности. Приложение не менялось, общая регрессия/PDF/import не повторялись. Full isolated MySQL drill всё ещё требует≥3GiB: для дополнительного запаса расширение диска либо проверенный offsite, не удаление доказательств.
 
-Обнаружен VFS capacity risk: временный отдельный MySQL+полная схема оставили≈105MiB из1.8GiB. Scheduled monitor корректно дал LOW/unhealthy; после cleanup снова≈1.8GiB и healthy. Повторный drill guard повышен до3GiB, subprocess exceptions/timeouts безопасны; сейчас повтор заблокирован запасом диска. Успешный MySQL phase после исправления пути relay не повторялся.
+Предыдущий fault/soak3/3: separate MySQL crash8checks, private TCP reset8checks,60.23s/4writers/944reserve-cancel cycles9checks;ledger PASS. [Receipt](../verification/db-network-soak-2026-11-15/receipt.json). Не production benchmark/long soak/host loss/COMMIT-ack loss. Own instance/volume/credentials удалены; наблюдался LOW→healthy disk signal при временнóм давлении.
 
-Прежние этапы: disk/worker3/3 — плановые disk alerts, isolated512MiB/CPU1/PID32/RO/tmpfs16MiB worker, реальные SIGKILL/OOM8+8recovery и42financial PASS. [Receipt](../verification/worker-recovery-2026-11-15/receipt.json). Runtime rollout3/3: SQL/operations healthchecks, same DB volume,29binlog private archive;[receipt](../verification/runtime-rollout-2026-11-15/receipt.json). Архив не удалять; browser image требует rebuild. Production dispatch/customer billing выключены.
+Worker/disk3/3: scheduled disk alerts, actual isolated512MiB/CPU1/PID32/RO/tmpfs16MiB worker, SIGKILL/OOM8+8recovery,42financial PASS. [Receipt](../verification/worker-recovery-2026-11-15/receipt.json). Runtime healthchecks applied,same DB volume;[receipt](../verification/runtime-rollout-2026-11-15/receipt.json). Browser image удалён как unused cache, перед browser tests rebuild. Production dispatch/billing выключены.
 
-Открыты увеличение capacity/длительная нагрузка, COMMIT-ack loss/partition/host recovery, offsite/PITR/host monitoring и production target/access/HTTPS/secrets/roles. Production NO-GO;client row/source bytes preflight доступен локально. Полные0/35,0/349 не изменены.
+Открыты capacity/long load,host/partition/COMMIT-ack-loss recovery,offsite/PITR и production target/access/HTTPS/secrets/roles. Production NO-GO;client row/source bytes preflight доступен локально. Полные0/35,0/349 не изменены.
 
 ## Уточнение правил экономии
 

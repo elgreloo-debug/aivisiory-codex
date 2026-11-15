@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SAFE_CLEANUP",
+  "free_before_bytes": 1972428800,
+  "free_after_bytes": 2560348160,
+  "net_free_increase_bytes": 587919360,
+  "git_objects_preserved": 11395,
+  "obsolete_empty_files_removed": [
+    ".local/upload-diff-check.log"
+  ],
+  "preserved": [
+    "Working MySQL volume and all tables including unproven old restore schema",
+    "Current binlog000032",
+    "Existing encrypted/retired backups",
+    "All sealed evidence and tracked application files",
+    "Runtime keys/private config",
+    "All Git objects, refs and reflogs",
+    "Active MySQL/PHP images"
+  ],
+  "remaining_capacity_requirement": "At least3GiB needed for repeating full isolated MySQL drill; current free space below threshold",
+  "no_application_tests_repeated": true
+}
