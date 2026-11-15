@@ -57,3 +57,6 @@ python3 tests/validate_worker_budget_compose_20261113.py
 21 изолированная Docker-проверка: kernel memory.max 512 MiB, cpu.max 1 CPU, pids.max 32, отказ записи в root, фактический tmpfs 16 MiB, CPU accounting и реальный cgroup OOM при выделении 768 MiB (exit137/OOMKilled). Из-за недостатка диска использован маленький локальный static test probe из существующего compiler, без скачиваний и копирования PHP-образа. Это тестовая оснастка, не новая зависимость продукта. Контейнеры — без сети, mounts, credentials и БД; собственные probe-контейнеры и образ удалены. После resume cgroup-проверка повторена, старое доказательство сохранено.
 
 Не подтверждены: применение профиля к приложению/production, суммарный лимит между типами очередей, end-to-end recovery приложения при cgroup OOM, квоты физических DB/backup volumes и всего Docker-диска, длительная нагрузка, настоящие внешние запросы и остановка удалённого провайдера. Эти задачи не закрываются локальными probes.
+
+
+Уточнение15ноября: профиль затем применён к изолированным реальным application-worker drills; подтверждены whole-container SIGKILL/OOM и финансовая сохранность с операторским confirmed-stop recovery. [Протокол и ограничения](WORKER_CRASH_RECOVERY_RU.md). Это не постоянный production rollout всех worker.

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scheduler_restarted_under_lock": true,
+  "fresh_completed_at": 1794703390,
+  "disk": {
+    "requires_attention": false,
+    "filesystems": {
+      "application": {
+        "state": "OK",
+        "requires_attention": false,
+        "free_bytes": 1973166080,
+        "total_bytes": 8417406976
+      },
+      "backup": {
+        "state": "OK",
+        "requires_attention": false,
+        "free_bytes": 1973166080,
+        "total_bytes": 8417406976
+      }
+    },
+    "policy": "Warn below 1 GiB or 10 percent; no automatic deletion"
+  },
+  "requires_attention": false,
+  "no_automatic_cleanup": true
+}

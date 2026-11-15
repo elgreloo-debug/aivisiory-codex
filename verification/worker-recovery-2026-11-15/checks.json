@@ -1,0 +1,14 @@
+{
+  "status": "PASS_SCOPED",
+  "disk_alert_unit_checks": 15,
+  "scheduler_state_checks": 11,
+  "scheduler_health_real_backup_checks": 8,
+  "sigkill_recovery_checks": 8,
+  "cgroup_oom_recovery_checks": 8,
+  "resource_profile_paid_workflow_assertions": 42,
+  "disabled_groq_entrypoint": "PASS",
+  "real_provider_calls": 0,
+  "real_funds": false,
+  "test_containers_removed": true,
+  "scope": "Actual isolated offline processing under resource profile and operator-confirmed recovery; no permanent production worker activation"
+}

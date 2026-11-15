@@ -1,0 +1,9 @@
+{
+    "status": "PASS",
+    "checks": 8,
+    "mode": "oom",
+    "transaction_rolled_back": true,
+    "unknown_running_requires_review": true,
+    "confirmed_stop_operator_release_once": true,
+    "real_funds": false
+}

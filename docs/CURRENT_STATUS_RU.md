@@ -84,3 +84,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября — runtime rollout завершён локально3/3 (+3)
 
 Предыдущие пометки pending scheduler/healthchecks устарели: новый scheduler дал свежий успешный tick, оба существующих контейнера healthy, том MySQL сохранён. Архивированные/проверенные29 binlog штатно освобождены, запас диска около1.8GiB. Приватный архив сохранён, browser image удалён только как неиспользуемая пересобираемая оснастка.13 rollout и9 recovery checks PASS. [Receipt](../verification/runtime-rollout-2026-11-15/receipt.json), [инструкция и остаток](PHP_MYSQL_RECOVERY_RU.md). Web readiness не развёрнута (web отсутствует); processing-worker ресурсный профиль/OOM recovery не закрыт. Полные0/35,0/349 сохранены.
+
+
+## 15 ноября — disk monitoring / application worker drills3/3 (+3)
+
+Плановый scheduler теперь содержит disk thresholds/локальные уведомления, свежий цикл после guarded restart подтверждён. Resource profile применён к реальным изолированным application worker:42financial assertions, SIGKILL8checks и cgroup OOM8checks с rollback/сохранением неизвестного резерва/однократным освобождением после подтверждённого stop. Постоянный production daemon/автоматический recovery неизвестных операций не включён. [Receipt](../verification/worker-recovery-2026-11-15/receipt.json), [подробности](WORKER_CRASH_RECOVERY_RU.md). Полные0/35,0/349 прежние.

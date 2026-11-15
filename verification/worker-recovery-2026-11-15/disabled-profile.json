@@ -1,0 +1,13 @@
+{
+  "memory": 536870912,
+  "memory_swap": 536870912,
+  "nano_cpus": 1000000000,
+  "pids_limit": 32,
+  "read_only_root": true,
+  "tmpfs": {
+    "/tmp": "rw,nosuid,nodev,noexec,size=16m,mode=1777"
+  },
+  "production_dispatch": "DISABLED",
+  "customer_billing": "DISABLED",
+  "test_only_disposable_override": false
+}

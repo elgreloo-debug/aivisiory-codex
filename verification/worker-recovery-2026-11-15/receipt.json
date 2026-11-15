@@ -1,0 +1,73 @@
+{
+  "status": "PASS_SCOPED_DISK_AND_WORKER_RECOVERY",
+  "date": "2026-11-15",
+  "base_commit": "5872570",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "delta": 3,
+    "scope": "Scheduled local disk monitoring, real isolated application resource profile and confirmed-stop operator recovery drills"
+  },
+  "checks": {
+    "disk_alert": 15,
+    "scheduler_state": 11,
+    "scheduler_backup": 8,
+    "sigkill": 8,
+    "cgroup_oom": 8,
+    "paid_workflow": 42
+  },
+  "reports": [
+    "checks.json",
+    "scheduled-disk-health.json",
+    "cleanup.json",
+    "kill/recovery.json",
+    "oom/recovery.json",
+    "kill/stopped.json",
+    "oom/stopped.json"
+  ],
+  "production_dispatch": false,
+  "real_funds": false,
+  "provider_calls": 0,
+  "scheduled_disk_monitoring_applied": true,
+  "resource_profile_applied_to_isolated_application_workers": true,
+  "permanent_production_worker_enabled": false,
+  "remaining": [
+    "Production-wide deployment",
+    "Automated operator fencing/recovery for unknown operations",
+    "Full MySQL/network/host failure and endurance",
+    "Independent host/MySQL-volume monitoring and external alert delivery",
+    "Agreed retention/PITR policy"
+  ],
+  "sha256": {
+    "config/disk_worker_stage_20261115.json": "c67f42840ec1d63eff50f34aa39934eca771c26826b1ae6534baef3e76ffbe7d",
+    "docs/CODEX_PROGRESS.md": "15e1dd36633812cb4f88d3d9c7e23885dcb7d9e0c059670cac4ae0c536d0afe7",
+    "docs/CURRENT_STATUS_RU.md": "0d2e38be2d5965683c490a33cfc78b6c48058c8634528984ab709ac7cc78879c",
+    "docs/WORKER_CRASH_RECOVERY_RU.md": "0f5520ad09edb41e413a45889c17bbdc2ce17b4894d44c51766251c520faa4b5",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "fda585982cc19acae98d6e154f9edc14d29f119a3b0d7a2ab9814597f4ddd3a1",
+    "scripts/operations_schedule.php": "f5a511b47835519d15da4c6012cf392a14e2de9f2790f503dfdc4cb89627b5db",
+    "src/Operations/AlertSpool.php": "677513845fd2b1dd33d66e02cb896b53ac9bc4c7b22a888c1c9757dfcd4e54c0",
+    "src/Operations/DiskHealth.php": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5",
+    "tests/disk_health_20261115.php": "4b53ad773e3984e4066d8fa03be023e3c6c14df8d0b05ddfb82fdbab771ccda9",
+    "tests/integration/container_worker_recovery_20261115.php": "9e67e9e953d69a160e131381a3505911f40902b5e004e21c0426feba2ea0c9c1",
+    "tests/worker_container_recovery_20261115.py": "af9c975da9640d3c8db26990bee579b25d9508549d238687aab77a818feff3ba",
+    "verification/worker-recovery-2026-11-15/checks.json": "d305cced76543fe49203cf96168f13f1ba2ff650c56a8d64e52fce4f73a67c94",
+    "verification/worker-recovery-2026-11-15/cleanup.json": "82f6ca2b11bff751d973cef18eeefcba95a11fdf21d9f91c517747e903c2fd44",
+    "verification/worker-recovery-2026-11-15/disabled-output.log": "aeddf61b84fbe1bf2f8e033a0e25cd52dee3d64b6d58eab85001b88749ac97f8",
+    "verification/worker-recovery-2026-11-15/disabled-profile.json": "744de28d762f9f76ec5738e58e5e7f7b40fe40ff5e4c8493243ba89684786efe",
+    "verification/worker-recovery-2026-11-15/financial-output.log": "6b8fa1e851ad3d1523197aa938ec58ad2cf88e089f97db7ec3e044ab387e9bac",
+    "verification/worker-recovery-2026-11-15/financial-profile.json": "f9a895acde0878c5e9f8153004b2b80875e81f80a1411eb3064bf16e350b2881",
+    "verification/worker-recovery-2026-11-15/financial/paid-workflow.json": "64d9bf0938abacca36ef772c4b98182122aebaaf7640320005dfd504f130e05c",
+    "verification/worker-recovery-2026-11-15/financial/queue-load.json": "dc66b6c5210e67f64b3554cb17f7b05ad9eb50ae59590a35e5e289d9ef8bf6c2",
+    "verification/worker-recovery-2026-11-15/kill-output.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/worker-recovery-2026-11-15/kill-profile.json": "f9a895acde0878c5e9f8153004b2b80875e81f80a1411eb3064bf16e350b2881",
+    "verification/worker-recovery-2026-11-15/kill/ready.json": "afe75d2737e27002a7372ba82cf5ca2d930301e342d71c50000e81dcd7d804f8",
+    "verification/worker-recovery-2026-11-15/kill/recovery.json": "365f8741ac57171ce0b5c1c338ecdcfeffca939860f552174c48a7f5e768aa86",
+    "verification/worker-recovery-2026-11-15/kill/stopped.json": "c33d96643bd46f86da14d6d6b9b650bb7108ea71023a80efabdd883f5d10a10d",
+    "verification/worker-recovery-2026-11-15/oom-output.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/worker-recovery-2026-11-15/oom-profile.json": "f9a895acde0878c5e9f8153004b2b80875e81f80a1411eb3064bf16e350b2881",
+    "verification/worker-recovery-2026-11-15/oom/ready.json": "3bcc31c7eb027ef157713ba391772ad81e96a204c73f77a2843f7de2ffd24074",
+    "verification/worker-recovery-2026-11-15/oom/recovery.json": "729eb3d7fdc853bff6d5a26db66028024b4c41049a8ba7b723d5d3c41dd10f73",
+    "verification/worker-recovery-2026-11-15/oom/stopped.json": "462f1ece4951422e1df918f7da4f4366552a4203ba10b0667c10c7ad94e16e1b",
+    "verification/worker-recovery-2026-11-15/scheduled-disk-health.json": "f8cc3fd47a1e26e9a8ea27f0730158c60c02dc4170a3e948ea45c3c769b549e5"
+  }
+}
