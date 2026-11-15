@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "file": "tests/server_file_preflight_20261115.php",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":39,\"scope\":\"Measured raw source16MiB boundary, growing source, canonical CSV\\/NDJSON\\/JSONL\\/JSON rows10000\\/10001, GSC+GA4 native rows, NO compatibility and locales\"}"
+    },
+    {
+      "file": "tests/integration/server_file_preflight_20261115.php",
+      "exit_code": 0,
+      "output": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Actual CLI+MySQL, four raw source oversize formats and native\\/canonical overrows create no database state,10000-row valid completion and own cleanup\"}"
+    }
+  ]
+}

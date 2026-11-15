@@ -16,7 +16,7 @@ final class LargeImportFile {
  public static function chunks(string $path,string $service,array $metadata):\Generator{
   $type=strtolower(pathinfo($path,PATHINFO_EXTENSION));
   if(!in_array($type,['csv','ndjson','jsonl','json'],true)||is_link($path)||!is_file($path))throw new \InvalidArgumentException('LARGE_FILE_FORMAT');
-  $size=filesize($path);if($size===false||$size<1||$size>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');
+  clearstatcache(true,$path);$size=filesize($path);if($size===false||$size<1||$size>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');PilotLimits::sourceBytes($size);
   if($type==='json'){$reader=self::jsonChunks($path);yield from $reader;return $reader->getReturn();}
   $stream=fopen($path,'rb');if(!$stream)throw new \RuntimeException('LARGE_FILE_UNREADABLE');$hash=hash_init('sha256');$bytes=0;$rows=0;$batch=[];$budget=2;$record='';$quoted=false;$header=null;$first=true;
   try{
@@ -31,19 +31,19 @@ final class LargeImportFile {
     $row=json_decode($text,true,16,JSON_THROW_ON_ERROR|JSON_BIGINT_AS_STRING);if(!is_array($row)||array_is_list($row))throw new \InvalidArgumentException('LARGE_JSON_ROW');return $row;
    };
    while(!feof($stream)){
-    $raw=fread($stream,65536);if($raw===false)throw new \RuntimeException('LARGE_FILE_READ_FAILED');if($raw===''&&!feof($stream))throw new \RuntimeException('LARGE_FILE_READ_STALLED');$bytes+=strlen($raw);if($bytes>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');hash_update($hash,$raw);
+    $raw=fread($stream,65536);if($raw===false)throw new \RuntimeException('LARGE_FILE_READ_FAILED');if($raw===''&&!feof($stream))throw new \RuntimeException('LARGE_FILE_READ_STALLED');$bytes+=strlen($raw);if($bytes>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');PilotLimits::sourceBytes($bytes);hash_update($hash,$raw);
     for($i=0,$length=strlen($raw);$i<$length;$i++){
      $ch=$raw[$i];if($type==='csv'&&$ch==='"')$quoted=!$quoted;
      if($ch==="\n"&&!$quoted){
       $row=$process(rtrim($record,"\r"));$record='';if($row===null)continue;
-      if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;
+      if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;
       if(count($batch)>=LargeDataset::CHUNK_ROWS||$budget+$n>400000){yield $batch;$batch=[];$budget=2;}$batch[]=$row;$budget+=$n;
      }else{$record.=$ch;if(strlen($record)>self::RECORD_BYTES)throw new \InvalidArgumentException('LARGE_RECORD_LIMIT');}
     }
    }
    if($quoted)throw new \InvalidArgumentException('LARGE_CSV_QUOTE');
    if($record!==''){
-    $row=$process(rtrim($record,"\r"));if($row!==null){if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;if(count($batch)>=LargeDataset::CHUNK_ROWS||$budget+$n>400000){yield $batch;$batch=[];}$batch[]=$row;}
+    $row=$process(rtrim($record,"\r"));if($row!==null){if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;if(count($batch)>=LargeDataset::CHUNK_ROWS||$budget+$n>400000){yield $batch;$batch=[];}$batch[]=$row;}
    }
    if($rows===0)throw new \InvalidArgumentException('LARGE_ROWS_REQUIRED');if($batch)yield $batch;
    return ['rows'=>$rows,'bytes'=>$bytes,'sha256'=>hash_final($hash)];
@@ -56,7 +56,7 @@ final class LargeImportFile {
   try{
    while(!feof($stream)){
     $raw=fread($stream,65536);if($raw===false)throw new \RuntimeException('LARGE_FILE_READ_FAILED');if($raw===''&&!feof($stream))throw new \RuntimeException('LARGE_FILE_READ_STALLED');
-    $bytes+=strlen($raw);if($bytes>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');hash_update($hash,$raw);
+    $bytes+=strlen($raw);if($bytes>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');PilotLimits::sourceBytes($bytes);hash_update($hash,$raw);
     if($first){$first=false;if(str_starts_with($raw,"\xEF\xBB\xBF"))$raw=substr($raw,3);}
     for($i=0,$length=strlen($raw);$i<$length;$i++){
      $ch=$raw[$i];
@@ -69,7 +69,7 @@ final class LargeImportFile {
       if($depth===0){
        try{$row=json_decode($record,true,16,JSON_THROW_ON_ERROR|JSON_BIGINT_AS_STRING);}catch(\JsonException $e){throw new \InvalidArgumentException('LARGE_JSON_SYNTAX',0,$e);}
        if(!is_array($row)||array_is_list($row))throw new \InvalidArgumentException('LARGE_JSON_ROW');
-       if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;
+       if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;
        if(count($batch)>=LargeDataset::CHUNK_ROWS||$budget+$n>400000){yield $batch;$batch=[];$budget=2;}
        $batch[]=$row;$budget+=$n;$record='';$state='AFTER_ROW';
       }

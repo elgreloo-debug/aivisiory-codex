@@ -4,19 +4,19 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап: одна текущая recovery baseline — 15 ноября
+## Последний этап P0: server file preflight — 15 ноября
 
-По явному поручению владельца не хранить множество отставных копий: [локальный этап](../config/current_baseline_storage_stage_20261115.json) **3/3 (+3)** — current backup/restore+keep1, пустые InnoDB allocation, retirement старых архивов. [Receipt](../verification/consolidate-current-2026-11-15/receipt.json), [инвентаризация/границы](CURRENT_BASELINE_STORAGE_RU.md).
+Отдельный [файловый этап](../config/server_file_preflight_stage_20261115.json) **2/2 (+2)**: реальные source byte limits и streaming row guard до создания dataset в CLI. [Receipt](../verification/server-file-preflight-2026-11-15/receipt.json), [область и остаток](SERVER_FILE_PREFLIGHT_RU.md).
 
-Сначала encrypted current snapshot восстановлен в новой isolated schema и проверен по всем строкам.78таблиц/175записей сохранены. OPTIMIZE8таблиц только при точном COUNT=0,DDL и все table row digests неизменны. Основная БД физически662→18MiB. CHECK TABLE78/78 и42paid-workflow assertions PASS; после теста current DB digests снова совпали с оставленной копией.
+ПриpilotYES LargeImportFile CSV/NDJSON/JSONL/canonical JSON и NativeLargeImportFile GSC/GA4 независимо измеряют16MiB исходника до parsing и по фактически прочитанным блокам; растущий файл/recognition/second pass охвачены.10001-я строка отвергается доyield. CLI выполняет preflight доDb::connect/create. NO/безфлага технические пределы сохранены; новая ошибка локализованаEN/RU/UA. Глобальные flags не включались.
 
-Удалены отставные retired-dev source/DB и v512handoff, два архива прежних binlog1–31, старые stream/legacy snapshots и old test restore schema. Все после verified current restore. Исторические pre-baseline PITR points намеренно retired по новой политике, не обещать наличие этих старых архивов. Active binlog32/основнойvolume/ключи/config сохранены. Одна working copy+Git history и одна encrypted current DB copy; backup_keep1 применён через guarded scheduler restart, fresh health PASS.
+PASS:39parser checks,16actualCLI/MySQL checks (отказ без dataset/report/rows при этих лимитах, valid10000 завершён, содержимое/cleanup проверены),4прежних профиля14/45/30/27assertions. Без browser/PDF/million/fullregression/API. AGENTS дополнен14 утверждёнными правилами хранения/диска, прежний текст сохранён.
 
-Диск≈2.4→3.4GiB(+≈1.02GiB), теперь выше3GiB test preflight. Verification≈927MiB не backup версии проекта, а нужные доказательства;147duplicate groups≈56MiB не hardlinked из-за coupling записи, reflink unavailable. Приватные ключи/оригинальные требования и validator сохранены. Публичные runtime algorithms не менялись; операторская одноразовая maintenance CLI имеет disposable/maintenance/schema/proof guards.
+Browser API получает normalized chunks и не доказывает размер оригинала; source_sha256/declared bytes не заменяют raw receipt. Следующая P0:byte-preserving upload/chunks + независимый счётчик/quota/cleanup, client row preflight. Не считать файловую защиту полной гарантией browser API или rollback любогоsemantic/source-change failure.
 
-Предыдущие storage gc/cache/binlog reports остаются историческими: внешние binlog-архивы впоследствии retired, хотя их hashes в proof сохранены. Fault/soak3/3:separate MySQL8checks/TCP8checks/60.23s4writers944cycles9checks;[receipt](../verification/db-network-soak-2026-11-15/receipt.json). Worker/disk3/3:actual isolated512MiB/CPU1/PID32, SIGKILL/OOM8+8,42financial;[receipt](../verification/worker-recovery-2026-11-15/receipt.json). Production dispatch/billing выключены.
+Storagebaseline3/3: одна working copy/Git и одна encrypted verified DB copy,keep1;8пустых таблиц compact662→18MiB,78tables175rows сохранены,CHECK78/78+financial42 PASS. [Receipt](../verification/consolidate-current-2026-11-15/receipt.json). Свободно≈3.4GiB,отставные dev/v512/binlog archives retired по поручению владельца. Исторические указания о сохранности удалённых архивов неактуальны;sealed proofs сохранены.
 
-Открыты long load/host/partition/COMMIT-ack-loss,offsite/PITR/production target/access/HTTPS/secrets/roles. Production NO-GO;client row/source bytes preflight доступен локально. Полные0/35,0/349 не изменены.
+Прежние MySQL/TCP/60ssoak и SIGKILL/OOM proofs не повторялись без основания. Production dispatch/billing выключены. Long load/host/partition/COMMIT-ack-loss,offsite/PITR/production target/access/HTTPS/secrets/roles открыты. Полные0/35,0/349 не изменены.
 
 ## Уточнение правил экономии
 

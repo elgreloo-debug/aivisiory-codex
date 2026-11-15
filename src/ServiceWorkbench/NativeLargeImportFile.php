@@ -10,15 +10,16 @@ final class NativeLargeImportFile {
  public static function recognizes(string $path):bool {
   if(strtolower(pathinfo($path,PATHINFO_EXTENSION))!=='json')return false;
   if(is_link($path)||!is_file($path))throw new \InvalidArgumentException('LARGE_FILE_FORMAT');
-  $stream=fopen($path,'rb');if(!$stream)throw new \RuntimeException('LARGE_FILE_UNREADABLE');$first=true;
-  try{while(!feof($stream)){$raw=fread($stream,65536);if($raw===false||($raw===''&&!feof($stream)))throw new \RuntimeException('LARGE_FILE_READ_FAILED');if($first){$first=false;if(str_starts_with($raw,"\xEF\xBB\xBF"))$raw=substr($raw,3);}$text=ltrim($raw," \t\r\n");if($text!=='')return $text[0]==='{';}return false;}finally{fclose($stream);}
+  clearstatcache(true,$path);PilotLimits::sourceBytes((int)filesize($path));
+  $stream=fopen($path,'rb');if(!$stream)throw new \RuntimeException('LARGE_FILE_UNREADABLE');$first=true;$bytes=0;
+  try{while(!feof($stream)){$raw=fread($stream,65536);if($raw===false||($raw===''&&!feof($stream)))throw new \RuntimeException('LARGE_FILE_READ_FAILED');$bytes+=strlen($raw);PilotLimits::sourceBytes($bytes);if($first){$first=false;if(str_starts_with($raw,"\xEF\xBB\xBF"))$raw=substr($raw,3);}$text=ltrim($raw," \t\r\n");if($text!=='')return $text[0]==='{';}return false;}finally{fclose($stream);}
  }
  private function __construct(string $path){
-  clearstatcache(true,$path);if(is_link($path)||!is_file($path)||filesize($path)<1||filesize($path)>self::MAX_FILE)throw new \InvalidArgumentException('NATIVE_FILE_SIZE');
+  clearstatcache(true,$path);if(is_link($path)||!is_file($path)||filesize($path)<1||filesize($path)>self::MAX_FILE)throw new \InvalidArgumentException('NATIVE_FILE_SIZE');PilotLimits::sourceBytes((int)filesize($path));
   $this->stream=fopen($path,'rb');if(!$this->stream)throw new \RuntimeException('LARGE_FILE_UNREADABLE');$this->hash=hash_init('sha256');
  }
  private function peek():?string {
-  while($this->offset===strlen($this->buffer)&&!$this->ended){$raw=fread($this->stream,65536);if($raw===false||($raw===''&&!feof($this->stream)))throw new \RuntimeException('LARGE_FILE_READ_FAILED');$first=$this->bytes===0;$this->bytes+=strlen($raw);if($this->bytes>self::MAX_FILE)throw new \InvalidArgumentException('NATIVE_FILE_SIZE');hash_update($this->hash,$raw);$this->buffer=$first&&str_starts_with($raw,"\xEF\xBB\xBF")?substr($raw,3):$raw;$this->offset=0;$this->ended=feof($this->stream);}
+  while($this->offset===strlen($this->buffer)&&!$this->ended){$raw=fread($this->stream,65536);if($raw===false||($raw===''&&!feof($this->stream)))throw new \RuntimeException('LARGE_FILE_READ_FAILED');$first=$this->bytes===0;$this->bytes+=strlen($raw);if($this->bytes>self::MAX_FILE)throw new \InvalidArgumentException('NATIVE_FILE_SIZE');PilotLimits::sourceBytes($this->bytes);hash_update($this->hash,$raw);$this->buffer=$first&&str_starts_with($raw,"\xEF\xBB\xBF")?substr($raw,3):$raw;$this->offset=0;$this->ended=feof($this->stream);}
   return $this->offset<strlen($this->buffer)?$this->buffer[$this->offset]:null;
  }
  private function take():?string{$ch=$this->peek();if($ch!==null)$this->offset++;return $ch;}
@@ -39,7 +40,7 @@ final class NativeLargeImportFile {
   $this->expect('{');$header=[];$keys=[];$this->space();if($this->peek()==='}'){$this->take();return $header;}
   while(true){$key=$this->value();if(!is_string($key)||isset($keys[$key])||($root&&!in_array($key,['provider','period','request_context','response'],true)))throw new \InvalidArgumentException('INVALID_NATIVE_MANIFEST');$keys[$key]=true;$this->expect(':');
    if(!$root&&$key==='rows'){
-    $this->expect('[');$this->space();if($this->peek()!==']')while(true){$row=$this->value();if(!is_array($row)||array_is_list($row)||!$row)throw new \InvalidArgumentException('INVALID_ROWS');if(++$this->rows>50000)throw new \InvalidArgumentException('IMPORT_TOTAL_LIMIT');yield $row;$this->space();$separator=$this->take();if($separator===']')break;if($separator!==',')throw new \InvalidArgumentException('NATIVE_JSON_SYNTAX');}else $this->take();$header[$key]=[];
+    $this->expect('[');$this->space();if($this->peek()!==']')while(true){$row=$this->value();if(!is_array($row)||array_is_list($row)||!$row)throw new \InvalidArgumentException('INVALID_ROWS');if(++$this->rows>50000)throw new \InvalidArgumentException('IMPORT_TOTAL_LIMIT');PilotLimits::rows($this->rows);yield $row;$this->space();$separator=$this->take();if($separator===']')break;if($separator!==',')throw new \InvalidArgumentException('NATIVE_JSON_SYNTAX');}else $this->take();$header[$key]=[];
    }elseif($root&&$key==='response'){$g=$this->object(false);yield from $g;$header[$key]=$g->getReturn();}
    else $header[$key]=$this->value();
    if(strlen(self::json($header))>65536)throw new \InvalidArgumentException('INVALID_NATIVE_MANIFEST');$this->space();$separator=$this->take();if($separator==='}')break;if($separator!==',')throw new \InvalidArgumentException('NATIVE_JSON_SYNTAX');

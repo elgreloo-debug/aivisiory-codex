@@ -1,0 +1,18 @@
+{
+  "version": "server-file-preflight-20261115-v1",
+  "scope": "Actual server-side source file readers and CLI preflight before dataset creation; excludes browser original-byte transport and semantic source acceptance",
+  "denominator": 2,
+  "current_completed": 2,
+  "tasks": [
+    {
+      "id": "measured_source_byte_limit",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/server-file-preflight-2026-11-15/receipt.json"
+    },
+    {
+      "id": "streaming_row_limit_before_database_creation",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/server-file-preflight-2026-11-15/receipt.json"
+    }
+  ]
+}
