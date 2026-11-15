@@ -79,3 +79,8 @@ Offline supervisor: отдельныйлокальныйэтап **3/3 (+3)**,5P
 ## 15 ноября — PHP/MySQL recovery, локальный этап 4/4 (+4)
 
 Подтверждены bounded retry нового соединения, fresh PDO каждой due-задачи scheduler, безопасный outage/recovery и DB readiness. Restart policy существующего MySQL изменена без остановки; rollout долгоживущего scheduler/новых Compose healthchecks остаётся открытым. Историческая причина остановки не доказана. [Отчёт и ограничения](PHP_MYSQL_RECOVERY_RU.md), [receipt](../verification/db-recovery-2026-11-15/receipt.json). Полная приёмка 0/35 и0/349 не изменена.
+
+
+## 15 ноября — runtime rollout завершён локально3/3 (+3)
+
+Предыдущие пометки pending scheduler/healthchecks устарели: новый scheduler дал свежий успешный tick, оба существующих контейнера healthy, том MySQL сохранён. Архивированные/проверенные29 binlog штатно освобождены, запас диска около1.8GiB. Приватный архив сохранён, browser image удалён только как неиспользуемая пересобираемая оснастка.13 rollout и9 recovery checks PASS. [Receipt](../verification/runtime-rollout-2026-11-15/receipt.json), [инструкция и остаток](PHP_MYSQL_RECOVERY_RU.md). Web readiness не развёрнута (web отсутствует); processing-worker ресурсный профиль/OOM recovery не закрыт. Полные0/35,0/349 сохранены.

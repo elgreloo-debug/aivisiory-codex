@@ -1,0 +1,23 @@
+{
+  "version": "runtime-rollout-20261115-v1",
+  "scope": "Safe disk reclamation, controlled existing scheduler rollout, SQL+operations healthchecks for existing local services; not production or processing-worker resource deployment",
+  "denominator": 3,
+  "current_completed": 3,
+  "tasks": [
+    {
+      "id": "safe_disk_reclamation",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/runtime-rollout-2026-11-15/receipt.json"
+    },
+    {
+      "id": "controlled_scheduler_rollout",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/runtime-rollout-2026-11-15/receipt.json"
+    },
+    {
+      "id": "existing_services_healthchecks",
+      "status": "COMPLETE_LOCAL",
+      "evidence": "verification/runtime-rollout-2026-11-15/receipt.json"
+    }
+  ]
+}

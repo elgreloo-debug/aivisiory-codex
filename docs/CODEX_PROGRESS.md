@@ -4,17 +4,17 @@
 
 Владелец утвердил [план P0–P4](LAUNCH_PRIORITY_PLAN_RU.md):34 группы со ссылками на все45 задач. Следовать важности, а не только простоте закрытия. При нужде во внешнем доступе/реальных данных/документах/решении сообщать точную потребность; независимые локальные задачи продолжать. Правило закреплено в AGENTS.md, очередь ссылается на план.
 
-## Последний этап P0: PHP ↔ MySQL — 15 ноября
+## Последний этап P0: применение runtime-исправлений — 15 ноября
 
-Отдельный локальный пакет **4/4 (+4)**: диагностика, bounded connection retry, новое PDO перед due-задачей scheduler, DB readiness/Compose policy. [Область](../config/db_recovery_stage_20261115.json), [проверки](../verification/db-recovery-2026-11-15/receipt.json), [инструкция](PHP_MYSQL_RECOVERY_RU.md).
+Отдельный [локальный этап](../config/runtime_rollout_stage_20261115.json) **3/3 (+3)**: безопасное освобождение диска, контролируемый scheduler rollout и healthchecks существующих сервисов. [Receipt](../verification/runtime-rollout-2026-11-15/receipt.json), [инструкция](PHP_MYSQL_RECOVERY_RU.md).
 
-MySQL имел restart=no, scheduler 11 перезапусков. У существующего MySQL без остановки установлен unless-stopped. Историческая причина остановки не доказана; текущий OOM=false не исключает прошлого события. На диске около467MiB, контейнеры/тома не пересозданы.
+Закрытые29 binlog архивированы приватно, каждый SHA-256 сверён перед штатным PURGE до000030. Предыдущий000030/активный000031, БД, backup/ключи/доказательства сохранены; replication channels отсутствуют. Архив190MiB в ignored.local, не публичный артефакт и не замена базовому backup/PITR. Неиспользуемый browser image удалён; Dockerfile сохранён, будущие browser tests требуют сборки. Диск:466MiB→около1.8GiB, автоматическая retention не включена.
 
-Db::connect: максимум3 новых соединения, timeout2s, backoff250/500ms только2002/2003/2006/2013. Бизнес-SQL/транзакции не повторяются. Scheduler открывает новое PDO перед каждой due-задачей; отказ сохраняется безопасно, RUNNING/NEEDS_REVIEW защиты сохранены. Долгоживущий scheduler не перезапущен: rollout после проверки отсутствия backup. Compose SQL/app readiness и runner depends_on валидированы, но текущие healthchecks не заменены.
+Scheduler остановлен под реальным execution lock, RUNNING/NEEDS_REVIEW запрещают остановку. Новый процесс дал свежий SUCCEEDED tick. MySQL пересоздан с тем же volume; authenticated SQL healthcheck применён. Scheduler healthcheck проверяет свежесть и DB connection. Оба healthy; web-контейнера нет, его readiness остаётся prepared.13 lock/readiness checks и9 post-deployment MySQL recovery PASS. Не выполнялись внешние API/реальные списания.
 
-PASS:11 retry-policy,9 actualMySQL recovery,8 real scheduler/backup,11 scheduler-state,21 vendor cases, Compose contracts, реальный delayed TCP relay, DB_READY/DB_NOT_READY. Общая БД не останавливалась; только собственный PDO, временные scheduler fixtures и локальный backup. Внешние API/реальные списания0.
+Предыдущий DB recovery4/4 сохранён: bounded connection retry(3×timeout2s,250/500ms только transient), fresh PDO due-task; бизнес-SQL/финансы не повторяются.11policy/9MySQL/8backup/11state/21vendor/35financial PASS. [Receipt](../verification/db-recovery-2026-11-15/receipt.json). Историческая причина остановки не доказана.
 
-Предыдущий пакет queues/resources4/4 сохранён: per-project offline/SEO2pending/1active отдельно, bounded CLI256MiB, prepared container512MiB/CPU1/PID32/tmpfs16MiB;6PHP/44browser/21Docker PASS. [Receipt](../verification/project-queues-resources-2026-11-13/receipt.json). Профиль приложения не применён. Открыты rollout, диск/DB/backup quotas, worker interruption/cgroup OOM recovery/endurance и client row/source bytes preflight. Полные0/35,0/349 не изменены.
+Queues/resources4/4: offline/SEO2pending/1active отдельно, bounded processing CLI256MiB; container profile512MiB/CPU1/PID32/tmpfs16MiB prepared, не применён к processing workers. [Receipt](../verification/project-queues-resources-2026-11-13/receipt.json). Открыты disk monitoring/retention/PITR, processing-worker limits/OOM recovery/endurance, host restart, client row/source byte preflight. Полные0/35,0/349 не изменены.
 
 ## Уточнение правил экономии
 

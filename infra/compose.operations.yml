@@ -25,8 +25,8 @@ services:
         max-size: '5m'
         max-file: '2'
     healthcheck:
-      test: ['CMD', 'php', '-r', '$$s=json_decode(@file_get_contents("/var/www/html/.local/local-operations/state.json"),true);$$h=$$s["tasks"]["health"]??[];exit(($$h["state"]??"")==="SUCCEEDED"&&time()-($$h["completed_at"]??0)<180&&empty($$h["result"]["requires_attention"])?0:1);']
+      test: ['CMD', 'php', 'scripts/operations_health.php', '/var/www/html/.local/local-operations/schedule.json']
       interval: 30s
-      timeout: 5s
+      timeout: 10s
       retries: 3
       start_period: 30s
