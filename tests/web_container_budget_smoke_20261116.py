@@ -1,6 +1,6 @@
 """Own temporary Apache, existing image/internal DB, source read-only, no ports/provider calls."""
 from pathlib import Path
-import concurrent.futures,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,threading,socket,http.client,http.cookiejar
+import concurrent.futures,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,urllib.parse,threading,socket,http.client,http.cookiejar
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from proof_output_guard import output_directory
 OUT=output_directory(ROOT,os.getenv('AIVISIORY_WEB_SMOKE_OUT','verification/web-budget-policy-2026-11-16/apache'))
@@ -8,7 +8,7 @@ if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
 HEALTH='php scripts/web_ready.php'
 LEGACY_HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
-created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None
+created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None;max_content_result=None
 
 def run(args,timeout=30):
     r=subprocess.run(D+args,capture_output=True,text=True,timeout=timeout)
@@ -45,6 +45,7 @@ try:
     if 'dbname=aivisiory_integration_test;' not in settings['AIVISIORY_DSN']:raise RuntimeError('DISPOSABLE_SCHEMA_REQUIRED')
     settings.update({'AIVISIORY_DB_USER':'aivisiory_test','AIVISIORY_DB_PASSWORD':me['MYSQL_PASSWORD'],'AIVISIORY_ENV':'test','AIVISIORY_PILOT_LIMITS':'YES','AIVISIORY_ENABLE_MOCK_WORKFLOW':'NO','AIVISIORY_GROQ_PRODUCTION_DISPATCH':'DISABLED','AIVISIORY_GROQ_CUSTOMER_BILLING':'DISABLED','AIVISIORY_GROQ_TEST_MODE':'NO'})
     redactions=[v for k,v in settings.items() if ('PASSWORD' in k or 'SECRET' in k) and len(v)>=4]
+    if os.getenv('AIVISIORY_WEB_STORAGE_CONTROL')=='YES':settings['AIVISIORY_LARGE_DATASET_ENABLED']='YES'
     fd,envpath=tempfile.mkstemp(prefix='aivisiory-web-budget-env-',dir='/tmp');os.fchmod(fd,0o600)
     with os.fdopen(fd,'w') as stream:
         for key,value in settings.items():
@@ -88,12 +89,36 @@ try:
     with opener.open(urllib.request.Request(base+'/analysis-workspace?project_id='+str(project)+'&lang=en',headers=headers),timeout=10) as response:
         parser=Config();parser.feed(response.read().decode());config=json.loads(parser.value);check('authenticated workspace200',response.status==200)
     payload={'csrf':config['csrf'],'project_id':project,'report_kind':'service','service':'decline_detection','data':{'history':[{'date':'2026-01-01','value':100},{'date':'2026-01-02','value':50}]},'request_key':secrets.token_hex(16),'lang':'en'}
+    if os.getenv('AIVISIORY_WEB_MAX_CONTENT')=='YES':
+        from datetime import date,timedelta
+        v=9007199254740991;history=[]
+        for day in range(365):
+            history.append({'date':(date(2024,1,1)+timedelta(days=day)).isoformat(),'value':v});v=v//2 if v else 9007199254740991
+        payload['data']={'history':history,'content_context':{'page_url':'https://example.com/'+('a'*2028),'metric':'clicks','unit':'count','timezone':'UTC','period':'day','complete':True,'source':'USER_DECLARED'}}
     def post():
         request=urllib.request.Request(base+'/api/local-reports',data=json.dumps(payload).encode(),headers=dict(headers,**{'Content-Type':'application/json'}),method='POST')
         with opener.open(request,timeout=15) as response:return response.status,json.loads(response.read())
     code,saved=post();check('real Apache analysis saves',code==201 and saved['replayed'] is False and saved['charged_cents']==0)
     code,replayed=post();check('same request replays without charge',code==200 and replayed['replayed'] and replayed['report_id']==saved['report_id'])
     with opener.open(urllib.request.Request(base+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id']),headers=headers),timeout=10) as response:check('saved report reads200',response.status==200)
+    if os.getenv('AIVISIORY_WEB_MAX_CONTENT')=='YES':
+        expected=sum(a['value']>0 and b['value']*5<=a['value']*4 for a,b in zip(history,history[1:]));check('independent integer oracle358',expected==358)
+        max_content_result={'input_url_bytes':len(payload['data']['content_context']['page_url'].encode()),'input_points':len(history),'scope':'365 points/2048byteURL via real Apache512MiB;three locales,no PDF or sustained load','profiles':[]}
+        for locale in ['en','ru','ua']:
+            started=time.monotonic()
+            if locale!='en':
+                payload['lang']=locale;payload['request_key']=secrets.token_hex(16);code,saved=post();check(locale+' maximum HTTP201',code==201 and saved['charged_cents']==0)
+            with opener.open(urllib.request.Request(base+'/api/local-reports?'+urllib.parse.urlencode({'project_id':project,'report_kind':'service','report_id':saved['report_id']}),headers=headers),timeout=15) as response:
+                body=response.read();wrapper=json.loads(body);report=wrapper['result']
+            check(locale+' full signal count and recommendations',report['metrics']['points_checked']==365 and report['metrics']['alerts']==expected and len(report['checks'])==expected and len(report['recommendations'])==expected)
+            check(locale+' first and last signal preserved',report['detail']['alerts'][0]['date']=='2024-01-02' and report['detail']['alerts'][-1]['date']=='2024-12-30')
+            check(locale+' source context preserved',report['detail']['content_context']==payload['data']['content_context'])
+            code,replayed=post();check(locale+' maximum replay remains idempotent',code==200 and replayed['replayed'] and replayed['report_id']==saved['report_id'])
+            max_content_result['profiles'].append({'locale':locale,'response_bytes':len(body),'measured_phase':'read_replay' if locale=='en' else 'save_read_replay','seconds_measured_phase':round(time.monotonic()-started,3),'alerts':expected})
+        stats=json.loads(run(['exec',name,'php','-r','echo json_encode(["memory_peak_bytes"=>(int)file_get_contents("/sys/fs/cgroup/memory.peak"),"memory_events"=>file_get_contents("/sys/fs/cgroup/memory.events")]);']))
+        check('maximum HTTP requests fit cgroup without OOM',stats['memory_peak_bytes']<=536870912 and 'oom_kill 0' in stats['memory_events'])
+        max_content_result['cgroup']=stats
+        check('readiness after maximum report','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
     check('Apache config syntax','Syntax OK' in run(['exec',name,'sh','-c','apache2ctl -t 2>&1']))
     if os.getenv('AIVISIORY_WEB_PARALLEL')=='YES':
         # Selected small saved-report read/replay profile, no new report or provider per cycle.
@@ -322,6 +347,7 @@ try:
     if os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES':
         low_storage_result={'scope':'Early low bytes/inodes and pilot login localized refusal','profiles':[]}
         for mode in ['bytes','inodes']:
+            controls=support('ImportStorageRecoveryFixture20261116.php','seed') if os.getenv('AIVISIORY_WEB_STORAGE_CONTROL')=='YES' else None
             low=subprocess.Popen(D+['exec','-i','-w','/var/www/html','-e','AIVISIORY_WEB_TMPFS_DRILL=YES',name,'php','tests/fixtures/web_storage_low_probe_20261116.php',mode],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
             profile={}
             try:
@@ -359,6 +385,28 @@ try:
                                     html=response.read().decode()
                                     check(mode+route+locale+method+' localized503 no token/form/cookie',response.code==503 and message in html and '<html lang="'+language+'">' in html and 'role="alert"' in html and '<form' not in html and '<input' not in html and ('a'*64) not in html and response.headers.get('Retry-After')=='60' and response.headers.get('Cache-Control')=='no-store' and not response.headers.get('Set-Cookie'))
                                     profile['account_refusals'].append({'route':route,'locale':locale,'method':method,'status':response.code})
+                if controls is not None:
+                    profile['control_results']=[]
+                    def control(endpoint,data,post=False,status=200):
+                        data={'project_id':project,'lang':'ru',**data}
+                        if post:request=urllib.request.Request(base+endpoint,data=json.dumps({**data,'csrf':payload['csrf']}).encode(),headers=dict(headers,**{'Content-Type':'application/json'}))
+                        else:request=urllib.request.Request(base+endpoint+'?'+urllib.parse.urlencode(data),headers=headers)
+                        try:response=opener.open(request,timeout=10)
+                        except urllib.error.HTTPError as error:response=error
+                        with response:answer=json.loads(response.read());actual=response.status
+                        check(mode+endpoint+str(data.get('action'))+' control status'+str(status),actual==status)
+                        profile['control_results'].append({'endpoint':endpoint,'action':data.get('action'),'status':actual})
+                        return answer
+                    for endpoint,key,action in [('/api/batch-imports','batch','status'),('/api/large-datasets','large','status')]:
+                        answer=control(endpoint,{'id':controls[key],'action':action});check(mode+key+' own seeded rows preserved',answer['rows']==1)
+                        control(endpoint,{'id':controls[key],'action':action,'project_id':state['projects'][1]},status=404)
+                    denied=control('/api/batch-imports',{'id':controls['batch'],'action':'cancel','project_id':state['projects'][1]},True,404)
+                    check(mode+' wrong project cannot cancel own other project',denied['error']=='NOT_FOUND')
+                    answer=control('/api/batch-imports',{'id':controls['batch'],'action':'cancel'},True);check(mode+' batch cancel succeeds while low',answer['state']=='CANCELLED')
+                    answer=control('/api/batch-imports',{'id':controls['batch'],'action':'cancel'},True);check(mode+' batch cancel replay stays cancelled',answer['state']=='CANCELLED')
+                    control('/api/large-datasets',{'id':controls['large'],'action':'erase','confirmation':'WRONG'},True,422)
+                    control('/api/large-datasets',{'id':controls['large'],'action':'erase','confirmation':'DELETE LARGE DATASET'},True)
+                    control('/api/large-datasets',{'id':controls['large'],'action':'status'},status=404)
                 profile['login_refusals']=[]
                 for locale,message,language in [('en','This action is temporarily unavailable. Please try again later.','en'),('ru','Действие временно недоступно. Повторите позже.','ru'),('ua','Дія тимчасово недоступна. Повторіть пізніше.','uk'),('uk','Дія тимчасово недоступна. Повторіть пізніше.','uk')]:
                     for method in ['GET','POST']:
@@ -385,13 +433,14 @@ finally:
     if fixture:
         try:
             if os.getenv('AIVISIORY_WEB_JOB_FRAMING')=='YES':support('HttpFramingFixture20261116.php','cleanup')
+            if os.getenv('AIVISIORY_WEB_STORAGE_CONTROL')=='YES':support('ImportStorageRecoveryFixture20261116.php','cleanup')
             support('SyncAdmissionHttpFixture20261115.php','cleanup');support('BrowserUploadFixture.php','cleanup');checks.append({'name':'own fixture cleanup','pass':True})
         except Exception:errors.append('OWN_FIXTURE_CLEANUP_FAILED')
     if created:
         try:run(['rm','-f',name]);checks.append({'name':'own temporary Apache removed','pass':True})
         except Exception:errors.append('OWN_CONTAINER_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')
