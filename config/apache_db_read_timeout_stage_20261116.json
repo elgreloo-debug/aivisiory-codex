@@ -1,0 +1,22 @@
+{
+  "version": "apache-db-read-inactivity-20261116-v1",
+  "completed": 3,
+  "total": 3,
+  "tasks": [
+    {
+      "id": "audit_connect_vs_query_read_timeout",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "apache_only_candidate_and_policy_negative",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "readonly_sql_stall_recovery_and_healthy_maximum_regression",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "production_enabled": false,
+  "applied_to_existing_containers": false,
+  "evidence": "verification/apache-db-read-timeout-2026-11-16/receipt.json"
+}

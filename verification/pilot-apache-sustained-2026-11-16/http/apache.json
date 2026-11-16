@@ -1,0 +1,597 @@
+{
+  "completed": true,
+  "parallel_profile": {
+    "seconds": 304.298,
+    "clients": 4,
+    "requested_seconds": 300,
+    "totals": {
+      "read200": 1081,
+      "replay200": 1035,
+      "busy429": 46
+    },
+    "cycles": 1081,
+    "pair_p95_seconds": 0.153,
+    "pair_max_seconds": 0.899,
+    "samples": [
+      {
+        "apache_processes": 3,
+        "memory_bytes": 59318272,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 4,
+        "memory_bytes": 57012224,
+        "pids": 5,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 47759360,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 41414656,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 48050176,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 36450304,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 36208640,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 55713792,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 51511296,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 49463296,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 45445120,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 43343872,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 36470784,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 45510656,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 52187136,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 55115776,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 51986432,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 51765248,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 51707904,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 36122624,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 47386624,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 51879936,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 56856576,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 36380672,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 49881088,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 36286464,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 55558144,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 52056064,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 52359168,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 36397056,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 51929088,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 52256768,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 52207616,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 52379648,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 61571072,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 21098496,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 36577280,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 51150848,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 52301824,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 45764608,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 45977600,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 4,
+        "memory_bytes": 61378560,
+        "pids": 5,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 39571456,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 54853632,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 64786432,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 55279616,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 39497728,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 55042048,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 39628800,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 54886400,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 55418880,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 50794496,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 55320576,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 61276160,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 39559168,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 42307584,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 39567360,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 54992896,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 55222272,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 3,
+        "memory_bytes": 53166080,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ],
+    "maximum_response_sha256": "e43b934e9124f4c9778f22bf1f996d37bbe681eaeb25628c18606428a18ae217",
+    "scope": "Maximum saved report exact-byte reads/idempotent replay on one synthetic project;no fresh computation per cycle or production SLA"
+  },
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": null,
+  "maximum_content_profile": {
+    "input_url_bytes": 2048,
+    "input_points": 365,
+    "scope": "365 points/2048byteURL via real Apache512MiB;three locales,no PDF or sustained load",
+    "profiles": [
+      {
+        "locale": "en",
+        "response_bytes": 4376310,
+        "measured_phase": "read_replay",
+        "seconds_measured_phase": 0.097,
+        "alerts": 358
+      },
+      {
+        "locale": "ru",
+        "response_bytes": 4758907,
+        "measured_phase": "save_read_replay",
+        "seconds_measured_phase": 0.262,
+        "alerts": 358
+      },
+      {
+        "locale": "ua",
+        "response_bytes": 4748152,
+        "measured_phase": "save_read_replay",
+        "seconds_measured_phase": 0.253,
+        "alerts": 358
+      }
+    ],
+    "cgroup": {
+      "memory_peak_bytes": 57655296,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    }
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "independent integer oracle358",
+      "pass": true
+    },
+    {
+      "name": "en full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "en first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "en source context preserved",
+      "pass": true
+    },
+    {
+      "name": "en maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "ru maximum HTTP201",
+      "pass": true
+    },
+    {
+      "name": "ru full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "ru first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "ru source context preserved",
+      "pass": true
+    },
+    {
+      "name": "ru maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "ua maximum HTTP201",
+      "pass": true
+    },
+    {
+      "name": "ua full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "ua first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "ua source context preserved",
+      "pass": true
+    },
+    {
+      "name": "ua maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "maximum HTTP requests fit cgroup without OOM",
+      "pass": true
+    },
+    {
+      "name": "readiness after maximum report",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "parallel profile meets selected duration",
+      "pass": true
+    },
+    {
+      "name": "parallel successful reads and replay",
+      "pass": true
+    },
+    {
+      "name": "Apache prefork cap observed",
+      "pass": true
+    },
+    {
+      "name": "memory and pids remained bounded",
+      "pass": true
+    },
+    {
+      "name": "no cgroup OOM kill",
+      "pass": true
+    },
+    {
+      "name": "saved report count unchanged by read replay load",
+      "pass": true
+    },
+    {
+      "name": "health after parallel load",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Own isolated Apache300s maximum saved-read/replay concurrency;not fresh computation endurance or production SLA",
+  "scope_label_note": "Clarified generic top-level label before sealing;measurements and checks unchanged."
+}

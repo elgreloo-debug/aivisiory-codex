@@ -1,6 +1,6 @@
 # Текущее состояние — 16 ноября 2026
 
-В текущем запуске завершены два локальных этапа: **import recovery4/4** (76Apache checks: status/cancel/replay/erase/ACL приLOWbytes/inodes) и **maximum pilot Apache3/3** (35checks:365точек,358сигналов,EN/RU/UA,save/read/replay). Пик cgroup≈56MiB при512MiB,OOM0. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),[storage scope](WEB_TEMP_STORAGE_RU.md). Это не длительная/параллельная нагрузка илиполнаяприёмка;manual/runtime/HTTPdeadline/DB-loss иretention/alerts остаются. Действующие сервисы/defaultflagsнеизменены,production/API/billingoff.
+В текущем запуске завершены **maximum saved read/replay300s —3/3** и **Apache DB-read inactivity —3/3**. За304s:1081чтение,1035replay,46ожидаемых429,OOM0,числоreportнерастёт. Apache-only кандидат10s прерываетreadonlySQLstall за10.009s ивосстанавливаетconnection;39Apache/35policychecksPASS. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),[DBscope](APACHE_DB_READ_TIMEOUT_RU.md). Это неfreshcomputeendurance/absoluteHTTPdeadline/COMMIT-ackприёмка. Workingservices/defaultflagsнеизменны;production/API/billingoff,NO_GO.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 

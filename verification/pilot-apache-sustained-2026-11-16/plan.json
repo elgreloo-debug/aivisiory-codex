@@ -1,0 +1,26 @@
+{
+  "requested_seconds": 300,
+  "clients": 4,
+  "pause_per_client_seconds": 1,
+  "report": "maximum decline content365points,358signals,2048byteURL",
+  "warmup_locales": [
+    "en",
+    "ru",
+    "ua"
+  ],
+  "concurrent_read_replay_locale": "ua stored as uk",
+  "expected_saved_reports": 3,
+  "read_integrity": "SHA256 exact raw response",
+  "expected_contention": "429 SYNCHRONOUS_ANALYSIS_BUSY RetryAfter1 accepted;other HTTP errors fail",
+  "resource_budget": {
+    "memory_bytes": 536870912,
+    "cpus": 1,
+    "pids": 64,
+    "tmpfs_bytes": 134217728
+  },
+  "no_fresh_report_per_cycle": true,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "pdf_rerendered": false,
+  "not_production_sla": true
+}
