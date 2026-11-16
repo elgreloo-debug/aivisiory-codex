@@ -1,0 +1,28 @@
+{
+  "version": "pilot-login-storage-refusal-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "pilot_login_pre_session_storage_refusal",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "localized_unavailable_view_without_forms_or_new_cookie",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "actual_full_low_bytes_inode_get_post_and_recovery",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "shared_account_regression_chromium_keyboard_and_mobile",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "scope": "Pilot /login only;not all-route ENOSPC middleware or atomic session persistence",
+  "production_enabled": false,
+  "pilot_globally_enabled": false,
+  "automatic_deletion": false,
+  "evidence": "verification/login-storage-refusal-2026-11-16/receipt.json"
+}

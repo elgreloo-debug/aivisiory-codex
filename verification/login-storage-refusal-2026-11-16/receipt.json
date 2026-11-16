@@ -1,0 +1,279 @@
+{
+  "status": "PASS_BOUNDED_PILOT_LOGIN_STORAGE_REFUSAL",
+  "base_commit": "8bdcb24ac885076442b01b3912e384d826a2b358",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "verification": {
+    "apache_checks": 54,
+    "account_http_checks": 61,
+    "dom_view_checks": 52,
+    "chromium_checks": 42,
+    "php_syntax_files": 3,
+    "python_ast_files": 2,
+    "dependent_account_policy": "PASS",
+    "source_permissions": {
+      "status": "PASS",
+      "checked_sources": 464,
+      "issues": [],
+      "mode_only": true,
+      "modifies_permissions": false
+    },
+    "db_operations_queue": "PASS",
+    "own_containers_remaining": 0
+  },
+  "scope": "PilotYES /login GET/POST before session,CSRF,password work;LOW/UNKNOWN =>503/RetryAfter60/no-store localized alert without forms/cookie. Not allroutes middleware or atomic persistence after preflight.",
+  "actual_full_storage": {
+    "health_exit_code_while_full": 1,
+    "health_stdout": "",
+    "health_stderr": "WEB_NOT_READY",
+    "legacy_health_exit_code": 22,
+    "login_status": 503,
+    "scope": "Pilot login full tmpfs refusal before session/credentials;not all routes ENOSPC UX",
+    "own_file_removed": true,
+    "free_after_bytes": 134201344,
+    "session_token_stable_after_recovery": true,
+    "silent_controller_deadline": {
+      "total_bytes": 134217728,
+      "free_before_bytes": 134193152,
+      "written_bytes": 134193152,
+      "write_stopped": true,
+      "free_full_bytes": 0,
+      "free_after_bytes": 134193152,
+      "cgroup_memory_during_fill_bytes": 162824192,
+      "own_file_removed": true,
+      "hold_release_reason": "DEADLINE",
+      "scope": "Own one-file128MiB tmpfs allocation and cleanup,not application ENOSPC handling or host disk quota"
+    }
+  },
+  "actual_low_storage": {
+    "scope": "Early low bytes/inodes and pilot login localized refusal",
+    "profiles": [
+      {
+        "held": {
+          "stage": "LOW",
+          "mode": "bytes",
+          "sample": {
+            "state": "LOW",
+            "requires_attention": true,
+            "bytes_low": true,
+            "inodes_low": false,
+            "free_bytes": 12582912,
+            "total_bytes": 134217728,
+            "free_inodes": 16374,
+            "total_inodes": 16384
+          }
+        },
+        "signal": {
+          "state": "LOW",
+          "requires_attention": true,
+          "bytes_low": true,
+          "inodes_low": false,
+          "free_bytes": 12582912,
+          "total_bytes": 134217728,
+          "free_inodes": 16374,
+          "total_inodes": 16384
+        },
+        "login_refusals": [
+          {
+            "locale": "en",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "en",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          }
+        ],
+        "cleanup": {
+          "own_directory_removed": true,
+          "release_reason": "STDIN",
+          "files_created": 0,
+          "bytes_written": 121606144,
+          "recovered": {
+            "state": "OK",
+            "requires_attention": false,
+            "bytes_low": false,
+            "inodes_low": false,
+            "free_bytes": 134189056,
+            "total_bytes": 134217728,
+            "free_inodes": 16376,
+            "total_inodes": 16384
+          }
+        }
+      },
+      {
+        "held": {
+          "stage": "LOW",
+          "mode": "inodes",
+          "sample": {
+            "state": "LOW",
+            "requires_attention": true,
+            "bytes_low": false,
+            "inodes_low": true,
+            "free_bytes": 134184960,
+            "total_bytes": 134217728,
+            "free_inodes": 31,
+            "total_inodes": 16384
+          }
+        },
+        "signal": {
+          "state": "LOW",
+          "requires_attention": true,
+          "bytes_low": false,
+          "inodes_low": true,
+          "free_bytes": 134184960,
+          "total_bytes": 134217728,
+          "free_inodes": 31,
+          "total_inodes": 16384
+        },
+        "login_refusals": [
+          {
+            "locale": "en",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "en",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          }
+        ],
+        "cleanup": {
+          "own_directory_removed": true,
+          "release_reason": "STDIN",
+          "files_created": 16343,
+          "bytes_written": 0,
+          "recovered": {
+            "state": "OK",
+            "requires_attention": false,
+            "bytes_low": false,
+            "inodes_low": false,
+            "free_bytes": 134184960,
+            "total_bytes": 134217728,
+            "free_inodes": 16375,
+            "total_inodes": 16384
+          }
+        }
+      }
+    ]
+  },
+  "safety": {
+    "existing_containers_restarted": false,
+    "applied_to_existing_containers": false,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "automatic_data_deletion": false,
+    "own_cleanup_errors": [],
+    "production_enabled": false,
+    "pilot_globally_enabled": false
+  },
+  "remaining": [
+    "other account/API/report ENOSPC behavior",
+    "actual zero-inode behavior and preflight/write race",
+    "session retention and GC",
+    "Safari/screen-reader/manual PDF",
+    "scheduled alerts and runtime rollout",
+    "full pilot acceptance and HTTP CPU deadline/DB-loss"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/login_storage_refusal_stage_20261116.json": "f85a3e4bb59fd50d6048046673724431520ccb9b731cf35ff92df3403df2bac1",
+    "docs/CODEX_PROGRESS.md": "20f24ce60905c8a2f97f16b0620ad220bab90331f0c215ce8f3a765fca679596",
+    "docs/CURRENT_STATUS_RU.md": "7e1038b852647b8041106f844b7b99a47d56902ab3f5e546ac254b900ea792a4",
+    "docs/WEB_TEMP_STORAGE_RU.md": "ec3f8b8ea74e966a63fede60fad52c03ba896ca843c1bca798c2ecf86d8829f9",
+    "public/login.php": "c15469b9ed8f98aaab91b2aa65a8c087c2ddfb46d10566690a2aba579ba518e8",
+    "src/Account/AccountPage.php": "20cd1291ca09c39e9714ec408124726f5f430693ead0ac89cb427f89cf7eeadf",
+    "tests/account_unavailable_browser_20261116.py": "84eb9b4c4709386afcf7d63082e6445f113dd53eddc82eafd6a9a1898f4444f5",
+    "tests/account_unavailable_view_20261116.php": "350fe7721684cefd935e8bfd7766f8f0b8a37ddbfd943d074b887929812bcf49",
+    "tests/web_container_budget_smoke_20261116.py": "3ba1807b4c99354171899ccbb4b4c6ac3a138dfa4a6b19f9e770c5efca7f65df",
+    "verification/login-storage-refusal-2026-11-16/account-http/account_http.json": "9dd0fc7804877b45f25aade6688e7cd92fa16500a96535131d01247a290d1aa9",
+    "verification/login-storage-refusal-2026-11-16/browser/browser.json": "ff50acb3bcc9833859222c38cb18424e8adc447ebc52300ac62b6faf40a53b57",
+    "verification/login-storage-refusal-2026-11-16/guards.json": "1a5851973655b8022fec25d3a83043acc7bb88e287362b392fb00900daf1d00d",
+    "verification/login-storage-refusal-2026-11-16/http/apache.json": "6f2348f929f3c1b5402acbccf23b6d16c867a34ae43e05dcf2ab3cddb794d328",
+    "verification/login-storage-refusal-2026-11-16/review.json": "684dc76fc75057ca6100dc64bae9dacf156bdc758f50b61043b0091d91f585dd"
+  }
+}

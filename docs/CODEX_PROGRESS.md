@@ -60,9 +60,13 @@ Runtime endpoints не менялись:incomplete length/EOF/chunk/JSON→422 �
 
 4/4:устранён false-positiveDB+HTTP200 при несохраняющейся сессии. CLI DB+дваsame-cookieGET,base/overlay однакоманда.26Apache/34policy PASS;fixturemonotonicdeadline заменилunsupportedSTDIOtimeout. [Контракт](WEB_SESSION_READINESS_RU.md),[receipt](../verification/web-session-readiness-2026-11-16/receipt.json). Безrollout;новыйstorage preflight ниже расширяетready.
 
-## Ранний web storage signal — текущая точка
+## Ранний web storage signal — предыдущий локальный этап
 
-4/4,+4:read-only/tmp bytes+inode,LOW при<8MiB/10% или<64inode/5%;UNKNOWN fail-closed. FixedGNUstat/no shell,1s bounded read,no paths/secrets. CLIJSON иweb_ready preflight добавлены,безcleanup/deploy/alertdelivery. СобственныйApache:12MiBfree иотдельно31inode→LOW/WEB_NOT_READY;послеудалениятолькосвоихфайлов→WEB_READY.30Apache/39unit checks,5PHPsyntax/AST,UNKNOWN/guard,464source-readability,DB/operations/queue/owncleanupPASS. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/web-storage-signal-2026-11-16/receipt.json). Scopeновый,неполнаяacceptance;flags off,0/35,0/349,NO_GO. ДалееENOSPC UX,zero-inodes/sessionretention,реальныйmonitoring/deploy,maxreports/persistent/MySQLdisk,HTTPCPUdeadline/DB-loss ипилотнаясверка. Внешние/ручныеблокеры сохранены.
+4/4:read-only/tmp bytes+inode,LOW<8MiB/10% или<64inode/5%,UNKNOWN failclosed. Fixedstat/no shell,1sbounded. CLIJSON+web_ready preflight;30Apache/39unitPASS. [Receipt](../verification/web-storage-signal-2026-11-16/receipt.json). Неcleanup/deploy/alertdelivery;UIlogin добавленниже.
+
+## Pilot login storage refusal — текущая точка
+
+4/4,+4:pilotYES/login приLOW/UNKNOWN→503/RetryAfter60/no-store доsession/CSRF/password;EN/RU/UA alert безформ/Google submit/newcookie. AccountPage optionalavailable=true сохраняетостальныеформы.54Apache(full bytes+low bytes/inodes+GET/POST+recovery)/52DOM/42Chromium(390/1280px)/61accountHTTP+accountpolicyPASS.3PHPsyntax/2AST/464source-readability,DB/operations/queue/owncleanupPASS. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/login-storage-refusal-2026-11-16/receipt.json). Неallroutes middleware/атомарнаягарантиязаписи;preflightrace,zero-inode,другиеaccount/APIroutes,sessionretention иmanual/alerts/runtime остаются. Production/billing/API/pilotgloballyoff;0/35,0/349,NO_GO. Пилотнаясверка иHTTPCPUdeadline/DB-loss остаютсявочереди.
 
 ## Следующий шаг и блокеры
 

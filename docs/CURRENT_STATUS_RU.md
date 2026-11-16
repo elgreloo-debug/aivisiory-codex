@@ -1,6 +1,6 @@
 # Текущее состояние — 16 ноября 2026
 
-Текущий локальный этап web storage signal **4/4**: новый read-only контроль bytes/inodes в/tmp иранний отказ readiness приLOW/UNKNOWN. СобственныйApache:12MiBfree и31inode→LOW,послеowncleanup→готовность;30Apache/39unit checks PASS. [Область](WEB_TEMP_STORAGE_RU.md). Действующие контейнеры не менялись;production/API/списания выключены. Пользовательский ENOSPC UX,sessionretention,доставкаалертов,другиеstorage/deadline иполнаяприёмка остаются.
+Текущий локальный этап pilot login storage refusal **4/4**:приLOW/UNKNOWN страница входа подpilotYES возвращает503 до старта сессии ипроверкипароля. Локализованныйalert,Retry-After60,нетактивныхформ/newcookie.54Apache/52DOM/42Chromium/61accountHTTP checks PASS. [Область](WEB_TEMP_STORAGE_RU.md). Неallroutes/атомарная гарантияпослеpreflight;другиеroutes,sessionretention,manual иalerts/runtime остаются. Действующие контейнеры иdefaultфлаги не менялись;production/API/списания off.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 

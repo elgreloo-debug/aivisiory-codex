@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "en390 visible error announcement",
+      "pass": true
+    },
+    {
+      "name": "en390 no unusable form",
+      "pass": true
+    },
+    {
+      "name": "en390 no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "en390 keyboard link0",
+      "pass": true
+    },
+    {
+      "name": "en390 keyboard link1",
+      "pass": true
+    },
+    {
+      "name": "en390 keyboard link2",
+      "pass": true
+    },
+    {
+      "name": "en390 keyboard link3",
+      "pass": true
+    },
+    {
+      "name": "en1280 visible error announcement",
+      "pass": true
+    },
+    {
+      "name": "en1280 no unusable form",
+      "pass": true
+    },
+    {
+      "name": "en1280 no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "en1280 keyboard link0",
+      "pass": true
+    },
+    {
+      "name": "en1280 keyboard link1",
+      "pass": true
+    },
+    {
+      "name": "en1280 keyboard link2",
+      "pass": true
+    },
+    {
+      "name": "en1280 keyboard link3",
+      "pass": true
+    },
+    {
+      "name": "ru390 visible error announcement",
+      "pass": true
+    },
+    {
+      "name": "ru390 no unusable form",
+      "pass": true
+    },
+    {
+      "name": "ru390 no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "ru390 keyboard link0",
+      "pass": true
+    },
+    {
+      "name": "ru390 keyboard link1",
+      "pass": true
+    },
+    {
+      "name": "ru390 keyboard link2",
+      "pass": true
+    },
+    {
+      "name": "ru390 keyboard link3",
+      "pass": true
+    },
+    {
+      "name": "ru1280 visible error announcement",
+      "pass": true
+    },
+    {
+      "name": "ru1280 no unusable form",
+      "pass": true
+    },
+    {
+      "name": "ru1280 no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "ru1280 keyboard link0",
+      "pass": true
+    },
+    {
+      "name": "ru1280 keyboard link1",
+      "pass": true
+    },
+    {
+      "name": "ru1280 keyboard link2",
+      "pass": true
+    },
+    {
+      "name": "ru1280 keyboard link3",
+      "pass": true
+    },
+    {
+      "name": "uk390 visible error announcement",
+      "pass": true
+    },
+    {
+      "name": "uk390 no unusable form",
+      "pass": true
+    },
+    {
+      "name": "uk390 no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "uk390 keyboard link0",
+      "pass": true
+    },
+    {
+      "name": "uk390 keyboard link1",
+      "pass": true
+    },
+    {
+      "name": "uk390 keyboard link2",
+      "pass": true
+    },
+    {
+      "name": "uk390 keyboard link3",
+      "pass": true
+    },
+    {
+      "name": "uk1280 visible error announcement",
+      "pass": true
+    },
+    {
+      "name": "uk1280 no unusable form",
+      "pass": true
+    },
+    {
+      "name": "uk1280 no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "uk1280 keyboard link0",
+      "pass": true
+    },
+    {
+      "name": "uk1280 keyboard link1",
+      "pass": true
+    },
+    {
+      "name": "uk1280 keyboard link2",
+      "pass": true
+    },
+    {
+      "name": "uk1280 keyboard link3",
+      "pass": true
+    }
+  ],
+  "scope": "Rendered outage view with actual CSS,Chromium only;HTTP503 separately tested,not Safari/screen-reader or complete WCAG acceptance",
+  "provider_calls": 0
+}
