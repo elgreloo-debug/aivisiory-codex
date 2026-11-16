@@ -1,0 +1,98 @@
+{
+  "version": "pilot-semantic-gap-review-20261116-v1",
+  "service": "decline_detection",
+  "factor": "P05",
+  "factor_name": "Declining Content",
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "criteria": [
+    {
+      "id": "daily_threshold",
+      "status": "BOUNDED_LOCAL",
+      "scope": "Adjacent supplied complete days; exact >=20% decline with positive base; not a trend detector",
+      "evidence": "tests/decline_semantic_extension_20261116.php"
+    },
+    {
+      "id": "trend_and_low_volume_counterexamples",
+      "status": "BOUNDED_LOCAL",
+      "scope": "Gradual -39% no alert; repeated dips not seasonality proof; partial recovery not resolved; 2→1 not statistical significance",
+      "evidence": "tests/fixtures/decline_semantic_extension_20261116.json"
+    },
+    {
+      "id": "source_authenticity",
+      "status": "NEEDS_EXTERNAL",
+      "scope": "User declaration is not ownership/provider validation",
+      "evidence": null
+    },
+    {
+      "id": "cause_and_content_quality",
+      "status": "NOT_IMPLEMENTED",
+      "scope": "P05 Declining Content broader interpretation is not established by supplied counts",
+      "evidence": null
+    },
+    {
+      "id": "full_service_contract",
+      "status": "PARTIAL",
+      "scope": "Generic history and selected daily-content branch do not exhaust all service scenarios",
+      "evidence": "config/service_execution_contracts_v42.json"
+    },
+    {
+      "id": "recommendation_limits",
+      "status": "BOUNDED_LOCAL",
+      "scope": "Current advice asks to verify source and investigate cause; never automatic repair or proof of resolution",
+      "evidence": "src/ServiceWorkbench/DeclineRecommendations.php"
+    },
+    {
+      "id": "storage_acl_bridge",
+      "status": "BOUNDED_LOCAL",
+      "scope": "Selected own fixtures and version binding; no financial/provider production acceptance",
+      "evidence": "verification/pilot-security-review-2026-11-16/receipt.json"
+    },
+    {
+      "id": "ui_pdf",
+      "status": "BOUNDED_LOCAL",
+      "scope": "Selected EN/RU/UA paths and fixed template; not all semantic inputs or accessibility",
+      "evidence": "verification/pilot-pdf-regression-2026-11-16/receipt.json"
+    },
+    {
+      "id": "browsers_accessibility",
+      "status": "NEEDS_MANUAL",
+      "scope": "Safari/Firefox, screen reader, PDF reading order and PDF/UA",
+      "evidence": null
+    },
+    {
+      "id": "sustained_node_recovery",
+      "status": "PARTIAL",
+      "scope": "Bounded 300s and process/proxy faults do not establish host/SLA recovery",
+      "evidence": null
+    },
+    {
+      "id": "restore",
+      "status": "BLOCKED_ACCESS",
+      "scope": "Requires approved maintenance configuration; prior rejected broad grant must not be bypassed",
+      "evidence": null
+    },
+    {
+      "id": "customer_release",
+      "status": "NO_GO",
+      "scope": "No accepted service and no authorized production deployment",
+      "evidence": "config/first_pilot_scope_20261115.json"
+    }
+  ],
+  "runtime_review_sha256": {
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "config/service_execution_contracts_v42.json": "30f7298acaf9d39ecf26d59e2d39ba5fe15815b8df4c27b2437f34fcabd18c70",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "d565c32bd0d213b25d0bfbfb4c39111c1c644f7af4eae8dca47d7113ebd1bee0",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2"
+  },
+  "historical_receipts_are_scoped_not_blanket_current_hash_acceptance": true,
+  "new_cases": 4,
+  "total_semantic_cases": 12,
+  "fresh_checks": 1356,
+  "independent_oracle": "Fraction/Decimal/calendar PASS12",
+  "provider_calls": 0,
+  "database_writes": 0,
+  "customer_charges": 0
+}

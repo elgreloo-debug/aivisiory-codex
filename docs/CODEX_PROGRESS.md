@@ -42,10 +42,6 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 [Capacityplan](LOCAL_CAPACITY_PLAN_20261116_RU.md):reserve1GiB/10%+2048inode,30boundarychecks иpreDockerrefusal. [Доступы](MINIMUM_EXTERNAL_ACCESS_20261116_RU.md),GoNoGochecker11PASS/currentNO_GO. [Очистка](DISK_CLEANUP_20261116_RU.md):free1.70→3.35GiB;privatecompressedbinlog32/33архив38.8MB,SHA256/179271CRC32PASS,active34сохранён. OPTIMIZE4пустыхтаблицсDDL/rowdigestchecks:78tables/205rowsunchanged,schema175→14MiB. Existingbackup177rowsunchanged/authenticated,не новый205rowrestore;PITRarchiveсохранён. Gitobjects/refs/fsckPASS;никакихkeys/userrows/proofsудалений. Не повторятьcleanupпослекаждоймелкойправки,контролироватьрост.
 
-## Предыдущие пункты текущего списка — 7/10
-
-[Parallel/worker](PARALLEL_FRESH_WORKER_LOSS_20261116_RU.md):106 Apachechecks и16 worker-lossPASS, selected concurrent fresh/own child SIGKILL; не sustained/host/provider. [Reload](BROWSER_PENDING_RELOAD_20261116_RU.md):module35/reload199/fallback91/storage52/security46/dictionary109PASS. Ключ+SHA256 безraw/CSRF, manual same-key recovery, explicit409confirmation. [Spoolfaults](LOCAL_NOTIFICATION_FAULTS_20261116_RU.md):21PASS, own isolated ENOSPC/permissions/corruptstate/recovery, неactualspool. Детальные scopes/исходные ошибки в receipts; не повторять без основания.
-
 ## Завершение выбранного списка — 10/10, +3
 
 [Итог и точные границы](FINAL_LOCAL_TEN_20261116_RU.md), [машинный список](../config/local_next_ten_tasks_20261116.json). Исправлены обход shared admission через local_analyze, неверные HTTP-коды CSRF/source lookup offline-jobs и версия content-context в JobBridge. Ещё три API получили opt-in PHP deadline; всего выбранных шесть. Production/API/billing off, deployment не изменён.
@@ -55,3 +51,7 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 ## Следующий шаг и блокеры
 
 Выбранные10/10 — локальные scopes, не весь проект. Следующий P0: сверить содержательные пробелы полного контракта decline/content и факторов с текущими доказательствами; закрывать независимые смысловые критерии, не накапливать повторные технические тесты. Полные0/35,0/349,NO_GO. Открыты ручные Safari/screen-reader/PDFUA, реальные источники/выгрузки, restore с разрешённой maintenance-конфигурацией и production-гейты. Capacity/binlog контролировать; автоматизацию не приостанавливать по завершении только этого списка.
+
+## Смысловая сверка — следующий пакет16ноября
+
+[12 критериев и четыре контрпримера](PILOT_SEMANTIC_GAPS_20261116_RU.md), [machine](../config/pilot_semantic_gap_review_20261116.json). Новые gradual−39%/repeating dips/partial recovery/low-volume:4/4 проверены; всего12 независимых cases, Fraction/Decimal/calendar12 иPHP1356PASS(4метрики×3локали). Runtime не изменён, PDF/БД/нагрузка/API не повторялись. Полные0/35,0/349; selected10/10 прежнего списка неизменны. Следующий P0: сопоставимость источников/фильтров и границы полного контракта; ручные/external/restore/SLA блокеры вматрице. Не считать четыре fixtures полной смысловой приёмкой.
