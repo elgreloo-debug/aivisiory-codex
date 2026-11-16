@@ -1,0 +1,27 @@
+{
+  "version": "fresh-maximum-20261116-v1",
+  "scope": "One local five-minute sequential fresh maximum decline computation profile,not complete service acceptance;bounded retained-data window,not archive-growth/rate-limit endurance",
+  "total": 3,
+  "completed": 3,
+  "criteria": [
+    {
+      "id": "fresh_maximum_oracle",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "At least24 distinct201 fresh computations over300s at10s cadence,365points/2048byteURL/358 independently expected signals and advice,EN/RU/UA"
+    },
+    {
+      "id": "saved_integrity_idempotency",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Each fresh report readable unchanged,explicit retry reuses report;own row count grows by one then exact own report released to bound storage"
+    },
+    {
+      "id": "resource_recovery_cleanup",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Actual30s watchdog/512MiB/CPU1/pids64,resource samples,noOOM,health and own cleanup"
+    }
+  ],
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "production_enabled": false,
+  "evidence": "verification/pilot-fresh-maximum-2026-11-16/receipt.json"
+}

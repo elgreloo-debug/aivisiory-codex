@@ -16,9 +16,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/семантика/rows доcreate,normalized обход подpilot закрыт. Default flag off;deployment post_max_size17M требуется. [Контракт](RAW_SOURCE_IMPORT_RU.md),[receipt](../verification/raw-source-import-2026-11-15/receipt.json). CLI/native иclient preflight предыдущих этапов не заменяют raw transport. Это не cluster/CPU/RSS/deadline приёмка. Кандидат пилотаdecline/P05 NO_GO;общий объём35/349 сохранён,storage — одна копия/Git/одна backup/sealed proofs.
 
-## Сохранённое состояние и ограничения
+## Сохранённое состояние
 
-Полные0/35 и0/349,146bounded/203unproven;[baseliner22](../verification/acceptance-control-2026-11-10-r22/summary.json). Production dispatch/billingoff,verified_fixed_prices.json пуст;deployment не доказан. Groq boundedActions неinvoice/full acceptance:[остаток](GROQ_CLOSURE_RU.md). [Аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV,11исправленыадресно,9DBPASS;не новыйfull regression. Metadata/content guards и216saved-text сверок историческиприняты:[metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md),[content](../verification/content-input-guards-2026-11-12/receipt.json),[savedtext](../verification/saved-text-oracles-2026-11-12/receipt.json);sourcehashes проверятьпоscope.
+Полные0/35 и0/349,146bounded/203unproven;[baseline](../verification/acceptance-control-2026-11-10-r22/summary.json). Production dispatch/billingoff,цены не утверждены,deployment не доказан. [ОстатокGroq](GROQ_CLOSURE_RU.md),[аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md),[историческаяmetadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md). Историческиеproofs применять только после проверкиscope/hashes.
 
 ## Очереди и DB guards — предыдущие локальные этапы
 
@@ -30,13 +30,9 @@ Offline parent/child PDO handshake/grace иCLIChildConnectionGuard сохран�
 
 Apachecandidate512MiB/CPU1/pids64,prefork4/recycle100,header10–20/body20–60s;неwall-clock.32Git-identicalsrcmodefix,read-onlysourcepreflight обязателен;неbroadchmod. [Budget](../verification/web-budget-policy-2026-11-16/receipt.json),[parallel](../verification/apache-parallel-2026-11-16/receipt.json). IncompleteHTTP→422доsave;tmpfs128MiB/16384inode,ownquota/cleanup;sessionCSRFhealthустранилDB+HTTP200falsepositive;LOWbytes/inodefailclosed. [Framing](../verification/http-framing-2026-11-16/receipt.json),[tmpfs](../verification/web-tmpfs-2026-11-16/receipt.json),[session](../verification/web-session-readiness-2026-11-16/receipt.json),[signal](../verification/web-storage-signal-2026-11-16/receipt.json). Pilotlogin/account/APIwriteguards503 проверены:[login](../verification/login-storage-refusal-2026-11-16/receipt.json),[API](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json),[account](../verification/account-storage-refusal-2026-11-16/receipt.json). Неallroutes/rollout/atomicwrite;normalizedcreate/append/finish ужеRAW_SOURCE_REQUIRED.
 
-## Import recovery и короткий maximum Apache — предыдущие этапы
+## Импорт, максимум и сохранённые результаты — предыдущие этапы
 
-LOWstatus/cancel/replay/confirmed erase/ACL:4/4,76checks,[receipt](../verification/import-storage-recovery-2026-11-16/receipt.json). Maximum365points/URL2048B/358signals,save/read/replayEN/RU/UA:3/3,35checks,peak≈56MiB,[receipt](../verification/pilot-apache-maximum-2026-11-16/receipt.json). Scope bounded;неfresh-endurance/zero-inode/MySQLdiskfull.
-
-## Maximum saved read/replay и Apache DB read — предыдущие этапы
-
-300s/4clients:1081SHAreads,1035replay,46expected429,3reports unchanged;неfreshcompute/SLA,[receipt](../verification/pilot-apache-sustained-2026-11-16/receipt.json). Apache-onlyreadinactivity10s,SLEEP14→503за10.009s/recovery,CLI86400unchanged;39Apache/35policyPASS,[контракт](APACHE_DB_READ_TIMEOUT_RU.md). НеabsoluteHTTPdeadline/COMMITguard;последнийниже.
+LOWstatus/cancel/replay/erase/ACL:4/4,76checks,[receipt](../verification/import-storage-recovery-2026-11-16/receipt.json). Maximum365points/URL2048B/358signals save/read/replayEN/RU/UA:35checks,[receipt](../verification/pilot-apache-maximum-2026-11-16/receipt.json). 300s/4clients saved reads/replay неfreshcompute:[receipt](../verification/pilot-apache-sustained-2026-11-16/receipt.json). Apache DB readinactivity10s неabsoluteHTTPdeadline:[контракт](APACHE_DB_READ_TIMEOUT_RU.md).
 
 ## HTTP transaction faults — предыдущие этапы
 
@@ -50,6 +46,10 @@ Own genericdecline:доCOMMITdisconnect→rollback/retry201;послеCOMMITACKd
 
 **HTTPdeadline COMPLETE_LOCAL**: [контракт](HTTP_WALL_DEADLINE_RU.md),[proof](../verification/http-wall-deadline-2026-11-16/receipt.json). Linux watchdog до session/auth, private1MiBtmpfs, trusted30s(2..300), PID/startticks/lock/reaping; PHP entry→DB/CPU/flush. 60fault checks: CPU/SQL/progress/sessionwait/COMMITACKloss/corruptcontrol/keepalive/concurrency/races;63candidate30,91browserEN/RU/UA,41guards(including23protocol),38policy. CLI11retry+47admission+14session+15alerts PASS;DB/operationsready,queuequiet. Corruption testcase originally raced process removal; bounded polling matches other stop tests. Initial proxy warmup exceeded2s due Nagle, fixed TCP_NODELAY without weakeningdeadline. No ingress/Apachequeue/end-to-endSLA claim; no host/guardian failure guarantee, SQLcleanup best effort if DBunreachable. Production/API/billingoff, candidate not rolled out. Remaining: sustainedmaxload/manualpilot,otherclients/reload,retention/runtimealerts/externalacceptance.
 
+## Свежий максимум — текущий этап3/3
+
+[Receipt](../verification/pilot-fresh-maximum-2026-11-16/receipt.json),[критерии](../config/fresh_maximum_stage_20261116.json):300.323s/30fresh201 EN/RU/UA,41PASS. 365points/URL2048B/358oracle signals+advice;read-byte integrity/replay/exactcount. Cyclemax1.066s,p950.975s;samplememory49.34MB,pids5,noOOM,actualdeadline30. Own report deleted after each verification to bound storage;not retained-archive/rate-limit/concurrent compute/SLA. Initial unbounded run interrupted safely atdiskpressure;cleanup0. Binlog still grows despite rowdeletion;capacity/PITRretention remainsOPEN. Noactivebinlog/backup/userdatadeletion. Aftercleanup1.7GiBfree,DBready. Priorfailedsetup checked clearedsettings;fixed actualcontainerpolicyquery.
+
 ## Следующий шаг и блокеры
 
-Очередь — план P0–P4 и автономный отчёт. Ручная приёмка требует подходящего Safari/screen-reader и протокола; новый restore — согласованной maintenance-конфигурации. Не считать весь список выполненным и не обещать фоновую работу после ответа.
+Приоритет:полная независимая смысловая сверка пилота;concurrentfreshmax иnodefaults требуют безопасного capacitybudget. Safari/screen-reader/PDFmanual открыты;restore требует разрешённой maintenance-конфигурации. Не считать весь план выполненным.

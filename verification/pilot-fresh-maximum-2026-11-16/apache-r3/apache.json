@@ -1,0 +1,529 @@
+{
+  "completed": true,
+  "fresh_maximum_endurance": {
+    "requested_seconds": 300,
+    "seconds": 300.323,
+    "unique_fresh_reports": 30,
+    "cycles": [
+      {
+        "locale": "en",
+        "seconds": 0.678,
+        "response_bytes": 4376310,
+        "sha256": "f0c657a159cd2cc415b79c84cfa63bbcb8a04e1b2d38314518188ea1a47e0617",
+        "memory_bytes": 45363200,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.8,
+        "response_bytes": 4758907,
+        "sha256": "52fd984265ee78c83df6057d4030a7a9a996c4d536c6c41c5c524f822bb7e9dd",
+        "memory_bytes": 45240320,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.726,
+        "response_bytes": 4748152,
+        "sha256": "996e612d73825678f399b63df9bfc730b4dc7b66783e380edb933d84c122a58f",
+        "memory_bytes": 45445120,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 0.713,
+        "response_bytes": 4376310,
+        "sha256": "8af0103b223e9bbfca0ffce042243a0405a8fba5138f5f2482fbafc8963cfce8",
+        "memory_bytes": 47329280,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.852,
+        "response_bytes": 4758907,
+        "sha256": "77bb222b9242432d735244c5139290cdc85681e266c3ed0727d4b841f658f2bb",
+        "memory_bytes": 45588480,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.941,
+        "response_bytes": 4748152,
+        "sha256": "8bb43d1ca1bea887698d6973345013791ef656d444632aed01e3bdf0cf6559dc",
+        "memory_bytes": 45547520,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 0.88,
+        "response_bytes": 4376310,
+        "sha256": "dbb807faea47bc061734af69cbb8aa5cc14f945ca52016f88f956f2f8bd699cc",
+        "memory_bytes": 47677440,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.922,
+        "response_bytes": 4758907,
+        "sha256": "8548a472c6c58154aa56c76879f8dac3c8ba1900e581c5f64535b3deea564638",
+        "memory_bytes": 45547520,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.769,
+        "response_bytes": 4748152,
+        "sha256": "a6af7d6c41273cac46775cf356ad2c87030cefa50743594a48b718a9b30098b8",
+        "memory_bytes": 45101056,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 0.975,
+        "response_bytes": 4376310,
+        "sha256": "d446b46c7b8ccec3158f2267730a593fb03501fdb62250f57d100de0a62763a9",
+        "memory_bytes": 47280128,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.934,
+        "response_bytes": 4758907,
+        "sha256": "c1108eac0667c77d3afa038a6d02c49155492d1cf99319d404aa0fbea48ff9fe",
+        "memory_bytes": 45608960,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.78,
+        "response_bytes": 4748152,
+        "sha256": "4b51c35bdf0fbd34201608601628a7bf815489668136ccd8b89d2139af2d9350",
+        "memory_bytes": 45559808,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 0.926,
+        "response_bytes": 4376310,
+        "sha256": "f632b0ea25a4f23dbec51aab6853256481a157ecee56cc42dbe0e1fcd503c024",
+        "memory_bytes": 47378432,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.794,
+        "response_bytes": 4758907,
+        "sha256": "8c3e81cabd21bce97dc5c241b9598f0d81717fef16a8f9ed19f0ff9b0614720a",
+        "memory_bytes": 45461504,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.947,
+        "response_bytes": 4748152,
+        "sha256": "bf9908992261f4b5b5ab6219204f44662252ad79e09e0f87e518bb2450a13c51",
+        "memory_bytes": 45379584,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 1.066,
+        "response_bytes": 4376310,
+        "sha256": "9055e142bf2324a0b8999ac9ee8f037db4d6bf359a8b9ff52bd61008203c79d3",
+        "memory_bytes": 47587328,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.901,
+        "response_bytes": 4758907,
+        "sha256": "201355ea3f18392d73e7e90e47960ad2797aef166a2779ec66fe4bfc26e28c22",
+        "memory_bytes": 45277184,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.738,
+        "response_bytes": 4748152,
+        "sha256": "bfd5d5fed78314d3fa7ec7fb5ff530575a41d8337578bfa5dcdd2bc388c41636",
+        "memory_bytes": 45625344,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 0.757,
+        "response_bytes": 4376310,
+        "sha256": "d29b459c7890685af9280018214f1dbace6627eff5e5b1b65e1e55eb2ea5bb3d",
+        "memory_bytes": 47751168,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.938,
+        "response_bytes": 4758907,
+        "sha256": "205645c1ba4208a0c97a586d088ba871908fcaa0232a56a321af33dad9b95745",
+        "memory_bytes": 45465600,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.771,
+        "response_bytes": 4748152,
+        "sha256": "84656a0d78c2f21e5e5cfb34375124e4e82b7c28cd61c1bd67c156eef1a0a07c",
+        "memory_bytes": 47124480,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 0.668,
+        "response_bytes": 4376310,
+        "sha256": "a6794e681d9b799c35b16084ff984cb9674f921c83cf06556829f8211f47c48d",
+        "memory_bytes": 49045504,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.81,
+        "response_bytes": 4758907,
+        "sha256": "956e1f849f47681436c417894a85f69602faad85b457ca9170c8cfa60f5ca754",
+        "memory_bytes": 47226880,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.725,
+        "response_bytes": 4748152,
+        "sha256": "5a98c23f21df14db81d7fa394efa5bc5d21c2ff9eadf51d7280250d53aaa0f8c",
+        "memory_bytes": 47009792,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 0.853,
+        "response_bytes": 4376310,
+        "sha256": "e67befe370e0199eaaa00d408d27de197b3ccaa8c23b4a04daea5e9a8ddc69e3",
+        "memory_bytes": 49340416,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 1.044,
+        "response_bytes": 4758907,
+        "sha256": "0429d7d94daade242953fcb37ba0774f3d726b75966196a7aa4e28c79176ad09",
+        "memory_bytes": 47153152,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.779,
+        "response_bytes": 4748152,
+        "sha256": "0a306099832c31c1e1bdb6d6f7c9fd3136c481f1cb157e05a74747bcf1d2805c",
+        "memory_bytes": 47120384,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "en",
+        "seconds": 0.733,
+        "response_bytes": 4376310,
+        "sha256": "b96ab4aceb1ba329fc009da5e060b77d281cab239544948af004ab0e82a59358",
+        "memory_bytes": 49008640,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ru",
+        "seconds": 0.848,
+        "response_bytes": 4758907,
+        "sha256": "e2d156a857b17785e90adb49d40aad3ef92abc7fb27b69215b38d52de053bcbb",
+        "memory_bytes": 47337472,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      },
+      {
+        "locale": "ua",
+        "seconds": 0.872,
+        "response_bytes": 4748152,
+        "sha256": "f07ed65bbfc6f86a6ad3d1de2a1252b972a3db7f5d4af908243dbbdd91cf3a0c",
+        "memory_bytes": 48586752,
+        "pids": 5,
+        "events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+        "controls": 0
+      }
+    ],
+    "scope": "Sequential fresh365point2048byteURL358signal synthetic decline reports,EN/RU/UA;each own fresh report deleted after read/replay/count checks to bound storage;not retained-archive/rate-limit endurance,ownApache512MiB/CPU1/pids64,deadline30;not concurrent compute,productionSLA or full semantic acceptance"
+  },
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": null,
+  "maximum_content_profile": {
+    "input_url_bytes": 2048,
+    "input_points": 365,
+    "scope": "365 points/2048byteURL via real Apache512MiB;three locales,no PDF or sustained load",
+    "profiles": [
+      {
+        "locale": "en",
+        "response_bytes": 4376310,
+        "measured_phase": "read_replay",
+        "seconds_measured_phase": 0.201,
+        "alerts": 358
+      },
+      {
+        "locale": "ru",
+        "response_bytes": 4758907,
+        "measured_phase": "save_read_replay",
+        "seconds_measured_phase": 0.449,
+        "alerts": 358
+      },
+      {
+        "locale": "ua",
+        "response_bytes": 4748152,
+        "measured_phase": "save_read_replay",
+        "seconds_measured_phase": 0.398,
+        "alerts": 358
+      }
+    ],
+    "cgroup": {
+      "memory_peak_bytes": 63549440,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    }
+  },
+  "db_read_timeout_profile": null,
+  "commit_ack_loss_profile": null,
+  "browser_pending_profile": null,
+  "health_session_profile": null,
+  "wall_deadline_profile": null,
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "independent integer oracle358",
+      "pass": true
+    },
+    {
+      "name": "en full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "en first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "en source context preserved",
+      "pass": true
+    },
+    {
+      "name": "en maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "ru maximum HTTP201",
+      "pass": true
+    },
+    {
+      "name": "ru full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "ru first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "ru source context preserved",
+      "pass": true
+    },
+    {
+      "name": "ru maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "ua maximum HTTP201",
+      "pass": true
+    },
+    {
+      "name": "ua full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "ua first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "ua source context preserved",
+      "pass": true
+    },
+    {
+      "name": "ua maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "maximum HTTP requests fit cgroup without OOM",
+      "pass": true
+    },
+    {
+      "name": "readiness after maximum report",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "fresh maximum actual watchdog policy30s",
+      "pass": true
+    },
+    {
+      "name": "fresh maximum endurance lasts300s",
+      "pass": true
+    },
+    {
+      "name": "fresh maximum independent results all locales",
+      "pass": true
+    },
+    {
+      "name": "fresh maximum saves exactly once per new key",
+      "pass": true
+    },
+    {
+      "name": "health after fresh maximum endurance",
+      "pass": true
+    },
+    {
+      "name": "fresh maximum watchdog controls cleaned",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Own isolated Apache sequential fresh maximum computation endurance;not production SLA or full service acceptance"
+}
