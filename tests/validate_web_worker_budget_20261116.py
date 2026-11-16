@@ -26,6 +26,11 @@ def validate(c):
     if len(targets)!=1 or len(targets[0])!=2:raise ValueError('WEB_TMPFS_POLICY')
     options=targets[0][1].split(',')
     if len(options)!=len(expected) or set(options)!=expected:raise ValueError('WEB_TMPFS_POLICY')
+    web_env=environment(c['services']['web'])
+    if web_env.get('AIVISIORY_HTTP_DEADLINE_ENABLED')!='YES' or web_env.get('AIVISIORY_HTTP_DEADLINE_SECONDS')!='30':raise ValueError('HTTP_DEADLINE_POLICY')
+    controls=[v.split(':',1) for v in entries if isinstance(v,str) and v.split(':',1)[0]=='/run/aivisiory-http-deadlines']
+    required={'rw','nosuid','nodev','noexec','size=1m','nr_inodes=256','mode=0700','uid=33','gid=33'}
+    if len(controls)!=1 or len(controls[0])!=2 or len(controls[0][1].split(','))!=len(required) or set(controls[0][1].split(','))!=required:raise ValueError('HTTP_DEADLINE_CONTROL_MOUNT')
     health=c['services']['web']['healthcheck']['test']
     if health!=['CMD','php','scripts/web_ready.php']:raise ValueError('WEB_HTTP_HEALTH_REQUIRED')
     if not any(v.get('target')=='/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf' and v.get('read_only') for v in c['services']['web']['volumes']):raise ValueError('APACHE_POLICY_MOUNT_REQUIRED')
@@ -78,6 +83,15 @@ def main():
     try:validate(altered)
     except ValueError:checks+=1
     else:raise AssertionError('HTTP200_WITHOUT_SESSION_READINESS_ACCEPTED')
+    for field,bad in [('AIVISIORY_HTTP_DEADLINE_ENABLED','NO'),('AIVISIORY_HTTP_DEADLINE_SECONDS','86400')]:
+        altered=copy.deepcopy(config);altered['services']['web']['environment']=environment(altered['services']['web']);altered['services']['web']['environment'][field]=bad
+        try:validate(altered)
+        except ValueError:checks+=1
+        else:raise AssertionError('UNSAFE_HTTP_DEADLINE_POLICY')
+    altered=copy.deepcopy(config);altered['services']['web']['tmpfs']=[v for v in altered['services']['web']['tmpfs'] if not v.startswith('/run/aivisiory-http-deadlines:')]
+    try:validate(altered)
+    except ValueError:checks+=1
+    else:raise AssertionError('MISSING_HTTP_DEADLINE_PRIVATE_MOUNT')
     apache=(ROOT/'infra/apache-pilot-budget.conf').read_text();validate_apache(apache);checks+=1
     for key,bad in [('MaxRequestWorkers 4','MaxRequestWorkers 150'),('ServerLimit 4','ServerLimit 256'),('KeepAliveTimeout 2','KeepAliveTimeout 300'),('body=20-60,MinRate=500','body=20,MinRate=500'),('mysqlnd.net_read_timeout 10','mysqlnd.net_read_timeout 86400')]:
         try:validate_apache(apache.replace(key,bad))

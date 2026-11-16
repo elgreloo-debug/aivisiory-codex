@@ -1,3 +1,7 @@
+# Обновление 16 ноября: HTTP deadline
+
+Шесть локальных задач: **6/6**, +1. [Контракт и границы](HTTP_WALL_DEADLINE_RU.md). Полная приёмка остаётся0/35 и0/349; production выключен. Ниже исторические детали предыдущих этапов.
+
 # Текущее состояние — 16 ноября 2026
 
 В согласованном списке шести локальных задач выполнено **5/6(83,3% этого списка)**:browserretry,выбранныеDBfaults,единыйиндексматрицы,локальныestoragealerts иownhealthsessioncleanup.91/28/59/44HTTPпроверки,14+15unit и61accountPASS. [Точныеобласти/остаток](LOCAL_SIX_TASKS_RU.md). ОбщийHTTPdeadline остаётсяOPEN_IMPLEMENTATION;APIдлянего ненужны. Полнаяприёмка0/35,0/349;общийпроцентпроекта не вычислен. Рабочиеданные/defaultflags/workingcontainersнеизменены;production/API/billingoff,NO_GO.

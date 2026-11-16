@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/Http/HttpWallDeadline.php';\AIVisiory\Http\HttpWallDeadline::beginForRequest();
 require_once __DIR__.'/../../src/Security.php';require_once __DIR__.'/../../src/SessionGuard.php';require_once __DIR__.'/../../src/Db.php';require_once __DIR__.'/../../src/ServiceWorkbench/BatchImport.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/BatchImportText.php';
 use AIVisiory\Security\{Security,SessionGuard};use AIVisiory\Infrastructure\Db;use AIVisiory\ServiceWorkbench\BatchImport as B;

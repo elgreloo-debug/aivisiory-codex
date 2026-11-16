@@ -1,0 +1,23 @@
+{
+  "criteria": 1779,
+  "criteria_without_evidence": 812,
+  "status_counts": {
+    "OPEN": 1765,
+    "DEFERRED_EXTERNAL": 5,
+    "NEEDS_DECISION": 2,
+    "REVIEW_REQUIRED": 1,
+    "NEEDS_REAL_DATA": 1,
+    "NEEDS_MANUAL": 3,
+    "PARTIAL": 2
+  },
+  "overall_launch_percentage": null,
+  "local_six_tasks": {
+    "completed": 6,
+    "total": 6,
+    "percent": 100.0
+  },
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO",
+  "scope": "Indexed baseline plus explicit updates;1779 criteria overlap and are not weighted project progress."
+}

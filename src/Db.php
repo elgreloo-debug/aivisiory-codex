@@ -15,6 +15,7 @@ final class Db {
             \PDO::ATTR_DEFAULT_FETCH_MODE=>\PDO::FETCH_ASSOC,
             \PDO::ATTR_EMULATE_PREPARES=>false,
         ]);
+        if(class_exists('AIVisiory\\Http\\HttpWallDeadline',false))\AIVisiory\Http\HttpWallDeadline::trackConnection($db);
         MySqlServerPolicy::assertConnection($db);
         return $db;
         });

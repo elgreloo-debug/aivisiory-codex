@@ -26,6 +26,8 @@ def connection(client):
  upstream=None
  try:
   upstream=socket.create_connection((host,3306),timeout=3);upstream.settimeout(60);client.settimeout(60)
+  # Preserve native MySQL low-latency packet behavior;avoid artificial Nagle/delayed-ACK stalls.
+  upstream.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1);client.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
   state={'armed':False,'commit':False};state_lock=threading.Lock()
   def relay_server():
    global dropped

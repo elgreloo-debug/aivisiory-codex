@@ -1,0 +1,761 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": null,
+  "maximum_content_profile": null,
+  "db_read_timeout_profile": null,
+  "commit_ack_loss_profile": null,
+  "browser_pending_profile": {
+    "checks": [
+      {
+        "name": "en503 real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "en503 server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "en503 visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "en503 one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "en503 exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "en503 same body retains key and reconciles report",
+        "pass": true
+      },
+      {
+        "name": "en503 no duplicate report",
+        "pass": true
+      },
+      {
+        "name": "en503 saved result visible",
+        "pass": true
+      },
+      {
+        "name": "ennetwork real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "ennetwork server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "ennetwork visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "ennetwork one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "ennetwork exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "ennetwork same body retains key and reconciles report",
+        "pass": true
+      },
+      {
+        "name": "ennetwork no duplicate report",
+        "pass": true
+      },
+      {
+        "name": "ennetwork saved result visible",
+        "pass": true
+      },
+      {
+        "name": "enchanged_input real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "enchanged_input server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "enchanged_input visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "enchanged_input one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "enchanged_input exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "enchanged_input edited data gets new key and report",
+        "pass": true
+      },
+      {
+        "name": "enchanged_input deliberate second input creates only second report",
+        "pass": true
+      },
+      {
+        "name": "enchanged_input saved result visible",
+        "pass": true
+      },
+      {
+        "name": "ru503 real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "ru503 server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "ru503 visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "ru503 one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "ru503 exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "ru503 same body retains key and reconciles report",
+        "pass": true
+      },
+      {
+        "name": "ru503 no duplicate report",
+        "pass": true
+      },
+      {
+        "name": "ru503 saved result visible",
+        "pass": true
+      },
+      {
+        "name": "runetwork real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "runetwork server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "runetwork visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "runetwork one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "runetwork exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "runetwork same body retains key and reconciles report",
+        "pass": true
+      },
+      {
+        "name": "runetwork no duplicate report",
+        "pass": true
+      },
+      {
+        "name": "runetwork saved result visible",
+        "pass": true
+      },
+      {
+        "name": "ruchanged_input real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "ruchanged_input server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "ruchanged_input visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "ruchanged_input one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "ruchanged_input exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "ruchanged_input edited data gets new key and report",
+        "pass": true
+      },
+      {
+        "name": "ruchanged_input deliberate second input creates only second report",
+        "pass": true
+      },
+      {
+        "name": "ruchanged_input saved result visible",
+        "pass": true
+      },
+      {
+        "name": "ua503 real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "ua503 server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "ua503 visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "ua503 one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "ua503 exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "ua503 same body retains key and reconciles report",
+        "pass": true
+      },
+      {
+        "name": "ua503 no duplicate report",
+        "pass": true
+      },
+      {
+        "name": "ua503 saved result visible",
+        "pass": true
+      },
+      {
+        "name": "uanetwork real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "uanetwork server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "uanetwork visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "uanetwork one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "uanetwork exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "uanetwork same body retains key and reconciles report",
+        "pass": true
+      },
+      {
+        "name": "uanetwork no duplicate report",
+        "pass": true
+      },
+      {
+        "name": "uanetwork saved result visible",
+        "pass": true
+      },
+      {
+        "name": "uachanged_input real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "uachanged_input server really saved before response fault",
+        "pass": true
+      },
+      {
+        "name": "uachanged_input visible recoverable error",
+        "pass": true
+      },
+      {
+        "name": "uachanged_input one actual saved report behind error",
+        "pass": true
+      },
+      {
+        "name": "uachanged_input exactly one manual retry",
+        "pass": true
+      },
+      {
+        "name": "uachanged_input edited data gets new key and report",
+        "pass": true
+      },
+      {
+        "name": "uachanged_input deliberate second input creates only second report",
+        "pass": true
+      },
+      {
+        "name": "uachanged_input saved result visible",
+        "pass": true
+      },
+      {
+        "name": "no JavaScript page exceptions",
+        "pass": true
+      }
+    ],
+    "profiles": [
+      {
+        "locale": "en",
+        "fault": "503",
+        "first_commit_status": 201,
+        "retry_status": 200,
+        "same_key": true,
+        "no_duplicate_for_identical_input": true
+      },
+      {
+        "locale": "en",
+        "fault": "network",
+        "first_commit_status": 201,
+        "retry_status": 200,
+        "same_key": true,
+        "no_duplicate_for_identical_input": true
+      },
+      {
+        "locale": "en",
+        "fault": "changed_input",
+        "first_commit_status": 201,
+        "retry_status": 201,
+        "same_key": false,
+        "no_duplicate_for_identical_input": true
+      },
+      {
+        "locale": "ru",
+        "fault": "503",
+        "first_commit_status": 201,
+        "retry_status": 200,
+        "same_key": true,
+        "no_duplicate_for_identical_input": true
+      },
+      {
+        "locale": "ru",
+        "fault": "network",
+        "first_commit_status": 201,
+        "retry_status": 200,
+        "same_key": true,
+        "no_duplicate_for_identical_input": true
+      },
+      {
+        "locale": "ru",
+        "fault": "changed_input",
+        "first_commit_status": 201,
+        "retry_status": 201,
+        "same_key": false,
+        "no_duplicate_for_identical_input": true
+      },
+      {
+        "locale": "ua",
+        "fault": "503",
+        "first_commit_status": 201,
+        "retry_status": 200,
+        "same_key": true,
+        "no_duplicate_for_identical_input": true
+      },
+      {
+        "locale": "ua",
+        "fault": "network",
+        "first_commit_status": 201,
+        "retry_status": 200,
+        "same_key": true,
+        "no_duplicate_for_identical_input": true
+      },
+      {
+        "locale": "ua",
+        "fault": "changed_input",
+        "first_commit_status": 201,
+        "retry_status": 201,
+        "same_key": false,
+        "no_duplicate_for_identical_input": true
+      }
+    ],
+    "page_errors": [],
+    "scope": "Same-page manual retry after real committed response replaced503/aborted;changed input intentionally gets new key. Chromium EN/RU/UA,not reload/tab-close or all service clients."
+  },
+  "health_session_profile": null,
+  "wall_deadline_profile": null,
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "en503 real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "en503 server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "en503 visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "en503 one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "en503 exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "en503 same body retains key and reconciles report",
+      "pass": true
+    },
+    {
+      "name": "en503 no duplicate report",
+      "pass": true
+    },
+    {
+      "name": "en503 saved result visible",
+      "pass": true
+    },
+    {
+      "name": "ennetwork real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "ennetwork server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "ennetwork visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "ennetwork one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "ennetwork exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "ennetwork same body retains key and reconciles report",
+      "pass": true
+    },
+    {
+      "name": "ennetwork no duplicate report",
+      "pass": true
+    },
+    {
+      "name": "ennetwork saved result visible",
+      "pass": true
+    },
+    {
+      "name": "enchanged_input real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "enchanged_input server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "enchanged_input visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "enchanged_input one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "enchanged_input exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "enchanged_input edited data gets new key and report",
+      "pass": true
+    },
+    {
+      "name": "enchanged_input deliberate second input creates only second report",
+      "pass": true
+    },
+    {
+      "name": "enchanged_input saved result visible",
+      "pass": true
+    },
+    {
+      "name": "ru503 real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "ru503 server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "ru503 visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "ru503 one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "ru503 exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "ru503 same body retains key and reconciles report",
+      "pass": true
+    },
+    {
+      "name": "ru503 no duplicate report",
+      "pass": true
+    },
+    {
+      "name": "ru503 saved result visible",
+      "pass": true
+    },
+    {
+      "name": "runetwork real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "runetwork server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "runetwork visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "runetwork one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "runetwork exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "runetwork same body retains key and reconciles report",
+      "pass": true
+    },
+    {
+      "name": "runetwork no duplicate report",
+      "pass": true
+    },
+    {
+      "name": "runetwork saved result visible",
+      "pass": true
+    },
+    {
+      "name": "ruchanged_input real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "ruchanged_input server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "ruchanged_input visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "ruchanged_input one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "ruchanged_input exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "ruchanged_input edited data gets new key and report",
+      "pass": true
+    },
+    {
+      "name": "ruchanged_input deliberate second input creates only second report",
+      "pass": true
+    },
+    {
+      "name": "ruchanged_input saved result visible",
+      "pass": true
+    },
+    {
+      "name": "ua503 real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "ua503 server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "ua503 visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "ua503 one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "ua503 exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "ua503 same body retains key and reconciles report",
+      "pass": true
+    },
+    {
+      "name": "ua503 no duplicate report",
+      "pass": true
+    },
+    {
+      "name": "ua503 saved result visible",
+      "pass": true
+    },
+    {
+      "name": "uanetwork real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "uanetwork server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "uanetwork visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "uanetwork one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "uanetwork exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "uanetwork same body retains key and reconciles report",
+      "pass": true
+    },
+    {
+      "name": "uanetwork no duplicate report",
+      "pass": true
+    },
+    {
+      "name": "uanetwork saved result visible",
+      "pass": true
+    },
+    {
+      "name": "uachanged_input real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "uachanged_input server really saved before response fault",
+      "pass": true
+    },
+    {
+      "name": "uachanged_input visible recoverable error",
+      "pass": true
+    },
+    {
+      "name": "uachanged_input one actual saved report behind error",
+      "pass": true
+    },
+    {
+      "name": "uachanged_input exactly one manual retry",
+      "pass": true
+    },
+    {
+      "name": "uachanged_input edited data gets new key and report",
+      "pass": true
+    },
+    {
+      "name": "uachanged_input deliberate second input creates only second report",
+      "pass": true
+    },
+    {
+      "name": "uachanged_input saved result visible",
+      "pass": true
+    },
+    {
+      "name": "no JavaScript page exceptions",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

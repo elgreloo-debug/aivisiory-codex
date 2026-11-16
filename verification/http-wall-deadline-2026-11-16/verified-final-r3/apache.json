@@ -1,0 +1,296 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": null,
+  "maximum_content_profile": null,
+  "db_read_timeout_profile": null,
+  "commit_ack_loss_profile": null,
+  "browser_pending_profile": null,
+  "health_session_profile": null,
+  "wall_deadline_profile": {
+    "profiles": [
+      {
+        "mode": "cpu",
+        "seconds": 2.012,
+        "request_process_stopped": true,
+        "sql_connection_stopped": null
+      },
+      {
+        "mode": "sql",
+        "seconds": 2.004,
+        "request_process_stopped": true,
+        "sql_connection_stopped": true
+      },
+      {
+        "mode": "progress",
+        "seconds": 2.012,
+        "request_process_stopped": true,
+        "sql_connection_stopped": null
+      }
+    ],
+    "limit_seconds": 2,
+    "keepalive_same_pid": true,
+    "completion_race_attempts": 3,
+    "real_api_session_wait_expiry": true,
+    "commit_ack_deadline_reconciliation": true,
+    "concurrent_request_isolation": true,
+    "control_corruption_fail_closed": true,
+    "control_files_remaining": 0,
+    "scope": "Own Apache PHP handler lifecycle including entry/session-independent CPU,SQL/progress and flush;network ingress/queue handled separately"
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "cpu application wallclock aborts active request",
+      "pass": true
+    },
+    {
+      "name": "cpu only expired request worker stopped",
+      "pass": true
+    },
+    {
+      "name": "cpu next request healthy",
+      "pass": true
+    },
+    {
+      "name": "sql application wallclock aborts active request",
+      "pass": true
+    },
+    {
+      "name": "sql only expired request worker stopped",
+      "pass": true
+    },
+    {
+      "name": "expired SQL connection cancelled by own watchdog",
+      "pass": true
+    },
+    {
+      "name": "sql next request healthy",
+      "pass": true
+    },
+    {
+      "name": "progress application wallclock aborts active request",
+      "pass": true
+    },
+    {
+      "name": "progress only expired request worker stopped",
+      "pass": true
+    },
+    {
+      "name": "progress next request healthy",
+      "pass": true
+    },
+    {
+      "name": "only own active request control corrupted",
+      "pass": true
+    },
+    {
+      "name": "corrupt control cannot leave expired worker running",
+      "pass": true
+    },
+    {
+      "name": "corrupt control does not affect next request",
+      "pass": true
+    },
+    {
+      "name": "own user session lock acquired",
+      "pass": true
+    },
+    {
+      "name": "actual API wallclock includes session wait",
+      "pass": true
+    },
+    {
+      "name": "deadline did not kill unrelated session holder",
+      "pass": true
+    },
+    {
+      "name": "request expired before authentication has no report write",
+      "pass": true
+    },
+    {
+      "name": "same-key retry after session deadline creates once",
+      "pass": true
+    },
+    {
+      "name": "one report after explicit session retry",
+      "pass": true
+    },
+    {
+      "name": "deadline bounds ambiguous COMMIT wait",
+      "pass": true
+    },
+    {
+      "name": "deadline after COMMIT preserves committed single report",
+      "pass": true
+    },
+    {
+      "name": "real COMMIT OK lost during deadline test",
+      "pass": true
+    },
+    {
+      "name": "same-key retry reconciles timed-out COMMIT without duplicate",
+      "pass": true
+    },
+    {
+      "name": "no duplicate after deadline COMMIT reconciliation",
+      "pass": true
+    },
+    {
+      "name": "concurrent healthy request completes",
+      "pass": true
+    },
+    {
+      "name": "expired request has different worker than healthy request",
+      "pass": true
+    },
+    {
+      "name": "invalid policy fails closed before work",
+      "pass": true
+    },
+    {
+      "name": "invalid test policy does not leak into next request",
+      "pass": true
+    },
+    {
+      "name": "normal completion cancels watchdog",
+      "pass": true
+    },
+    {
+      "name": "normal completion cancels watchdog",
+      "pass": true
+    },
+    {
+      "name": "normal completion cancels watchdog",
+      "pass": true
+    },
+    {
+      "name": "normal completion cancels watchdog",
+      "pass": true
+    },
+    {
+      "name": "keepalive reuses request worker safely",
+      "pass": true
+    },
+    {
+      "name": "expiry race is bounded",
+      "pass": true
+    },
+    {
+      "name": "race does not kill next request",
+      "pass": true
+    },
+    {
+      "name": "expiry race is bounded",
+      "pass": true
+    },
+    {
+      "name": "race does not kill next request",
+      "pass": true
+    },
+    {
+      "name": "expiry race is bounded",
+      "pass": true
+    },
+    {
+      "name": "race does not kill next request",
+      "pass": true
+    },
+    {
+      "name": "request deadline control files cleaned",
+      "pass": true
+    },
+    {
+      "name": "health after all wallclock faults",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    },
+    {
+      "name": "own temporary MySQL ack proxy removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}
