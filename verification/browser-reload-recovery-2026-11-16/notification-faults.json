@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"status\":\"PASS\",\"checks\":21,\"scope\":\"Own isolated16MiBtmpfs:unavailable\\/unwritable\\/corrupt\\/full storage,sanitizedCLI and recovery;no actual operator spool or user data touched\"}",
+  "stderr": "",
+  "network": "none",
+  "memory_limit": 134217728,
+  "oom_killed": false,
+  "existing_containers_restarted": false
+}

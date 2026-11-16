@@ -1,0 +1,12 @@
+[
+  {
+    "test": "tests/workbench_error_dictionary_20261116.php",
+    "stdout": "{\"status\":\"PASS\",\"checks\":109,\"keys_per_locale\":35,\"scope\":\"Complete ServiceWorkbench client error dictionary EN\\/RU\\/UA anduk alias;not all site translations\"}",
+    "exit_code": 0
+  },
+  {
+    "test": "tests/content_error_translations_20261115.php",
+    "stdout": "{\"status\":\"PASS\",\"checks\":13,\"scope\":\"New error messages EN\\/RU\\/UK\\/UA nonempty,UA alias\"}",
+    "exit_code": 0
+  }
+]

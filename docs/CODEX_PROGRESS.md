@@ -30,26 +30,26 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 [Список](LOCAL_SIX_TASKS_RU.md),[machine](../config/local_completion_six_tasks_20261116.json). Browsermanualsamekeyretry,DBfaults,health-CSRFcleanup,CLIstoragealerts,матрица иHTTPdeadline закрыты локально. [Deadlinecontract](HTTP_WALL_DEADLINE_RU.md),[proof](../verification/http-wall-deadline-2026-11-16/receipt.json):3PHPhandlersentry→flush,trusted30s,privatewatchdog,CPU/SQL/progress/session/COMMIT/races. Неingress/queue/hostSLA. Кандидат неразвёрнут. Full0/35,0/349;1779overlappingcriteria неweightedprogress.
 
-## Свежий максимум — текущий этап3/3
+## Ранее принятые bounded load и local пакеты
 
-[Receipt](../verification/pilot-fresh-maximum-2026-11-16/receipt.json),[критерии](../config/fresh_maximum_stage_20261116.json):300.323s/30fresh201 EN/RU/UA,41PASS. 365points/URL2048B/358oracle signals+advice;read-byte integrity/replay/exactcount. Cyclemax1.066s,p950.975s;samplememory49.34MB,pids5,noOOM,actualdeadline30. Own report deleted after each verification to bound storage;not retained-archive/rate-limit/concurrent compute/SLA. Initial unbounded run interrupted safely atdiskpressure;cleanup0. Binlog still grows despite rowdeletion;capacity/PITRretention remainsOPEN. Noactivebinlog/backup/userdatadeletion. Aftercleanup1.7GiBfree,DBready. Priorfailedsetup checked clearedsettings;fixed actualcontainerpolicyquery.
+[Свежий sequential максимум](../verification/pilot-fresh-maximum-2026-11-16/receipt.json):300s/30reports сboundedstoredwindow,неconcurrent/archivegrowth/SLA. [Шестьзадач](LOCAL_SIX_TASKS_RU.md) иследующиепакетыостаютсяотдельнымисчётчиками,неполнойприёмкой.
 
 ## Предыдущие выбранные локальные пакеты
 
 [Список12задач](LOCAL_TWELVE_TASKS_20261116_RU.md) закрыт12/12 вявныхselectedscopes,неfullserviceacceptance. Дополнительныесемантические8cases924checks/PDFpresentation114 иновые24MySQLprofiles442 входятвlinkedproofs. Свежиелокальныеформы101/словари97/negativeimports39/operatorACL/retention/deploypreparation ранееPASS. Историческиепротоколы сохранены,неповторятьбезsource/scopeоснования.
 
-## Ёмкость и release-preparation —3/10следующихэтапов
+## Ёмкость и очистка — предыдущие этапы
 
-[План](LOCAL_CAPACITY_PLAN_20261116_RU.md),[доступы](MINIMUM_EXTERNAL_ACCESS_20261116_RU.md),[receipt](../verification/local-capacity-budget-2026-11-16/receipt.json),[очередь10](../config/local_next_ten_tasks_20261116.json). Capacityподэтап3/3:read-only sizes(binlog≈1.53GiB/schema≈175MiB),budgetreserve1GiB/10%+2048inode;30pureboundarychecksPASS. ApacheоснасткаотказываетдоDocker/fixtures;freshruntime reserveподнят512MiB→1GiB/10%. На этомэтапеFreshneeds2624MiB/parallel2688MiBfree,actual≈1736MiB:былBLOCKED_CAPACITY,никакихpurge/backup/datadeletion. GoNoGoconfigchecker11checksPASS/currentNO_GO;minimumaccessmatrixготова. Старыеsealedproofsисторические:новыйtestadmissionнеобъявляетсяповторнымApachePASS. Production/API/billingoff.
-
-## Очисткадиска —3/3
-
-[Отчёт](DISK_CLEANUP_20261116_RU.md),[receipt](../verification/disk-cleanup-2026-11-16/receipt.json). Free≈1.70→3.35GiB,+≈1.66GiB. Binlog32/33(1.646GB)→одинprivatearchive38.8MB,SHA256и179271eventCRC32PASS;fsyncmanifestдопоследующегоштатногоPURGE,replication0,active34сохранён. OPTIMIZE4точнопустыхтаблиц:DDL/COUNTидентичны,все78table-rowdigests/205rowsunchanged,schema175→14MiB. Existingencryptedbackup177rowsunchanged/authenticated,необъявленновым205rowrestore;archive/activePITRchainсохранены. Gitgc --no-prune:objectIDs/refs/fsckPASS. Code/keys/proofs/userrows/DBvolume/2imagesсохранены. DB/ops/migrations/2containershealthyPASS. Новыеfresh/parallelcapacityREADYбезизмененияпорогов;runtimeнагрузкаещёнезапускалась.
+[Capacityplan](LOCAL_CAPACITY_PLAN_20261116_RU.md):reserve1GiB/10%+2048inode,30boundarychecks иpreDockerrefusal. [Доступы](MINIMUM_EXTERNAL_ACCESS_20261116_RU.md),GoNoGochecker11PASS/currentNO_GO. [Очистка](DISK_CLEANUP_20261116_RU.md):free1.70→3.35GiB;privatecompressedbinlog32/33архив38.8MB,SHA256/179271CRC32PASS,active34сохранён. OPTIMIZE4пустыхтаблицсDDL/rowdigestchecks:78tables/205rowsunchanged,schema175→14MiB. Existingbackup177rowsunchanged/authenticated,не новый205rowrestore;PITRarchiveсохранён. Gitobjects/refs/fsckPASS;никакихkeys/userrows/proofsудалений. Не повторятьcleanupпослекаждоймелкойправки,контролироватьрост.
 
 ## Параллельныйfresh и потеряworker —5/10,+2
 
 [Контракт](PARALLEL_FRESH_WORKER_LOSS_20261116_RU.md),[receipt](../verification/pilot-parallel-fresh-2026-11-16/receipt.json). 106ApachechecksPASS:3локали×2проекта,365points/URL2048B/358signals,9freshreports,2concurrentregisteredPHP,read/replay/exactcount/project404. Sameprojectsamekey201/429,explicitreplay200. Samplememory59.55MB,pids8,noOOM;неsustained/SLA. Owncleanup0errors. Первыйharness429неучёлlocalizedmessage;исправленоожиданиепо существующемуконтракту,неproduct. Worker16PASS:own durablekeywordresearchjob/PHPchildSIGKILL,rollback/rowlockrelease,RUNNING→MANUAL_REVIEW;послеconfirmedstopexplicitFAILED→reserveRELEASEровно1,repeatALREADY_RELEASED,newrequestnewjob. Неcontainer/host/OOM/providerfault;реальныеAPI/fundsвыключены. Изменениятолькотесты/документация/configplanning,неruntimeproduct.
 
+## Reload и notification faults —7/10,+2
+
+[Reloadcontract](BROWSER_PENDING_RELOAD_20261116_RU.md),[spoolfaults](LOCAL_NOTIFICATION_FAULTS_20261116_RU.md),[receipt](../verification/browser-reload-recovery-2026-11-16/receipt.json). Newpending-request.js храниттолькоключ+SHA256,неrawdata/CSRF. Securecontextsame-tabmanualreloadretry;HTTP-IPsame-pagefallback+note. Asyncbusyguard,ответ200валидируетсядоочистки,409invalidatesassociation→explicitconfirm,storagefailbeforePOST. Module35/reload199/fallback91/storage52/security46/dictionary109PASS. Security8осталсяPARTIAL,нетfullgateupgrade. Oldreload/fallback/storagenormalbranchesunchangedприadditive409handler;finalsecurity+moduleпроверилиновуюветку. Notification21PASS:ownnetworkless16MiBtmpfs,trueENOSPC/permissions/corruptstate,sanitizedexit2,preservedstate,explicitrepair→LOW/RECOVERED/dedup. Noactualspool/DB/keysaccess;owncontainerremoved. RuntimeJS/SSR/errorsизменены;470sourcesreadable. Production/API/billingoff.
+
 ## Следующий шаг и блокеры
 
-Следующийдоступныйпункт:browserreloadpendingkey persistence;сейчасsame-pageonly. Далееnotificationfaults/selectedHTTP/security/PDFregression. Контролироватьcapacity/binlog;manualSafari/screen-reader/PDFUA,restoreсmaintenance,real-sourceиproductionгейты открыты. Полные0/35,0/349,NO_GO.
+Остались3из10:selectedHTTProuteguards,PDFtemplateregression,полныйselectedpilotsecurityreview(покаpartial). НовыеruntimehashesнельзяавтоматическизачестьстарымиUIproofs;сохранятьscopeираздельныестатусы. Capacity/binlogконтролировать. ManualSafari/screen-reader/PDFUA,restoreсmaintenance,real-sourceиproductionгейты открыты. Полные0/35,0/349,NO_GO.

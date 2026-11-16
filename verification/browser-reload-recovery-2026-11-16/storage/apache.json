@@ -1,0 +1,407 @@
+{
+  "completed": true,
+  "parallel_fresh_maximum": null,
+  "fresh_maximum_endurance": null,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": null,
+  "maximum_content_profile": null,
+  "db_read_timeout_profile": null,
+  "commit_ack_loss_profile": null,
+  "browser_pending_profile": {
+    "checks": [
+      {
+        "name": "enstorage real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "en corrupt cache rejected without POST",
+        "pass": true
+      },
+      {
+        "name": "en cancelled reset preserves unknown attempt",
+        "pass": true
+      },
+      {
+        "name": "en invalid state has localized message",
+        "pass": true
+      },
+      {
+        "name": "en explicit reset saves once",
+        "pass": true
+      },
+      {
+        "name": "en successful reset removes own cache",
+        "pass": true
+      },
+      {
+        "name": "en blocked storage sends no POST",
+        "pass": true
+      },
+      {
+        "name": "en blocked storage localized",
+        "pass": true
+      },
+      {
+        "name": "en full storage sends no POST",
+        "pass": true
+      },
+      {
+        "name": "en full storage localized",
+        "pass": true
+      },
+      {
+        "name": "en failures release busy state",
+        "pass": true
+      },
+      {
+        "name": "rustorage real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "ru corrupt cache rejected without POST",
+        "pass": true
+      },
+      {
+        "name": "ru cancelled reset preserves unknown attempt",
+        "pass": true
+      },
+      {
+        "name": "ru invalid state has localized message",
+        "pass": true
+      },
+      {
+        "name": "ru explicit reset saves once",
+        "pass": true
+      },
+      {
+        "name": "ru successful reset removes own cache",
+        "pass": true
+      },
+      {
+        "name": "ru blocked storage sends no POST",
+        "pass": true
+      },
+      {
+        "name": "ru blocked storage localized",
+        "pass": true
+      },
+      {
+        "name": "ru full storage sends no POST",
+        "pass": true
+      },
+      {
+        "name": "ru full storage localized",
+        "pass": true
+      },
+      {
+        "name": "ru failures release busy state",
+        "pass": true
+      },
+      {
+        "name": "uastorage real workspace loaded",
+        "pass": true
+      },
+      {
+        "name": "ua corrupt cache rejected without POST",
+        "pass": true
+      },
+      {
+        "name": "ua cancelled reset preserves unknown attempt",
+        "pass": true
+      },
+      {
+        "name": "ua invalid state has localized message",
+        "pass": true
+      },
+      {
+        "name": "ua explicit reset saves once",
+        "pass": true
+      },
+      {
+        "name": "ua successful reset removes own cache",
+        "pass": true
+      },
+      {
+        "name": "ua blocked storage sends no POST",
+        "pass": true
+      },
+      {
+        "name": "ua blocked storage localized",
+        "pass": true
+      },
+      {
+        "name": "ua full storage sends no POST",
+        "pass": true
+      },
+      {
+        "name": "ua full storage localized",
+        "pass": true
+      },
+      {
+        "name": "ua failures release busy state",
+        "pass": true
+      },
+      {
+        "name": "no JavaScript page exceptions",
+        "pass": true
+      }
+    ],
+    "profiles": [
+      {
+        "locale": "en",
+        "corruption_requires_consent": true,
+        "blocked_and_quota_no_POST": true
+      },
+      {
+        "locale": "ru",
+        "corruption_requires_consent": true,
+        "blocked_and_quota_no_POST": true
+      },
+      {
+        "locale": "ua",
+        "corruption_requires_consent": true,
+        "blocked_and_quota_no_POST": true
+      }
+    ],
+    "page_errors": [],
+    "reload_test_context": "Chromium trusted private test origin enables WebCrypto;not TLS deployment verification",
+    "scope": "Actual secure-context Chromium storage corruption/consent/read denial/writequota EN/RU/UA,no POST on failed safe-key preparation"
+  },
+  "health_session_profile": null,
+  "wall_deadline_profile": null,
+  "diagnostics": {
+    "capacity_preflight": {
+      "state": "READY",
+      "admitted": true,
+      "profile": "apache_smoke",
+      "free_bytes": 3403337728,
+      "required_bytes": 2550136832,
+      "reserve_bytes": 1073741824,
+      "free_inodes": 430429,
+      "required_inodes": 2560,
+      "policy": "Conservative bounded local test budget;no allocation,cleanup or production guarantee"
+    }
+  },
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "enstorage real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "en corrupt cache rejected without POST",
+      "pass": true
+    },
+    {
+      "name": "en cancelled reset preserves unknown attempt",
+      "pass": true
+    },
+    {
+      "name": "en invalid state has localized message",
+      "pass": true
+    },
+    {
+      "name": "en explicit reset saves once",
+      "pass": true
+    },
+    {
+      "name": "en successful reset removes own cache",
+      "pass": true
+    },
+    {
+      "name": "en blocked storage sends no POST",
+      "pass": true
+    },
+    {
+      "name": "en blocked storage localized",
+      "pass": true
+    },
+    {
+      "name": "en full storage sends no POST",
+      "pass": true
+    },
+    {
+      "name": "en full storage localized",
+      "pass": true
+    },
+    {
+      "name": "en failures release busy state",
+      "pass": true
+    },
+    {
+      "name": "rustorage real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "ru corrupt cache rejected without POST",
+      "pass": true
+    },
+    {
+      "name": "ru cancelled reset preserves unknown attempt",
+      "pass": true
+    },
+    {
+      "name": "ru invalid state has localized message",
+      "pass": true
+    },
+    {
+      "name": "ru explicit reset saves once",
+      "pass": true
+    },
+    {
+      "name": "ru successful reset removes own cache",
+      "pass": true
+    },
+    {
+      "name": "ru blocked storage sends no POST",
+      "pass": true
+    },
+    {
+      "name": "ru blocked storage localized",
+      "pass": true
+    },
+    {
+      "name": "ru full storage sends no POST",
+      "pass": true
+    },
+    {
+      "name": "ru full storage localized",
+      "pass": true
+    },
+    {
+      "name": "ru failures release busy state",
+      "pass": true
+    },
+    {
+      "name": "uastorage real workspace loaded",
+      "pass": true
+    },
+    {
+      "name": "ua corrupt cache rejected without POST",
+      "pass": true
+    },
+    {
+      "name": "ua cancelled reset preserves unknown attempt",
+      "pass": true
+    },
+    {
+      "name": "ua invalid state has localized message",
+      "pass": true
+    },
+    {
+      "name": "ua explicit reset saves once",
+      "pass": true
+    },
+    {
+      "name": "ua successful reset removes own cache",
+      "pass": true
+    },
+    {
+      "name": "ua blocked storage sends no POST",
+      "pass": true
+    },
+    {
+      "name": "ua blocked storage localized",
+      "pass": true
+    },
+    {
+      "name": "ua full storage sends no POST",
+      "pass": true
+    },
+    {
+      "name": "ua full storage localized",
+      "pass": true
+    },
+    {
+      "name": "ua failures release busy state",
+      "pass": true
+    },
+    {
+      "name": "no JavaScript page exceptions",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}
