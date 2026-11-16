@@ -348,6 +348,17 @@ try:
                     check(mode+' refusals create no analysis reports',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==count_before)
                     with opener.open(urllib.request.Request(base+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id']),headers=headers),timeout=5) as response:
                         check(mode+' existing authenticated report still readable',response.status==200 and json.loads(response.read())['id']==saved['report_id'])
+                if os.getenv('AIVISIORY_WEB_STORAGE_ACCOUNT')=='YES':
+                    profile['account_refusals']=[]
+                    for route in ['register','forgot-password','verify-email','reset-password','resend-verification','ua/register']:
+                        for locale,message,language in [('en','This action is temporarily unavailable. Please try again later.','en'),('ru','Действие временно недоступно. Повторите позже.','ru'),('ua','Дія тимчасово недоступна. Повторіть пізніше.','uk')]:
+                            for method in ['GET','POST']:
+                                request=urllib.request.Request(base+'/'+route+'?lang='+locale+'&token='+('a'*64),data=('lang='+locale+'&csrf=invalid&token='+('a'*64)).encode() if method=='POST' else None)
+                                try:opener.open(request,timeout=5);raise AssertionError('LOW_STORAGE_ACCOUNT_NOT_REFUSED')
+                                except urllib.error.HTTPError as response:
+                                    html=response.read().decode()
+                                    check(mode+route+locale+method+' localized503 no token/form/cookie',response.code==503 and message in html and '<html lang="'+language+'">' in html and 'role="alert"' in html and '<form' not in html and '<input' not in html and ('a'*64) not in html and response.headers.get('Retry-After')=='60' and response.headers.get('Cache-Control')=='no-store' and not response.headers.get('Set-Cookie'))
+                                    profile['account_refusals'].append({'route':route,'locale':locale,'method':method,'status':response.code})
                 profile['login_refusals']=[]
                 for locale,message,language in [('en','This action is temporarily unavailable. Please try again later.','en'),('ru','Действие временно недоступно. Повторите позже.','ru'),('ua','Дія тимчасово недоступна. Повторіть пізніше.','uk'),('uk','Дія тимчасово недоступна. Повторіть пізніше.','uk')]:
                     for method in ['GET','POST']:

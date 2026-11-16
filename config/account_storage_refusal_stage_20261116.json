@@ -1,0 +1,26 @@
+{
+  "version": "account-storage-refusal-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "classify_existing_normalized_import_refusal",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "presession_common_account_storage_gate",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "localized_get_post_no_form_cookie_token_reflection",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "healthy_pilot_account_lifecycle_and_recovery_regression",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "production_enabled": false,
+  "pilot_globally_enabled": false,
+  "evidence": "verification/account-storage-refusal-2026-11-16/receipt.json"
+}

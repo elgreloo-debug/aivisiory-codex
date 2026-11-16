@@ -1,0 +1,50 @@
+{
+  "status": "PASS_BOUNDED_COMMON_ACCOUNT_STORAGE_REFUSAL",
+  "base_commit": "8cad2c498252664f07b0b930368b43cb0fe7dc47",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "verification": {
+    "apache_checks": 118,
+    "account_http_checks_pilot_yes": 61,
+    "dom_checks": 52,
+    "syntax_and_readiness": "guards.json",
+    "scope": "Five account modes plus ua/register,LOW bytes/inodes,EN/RU/UA GET/POST,no form/cookie/token reflection,recovery;normal lifecycle with pilotYES",
+    "normalized_import_classification": "Existing pilot create/append/finish RAW_SOURCE_REQUIRED and ACL preserved;no redundant new guard",
+    "changed_text_secrets_and_local_links": "PASS"
+  },
+  "safety": {
+    "existing_containers_restarted": false,
+    "applied_to_existing_containers": false,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "own_cleanup_errors": [],
+    "production_enabled": false,
+    "pilot_globally_enabled": false,
+    "own_duplicate_stdout_log_deleted_bytes": 3689
+  },
+  "remaining": [
+    "LOW control/read/delete import protocol",
+    "other routes,preflight-write race and zero-inodes",
+    "session retention/alerts/runtime",
+    "HTTP deadline/DB-loss and full pilot acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/account_storage_refusal_stage_20261116.json": "8e2837f95bbd2f1ffff926c2f4e81a3b24ad7dde6bb9759cf074af7798cf4356",
+    "docs/CODEX_PROGRESS.md": "e93efad39689d40b145f336a5b587d3035731d0a3d8cc5d083088047629c7ad7",
+    "docs/CURRENT_STATUS_RU.md": "1077032dbfa4c1757c744d5275eb7580a0371af60d7b40e3ffe4916714446673",
+    "docs/WEB_TEMP_STORAGE_RU.md": "444334c055bb88d14d8960ee5cc8193a9e3df21f527ce52baacb90db10e13583",
+    "public/account.php": "39920636c6c2e087a6428e51a053337fb8f0bd093a75f5024f38feefe5a7b7fc",
+    "tests/web_container_budget_smoke_20261116.py": "8566fa54d11c6972e20b40a6ad35f8b831b71403a21d2ce168fe1865a5a79472",
+    "verification/account-storage-refusal-2026-11-16/account-http/account_http.json": "9dd0fc7804877b45f25aade6688e7cd92fa16500a96535131d01247a290d1aa9",
+    "verification/account-storage-refusal-2026-11-16/guards.json": "4edee1ac6503a77a88e8dac1383f1914ace33d406df2dcf66baf33063c230c47",
+    "verification/account-storage-refusal-2026-11-16/http/apache.json": "cd3911a8c4d87f3c72eb826ee4d5f56a2830c2d24c5a1465858ee540e3192c50"
+  }
+}

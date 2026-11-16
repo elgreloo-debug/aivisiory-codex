@@ -1,6 +1,6 @@
 # Текущее состояние — 16 ноября 2026
 
-Текущий локальный этап pilot API storage refusal **4/4**:POST анализа иraw-source batch/large подpilotYES получают503 доsession/read/save приLOW/UNKNOWN.86Apache checks PASS:EN/RU/UA,anon/auth,no newreports/cookie,GETsavedдоступен,recoveryPASS. [Область](WEB_TEMP_STORAGE_RU.md). Неallroutes/атомарныйreserve;normalized/chunkroutes,retention,monitoring/manual иruntime остаются. Действующие контейнеры/defaultflags не менялись;production/API/billingoff.
+Текущий локальный этап account storage refusal **4/4**:общиеформырегистрации/восстановления/подтвержденияподpilotYES получают503 доsession/DBприLOW/UNKNOWN;EN/RU/UAalertбезформ/cookie/tokenreflection.118Apache/61accountHTTP(pilotYES healthy)/52DOMchecksPASS. [Область](WEB_TEMP_STORAGE_RU.md). Другиеroutes,preflightrace,sessionretention,alerts/runtime иполнаяприёмкаостаются. Рабочиеданные/backupсохранены;production/API/billing/defaultpilotoff.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 
