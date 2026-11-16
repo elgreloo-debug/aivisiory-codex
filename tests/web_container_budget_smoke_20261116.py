@@ -11,7 +11,7 @@ D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+s
 wall_ack=os.getenv('AIVISIORY_WEB_WALL_ACK')=='YES'
 beforewrite=os.getenv('AIVISIORY_WEB_BEFORE_WRITE_DISCONNECT')=='YES'
 precommit=os.getenv('AIVISIORY_WEB_PRECOMMIT_DISCONNECT')=='YES' or beforewrite
-proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None;browser_pending_result=None;health_session_result=None;wall_deadline_result=None;fresh_result=None;parallel_fresh_result=None
+proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None;browser_pending_result=None;health_session_result=None;wall_deadline_result=None;fresh_result=None;parallel_fresh_result=None;additional_routes_result=None
 created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None;max_content_result=None;db_read_timeout_result=None
 
 def run(args,timeout=30):
@@ -56,7 +56,7 @@ try:
     redactions=[v for k,v in settings.items() if ('PASSWORD' in k or 'SECRET' in k) and len(v)>=4]
     if os.getenv('AIVISIORY_WEB_STORAGE_CONTROL')=='YES':settings['AIVISIORY_LARGE_DATASET_ENABLED']='YES'
     if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES':settings['AIVISIORY_WEB_DB_READ_DRILL']='YES'
-    if os.getenv('AIVISIORY_WEB_COMMIT_ACK_LOSS')=='YES' or precommit or wall_ack:
+    if os.getenv('AIVISIORY_WEB_COMMIT_ACK_LOSS')=='YES' or precommit or wall_ack or os.getenv('AIVISIORY_WEB_ADDITIONAL_ROUTES')=='YES':
         match=re.search(r'(?:^|;)host=([^;]+)',settings['AIVISIORY_DSN'][6:])
         if not match:raise RuntimeError('OWN_PROXY_UPSTREAM_REQUIRED')
         run(['create','--name',proxy_name,'--network',network,'--memory=64m','--memory-swap=64m','--user',str(os.getuid())+':'+str(os.getgid()),'--cpus=.25','--pids-limit=32','--read-only','--cap-drop=ALL','--security-opt=no-new-privileges:true','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=1','--env','AIVISIORY_COMMIT_ACK_DRILL=YES','--env','UPSTREAM_HOST='+match.group(1),'--env','TARGET_REQUEST_KEY='+commit_drop_key,'--env','OWN_PROXY_FAULT_MODE='+('disconnect_before_write' if beforewrite else ('disconnect_before_commit' if precommit else 'commit_ack_loss')),'--mount','type=bind,src='+str(ROOT/'tests/fixtures/mysql_commit_ack_proxy_20261116.py')+',dst=/tmp/own_commit_ack_proxy.py,readonly','aivisiory-dev:php83','python3','-B','/tmp/own_commit_ack_proxy.py']);proxy_created=True
@@ -76,7 +76,7 @@ try:
     probe_mount=['--mount','type=bind,src='+str(ROOT/'tests/fixtures/web_db_read_timeout_20261116.php')+',dst=/var/www/html/public/logout.php,readonly'] if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES' else []
     if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES':probe_mount=['--mount','type=bind,src='+str(ROOT/'public/login.php')+',dst=/var/www/html/public/logout.php,readonly','--mount','type=bind,src='+str(ROOT/'tests/fixtures/health_login_corrupt_second_get_20261116.php')+',dst=/var/www/html/public/login.php,readonly']
     if os.getenv('AIVISIORY_WEB_WALL_DEADLINE')=='YES' or os.getenv('AIVISIORY_WEB_WALL_POLICY')=='YES':probe_mount=['--mount','type=bind,src='+str(ROOT/'tests/fixtures/http_wall_deadline_probe_20261116.php')+',dst=/var/www/html/public/logout.php,readonly']
-    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--tmpfs','/run/aivisiory-http-deadlines:rw,nosuid,nodev,noexec,size=1m,nr_inodes=256,mode=0700,uid=33,gid=33','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=1h' if (os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES' or os.getenv('AIVISIORY_WEB_WALL_DEADLINE')=='YES') else '--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly',*probe_mount,'aivisiory-dev:php83','apache2-foreground']);created=True
+    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--tmpfs','/run/aivisiory-http-deadlines:rw,nosuid,nodev,noexec,size=1m,nr_inodes=256,mode=0700,uid=33,gid=33','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=1h' if (os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES' or os.getenv('AIVISIORY_WEB_WALL_DEADLINE')=='YES' or os.getenv('AIVISIORY_WEB_ADDITIONAL_ROUTES')=='YES') else '--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly',*probe_mount,'aivisiory-dev:php83','apache2-foreground']);created=True
     os.unlink(envpath);envpath=None;settings.clear();ae.clear();me.clear()
     run(['start',name]);info=json.loads(run(['inspect',name]))[0];host=info['HostConfig']
     check('memory and swap bounded512MiB',host['Memory']==host['MemorySwap']==536870912)
@@ -166,6 +166,77 @@ try:
         max_content_result['cgroup']=stats
         check('readiness after maximum report','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
     check('Apache config syntax','Syntax OK' in run(['exec',name,'sh','-c','apache2ctl -t 2>&1']))
+    if os.getenv('AIVISIORY_WEB_ADDITIONAL_ROUTES')=='YES':
+        if not proxy_created:raise RuntimeError('OWN_PROXY_REQUIRED')
+        local_body={'csrf':config['csrf'],'project_id':project,'service':'decline_detection','input':{'history':[{'date':'2026-01-01','value':100},{'date':'2026-01-02','value':50}]},'lang':'en'}
+        routes=[('project-urls','GET',None),('offline-jobs','GET',None),('local-analyze','POST',local_body)]
+        def route_request(route,method,body=None,auth=True,pid=None):
+            query={'project_id':project if pid is None else pid}
+            if route=='offline-jobs':query['action']='list'
+            hdr=dict(headers) if auth else {}
+            if method=='POST':
+                hdr['Content-Type']='application/json';body=dict(body or {});body['project_id']=query['project_id'];data=json.dumps(body).encode()
+            else:data=None
+            req=urllib.request.Request(base+'/api/'+route+'?'+urllib.parse.urlencode(query),data=data,headers=hdr,method=method)
+            try:
+                with opener.open(req,timeout=6) as response:return response.status,json.loads(response.read()),response.headers
+            except urllib.error.HTTPError as e:return e.code,json.loads(e.read()),e.headers
+        for route,method,body in routes:
+            status,result,hdr=route_request(route,method,body);check(route+' valid authenticated request',status==200)
+            if route=='local-analyze':check('legacy analysis never charges',result['billing_status']=='NOT_BILLABLE' and result['charged_cents']==0)
+            status,result,hdr=route_request(route,method,body,auth=False);check(route+' anonymous401',status==401 and result=={'error':'UNAUTHENTICATED'})
+            status,result,hdr=route_request(route,method,body,pid=project+1000000);check(route+' unauthorized project403',status==403 and result=={'error':'FORBIDDEN'})
+        for route,body in [('local-analyze',local_body),('offline-jobs',{'csrf':'invalid','project_id':project,'action':'enqueue','job_id':'own-invalid-csrf'})]:
+            bad=dict(body);bad['csrf']='invalid';status,result,hdr=route_request(route,'POST',bad);check(route+' bad CSRF403',status==403 and result=={'error':'FORBIDDEN'})
+        original_payload=json.loads(json.dumps(payload));payload['data']['content_context']={'page_url':'https://example.com/http-p05','metric':'clicks','unit':'count','timezone':'UTC','period':'day','complete':True,'source':'USER_DECLARED'};payload['request_key']=secrets.token_hex(16)
+        status,content_saved=post();check('content report source saved for bridge',status==201)
+        bridge={'csrf':config['csrf'],'action':'from_report','report_id':content_saved['report_id'],'data':payload['data'],'lang':'en'}
+        status,prepared,hdr=route_request('offline-jobs','POST',bridge);check('HTTP P05 content branch prepares job',status==200 and prepared['job']['status']=='VALIDATED' and prepared['charged_cents']==0)
+        status,replayed,hdr=route_request('offline-jobs','POST',bridge);check('HTTP prepared job replay stable',status==200 and replayed['job']==prepared['job'])
+        changed=json.loads(json.dumps(bridge));changed['data']['history'][1]['value']=40
+        status,result,hdr=route_request('offline-jobs','POST',changed);check('HTTP changed source cannot prepare job',status==409 and result=={'error':'JOB_CONFLICT'})
+        status,result,hdr=route_request('offline-jobs','POST',bridge,pid=state['projects'][1]);check('HTTP report from other project404',status==404 and result=={'error':'NOT_FOUND'})
+        support('SyncAdmissionHttpFixture20261115.php','release-own-report-job',content_saved['report_id']);support('SyncAdmissionHttpFixture20261115.php','release-own-report',content_saved['report_id']);payload=original_payload
+        support('SyncAdmissionHttpFixture20261115.php','worker-hold')
+        try:
+            for locale in ['en','ru','ua']:
+                busy=dict(local_body,lang=locale);status,result,hdr=route_request('local-analyze','POST',busy)
+                check(locale+' legacy route respects active worker budget',status==429 and result.get('error')=='SYNCHRONOUS_ANALYSIS_BUSY' and bool(result.get('message')) and hdr.get('Retry-After')=='1')
+            status,result,hdr=route_request('local-analyze','POST',local_body,pid=state['projects'][1]);check('legacy other project remains available',status==200)
+        finally:support('SyncAdmissionHttpFixture20261115.php','worker-stop')
+        check('legacy slot released after response',route_request('local-analyze','POST',local_body)[0]==200)
+        expiries=[]
+        for route,method,body in routes:
+            holder=subprocess.Popen(D+['exec','-i','-w','/var/www/html','-e','AIVISIORY_DISPOSABLE_DB=YES','-e','AIVISIORY_BROWSER_FIXTURE_PATH='+private,name,'php','tests/fixtures/http_session_holder_20261116.php'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+            try:
+                check(route+' own session held',holder.stdout.readline().strip()=='LOCKED')
+                began=time.monotonic();aborted=False
+                try:route_request(route,method,body)
+                except (OSError,http.client.HTTPException):aborted=True
+                elapsed=time.monotonic()-began;check(route+' deadline covers session wait',aborted and 1.5<=elapsed<5)
+                check(route+' unrelated session holder alive',holder.poll() is None);expiries.append({'route':route,'seconds':round(elapsed,3)})
+            finally:
+                if holder.poll() is None:holder.stdin.write('release\n');holder.stdin.flush()
+                holder.communicate(timeout=5)
+            check(route+' recovers after expired request',route_request(route,method,body)[0]==200)
+        run(['stop','--time','1',proxy_name]);unavailable=[]
+        try:
+            for route,method,body in routes:
+                status,result,hdr=route_request(route,method,body)
+                expected_error='LOCAL_ANALYSIS_UNAVAILABLE' if route=='local-analyze' else 'SERVICE_UNAVAILABLE'
+                check(route+' DB unavailable sanitized503',status==503 and result=={'error':expected_error});unavailable.append(route)
+        finally:
+            run(['start',proxy_name])
+            for attempt in range(40):
+                try:
+                    if route_request('project-urls','GET')[0]==200:break
+                except (OSError,http.client.HTTPException):pass
+                time.sleep(.1)
+            else:raise RuntimeError('OWN_PROXY_RESTART_NOT_READY')
+        for route,method,body in routes:check(route+' DB recovery200',route_request(route,method,body)[0]==200)
+        check('selected route checks do not create reports',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==1)
+        check('healthy after selected routes','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+        additional_routes_result={'routes':[r[0] for r in routes],'deadline_drill_seconds':2,'session_expiries':expiries,'own_proxy_disconnect_routes':unavailable,'scope':'Selected3realHTTP route ACL/CSRF/session-wait deadline/isolated proxy outage;legacy stateless analysis shares project admission;not allroutes/realbilling/host failure'}
     if os.getenv('AIVISIORY_WEB_PARALLEL_FRESH')=='YES':
         if max_content_result is None:raise RuntimeError('PARALLEL_FRESH_REQUIRES_MAXIMUM')
         check('parallel fresh actual watchdog30',run(['exec',name,'php','-r','echo getenv("AIVISIORY_HTTP_DEADLINE_ENABLED").":".getenv("AIVISIORY_HTTP_DEADLINE_SECONDS");'])=='YES:30')
@@ -756,7 +827,7 @@ finally:
         try:run(['rm','-f',proxy_name]);checks.append({'name':'own temporary MySQL ack proxy removed','pass':True})
         except Exception:errors.append('OWN_PROXY_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_fresh_maximum':parallel_fresh_result,'fresh_maximum_endurance':fresh_result,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'browser_pending_profile':browser_pending_result,'health_session_profile':health_session_result,'wall_deadline_profile':wall_deadline_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded parallel fresh maximum waves;not sustained concurrency or production SLA' if parallel_fresh_result is not None else 'Own isolated Apache sequential fresh maximum computation endurance;not production SLA or full service acceptance' if fresh_result is not None else 'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'additional_routes':additional_routes_result,'parallel_fresh_maximum':parallel_fresh_result,'fresh_maximum_endurance':fresh_result,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'browser_pending_profile':browser_pending_result,'health_session_profile':health_session_result,'wall_deadline_profile':wall_deadline_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded parallel fresh maximum waves;not sustained concurrency or production SLA' if parallel_fresh_result is not None else 'Own isolated Apache sequential fresh maximum computation endurance;not production SLA or full service acceptance' if fresh_result is not None else 'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

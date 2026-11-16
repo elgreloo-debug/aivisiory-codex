@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/Http/HttpWallDeadline.php';\AIVisiory\Http\HttpWallDeadline::beginForRequest();
 require_once __DIR__.'/../../src/Security.php';require_once __DIR__.'/../../src/SessionGuard.php';require_once __DIR__.'/../../src/Db.php';require_once __DIR__.'/../../src/LocalAnalysis/LocalReportStore.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\LocalAnalysis\LocalReportStore;
 Security::headers();header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');

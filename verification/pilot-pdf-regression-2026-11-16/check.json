@@ -1,0 +1,5 @@
+{
+  "status": "FAILED_FIXTURE_NONDETERMINISM",
+  "cause": "Recommendation ID derived before clock freeze;only ID differed in extracted text",
+  "resolution": "Freeze explicit fixture recommendation IDs;new reference-v2,repeat check-v2 PASS;production renderer unchanged"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS_UNCHANGED_RUNTIME",
+  "source_receipt": "verification/browser-reload-recovery-2026-11-16/receipt.json",
+  "files": {
+    "public/assets/js/pending-request.js": {
+      "expected": "94262809d63ce55181ddb43a8a8d82e919dc4f93ede05793cdf3c24080fa9608",
+      "actual": "94262809d63ce55181ddb43a8a8d82e919dc4f93ede05793cdf3c24080fa9608"
+    },
+    "public/assets/js/service-workbench.js": {
+      "expected": "b18f1e41e71ce0759d8902d079d840dc740838770625113288421d0aa62c4ff1",
+      "actual": "b18f1e41e71ce0759d8902d079d840dc740838770625113288421d0aa62c4ff1"
+    },
+    "public/analysis_workspace.php": {
+      "expected": "0c7abb615e7049b52df1725199fb875c6d244f155f8452b154dfe88af78d1c4b",
+      "actual": "0c7abb615e7049b52df1725199fb875c6d244f155f8452b154dfe88af78d1c4b"
+    },
+    "src/ServiceWorkbench/Text.php": {
+      "expected": "403498c9983428a75143043af09f9f0fe0ede957220bde440fb20c1cf85fa8b1",
+      "actual": "403498c9983428a75143043af09f9f0fe0ede957220bde440fb20c1cf85fa8b1"
+    }
+  },
+  "limit": "Reuses only scoped client checks, not whole receipt or full acceptance"
+}

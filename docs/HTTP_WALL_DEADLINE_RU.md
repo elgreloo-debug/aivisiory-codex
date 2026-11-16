@@ -1,3 +1,5 @@
+Обновление16ноября: [расширение на три дополнительных API](FINAL_LOCAL_TEN_20261116_RU.md). Теперь выбранных entrypoints шесть; прежний пакет ниже описывает исходные три. Opt-in/defaultoff и границы PHP lifecycle сохранены.
+
 # Deadline PHP-запроса
 
 Для `local_reports`, `batch_imports`, `large_datasets` реализован отдельный Linux watchdog до session/auth. Серверная конфигурация: `AIVISIORY_HTTP_DEADLINE_ENABLED=YES`, `AIVISIORY_PILOT_LIMITS=YES`, `AIVISIORY_HTTP_DEADLINE_SECONDS=30` (2–300). По умолчанию выключен; Compose — кандидат, действующий deployment не изменён.

@@ -1,0 +1,95 @@
+{
+  "reason": "Own unsealed diagnostic images/PDFs from fixture with unfrozen recommendation ID;all original text,baseline hashes and diagnostic metadata retained;reviewed reference-v2 kept in full",
+  "removed": [
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/en.pdf",
+      "bytes": 408757,
+      "sha256": "cfae42383104feedf924303d513b3cf1ff718c9b99cd32b48aa3bc74d26df0eb"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/ua-1.png",
+      "bytes": 168807,
+      "sha256": "2b3b46f34f6836d6b8ff03ae7d576b53705601872cbd42a6a3e0375b3a0faa87"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/en-2.png",
+      "bytes": 89716,
+      "sha256": "ea47973b788015f51869ba3c54337040095be2a93176dc1572307547e34e6c57"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/ua.pdf",
+      "bytes": 410310,
+      "sha256": "7c9e8552929e701660ef437000194893bdc0bfc5ecb8964a4d895cc17661c9fd"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/en-1.png",
+      "bytes": 159282,
+      "sha256": "0ade5cadd3aa439f693fb111e34c9ca8ab5a9270640c6adc6114e19bb1126a9b"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/ru-2.png",
+      "bytes": 113772,
+      "sha256": "844b9291411d3c2e7b98679addd8060271090a985cc8b7e91a2341fc5d8e451b"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/ru-1.png",
+      "bytes": 177887,
+      "sha256": "92ee1331bef90a50cddc2c893d0ff474e979ac99c0d3dcec0b7e6c0806a40d6b"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/ua-2.png",
+      "bytes": 104741,
+      "sha256": "0fe77f0721bf38a26db3a6c93cd5e103f2edf42645ea23507b6bc6ee66513b18"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/reference/ru.pdf",
+      "bytes": 410861,
+      "sha256": "6b8d1b658eba1634e554cc837859444fcd0e80de5d75279078bbbdfcc1d16e04"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/en.pdf",
+      "bytes": 408757,
+      "sha256": "21ab5f027babaa8afb9157234e52fafde4878072c75c91644774bb2c182c5789"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/ua-1.png",
+      "bytes": 168807,
+      "sha256": "2b3b46f34f6836d6b8ff03ae7d576b53705601872cbd42a6a3e0375b3a0faa87"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/en-2.png",
+      "bytes": 89184,
+      "sha256": "50e2487f5321527ff19547893afb06bf798974c752504f8ed2b5d276158ba01e"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/ua.pdf",
+      "bytes": 410288,
+      "sha256": "76c9e6039871164657ffa5bd7d9331016fdb84672b89b8d951aaf5fc02a809b3"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/en-1.png",
+      "bytes": 159282,
+      "sha256": "0ade5cadd3aa439f693fb111e34c9ca8ab5a9270640c6adc6114e19bb1126a9b"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/ru-2.png",
+      "bytes": 113283,
+      "sha256": "b673d5d4aa147357c840d23b69400cd5e30fb65d1a45834e2cc923986c72a0fd"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/ru-1.png",
+      "bytes": 177887,
+      "sha256": "92ee1331bef90a50cddc2c893d0ff474e979ac99c0d3dcec0b7e6c0806a40d6b"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/ua-2.png",
+      "bytes": 104219,
+      "sha256": "303f451441aaef9def93da4248f330c7962e9f7b7abe1ef7bab4b435ec77f2c2"
+    },
+    {
+      "file": "verification/pilot-pdf-regression-2026-11-16/diagnostic/ru.pdf",
+      "bytes": 410836,
+      "sha256": "a3e3ec5e0f2a29baa99359045a6c996192f009338c9c621ec77b528e900468f1"
+    }
+  ]
+}

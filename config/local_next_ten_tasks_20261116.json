@@ -1,7 +1,7 @@
 {
   "version": "local-next-ten-20261116-v1",
   "scope": "Ten next local stages proposed after scoped12/12;not full launch percentage",
-  "completed": 7,
+  "completed": 10,
   "total": 10,
   "tasks": [
     {
@@ -29,7 +29,9 @@
     },
     {
       "id": "other_http_routes",
-      "state": "OPEN"
+      "state": "COMPLETE_LOCAL",
+      "evidence": "verification/additional-route-guards-2026-11-16/receipt.json",
+      "note": "Selectedlocal-analyze/offline-jobs/project-urls ACL/CSRF/sessiondeadline/ownproxy outage and local project admission;not allroutes/financial/hostacceptance"
     },
     {
       "id": "notification_faults",
@@ -39,13 +41,15 @@
     },
     {
       "id": "pdf_template_regression",
-      "state": "OPEN"
+      "state": "COMPLETE_LOCAL",
+      "evidence": "verification/pilot-pdf-regression-2026-11-16/receipt.json",
+      "note": "One fixed stored report EN/RU/UA,six rasterpages/text/PDF byte regression,pinnedtoolchain,negativecontrols;not fullvisualPDFUA acceptance"
     },
     {
       "id": "pilot_security_review",
-      "state": "PARTIAL",
-      "evidence": "verification/browser-reload-recovery-2026-11-16/security/apache.json",
-      "remaining": "New pending-client threats tested;full selected upload/run/read/erase threat review and source applicability remain"
+      "state": "COMPLETE_LOCAL",
+      "evidence": "verification/pilot-security-review-2026-11-16/receipt.json",
+      "note": "Declared daily-count pilot and adjacent rawimport/read/erase threats,source-version binding,ACL/revocation/hold/encoding and unchanged pending-client proof;not wholeapp/pentest/provideracceptance"
     },
     {
       "id": "go_no_go_checklist",

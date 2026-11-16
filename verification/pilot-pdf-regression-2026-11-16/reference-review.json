@@ -1,0 +1,48 @@
+{
+  "status": "PASS_BOUNDED_REFERENCE_REVIEW",
+  "review": [
+    {
+      "locale": "en",
+      "pages_reviewed": 2,
+      "text_change_from_visual_reviewed_first_capture": "fixed synthetic recommendation ID only",
+      "raster_difference_boxes": [
+        null,
+        [
+          87,
+          171,
+          353,
+          183
+        ]
+      ]
+    },
+    {
+      "locale": "ru",
+      "pages_reviewed": 2,
+      "text_change_from_visual_reviewed_first_capture": "fixed synthetic recommendation ID only",
+      "raster_difference_boxes": [
+        null,
+        [
+          87,
+          190,
+          353,
+          202
+        ]
+      ]
+    },
+    {
+      "locale": "ua",
+      "pages_reviewed": 2,
+      "text_change_from_visual_reviewed_first_capture": "fixed synthetic recommendation ID only",
+      "raster_difference_boxes": [
+        null,
+        [
+          87,
+          171,
+          353,
+          183
+        ]
+      ]
+    }
+  ],
+  "observations": "All6originalpages visually inspected:readableUnicode,noobviousclipping/footer overlap;observationblockcontinuesacrosspagebreak,notmanualPDFUAacceptance.FinalreferencechangesonlyfixtureID;positivefulltext/rasterrepeatpassed."
+}

@@ -1,0 +1,79 @@
+AIVisiory.com
+
+Service report #101
+Decline detection
+2026-01-03 12:00:00
+Source: Supplied data; source not independently verified
+Content: https://example.com/pdf-regression
+Metric: Clicks
+Unit: count
+Timezone: UTC
+Period: complete day
+User-declared source; authenticity is unverified.
+Status: Partial analysis
+Billing is inactive; this report does not charge funds
+
+Metrics
+Observations checked: 2 count
+ 2026-01-01 - 2026-01-02
+Alerts: 1 count
+ 2026-01-01 - 2026-01-02
+
+Shared recommendation terms
+The shared terms below apply to every recommendation in this report. Individual values appear
+with their date.
+Estimated impact, not guaranteed: Not estimated. No verified forecast for traffic, conversions or
+revenue.
+Effort: Requires an effort estimate.
+Confidence and data quality: Only the supplied observation is recorded; the source has not been
+independently verified.
+How to verify: Repeat the analysis with a checked export for 2026-01-01 and 2026-01-02 using
+the same units and settings. A confirmed decline does not establish its cause; missing new data
+does not mean resolved.
+Status: Open
+Created: 2026-01-03 12:00:00
+Updated: 2026-01-03 12:00:00
+Analysis version: decline-content-daily-20261115
+Evidence source: User-supplied data; external source not verified
+Dependencies: Not assessed. An empty list does not establish that there are no dependencies.
+Estimated cost: Cost is unknown; this does not mean zero cost.
+
+Observations and recommendations by date
+
+1. 2026-01-01 → 2026-01-02
+Metric decline — Status: Needs review — Severity: high
+Source: Supplied data; source not independently verified · 2026-01-03 12:00:00
+Previous date: 2026-01-01
+Calendar-day interval: 1
+Current date: 2026-01-02
+Previous value: 100
+
+
+
+
+Page 1 / 2
+AIVisiory.com
+
+Current value: 80
+Change: -20%
+Severity: high
+P1 - Observed metric decline between 2026-01-01 and 2026-01-02: 100 → 80 (-20%).
+ID: 71203c325dfb11d540dd3094ad20dc1c
+Check the source export for 2026-01-01 and 2026-01-02: compare only the same metric and
+units, with the same filters and timezone. The cause of the decline is not established.
+1. Export the values for 2026-01-01 and 2026-01-02 again from the same source; check
+completeness and sampling.
+2. The content series must contain consecutive complete calendar days in the declared
+timezone. A 23- or 25-hour DST day is still one day; missing or nonexistent local dates are
+rejected.
+3. Review the collection and change logs for this interval. Do not change the site based on this
+signal alone: first confirm the decline and investigate the cause.
+Provided evidence only; no external API/model/browser called or automatic application.
+PARTIAL covers measured output only; full factors, paid dispatch and external-source verification
+remain open.
+
+
+
+
+Page 2 / 2
+
