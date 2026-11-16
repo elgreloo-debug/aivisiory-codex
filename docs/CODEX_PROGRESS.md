@@ -46,13 +46,13 @@ Pilot/login иобщиеaccountforms LOW/UNKNOWN→503 доsession,безфор�
 
 LOWstatus/cancel/replay/confirmed erase/ACL:4/4,76checks,[receipt](../verification/import-storage-recovery-2026-11-16/receipt.json). Maximum365points/URL2048B/358signals,save/read/replayEN/RU/UA:3/3,35checks,peak≈56MiB,[receipt](../verification/pilot-apache-maximum-2026-11-16/receipt.json). Scope bounded;неfresh-endurance/zero-inode/MySQLdiskfull.
 
-## Maximum saved read/replay300s — завершено сейчас
+## Maximum saved read/replay и Apache DB read — предыдущие этапы
 
-3/3,+3:304.298s/4clients,1081exactSHAreads,1035replay,46expected429,3reportsunchanged;42assertions/health/cleanupPASS. 60samplesбезOOM;maxsampledcurrent64786432B,независимыйduring-runpeak78966784B(нефинальный/RSS). ДлительнаячастьUA/uk,EN/RU/UAwarmup;неfreshcomputations/SLA. [Receipt](../verification/pilot-apache-sustained-2026-11-16/receipt.json). TestedApacheconf до10sSQLreadlimit;новыйcandidateпринятотдельнониже.
+300s/4clients:1081SHAreads,1035replay,46expected429,3reports unchanged;неfreshcompute/SLA,[receipt](../verification/pilot-apache-sustained-2026-11-16/receipt.json). Apache-onlyreadinactivity10s,SLEEP14→503за10.009s/recovery,CLI86400unchanged;39Apache/35policyPASS,[контракт](APACHE_DB_READ_TIMEOUT_RU.md). НеabsoluteHTTPdeadline/COMMITguard;последнийниже.
 
-## Apache MySQL read inactivity — текущая точка
+## HTTP transaction faults — текущая точка
 
-3/3,+3:CLIdefault86400/connecttimeout2 незащищаютqueryread. КандидатApache/php_moduleadminreadtimeout10;CLI/workerнеизменны. OwnreadonlySLEEP14→sanitized503за10.009s,новыйconnection/healthвосстановлены;healthymaximumEN/RU/UA/replayPASS.39Apache/35policychecks,syntax/AST/465source/DB/operations/queue/cleanupPASS. InitialmissingtargetsetupFAIL сохранён;test-onlymount перенесённаexistinglogout.php,рабочийфайлнеизменён. [Контракт](APACHE_DB_READ_TIMEOUT_RU.md),[receipt](../verification/apache-db-read-timeout-2026-11-16/receipt.json). Нетrollout. НеabsoluteHTTPdeadline,streamingprogress/CPU/network/COMMIT-acklossguard;изменяющиетранзакциинеretry. Планv8:следомэтиguards,ограниченныйfreshmaxendurance/manualpilot. Defaultproduction/API/billing/pilotoff,0/35,0/349,NO_GO.
+Дваэтапапо3/3,+6:собственныйgenericdeclinePOSTчерезограниченныйinternalproxy. ДоCOMMITdisconnect→503за2.093s/rollback,явныйsamekeyretry201/1новыйreport. ПослеCOMMITserverOKdrop→503за12.105s,reportужесохранён,явныйsamekeyretry200/replayedбезduplicate.28+28checksPASS:bodyconflict409/count/read/health/cleanup. [Контракт](HTTP_TRANSACTION_FAULTS_RU.md),[precommit](../verification/http-precommit-disconnect-2026-11-16/receipt.json),[ACK](../verification/http-commit-ack-loss-2026-11-16/receipt.json). Продуктовыйretryкоднеизменён;неавтоповторятьизменяющуюSQLтранзакцию. ПервичныйproxysetupFAIL:tests0700приcapdrop;диагностикаподтверждена,исправлентолькоownUID+single-filemount,праванеменялись. AST/default-off/invalidmode/465source/DB/operations/queue/owncleanupPASS. ДалееabsoluteHTTPdeadline,progressiveDBreply/прочиеSQLфазы,nodecrash,другиеwrite/financialroutes/browserpending,freshmaxendurance/manualpilot. Планv9,production/API/billing/pilotgloballyoff,0/35,0/349,NO_GO.
 
 ## Следующий шаг и блокеры
 

@@ -1,5 +1,5 @@
 {
-  "version": "first-pilot-20261115-v8",
+  "version": "first-pilot-20261115-v9",
   "status": "NO_GO",
   "billing": "FREE_ONLY",
   "publication_authorized": false,
@@ -47,7 +47,8 @@
       "small_report_persistent_workers_300_seconds",
       "maximum_report_via_candidate_apache_512MiB_EN_RU_UA",
       "maximum_saved_report_read_replay_300_seconds",
-      "apache_mysql_response_inactivity_candidate10s"
+      "apache_mysql_response_inactivity_candidate10s",
+      "generic_decline_local_reports_precommit_disconnect_and_commit_ack_loss"
     ],
     "partial": [
       "source_authenticity_and_recommendation_scope",
@@ -65,9 +66,14 @@
     "sustained_evidence": "verification/decline-content-sustained-2026-11-15/receipt.json",
     "content_calendar_advice_evidence": "verification/decline-content-advice-calendar-2026-11-15/receipt.json",
     "sustained_source_scope": "300-second profile binds preceding runtime hashes;calendar advice text changed afterward,not claimed as a fresh sustained run",
-    "next_local_task": "Absolute HTTP wall-clock/DB-loss and COMMIT uncertainty;fresh maximum computation endurance with bounded disk;manual pilot review remains",
+    "next_local_task": "Absolute HTTP wall-clock/progressive DB reply,node crash and other write routes;browser pending reconciliation;bounded fresh maximum endurance and manual pilot review",
     "maximum_apache_evidence": "verification/pilot-apache-maximum-2026-11-16/receipt.json",
     "maximum_saved_read_replay_300s_evidence": "verification/pilot-apache-sustained-2026-11-16/receipt.json",
-    "apache_db_read_timeout_evidence": "verification/apache-db-read-timeout-2026-11-16/receipt.json"
+    "apache_db_read_timeout_evidence": "verification/apache-db-read-timeout-2026-11-16/receipt.json",
+    "generic_http_transaction_faults": {
+      "precommit": "verification/http-precommit-disconnect-2026-11-16/receipt.json",
+      "ack_loss": "verification/http-commit-ack-loss-2026-11-16/receipt.json",
+      "scope": "Shared Store generic decline report route,not P05 semantic or all financial transactions"
+    }
   }
 }

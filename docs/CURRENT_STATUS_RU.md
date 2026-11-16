@@ -1,6 +1,6 @@
 # Текущее состояние — 16 ноября 2026
 
-В текущем запуске завершены **maximum saved read/replay300s —3/3** и **Apache DB-read inactivity —3/3**. За304s:1081чтение,1035replay,46ожидаемых429,OOM0,числоreportнерастёт. Apache-only кандидат10s прерываетreadonlySQLstall за10.009s ивосстанавливаетconnection;39Apache/35policychecksPASS. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),[DBscope](APACHE_DB_READ_TIMEOUT_RU.md). Это неfreshcomputeendurance/absoluteHTTPdeadline/COMMIT-ackприёмка. Workingservices/defaultflagsнеизменны;production/API/billingoff,NO_GO.
+В текущем запуске закрыты два локальных HTTP transaction fault этапа — **3/3 и3/3**. До COMMIT:503/rollback иодинновыйreportприsame-keyretry. ПотеряserverCOMMITOK:503,reportужесохранён,retryвернулего бездубликата.28+28checksPASS. [Область](HTTP_TRANSACTION_FAULTS_RU.md). Неallwrite-routes/payments/P05semanticacceptance;absoluteHTTPdeadline,nodecrash,browserpending/manualприёмка открыты. Продуктовыйretryкод/рабочиесервисы/defaultflagsнеизменны,production/API/billingoff,NO_GO.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 
