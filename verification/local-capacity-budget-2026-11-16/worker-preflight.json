@@ -1,0 +1,11 @@
+{
+  "state": "READY",
+  "admitted": true,
+  "profile": "existing_worker_probe",
+  "free_bytes": 1820471296,
+  "required_bytes": 1207959552,
+  "reserve_bytes": 1073741824,
+  "free_inodes": 430040,
+  "required_inodes": 2176,
+  "policy": "Conservative bounded local test budget;no allocation,cleanup or production guarantee"
+}

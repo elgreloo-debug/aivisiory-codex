@@ -1,0 +1,32 @@
+{
+  "decision": "NO_GO",
+  "gates": [
+    {
+      "id": "accepted:decline_detection",
+      "pass": false,
+      "blocker": "Full candidate service acceptance required"
+    },
+    {
+      "id": "blockers-cleared:decline_detection",
+      "pass": false,
+      "remaining": [
+        "Manual screen-reader/Safari/PDF-UA acceptance",
+        "Final full criteria review including operational limits and source authenticity claims"
+      ]
+    },
+    {
+      "id": "release-decision",
+      "pass": false
+    },
+    {
+      "id": "publication-authorization",
+      "pass": false
+    },
+    {
+      "id": "customer-access-authorization",
+      "pass": false
+    }
+  ],
+  "scope": "Declared pilot configuration only;not deployment execution or external/manual evidence verification",
+  "action": "Read-only;never enable flags or traffic"
+}

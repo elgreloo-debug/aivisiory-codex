@@ -38,7 +38,10 @@ class Config(html.parser.HTMLParser):
 try:
     if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES' and (os.getenv('AIVISIORY_WEB_HEALTH_SESSIONS')!='YES' or os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES'):raise RuntimeError('INVALID_HEALTH_DRILL_COMBINATION')
     if os.getenv('AIVISIORY_WEB_MAX_SUSTAINED')=='YES' and not (os.getenv('AIVISIORY_WEB_MAX_CONTENT')=='YES' and os.getenv('AIVISIORY_WEB_PARALLEL')=='YES'):raise RuntimeError('MAX_SUSTAINED_REQUIRES_MAX_CONTENT_AND_PARALLEL')
-    if shutil.disk_usage(ROOT).free<128*1024*1024:raise RuntimeError('LOW_DISK')
+    from local_capacity_budget_20261116 import inspect as capacity_inspect
+    capacity=capacity_inspect('fresh_maximum' if os.getenv('AIVISIORY_WEB_FRESH_MAX_ENDURANCE')=='YES' else 'apache_smoke')
+    diagnostics['capacity_preflight']=capacity
+    if not capacity['admitted']:raise RuntimeError('LOCAL_TEST_CAPACITY_REQUIRED')
     if (os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES' or os.getenv('AIVISIORY_WEB_TMPFS_FULL')=='YES' or os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES'):
         available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
         if available<768*1048576:raise RuntimeError('LOW_MEMORY_FOR_OWN_TMPFS_PROBE')
@@ -186,7 +189,8 @@ try:
             if support('SyncAdmissionHttpFixture20261115.php','count')['reports']!=initial_count+1:raise RuntimeError('FRESH_COUNT_MISMATCH')
             support('SyncAdmissionHttpFixture20261115.php','release-own-report',fresh['report_id'])
             if support('SyncAdmissionHttpFixture20261115.php','count')['reports']!=initial_count:raise RuntimeError('FRESH_RELEASE_MISMATCH')
-            if shutil.disk_usage(ROOT).free<512*1024*1024:raise RuntimeError('FRESH_DISK_RESERVE')
+            disk=shutil.disk_usage(ROOT)
+            if disk.free<max(1073741824,(disk.total+9)//10) or os.statvfs(ROOT).f_favail<2048:raise RuntimeError('FRESH_DISK_RESERVE')
             cycles.append({'locale':locale,'seconds':round(time.monotonic()-cycle,3),'response_bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),**stats})
             time.sleep(max(0,min(until,started+len(cycles)*10)-time.monotonic()))
         check('fresh maximum endurance lasts300s',time.monotonic()-started>=300)

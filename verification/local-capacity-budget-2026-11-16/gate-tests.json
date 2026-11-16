@@ -1,0 +1,1 @@
+{"status": "PASS", "checks": 11, "scope": "Each declared release gate blocks independently,malformed authorization rejected,no mutation"}

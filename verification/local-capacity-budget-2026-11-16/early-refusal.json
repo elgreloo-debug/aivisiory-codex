@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "guard_exit": 1,
+  "reason": "LOCAL_TEST_CAPACITY_REQUIRED",
+  "no_docker_inspect_or_create_reached": true,
+  "checks_before_refusal": 0,
+  "fixtures_created": false,
+  "cleanup_errors": []
+}

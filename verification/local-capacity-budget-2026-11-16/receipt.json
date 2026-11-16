@@ -1,0 +1,48 @@
+{
+  "status": "PASS_SCOPED_CAPACITY_PREPARATION",
+  "capacity_stage": "3/3",
+  "next_ten_stages": "3/10",
+  "additional_complete": [
+    "go_no_go_checklist",
+    "minimum_access_matrix"
+  ],
+  "checks": {
+    "capacity_boundaries": 30,
+    "declared_pilot_release_gates": 11,
+    "preDocker_refusal": "PASS",
+    "AST_links_scoped_secrets": "PASS"
+  },
+  "blocked": "Fresh andparallelApache budgets exceed current free disk;do not weaken guard",
+  "limits": [
+    "Conservative admission,not actual disk reservation or production SLA",
+    "No new Apache runtime run claimed",
+    "MySQL/PITR cleanup anddisk expansion not performed",
+    "Release checker trusts declared config,not external evidence verification"
+  ],
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "release": "NO_GO",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "sha256": {
+    "config/local_capacity_budget_20261116.json": "b8d36765195bc3ef7e97844f40886f262dd10bf7144a7a533c2d69c618005f30",
+    "config/local_next_ten_tasks_20261116.json": "9f3cb013de5d7f405566b3f7cd2d5dddc7a81fa105286464861b2566e176fcb8",
+    "docs/CODEX_PROGRESS.md": "c4fd728a4e41c37c1db65d39ca5dd30dee112a0f40370058a5889a708a1435f8",
+    "docs/LOCAL_CAPACITY_PLAN_20261116_RU.md": "1856980ae60364f0a68700fa2c5ecffa3b7a6cb13551ad0ff803ba2d6fb48608",
+    "docs/MINIMUM_EXTERNAL_ACCESS_20261116_RU.md": "a437c1c34d89d3882f525e8847d052204ccd7c44b664f5763c6107b9c640864f",
+    "scripts/local_capacity_budget_20261116.py": "91c5fb5202b27c2a768138f00338a777ab70c71e125113dcbf6e2bb9c126ca57",
+    "scripts/pilot_go_no_go_20261116.py": "689259e0e6f6bea7c64aaf2359fb18dc241c8bd561a9e220239318e6aa16cbee",
+    "tests/local_capacity_budget_20261116.py": "89225f5c3aa4e425c3cd96d101181698bcec3a12cc7883ab51aa8d0162fa8060",
+    "tests/pilot_go_no_go_20261116.py": "add7d97345c2bff5d5c74e5c0b90e6ff339c661289d608264b4755e42e00be5f",
+    "tests/web_container_budget_smoke_20261116.py": "c6fc6e744570fc47cbb329c57e70162fdd5661a358b82d58e8e3e58dce813873",
+    "verification/local-capacity-budget-2026-11-16/blocked-apache/apache.json": "91c872b332db61d1566fdefa2a06db03cd5fb4ebdea1fe2726531cf382740d59",
+    "verification/local-capacity-budget-2026-11-16/early-refusal.json": "88c0552df249c976955747db77b5dd86b7456d6233e431a2cad438e616e14ee8",
+    "verification/local-capacity-budget-2026-11-16/final-checks.json": "2fab3ae89dbdc966b4c12f5144a21cadadbe4d1a2e3d49f61d4383230d1bc7b1",
+    "verification/local-capacity-budget-2026-11-16/fresh-preflight.json": "2f0607699e728cf0041c8e450cdb5cc62c8a793d8f877c9dfb2dd4908e0b64b6",
+    "verification/local-capacity-budget-2026-11-16/gate-tests.json": "a9cca0dd67846e6975740e4103b004f822e965ff1e8743acd4e2e696040a9f9d",
+    "verification/local-capacity-budget-2026-11-16/go-no-go.json": "ad4f351a6c09c99264bf9248f0fbce62594004f55befadaf262a2dd4fc97e2d0",
+    "verification/local-capacity-budget-2026-11-16/mysql-size-snapshot.json": "92c7dd3a9e642b0f82a391cfab014426399f5002024be2202d21ee8aa6a24ffc",
+    "verification/local-capacity-budget-2026-11-16/policy-tests.json": "4581ceb6ed45661c798f895c46beeeb5dcd08a5fadbeef63c6947f8f36f382fe",
+    "verification/local-capacity-budget-2026-11-16/worker-preflight.json": "e959b1431419335e0fb9568ce7a974ab7ea5934ebe6aec51b858893b00ab2bf4"
+  }
+}
