@@ -1,0 +1,6 @@
+{
+  "changed_text_high_confidence_secrets": [],
+  "changed_document_broken_local_links": [],
+  "scope": "Scoped diff only,not full security audit",
+  "account_policy": "PASS shared view/translation/password and URL policy dependent regression"
+}

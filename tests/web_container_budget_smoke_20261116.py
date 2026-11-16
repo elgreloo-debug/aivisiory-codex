@@ -8,7 +8,7 @@ if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
 HEALTH='php scripts/web_ready.php'
 LEGACY_HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
-created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None
+created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None
 
 def run(args,timeout=30):
     r=subprocess.run(D+args,capture_output=True,text=True,timeout=timeout)
@@ -285,16 +285,12 @@ try:
             health=subprocess.run(D+['exec','-w','/var/www/html',name,'sh','-c',HEALTH],capture_output=True,text=True,timeout=10)
             legacy=subprocess.run(D+['exec','-w','/var/www/html',name,'sh','-c',LEGACY_HEALTH],capture_output=True,text=True,timeout=10)
             jar=http.cookiejar.CookieJar();anonymous=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPCookieProcessor(jar))
-            tokens=[];statuses=[]
-            for _ in range(2):
-                with anonymous.open(base+'/login?lang=en',timeout=5) as response:
-                    body=response.read().decode();statuses.append(response.status)
-                    # Only token equality is retained; cookies/tokens/HTML never enter proof artifacts.
-                    import re
-                    match=re.search(r'name="csrf"[^>]*value="([a-f0-9]{64})"',body);tokens.append(match.group(1) if match else None)
-            full_storage_result={'health_exit_code_while_full':health.returncode,'health_stdout':health.stdout.strip(),'health_stderr':health.stderr.strip(),'legacy_health_exit_code':legacy.returncode,'login_statuses':statuses,'session_token_stable':bool(tokens[0]) and tokens[0]==tokens[1],'scope':'Own held-full tmpfs;anonymous same-cookie CSRF persistence,not user login with credentials'}
-            check('login200 alone is false-positive readiness',legacy.returncode==0 and statuses==[200,200] and not full_storage_result['session_token_stable'])
-            check('health rejects unpersisted sessions',health.returncode==1 and health.stdout=='' and health.stderr.strip()=='WEB_NOT_READY')
+            try:anonymous.open(base+'/login?lang=en',timeout=5);raise AssertionError('FULL_STORAGE_LOGIN_NOT_REFUSED')
+            except urllib.error.HTTPError as response:
+                body=response.read().decode();status=response.code
+                check('full tmpfs login refuses without form or session cookie',status==503 and '<form' not in body and 'role="alert"' in body and response.headers.get('Retry-After')=='60' and not response.headers.get('Set-Cookie'))
+            full_storage_result={'health_exit_code_while_full':health.returncode,'health_stdout':health.stdout.strip(),'health_stderr':health.stderr.strip(),'legacy_health_exit_code':legacy.returncode,'login_status':status,'scope':'Pilot login full tmpfs refusal before session/credentials;not all routes ENOSPC UX'}
+            check('health rejects full storage',health.returncode==1 and health.stdout=='' and health.stderr.strip()=='WEB_NOT_READY')
             check('quota remained full throughout readiness probe',int(run(['exec',name,'php','-r','echo disk_free_space("/tmp");']))==0)
         finally:
             try:
@@ -304,6 +300,7 @@ try:
                 if hold.poll() is None:hold.kill();hold.wait(timeout=5)
                 for pipe in [hold.stdin,hold.stdout,hold.stderr]:pipe.close()
         check('health recovers after held full storage','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        import re
         recovered=[]
         for _ in range(2):
             with anonymous.open(base+'/login?lang=en',timeout=5) as response:
@@ -323,7 +320,7 @@ try:
         check('health after silent-controller cleanup','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
 
     if os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES':
-        full_storage_result={'scope':'Early low bytes/inodes,not ENOSPC user UX','profiles':[]}
+        low_storage_result={'scope':'Early low bytes/inodes and pilot login localized refusal','profiles':[]}
         for mode in ['bytes','inodes']:
             low=subprocess.Popen(D+['exec','-i','-w','/var/www/html','-e','AIVISIORY_WEB_TMPFS_DRILL=YES',name,'php','tests/fixtures/web_storage_low_probe_20261116.php',mode],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
             profile={}
@@ -336,6 +333,16 @@ try:
                 check(mode+' CLI reports actionable low signal',signal.returncode==1 and sample['state']=='LOW' and sample['requires_attention'] and not signal.stderr)
                 health=subprocess.run(D+['exec','-w','/var/www/html',name,'php','scripts/web_ready.php'],capture_output=True,text=True,timeout=5)
                 check(mode+' readiness refuses before exhaustion',health.returncode==1 and health.stdout=='' and health.stderr.strip()=='WEB_NOT_READY')
+                profile['login_refusals']=[]
+                for locale,message,language in [('en','This action is temporarily unavailable. Please try again later.','en'),('ru','Действие временно недоступно. Повторите позже.','ru'),('ua','Дія тимчасово недоступна. Повторіть пізніше.','uk'),('uk','Дія тимчасово недоступна. Повторіть пізніше.','uk')]:
+                    for method in ['GET','POST']:
+                        request=urllib.request.Request(base+'/login?lang='+locale,data=('lang='+locale+'&csrf=invalid&email=invalid').encode() if method=='POST' else None)
+                        try:opener.open(request,timeout=5);raise AssertionError('LOW_STORAGE_LOGIN_NOT_REFUSED')
+                        except urllib.error.HTTPError as response:
+                            body=response.read().decode()
+                            check(mode+' '+locale+' '+method+' localized503 no form/cookie',response.code==503 and '<html lang="'+language+'">' in body and message in body and 'role="alert"' in body and '<form' not in body and '<input' not in body and response.headers.get('Retry-After')=='60' and response.headers.get('Cache-Control')=='no-store' and not response.headers.get('Set-Cookie') and '/tmp' not in body and 'LOW' not in body)
+                            profile['login_refusals'].append({'locale':locale,'method':method,'status':response.code,'no_form_or_cookie':True})
+
             finally:
                 try:
                     low.stdin.write('RELEASE\n');low.stdin.flush();released=json.loads(low.stdout.readline());low.wait(timeout=5);profile['cleanup']=released
@@ -344,7 +351,7 @@ try:
                     if low.poll() is None:low.kill();low.wait(timeout=5)
                     for pipe in [low.stdin,low.stdout,low.stderr]:pipe.close()
             check(mode+' session readiness recovers','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
-            full_storage_result['profiles'].append(profile)
+            low_storage_result['profiles'].append(profile)
 
     check('container survived real requests',json.loads(run(['inspect',name]))[0]['State']['Running'])
     completed=True
@@ -358,7 +365,7 @@ finally:
         try:run(['rm','-f',name]);checks.append({'name':'own temporary Apache removed','pass':True})
         except Exception:errors.append('OWN_CONTAINER_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

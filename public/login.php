@@ -6,8 +6,16 @@ Security::headers();header('Referrer-Policy: no-referrer');header('Cache-Control
 $method=$_SERVER['REQUEST_METHOD']??'';
 if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');exit;}
 if((int)($_SERVER['CONTENT_LENGTH']??0)>16384){http_response_code(413);exit;}
+$lang=AccountText::locale($_POST['lang']??$_GET['lang']??'en');
+if(getenv('AIVISIORY_PILOT_LIMITS')==='YES'){
+ require_once __DIR__.'/../src/Operations/WebTemporaryStorageHealth.php';
+ if(AIVisiory\Operations\WebTemporaryStorageHealth::inspect()['requires_attention']){
+  http_response_code(503);header('Retry-After: 60');
+  echo AccountPage::render('login',$lang,'',AccountText::get($lang)['unavailable'],true,'',false);exit;
+ }
+}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
-$lang=AccountText::locale($_POST['lang']??$_GET['lang']??'en');$t=AccountText::get($lang);$error=false;$message='';
+$t=AccountText::get($lang);$error=false;$message='';
 if($method==='POST'){
  try {
   Security::requireCsrf($_POST['csrf']??null);
