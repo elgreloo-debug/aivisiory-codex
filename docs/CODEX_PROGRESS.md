@@ -48,8 +48,12 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 ## Ёмкость и release-preparation —3/10следующихэтапов
 
-[План](LOCAL_CAPACITY_PLAN_20261116_RU.md),[доступы](MINIMUM_EXTERNAL_ACCESS_20261116_RU.md),[receipt](../verification/local-capacity-budget-2026-11-16/receipt.json),[очередь10](../config/local_next_ten_tasks_20261116.json). Capacityподэтап3/3:read-only sizes(binlog≈1.53GiB/schema≈175MiB),budgetreserve1GiB/10%+2048inode;30pureboundarychecksPASS. ApacheоснасткаотказываетдоDocker/fixtures;freshruntime reserveподнят512MiB→1GiB/10%. Freshneeds2624MiB/parallel2688MiBfree,actual≈1736MiB:BLOCKED_CAPACITY,никакихpurge/backup/datadeletion. GoNoGoconfigchecker11checksPASS/currentNO_GO;minimumaccessmatrixготова. Старыеsealedproofsисторические:новыйtestadmissionнеобъявляетсяповторнымApachePASS. Production/API/billingoff.
+[План](LOCAL_CAPACITY_PLAN_20261116_RU.md),[доступы](MINIMUM_EXTERNAL_ACCESS_20261116_RU.md),[receipt](../verification/local-capacity-budget-2026-11-16/receipt.json),[очередь10](../config/local_next_ten_tasks_20261116.json). Capacityподэтап3/3:read-only sizes(binlog≈1.53GiB/schema≈175MiB),budgetreserve1GiB/10%+2048inode;30pureboundarychecksPASS. ApacheоснасткаотказываетдоDocker/fixtures;freshruntime reserveподнят512MiB→1GiB/10%. На этомэтапеFreshneeds2624MiB/parallel2688MiBfree,actual≈1736MiB:былBLOCKED_CAPACITY,никакихpurge/backup/datadeletion. GoNoGoconfigchecker11checksPASS/currentNO_GO;minimumaccessmatrixготова. Старыеsealedproofsисторические:новыйtestadmissionнеобъявляетсяповторнымApachePASS. Production/API/billingoff.
+
+## Очисткадиска —3/3
+
+[Отчёт](DISK_CLEANUP_20261116_RU.md),[receipt](../verification/disk-cleanup-2026-11-16/receipt.json). Free≈1.70→3.35GiB,+≈1.66GiB. Binlog32/33(1.646GB)→одинprivatearchive38.8MB,SHA256и179271eventCRC32PASS;fsyncmanifestдопоследующегоштатногоPURGE,replication0,active34сохранён. OPTIMIZE4точнопустыхтаблиц:DDL/COUNTидентичны,все78table-rowdigests/205rowsunchanged,schema175→14MiB. Existingencryptedbackup177rowsunchanged/authenticated,необъявленновым205rowrestore;archive/activePITRchainсохранены. Gitgc --no-prune:objectIDs/refs/fsckPASS. Code/keys/proofs/userrows/DBvolume/2imagesсохранены. DB/ops/migrations/2containershealthyPASS. Новыеfresh/parallelcapacityREADYбезизмененияпорогов;runtimeнагрузкаещёнезапускалась.
 
 ## Следующий шаг и блокеры
 
-Следующийдоступныйшаг:worker-loss наexistingcontainer,бюджетexisting_worker_probe проверитьпередзапуском. ПараллельныйfreshApacheBLOCKEDёмкостью;безослабленияguard. ManualSafari/screen-reader/PDFUA,новыйrestoreсmaintenance,real-sourceиproductionгейты открыты. Полные0/35,0/349,NO_GO.
+ТеперьдоступныparallelfreshApacheвпределахbudgetиworker-lossнаexistingcontainer;выбратьпоP0,неповторятьстарыйsequentialtest. Ростbinlogконтролировать. ManualSafari/screen-reader/PDFUA,новыйrestoreсmaintenance,real-sourceиproductionгейты открыты. Полные0/35,0/349,NO_GO.

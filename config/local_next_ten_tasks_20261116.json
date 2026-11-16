@@ -10,7 +10,9 @@
     },
     {
       "id": "parallel_fresh",
-      "state": "BLOCKED_CAPACITY"
+      "state": "OPEN",
+      "capacity_evidence": "verification/disk-cleanup-2026-11-16/parallel-preflight.json",
+      "note": "Capacity now READY after verified cleanup;concurrent runtime test not executed"
     },
     {
       "id": "worker_loss",

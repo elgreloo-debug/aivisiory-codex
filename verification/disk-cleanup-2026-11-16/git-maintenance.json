@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "object_count": 13560,
+  "all_object_ids_unchanged": true,
+  "all_refs_unchanged": true,
+  "fsck": "PASS",
+  "prune_performed": false,
+  "history_rewritten": false
+}

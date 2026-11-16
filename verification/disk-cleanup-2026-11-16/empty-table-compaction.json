@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "tables": [
+    "service_runs",
+    "large_dataset_rows",
+    "service_import_row_keys",
+    "page_set_reports"
+  ],
+  "all_selected_tables_rows_before": 0,
+  "all_selected_tables_rows_after": 0,
+  "show_create_unchanged": true,
+  "all_database_row_digests_before_after_equal": true,
+  "all_database_tables": 78,
+  "all_database_rows": 205,
+  "backup_before_after_authenticated_unchanged": true,
+  "backup_rows": 177,
+  "backup_sha256": "cd78fc4cdebc13c36008e4528ed6ead6fab7f88713f61f7d05e7c7c53aaf7f8f",
+  "note": "Backup177row snapshot remains unchanged;current205rows preserved by before/after verification,retained exact original binlog archive and active log;no newrestore/PITR drill claimed",
+  "schema_disk_kib_before": 179612,
+  "schema_disk_kib_after": 14404,
+  "temporary_encrypted_comparison_snapshots_removed": true
+}

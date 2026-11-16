@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "free_before_bytes": 1820135424,
+  "free_after_bytes": 3600220160,
+  "net_freed_bytes": 1780084736,
+  "docker_images_preserved": 2,
+  "db_volume_preserved": true,
+  "docker_cache_reclaimable": 0,
+  "sealed_proofs_preserved": true,
+  "only_own_temporary_scripts_removed": [
+    {
+      "file": ".local/binlog_cleanup_20261116.py",
+      "bytes": 5337,
+      "sha256": "4a791845f3943e0749fe28669e30a5e87ce374aa29f962857f0124ce516ec026"
+    },
+    {
+      "file": ".local/compact_empty_20261116.php",
+      "bytes": 2544,
+      "sha256": "3358203e8b13c922910ed9ef88eea0e716a91e48a1d187613db369f3fa8c6869"
+    }
+  ],
+  "current_data_rows_preserved": 205,
+  "private_compressed_binlog_archive_preserved": true,
+  "full_backup_preserved": true,
+  "new_load_tests_started": false
+}
