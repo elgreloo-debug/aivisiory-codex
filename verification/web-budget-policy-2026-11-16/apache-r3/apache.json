@@ -1,0 +1,63 @@
+{
+  "completed": false,
+  "diagnostics": {
+    "last_http_status": 500,
+    "apache_log": "g=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\nlocalhost:80 172.19.0.1 - - [16/Nov/2026:00:16:39 +0000] \"GET /aivisiory/login?lang=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\nlocalhost:80 172.19.0.1 - - [16/Nov/2026:00:16:40 +0000] \"GET /aivisiory/login?lang=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\nlocalhost:80 172.19.0.1 - - [16/Nov/2026:00:16:40 +0000] \"GET /aivisiory/login?lang=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\nlocalhost:80 172.19.0.1 - - [16/Nov/2026:00:16:40 +0000] \"GET /aivisiory/login?lang=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\nlocalhost:80 172.19.0.1 - - [16/Nov/2026:00:16:40 +0000] \"GET /aivisiory/login?lang=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\nlocalhost:80 172.19.0.1 - - [16/Nov/2026:00:16:40 +0000] \"GET /aivisiory/login?lang=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\nlocalhost:80 172.19.0.1 - - [16/Nov/2026:00:16:40 +0000] \"GET /aivisiory/login?lang=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\nlocalhost:80 172.19.0.1 - - [16/Nov/2026:00:16:40 +0000] \"GET /aivisiory/login?lang=en HTTP/1.1\" 500 185 \"-\" \"Python-urllib/3.12\"\n[Mon Nov 16 00:16:39.925146 2026] [php:warn] [pid 23:tid 23] [client 172.19.0.1:41548] PHP Warning:  require_once(/var/www/html/src/ConnectionRetry.php): Failed to open stream: Permission denied in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:39.925185 2026] [php:error] [pid 23:tid 23] [client 172.19.0.1:41548] PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/html/src/ConnectionRetry.php' (include_path='.:/usr/local/lib/php') in /var/www/html/src/Db.php:5\\nStack trace:\\n#0 /var/www/html/public/login.php(3): require_once()\\n#1 {main}\\n  thrown in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.026675 2026] [php:warn] [pid 23:tid 23] [client 172.19.0.1:41550] PHP Warning:  require_once(/var/www/html/src/ConnectionRetry.php): Failed to open stream: Permission denied in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.026716 2026] [php:error] [pid 23:tid 23] [client 172.19.0.1:41550] PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/html/src/ConnectionRetry.php' (include_path='.:/usr/local/lib/php') in /var/www/html/src/Db.php:5\\nStack trace:\\n#0 /var/www/html/public/login.php(3): require_once()\\n#1 {main}\\n  thrown in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.128435 2026] [php:warn] [pid 23:tid 23] [client 172.19.0.1:41566] PHP Warning:  require_once(/var/www/html/src/ConnectionRetry.php): Failed to open stream: Permission denied in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.128475 2026] [php:error] [pid 23:tid 23] [client 172.19.0.1:41566] PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/html/src/ConnectionRetry.php' (include_path='.:/usr/local/lib/php') in /var/www/html/src/Db.php:5\\nStack trace:\\n#0 /var/www/html/public/login.php(3): require_once()\\n#1 {main}\\n  thrown in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.230001 2026] [php:warn] [pid 25:tid 25] [client 172.19.0.1:41578] PHP Warning:  require_once(/var/www/html/src/ConnectionRetry.php): Failed to open stream: Permission denied in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.230033 2026] [php:error] [pid 25:tid 25] [client 172.19.0.1:41578] PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/html/src/ConnectionRetry.php' (include_path='.:/usr/local/lib/php') in /var/www/html/src/Db.php:5\\nStack trace:\\n#0 /var/www/html/public/login.php(3): require_once()\\n#1 {main}\\n  thrown in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.331643 2026] [php:warn] [pid 26:tid 26] [client 172.19.0.1:41584] PHP Warning:  require_once(/var/www/html/src/ConnectionRetry.php): Failed to open stream: Permission denied in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.331691 2026] [php:error] [pid 26:tid 26] [client 172.19.0.1:41584] PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/html/src/ConnectionRetry.php' (include_path='.:/usr/local/lib/php') in /var/www/html/src/Db.php:5\\nStack trace:\\n#0 /var/www/html/public/login.php(3): require_once()\\n#1 {main}\\n  thrown in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.433225 2026] [php:warn] [pid 29:tid 29] [client 172.19.0.1:41590] PHP Warning:  require_once(/var/www/html/src/ConnectionRetry.php): Failed to open stream: Permission denied in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.433271 2026] [php:error] [pid 29:tid 29] [client 172.19.0.1:41590] PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/html/src/ConnectionRetry.php' (include_path='.:/usr/local/lib/php') in /var/www/html/src/Db.php:5\\nStack trace:\\n#0 /var/www/html/public/login.php(3): require_once()\\n#1 {main}\\n  thrown in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.535369 2026] [php:warn] [pid 24:tid 24] [client 172.19.0.1:41598] PHP Warning:  require_once(/var/www/html/src/ConnectionRetry.php): Failed to open stream: Permission denied in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.535414 2026] [php:error] [pid 24:tid 24] [client 172.19.0.1:41598] PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/html/src/ConnectionRetry.php' (include_path='.:/usr/local/lib/php') in /var/www/html/src/Db.php:5\\nStack trace:\\n#0 /var/www/html/public/login.php(3): require_once()\\n#1 {main}\\n  thrown in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.636920 2026] [php:warn] [pid 27:tid 27] [client 172.19.0.1:41604] PHP Warning:  require_once(/var/www/html/src/ConnectionRetry.php): Failed to open stream: Permission denied in /var/www/html/src/Db.php on line 5\n[Mon Nov 16 00:16:40.636964 2026] [php:error] [pid 27:tid 27] [client 172.19.0.1:41604] PHP Fatal error:  Uncaught Error: Failed opening required '/var/www/html/src/ConnectionRetry.php' (include_path='.:/usr/local/lib/php') in /var/www/html/src/Db.php:5\\nStack trace:\\n#0 /var/www/html/public/login.php(3): require_once()\\n#1 {main}\\n  thrown in /var/www/html/src/Db.php on line 5\n",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 785345,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-16T00:16:36.470335391Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

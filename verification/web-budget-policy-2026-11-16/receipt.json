@@ -1,0 +1,123 @@
+{
+  "status": "PASS_BOUNDED_WEB_BUDGET_AND_SOURCE_READINESS",
+  "base_commit": "60dadb2e7a20321e66034810b89b43cd1fcd472a",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "Candidate Compose web budget plus short isolated actual Apache/application smoke. Existing containers unchanged. Not sustained/production capacity.",
+  "verification": {
+    "compose_and_negative_checks": 18,
+    "actual_apache_checks": 17,
+    "readonly_source_preflight": "PASS",
+    "permission_unit": "PASS",
+    "python_ast_files": 4,
+    "actual_cgroup": {
+      "memory": 536870912,
+      "cpu": "100000 100000",
+      "pids": 64
+    }
+  },
+  "defects_fixed": [
+    "Apache HTTP500 due to tracked source0600 invisible to CLI checks",
+    "Web CLI-only DB readiness did not check actual Apache HTTP"
+  ],
+  "source_mode_fix": {
+    "reviewed_files": 32,
+    "content_changed": false,
+    "only_src_public_php_js": true,
+    "config_scripts_private_files_changed": false,
+    "not_portable_as_git_read_bits": true,
+    "persistent_preflight_and_AGENTS_added": true
+  },
+  "approval_review": {
+    "broad_chmod": "REJECTED_NOT_EXECUTED",
+    "reason": "Persistent broad permission boundary including config; narrower allowlist/read-only evidence required",
+    "safe_alternative": "32 Git-identical reviewed PHP/JS src/public files with source/secret-pattern evidence,approved and applied;no config/private changes"
+  },
+  "known_early_probes": [
+    "Compose test adapted to list-format environment and fixed accidental recursion",
+    "Apache probes identified real Permission denied on ConnectionRetry.php",
+    "Private test fixtures remain private;trusted CLI transfers only own session/state to Apache account",
+    "Temporary-directory test chmod made explicit due secure umask"
+  ],
+  "safety": {
+    "temporary_container_removed": true,
+    "own_fixture_cleanup": true,
+    "published_ports": false,
+    "existing_services_restarted": false,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "production_enabled": false
+  },
+  "remaining": [
+    "Apache concurrency and sustained load acceptance",
+    "Web writable-layer/upload/disk budget",
+    "Synchronous HTTP deadline/DB-loss supervision",
+    "Host-wide limits and production rollout"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "AGENTS.md": "c85eb7c8b203545a7b4a61dd47dafcf5aa7e814776105ebc4bd0dd10aa364481",
+    "config/web_runtime_budget_stage_20261116.json": "ccc335726bf48f39d87a5461d852ffee5540e134e48e2f419cfc1067768aa069",
+    "docs/CODEX_PROGRESS.md": "ffc1fb7a51db2b912d9042f6ec9da853e131bf8727c66da162f13675c95c7716",
+    "docs/CURRENT_STATUS_RU.md": "8a0362fd879eb46399b446e7aad7a9188d714b324eaffe1e3d2c5f75ce3bfa3f",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "663adf42d36dbcba7a56e6185b53652181701fa96a9782837bd3c11e607c9bab",
+    "infra/compose.worker-budgets.yml": "ead76e079542f31071d0798cb3475a37f65d181339f9f8b20ca261efee707e03",
+    "public/assets/js/groq-job.js": "dd7305eec097a76469b0dae78b2e280dde79173e46c27e35ff05953670c24320",
+    "public/assets/js/raw-source-upload.js": "02ea6f17d379a018a70e8b7313381d93868255bfce39f7d3ecfbfa7220ba226f",
+    "public/assets/js/source-file-preflight.js": "1c41779f441869b759ee97addbe17e8d3a8ed46203345ff3892c8f6cb0171b81",
+    "public/blog_sitemap.php": "352a10e7583bab0018b9153fe581785210f3be9d1002c442a4487311d524d8cc",
+    "public/platform-admin/groq_review.php": "79df631fe386c3f2b69bc33ae764debfc44bc84c727716e4200cc6415937181c",
+    "scripts/check_runtime_source_permissions.py": "be0f8219d9dc1fcabfaec657e35d5a5ace9ba55331de4031f694b1cec5fcd306",
+    "src/AI/GroqJobView.php": "83c5090d6167cb5d987016ebe1cd7575307185c142c738845c947f0cc6ea8b7b",
+    "src/AI/GroqTaskPrompts.php": "ea071f6dcab7bba463b5af3ebaba2c184b347ac909c1924db86728efa4178cc3",
+    "src/BlogDraftImporter.php": "9dad91bd5d11a72af6ef398784db4f9150935d293b805b0f36ef38454954e239",
+    "src/BlogSeo.php": "7f9933f68d0f3f7d5d34bbb0c73667a8d09b9efe9bfaaec6b2db0b96836db23a",
+    "src/BlogText.php": "49be072e63ad6eaa5e97582e60454be20465ad467cefaa7139534382da361495",
+    "src/ConnectionRetry.php": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+    "src/Http/RawSourceImportEndpoint.php": "0cab699b188c72fe43dbd44d5ce05d62d4b0ade02d90171bbe243da8dc53ef86",
+    "src/LocalAnalysis/SynchronousAnalysisGate.php": "aacdd3b1ce9a1b765045b7dcb69100411318c8a0b4d0fe55f0195b659657f889",
+    "src/Operations/BackupArguments.php": "3717fd3f1e204070c5172c4abfbcb192c347675e8b95e780322935750b4e90d3",
+    "src/Operations/DiskHealth.php": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5",
+    "src/Operations/ScheduleHealth.php": "d2ed46754d3164dac386711c9ed855065b22a9763feb20ad906d7ff910bb7abe",
+    "src/Seo/ReportListText.php": "3a8afbd3ea89c2184a161d1068cf231cc28d532500c985ea341008afd6989c8c",
+    "src/ServiceWorkbench/BatchImportText.php": "dd38c02f64106be36c562b3665ebda2864e906f5147ac68880f6a245013f9545",
+    "src/ServiceWorkbench/ComparisonPresentation.php": "01d240c6678aa3c3f048742027ebc95c8250d79e17a12cafa63246fd126c7411",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclinePdfSections.php": "b8e995736652fbd225d673d548a579bf5dfb7cf1a82adbaaa94fa7608e401045",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "d565c32bd0d213b25d0bfbfb4c39111c1c644f7af4eae8dca47d7113ebd1bee0",
+    "src/ServiceWorkbench/GroqExecutionPresentation.php": "df8244a1b13f3c379320a3a99450dde7f3fb2d579cf62f77e512e9ce8126b33e",
+    "src/ServiceWorkbench/PdfBudget.php": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe",
+    "src/ServiceWorkbench/PilotLimits.php": "f212c5a0929ee759bfbfc3c0f4ef60729659817397377b75a956ebc6d3815bf2",
+    "src/ServiceWorkbench/RawSourceImport.php": "68029f2684b71398a9a5750ea51b5af25de2e0dae1de220a278b29e7075af8f0",
+    "src/ServiceWorkbench/RecommendationValueText.php": "9d4f826c98eb3ab9202dc54a4a8fd8a77d56cd6bd402fa5bd2147458b216e040",
+    "src/ServiceWorkbench/ReportBudget.php": "8df3b2de0b06034bbb344c67a62ab60dae1f4b2d32f4663f1b9eef8e9f4a548e",
+    "src/ServiceWorkbench/SourceFileReceipt.php": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+    "src/Services/ChildConnectionGuard.php": "b10fc153e9ea43e63ad6d9a7f163c4a432c6d9ccf5f09f3c69ecbd376025141b",
+    "src/Services/OfflineWorkerLimits.php": "e2e713208c946a09dcf3fcdf62177f54fd65257740594f7859094469fac079c5",
+    "src/Services/ProjectQueueLimits.php": "f8c7addbc975344eaf6325592a72f24a911264d9b9432da92a51c1597926e6a9",
+    "tests/runtime_source_permissions_20261116.py": "478ce2ae82de000bb12f0f162fbb9be6116dd85c31563824286d4f39ca2475fb",
+    "tests/validate_web_worker_budget_20261116.py": "9e86752b12e7285b9396a469f3b3b45922a1c92ff3e8c09eb0ab88afe8a8a182",
+    "tests/web_container_budget_smoke_20261116.py": "e217b88f86eb6f7497a573bde895627fc70163ff1b8d5743d4f232ac01fba5da",
+    "verification/web-budget-policy-2026-11-16/apache-final/apache.json": "c3986c7357c20a1421f76e9e380ee8b32b32adf2e1895c0b56ba8dcfdf936956",
+    "verification/web-budget-policy-2026-11-16/apache-r2/apache.json": "8768c9d8e4adee7ca6f60781923ba5cdafe3c1b62ed873276530cc30c7cc28fd",
+    "verification/web-budget-policy-2026-11-16/apache-r3/apache.json": "3bef754408a991a81c7827eb7234027e2d043a46146e01f53513e97d13d4a327",
+    "verification/web-budget-policy-2026-11-16/apache-r4/apache.json": "1be3c3228e33e49a885a073d40763cc07dc2571bda7f41fb31055c2077f91048",
+    "verification/web-budget-policy-2026-11-16/apache-r5/apache.json": "f7c7ad3d34e31902aca0da99431c408f4a78efdafaef7e483fb24abbb46809b6",
+    "verification/web-budget-policy-2026-11-16/apache/apache.json": "51a611ca931a511d33f8c7af093a570fffd953e5ab6d0be9565744e018083f6a",
+    "verification/web-budget-policy-2026-11-16/health-final.json": "a815b8242784a4149fe3abb5881a25bae00b5c51e05c1033944c8e820cc1ecce",
+    "verification/web-budget-policy-2026-11-16/health.json": "b6591449ceb3dd26d5581e36b51c32bab6b1d0ff6279b1c9dc88a575c0418030",
+    "verification/web-budget-policy-2026-11-16/permission-unit.json": "0d2a13033b36a6bf45cd0cbee0d3b5a3ea8830ed6895ec4c834c453e477ab2ba",
+    "verification/web-budget-policy-2026-11-16/policy-final/policy.json": "db3b93ff0bf658627d841b626059127e263326bc5331d547d325acca8f0b5aad",
+    "verification/web-budget-policy-2026-11-16/policy-r3/policy.json": "cc3fd1f4e34615448c9166dccd68d277bf2d7448c805af04cab5e2d875720b1e",
+    "verification/web-budget-policy-2026-11-16/source-permission-fix.json": "fab415115b772c258dd766fe49a5ce96624c93032a222e36c382ca90edf1d0f4",
+    "verification/web-budget-policy-2026-11-16/source-permission-preflight.json": "d30d1363c13f235bbd9d9c32b3666c3ef955868418e1e6cdbe10cf386c23593c",
+    "verification/web-budget-policy-2026-11-16/source-permission-review.json": "592b288561987858159ec2abe8a8344e17a276288b466d61eb9dfae58fcce687"
+  }
+}

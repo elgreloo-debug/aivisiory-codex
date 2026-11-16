@@ -1,6 +1,6 @@
 # Текущее состояние — 15 ноября 2026
 
-Текущий локальный этап child DB guard для Groq/SEO/monitor bounded CLI **4/4**: общий ограниченный probe, сохранён формат CLI, отказ требует review безавтоповтора/reset.8 PHP-профилей PASS; общий fault-тест и реальные wrapper happy paths проверены раздельно. [Доказательства](../verification/cli-worker-db-guard-2026-11-15/receipt.json). Synchronous HTTP, direct execution, реальные provider-outages и host/container пределы остаются; pilot/production выключены.
+Текущий локальный этап web budget/Apache readiness **4/4**: исправлен HTTP500 из-за0600 у32 проверенных runtime-исходников; добавлены read-only preflight/AGENTS, кандидат web512MiB/CPU1/pids64/log rotation иDB+HTTP health.18 Compose и17 временных Apache checks PASS. [Доказательства](../verification/web-budget-policy-2026-11-16/receipt.json). К действующим контейнерам бюджет не применён; нагрузка/concurrency/disk/synchronous HTTP guard остаются, production выключен.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 

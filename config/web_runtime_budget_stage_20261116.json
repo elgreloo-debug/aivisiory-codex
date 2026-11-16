@@ -1,0 +1,43 @@
+{
+  "version": "web-runtime-budget-readiness-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "candidate_web_cpu_memory_pids_log_limits",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "db_and_apache_http_health_policy",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "reviewed_source_modes_and_readonly_preflight",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "isolated_real_apache_app_smoke_cleanup",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "candidate_web": {
+    "memory_bytes": 536870912,
+    "memory_and_swap_bytes": 536870912,
+    "cpus": 1,
+    "pids": 64,
+    "log_files": 2,
+    "log_file_limit": "1m"
+  },
+  "applied_to_existing_containers": false,
+  "temporary_apache_smoke_passed": true,
+  "reviewed_source_files_mode_fixed": 32,
+  "config_or_private_permissions_changed": false,
+  "production_enabled": false,
+  "evidence": "verification/web-budget-policy-2026-11-16/receipt.json",
+  "remaining": [
+    "sustained Apache/application load and MaxRequestWorkers tuning",
+    "web writable layer/uploads/disk budget",
+    "synchronous HTTP deadline and DB-loss supervision",
+    "host-wide and production rollout acceptance"
+  ]
+}

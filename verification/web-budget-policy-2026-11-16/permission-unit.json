@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "PASS readonly source mode/missing/directory/symlink/private-path guards\n",
+  "stderr": ""
+}
