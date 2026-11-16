@@ -50,6 +50,10 @@ Own genericdecline:доCOMMITdisconnect→rollback/retry201;послеCOMMITACKd
 
 [Receipt](../verification/pilot-fresh-maximum-2026-11-16/receipt.json),[критерии](../config/fresh_maximum_stage_20261116.json):300.323s/30fresh201 EN/RU/UA,41PASS. 365points/URL2048B/358oracle signals+advice;read-byte integrity/replay/exactcount. Cyclemax1.066s,p950.975s;samplememory49.34MB,pids5,noOOM,actualdeadline30. Own report deleted after each verification to bound storage;not retained-archive/rate-limit/concurrent compute/SLA. Initial unbounded run interrupted safely atdiskpressure;cleanup0. Binlog still grows despite rowdeletion;capacity/PITRretention remainsOPEN. Noactivebinlog/backup/userdatadeletion. Aftercleanup1.7GiBfree,DBready. Priorfailedsetup checked clearedsettings;fixed actualcontainerpolicyquery.
 
+## Дополнительная смысловая сверка —2/2
+
+[Receipt](../verification/decline-semantic-extension-2026-11-16/receipt.json):8literal cases,independentFraction4/5+Decimal/calendar;924executor checks,4metrics×EN/RU/UA. Year/leap boundary,zeros/recovery,smallcounts,rounded20versusexactthreshold,maxsafeintegerbelow/above/exact. Evidence identity/advice count/repeat verified;product unchanged. Initial test assumedint instead of normalizednumeric;exactdecimalvalues verified. NoDBwrites/providers/PDFload. Это расширение прежних40fixtures,не закрытие полной смысловой/manual/source приёмки.
+
 ## Следующий шаг и блокеры
 
 Приоритет:полная независимая смысловая сверка пилота;concurrentfreshmax иnodefaults требуют безопасного capacitybudget. Safari/screen-reader/PDFmanual открыты;restore требует разрешённой maintenance-конфигурации. Не считать весь план выполненным.

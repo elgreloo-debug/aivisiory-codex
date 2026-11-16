@@ -1,0 +1,20 @@
+{
+  "version": "decline-semantic-extension-20261116-v1",
+  "scope": "Additional8case calendar/precision/zero/recovery semantic suite only",
+  "completed": 2,
+  "total": 2,
+  "tasks": [
+    {
+      "id": "independent_oracles",
+      "state": "COMPLETE_LOCAL",
+      "evidence": "verification/decline-semantic-extension-2026-11-16/oracle.json"
+    },
+    {
+      "id": "executor_evidence_advice",
+      "state": "COMPLETE_LOCAL",
+      "evidence": "verification/decline-semantic-extension-2026-11-16/executor.json"
+    }
+  ],
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349"
+}
