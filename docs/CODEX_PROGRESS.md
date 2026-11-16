@@ -26,21 +26,9 @@ Pilot queued2/active1/project объединяетHTTP/offline/SEO/Groq,REVIEWho
 
 Offline parent/child PDO handshake/grace иCLIChildConnectionGuard сохраняютRUNNING/review/reserve приDB-loss,безresend/reset. [Parent](../verification/offline-db-loss-2026-11-15/receipt.json),[child](../verification/offline-child-db-2026-11-15/receipt.json),[CLI](../verification/cli-worker-db-guard-2026-11-15/receipt.json). Wrapperhappy иобщийfault раздельно,неprovider/clusterприёмка. Defaultflags off.
 
-## Web budget и HTTP500 — завершённый локальный этап
+## Web resource и storage guards — предыдущие этапы
 
-Кандидат web512MiB/CPU1/pids64/log rotation иDB+HTTPhealth. Исправлены mode0600 у32Git-identical src/publicPHP/JS;config/private не менялись,broadchmod отклонён и заменён узкимreview. Read-only source preflight/AGENTS обязательны,Git read-bits не хранит.18policy/17Apachechecks. [Receipt](../verification/web-budget-policy-2026-11-16/receipt.json).
-
-## Apache prefork / parallel — завершённый локальный этап
-
-Кандидат4workers,recycle100,header10–20/body20–60s;неCPUdeadline.60.826s/8clients/1519cycles,18expected429;одинreport,OOM0. Отдельно4worker+parent/header408≈10s,stalled8kbody/reqtimeout≈20s. Первые100k probes превышалиlogin16KiB,fixture исправлена. [Receipt](../verification/apache-parallel-2026-11-16/receipt.json). Безdeploy;maxreport/steady-progress60s/disk/CPUdeadline остаются.
-
-## HTTP framing, tmpfs и session readiness — предыдущие этапы
-
-Incomplete length/EOF/chunk/JSON→422 доsave/job/finance,validchunk/replayPASS:[framing](../verification/http-framing-2026-11-16/receipt.json). Candidate/tmp128MiB/16384inode/noexecвcgroup512MiB,ownquota/cleanup/reportreplay:[tmpfs](../verification/web-tmpfs-2026-11-16/receipt.json). DB+HTTP200false-positiveприlostsession закрытsame-cookieCSRFhealth:[session](../verification/web-session-readiness-2026-11-16/receipt.json). Раннийread-onlyLOWbytes<8MiB/10%илиinode<64/5%,UNKNOWNfailclosed,CLIJSON+health:[signal](../verification/web-storage-signal-2026-11-16/receipt.json). Неallroutes/rollout/atomicwrite;guardsдобавленыниже.
-
-## Предыдущие storage write guards
-
-Pilot/login иобщиеaccountforms LOW/UNKNOWN→503 доsession,безформ/newcookie/tokenreflection;POSTanalysis/rawbatch+large защищеныаналогично. Normalizedcreate/append/finish ужеRAW_SOURCE_REQUIRED. [Login](../verification/login-storage-refusal-2026-11-16/receipt.json),[API](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json),[account](../verification/account-storage-refusal-2026-11-16/receipt.json). Неallroutes/atomicreserve;defaultflags off.
+Apachecandidate512MiB/CPU1/pids64,prefork4/recycle100,header10–20/body20–60s;неwall-clock.32Git-identicalsrcmodefix,read-onlysourcepreflight обязателен;неbroadchmod. [Budget](../verification/web-budget-policy-2026-11-16/receipt.json),[parallel](../verification/apache-parallel-2026-11-16/receipt.json). IncompleteHTTP→422доsave;tmpfs128MiB/16384inode,ownquota/cleanup;sessionCSRFhealthустранилDB+HTTP200falsepositive;LOWbytes/inodefailclosed. [Framing](../verification/http-framing-2026-11-16/receipt.json),[tmpfs](../verification/web-tmpfs-2026-11-16/receipt.json),[session](../verification/web-session-readiness-2026-11-16/receipt.json),[signal](../verification/web-storage-signal-2026-11-16/receipt.json). Pilotlogin/account/APIwriteguards503 проверены:[login](../verification/login-storage-refusal-2026-11-16/receipt.json),[API](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json),[account](../verification/account-storage-refusal-2026-11-16/receipt.json). Неallroutes/rollout/atomicwrite;normalizedcreate/append/finish ужеRAW_SOURCE_REQUIRED.
 
 ## Import recovery и короткий maximum Apache — предыдущие этапы
 
@@ -50,9 +38,17 @@ LOWstatus/cancel/replay/confirmed erase/ACL:4/4,76checks,[receipt](../verificati
 
 300s/4clients:1081SHAreads,1035replay,46expected429,3reports unchanged;неfreshcompute/SLA,[receipt](../verification/pilot-apache-sustained-2026-11-16/receipt.json). Apache-onlyreadinactivity10s,SLEEP14→503за10.009s/recovery,CLI86400unchanged;39Apache/35policyPASS,[контракт](APACHE_DB_READ_TIMEOUT_RU.md). НеabsoluteHTTPdeadline/COMMITguard;последнийниже.
 
-## HTTP transaction faults — текущая точка
+## HTTP transaction faults — предыдущие этапы
 
-Дваэтапапо3/3,+6:собственныйgenericdeclinePOSTчерезограниченныйinternalproxy. ДоCOMMITdisconnect→503за2.093s/rollback,явныйsamekeyretry201/1новыйreport. ПослеCOMMITserverOKdrop→503за12.105s,reportужесохранён,явныйsamekeyretry200/replayedбезduplicate.28+28checksPASS:bodyconflict409/count/read/health/cleanup. [Контракт](HTTP_TRANSACTION_FAULTS_RU.md),[precommit](../verification/http-precommit-disconnect-2026-11-16/receipt.json),[ACK](../verification/http-commit-ack-loss-2026-11-16/receipt.json). Продуктовыйretryкоднеизменён;неавтоповторятьизменяющуюSQLтранзакцию. ПервичныйproxysetupFAIL:tests0700приcapdrop;диагностикаподтверждена,исправлентолькоownUID+single-filemount,праванеменялись. AST/default-off/invalidmode/465source/DB/operations/queue/owncleanupPASS. ДалееabsoluteHTTPdeadline,progressiveDBreply/прочиеSQLфазы,nodecrash,другиеwrite/financialroutes/browserpending,freshmaxendurance/manualpilot. Планv9,production/API/billing/pilotgloballyoff,0/35,0/349,NO_GO.
+Own genericdecline:доCOMMITdisconnect→rollback/retry201;послеCOMMITACKdrop→ужеsaved/retry200безduplicate.28+28PASS,[контракт](HTTP_TRANSACTION_FAULTS_RU.md). Неallwrite/payment/P05semanticacceptance;продуктовыйSQLretryнеизменён.
+
+## Шесть локальных задач — текущая точка
+
+**5/6(83.3%толькоэтогосписка)**,[список/ограничения](LOCAL_SIX_TASKS_RU.md),[machine](../config/local_completion_six_tasks_20261116.json). Browserretry91checks:EN/RU/UA,realcommit→503/network,прежнийkey/report,editedinputnewkey;неreload/tabclose. Before-writeproxy28PASS дополняетprecommit/readfaults. Healthpure-CSRFowncleanup:20probesбезприростасессий,failedsecondGETcleanup,authenticated/otherdata/CSRFdeny;44HTTP+14unit+61accountPASS. Storagealerts:59HTTP+15unit,LOW/UNKNOWN/recovery/dedup/rotation/privatepath/sanitizedfail;CLIoptin,безexternaldelivery/scheduler. [Browser](../verification/browser-pending-recovery-2026-11-16/receipt.json),[beforewrite](../verification/http-before-write-disconnect-2026-11-16/receipt.json),[health](../verification/health-session-cleanup-2026-11-16/receipt.json),[alerts](../verification/local-storage-alerts-2026-11-16/receipt.json).
+
+Матрица1779:baseline+малыйoverlay/resolver безкопирования;условия/evidence/ABSENT/blockers укаждогоid.1765OPEN,2PARTIAL,1nativeREVIEW(неbug),остальныеmanual/external/owner;812критериевбезevidence=203фактора×4. [Summary](../verification/local-completion-matrix-2026-11-16/summary.json). OverallpercentageNone;полные0/35,0/349,146bounded/203unproven.
+
+**HTTPdeadline OPEN_IMPLEMENTATION**:connect2/readinactivity10/body-headerlimits неwall-clock. CLIpcntl_alarm/async_signalsfalse,posixkilltrue;Apachecapabilityотдельнонепроверена. Нужнаfull-requestsupervision включаяsession/auth/DB/CPU/output,confirmedstop/completionrace/COMMITreconciliation;неподменятьтаймеромchildcompute. ВнешниеAPI/новоеразрешениедлялокальнойработыненужны. Другиеremaining:browserreload/прочиеclients,общаяretention,alertsdelivery/runtime,freshmaxendurance/manualpilot. Defaultproduction/API/billing/pilotoff,NO_GO.
 
 ## Следующий шаг и блокеры
 

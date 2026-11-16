@@ -1,0 +1,19 @@
+{
+  "state": "OPEN_IMPLEMENTATION",
+  "cli_image_capabilities": {
+    "pcntl_alarm": false,
+    "pcntl_async_signals": false,
+    "posix_kill": true
+  },
+  "observed_scope": "Read-only CLI function_exists;not an Apache HTTP capability measurement",
+  "existing_limits": {
+    "pdo_connect_timeout_seconds": 2,
+    "candidate_apache_mysql_read_inactivity_seconds": 10,
+    "request_header_timeout_seconds_max": 20,
+    "request_body_timeout_seconds_max": 60
+  },
+  "reason": "No single full-request wall-clock supervisor yet;partial CPU/SQL timers must not be labelled complete",
+  "next_required_work": "Supervise entire selected HTTP request including auth/session/DB/CPU/output;preserve idempotency on forced stop and validate completion/expiry races",
+  "external_api_required": false,
+  "production_enabled": false
+}

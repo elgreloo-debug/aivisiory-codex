@@ -1,0 +1,516 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": {
+    "scope": "Early low bytes/inodes and pilot login localized refusal",
+    "profiles": [
+      {
+        "held": {
+          "stage": "LOW",
+          "mode": "bytes",
+          "sample": {
+            "state": "LOW",
+            "requires_attention": true,
+            "bytes_low": true,
+            "inodes_low": false,
+            "free_bytes": 12582912,
+            "total_bytes": 134217728,
+            "free_inodes": 16374,
+            "total_inodes": 16384
+          }
+        },
+        "signal": {
+          "state": "LOW",
+          "requires_attention": true,
+          "bytes_low": true,
+          "inodes_low": false,
+          "free_bytes": 12582912,
+          "total_bytes": 134217728,
+          "free_inodes": 16374,
+          "total_inodes": 16384
+        },
+        "alert_emitted_then_deduplicated": true,
+        "login_refusals": [
+          {
+            "locale": "en",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "en",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          }
+        ],
+        "cleanup": {
+          "own_directory_removed": true,
+          "release_reason": "STDIN",
+          "files_created": 0,
+          "bytes_written": 121614336,
+          "recovered": {
+            "state": "OK",
+            "requires_attention": false,
+            "bytes_low": false,
+            "inodes_low": false,
+            "free_bytes": 134197248,
+            "total_bytes": 134217728,
+            "free_inodes": 16376,
+            "total_inodes": 16384
+          }
+        }
+      },
+      {
+        "held": {
+          "stage": "LOW",
+          "mode": "inodes",
+          "sample": {
+            "state": "LOW",
+            "requires_attention": true,
+            "bytes_low": false,
+            "inodes_low": true,
+            "free_bytes": 134197248,
+            "total_bytes": 134217728,
+            "free_inodes": 31,
+            "total_inodes": 16384
+          }
+        },
+        "signal": {
+          "state": "LOW",
+          "requires_attention": true,
+          "bytes_low": false,
+          "inodes_low": true,
+          "free_bytes": 134197248,
+          "total_bytes": 134217728,
+          "free_inodes": 31,
+          "total_inodes": 16384
+        },
+        "alert_emitted_then_deduplicated": true,
+        "login_refusals": [
+          {
+            "locale": "en",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "en",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          }
+        ],
+        "cleanup": {
+          "own_directory_removed": true,
+          "release_reason": "STDIN",
+          "files_created": 16344,
+          "bytes_written": 0,
+          "recovered": {
+            "state": "OK",
+            "requires_attention": false,
+            "bytes_low": false,
+            "inodes_low": false,
+            "free_bytes": 134197248,
+            "total_bytes": 134217728,
+            "free_inodes": 16376,
+            "total_inodes": 16384
+          }
+        }
+      }
+    ],
+    "local_alert_events": [
+      {
+        "at": "2026-11-16T07:56:16+00:00",
+        "type": "WEB_STORAGE_OK",
+        "signal": {
+          "state": "OK",
+          "bytes_low": false,
+          "inodes_low": false
+        }
+      },
+      {
+        "at": "2026-11-16T07:56:16+00:00",
+        "type": "WEB_STORAGE_LOW",
+        "signal": {
+          "state": "LOW",
+          "bytes_low": true,
+          "inodes_low": false
+        }
+      },
+      {
+        "at": "2026-11-16T07:56:17+00:00",
+        "type": "WEB_STORAGE_RECOVERED",
+        "signal": {
+          "state": "OK",
+          "bytes_low": false,
+          "inodes_low": false
+        }
+      },
+      {
+        "at": "2026-11-16T07:56:17+00:00",
+        "type": "WEB_STORAGE_LOW",
+        "signal": {
+          "state": "LOW",
+          "bytes_low": false,
+          "inodes_low": true
+        }
+      },
+      {
+        "at": "2026-11-16T07:56:17+00:00",
+        "type": "WEB_STORAGE_RECOVERED",
+        "signal": {
+          "state": "OK",
+          "bytes_low": false,
+          "inodes_low": false
+        }
+      },
+      {
+        "at": "2026-11-16T07:56:17+00:00",
+        "type": "WEB_STORAGE_UNKNOWN",
+        "signal": {
+          "state": "UNKNOWN",
+          "bytes_low": false,
+          "inodes_low": false
+        }
+      },
+      {
+        "at": "2026-11-16T07:56:18+00:00",
+        "type": "WEB_STORAGE_RECOVERED",
+        "signal": {
+          "state": "OK",
+          "bytes_low": false,
+          "inodes_low": false
+        }
+      }
+    ]
+  },
+  "maximum_content_profile": null,
+  "db_read_timeout_profile": null,
+  "commit_ack_loss_profile": null,
+  "browser_pending_profile": null,
+  "health_session_profile": null,
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "initial private storage OK alert",
+      "pass": true
+    },
+    {
+      "name": "bytes low allocation is bounded and not exhausted",
+      "pass": true
+    },
+    {
+      "name": "bytes independent low reason",
+      "pass": true
+    },
+    {
+      "name": "bytes CLI reports actionable low signal",
+      "pass": true
+    },
+    {
+      "name": "bytes LOW alert command exit1",
+      "pass": true
+    },
+    {
+      "name": "bytes LOW alert command exit1",
+      "pass": true
+    },
+    {
+      "name": "bytes repeated low alert deduplicated",
+      "pass": true
+    },
+    {
+      "name": "bytes readiness refuses before exhaustion",
+      "pass": true
+    },
+    {
+      "name": "bytes en GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes en POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes ru GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes ru POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes ua GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes ua POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes uk GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes uk POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes only own allocation removed and storage recovers",
+      "pass": true
+    },
+    {
+      "name": "bytes session readiness recovers",
+      "pass": true
+    },
+    {
+      "name": "bytes recovery creates alert",
+      "pass": true
+    },
+    {
+      "name": "inodes low allocation is bounded and not exhausted",
+      "pass": true
+    },
+    {
+      "name": "inodes independent low reason",
+      "pass": true
+    },
+    {
+      "name": "inodes CLI reports actionable low signal",
+      "pass": true
+    },
+    {
+      "name": "inodes LOW alert command exit1",
+      "pass": true
+    },
+    {
+      "name": "inodes LOW alert command exit1",
+      "pass": true
+    },
+    {
+      "name": "inodes repeated low alert deduplicated",
+      "pass": true
+    },
+    {
+      "name": "inodes readiness refuses before exhaustion",
+      "pass": true
+    },
+    {
+      "name": "inodes en GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes en POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes ru GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes ru POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes ua GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes ua POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes uk GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes uk POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes only own allocation removed and storage recovers",
+      "pass": true
+    },
+    {
+      "name": "inodes session readiness recovers",
+      "pass": true
+    },
+    {
+      "name": "inodes recovery creates alert",
+      "pass": true
+    },
+    {
+      "name": "UNKNOWN signal alert and dedup",
+      "pass": true
+    },
+    {
+      "name": "UNKNOWN signal alert and dedup",
+      "pass": true
+    },
+    {
+      "name": "UNKNOWN recovery alert",
+      "pass": true
+    },
+    {
+      "name": "bounded expected local alert transition sequence",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

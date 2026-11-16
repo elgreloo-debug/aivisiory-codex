@@ -8,8 +8,9 @@ if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
 HEALTH='php scripts/web_ready.php'
 LEGACY_HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
-precommit=os.getenv('AIVISIORY_WEB_PRECOMMIT_DISCONNECT')=='YES'
-proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None
+beforewrite=os.getenv('AIVISIORY_WEB_BEFORE_WRITE_DISCONNECT')=='YES'
+precommit=os.getenv('AIVISIORY_WEB_PRECOMMIT_DISCONNECT')=='YES' or beforewrite
+proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None;browser_pending_result=None;health_session_result=None
 created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None;max_content_result=None;db_read_timeout_result=None
 
 def run(args,timeout=30):
@@ -34,6 +35,7 @@ class Config(html.parser.HTMLParser):
         if self.inside:self.value+=text
 
 try:
+    if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES' and (os.getenv('AIVISIORY_WEB_HEALTH_SESSIONS')!='YES' or os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES'):raise RuntimeError('INVALID_HEALTH_DRILL_COMBINATION')
     if os.getenv('AIVISIORY_WEB_MAX_SUSTAINED')=='YES' and not (os.getenv('AIVISIORY_WEB_MAX_CONTENT')=='YES' and os.getenv('AIVISIORY_WEB_PARALLEL')=='YES'):raise RuntimeError('MAX_SUSTAINED_REQUIRES_MAX_CONTENT_AND_PARALLEL')
     if shutil.disk_usage(ROOT).free<128*1024*1024:raise RuntimeError('LOW_DISK')
     if (os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES' or os.getenv('AIVISIORY_WEB_TMPFS_FULL')=='YES' or os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES'):
@@ -53,20 +55,22 @@ try:
     if os.getenv('AIVISIORY_WEB_COMMIT_ACK_LOSS')=='YES' or precommit:
         match=re.search(r'(?:^|;)host=([^;]+)',settings['AIVISIORY_DSN'][6:])
         if not match:raise RuntimeError('OWN_PROXY_UPSTREAM_REQUIRED')
-        run(['create','--name',proxy_name,'--network',network,'--memory=64m','--memory-swap=64m','--user',str(os.getuid())+':'+str(os.getgid()),'--cpus=.25','--pids-limit=32','--read-only','--cap-drop=ALL','--security-opt=no-new-privileges:true','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=1','--env','AIVISIORY_COMMIT_ACK_DRILL=YES','--env','UPSTREAM_HOST='+match.group(1),'--env','TARGET_REQUEST_KEY='+commit_drop_key,'--env','OWN_PROXY_FAULT_MODE='+('disconnect_before_commit' if precommit else 'commit_ack_loss'),'--mount','type=bind,src='+str(ROOT/'tests/fixtures/mysql_commit_ack_proxy_20261116.py')+',dst=/tmp/own_commit_ack_proxy.py,readonly','aivisiory-dev:php83','python3','-B','/tmp/own_commit_ack_proxy.py']);proxy_created=True
+        run(['create','--name',proxy_name,'--network',network,'--memory=64m','--memory-swap=64m','--user',str(os.getuid())+':'+str(os.getgid()),'--cpus=.25','--pids-limit=32','--read-only','--cap-drop=ALL','--security-opt=no-new-privileges:true','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=1','--env','AIVISIORY_COMMIT_ACK_DRILL=YES','--env','UPSTREAM_HOST='+match.group(1),'--env','TARGET_REQUEST_KEY='+commit_drop_key,'--env','OWN_PROXY_FAULT_MODE='+('disconnect_before_write' if beforewrite else ('disconnect_before_commit' if precommit else 'commit_ack_loss')),'--mount','type=bind,src='+str(ROOT/'tests/fixtures/mysql_commit_ack_proxy_20261116.py')+',dst=/tmp/own_commit_ack_proxy.py,readonly','aivisiory-dev:php83','python3','-B','/tmp/own_commit_ack_proxy.py']);proxy_created=True
         run(['start',proxy_name])
         for attempt in range(30):
             if 'OWN_PROXY_READY' in run(['logs',proxy_name]):break
             time.sleep(.1)
         else:raise RuntimeError('OWN_PROXY_NOT_READY')
         settings['AIVISIORY_DSN']=re.sub(r'host=[^;]+','host='+proxy_name,settings['AIVISIORY_DSN'],count=1)
+    if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES':settings['AIVISIORY_HEALTH_CORRUPT_DRILL']='YES'
     fd,envpath=tempfile.mkstemp(prefix='aivisiory-web-budget-env-',dir='/tmp');os.fchmod(fd,0o600)
     with os.fdopen(fd,'w') as stream:
         for key,value in settings.items():
             if any(c in value for c in '\r\n\0'):raise RuntimeError('INVALID_ENV_VALUE')
             stream.write(key+'='+value+'\n')
     probe_mount=['--mount','type=bind,src='+str(ROOT/'tests/fixtures/web_db_read_timeout_20261116.php')+',dst=/var/www/html/public/logout.php,readonly'] if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES' else []
-    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly',*probe_mount,'aivisiory-dev:php83','apache2-foreground']);created=True
+    if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES':probe_mount=['--mount','type=bind,src='+str(ROOT/'public/login.php')+',dst=/var/www/html/public/logout.php,readonly','--mount','type=bind,src='+str(ROOT/'tests/fixtures/health_login_corrupt_second_get_20261116.php')+',dst=/var/www/html/public/login.php,readonly']
+    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=1h' if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES' else '--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly',*probe_mount,'aivisiory-dev:php83','apache2-foreground']);created=True
     os.unlink(envpath);envpath=None;settings.clear();ae.clear();me.clear()
     run(['start',name]);info=json.loads(run(['inspect',name]))[0];host=info['HostConfig']
     check('memory and swap bounded512MiB',host['Memory']==host['MemorySwap']==536870912)
@@ -125,7 +129,7 @@ try:
             check('own transaction fault returns sanitized503',response.code==503 and answer=={'error':'SERVICE_UNAVAILABLE'} and (elapsed<5 if precommit else 8<=elapsed<=13))
         count_after=support('SyncAdmissionHttpFixture20261115.php','count')['reports'];check('server report count matches precommit or lost-ack fault',count_after==(count_before if precommit else count_before+1))
         events=[json.loads(line) for line in run(['logs',proxy_name]).splitlines()]
-        check('only one own fault event',sum(e.get('event')==('OWN_DISCONNECT_BEFORE_COMMIT' if precommit else 'COMMIT_OK_ACK_DROPPED') for e in events)==1)
+        check('only one own fault event',sum(e.get('event')==('OWN_DISCONNECT_BEFORE_WRITE' if beforewrite else ('OWN_DISCONNECT_BEFORE_COMMIT' if precommit else 'COMMIT_OK_ACK_DROPPED')) for e in events)==1)
         code,saved=post();check('explicit same-key retry reconciles transaction outcome',code==(201 if precommit else 200) and saved['replayed'] is (not precommit) and saved['report_id']!=old_id and saved['charged_cents']==0)
         check('retry does not duplicate report',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==count_before+1)
         original=payload['data']['history'][1]['value'];payload['data']['history'][1]['value']=original-1
@@ -136,7 +140,7 @@ try:
         check('conflicting retry does not duplicate report',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==count_before+1)
         with opener.open(urllib.request.Request(base+'/api/local-reports?'+urllib.parse.urlencode({'project_id':project,'report_kind':'service','report_id':saved['report_id']}),headers=headers),timeout=5) as response:check('reconciled report readable',response.status==200)
         check('readiness after lost acknowledgment','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
-        commit_ack_result={'seconds_to_failure':round(elapsed,3),'reports_before':count_before,'reports_after_failed_http':count_after,'after_retry':count_before+1,'fault_mode':'disconnect_before_commit' if precommit else 'commit_ack_loss','drop_events':events,'scope':'Own MySQL disconnect before COMMIT or lost committed OK after own key,HTTP503 then explicit same-key retry;no customer charges or providers,not all transaction types'}
+        commit_ack_result={'seconds_to_failure':round(elapsed,3),'reports_before':count_before,'reports_after_failed_http':count_after,'after_retry':count_before+1,'fault_mode':'disconnect_before_write' if beforewrite else ('disconnect_before_commit' if precommit else 'commit_ack_loss'),'drop_events':events,'scope':'Own MySQL disconnect before COMMIT or lost committed OK after own key,HTTP503 then explicit same-key retry;no customer charges or providers,not all transaction types'}
     if os.getenv('AIVISIORY_WEB_MAX_CONTENT')=='YES':
         expected=sum(a['value']>0 and b['value']*5<=a['value']*4 for a,b in zip(history,history[1:]));check('independent integer oracle358',expected==358)
         max_content_result={'input_url_bytes':len(payload['data']['content_context']['page_url'].encode()),'input_points':len(history),'scope':'365 points/2048byteURL via real Apache512MiB;three locales,no PDF or sustained load','profiles':[]}
@@ -386,6 +390,10 @@ try:
 
     if os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES':
         low_storage_result={'scope':'Early low bytes/inodes and pilot login localized refusal','profiles':[]}
+        alerts_dir='/tmp/own-web-storage-alerts'
+        if os.getenv('AIVISIORY_WEB_STORAGE_ALERTS')=='YES':
+            run(['exec',name,'php','-r','mkdir("'+alerts_dir+'",0700);'])
+            first=json.loads(run(['exec','-w','/var/www/html',name,'php','scripts/web_storage_health.php','--alerts='+alerts_dir]));check('initial private storage OK alert',first['alert']['emitted'])
         for mode in ['bytes','inodes']:
             controls=support('ImportStorageRecoveryFixture20261116.php','seed') if os.getenv('AIVISIORY_WEB_STORAGE_CONTROL')=='YES' else None
             low=subprocess.Popen(D+['exec','-i','-w','/var/www/html','-e','AIVISIORY_WEB_TMPFS_DRILL=YES',name,'php','tests/fixtures/web_storage_low_probe_20261116.php',mode],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
@@ -397,6 +405,13 @@ try:
                 signal=subprocess.run(D+['exec','-w','/var/www/html',name,'php','scripts/web_storage_health.php'],capture_output=True,text=True,timeout=5)
                 sample=json.loads(signal.stdout);profile['signal']=sample
                 check(mode+' CLI reports actionable low signal',signal.returncode==1 and sample['state']=='LOW' and sample['requires_attention'] and not signal.stderr)
+                if os.getenv('AIVISIORY_WEB_STORAGE_ALERTS')=='YES':
+                    emitted=[]
+                    for _ in range(2):
+                        alert=subprocess.run(D+['exec','-w','/var/www/html',name,'php','scripts/web_storage_health.php','--alerts='+alerts_dir],capture_output=True,text=True,timeout=5);data=json.loads(alert.stdout)
+                        check(mode+' LOW alert command exit1',alert.returncode==1 and data['state']=='LOW' and not alert.stderr);emitted.append(data['alert']['emitted'])
+                    check(mode+' repeated low alert deduplicated',emitted==[True,False]);profile['alert_emitted_then_deduplicated']=True
+
                 health=subprocess.run(D+['exec','-w','/var/www/html',name,'php','scripts/web_ready.php'],capture_output=True,text=True,timeout=5)
                 check(mode+' readiness refuses before exhaustion',health.returncode==1 and health.stdout=='' and health.stderr.strip()=='WEB_NOT_READY')
                 if os.getenv('AIVISIORY_WEB_STORAGE_API')=='YES':
@@ -465,8 +480,18 @@ try:
                     if low.poll() is None:low.kill();low.wait(timeout=5)
                     for pipe in [low.stdin,low.stdout,low.stderr]:pipe.close()
             check(mode+' session readiness recovers','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+            if os.getenv('AIVISIORY_WEB_STORAGE_ALERTS')=='YES':
+                recovery=json.loads(run(['exec','-w','/var/www/html',name,'php','scripts/web_storage_health.php','--alerts='+alerts_dir]));check(mode+' recovery creates alert',recovery['state']=='OK' and recovery['alert']['emitted'])
             low_storage_result['profiles'].append(profile)
 
+    if os.getenv('AIVISIORY_WEB_STORAGE_ALERTS')=='YES':
+        for expected_emitted in [True,False]:
+            alert=subprocess.run(D+['exec','-w','/var/www/html',name,'php','-d','disable_functions=proc_open','scripts/web_storage_health.php','--alerts='+alerts_dir],capture_output=True,text=True,timeout=5);data=json.loads(alert.stdout)
+            check('UNKNOWN signal alert and dedup',alert.returncode==1 and data['state']=='UNKNOWN' and data['alert']['emitted']==expected_emitted)
+        recovery=json.loads(run(['exec','-w','/var/www/html',name,'php','scripts/web_storage_health.php','--alerts='+alerts_dir]));check('UNKNOWN recovery alert',recovery['alert']['emitted'] and recovery['state']=='OK')
+        events=json.loads(run(['exec',name,'php','-r','$events=array_map(static fn($line)=>json_decode($line,true),file("'+alerts_dir+'/web-storage-alerts.jsonl",FILE_IGNORE_NEW_LINES));echo json_encode($events);']))
+        check('bounded expected local alert transition sequence',[e['type'] for e in events]==['WEB_STORAGE_OK','WEB_STORAGE_LOW','WEB_STORAGE_RECOVERED','WEB_STORAGE_LOW','WEB_STORAGE_RECOVERED','WEB_STORAGE_UNKNOWN','WEB_STORAGE_RECOVERED'])
+        low_storage_result['local_alert_events']=events
     if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES':
         endpoint=base+'/logout'
         with opener.open(endpoint,timeout=5) as response:
@@ -479,6 +504,31 @@ try:
         with opener.open(endpoint,timeout=5) as response:check('fresh connection recovers after read timeout',response.status==200 and json.loads(response.read())['state']=='READY')
         db_read_timeout_result={'mode':'readonly SELECT SLEEP14,no writes or COMMIT','seconds':round(elapsed,3),'response':answer,'scope':'MySQL response inactivity limit in own Apache,not absolute HTTP deadline or COMMIT uncertainty'}
         check('health after DB read timeout','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+    if os.getenv('AIVISIORY_WEB_BROWSER_PENDING')=='YES':
+        sys.path.insert(0,str(ROOT/'tests/support'))
+        from browser_pending_recovery_20261116 import run_recovery
+        browser_pending_result=run_recovery(base,state,lambda:support('SyncAdmissionHttpFixture20261115.php','count')['reports'])
+        checks.extend(browser_pending_result['checks'])
+    if os.getenv('AIVISIORY_WEB_HEALTH_SESSIONS')=='YES':
+        def sessions():
+            return json.loads(run(['exec','-w','/var/www/html',name,'php','-r','$state=json_decode(file_get_contents("'+private+'"),true);$dir=session_save_path()?:sys_get_temp_dir();echo json_encode(["count"=>count(glob($dir."/sess_*")?:[]),"own_user_hash"=>hash_file("sha256",$dir."/sess_".$state["session"])]);']))
+        before=sessions()
+        for _ in range(20):check('repeat health releases only own anonymous session','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+        after=sessions();check('health session files do not accumulate',before==after)
+        response=opener.open(urllib.request.Request(base+'/analysis-workspace?project_id='+str(project),headers=headers),timeout=5);response.read();check('authenticated user survives health cleanup',response.status==200)
+        response.close()
+        request=urllib.request.Request(base+'/login',data=urllib.parse.urlencode({'action':'health_session_cleanup','csrf':payload['csrf']}).encode(),headers=headers)
+        try:opener.open(request,timeout=5);raise AssertionError('AUTHENTICATED_SESSION_DELETED')
+        except urllib.error.HTTPError as response:check('cleanup rejects authenticated session even with valid CSRF',response.code==403)
+        health_session_result={'health_repetitions':20,'sessions_before':before['count'],'sessions_after':after['count'],'own_user_session_unchanged':before==after,'authenticated_cleanup_refused':True,'scope':'Healthy CLI health probes discard own pure-CSRF session;not general retention or cleanup after abrupt process kill'}
+    if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES':
+        before_failure=sessions();run(['exec',name,'php','-r','touch("/tmp/own-health-corrupt-active");'])
+        failed=subprocess.run(D+['exec','-w','/var/www/html',name,'php','scripts/web_ready.php'],capture_output=True,text=True,timeout=10)
+        check('failed second GET retains failed readiness',failed.returncode==1 and failed.stdout=='' and failed.stderr.strip()=='WEB_NOT_READY')
+        check('failed probe cleans own known anonymous session',sessions()==before_failure)
+        run(['exec',name,'php','-r','unlink("/tmp/own-health-corrupt-active");unlink("/tmp/own-health-corrupt-counter");'])
+        check('health recovers after corruption removed','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+        health_session_result['failed_second_get_cleanup']=True
     check('container survived real requests',json.loads(run(['inspect',name]))[0]['State']['Running'])
     completed=True
 finally:
@@ -495,7 +545,7 @@ finally:
         try:run(['rm','-f',proxy_name]);checks.append({'name':'own temporary MySQL ack proxy removed','pass':True})
         except Exception:errors.append('OWN_PROXY_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'browser_pending_profile':browser_pending_result,'health_session_profile':health_session_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

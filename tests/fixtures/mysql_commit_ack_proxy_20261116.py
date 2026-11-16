@@ -6,7 +6,7 @@ if os.getenv('AIVISIORY_COMMIT_ACK_DRILL')!='YES':raise SystemExit(77)
 host=os.getenv('UPSTREAM_HOST','');target=os.getenv('TARGET_REQUEST_KEY','')
 if not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',host) or not re.fullmatch(r'[a-f0-9]{32}',target):raise SystemExit(2)
 mode=os.getenv('OWN_PROXY_FAULT_MODE','commit_ack_loss')
-if mode not in ['commit_ack_loss','disconnect_before_commit']:raise SystemExit(2)
+if mode not in ['commit_ack_loss','disconnect_before_commit','disconnect_before_write']:raise SystemExit(2)
 target=target.encode();guard=threading.Lock();dropped=False
 
 def packet(stream):
@@ -48,7 +48,12 @@ def connection(client):
    while True:
     header,payload=packet(client)
     with state_lock:
-     if target in payload:state['armed']=True
+     if target in payload:
+      state['armed']=True
+      if mode=='disconnect_before_write':
+       with guard:
+        if not dropped:
+         dropped=True;print(json.dumps({'event':'OWN_DISCONNECT_BEFORE_WRITE','count':1}),flush=True);break
      if state['armed'] and payload[:1]==b'\x03' and payload[1:].strip().upper()==b'COMMIT':
       if mode=='disconnect_before_commit':
        with guard:

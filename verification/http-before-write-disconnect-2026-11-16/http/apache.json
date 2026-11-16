@@ -1,0 +1,153 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": null,
+  "maximum_content_profile": null,
+  "db_read_timeout_profile": null,
+  "commit_ack_loss_profile": {
+    "seconds_to_failure": 1.87,
+    "reports_before": 1,
+    "reports_after_failed_http": 1,
+    "after_retry": 2,
+    "fault_mode": "disconnect_before_write",
+    "drop_events": [
+      {
+        "event": "OWN_PROXY_READY"
+      },
+      {
+        "event": "OWN_DISCONNECT_BEFORE_WRITE",
+        "count": 1
+      }
+    ],
+    "scope": "Own MySQL disconnect before COMMIT or lost committed OK after own key,HTTP503 then explicit same-key retry;no customer charges or providers,not all transaction types"
+  },
+  "browser_pending_profile": null,
+  "health_session_profile": null,
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "own transaction fault returns sanitized503",
+      "pass": true
+    },
+    {
+      "name": "server report count matches precommit or lost-ack fault",
+      "pass": true
+    },
+    {
+      "name": "only one own fault event",
+      "pass": true
+    },
+    {
+      "name": "explicit same-key retry reconciles transaction outcome",
+      "pass": true
+    },
+    {
+      "name": "retry does not duplicate report",
+      "pass": true
+    },
+    {
+      "name": "changed body with committed key remains conflict",
+      "pass": true
+    },
+    {
+      "name": "conflicting retry does not duplicate report",
+      "pass": true
+    },
+    {
+      "name": "reconciled report readable",
+      "pass": true
+    },
+    {
+      "name": "readiness after lost acknowledgment",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    },
+    {
+      "name": "own temporary MySQL ack proxy removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}
