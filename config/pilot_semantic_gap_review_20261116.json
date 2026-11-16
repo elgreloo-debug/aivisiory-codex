@@ -1,5 +1,5 @@
 {
-  "version": "pilot-semantic-gap-review-20261116-v1",
+  "version": "pilot-semantic-gap-review-20261116-v2",
   "service": "decline_detection",
   "factor": "P05",
   "factor_name": "Declining Content",
@@ -94,5 +94,13 @@
   "independent_oracle": "Fraction/Decimal/calendar PASS12",
   "provider_calls": 0,
   "database_writes": 0,
-  "customer_charges": 0
+  "customer_charges": 0,
+  "source_filter_review": {
+    "status": "BOUNDED_LOCAL",
+    "checks": 72,
+    "criteria_checked": "2/2",
+    "test": "tests/decline_source_scope_20261116.php",
+    "runtime_changed": false,
+    "limits": "User declarations only, not provider verification or matching missing-source provenance"
+  }
 }
