@@ -18,12 +18,7 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 ## Сохранённое состояние и ограничения
 
-- Полная приёмка **0/35 сервисов и 0/349 факторов**,146 bounded/203 unproven. Scoped PASS не повышает полную приёмку. [Baseline r22](../verification/acceptance-control-2026-11-10-r22/summary.json).
-- Production dispatch/клиентские списания выключены; verified_fixed_prices.json пуст. Baseline пилота выбран; применение всех runtime-настроек не доказано. [Текущий статус](CURRENT_STATUS_RU.md).
-- Groq Actions имеет ограниченные реальные доказательства,не invoice/полную приёмку. Runtime deployment,pricing/consent,invoice иmanual/операционная приёмка открыты;новые вызовы выключены. [Receipt](../verification/groq-worker-live-2026-11-11/receipt.json),[остаток](GROQ_CLOSURE_RU.md).
-- [Аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV;11исправлены адресно,9DBпрофилейPASS. Исторические syntax/receipt/cleanup результаты там; не новая общая регрессия.
-- Последние закрытые дефекты:metadata canonical raw/encoded URL syntax иguards content UTF8/NUL/sentenceText≤2MiB. Проверенные valid алгоритмы сохранены. [Metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md), [content receipt](../verification/content-input-guards-2026-11-12/receipt.json).
-- Сохранённые HTML/PDF дополнительно проверены без rerender:216 сверок/21 пара,60artifact hashes, negative numeric/zero-baseline cases. [Receipt](../verification/saved-text-oracles-2026-11-12/receipt.json).
+Полные0/35 и0/349,146bounded/203unproven;[baseliner22](../verification/acceptance-control-2026-11-10-r22/summary.json). Production dispatch/billingoff,verified_fixed_prices.json пуст;deployment не доказан. Groq boundedActions неinvoice/full acceptance:[остаток](GROQ_CLOSURE_RU.md). [Аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV,11исправленыадресно,9DBPASS;не новыйfull regression. Metadata/content guards и216saved-text сверок историческиприняты:[metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md),[content](../verification/content-input-guards-2026-11-12/receipt.json),[savedtext](../verification/saved-text-oracles-2026-11-12/receipt.json);sourcehashes проверятьпоscope.
 
 ## Очереди, индексы и выбор worker — локальные доказательства
 
@@ -61,9 +56,13 @@ Runtime endpoints не менялись:incomplete length/EOF/chunk/JSON→422 �
 
 4/4:кандидат/tmp128MiB/16384inode/noexec вcgroup512MiB;ownquota+cleanup,report/replay проверены. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/web-tmpfs-2026-11-16/receipt.json). Проверка после освобождения места не доказывала readiness при полном/tmp;дефект закрыт ниже. Безrollout.
 
-## Web session readiness — текущая точка
+## Web session readiness — предыдущий локальный этап
 
-4/4,+4:исправлен false-positive health. При полном/tmp старыйDB+curl возвращал0 иlogin200,ноsame-cookie CSRF менялся. Новый CLI web_ready проверяетDB+дваlocalhostGET ссохранениемсессии:WEB_NOT_READY1 приENOSPC,WEB_READY0 послеcleanup. Base/overlay используютоднукоманду.26Apache/34policy checks,CLI guards,463source permissions,DB/operations/queue PASS. Fixturehold имеетmonotonic deadline:STDIO timeout неподдержан;silent-controller cleanup проверен. [Контракт](WEB_SESSION_READINESS_RU.md),[receipt](../verification/web-session-readiness-2026-11-16/receipt.json). Толькоownfile/container/fixtures удалены;действующиеservices не перезапускались. Production/billing/API off;0/35,0/349,NO_GO. ДалееENOSPC/inodeUX+monitoring,sessionretention,maxuploads/reports,persistent/MySQLdisk,HTTP CPUdeadline/DB-loss иполнаясверкапилота. Старыеproofs не повторялись безпричины.
+4/4:устранён false-positiveDB+HTTP200 при несохраняющейся сессии. CLI DB+дваsame-cookieGET,base/overlay однакоманда.26Apache/34policy PASS;fixturemonotonicdeadline заменилunsupportedSTDIOtimeout. [Контракт](WEB_SESSION_READINESS_RU.md),[receipt](../verification/web-session-readiness-2026-11-16/receipt.json). Безrollout;новыйstorage preflight ниже расширяетready.
+
+## Ранний web storage signal — текущая точка
+
+4/4,+4:read-only/tmp bytes+inode,LOW при<8MiB/10% или<64inode/5%;UNKNOWN fail-closed. FixedGNUstat/no shell,1s bounded read,no paths/secrets. CLIJSON иweb_ready preflight добавлены,безcleanup/deploy/alertdelivery. СобственныйApache:12MiBfree иотдельно31inode→LOW/WEB_NOT_READY;послеудалениятолькосвоихфайлов→WEB_READY.30Apache/39unit checks,5PHPsyntax/AST,UNKNOWN/guard,464source-readability,DB/operations/queue/owncleanupPASS. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/web-storage-signal-2026-11-16/receipt.json). Scopeновый,неполнаяacceptance;flags off,0/35,0/349,NO_GO. ДалееENOSPC UX,zero-inodes/sessionretention,реальныйmonitoring/deploy,maxreports/persistent/MySQLdisk,HTTPCPUdeadline/DB-loss ипилотнаясверка. Внешние/ручныеблокеры сохранены.
 
 ## Следующий шаг и блокеры
 

@@ -33,7 +33,7 @@ class Config(html.parser.HTMLParser):
 
 try:
     if shutil.disk_usage(ROOT).free<128*1024*1024:raise RuntimeError('LOW_DISK')
-    if (os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES' or os.getenv('AIVISIORY_WEB_TMPFS_FULL')=='YES'):
+    if (os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES' or os.getenv('AIVISIORY_WEB_TMPFS_FULL')=='YES' or os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES'):
         available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
         if available<768*1048576:raise RuntimeError('LOW_MEMORY_FOR_OWN_TMPFS_PROBE')
     app=json.loads(run(['inspect','aivisiory-audit-20261103-scheduler-1']))[0]
@@ -321,6 +321,30 @@ try:
             if expiry.poll() is None:expiry.kill();expiry.wait(timeout=5)
             for pipe in [expiry.stdin,expiry.stdout,expiry.stderr]:pipe.close()
         check('health after silent-controller cleanup','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+
+    if os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES':
+        full_storage_result={'scope':'Early low bytes/inodes,not ENOSPC user UX','profiles':[]}
+        for mode in ['bytes','inodes']:
+            low=subprocess.Popen(D+['exec','-i','-w','/var/www/html','-e','AIVISIORY_WEB_TMPFS_DRILL=YES',name,'php','tests/fixtures/web_storage_low_probe_20261116.php',mode],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+            profile={}
+            try:
+                held=json.loads(low.stdout.readline());profile['held']=held
+                check(mode+' low allocation is bounded and not exhausted',held['stage']=='LOW' and held['sample']['state']=='LOW' and held['sample']['free_bytes']>0 and held['sample']['free_inodes']>0)
+                check(mode+' independent low reason',held['sample']['bytes_low']==(mode=='bytes') and held['sample']['inodes_low']==(mode=='inodes'))
+                signal=subprocess.run(D+['exec','-w','/var/www/html',name,'php','scripts/web_storage_health.php'],capture_output=True,text=True,timeout=5)
+                sample=json.loads(signal.stdout);profile['signal']=sample
+                check(mode+' CLI reports actionable low signal',signal.returncode==1 and sample['state']=='LOW' and sample['requires_attention'] and not signal.stderr)
+                health=subprocess.run(D+['exec','-w','/var/www/html',name,'php','scripts/web_ready.php'],capture_output=True,text=True,timeout=5)
+                check(mode+' readiness refuses before exhaustion',health.returncode==1 and health.stdout=='' and health.stderr.strip()=='WEB_NOT_READY')
+            finally:
+                try:
+                    low.stdin.write('RELEASE\n');low.stdin.flush();released=json.loads(low.stdout.readline());low.wait(timeout=5);profile['cleanup']=released
+                    check(mode+' only own allocation removed and storage recovers',low.returncode==0 and released['own_directory_removed'] and released['recovered']['state']=='OK')
+                finally:
+                    if low.poll() is None:low.kill();low.wait(timeout=5)
+                    for pipe in [low.stdin,low.stdout,low.stderr]:pipe.close()
+            check(mode+' session readiness recovers','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+            full_storage_result['profiles'].append(profile)
 
     check('container survived real requests',json.loads(run(['inspect',name]))[0]['State']['Running'])
     completed=True

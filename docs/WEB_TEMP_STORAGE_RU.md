@@ -10,6 +10,18 @@
 
 Первый launcher не передал Docker `--tmpfs`:probe защитно отказался до записи. После диагностики исправлена именно оснастка,предохранители не ослаблялись;ранние результаты сохранены. Проверены PHP syntax,Python AST,отказ при выключенном probe,source-readability иготовность БД/очередей/обслуживания. Длительную нагрузку,PDF иимпорты не повторяли.
 
-Не проверены пользовательские ответы при продолжающемся ENOSPC,исчерпание inode,максимальный импорт одновременно снесколькими reports иполная session/tmp retention. Generic DiskHealth порог1GiB неприменим к128MiB mount:нужен отдельный относительный порог/проверкаinode,не автоматическое удаление. Root writable layer,source/persistent upload volumes,MySQL,backup/offsite storage этим tmpfs не ограничены.
+Не проверены пользовательские ответы при продолжающемся ENOSPC,исчерпание inode,максимальный импорт одновременно снесколькими reports иполная session/tmp retention. Generic DiskHealth порог1GiB неприменим к128MiB mount;отдельный read-only сигнал добавлен ниже,безавтоматического удаления. Root writable layer,source/persistent upload volumes,MySQL,backup/offsite storage этим tmpfs не ограничены.
 
 Перед будущим применением:согласованно остановить приём временных операций,проверить что persistent data/ключи не хранятся в/tmp,учесть сброс сессий приrestart,проверить максимальные нагрузки иENOSPC recovery. Эти действия сейчас не выполнялись. Production/billing/pilotoff;полные0/35 и0/349,NO_GO.
+
+## Ранний сигнал bytes/inodes — 16 ноября 2026
+
+[Этап4/4 иreceipt](../verification/web-storage-signal-2026-11-16/receipt.json): новый `WebTemporaryStorageHealth` читает только `/tmp` через фиксированный `/usr/bin/stat`, без shell и произвольных путей. Используются available blocks для текущего пользователя и free inode. Процесс ограничен monotonic1s,stdout≤128bytes;невалидный/недоступный счётчик даёт UNKNOWN/attention. Ошибки и пути не выводятся. На другой ОС или image без GNUstat/proc_open требуется отдельная приёмка;UNKNOWN не считается готовностью.
+
+`php scripts/web_storage_health.php` выводит JSON: OK/exit0,LOW либоUNKNOWN/exit1. LOW при **free bytes<8MiB либо<10%**, **free inode<64 либо<5%**. Равенство порогу допустимо,если второй порог тоже выполнен. Порог — локальный кандидат для раннего предупреждения,не admission reserve и не гарантия достаточности конкретному upload/report. Снимки счётчиков не атомарны с последующими записями.
+
+`web_ready.php` теперь проверяет этот сигнал до DB/сессионных GET: LOW/UNKNOWN→WEB_NOT_READY1. Compose уже вызывает эту команду. Docker unhealthy сам по себе не останавливает пользовательские запросы,неперезапускаетконтейнер и не доставляет внешние алерты. CLIJSON доступен для будущего мониторинга;scheduled delivery/rollout не включены. Scheduler видит собственный/tmp,поэтому проверку web нужно запускать **в web-контейнере**,а не выдавать scheduler-пробу за web-сигнал.
+
+Собственный временный Apache: byte-профиль оставил12582912bytes(12MiB),inode-профиль —31inode при~128MiB свободных bytes. Оба распознаны LOW до исчерпания;readiness отказала,после удаления только собственных файлов readiness восстановилась.30Apache assertions,39 независимых boundary/parser checks;UNKNOWN безproc_open,probe refusal,syntax/source-readability иDB/operations/queue PASS. No ports/providers/customer charges. Ключи,backup,sealedproofs,чужие/tmpфайлы ирабочие данные не удалялись;existing containers не менялись.
+
+Открыты: пользовательский ENOSPC UX,actual zero-inode behavior,sessionretention/GC,контроль root/persistent/MySQLdisk,максимальные uploads/reports,внешние alerts иприменение runtime. Общий DiskHealth/alertspool этого этапа не менялись. Полные0/35,0/349,NO_GO.

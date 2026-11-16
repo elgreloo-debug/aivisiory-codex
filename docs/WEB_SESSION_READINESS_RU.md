@@ -21,3 +21,5 @@ Base Compose и pilot overlay теперь используют `php scripts/web
 Не приняты этим этапом: login с реальными credentials, все схемы/миграции/сервисы, inode exhaustion и low-watermark monitoring, максимальные uploads/reports, session retention, persistent/MySQL disk, HTTP CPU deadline/DB-loss, TLS/reverse proxy, Safari/screen-reader/PDF-UA и эксплуатационный SLA. Health в Compose не является restart-политикой при unhealthy.
 
 Действующие контейнеры не перезапускались; конфигурация — кандидат. Production, реальные API и списания выключены. Полная приёмка **0/35 и0/349**, пилот **NO_GO**.
+
+Последующее расширение: [ранний bytes/inode preflight](WEB_TEMP_STORAGE_RU.md) теперь проверяет LOW/UNKNOWN до DB/HTTP. Сохранённый receipt этого документа описывает предыдущую версию;новые runtime hashes — в receipt storage-signal.
