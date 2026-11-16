@@ -68,9 +68,13 @@ Runtime endpoints не менялись:incomplete length/EOF/chunk/JSON→422 �
 
 4/4:pilot/login LOW/UNKNOWN→503 доsession/CSRF/password,EN/RU/UAalertбезформ/newcookie.54Apache/52DOM/42Chromium/61accountHTTP+policyPASS. [Receipt](../verification/login-storage-refusal-2026-11-16/receipt.json). Неallroutes/атомарнаягарантия.
 
-## Pilot API storage refusal — текущая точка
+## Pilot API storage refusal — предыдущий локальный этап
 
-4/4,+4:общийpresessiongate дляPOSTlocal-reports иraw-sourcebatch/large. PilotYES LOW/UNKNOWN/invalidpolicy→503/RetryAfter60/no-store/SERVICE_UNAVAILABLE,querylocale;NO bypass.86Apachechecks:bytes/inodes,3routes×3locales×anon/auth,no newcookie/no newreports,GETsaved200,recovery.3syntax/AST/465source,UNKNOWN/invalid/NOguards,DB/operations/queue/owncleanupPASS. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json). Алгоритмrawнеизменён;массовыйraw/PDF/fullregressionнеповторялись. Неnormalized/chunk/allroutes илиатомарныйreserve. ДалееremainingAPI/accountguards,zero-inode/sessionretention,monitoringdelivery,maxreports,HTTPdeadline/DB-loss ипилотнаясверка. Production/billing/API/pilotgloballyoff,0/35,0/349,NO_GO.
+4/4:presessiongate POSTanalysis/rawbatch+large,503/Retry60/no-store,querylocale,NO bypass.86Apache/guardsPASS,no newreports/cookie,GETsaved200. [Receipt](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json). Неallroutes/atomicreserve.
+
+## Account storage refusal — текущая точка
+
+4/4,+4:общийaccount-handler(5modes+ua/register) приpilotYES LOW/UNKNOWN→503 доsession/CSRF/throttle/DB,EN/RU/UAalertбезформ/cookie/tokenreflection.118Apache/61accountHTTP(pilotYES healthy)/52DOM,syntax/AST/465source,DB/operations/queue/owncleanupPASS. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/account-storage-refusal-2026-11-16/receipt.json). Own duplicate stdoutlog3689Bудалён;structuredproofсохранён. Normalizedcreate/append/finishужеRAW_SOURCE_REQUIREDподpilot,новыйguardненужен. ДалееLOWпротоколcontrol/read/deleteимпортов,прочиеroutes,preflightrace/zero-inodes,sessionretention/alerts/runtime,HTTPdeadline/DB-loss ипилотнаясверка. ПроизводственныеAPI/billing/pilotgloballyoff,0/35,0/349,NO_GO. Ручные/внешниеблокерынеизменны.
 
 ## Следующий шаг и блокеры
 

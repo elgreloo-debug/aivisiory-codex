@@ -5,13 +5,20 @@ use AIVisiory\Security\Security;use AIVisiory\Infrastructure\Db;use AIVisiory\Ac
 Security::headers();header('Referrer-Policy: no-referrer');header('Cache-Control: no-store');header('Content-Type: text/html; charset=UTF-8');
 $method=$_SERVER['REQUEST_METHOD']??'';if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');exit;}
 if((int)($_SERVER['CONTENT_LENGTH']??0)>16384){http_response_code(413);exit;}
-session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 $path=rtrim((string)parse_url($_SERVER['REQUEST_URI']??'',PHP_URL_PATH),'/');
 $modes=['register'=>'register','forgot-password'=>'forgot','verify-email'=>'verify','reset-password'=>'reset','resend-verification'=>'resend'];
 $leaf=basename($path);$mode=$modes[$leaf]??null;
 if($mode===null&&preg_match('~/aivisiory/(?:en|ru|ua)/register$~D',$path))$mode='register';
 if($mode===null){http_response_code(404);exit;}
 $lang=AccountText::locale($_POST['lang']??$_GET['lang']??(preg_match('~/aivisiory/(en|ru|ua)/~',$path,$m)?$m[1]:'en'));
+if(getenv('AIVISIORY_PILOT_LIMITS')==='YES'){
+ require_once __DIR__.'/../src/Operations/WebTemporaryStorageHealth.php';
+ if(AIVisiory\Operations\WebTemporaryStorageHealth::inspect()['requires_attention']){
+  http_response_code(503);header('Retry-After: 60');
+  echo AccountPage::render($mode,$lang,'',AccountText::get($lang)['unavailable'],true,'',false);exit;
+ }
+}
+session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 $t=AccountText::get($lang);$message='';$error=false;$token=$_POST['token']??$_GET['token']??'';
 if(!is_string($token)||!preg_match('/^[a-f0-9]{64}$/D',$token))$token='';
 if($method==='POST'){

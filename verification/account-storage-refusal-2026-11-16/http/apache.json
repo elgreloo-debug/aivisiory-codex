@@ -1,0 +1,1116 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": {
+    "scope": "Early low bytes/inodes and pilot login localized refusal",
+    "profiles": [
+      {
+        "held": {
+          "stage": "LOW",
+          "mode": "bytes",
+          "sample": {
+            "state": "LOW",
+            "requires_attention": true,
+            "bytes_low": true,
+            "inodes_low": false,
+            "free_bytes": 12582912,
+            "total_bytes": 134217728,
+            "free_inodes": 16377,
+            "total_inodes": 16384
+          }
+        },
+        "signal": {
+          "state": "LOW",
+          "requires_attention": true,
+          "bytes_low": true,
+          "inodes_low": false,
+          "free_bytes": 12582912,
+          "total_bytes": 134217728,
+          "free_inodes": 16377,
+          "total_inodes": 16384
+        },
+        "account_refusals": [
+          {
+            "route": "register",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          }
+        ],
+        "login_refusals": [
+          {
+            "locale": "en",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "en",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          }
+        ],
+        "cleanup": {
+          "own_directory_removed": true,
+          "release_reason": "STDIN",
+          "files_created": 0,
+          "bytes_written": 121618432,
+          "recovered": {
+            "state": "OK",
+            "requires_attention": false,
+            "bytes_low": false,
+            "inodes_low": false,
+            "free_bytes": 134201344,
+            "total_bytes": 134217728,
+            "free_inodes": 16379,
+            "total_inodes": 16384
+          }
+        }
+      },
+      {
+        "held": {
+          "stage": "LOW",
+          "mode": "inodes",
+          "sample": {
+            "state": "LOW",
+            "requires_attention": true,
+            "bytes_low": false,
+            "inodes_low": true,
+            "free_bytes": 134197248,
+            "total_bytes": 134217728,
+            "free_inodes": 31,
+            "total_inodes": 16384
+          }
+        },
+        "signal": {
+          "state": "LOW",
+          "requires_attention": true,
+          "bytes_low": false,
+          "inodes_low": true,
+          "free_bytes": 134197248,
+          "total_bytes": 134217728,
+          "free_inodes": 31,
+          "total_inodes": 16384
+        },
+        "account_refusals": [
+          {
+            "route": "register",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "register",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "forgot-password",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "verify-email",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "reset-password",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "resend-verification",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "en",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "en",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "ru",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "ru",
+            "method": "POST",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "ua",
+            "method": "GET",
+            "status": 503
+          },
+          {
+            "route": "ua/register",
+            "locale": "ua",
+            "method": "POST",
+            "status": 503
+          }
+        ],
+        "login_refusals": [
+          {
+            "locale": "en",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "en",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ru",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "ua",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "GET",
+            "status": 503,
+            "no_form_or_cookie": true
+          },
+          {
+            "locale": "uk",
+            "method": "POST",
+            "status": 503,
+            "no_form_or_cookie": true
+          }
+        ],
+        "cleanup": {
+          "own_directory_removed": true,
+          "release_reason": "STDIN",
+          "files_created": 16346,
+          "bytes_written": 0,
+          "recovered": {
+            "state": "OK",
+            "requires_attention": false,
+            "bytes_low": false,
+            "inodes_low": false,
+            "free_bytes": 134197248,
+            "total_bytes": 134217728,
+            "free_inodes": 16378,
+            "total_inodes": 16384
+          }
+        }
+      }
+    ]
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "bytes low allocation is bounded and not exhausted",
+      "pass": true
+    },
+    {
+      "name": "bytes independent low reason",
+      "pass": true
+    },
+    {
+      "name": "bytes CLI reports actionable low signal",
+      "pass": true
+    },
+    {
+      "name": "bytes readiness refuses before exhaustion",
+      "pass": true
+    },
+    {
+      "name": "bytesregisterenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesregisterenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesregisterruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesregisterruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesregisteruaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesregisteruaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesforgot-passwordenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesforgot-passwordenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesforgot-passwordruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesforgot-passwordruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesforgot-passworduaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesforgot-passworduaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesverify-emailenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesverify-emailenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesverify-emailruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesverify-emailruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesverify-emailuaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesverify-emailuaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesreset-passwordenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesreset-passwordenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesreset-passwordruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesreset-passwordruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesreset-passworduaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesreset-passworduaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesresend-verificationenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesresend-verificationenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesresend-verificationruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesresend-verificationruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesresend-verificationuaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesresend-verificationuaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesua/registerenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesua/registerenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesua/registerruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesua/registerruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesua/registeruaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytesua/registeruaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes en GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes en POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes ru GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes ru POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes ua GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes ua POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes uk GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes uk POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "bytes only own allocation removed and storage recovers",
+      "pass": true
+    },
+    {
+      "name": "bytes session readiness recovers",
+      "pass": true
+    },
+    {
+      "name": "inodes low allocation is bounded and not exhausted",
+      "pass": true
+    },
+    {
+      "name": "inodes independent low reason",
+      "pass": true
+    },
+    {
+      "name": "inodes CLI reports actionable low signal",
+      "pass": true
+    },
+    {
+      "name": "inodes readiness refuses before exhaustion",
+      "pass": true
+    },
+    {
+      "name": "inodesregisterenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesregisterenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesregisterruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesregisterruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesregisteruaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesregisteruaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesforgot-passwordenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesforgot-passwordenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesforgot-passwordruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesforgot-passwordruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesforgot-passworduaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesforgot-passworduaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesverify-emailenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesverify-emailenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesverify-emailruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesverify-emailruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesverify-emailuaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesverify-emailuaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesreset-passwordenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesreset-passwordenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesreset-passwordruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesreset-passwordruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesreset-passworduaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesreset-passworduaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesresend-verificationenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesresend-verificationenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesresend-verificationruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesresend-verificationruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesresend-verificationuaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesresend-verificationuaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesua/registerenGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesua/registerenPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesua/registerruGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesua/registerruPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesua/registeruaGET localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodesua/registeruaPOST localized503 no token/form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes en GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes en POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes ru GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes ru POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes ua GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes ua POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes uk GET localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes uk POST localized503 no form/cookie",
+      "pass": true
+    },
+    {
+      "name": "inodes only own allocation removed and storage recovers",
+      "pass": true
+    },
+    {
+      "name": "inodes session readiness recovers",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}
