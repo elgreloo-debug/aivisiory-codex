@@ -1,0 +1,5 @@
+{
+  "exit_code": 255,
+  "stdout": "",
+  "stderr": "PHP Fatal error:  Uncaught DomainException: REPORT_METHOD_CHANGED in /var/www/html/src/ServiceWorkbench/JobBridge.php:22\nStack trace:\n#0 /var/www/html/tests/integration/pilot_security_review_20261116.php(18): AIVisiory\\ServiceWorkbench\\JobBridge::prepare()\n#1 {main}\n  thrown in /var/www/html/src/ServiceWorkbench/JobBridge.php on line 22"
+}

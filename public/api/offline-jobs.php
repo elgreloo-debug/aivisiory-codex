@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/Http/HttpWallDeadline.php';\AIVisiory\Http\HttpWallDeadline::beginForRequest();
 require_once __DIR__.'/../../src/Security.php';
 require_once __DIR__.'/../../src/SessionGuard.php';
 require_once __DIR__.'/../../src/Db.php';
@@ -84,4 +85,4 @@ try {
 }catch(LengthException $e){http_response_code(413);echo '{"error":"REQUEST_TOO_LARGE"}';}
 catch(InvalidArgumentException|JsonException $e){http_response_code($e->getMessage()==='UNSUPPORTED_CONTENT_TYPE'?415:422);echo '{"error":"INVALID_REQUEST"}';}
 catch(DomainException $e){http_response_code(409);echo '{"error":"JOB_CONFLICT"}';}
-catch(Throwable $e){$code=match($e->getMessage()){'UNAUTHENTICATED','SESSION_EXPIRED'=>401,'FORBIDDEN'=>403,'JOB_NOT_FOUND'=>404,'PROJECT_QUEUE_LIMIT','PROJECT_ACTIVE_LIMIT','PROJECT_QUEUE_BUSY'=>429,default=>503};http_response_code($code);echo json_encode(['error'=>match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',429=>$e->getMessage(),default=>'SERVICE_UNAVAILABLE'}]);}
+catch(Throwable $e){$code=match($e->getMessage()){'UNAUTHENTICATED','SESSION_EXPIRED'=>401,'FORBIDDEN','CSRF_INVALID'=>403,'JOB_NOT_FOUND','LOCAL_REPORT_NOT_FOUND'=>404,'PROJECT_QUEUE_LIMIT','PROJECT_ACTIVE_LIMIT','PROJECT_QUEUE_BUSY'=>429,default=>503};http_response_code($code);echo json_encode(['error'=>match($code){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',429=>$e->getMessage(),default=>'SERVICE_UNAVAILABLE'}]);}

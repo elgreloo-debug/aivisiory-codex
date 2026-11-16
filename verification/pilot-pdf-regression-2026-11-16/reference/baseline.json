@@ -1,0 +1,37 @@
+{
+  "toolchain": {
+    "image": "sha256:89b303a9bcf7f09f3e26fb9d6fe1be9fbfd511718a979127546715c991ee6102",
+    "raster": "pdftoppm version 26.05.0",
+    "dpi": 96
+  },
+  "profiles": {
+    "en": {
+      "pdf_sha256": "cfae42383104feedf924303d513b3cf1ff718c9b99cd32b48aa3bc74d26df0eb",
+      "text_sha256": "6307d6a5a069b4e8bb9211f27d4de469caa021f832d9209051ee96e154e3705d",
+      "page_sha256": [
+        "0ade5cadd3aa439f693fb111e34c9ca8ab5a9270640c6adc6114e19bb1126a9b",
+        "ea47973b788015f51869ba3c54337040095be2a93176dc1572307547e34e6c57"
+      ],
+      "pages": 2
+    },
+    "ru": {
+      "pdf_sha256": "6b8d1b658eba1634e554cc837859444fcd0e80de5d75279078bbbdfcc1d16e04",
+      "text_sha256": "be3d2aef78be1426d5a12a5888378be42f5ef2ee0f1009c6368e65c3a4f1e4f6",
+      "page_sha256": [
+        "92ee1331bef90a50cddc2c893d0ff474e979ac99c0d3dcec0b7e6c0806a40d6b",
+        "844b9291411d3c2e7b98679addd8060271090a985cc8b7e91a2341fc5d8e451b"
+      ],
+      "pages": 2
+    },
+    "ua": {
+      "pdf_sha256": "7c9e8552929e701660ef437000194893bdc0bfc5ecb8964a4d895cc17661c9fd",
+      "text_sha256": "22c77bf14deedb19f2a7f5de1e6e9af5a11b59910d6ccc7a467781a2c1bece43",
+      "page_sha256": [
+        "2b3b46f34f6836d6b8ff03ae7d576b53705601872cbd42a6a3e0375b3a0faa87",
+        "0fe77f0721bf38a26db3a6c93cd5e103f2edf42645ea23507b6bc6ee66513b18"
+      ],
+      "pages": 2
+    }
+  },
+  "scope": "Frozen synthetic one-signal daily-count pilot report EN/RU/UA;all raster pages,text and PDF bytes;not manualPDFUA/fullservice acceptance"
+}

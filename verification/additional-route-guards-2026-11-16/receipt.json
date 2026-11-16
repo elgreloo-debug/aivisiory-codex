@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SELECTED_THREE_ROUTES",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "checks": 61,
+  "limits": "Opt-in PHP lifecycle guards; own proxy disconnect/session wait; no host/ingress SLA or actual billing acceptance. Failed initial CSRF status and intermediate run retained.",
+  "sha256": {
+    "public/api/local_analyze.php": "d865df88d332109273841bd61465159f12d292bce90d8e4ad42f5feeebca5eef",
+    "public/api/offline-jobs.php": "c3fb89ca69dee21c7f8a03824b52e425d8343d5010b1078f9e93532a10b1c52e",
+    "public/api/project_urls.php": "bd64ce840de75a3a2ffb8a24aeccd62f0b7443992798eafdafd76ea4a65493c8",
+    "src/Http/HttpWallDeadline.php": "c42767c8e6cb26478b37dc72324fef4722fbdda9e818ba6cb403fe8e6034b040",
+    "src/LocalAnalysis/SynchronousAnalysisGate.php": "aacdd3b1ce9a1b765045b7dcb69100411318c8a0b4d0fe55f0195b659657f889",
+    "tests/support/SyncAdmissionHttpFixture20261115.php": "e0e3abe178a1da41558c2dd2fd73415acc51428ea4a78adcfba19180fdb792de",
+    "tests/web_container_budget_smoke_20261116.py": "5c06bfcfea7e5f6b3152798542dd3b8b6ca4b641cc9c187511cd559cc8a27610",
+    "verification/additional-route-guards-2026-11-16/apache-r2/apache.json": "b6adb09ce1782df35e13e25df59b73bfcf0fe4f833375d0566ff3d0dcae10dea",
+    "verification/additional-route-guards-2026-11-16/apache-r3/apache.json": "c120a479312e08e3afc93cf5f56e3105833fb33229bf8a348ac7eacb7abfeac4",
+    "verification/additional-route-guards-2026-11-16/apache/apache.json": "cb1af9c536b59f02a762d617173e9da8d8cf77bba00e6696338b2f0d61894c80"
+  }
+}

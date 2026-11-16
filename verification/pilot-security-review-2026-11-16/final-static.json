@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "python_AST": "PASS",
+  "JSON": "PASS",
+  "local_links_checked": 75,
+  "targeted_secret_patterns": "PASS",
+  "runtime_permissions": {
+    "checked": 470,
+    "status": "PASS"
+  },
+  "temporary_containers_remaining": 0,
+  "limits": "Targeted changed-file checks, not a whole-app security certification"
+}
