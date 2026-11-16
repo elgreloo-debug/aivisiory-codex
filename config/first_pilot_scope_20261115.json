@@ -1,5 +1,5 @@
 {
-  "version": "first-pilot-20261115-v13",
+  "version": "first-pilot-20261116-v14",
   "status": "NO_GO",
   "billing": "FREE_ONLY",
   "publication_authorized": false,
@@ -85,6 +85,7 @@
     "browser_reload_evidence": "verification/browser-reload-recovery-2026-11-16/receipt.json",
     "browser_reload_scope": "Same tab/session/unchanged normalized request,secure context,manual retry after reload;not raw-form restore/tabclose/other browsers/TLS deployment",
     "selected_security_evidence": "verification/pilot-security-review-2026-11-16/receipt.json",
-    "pdf_template_regression_evidence": "verification/pilot-pdf-regression-2026-11-16/receipt.json"
+    "pdf_template_regression_evidence": "verification/pilot-pdf-regression-2026-11-16/receipt.json",
+    "semantic_gap_review": "config/pilot_semantic_gap_review_20261116.json"
   }
 }

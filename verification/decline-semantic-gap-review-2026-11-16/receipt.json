@@ -1,0 +1,23 @@
+{
+  "status": "PASS_BOUNDED_SEMANTIC_GAP_REVIEW",
+  "new_counterexamples": "4/4",
+  "cases_total": 12,
+  "php_checks": 1356,
+  "independent_oracle": "PASS Fraction Decimal calendar,12cases",
+  "local_links_checked": 53,
+  "runtime_changes": false,
+  "database_writes": 0,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "limitations": "Synthetic supplied daily counts, not trend/causal/full semantic/manual/external acceptance",
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "01bc7057d5f4a2e8be46d526b638f10684b3414feb928c2ec9c2e4dd1259ea59",
+    "config/pilot_semantic_gap_review_20261116.json": "80244cdc94db13002e106cf2fd0e7fe8859f35065e4ef8435a5c2706dc815d14",
+    "docs/CODEX_PROGRESS.md": "bd84ba786caab7bfb003baeb4574264998c662dceb290fe99a6dacab07041b5d",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "45af81c061412ef0c0a95c348fabde997036844e17d192975b093afbdcbc8b1f",
+    "docs/PILOT_SEMANTIC_GAPS_20261116_RU.md": "ea559176c95e098effb753f91a882094eef5f1b660dc5e17aa70fdaa7b0d8891",
+    "tests/fixtures/decline_semantic_extension_20261116.json": "8262c1410319f4ac79680dfa7a2ff78869bf07399ccdbf428bbbf863003a346b"
+  }
+}
