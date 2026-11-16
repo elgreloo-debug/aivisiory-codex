@@ -1,7 +1,7 @@
 {
   "version": "local-next-ten-20261116-v1",
   "scope": "Ten next local stages proposed after scoped12/12;not full launch percentage",
-  "completed": 5,
+  "completed": 7,
   "total": 10,
   "tasks": [
     {
@@ -23,7 +23,9 @@
     },
     {
       "id": "browser_reload",
-      "state": "OPEN"
+      "state": "COMPLETE_LOCAL",
+      "evidence": "verification/browser-reload-recovery-2026-11-16/receipt.json",
+      "note": "Same-tab same-session same-input secure-context explicit reload retry EN/RU/UA;no raw data stored;HTTP-IP fallback same-page only,not tabclose/other browsers"
     },
     {
       "id": "other_http_routes",
@@ -31,7 +33,9 @@
     },
     {
       "id": "notification_faults",
-      "state": "OPEN"
+      "state": "COMPLETE_LOCAL",
+      "evidence": "verification/browser-reload-recovery-2026-11-16/notification-faults.json",
+      "note": "Own16MiBtmpfs trueENOSPC/unavailable/unwritable/corrupt state,sanitizedCLI and explicit repair recovery;not external delivery or automatic spool repair"
     },
     {
       "id": "pdf_template_regression",
@@ -39,7 +43,9 @@
     },
     {
       "id": "pilot_security_review",
-      "state": "OPEN"
+      "state": "PARTIAL",
+      "evidence": "verification/browser-reload-recovery-2026-11-16/security/apache.json",
+      "remaining": "New pending-client threats tested;full selected upload/run/read/erase threat review and source applicability remain"
     },
     {
       "id": "go_no_go_checklist",

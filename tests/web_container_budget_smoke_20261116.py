@@ -607,7 +607,7 @@ try:
     if os.getenv('AIVISIORY_WEB_BROWSER_PENDING')=='YES':
         sys.path.insert(0,str(ROOT/'tests/support'))
         from browser_pending_recovery_20261116 import run_recovery
-        browser_pending_result=run_recovery(base,state,lambda:support('SyncAdmissionHttpFixture20261115.php','count')['reports'])
+        browser_pending_result=run_recovery(base,state,lambda:support('SyncAdmissionHttpFixture20261115.php','count')['reports'],reload=os.getenv('AIVISIORY_WEB_BROWSER_RELOAD')=='YES',storage_only=os.getenv('AIVISIORY_WEB_BROWSER_STORAGE')=='YES',security_only=os.getenv('AIVISIORY_WEB_BROWSER_PENDING_SECURITY')=='YES')
         checks.extend(browser_pending_result['checks'])
     if os.getenv('AIVISIORY_WEB_HEALTH_SESSIONS')=='YES':
         def sessions():

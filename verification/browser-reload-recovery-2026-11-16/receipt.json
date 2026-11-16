@@ -1,0 +1,70 @@
+{
+  "status": "PASS_BOUNDED_RELOAD_AND_NOTIFICATION_FAULTS",
+  "next_ten": "7/10",
+  "completed_this_run": 2,
+  "partial": "pilot_security_review",
+  "checks": {
+    "module": 35,
+    "profiles": {
+      "apache": {
+        "profile_checks": 199,
+        "browser_checks": 181
+      },
+      "fallback": {
+        "profile_checks": 91,
+        "browser_checks": 73
+      },
+      "storage": {
+        "profile_checks": 52,
+        "browser_checks": 34
+      },
+      "security": {
+        "profile_checks": 46,
+        "browser_checks": 28
+      }
+    },
+    "notification_faults": 21,
+    "dictionary": 109,
+    "runtime_source_permissions": 470,
+    "AST_links_scoped_secrets": "PASS"
+  },
+  "reuse_review": "Reload/fallback/storage profiles executed before additive conflict handler;normal keyFor/complete paths unchanged.Final security profile exercised new409branch;module35tests cover final helper.",
+  "limits": [
+    "Same tab/session/exact normalized input and locale,manual re-entry;no raw-form restore",
+    "Persistent retry requires WebCrypto secure context;HTTP-IP keeps same-page only",
+    "Chromium private trusted-origin test is not TLS deployment acceptance",
+    "Not tab close/other browser/manual accessibility acceptance",
+    "Notificationspoolrepair explicit,not automatic;no externaldelivery"
+  ],
+  "runtime_product_changed": true,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "release": "NO_GO",
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "a159e16c5aa36d0abf0192068a731fe07038c68facfbad20c048b81e332d0cf4",
+    "config/local_next_ten_tasks_20261116.json": "57e6b74f51be222d7422de1a0b7fdbdb58261cbb3b4e62429e59d4434402add7",
+    "docs/BROWSER_PENDING_RELOAD_20261116_RU.md": "144b5d30bca4b1d0df087b3175dad0943c96cc61904b9591efe438e1ba879b1a",
+    "docs/CODEX_PROGRESS.md": "e2569824859358e16dc22bc402516a28e9bbc0d2778e0e7ea5ac2f590814d0b5",
+    "docs/CURRENT_STATUS_RU.md": "774d35b06a93918c123a86aa19d078233d96e54955bcefbe57e753a353fea072",
+    "docs/LOCAL_NOTIFICATION_FAULTS_20261116_RU.md": "d4e06e8dcc25926f1b127b33ec666922a917052f39e408f14629478cef670b56",
+    "public/analysis_workspace.php": "0c7abb615e7049b52df1725199fb875c6d244f155f8452b154dfe88af78d1c4b",
+    "public/assets/js/pending-request.js": "94262809d63ce55181ddb43a8a8d82e919dc4f93ede05793cdf3c24080fa9608",
+    "public/assets/js/service-workbench.js": "b18f1e41e71ce0759d8902d079d840dc740838770625113288421d0aa62c4ff1",
+    "src/ServiceWorkbench/Text.php": "403498c9983428a75143043af09f9f0fe0ede957220bde440fb20c1cf85fa8b1",
+    "tests/pending_request_20261116.js": "dcfbbb5b4332ab368f003a38e4050038c91548128853faecf0cca1ccdf463197",
+    "tests/storage_alert_faults_20261116.php": "2f03f1f1ed9ac79e6ee94ae03676d3665090ed35691a7296318c2774a099d7d3",
+    "tests/support/browser_pending_recovery_20261116.py": "53e8a02b2e45c180e9433890e534e200f0d70425a6498a2028275bb1e12146f2",
+    "tests/web_container_budget_smoke_20261116.py": "c1c923892ae5c94365dcf57e4c8e684a21d1f7169a5bfe6e136298368f8ecb49",
+    "verification/browser-reload-recovery-2026-11-16/apache/apache.json": "eedf35d2d16715451480c93b3d425185cbc4678f33a9ef33f2624792a4ad09e7",
+    "verification/browser-reload-recovery-2026-11-16/fallback/apache.json": "d6941aab2ba5592c2956ac6b30a2c92dfc5114366ab2b6747f4a2af48c526295",
+    "verification/browser-reload-recovery-2026-11-16/final-health.json": "17c8f8e3472e7aa474c39ef04b5a8491e51223225bc8a85bef587de932f5efe8",
+    "verification/browser-reload-recovery-2026-11-16/module-tests.json": "c66f88878e98782383dd6c391dcde141e6bcbc941c3a0471a932a28f0e043b1c",
+    "verification/browser-reload-recovery-2026-11-16/notification-faults.json": "9f51d579b948962585217975f54b836100de911ca38066e7afeb2b739a728f8e",
+    "verification/browser-reload-recovery-2026-11-16/security/apache.json": "9d407c423e73c7c5824c1fbde48d257cabab6b8d730c3113dcfcec23d60c6443",
+    "verification/browser-reload-recovery-2026-11-16/source-permissions.json": "e725b62a3521c75c13c566276331616b076632b22217da1e82395dbc86c6be9a",
+    "verification/browser-reload-recovery-2026-11-16/storage/apache.json": "54e43a9339f4298a0cbce14a64807ed9a728f5cac5e754e69c907eb79269ab99",
+    "verification/browser-reload-recovery-2026-11-16/translations.json": "9235872da612ddc9ee40f0fc0f9373c5307ceee3c5bc3f3ffd6e9f445b40a48d"
+  }
+}
