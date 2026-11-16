@@ -1,0 +1,14 @@
+{
+  "python_syntax": "PASS",
+  "php_fixture_syntax": "PASS",
+  "runtime_source_permissions": {
+    "status": "PASS",
+    "sources": 469
+  },
+  "db_ready": true,
+  "operations_ready": true,
+  "operations_config": "Actual absolute private scheduler config;relative path correctly rejected",
+  "own_containers_remaining": 0,
+  "free_disk_after_cleanup_gib": 1.7,
+  "production_enabled": false
+}

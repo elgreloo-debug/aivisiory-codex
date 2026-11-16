@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "stage": "3/3 local fresh maximum endurance only",
+  "scope": "300.323s30sequential fresh reports,EN/RU/UA;own report released after verification;not retained archive/rate-limit/concurrent compute/SLA/full service acceptance",
+  "limited_disk_observation": "Initial unbounded run interrupted and cleaned;bounded window successful;binlog growth remains capacity/PITR item,active logs not deleted",
+  "setup_failure": "First harness checked cleared settings;fixed to query actual container policy",
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "d44567b8fd2cdfa9ff1504fcd42f86c9c88d1200496ab6245e4cd539da396626",
+    "config/fresh_maximum_stage_20261116.json": "c2baee993b96c7225ef21db70c24a0906f296954b2cdea27a944196cfa05cbc4",
+    "docs/CODEX_PROGRESS.md": "34968bae013eb9df27776376c8bf27dc3ca994c5e36e378f878a9b0ee015df78",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "dd73cb6a834fb2ad46dbe40868fddaa5e84751db86447145f89ba70c64d8860a",
+    "docs/LOCAL_COMPLETION_RU.md": "b181b95ff5dee67fa11ed52979adbfd843f9b020567ce796f95b885e6e8c1bd9",
+    "tests/support/SyncAdmissionHttpFixture20261115.php": "931d090492e3b978223253c1e07c7548da0d2422457b621f81678d1567f9bd1b",
+    "tests/web_container_budget_smoke_20261116.py": "6e4b6bcca36223155370bd5207d8187ac4a42e9677deecec8e62e428b89fd6af",
+    "verification/pilot-fresh-maximum-2026-11-16/apache-r2/apache.json": "e541e77590dd22b0e7c45195c0cb18af7ffe9fb95a06b302f190235e76e7d79e",
+    "verification/pilot-fresh-maximum-2026-11-16/apache-r3/apache.json": "13790e713784e722e2fe47c1ac80487f06187a5fd78fbdcd039a0a44aaaed60a",
+    "verification/pilot-fresh-maximum-2026-11-16/apache/apache.json": "e09af557439a5e2db82ba26aba471cc15f888b785e336a3b3cfb92ac156d1a95",
+    "verification/pilot-fresh-maximum-2026-11-16/checks.json": "86ca126bb274f6afebcaa0b6e2ed6d10a70d7d87c619d77b8eb1f51e7786135c"
+  }
+}

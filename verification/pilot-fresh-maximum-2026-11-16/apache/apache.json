@@ -1,0 +1,194 @@
+{
+  "completed": false,
+  "fresh_maximum_endurance": null,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": null,
+  "maximum_content_profile": {
+    "input_url_bytes": 2048,
+    "input_points": 365,
+    "scope": "365 points/2048byteURL via real Apache512MiB;three locales,no PDF or sustained load",
+    "profiles": [
+      {
+        "locale": "en",
+        "response_bytes": 4376310,
+        "measured_phase": "read_replay",
+        "seconds_measured_phase": 0.225,
+        "alerts": 358
+      },
+      {
+        "locale": "ru",
+        "response_bytes": 4758907,
+        "measured_phase": "save_read_replay",
+        "seconds_measured_phase": 0.496,
+        "alerts": 358
+      },
+      {
+        "locale": "ua",
+        "response_bytes": 4748152,
+        "measured_phase": "save_read_replay",
+        "seconds_measured_phase": 0.364,
+        "alerts": 358
+      }
+    ],
+    "cgroup": {
+      "memory_peak_bytes": 66338816,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+    }
+  },
+  "db_read_timeout_profile": null,
+  "commit_ack_loss_profile": null,
+  "browser_pending_profile": null,
+  "health_session_profile": null,
+  "wall_deadline_profile": null,
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "independent integer oracle358",
+      "pass": true
+    },
+    {
+      "name": "en full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "en first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "en source context preserved",
+      "pass": true
+    },
+    {
+      "name": "en maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "ru maximum HTTP201",
+      "pass": true
+    },
+    {
+      "name": "ru full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "ru first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "ru source context preserved",
+      "pass": true
+    },
+    {
+      "name": "ru maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "ua maximum HTTP201",
+      "pass": true
+    },
+    {
+      "name": "ua full signal count and recommendations",
+      "pass": true
+    },
+    {
+      "name": "ua first and last signal preserved",
+      "pass": true
+    },
+    {
+      "name": "ua source context preserved",
+      "pass": true
+    },
+    {
+      "name": "ua maximum replay remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "maximum HTTP requests fit cgroup without OOM",
+      "pass": true
+    },
+    {
+      "name": "readiness after maximum report",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

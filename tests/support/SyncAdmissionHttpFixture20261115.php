@@ -6,6 +6,10 @@ $path=getenv('AIVISIORY_BROWSER_FIXTURE_PATH');if(!is_string($path)||!preg_match
 if($action==='row-hold'){$db->beginTransaction();$q=$db->prepare('SELECT project_id FROM project_memberships WHERE tenant_id=? AND project_id=? AND user_id=? FOR UPDATE');$q->execute([$s['tenant'],$project,$s['user']]);if(!$q->fetchColumn())throw new RuntimeException('FIXTURE_MEMBERSHIP');echo "ROW_HELD\n";flush();fgets(STDIN);$db->commit();exit;}
 if($action==='held'){$schema=$db->query('SELECT DATABASE()')->fetchColumn();$name='aivisiory:sync:'.substr(hash('sha256',$schema.':'.$s['tenant'].':'.$project),0,40);$q=$db->prepare('SELECT IS_USED_LOCK(?)');$q->execute([$name]);echo json_encode(['held'=>$q->fetchColumn()!==null]);exit;}
 if($action==='count'){$q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');$q->execute([$s['tenant']]);echo json_encode(['reports'=>(int)$q->fetchColumn()]);exit;}
+if($action==='release-own-report'){
+ $id=filter_var($argv[2]??'',FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id===false)throw new RuntimeException('FIXTURE_REPORT_ID');
+ $q=$db->prepare('DELETE FROM service_runs WHERE id=? AND tenant_id=? AND project_id=? AND user_id=?');$q->execute([$id,$s['tenant'],$project,$s['user']]);if($q->rowCount()!==1)throw new RuntimeException('FIXTURE_REPORT_NOT_OWNED');echo '{"released":true}';exit;
+}
 if($action==='urls'){$ids=[];for($i=0;$i<2;$i++){$url='https://large.example/sync-'.$i;$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$s['tenant'],$project,$url,hash('sha256',$url,true)]);$ids[]=(int)$db->lastInsertId();}echo json_encode(['url_ids'=>$ids]);exit;}
 if(in_array($action,['worker-hold','worker-stop'],true)){
  require_once __DIR__.'/../../src/Services/MySqlOfflineJobRepository.php';

@@ -1,3 +1,5 @@
+Актуализация16ноября: [шесть локальных задач](LOCAL_SIX_TASKS_RU.md) завершены6/6. Это отдельный объём, полная приёмка35/349 не повышена. Снимки ниже исторические.
+
 # Единый локальный объём и критерии завершения
 
 Текущий индекс16ноября: [overlay](../config/local_acceptance_overlay_20261116.json),[summary](../verification/local-completion-matrix-2026-11-16/summary.json). Команда `python3 scripts/local_acceptance_status_20261116.py` показывает статусы; `--criterion <id>` возвращает статус, condition, evidence/ABSENT, blocker и следующее действие. Существующие1779 строки не копируются и не считаются независимыми баллами готовности. Новые bounded proofs добавлены к соответствующим OPEN gates. Выбранные retention/RPO baseline имеют PARTIAL вместо повторного запроса уже делегированного выбора; исторический nativeCLI PASS требует source-review, что не означает новый runtime-дефект. [Шесть последних задач](LOCAL_SIX_TASKS_RU.md):5/6,не процент проекта.
