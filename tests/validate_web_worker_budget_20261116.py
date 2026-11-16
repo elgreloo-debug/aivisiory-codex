@@ -27,7 +27,7 @@ def validate(c):
     options=targets[0][1].split(',')
     if len(options)!=len(expected) or set(options)!=expected:raise ValueError('WEB_TMPFS_POLICY')
     health=c['services']['web']['healthcheck']['test']
-    if health!=['CMD-SHELL','php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null']:raise ValueError('WEB_HTTP_HEALTH_REQUIRED')
+    if health!=['CMD','php','scripts/web_ready.php']:raise ValueError('WEB_HTTP_HEALTH_REQUIRED')
     if not any(v.get('target')=='/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf' and v.get('read_only') for v in c['services']['web']['volumes']):raise ValueError('APACHE_POLICY_MOUNT_REQUIRED')
     worker=c['services']['runner'];e=environment(worker)
     if not worker['read_only'] or not any(v.get('target')=='/var/www/html' and v.get('read_only') for v in worker['volumes']):raise ValueError('WORKER_WRITES')
@@ -74,6 +74,10 @@ def main():
         try:validate(altered)
         except ValueError:checks+=1
         else:raise AssertionError('UNSAFE_TMPFS_ACCEPTED')
+    altered=copy.deepcopy(config);altered['services']['web']['healthcheck']['test']=['CMD-SHELL','php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null']
+    try:validate(altered)
+    except ValueError:checks+=1
+    else:raise AssertionError('HTTP200_WITHOUT_SESSION_READINESS_ACCEPTED')
     apache=(ROOT/'infra/apache-pilot-budget.conf').read_text();validate_apache(apache);checks+=1
     for key,bad in [('MaxRequestWorkers 4','MaxRequestWorkers 150'),('ServerLimit 4','ServerLimit 256'),('KeepAliveTimeout 2','KeepAliveTimeout 300'),('body=20-60,MinRate=500','body=20,MinRate=500')]:
         try:validate_apache(apache.replace(key,bad))

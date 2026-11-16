@@ -1,13 +1,14 @@
 """Own temporary Apache, existing image/internal DB, source read-only, no ports/provider calls."""
 from pathlib import Path
-import concurrent.futures,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,threading,socket,http.client
+import concurrent.futures,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,threading,socket,http.client,http.cookiejar
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from proof_output_guard import output_directory
 OUT=output_directory(ROOT,os.getenv('AIVISIORY_WEB_SMOKE_OUT','verification/web-budget-policy-2026-11-16/apache'))
 if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
-HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
+HEALTH='php scripts/web_ready.php'
+LEGACY_HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
-created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None
+created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None
 
 def run(args,timeout=30):
     r=subprocess.run(D+args,capture_output=True,text=True,timeout=timeout)
@@ -32,7 +33,7 @@ class Config(html.parser.HTMLParser):
 
 try:
     if shutil.disk_usage(ROOT).free<128*1024*1024:raise RuntimeError('LOW_DISK')
-    if os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES':
+    if (os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES' or os.getenv('AIVISIORY_WEB_TMPFS_FULL')=='YES'):
         available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
         if available<768*1048576:raise RuntimeError('LOW_MEMORY_FOR_OWN_TMPFS_PROBE')
     app=json.loads(run(['inspect','aivisiory-audit-20261103-scheduler-1']))[0]
@@ -49,7 +50,7 @@ try:
         for key,value in settings.items():
             if any(c in value for c in '\r\n\0'):raise RuntimeError('INVALID_ENV_VALUE')
             stream.write(key+'='+value+'\n')
-    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd',HEALTH,'--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly','aivisiory-dev:php83','apache2-foreground']);created=True
+    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly','aivisiory-dev:php83','apache2-foreground']);created=True
     os.unlink(envpath);envpath=None;settings.clear();ae.clear();me.clear()
     run(['start',name]);info=json.loads(run(['inspect',name]))[0];host=info['HostConfig']
     check('memory and swap bounded512MiB',host['Memory']==host['MemorySwap']==536870912)
@@ -76,7 +77,7 @@ try:
         diagnostics['state']=json.loads(run(['inspect','--format','{{json .State}}',name]))
         raise RuntimeError('APACHE_NOT_READY')
     check('Apache login200',True)
-    check('combined DB and Apache HTTP health succeeds','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+    check('combined DB and Apache HTTP health succeeds','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
     state=support('BrowserUploadFixture.php','create');fixture=True;project=state['projects'][0]
     # The trusted CLI fixture runs as container root so test-only sources may remain private.
     # Transfer only its own temporary session/state to the actual Apache account.
@@ -136,7 +137,7 @@ try:
         check('memory and pids remained bounded',all(s['memory_bytes']<=536870912 and s['pids']<=64 for s in samples))
         check('no cgroup OOM kill',all('oom_kill 0' in s['memory_events'] for s in samples))
         check('one saved report after load',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==1)
-        check('health after parallel load','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        check('health after parallel load','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
         times=sorted(latencies);load_result={'seconds':round(elapsed,3),'clients':8,'totals':totals,'cycles':len(times),'pair_p95_seconds':round(times[max(0,int(len(times)*.95)-1)],3),'pair_max_seconds':round(max(times),3),'samples':samples,'scope':'Small saved report reads/idempotent replay on one synthetic project;not fresh/max-report computation or production SLA'}
     if os.getenv('AIVISIORY_WEB_SATURATION')=='YES':
         sockets=[];observed=[];began=time.monotonic()
@@ -154,7 +155,7 @@ try:
             saturation_result={'connections':8,'max_apache_processes_including_parent':max(observed),'first_header_timeout_seconds':round(elapsed,3),'http_status':408,'scope':'Own local incomplete-header sockets;not a distributed DoS or whole-request CPU deadline'}
         finally:
             for connection in sockets:connection.close()
-        check('health recovers after header saturation','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        check('health recovers after header saturation','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
     if os.getenv('AIVISIORY_WEB_BODY_TIMEOUT')=='YES':
         complete=b'email='+b'x'*7994;control_started=time.monotonic()
         req=urllib.request.Request(base+'/login?lang=en',data=complete,headers={'Content-Type':'application/x-www-form-urlencoded'},method='POST')
@@ -177,7 +178,7 @@ try:
         check('body failure is logged read timeout',bool(timeout_lines))
         check('stalled body still refuses missing CSRF',status==403)
         check('body inactivity timeout bounded',18<=elapsed<25)
-        check('health recovers after body timeout','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        check('health recovers after body timeout','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
         body_result['scope']='Own8k form within login16KiB limit;complete body403 immediately,stalled body403 after logged20s read timeout. Maximum60s configured,not tested by this inactivity probe;not a CPU execution deadline.'
     if os.getenv('AIVISIORY_WEB_TRUNCATED_JSON')=='YES':
         truncated=dict(payload,request_key=secrets.token_hex(16));wire=json.dumps(truncated).encode();declared=len(wire)+1000
@@ -192,7 +193,7 @@ try:
         status=int(response.split(b'\r\n',1)[0].split()[1]);count=support('SyncAdmissionHttpFixture20261115.php','count')['reports']
         truncated_result={'seconds':round(time.monotonic()-began,3),'status':status,'declared_bytes':declared,'sent_bytes':len(wire),'reports_after':count,'scope':'Valid authenticated JSON prefix with fresh request key,deliberately missing declared tail;no provider or customer funds'}
         check('incomplete declared body rejected before save',status in [400,408,411,413,422] and count==1)
-        check('health after incomplete JSON','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        check('health after incomplete JSON','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
     if os.getenv('AIVISIORY_WEB_FRAMING_MATRIX')=='YES' or os.getenv('AIVISIORY_WEB_JOB_FRAMING')=='YES':
         def raw_request(body,extra,half_close=False,endpoint='/api/local-reports'):
             head=('POST /aivisiory'+endpoint+' HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nCookie: PHPSESSID='+state['session']+'\r\nConnection: close\r\n'+extra+'\r\n').encode();began=time.monotonic()
@@ -225,7 +226,7 @@ try:
             cases.append({'name':label,'status':status,'seconds':seconds})
             check(label,status==200 and answer['replayed'] is True and answer['report_id']==saved_id)
         check('framing matrix only two valid reports',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==2)
-        check('health after framing matrix','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        check('health after framing matrix','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
         framing_result={'cases':cases,'scope':'Authenticated local-reports only,own fresh keys,EOF and chunk terminator before save,valid chunked/length replay and JSON whitespace;other endpoints not covered'}
     if os.getenv('AIVISIORY_WEB_JOB_FRAMING')=='YES':
         cases=[];job='framing-'+secrets.token_hex(12)
@@ -272,10 +273,54 @@ try:
         check('tmpfs restored after own file removal',tmpfs_result['free_after_bytes']>=tmpfs_result['free_before_bytes']-1048576)
         mounts=run(['exec',name,'sh','-c','grep " /tmp " /proc/mounts']);check('tmpfs mount protection',all(option in mounts for option in ['tmpfs','nosuid','nodev','noexec']))
         inodes=int(run(['exec',name,'stat','-f','-c','%c','/tmp']));check('tmpfs actual inode cap',inodes==16384);tmpfs_result['inodes']=inodes
-        check('health after quota probe','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        check('health after quota probe','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
         with opener.open(urllib.request.Request(base+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id']),headers=headers),timeout=10) as response:
             check('authenticated saved report survives quota probe',response.status==200 and json.loads(response.read())['id']==saved['report_id'])
         status,answer=post();check('authenticated replay survives quota probe',status==200 and answer['replayed'] and answer['report_id']==saved['report_id'])
+
+    if os.getenv('AIVISIORY_WEB_TMPFS_FULL')=='YES':
+        hold=subprocess.Popen(D+['exec','-i','-w','/var/www/html','-e','AIVISIORY_WEB_TMPFS_DRILL=YES',name,'php','tests/fixtures/web_tmpfs_probe_20261116.php','--hold-full'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            full=json.loads(hold.stdout.readline());check('held tmpfs actually full',full['stage']=='FULL' and full['free_full_bytes']==0)
+            health=subprocess.run(D+['exec','-w','/var/www/html',name,'sh','-c',HEALTH],capture_output=True,text=True,timeout=10)
+            legacy=subprocess.run(D+['exec','-w','/var/www/html',name,'sh','-c',LEGACY_HEALTH],capture_output=True,text=True,timeout=10)
+            jar=http.cookiejar.CookieJar();anonymous=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPCookieProcessor(jar))
+            tokens=[];statuses=[]
+            for _ in range(2):
+                with anonymous.open(base+'/login?lang=en',timeout=5) as response:
+                    body=response.read().decode();statuses.append(response.status)
+                    # Only token equality is retained; cookies/tokens/HTML never enter proof artifacts.
+                    import re
+                    match=re.search(r'name="csrf"[^>]*value="([a-f0-9]{64})"',body);tokens.append(match.group(1) if match else None)
+            full_storage_result={'health_exit_code_while_full':health.returncode,'health_stdout':health.stdout.strip(),'health_stderr':health.stderr.strip(),'legacy_health_exit_code':legacy.returncode,'login_statuses':statuses,'session_token_stable':bool(tokens[0]) and tokens[0]==tokens[1],'scope':'Own held-full tmpfs;anonymous same-cookie CSRF persistence,not user login with credentials'}
+            check('login200 alone is false-positive readiness',legacy.returncode==0 and statuses==[200,200] and not full_storage_result['session_token_stable'])
+            check('health rejects unpersisted sessions',health.returncode==1 and health.stdout=='' and health.stderr.strip()=='WEB_NOT_READY')
+            check('quota remained full throughout readiness probe',int(run(['exec',name,'php','-r','echo disk_free_space("/tmp");']))==0)
+        finally:
+            try:
+                hold.stdin.write('RELEASE\n');hold.stdin.flush();released=json.loads(hold.stdout.readline());hold.wait(timeout=10)
+                if full_storage_result is not None:full_storage_result['own_file_removed']=released['own_file_removed'];full_storage_result['free_after_bytes']=released['free_after_bytes']
+            finally:
+                if hold.poll() is None:hold.kill();hold.wait(timeout=5)
+                for pipe in [hold.stdin,hold.stdout,hold.stderr]:pipe.close()
+        check('health recovers after held full storage','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        recovered=[]
+        for _ in range(2):
+            with anonymous.open(base+'/login?lang=en',timeout=5) as response:
+                match=re.search(r'name="csrf"[^>]*value="([a-f0-9]{64})"',response.read().decode());recovered.append(match.group(1) if match else None)
+        full_storage_result['session_token_stable_after_recovery']=bool(recovered[0]) and recovered[0]==recovered[1]
+        check('anonymous session persistence recovers',full_storage_result['session_token_stable_after_recovery'])
+        # Keep stdin OPEN: communicate() would test EOF rather than the deadline.
+        expiry=subprocess.Popen(D+['exec','-i','-w','/var/www/html','-e','AIVISIORY_WEB_TMPFS_DRILL=YES',name,'php','tests/fixtures/web_tmpfs_probe_20261116.php','--hold-full=1'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            expiry.wait(timeout=5)
+            lines=[json.loads(line) for line in expiry.stdout.read().splitlines()]
+            check('hold deadline releases own allocation with controller silent',expiry.returncode==0 and len(lines)==2 and lines[0]['free_full_bytes']==0 and lines[1]['hold_release_reason']=='DEADLINE' and lines[1]['own_file_removed'] and lines[1]['free_after_bytes']>120*1048576)
+            full_storage_result['silent_controller_deadline']=lines[1]
+        finally:
+            if expiry.poll() is None:expiry.kill();expiry.wait(timeout=5)
+            for pipe in [expiry.stdin,expiry.stdout,expiry.stderr]:pipe.close()
+        check('health after silent-controller cleanup','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
 
     check('container survived real requests',json.loads(run(['inspect',name]))[0]['State']['Running'])
     completed=True
@@ -289,7 +334,7 @@ finally:
         try:run(['rm','-f',name]);checks.append({'name':'own temporary Apache removed','pass':True})
         except Exception:errors.append('OWN_CONTAINER_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

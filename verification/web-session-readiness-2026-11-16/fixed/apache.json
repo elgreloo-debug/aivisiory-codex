@@ -1,0 +1,120 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": {
+    "health_exit_code_while_full": 1,
+    "health_stdout": "",
+    "health_stderr": "WEB_NOT_READY",
+    "legacy_health_exit_code": 0,
+    "login_statuses": [
+      200,
+      200
+    ],
+    "session_token_stable": false,
+    "scope": "Own held-full tmpfs;anonymous same-cookie CSRF persistence,not user login with credentials",
+    "own_file_removed": true,
+    "free_after_bytes": 134201344
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "held tmpfs actually full",
+      "pass": true
+    },
+    {
+      "name": "login200 alone is false-positive readiness",
+      "pass": true
+    },
+    {
+      "name": "health rejects unpersisted sessions",
+      "pass": true
+    },
+    {
+      "name": "health recovers after held full storage",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

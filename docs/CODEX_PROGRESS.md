@@ -57,9 +57,13 @@ PilotYES bounded CLI ChildConnectionGuard: handshake доclaim/recover/tick,read
 
 Runtime endpoints не менялись:incomplete length/EOF/chunk/JSON→422 доsave/job/finance;completechunk201,length/whitespace replay200. Completequote409 безprices,wallet/ledger0.20+29+29 HTTPchecks,owncleanup/healthPASS. [Contract](HTTP_FRAMING_RU.md),[receipt](../verification/http-framing-2026-11-16/receipt.json). Не всяHTTP/финансоваяприёмка.
 
-## Web temporary storage — текущая точка
+## Web temporary storage — предыдущий локальный этап
 
-4/4,+4: кандидат/tmp tmpfs128MiB/16384inode/noexec/nosuid/nodev/mode1777,внутриcgroup512MiB.33policy/negative и26Apachechecks PASS. Own writer остановленнаquota:134201344bytes,free0;послеудалениятолькосвоегофайлаfreeполностьювосстановлено. Session/report/read/replay/health сохранены. Первыепробы отказали:launcherнепередал--tmpfs,исправленаоснастка,guardsнеослаблены. [Contract](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/web-tmpfs-2026-11-16/receipt.json). Defaultprobe refusal,syntax/AST/source/DB/operations/owncleanupPASS,flags off. Безrollout. ДалееENOSPC/inodeUX+monitoring,sessionretention,maxuploads/reports,root/persistent/MySQLdisk иHTTP CPUdeadline/DB-loss. Полные0/35,0/349;NO_GO.
+4/4:кандидат/tmp128MiB/16384inode/noexec вcgroup512MiB;ownquota+cleanup,report/replay проверены. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/web-tmpfs-2026-11-16/receipt.json). Проверка после освобождения места не доказывала readiness при полном/tmp;дефект закрыт ниже. Безrollout.
+
+## Web session readiness — текущая точка
+
+4/4,+4:исправлен false-positive health. При полном/tmp старыйDB+curl возвращал0 иlogin200,ноsame-cookie CSRF менялся. Новый CLI web_ready проверяетDB+дваlocalhostGET ссохранениемсессии:WEB_NOT_READY1 приENOSPC,WEB_READY0 послеcleanup. Base/overlay используютоднукоманду.26Apache/34policy checks,CLI guards,463source permissions,DB/operations/queue PASS. Fixturehold имеетmonotonic deadline:STDIO timeout неподдержан;silent-controller cleanup проверен. [Контракт](WEB_SESSION_READINESS_RU.md),[receipt](../verification/web-session-readiness-2026-11-16/receipt.json). Толькоownfile/container/fixtures удалены;действующиеservices не перезапускались. Production/billing/API off;0/35,0/349,NO_GO. ДалееENOSPC/inodeUX+monitoring,sessionretention,maxuploads/reports,persistent/MySQLdisk,HTTP CPUdeadline/DB-loss иполнаясверкапилота. Старыеproofs не повторялись безпричины.
 
 ## Следующий шаг и блокеры
 

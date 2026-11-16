@@ -1,0 +1,8 @@
+{
+  "changed_text_high_confidence_secrets": [],
+  "changed_document_local_broken_links": [],
+  "scope": "Only changed and new scoped text;not full security audit",
+  "python_stdin_stream": "STDIO",
+  "php_stream_timeout_supported": false,
+  "fixture_deadline_replaced_unsupported_pipe_timeout": true
+}

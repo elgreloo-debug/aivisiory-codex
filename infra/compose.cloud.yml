@@ -28,7 +28,7 @@ services:
       AIVISIORY_DB_PASSWORD: ${LOCAL_DB_PASSWORD}
       AIVISIORY_RATE_SECRET: ${LOCAL_RATE_SECRET}
     healthcheck:
-      test: [CMD, php, scripts/db_ready.php]
+      test: [CMD, php, scripts/web_ready.php]
       interval: 15s
       timeout: 10s
       retries: 3

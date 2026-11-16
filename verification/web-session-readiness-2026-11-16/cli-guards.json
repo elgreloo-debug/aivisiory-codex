@@ -1,0 +1,23 @@
+{
+  "script_syntax": {
+    "code": 0,
+    "stdout": "No syntax errors detected in scripts/web_ready.php",
+    "stderr": ""
+  },
+  "probe_syntax": {
+    "code": 0,
+    "stdout": "No syntax errors detected in tests/fixtures/web_tmpfs_probe_20261116.php",
+    "stderr": ""
+  },
+  "missing_extensions": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "WEB_NOT_READY"
+  },
+  "invalid_db_configuration": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "WEB_NOT_READY"
+  },
+  "python_ast_files": 2
+}
