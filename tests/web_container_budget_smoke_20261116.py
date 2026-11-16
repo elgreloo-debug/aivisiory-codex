@@ -11,7 +11,7 @@ D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+s
 wall_ack=os.getenv('AIVISIORY_WEB_WALL_ACK')=='YES'
 beforewrite=os.getenv('AIVISIORY_WEB_BEFORE_WRITE_DISCONNECT')=='YES'
 precommit=os.getenv('AIVISIORY_WEB_PRECOMMIT_DISCONNECT')=='YES' or beforewrite
-proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None;browser_pending_result=None;health_session_result=None;wall_deadline_result=None;fresh_result=None
+proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None;browser_pending_result=None;health_session_result=None;wall_deadline_result=None;fresh_result=None;parallel_fresh_result=None
 created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None;max_content_result=None;db_read_timeout_result=None
 
 def run(args,timeout=30):
@@ -39,7 +39,7 @@ try:
     if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES' and (os.getenv('AIVISIORY_WEB_HEALTH_SESSIONS')!='YES' or os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES'):raise RuntimeError('INVALID_HEALTH_DRILL_COMBINATION')
     if os.getenv('AIVISIORY_WEB_MAX_SUSTAINED')=='YES' and not (os.getenv('AIVISIORY_WEB_MAX_CONTENT')=='YES' and os.getenv('AIVISIORY_WEB_PARALLEL')=='YES'):raise RuntimeError('MAX_SUSTAINED_REQUIRES_MAX_CONTENT_AND_PARALLEL')
     from local_capacity_budget_20261116 import inspect as capacity_inspect
-    capacity=capacity_inspect('fresh_maximum' if os.getenv('AIVISIORY_WEB_FRESH_MAX_ENDURANCE')=='YES' else 'apache_smoke')
+    capacity=capacity_inspect('parallel_fresh_maximum' if os.getenv('AIVISIORY_WEB_PARALLEL_FRESH')=='YES' else 'fresh_maximum' if os.getenv('AIVISIORY_WEB_FRESH_MAX_ENDURANCE')=='YES' else 'apache_smoke')
     diagnostics['capacity_preflight']=capacity
     if not capacity['admitted']:raise RuntimeError('LOCAL_TEST_CAPACITY_REQUIRED')
     if (os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES' or os.getenv('AIVISIORY_WEB_TMPFS_FULL')=='YES' or os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES'):
@@ -166,6 +166,66 @@ try:
         max_content_result['cgroup']=stats
         check('readiness after maximum report','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
     check('Apache config syntax','Syntax OK' in run(['exec',name,'sh','-c','apache2ctl -t 2>&1']))
+    if os.getenv('AIVISIORY_WEB_PARALLEL_FRESH')=='YES':
+        if max_content_result is None:raise RuntimeError('PARALLEL_FRESH_REQUIRES_MAXIMUM')
+        check('parallel fresh actual watchdog30',run(['exec',name,'php','-r','echo getenv("AIVISIORY_HTTP_DEADLINE_ENABLED").":".getenv("AIVISIORY_HTTP_DEADLINE_SECONDS");'])=='YES:30')
+        initial_count=support('SyncAdmissionHttpFixture20261115.php','count')['reports'];waves=[];all_ids=set();samples=[];max_active=0
+        def parallel_post(data,barrier=None):
+            local=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            if barrier:barrier.wait(timeout=10)
+            req=urllib.request.Request(base+'/api/local-reports',data=json.dumps(data).encode(),headers=dict(headers,**{'Content-Type':'application/json'}),method='POST')
+            try:
+                with local.open(req,timeout=15) as response:return response.status,json.loads(response.read())
+            except urllib.error.HTTPError as response:
+                result=json.loads(response.read())
+                if response.code!=429 or set(result)!={'error','message'} or result['error']!='SYNCHRONOUS_ANALYSIS_BUSY' or not isinstance(result['message'],str) or not result['message'].strip() or response.headers.get('Retry-After')!='1':raise
+                return response.code,result
+        def measure_parallel():
+            return json.loads(run(['exec',name,'php','-r','$n=0;foreach(glob("/run/aivisiory-http-deadlines/request-*.json") as $f){$m=json_decode((string)@file_get_contents($f),true);if(($m["state"]??null)==="ACTIVE"&&!empty($m["connections"]))$n++;}echo json_encode(["registered_active"=>$n,"memory_bytes"=>(int)file_get_contents("/sys/fs/cgroup/memory.current"),"pids"=>(int)file_get_contents("/sys/fs/cgroup/pids.current"),"events"=>file_get_contents("/sys/fs/cgroup/memory.events")]);']))
+        def paired(jobs):
+            barrier=threading.Barrier(2)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+                futures=[pool.submit(parallel_post,j,barrier) for j in jobs]
+                while not all(f.done() for f in futures):samples.append(measure_parallel());time.sleep(.01)
+                return [f.result() for f in futures]
+        def verify_saved(job,reply):
+            code,result=reply
+            check('parallel fresh201 unique',code==201 and not result['replayed'] and result['charged_cents']==0 and result['report_id'] not in all_ids)
+            rid=result['report_id'];all_ids.add(rid)
+            url=base+'/api/local-reports?'+urllib.parse.urlencode({'project_id':job['project_id'],'report_kind':'service','report_id':rid})
+            with opener.open(urllib.request.Request(url,headers=headers),timeout=15) as response:raw=response.read();r=json.loads(raw)['result']
+            check('parallel independent maximum oracle',r['metrics']['points_checked']==365 and r['metrics']['alerts']==expected and len(r['checks'])==expected and len(r['recommendations'])==expected and r['detail']['content_context']==job['data']['content_context'])
+            check('parallel first last date',r['detail']['alerts'][0]['date']=='2024-01-02' and r['detail']['alerts'][-1]['date']=='2024-12-30')
+            code,replay=parallel_post(job);check('parallel same key replay',code==200 and replay['replayed'] and replay['report_id']==rid)
+            with opener.open(urllib.request.Request(url,headers=headers),timeout=15) as response:check('parallel saved byte integrity',response.read()==raw)
+            wrong=state['projects'][1] if job['project_id']==project else project
+            try:
+                with opener.open(urllib.request.Request(base+'/api/local-reports?'+urllib.parse.urlencode({'project_id':wrong,'report_kind':'service','report_id':rid}),headers=headers),timeout=10):raise AssertionError('PARALLEL_PROJECT_LEAK')
+            except urllib.error.HTTPError as e:check('parallel cross project404',e.code==404 and json.loads(e.read())=={'error':'NOT_FOUND'})
+            return rid
+        for locale in ['en','ru','ua']:
+            jobs=[]
+            for i,pid in enumerate(state['projects']):
+                job=json.loads(json.dumps(payload));job.update(project_id=pid,request_key=secrets.token_hex(16),lang=locale)
+                if i:job['data']['content_context'].update(page_url=job['data']['content_context']['page_url'][:-1]+'b',metric='impressions')
+                jobs.append(job)
+            started=time.monotonic();replies=paired(jobs);ids=[verify_saved(j,r) for j,r in zip(jobs,replies)]
+            check('two projects create exactly two reports',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==initial_count+2)
+            for j,rid in zip(jobs,ids):support('SyncAdmissionHttpFixture20261115.php','release-own-report',rid,j['project_id'])
+            race=json.loads(json.dumps(jobs[0]));race['request_key']=secrets.token_hex(16);answers=paired([race,race])
+            created=[a for a in answers if a[0]==201];check('same project same key creates once',len(created)==1 and all(a[0] in [201,200,429] for a in answers))
+            rid=verify_saved(race,created[0]);check('same project exact one row',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==initial_count+1)
+            support('SyncAdmissionHttpFixture20261115.php','release-own-report',rid,race['project_id'])
+            check('parallel own window cleaned',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==initial_count)
+            waves.append({'locale':locale,'seconds':round(time.monotonic()-started,3),'two_project_statuses':[r[0] for r in replies],'same_project_statuses':[r[0] for r in answers]})
+            disk=shutil.disk_usage(ROOT)
+            if disk.free<max(1073741824,(disk.total+9)//10) or os.statvfs(ROOT).f_favail<2048:raise RuntimeError('PARALLEL_DISK_RESERVE')
+        max_active=max(s['registered_active'] for s in samples)
+        check('observed concurrent registered PHP requests',max_active>=2)
+        check('parallel bounded memory pids no OOM',all(s['memory_bytes']<=536870912 and s['pids']<=64 and 'oom_kill 0' in s['events'] for s in samples))
+        check('parallel healthy afterward','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+        check('parallel all watchdog controls released',run(['exec',name,'php','-r','echo count(glob("/run/aivisiory-http-deadlines/request-*.json"));'])=='0')
+        parallel_fresh_result={'waves':waves,'unique_new_reports':len(all_ids),'max_registered_active':max_active,'samples':samples,'scope':'Three bounded two-project fresh maximum waves and same-project same-key races,EN/RU/UA;not sustained concurrency/hostfaults/SLA;own fixtures released perwave'}
     if os.getenv('AIVISIORY_WEB_FRESH_MAX_ENDURANCE')=='YES':
         if max_content_result is None:raise RuntimeError('FRESH_MAX_REQUIRES_MAXIMUM')
         check('fresh maximum actual watchdog policy30s',run(['exec',name,'php','-r','echo getenv("AIVISIORY_HTTP_DEADLINE_ENABLED").":".getenv("AIVISIORY_HTTP_DEADLINE_SECONDS");'])=='YES:30')
@@ -696,7 +756,7 @@ finally:
         try:run(['rm','-f',proxy_name]);checks.append({'name':'own temporary MySQL ack proxy removed','pass':True})
         except Exception:errors.append('OWN_PROXY_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'fresh_maximum_endurance':fresh_result,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'browser_pending_profile':browser_pending_result,'health_session_profile':health_session_result,'wall_deadline_profile':wall_deadline_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache sequential fresh maximum computation endurance;not production SLA or full service acceptance' if fresh_result is not None else 'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_fresh_maximum':parallel_fresh_result,'fresh_maximum_endurance':fresh_result,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'browser_pending_profile':browser_pending_result,'health_session_profile':health_session_result,'wall_deadline_profile':wall_deadline_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded parallel fresh maximum waves;not sustained concurrency or production SLA' if parallel_fresh_result is not None else 'Own isolated Apache sequential fresh maximum computation endurance;not production SLA or full service acceptance' if fresh_result is not None else 'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

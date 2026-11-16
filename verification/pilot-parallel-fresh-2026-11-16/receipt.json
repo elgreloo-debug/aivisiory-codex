@@ -1,0 +1,41 @@
+{
+  "status": "PASS_BOUNDED_PARALLEL_AND_PROCESS_LOSS",
+  "next_ten": "5/10",
+  "completed_this_run": 2,
+  "checks": {
+    "parallel_fresh_apache": 106,
+    "own_durable_worker_loss": 16,
+    "AST_links_scoped_secrets": "PASS"
+  },
+  "scope": "Three bounded two-project maximum fresh waves and same-key races;own PHPchild durable job loss inside existing container",
+  "initial_failure": "429harness omitted existing localized message;fixed expectation and retained failed proof",
+  "limits": [
+    "Not sustained concurrent throughput/SLA",
+    "Not container/host/OOM/provider-failure acceptance",
+    "No browser reload persistence implemented"
+  ],
+  "runtime_product_changed": false,
+  "provider_calls": 0,
+  "real_funds": false,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "release": "NO_GO",
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "d59ca43ff777bbc944cb49be4b3d185c9610b12b73dcf4ea1fa9950ec4ec131d",
+    "config/local_next_ten_tasks_20261116.json": "9fd3533dfb31df34f831371eb25ae551cd00435eaaf3fd60493c7fa86d673727",
+    "docs/CODEX_PROGRESS.md": "ea112a9bee3d0bd8cdcdd762ebd238405b9bc67e7767e6af9678abe910b68f16",
+    "docs/PARALLEL_FRESH_WORKER_LOSS_20261116_RU.md": "ad2912f3119fcae96652c8aad7b76cae9b70e24d497cc872f9c186732e4ffb46",
+    "src/Finance/ConfirmedJobReservation.php": "aee68e96c6ef83e7036019e215cf8cb4cc6de8582fb519bdc7552c729893b798",
+    "src/Finance/OfflineJobRecovery.php": "ef69f8763407015b52981a35f51cb34e654ffcb2882c61411dd97c07df4a2cfd",
+    "src/Finance/OfflineJobStart.php": "dd743b93b064f594892b99d8715893ba9ad562a49e3e3b0b9f2fd77108f0f65f",
+    "src/LocalAnalysis/SynchronousAnalysisGate.php": "aacdd3b1ce9a1b765045b7dcb69100411318c8a0b4d0fe55f0195b659657f889",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "tests/integration/own_worker_loss_20261116.php": "1d75ab2dc26a6fde97464497ed79ae2f30d038eb3175beb93b7102381192fb10",
+    "tests/support/SyncAdmissionHttpFixture20261115.php": "dacf5fdebe00fb2b1a2ed5ad4158c14fe747705b1f7ddee87e57f71489e98da2",
+    "tests/web_container_budget_smoke_20261116.py": "5c5593730916e9a25823f35a7a114e0e113bcf81ae3f58966b87bf774453f6f4",
+    "verification/pilot-parallel-fresh-2026-11-16/apache-r2/apache.json": "ccbee04baeb1a1806641f9878d1461ee33adb4b50cac29008db044f2af40b4d3",
+    "verification/pilot-parallel-fresh-2026-11-16/apache/apache.json": "13af82c76cf6512f28200f1505916806264cb3d135602e57d504dda9e23f9c71",
+    "verification/pilot-parallel-fresh-2026-11-16/final-health.json": "9197966639dbaba86ddaaabfe32127c4360db50acf11cdd6285c4ca5abe8527d",
+    "verification/pilot-parallel-fresh-2026-11-16/worker-loss.json": "edba79e164639e4a3c832f63eef1a01ea357f28b6564edfef634e31b8b6d5b1a"
+  }
+}

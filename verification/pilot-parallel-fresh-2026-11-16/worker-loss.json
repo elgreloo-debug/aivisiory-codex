@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checks": 16,
+  "scope": "Own durable local job/PHP child killed inside existing scheduler;not container/host/OOM or external provider execution",
+  "verified": [
+    "Exact proc_open child identity and SIGKILL stop",
+    "Own wallet transaction rollback and NOWAIT row lock released",
+    "Durable RUNNING remains for MANUAL_REVIEW",
+    "No CHARGE and no automatic execution retry",
+    "Explicit terminal action only after confirmed stop",
+    "Reserve restored,one RELEASE,repeated reconcile ALREADY_RELEASED",
+    "New explicit request gives distinct job and does not reset interrupted job"
+  ],
+  "real_provider_calls": 0,
+  "real_funds": false,
+  "own_fixtures_cleaned_in_finally": true
+}

@@ -8,7 +8,8 @@ if($action==='held'){$schema=$db->query('SELECT DATABASE()')->fetchColumn();$nam
 if($action==='count'){$q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');$q->execute([$s['tenant']]);echo json_encode(['reports'=>(int)$q->fetchColumn()]);exit;}
 if($action==='release-own-report'){
  $id=filter_var($argv[2]??'',FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id===false)throw new RuntimeException('FIXTURE_REPORT_ID');
- $q=$db->prepare('DELETE FROM service_runs WHERE id=? AND tenant_id=? AND project_id=? AND user_id=?');$q->execute([$id,$s['tenant'],$project,$s['user']]);if($q->rowCount()!==1)throw new RuntimeException('FIXTURE_REPORT_NOT_OWNED');echo '{"released":true}';exit;
+ $target=isset($argv[3])?filter_var($argv[3],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]):$project;if(!in_array($target,$s['projects'],true))throw new RuntimeException('FIXTURE_PROJECT_NOT_OWNED');
+ $q=$db->prepare('DELETE FROM service_runs WHERE id=? AND tenant_id=? AND project_id=? AND user_id=?');$q->execute([$id,$s['tenant'],$target,$s['user']]);if($q->rowCount()!==1)throw new RuntimeException('FIXTURE_REPORT_NOT_OWNED');echo '{"released":true}';exit;
 }
 if($action==='urls'){$ids=[];for($i=0;$i<2;$i++){$url='https://large.example/sync-'.$i;$db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$s['tenant'],$project,$url,hash('sha256',$url,true)]);$ids[]=(int)$db->lastInsertId();}echo json_encode(['url_ids'=>$ids]);exit;}
 if(in_array($action,['worker-hold','worker-stop'],true)){
