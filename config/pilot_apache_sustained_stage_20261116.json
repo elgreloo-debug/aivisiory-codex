@@ -1,0 +1,22 @@
+{
+  "version": "pilot-apache-saved-sustained-20261116-v1",
+  "completed": 3,
+  "total": 3,
+  "tasks": [
+    {
+      "id": "rate_limited_maximum_saved_response_integrity",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "300s_four_clients_replay_contention_and_report_count",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "cgroup_health_and_own_cleanup",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "production_enabled": false,
+  "applied_to_existing_containers": false,
+  "evidence": "verification/pilot-apache-sustained-2026-11-16/receipt.json"
+}

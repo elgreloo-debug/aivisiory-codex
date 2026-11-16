@@ -1,6 +1,6 @@
 """Own temporary Apache, existing image/internal DB, source read-only, no ports/provider calls."""
 from pathlib import Path
-import concurrent.futures,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,urllib.parse,threading,socket,http.client,http.cookiejar
+import concurrent.futures,hashlib,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,urllib.parse,threading,socket,http.client,http.cookiejar
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from proof_output_guard import output_directory
 OUT=output_directory(ROOT,os.getenv('AIVISIORY_WEB_SMOKE_OUT','verification/web-budget-policy-2026-11-16/apache'))
@@ -8,7 +8,7 @@ if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
 HEALTH='php scripts/web_ready.php'
 LEGACY_HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
-created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None;max_content_result=None
+created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None;max_content_result=None;db_read_timeout_result=None
 
 def run(args,timeout=30):
     r=subprocess.run(D+args,capture_output=True,text=True,timeout=timeout)
@@ -32,6 +32,7 @@ class Config(html.parser.HTMLParser):
         if self.inside:self.value+=text
 
 try:
+    if os.getenv('AIVISIORY_WEB_MAX_SUSTAINED')=='YES' and not (os.getenv('AIVISIORY_WEB_MAX_CONTENT')=='YES' and os.getenv('AIVISIORY_WEB_PARALLEL')=='YES'):raise RuntimeError('MAX_SUSTAINED_REQUIRES_MAX_CONTENT_AND_PARALLEL')
     if shutil.disk_usage(ROOT).free<128*1024*1024:raise RuntimeError('LOW_DISK')
     if (os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES' or os.getenv('AIVISIORY_WEB_TMPFS_FULL')=='YES' or os.getenv('AIVISIORY_WEB_STORAGE_LOW')=='YES'):
         available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
@@ -46,12 +47,14 @@ try:
     settings.update({'AIVISIORY_DB_USER':'aivisiory_test','AIVISIORY_DB_PASSWORD':me['MYSQL_PASSWORD'],'AIVISIORY_ENV':'test','AIVISIORY_PILOT_LIMITS':'YES','AIVISIORY_ENABLE_MOCK_WORKFLOW':'NO','AIVISIORY_GROQ_PRODUCTION_DISPATCH':'DISABLED','AIVISIORY_GROQ_CUSTOMER_BILLING':'DISABLED','AIVISIORY_GROQ_TEST_MODE':'NO'})
     redactions=[v for k,v in settings.items() if ('PASSWORD' in k or 'SECRET' in k) and len(v)>=4]
     if os.getenv('AIVISIORY_WEB_STORAGE_CONTROL')=='YES':settings['AIVISIORY_LARGE_DATASET_ENABLED']='YES'
+    if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES':settings['AIVISIORY_WEB_DB_READ_DRILL']='YES'
     fd,envpath=tempfile.mkstemp(prefix='aivisiory-web-budget-env-',dir='/tmp');os.fchmod(fd,0o600)
     with os.fdopen(fd,'w') as stream:
         for key,value in settings.items():
             if any(c in value for c in '\r\n\0'):raise RuntimeError('INVALID_ENV_VALUE')
             stream.write(key+'='+value+'\n')
-    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly','aivisiory-dev:php83','apache2-foreground']);created=True
+    probe_mount=['--mount','type=bind,src='+str(ROOT/'tests/fixtures/web_db_read_timeout_20261116.php')+',dst=/var/www/html/public/logout.php,readonly'] if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES' else []
+    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly',*probe_mount,'aivisiory-dev:php83','apache2-foreground']);created=True
     os.unlink(envpath);envpath=None;settings.clear();ae.clear();me.clear()
     run(['start',name]);info=json.loads(run(['inspect',name]))[0];host=info['HostConfig']
     check('memory and swap bounded512MiB',host['Memory']==host['MemorySwap']==536870912)
@@ -121,15 +124,19 @@ try:
         check('readiness after maximum report','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
     check('Apache config syntax','Syntax OK' in run(['exec',name,'sh','-c','apache2ctl -t 2>&1']))
     if os.getenv('AIVISIORY_WEB_PARALLEL')=='YES':
-        # Selected small saved-report read/replay profile, no new report or provider per cycle.
-        barrier=threading.Barrier(8);deadline=time.monotonic()+60;failures=[];samples=[]
+        # Reuse three maximum reports rather than grow DB/binlog per cycle.
+        sustained=os.getenv('AIVISIORY_WEB_MAX_SUSTAINED')=='YES';duration=300 if sustained else 60;clients=4 if sustained else 8;pause=1.0 if sustained else .2
+        expected_hash=hashlib.sha256(body).hexdigest() if sustained else None
+        barrier=threading.Barrier(clients);deadline=time.monotonic()+duration;failures=[];samples=[]
         def client():
             local=urllib.request.build_opener(urllib.request.ProxyHandler({}));counts={'read200':0,'replay200':0,'busy429':0};latencies=[];barrier.wait(timeout=10)
             while time.monotonic()<deadline:
                 started=time.monotonic()
                 with local.open(urllib.request.Request(base+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id']),headers=headers),timeout=10) as response:
                     if response.status!=200:raise RuntimeError('READ_FAILED')
-                    response.read();counts['read200']+=1
+                    raw=response.read()
+                    if expected_hash is not None and hashlib.sha256(raw).hexdigest()!=expected_hash:raise RuntimeError('MAXIMUM_REPORT_BYTES_CHANGED')
+                    counts['read200']+=1
                 req=urllib.request.Request(base+'/api/local-reports',data=json.dumps(payload).encode(),headers=dict(headers,**{'Content-Type':'application/json'}),method='POST')
                 try:
                     with local.open(req,timeout=10) as response:
@@ -140,14 +147,14 @@ try:
                     body=json.loads(error.read())
                     if error.code!=429 or body.get('error')!='SYNCHRONOUS_ANALYSIS_BUSY' or error.headers.get('Retry-After')!='1':raise RuntimeError('UNEXPECTED_BUSY_RESPONSE')
                     counts['busy429']+=1
-                latencies.append(time.monotonic()-started);time.sleep(.2)
+                latencies.append(time.monotonic()-started);time.sleep(pause)
             return counts,latencies
         def sample():
             raw=run(['exec',name,'php','-r','$p=[];foreach(glob("/proc/[0-9]*/comm") as $f)if(trim((string)@file_get_contents($f))==="apache2")$p[]=basename(dirname($f));echo json_encode(["apache_processes"=>count($p),"memory_bytes"=>(int)file_get_contents("/sys/fs/cgroup/memory.current"),"pids"=>(int)file_get_contents("/sys/fs/cgroup/pids.current"),"memory_events"=>file_get_contents("/sys/fs/cgroup/memory.events")]);'])
             return json.loads(raw)
         started=time.monotonic()
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            futures=[pool.submit(client) for _ in range(8)]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=clients) as pool:
+            futures=[pool.submit(client) for _ in range(clients)]
             while not all(f.done() for f in futures):
                 samples.append(sample());time.sleep(5)
             totals={'read200':0,'replay200':0,'busy429':0};latencies=[]
@@ -156,14 +163,14 @@ try:
                 for key,value in counts.items():totals[key]+=value
                 latencies.extend(times)
         elapsed=time.monotonic()-started
-        check('parallel profile lasts60s',elapsed>=60)
+        check('parallel profile meets selected duration',elapsed>=duration)
         check('parallel successful reads and replay',totals['read200']>0 and totals['replay200']>0)
         check('Apache prefork cap observed',all(1<=s['apache_processes']<=5 for s in samples))
         check('memory and pids remained bounded',all(s['memory_bytes']<=536870912 and s['pids']<=64 for s in samples))
         check('no cgroup OOM kill',all('oom_kill 0' in s['memory_events'] for s in samples))
-        check('one saved report after load',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==1)
+        check('saved report count unchanged by read replay load',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==(3 if max_content_result is not None else 1))
         check('health after parallel load','WEB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
-        times=sorted(latencies);load_result={'seconds':round(elapsed,3),'clients':8,'totals':totals,'cycles':len(times),'pair_p95_seconds':round(times[max(0,int(len(times)*.95)-1)],3),'pair_max_seconds':round(max(times),3),'samples':samples,'scope':'Small saved report reads/idempotent replay on one synthetic project;not fresh/max-report computation or production SLA'}
+        times=sorted(latencies);load_result={'seconds':round(elapsed,3),'clients':clients,'requested_seconds':duration,'totals':totals,'cycles':len(times),'pair_p95_seconds':round(times[max(0,int(len(times)*.95)-1)],3),'pair_max_seconds':round(max(times),3),'samples':samples,'maximum_response_sha256':expected_hash,'scope':'Maximum saved report exact-byte reads/idempotent replay on one synthetic project;no fresh computation per cycle or production SLA' if sustained else 'Small saved report reads/idempotent replay on one synthetic project;not fresh/max-report computation or production SLA'}
     if os.getenv('AIVISIORY_WEB_SATURATION')=='YES':
         sockets=[];observed=[];began=time.monotonic()
         try:
@@ -427,6 +434,18 @@ try:
             check(mode+' session readiness recovers','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
             low_storage_result['profiles'].append(profile)
 
+    if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES':
+        endpoint=base+'/logout'
+        with opener.open(endpoint,timeout=5) as response:
+            answer=json.loads(response.read());check('actual Apache read timeout10',answer=={'state':'READY','read_timeout':10})
+        began=time.monotonic()
+        try:opener.open(endpoint+'?mode=stall',timeout=16);raise AssertionError('DB_READ_NOT_BOUNDED')
+        except urllib.error.HTTPError as response:
+            answer=json.loads(response.read());elapsed=time.monotonic()-began
+            check('read-only stalled SQL response bounded with sanitized503',response.code==503 and answer['state']=='DB_READ_UNAVAILABLE' and answer['read_timeout']==10 and 8<=elapsed<=13)
+        with opener.open(endpoint,timeout=5) as response:check('fresh connection recovers after read timeout',response.status==200 and json.loads(response.read())['state']=='READY')
+        db_read_timeout_result={'mode':'readonly SELECT SLEEP14,no writes or COMMIT','seconds':round(elapsed,3),'response':answer,'scope':'MySQL response inactivity limit in own Apache,not absolute HTTP deadline or COMMIT uncertainty'}
+        check('health after DB read timeout','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
     check('container survived real requests',json.loads(run(['inspect',name]))[0]['State']['Running'])
     completed=True
 finally:
@@ -440,7 +459,7 @@ finally:
         try:run(['rm','-f',name]);checks.append({'name':'own temporary Apache removed','pass':True})
         except Exception:errors.append('OWN_CONTAINER_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

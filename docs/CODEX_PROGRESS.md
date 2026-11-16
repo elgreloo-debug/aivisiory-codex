@@ -34,33 +34,25 @@ Offline parent/child PDO handshake/grace иCLIChildConnectionGuard сохран�
 
 Кандидат4workers,recycle100,header10–20/body20–60s;неCPUdeadline.60.826s/8clients/1519cycles,18expected429;одинreport,OOM0. Отдельно4worker+parent/header408≈10s,stalled8kbody/reqtimeout≈20s. Первые100k probes превышалиlogin16KiB,fixture исправлена. [Receipt](../verification/apache-parallel-2026-11-16/receipt.json). Безdeploy;maxreport/steady-progress60s/disk/CPUdeadline остаются.
 
-## HTTP framing — завершённый локальный этап
+## HTTP framing, tmpfs и session readiness — предыдущие этапы
 
-Runtime endpoints не менялись:incomplete length/EOF/chunk/JSON→422 доsave/job/finance;completechunk201,length/whitespace replay200. Completequote409 безprices,wallet/ledger0.20+29+29 HTTPchecks,owncleanup/healthPASS. [Contract](HTTP_FRAMING_RU.md),[receipt](../verification/http-framing-2026-11-16/receipt.json). Не всяHTTP/финансоваяприёмка.
-
-## Web temporary storage — предыдущий локальный этап
-
-4/4:кандидат/tmp128MiB/16384inode/noexec вcgroup512MiB;ownquota+cleanup,report/replay проверены. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/web-tmpfs-2026-11-16/receipt.json). Проверка после освобождения места не доказывала readiness при полном/tmp;дефект закрыт ниже. Безrollout.
-
-## Web session readiness — предыдущий локальный этап
-
-4/4:устранён false-positiveDB+HTTP200 при несохраняющейся сессии. CLI DB+дваsame-cookieGET,base/overlay однакоманда.26Apache/34policy PASS;fixturemonotonicdeadline заменилunsupportedSTDIOtimeout. [Контракт](WEB_SESSION_READINESS_RU.md),[receipt](../verification/web-session-readiness-2026-11-16/receipt.json). Безrollout;новыйstorage preflight ниже расширяетready.
-
-## Ранний web storage signal — предыдущий локальный этап
-
-4/4:read-only/tmp bytes+inode,LOW<8MiB/10% или<64inode/5%,UNKNOWN failclosed. Fixedstat/no shell,1sbounded. CLIJSON+web_ready preflight;30Apache/39unitPASS. [Receipt](../verification/web-storage-signal-2026-11-16/receipt.json). Неcleanup/deploy/alertdelivery;UIlogin добавленниже.
+Incomplete length/EOF/chunk/JSON→422 доsave/job/finance,validchunk/replayPASS:[framing](../verification/http-framing-2026-11-16/receipt.json). Candidate/tmp128MiB/16384inode/noexecвcgroup512MiB,ownquota/cleanup/reportreplay:[tmpfs](../verification/web-tmpfs-2026-11-16/receipt.json). DB+HTTP200false-positiveприlostsession закрытsame-cookieCSRFhealth:[session](../verification/web-session-readiness-2026-11-16/receipt.json). Раннийread-onlyLOWbytes<8MiB/10%илиinode<64/5%,UNKNOWNfailclosed,CLIJSON+health:[signal](../verification/web-storage-signal-2026-11-16/receipt.json). Неallroutes/rollout/atomicwrite;guardsдобавленыниже.
 
 ## Предыдущие storage write guards
 
 Pilot/login иобщиеaccountforms LOW/UNKNOWN→503 доsession,безформ/newcookie/tokenreflection;POSTanalysis/rawbatch+large защищеныаналогично. Normalizedcreate/append/finish ужеRAW_SOURCE_REQUIRED. [Login](../verification/login-storage-refusal-2026-11-16/receipt.json),[API](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json),[account](../verification/account-storage-refusal-2026-11-16/receipt.json). Неallroutes/atomicreserve;defaultflags off.
 
-## Import recovery при LOW — завершено в текущем запуске
+## Import recovery и короткий maximum Apache — предыдущие этапы
 
-4/4,+4:76Apachechecks приLOWbytes/inodes:status1row,wrong-project404,cancel/replay,eraseconfirmation/erase/404 иrecovery. СобственныеB/Dfixtures/test-onlylargeflag иcleanup;продуктовыйкоднеизменён. [Receipt](../verification/import-storage-recovery-2026-11-16/receipt.json). Неzero-inode/MySQLdiskfull/большойDELETE/legalholdacceptance.
+LOWstatus/cancel/replay/confirmed erase/ACL:4/4,76checks,[receipt](../verification/import-storage-recovery-2026-11-16/receipt.json). Maximum365points/URL2048B/358signals,save/read/replayEN/RU/UA:3/3,35checks,peak≈56MiB,[receipt](../verification/pilot-apache-maximum-2026-11-16/receipt.json). Scope bounded;неfresh-endurance/zero-inode/MySQLdiskfull.
 
-## Максимальный пилот через Apache — текущая точка
+## Maximum saved read/replay300s — завершено сейчас
 
-3/3,+3:365days/URL2048bytes,независимоеintegeroracle358,полныеchecks/recommendations/context/first-lastsignal,save/read/replay EN/RU/UA наApache512MiB/CPU1/pids64.35checksPASS;memory.peak58753024B(≈56MiB),OOM0;ответы4.38–4.76MB. ENtimingread+replay,другиесsave;неlatencybenchmark. [Receipt](../verification/pilot-apache-maximum-2026-11-16/receipt.json),[матрица](FIRST_PILOT_ACCEPTANCE_RU.md). Обновлёнустаревшийnext_local_task планаv7. Syntax/AST/465source,DB/operations/queue/owncleanupPASS;PDF/миллионныйimport/fullregressionнеповторялись. Далеедлительный/параллельныйmaxreport,HTTPdeadline/DB-loss,sessionretention/alerts/runtime иручная/полнаясверкапилота. Production/API/billing/pilotgloballyoff;0/35,0/349,NO_GO.
+3/3,+3:304.298s/4clients,1081exactSHAreads,1035replay,46expected429,3reportsunchanged;42assertions/health/cleanupPASS. 60samplesбезOOM;maxsampledcurrent64786432B,независимыйduring-runpeak78966784B(нефинальный/RSS). ДлительнаячастьUA/uk,EN/RU/UAwarmup;неfreshcomputations/SLA. [Receipt](../verification/pilot-apache-sustained-2026-11-16/receipt.json). TestedApacheconf до10sSQLreadlimit;новыйcandidateпринятотдельнониже.
+
+## Apache MySQL read inactivity — текущая точка
+
+3/3,+3:CLIdefault86400/connecttimeout2 незащищаютqueryread. КандидатApache/php_moduleadminreadtimeout10;CLI/workerнеизменны. OwnreadonlySLEEP14→sanitized503за10.009s,новыйconnection/healthвосстановлены;healthymaximumEN/RU/UA/replayPASS.39Apache/35policychecks,syntax/AST/465source/DB/operations/queue/cleanupPASS. InitialmissingtargetsetupFAIL сохранён;test-onlymount перенесённаexistinglogout.php,рабочийфайлнеизменён. [Контракт](APACHE_DB_READ_TIMEOUT_RU.md),[receipt](../verification/apache-db-read-timeout-2026-11-16/receipt.json). Нетrollout. НеabsoluteHTTPdeadline,streamingprogress/CPU/network/COMMIT-acklossguard;изменяющиетранзакциинеretry. Планv8:следомэтиguards,ограниченныйfreshmaxendurance/manualpilot. Defaultproduction/API/billing/pilotoff,0/35,0/349,NO_GO.
 
 ## Следующий шаг и блокеры
 

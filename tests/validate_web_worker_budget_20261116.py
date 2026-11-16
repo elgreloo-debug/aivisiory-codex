@@ -34,8 +34,8 @@ def validate(c):
     if e['AIVISIORY_DB_USER']!='aivisiory_test' or e['AIVISIORY_DISPOSABLE_DB']!='NO' or e['AIV_TEST_ALLOW_DESTRUCTIVE']!='NO':raise ValueError('WORKER_PRIVILEGES')
 
 def validate_apache(text):
-    if text.count('<IfModule mpm_prefork_module>')!=1 or text.count('<IfModule reqtimeout_module>')!=1:raise ValueError('APACHE_MODULE_SCOPE')
-    expected={'LogLevel':'warn reqtimeout:info','StartServers':'2','MinSpareServers':'1','MaxSpareServers':'2','ServerLimit':'4','MaxRequestWorkers':'4','MaxConnectionsPerChild':'100','KeepAlive':'On','MaxKeepAliveRequests':'50','KeepAliveTimeout':'2','RequestReadTimeout':'header=10-20,MinRate=500 body=20-60,MinRate=500'}
+    if text.count('<IfModule mpm_prefork_module>')!=1 or text.count('<IfModule reqtimeout_module>')!=1 or text.count('<IfModule php_module>')!=1:raise ValueError('APACHE_MODULE_SCOPE')
+    expected={'php_admin_value':'mysqlnd.net_read_timeout 10','LogLevel':'warn reqtimeout:info','StartServers':'2','MinSpareServers':'1','MaxSpareServers':'2','ServerLimit':'4','MaxRequestWorkers':'4','MaxConnectionsPerChild':'100','KeepAlive':'On','MaxKeepAliveRequests':'50','KeepAliveTimeout':'2','RequestReadTimeout':'header=10-20,MinRate=500 body=20-60,MinRate=500'}
     for key,value in expected.items():
         found=re.findall(r'^\s*'+key+r'\s+([^\n]+)$',text,re.M)
         if found!=[value]:raise ValueError('APACHE_POLICY')
@@ -79,7 +79,7 @@ def main():
     except ValueError:checks+=1
     else:raise AssertionError('HTTP200_WITHOUT_SESSION_READINESS_ACCEPTED')
     apache=(ROOT/'infra/apache-pilot-budget.conf').read_text();validate_apache(apache);checks+=1
-    for key,bad in [('MaxRequestWorkers 4','MaxRequestWorkers 150'),('ServerLimit 4','ServerLimit 256'),('KeepAliveTimeout 2','KeepAliveTimeout 300'),('body=20-60,MinRate=500','body=20,MinRate=500')]:
+    for key,bad in [('MaxRequestWorkers 4','MaxRequestWorkers 150'),('ServerLimit 4','ServerLimit 256'),('KeepAliveTimeout 2','KeepAliveTimeout 300'),('body=20-60,MinRate=500','body=20,MinRate=500'),('mysqlnd.net_read_timeout 10','mysqlnd.net_read_timeout 86400')]:
         try:validate_apache(apache.replace(key,bad))
         except ValueError:checks+=1
         else:raise AssertionError('UNSAFE_APACHE_POLICY_ACCEPTED')

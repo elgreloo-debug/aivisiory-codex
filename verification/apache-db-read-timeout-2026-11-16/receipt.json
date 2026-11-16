@@ -1,0 +1,94 @@
+{
+  "status": "PASS_BOUNDED_APACHE_MYSQL_READ_INACTIVITY",
+  "base_commit": "14974925fd1537717af6f51715657408ad8e16a1",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "newly_completed": 3
+  },
+  "verification": {
+    "apache_checks": 39,
+    "policy_checks": 35,
+    "db_read_timeout": {
+      "mode": "readonly SELECT SLEEP14,no writes or COMMIT",
+      "seconds": 10.009,
+      "response": {
+        "state": "DB_READ_UNAVAILABLE",
+        "seconds": 10.007,
+        "read_timeout": 10
+      },
+      "scope": "MySQL response inactivity limit in own Apache,not absolute HTTP deadline or COMMIT uncertainty"
+    },
+    "healthy_maximum_profile": {
+      "input_url_bytes": 2048,
+      "input_points": 365,
+      "scope": "365 points/2048byteURL via real Apache512MiB;three locales,no PDF or sustained load",
+      "profiles": [
+        {
+          "locale": "en",
+          "response_bytes": 4376310,
+          "measured_phase": "read_replay",
+          "seconds_measured_phase": 0.141,
+          "alerts": 358
+        },
+        {
+          "locale": "ru",
+          "response_bytes": 4758907,
+          "measured_phase": "save_read_replay",
+          "seconds_measured_phase": 0.383,
+          "alerts": 358
+        },
+        {
+          "locale": "ua",
+          "response_bytes": 4748152,
+          "measured_phase": "save_read_replay",
+          "seconds_measured_phase": 0.368,
+          "alerts": 358
+        }
+      ],
+      "cgroup": {
+        "memory_peak_bytes": 59514880,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    },
+    "guards": "guards.json",
+    "links_and_scoped_secret_check": "PASS"
+  },
+  "known_setup_failure": "First own container could not start with absent readonly child mount target;cleanup succeeded. Changed test-only mount onto existing logout.php;host application file unchanged. Initial failure proof retained.",
+  "scope": "Apache/php_module mysqlnd response inactivity10s,readonly SLEEP14->503 around10s,fresh connection recovery;CLI86400 unchanged. Not absolute HTTP deadline,network blackhole,COMMIT uncertainty or automatic write retry.",
+  "safety": {
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "existing_containers_restarted": false,
+    "own_cleanup_errors": [],
+    "production_enabled": false,
+    "applied_to_existing_containers": false
+  },
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/apache_db_read_timeout_stage_20261116.json": "8be9ace758395c3fafb38eed6cfbb488d9cda20da73ebfa3d3f892061e33849c",
+    "config/first_pilot_scope_20261115.json": "cb5afd89e5d76ab680e3a8a3bbc9cbbd4985bc5a3624371d61ab5186e995520b",
+    "config/pilot_apache_sustained_stage_20261116.json": "6b95d0d229f4fe3b1dd10583346f6a624816f0596980e81281bb43fb35e70e85",
+    "docs/APACHE_DB_READ_TIMEOUT_RU.md": "323c5e8bcecd3a139c31acb8116297259e2801c5d9dd9e4f0af3d13f63a4d3da",
+    "docs/CODEX_PROGRESS.md": "710251ac7be08a1f3775dc235f150a12ee576e1eea3ed263466c0944f42e9292",
+    "docs/CURRENT_STATUS_RU.md": "75dd5b9d1273506b4893622fcae03839a8d87768310260c22325d75ffdac06a8",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "56c97f8a2f6784ee77cbc7791fb796ef30e3e45172b4d1cc882e55d3a5aef1a3",
+    "infra/apache-pilot-budget.conf": "fc40306391d0caa3213cb6e85299fcf27365f1918e73a4bbabde1f7eb46ddfdb",
+    "tests/fixtures/web_db_read_timeout_20261116.php": "ac9dc694f005e0cc7fb8dcee79a921119137af490dfb8fce29a2bf2f0145b21b",
+    "tests/validate_web_worker_budget_20261116.py": "ccb34ea300a4e3a7d115280ab9ca99eeec405c8c42575ab5bfa003ac4733d3b1",
+    "tests/web_container_budget_smoke_20261116.py": "7049a62d278c3614f19e4e0a61a8bd7b35a11b566fdc73727fffbe15a3100f1a",
+    "verification/apache-db-read-timeout-2026-11-16/guards.json": "0578c06056037baa515bfdc7f8614797d4a91e74f795e7d6d38844cb2cbcd5d3",
+    "verification/apache-db-read-timeout-2026-11-16/http-r2/apache.json": "e32fb103b831c6e91e174f3061102d068f1c6dff8d482a323da7606310b92d60",
+    "verification/apache-db-read-timeout-2026-11-16/http/apache.json": "c42f3b01d1f2538f7ae7f02f1b483636dd25757b7651537dbeaad40850237c18",
+    "verification/apache-db-read-timeout-2026-11-16/policy/policy.json": "e0666da5848b166ac95d8dd59ee268e5eda47bd02f6743d604f6cb32b4b8ad15",
+    "verification/pilot-apache-sustained-2026-11-16/during-run-late.json": "d51f3023411a60eebcfafec65be2b74a8f7ac00a94bd406dab2773af0eb77249",
+    "verification/pilot-apache-sustained-2026-11-16/during-run.json": "f5366a6eed36853e09b378ad4b70c1576d240b947352b27cb7b6e2097558855e",
+    "verification/pilot-apache-sustained-2026-11-16/http/apache.json": "a75022e240e09e3064c75f72fcc6547b1624b1b3df2303a563c2e9ed884dbb61",
+    "verification/pilot-apache-sustained-2026-11-16/plan.json": "6bbad1aa01338a760945097c4945656236a8d4a8937846bc56de80c415354e9a",
+    "verification/pilot-apache-sustained-2026-11-16/tested-apache-pilot-budget.conf": "f1c1ed445199447d9592edb4e70ac9e094670ff531f90919a641d0029738fd43"
+  }
+}
