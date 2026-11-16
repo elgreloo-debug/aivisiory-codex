@@ -1,6 +1,6 @@
 """Own temporary Apache, existing image/internal DB, source read-only, no ports/provider calls."""
 from pathlib import Path
-import concurrent.futures,hashlib,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,urllib.parse,threading,socket,http.client,http.cookiejar
+import concurrent.futures,re,hashlib,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,urllib.parse,threading,socket,http.client,http.cookiejar
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from proof_output_guard import output_directory
 OUT=output_directory(ROOT,os.getenv('AIVISIORY_WEB_SMOKE_OUT','verification/web-budget-policy-2026-11-16/apache'))
@@ -8,6 +8,8 @@ if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
 HEALTH='php scripts/web_ready.php'
 LEGACY_HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
+precommit=os.getenv('AIVISIORY_WEB_PRECOMMIT_DISCONNECT')=='YES'
+proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None
 created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None;max_content_result=None;db_read_timeout_result=None
 
 def run(args,timeout=30):
@@ -48,6 +50,16 @@ try:
     redactions=[v for k,v in settings.items() if ('PASSWORD' in k or 'SECRET' in k) and len(v)>=4]
     if os.getenv('AIVISIORY_WEB_STORAGE_CONTROL')=='YES':settings['AIVISIORY_LARGE_DATASET_ENABLED']='YES'
     if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES':settings['AIVISIORY_WEB_DB_READ_DRILL']='YES'
+    if os.getenv('AIVISIORY_WEB_COMMIT_ACK_LOSS')=='YES' or precommit:
+        match=re.search(r'(?:^|;)host=([^;]+)',settings['AIVISIORY_DSN'][6:])
+        if not match:raise RuntimeError('OWN_PROXY_UPSTREAM_REQUIRED')
+        run(['create','--name',proxy_name,'--network',network,'--memory=64m','--memory-swap=64m','--user',str(os.getuid())+':'+str(os.getgid()),'--cpus=.25','--pids-limit=32','--read-only','--cap-drop=ALL','--security-opt=no-new-privileges:true','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=1','--env','AIVISIORY_COMMIT_ACK_DRILL=YES','--env','UPSTREAM_HOST='+match.group(1),'--env','TARGET_REQUEST_KEY='+commit_drop_key,'--env','OWN_PROXY_FAULT_MODE='+('disconnect_before_commit' if precommit else 'commit_ack_loss'),'--mount','type=bind,src='+str(ROOT/'tests/fixtures/mysql_commit_ack_proxy_20261116.py')+',dst=/tmp/own_commit_ack_proxy.py,readonly','aivisiory-dev:php83','python3','-B','/tmp/own_commit_ack_proxy.py']);proxy_created=True
+        run(['start',proxy_name])
+        for attempt in range(30):
+            if 'OWN_PROXY_READY' in run(['logs',proxy_name]):break
+            time.sleep(.1)
+        else:raise RuntimeError('OWN_PROXY_NOT_READY')
+        settings['AIVISIORY_DSN']=re.sub(r'host=[^;]+','host='+proxy_name,settings['AIVISIORY_DSN'],count=1)
     fd,envpath=tempfile.mkstemp(prefix='aivisiory-web-budget-env-',dir='/tmp');os.fchmod(fd,0o600)
     with os.fdopen(fd,'w') as stream:
         for key,value in settings.items():
@@ -104,6 +116,27 @@ try:
     code,saved=post();check('real Apache analysis saves',code==201 and saved['replayed'] is False and saved['charged_cents']==0)
     code,replayed=post();check('same request replays without charge',code==200 and replayed['replayed'] and replayed['report_id']==saved['report_id'])
     with opener.open(urllib.request.Request(base+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id']),headers=headers),timeout=10) as response:check('saved report reads200',response.status==200)
+    if os.getenv('AIVISIORY_WEB_COMMIT_ACK_LOSS')=='YES' or precommit:
+        old_id=saved['report_id'];count_before=support('SyncAdmissionHttpFixture20261115.php','count')['reports'];payload['request_key']=commit_drop_key
+        began=time.monotonic()
+        try:post();raise AssertionError('COMMIT_ACK_WAS_NOT_LOST')
+        except urllib.error.HTTPError as response:
+            answer=json.loads(response.read());elapsed=time.monotonic()-began
+            check('own transaction fault returns sanitized503',response.code==503 and answer=={'error':'SERVICE_UNAVAILABLE'} and (elapsed<5 if precommit else 8<=elapsed<=13))
+        count_after=support('SyncAdmissionHttpFixture20261115.php','count')['reports'];check('server report count matches precommit or lost-ack fault',count_after==(count_before if precommit else count_before+1))
+        events=[json.loads(line) for line in run(['logs',proxy_name]).splitlines()]
+        check('only one own fault event',sum(e.get('event')==('OWN_DISCONNECT_BEFORE_COMMIT' if precommit else 'COMMIT_OK_ACK_DROPPED') for e in events)==1)
+        code,saved=post();check('explicit same-key retry reconciles transaction outcome',code==(201 if precommit else 200) and saved['replayed'] is (not precommit) and saved['report_id']!=old_id and saved['charged_cents']==0)
+        check('retry does not duplicate report',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==count_before+1)
+        original=payload['data']['history'][1]['value'];payload['data']['history'][1]['value']=original-1
+        try:post();raise AssertionError('CHANGED_RETRY_NOT_REJECTED')
+        except urllib.error.HTTPError as response:
+            answer=json.loads(response.read());check('changed body with committed key remains conflict',response.code==409 and answer.get('error')=='IDEMPOTENCY_CONFLICT')
+        payload['data']['history'][1]['value']=original
+        check('conflicting retry does not duplicate report',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==count_before+1)
+        with opener.open(urllib.request.Request(base+'/api/local-reports?'+urllib.parse.urlencode({'project_id':project,'report_kind':'service','report_id':saved['report_id']}),headers=headers),timeout=5) as response:check('reconciled report readable',response.status==200)
+        check('readiness after lost acknowledgment','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+        commit_ack_result={'seconds_to_failure':round(elapsed,3),'reports_before':count_before,'reports_after_failed_http':count_after,'after_retry':count_before+1,'fault_mode':'disconnect_before_commit' if precommit else 'commit_ack_loss','drop_events':events,'scope':'Own MySQL disconnect before COMMIT or lost committed OK after own key,HTTP503 then explicit same-key retry;no customer charges or providers,not all transaction types'}
     if os.getenv('AIVISIORY_WEB_MAX_CONTENT')=='YES':
         expected=sum(a['value']>0 and b['value']*5<=a['value']*4 for a,b in zip(history,history[1:]));check('independent integer oracle358',expected==358)
         max_content_result={'input_url_bytes':len(payload['data']['content_context']['page_url'].encode()),'input_points':len(history),'scope':'365 points/2048byteURL via real Apache512MiB;three locales,no PDF or sustained load','profiles':[]}
@@ -458,8 +491,11 @@ finally:
     if created:
         try:run(['rm','-f',name]);checks.append({'name':'own temporary Apache removed','pass':True})
         except Exception:errors.append('OWN_CONTAINER_CLEANUP_FAILED')
+    if proxy_created:
+        try:run(['rm','-f',proxy_name]);checks.append({'name':'own temporary MySQL ack proxy removed','pass':True})
+        except Exception:errors.append('OWN_PROXY_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

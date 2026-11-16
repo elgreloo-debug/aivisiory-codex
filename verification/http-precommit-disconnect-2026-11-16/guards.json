@@ -1,0 +1,35 @@
+{
+  "default_off": {
+    "exit": 77,
+    "no_diagnostics": true
+  },
+  "invalid_host": {
+    "exit": 2,
+    "no_diagnostics": true
+  },
+  "invalid_fault_mode": {
+    "exit": 2,
+    "no_diagnostics": true
+  },
+  "python_ast_files": 2,
+  "db": {
+    "exit": 0,
+    "stdout": "DB_READY"
+  },
+  "operations": {
+    "exit": 0,
+    "stdout": "OPERATIONS_READY"
+  },
+  "queue": {
+    "exit": 0,
+    "stdout": "{\"checked_at\":\"2026-11-16T07:20:53Z\",\"queue_counts\":[],\"groq_counts\":[],\"seo_counts\":[],\"seo_stale_running\":0,\"oldest_pending_seconds\":0,\"stale_running\":0,\"terminal_unreconciled\":0,\"review_required\":0,\"requires_attention\":false,\"policy\":\"Read-only; stale RUNNING needs worker\\/dependency investigation before any financial action\"}"
+  },
+  "own_proxy_and_apache_remaining": 0,
+  "source_permissions": {
+    "status": "PASS",
+    "checked_sources": 465,
+    "issues": [],
+    "mode_only": true,
+    "modifies_permissions": false
+  }
+}

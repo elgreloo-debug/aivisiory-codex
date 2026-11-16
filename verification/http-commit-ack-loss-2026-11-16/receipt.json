@@ -1,0 +1,71 @@
+{
+  "status": "PASS_BOUNDED_HTTP_TRANSACTION_FAULT",
+  "base_commit": "0a43c5936dc1e23392f0b0bb03c9769f6539ff68",
+  "stage": {
+    "completed": 3,
+    "total": 3,
+    "newly_completed": 3
+  },
+  "verification": {
+    "apache_checks": 28,
+    "transaction_fault_profile": {
+      "seconds_to_failure": 12.105,
+      "reports_before": 1,
+      "reports_after_failed_http": 2,
+      "after_retry": 2,
+      "drop_events": [
+        {
+          "event": "OWN_PROXY_READY"
+        },
+        {
+          "event": "COMMIT_OK_ACK_DROPPED",
+          "count": 1
+        }
+      ],
+      "scope": "Real own MySQL COMMIT OK dropped once after own key,HTTP503 then explicit same-key retry;no customer charges or provider calls,not all transaction types"
+    },
+    "guards": "verification/http-precommit-disconnect-2026-11-16/guards.json",
+    "executed_harness_hashes": "executed-source-hashes.json",
+    "scoped_secret_and_local_links": "PASS"
+  },
+  "scope": "Own small generic decline report via real local-reports HTTP/Store/MySQL;not P05 semantic acceptance or all transaction/provider/financial routes. Explicit same-key HTTP retry,no automatic write retry.",
+  "execution_note": "ACK test executed before addition of second opt-in precommit mode;actual executed source hashes preserved. ACK path not rerun unnecessarily.",
+  "safety": {
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "existing_containers_restarted": false,
+    "applied_to_existing_containers": false,
+    "own_cleanup_errors": [],
+    "production_enabled": false,
+    "pilot_globally_enabled": false,
+    "proxy_only_single_test_file_mounted": true
+  },
+  "known_setup_failure": "Initial ACK setup failed before Apache/fixtures:cap-drop root unable to read owner0700 tests directory. Isolated diagnosis confirmed. Fixed own UID and single-file mount;no project permission relaxation. Initial failure/cleanup proof retained.",
+  "remaining": [
+    "Absolute HTTP wall-clock/progressive DB reply",
+    "other SQL phases,nodecrash and write/payment routes",
+    "browser pending reconciliation and fresh maximum calculation endurance",
+    "manual/full pilot acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "a9af08a728a5c11671c0b9e3c141041b62fe2b0add00f16288b7ba30dfdf23ad",
+    "config/http_commit_ack_loss_stage_20261116.json": "47906171a1494e07b4925c964e1b61542d749a82f45076501fb7392726a8e506",
+    "config/http_precommit_disconnect_stage_20261116.json": "742f63bdf80ecab965727d13675ff9ff0c5a1a91087cd3a267cd8aef33980bcf",
+    "docs/CODEX_PROGRESS.md": "e51c3abc3bfac7a705101733e71a4246f17abbee88104ac5fde0bbd6721b7959",
+    "docs/CURRENT_STATUS_RU.md": "3c5e7db0773a228af8847253e5cb4942415ac1f310cddb1da0fcdbf880d02a06",
+    "docs/HTTP_TRANSACTION_FAULTS_RU.md": "e370cfac55075889d3c987dadabcb36185009ba74b7b1b15fc2e57bfb5da8a63",
+    "tests/fixtures/mysql_commit_ack_proxy_20261116.py": "5c43180049ec257bae5a210907535a8cca9eb38b493c10555c5aa52bfaa9b2f4",
+    "tests/web_container_budget_smoke_20261116.py": "2f2f3b6d19f8c471ef2169d78552c84846fc16951a3dca1dfa473a69c859f0d1",
+    "verification/http-commit-ack-loss-2026-11-16/executed-source-hashes.json": "e3bdfd5642e63ab6e90e1f46f113e22e11b778a7dc73f417d4a331f35247a251",
+    "verification/http-commit-ack-loss-2026-11-16/http-r2/apache.json": "692e68175514355e969376580542d8cd03decaa1fc43585b0bee421583b8f515",
+    "verification/http-commit-ack-loss-2026-11-16/http/apache.json": "334b1a1e18cc212195885de008a603514f2d193f6bafbdfe0f83cd471571b723",
+    "verification/http-precommit-disconnect-2026-11-16/executed-source-hashes.json": "e2d7c54387cbb8e1ba4a41a4e69061db30e41e8377dde8ae13553b3c3b0802e3",
+    "verification/http-precommit-disconnect-2026-11-16/guards.json": "de7d6792e8c496069c1efcec0ec0b82312a0454671634bb70e4cbb5335fb89d0",
+    "verification/http-precommit-disconnect-2026-11-16/http/apache.json": "a69bc28e14172feb2f936c4f6a78d86e99e7ebce3350abe8445628b1481b46f9"
+  }
+}
