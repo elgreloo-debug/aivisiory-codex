@@ -8,9 +8,9 @@
 
 Предыдущие SEO/metadata/comparison/offline bounded проверки иraw/backup guards — в [автономном отчёте](AUTONOMOUS_WORK_2026_11_15_RU.md). Retention inventory78tables/unreviewed0 read-only. Новыйrestore BLOCKED правамиapp-user;временныйwildcardALLPRIVILEGES отклонён auto-review и неисполнен. Нужна разрешённая maintenance-конфигурация;отказ не обходить. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Ключи,однаbackup,sealedproofs ирабочие данные сохранены.
 
-## Пилот decline/content — подтверждённая ограниченная область
+## Пилот decline/content — ограниченная область
 
-Контракт: одна страница/метрика/count/IANA/day/complete/user-declared,2..365 ежедневных точек; malformed URL/calendar/quality guards, evidence→recommendation→HTML/PDF→MySQL/replay. Источник user-declared не является внешней верификацией. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md). Длительный small-report профиль300s/4workers/1200cycles/8408checks относится к историческим runtime hashes; новый текст отдельно проверен. [Sustained](../verification/decline-content-sustained-2026-11-15/receipt.json),[advice](../verification/decline-content-advice-calendar-2026-11-15/receipt.json),[calendar](../verification/decline-content-calendar-2026-11-15/receipt.json),[URL](../verification/decline-content-url-2026-11-15/receipt.json). Ручные Safari/screen-reader/PDF-UA, максимальная длительная нагрузка и полная критериальная сверка открыты.
+Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calendar/quality guards,evidence→advice→HTML/PDF→MySQL/replay. Источник не внешневерифицирован. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),[sustained](../verification/decline-content-sustained-2026-11-15/receipt.json),[advice](../verification/decline-content-advice-calendar-2026-11-15/receipt.json),[calendar](../verification/decline-content-calendar-2026-11-15/receipt.json),[URL](../verification/decline-content-url-2026-11-15/receipt.json). РучныеSafari/screen-reader/PDF-UA,max-report/endurance иполнаясверка открыты;старыеruntime hashes исторические.
 
 ## Исходные байты браузерного импорта
 
@@ -53,9 +53,13 @@ PilotYES bounded CLI ChildConnectionGuard: handshake доclaim/recover/tick,read
 
 Кандидат web512MiB/CPU1/pids64/log rotation иDB+HTTPhealth. Исправлены mode0600 у32Git-identical src/publicPHP/JS;config/private не менялись,broadchmod отклонён и заменён узкимreview. Read-only source preflight/AGENTS обязательны,Git read-bits не хранит.18policy/17Apachechecks. [Receipt](../verification/web-budget-policy-2026-11-16/receipt.json).
 
-## Apache prefork / parallel — текущая точка
+## Apache prefork / parallel — завершённый локальный этап
 
-4/4,+4:кандидатprefork4workers/recycle100/keepalive2s,header10–20/body20–60s read-timeouts;неCPUdeadline.60.826s/8clients:1519GET200,1501replay200,18expected429;одинreport,OOM0,p95pair0.745s. Отдельно насыщение4workers+parent/408через10.121s иstalled8kbody403через20.020s сreqtimeout-log;complete8k403быстро. Ранние100kbody probes выходилизаlogin16KiB иполучалиправильный413,fixture исправлена,ожиданияCSRF неослаблены.24policy/25parallel/23header/23bodychecks PASS;owncleanup,DB/operationsREADY,queues empty,flags off. [Receipt](../verification/apache-parallel-2026-11-16/receipt.json),[границы](WORKER_QUEUE_BUDGETS_RU.md). Безdeploy. Далееmaxreport/freshcompute,endurance,steady-progressbody60s,disk иsynchronousHTTP неполное тело/CPUdeadline/DB-loss. Полные0/35,0/349;NO_GO.
+Кандидат4workers,recycle100,header10–20/body20–60s;неCPUdeadline.60.826s/8clients/1519cycles,18expected429;одинreport,OOM0. Отдельно4worker+parent/header408≈10s,stalled8kbody/reqtimeout≈20s. Первые100k probes превышалиlogin16KiB,fixture исправлена. [Receipt](../verification/apache-parallel-2026-11-16/receipt.json). Безdeploy;maxreport/steady-progress60s/disk/CPUdeadline остаются.
+
+## HTTP framing — текущая точка
+
+4/4,+4: runtime-дефект не найден, код endpoints не менялся. local-reports stalled validJSON+missing declared tail→422/no save; EOF length/chunked/invalidJSON→422. Completechunked201, length/whitespace replay200 бездубликата. Offlinecreate EOF→422/jobs0; completecreate/cancel работают. Billing quote/confirm EOF→422 дофинансов;completequote409 безverifiedprices. Wallet/operation/ledger0.20+29+29 HTTPchecks PASS,owncleanup,source preflight/AST/helper refusal/DB/operationsPASS,flags off. [Contract](HTTP_FRAMING_RU.md),[receipt](../verification/http-framing-2026-11-16/receipt.json). Длительная нагрузка/PDF не повторялись. Далее другие framing boundaries иsynchronousHTTP CPUdeadline/DB-loss,disk/maxreport;не всяHTTP/финансоваяприёмка. Полные0/35,0/349;NO_GO.
 
 ## Следующий шаг и блокеры
 

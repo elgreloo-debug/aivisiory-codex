@@ -1,0 +1,169 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": {
+    "cases": [
+      {
+        "name": "early EOF length",
+        "status": 422,
+        "seconds": 0.004,
+        "reports": 1
+      },
+      {
+        "name": "early EOF chunked",
+        "status": 422,
+        "seconds": 0.003,
+        "reports": 1
+      },
+      {
+        "name": "complete frame invalid JSON",
+        "status": 422,
+        "seconds": 0.004,
+        "reports": 1
+      },
+      {
+        "name": "complete chunked split JSON",
+        "status": 201,
+        "seconds": 0.009
+      },
+      {
+        "name": "length replay after chunked",
+        "status": 200,
+        "seconds": 0.007
+      },
+      {
+        "name": "length replay with JSON whitespace",
+        "status": 200,
+        "seconds": 0.006
+      }
+    ],
+    "scope": "Authenticated local-reports only,own fresh keys,EOF and chunk terminator before save,valid chunked/length replay and JSON whitespace;other endpoints not covered"
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "early EOF length rejected without save",
+      "pass": true
+    },
+    {
+      "name": "early EOF length early EOF returns promptly",
+      "pass": true
+    },
+    {
+      "name": "early EOF chunked rejected without save",
+      "pass": true
+    },
+    {
+      "name": "early EOF chunked early EOF returns promptly",
+      "pass": true
+    },
+    {
+      "name": "complete frame invalid JSON rejected without save",
+      "pass": true
+    },
+    {
+      "name": "complete frame invalid JSON early EOF returns promptly",
+      "pass": true
+    },
+    {
+      "name": "complete chunked saves exactly once",
+      "pass": true
+    },
+    {
+      "name": "length replay after chunked",
+      "pass": true
+    },
+    {
+      "name": "length replay with JSON whitespace",
+      "pass": true
+    },
+    {
+      "name": "framing matrix only two valid reports",
+      "pass": true
+    },
+    {
+      "name": "health after framing matrix",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

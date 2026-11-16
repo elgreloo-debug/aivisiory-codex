@@ -1,13 +1,13 @@
 """Own temporary Apache, existing image/internal DB, source read-only, no ports/provider calls."""
 from pathlib import Path
-import concurrent.futures,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,threading,socket
+import concurrent.futures,html.parser,json,os,secrets,shutil,subprocess,sys,tempfile,time,urllib.request,urllib.error,threading,socket,http.client
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from proof_output_guard import output_directory
 OUT=output_directory(ROOT,os.getenv('AIVISIORY_WEB_SMOKE_OUT','verification/web-budget-policy-2026-11-16/apache'))
 if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
 HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
-created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None
+created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None
 
 def run(args,timeout=30):
     r=subprocess.run(D+args,capture_output=True,text=True,timeout=timeout)
@@ -176,17 +176,100 @@ try:
         check('body inactivity timeout bounded',18<=elapsed<25)
         check('health recovers after body timeout','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
         body_result['scope']='Own8k form within login16KiB limit;complete body403 immediately,stalled body403 after logged20s read timeout. Maximum60s configured,not tested by this inactivity probe;not a CPU execution deadline.'
+    if os.getenv('AIVISIORY_WEB_TRUNCATED_JSON')=='YES':
+        truncated=dict(payload,request_key=secrets.token_hex(16));wire=json.dumps(truncated).encode();declared=len(wire)+1000
+        head=('POST /aivisiory/api/local-reports HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nCookie: PHPSESSID='+state['session']+'\r\nContent-Length: '+str(declared)+'\r\nConnection: close\r\n\r\n').encode()
+        began=time.monotonic()
+        with socket.create_connection((address,80),timeout=2) as connection:
+            connection.settimeout(25);connection.sendall(head+wire);response=b''
+            while True:
+                chunk=connection.recv(65536)
+                if not chunk:break
+                response+=chunk
+        status=int(response.split(b'\r\n',1)[0].split()[1]);count=support('SyncAdmissionHttpFixture20261115.php','count')['reports']
+        truncated_result={'seconds':round(time.monotonic()-began,3),'status':status,'declared_bytes':declared,'sent_bytes':len(wire),'reports_after':count,'scope':'Valid authenticated JSON prefix with fresh request key,deliberately missing declared tail;no provider or customer funds'}
+        check('incomplete declared body rejected before save',status in [400,408,411,413,422] and count==1)
+        check('health after incomplete JSON','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+    if os.getenv('AIVISIORY_WEB_FRAMING_MATRIX')=='YES' or os.getenv('AIVISIORY_WEB_JOB_FRAMING')=='YES':
+        def raw_request(body,extra,half_close=False,endpoint='/api/local-reports'):
+            head=('POST /aivisiory'+endpoint+' HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nCookie: PHPSESSID='+state['session']+'\r\nConnection: close\r\n'+extra+'\r\n').encode();began=time.monotonic()
+            with socket.create_connection((address,80),timeout=2) as connection:
+                connection.settimeout(25);connection.sendall(head+body)
+                if half_close:connection.shutdown(socket.SHUT_WR)
+                try:
+                    response=http.client.HTTPResponse(connection);response.begin();status=response.status;data=response.read()
+                except http.client.RemoteDisconnected:status=None;data=b''
+            return status,data,round(time.monotonic()-began,3)
+    if os.getenv('AIVISIORY_WEB_FRAMING_MATRIX')=='YES':
+        cases=[]
+        for label,chunked,invalid_json in [('early EOF length',False,False),('early EOF chunked',True,False),('complete frame invalid JSON',False,True)]:
+            request=dict(payload,request_key=secrets.token_hex(16));wire=json.dumps(request).encode()
+            if invalid_json:wire=wire[:-2]
+            if chunked:body=(hex(len(wire))[2:]+'\r\n').encode()+wire+b'\r\n';extra='Transfer-Encoding: chunked\r\n'
+            else:body=wire;extra='Content-Length: '+str(len(wire)+(0 if invalid_json else 1000))+'\r\n'
+            status,data,seconds=raw_request(body,extra,True);count=support('SyncAdmissionHttpFixture20261115.php','count')['reports']
+            cases.append({'name':label,'status':status,'seconds':seconds,'reports':count})
+            check(label+' rejected without save',status in [None,400,408,411,413,422] and count==1)
+            check(label+' early EOF returns promptly',seconds<5)
+        request=dict(payload,request_key=secrets.token_hex(16),lang='uk');wire=json.dumps(request).encode();parts=[wire[:7],wire[7:31],wire[31:]]
+        chunked=b''.join((hex(len(part))[2:]+'\r\n').encode()+part+b'\r\n' for part in parts)+b'0\r\n\r\n'
+        status,data,seconds=raw_request(chunked,'Transfer-Encoding: chunked\r\n');answer=json.loads(data)
+        cases.append({'name':'complete chunked split JSON','status':status,'seconds':seconds})
+        check('complete chunked saves exactly once',status==201 and answer['replayed'] is False and answer['charged_cents']==0)
+        saved_id=answer['report_id']
+        for label,body in [('length replay after chunked',wire),('length replay with JSON whitespace',wire+b' \r\n')]:
+            status,data,seconds=raw_request(body,'Content-Length: '+str(len(body))+'\r\n');answer=json.loads(data)
+            cases.append({'name':label,'status':status,'seconds':seconds})
+            check(label,status==200 and answer['replayed'] is True and answer['report_id']==saved_id)
+        check('framing matrix only two valid reports',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==2)
+        check('health after framing matrix','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        framing_result={'cases':cases,'scope':'Authenticated local-reports only,own fresh keys,EOF and chunk terminator before save,valid chunked/length replay and JSON whitespace;other endpoints not covered'}
+    if os.getenv('AIVISIORY_WEB_JOB_FRAMING')=='YES':
+        cases=[];job='framing-'+secrets.token_hex(12)
+        request={'csrf':config['csrf'],'project_id':project,'action':'create','job_id':job,'service':'metadata'}
+        def financial_counts():return support('HttpFramingFixture20261116.php','counts')
+        def no_funds(counts):return all(counts[k]==0 for k in ['wallet_accounts','billable_operations','wallet_ledger'])
+        def send_json(request,endpoint,chunked=False,incomplete=False):
+            wire=json.dumps(request).encode()
+            if chunked:
+                body=(hex(len(wire))[2:]+'\r\n').encode()+wire+b'\r\n'+(b'' if incomplete else b'0\r\n\r\n');extra='Transfer-Encoding: chunked\r\n'
+            else:body=wire;extra='Content-Length: '+str(len(wire)+(100 if incomplete else 0))+'\r\n'
+            return raw_request(body,extra,incomplete,endpoint)
+        for chunked in [False,True]:
+            status,data,seconds=send_json(request,'/api/offline-jobs',chunked,True);counts=financial_counts()
+            cases.append({'endpoint':'offline-jobs','incomplete':True,'chunked':chunked,'status':status,'seconds':seconds,'counts':counts})
+            check('incomplete offline create has no job '+str(chunked),status==422 and counts['jobs']==0 and no_funds(counts) and seconds<5)
+        status,data,seconds=send_json(request,'/api/offline-jobs',True);answer=json.loads(data)
+        check('complete chunked offline create succeeds',status==201 and answer['job']['status']=='CREATED' and answer['charged_cents']==0)
+        for action in ['quote','confirm']:
+            billing={'csrf':config['csrf'],'project_id':project,'job_id':job,'action':action,'confirmation_token':'not-a-real-confirmation'}
+            for chunked in [False,True]:
+                status,data,seconds=send_json(billing,'/api/job-billing',chunked,True);counts=financial_counts()
+                cases.append({'endpoint':'job-billing','action':action,'incomplete':True,'chunked':chunked,'status':status,'seconds':seconds,'counts':counts})
+                check('incomplete billing has no financial effect '+action+str(chunked),status==422 and counts['jobs']==1 and no_funds(counts) and seconds<5)
+        quote={'csrf':config['csrf'],'project_id':project,'job_id':job,'action':'quote'}
+        for chunked in [False,True]:
+            status,data,seconds=send_json(quote,'/api/job-billing',chunked);answer=json.loads(data)
+            cases.append({'endpoint':'job-billing','complete_quote':True,'chunked':chunked,'status':status,'seconds':seconds})
+            check('complete quote remains disabled without verified prices '+str(chunked),status==409 and answer['error']=='QUOTE_OR_RESERVATION_UNAVAILABLE' and no_funds(financial_counts()))
+        cancel={'csrf':config['csrf'],'project_id':project,'job_id':job,'action':'cancel'}
+        status,data,seconds=send_json(cancel,'/api/offline-jobs');answer=json.loads(data)
+        check('complete ordinary cancel still works',status==200 and answer['job']['status']=='REJECTED')
+        check('job framing no wallet or ledger',no_funds(financial_counts()))
+        job_framing_result={'cases':cases,'scope':'Own CREATED metadata job,malformed frames rejected before job/finance,complete quote fail-closed with empty verified prices,no funds/prices enabled'}
     check('container survived real requests',json.loads(run(['inspect',name]))[0]['State']['Running'])
     completed=True
 finally:
     if fixture:
-        try:support('SyncAdmissionHttpFixture20261115.php','cleanup');support('BrowserUploadFixture.php','cleanup');checks.append({'name':'own fixture cleanup','pass':True})
+        try:
+            if os.getenv('AIVISIORY_WEB_JOB_FRAMING')=='YES':support('HttpFramingFixture20261116.php','cleanup')
+            support('SyncAdmissionHttpFixture20261115.php','cleanup');support('BrowserUploadFixture.php','cleanup');checks.append({'name':'own fixture cleanup','pass':True})
         except Exception:errors.append('OWN_FIXTURE_CLEANUP_FAILED')
     if created:
         try:run(['rm','-f',name]);checks.append({'name':'own temporary Apache removed','pass':True})
         except Exception:errors.append('OWN_CONTAINER_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

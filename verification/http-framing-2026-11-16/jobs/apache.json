@@ -1,0 +1,233 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": {
+    "cases": [
+      {
+        "endpoint": "offline-jobs",
+        "incomplete": true,
+        "chunked": false,
+        "status": 422,
+        "seconds": 0.004,
+        "counts": {
+          "wallet_accounts": 0,
+          "billable_operations": 0,
+          "wallet_ledger": 0,
+          "jobs": 0
+        }
+      },
+      {
+        "endpoint": "offline-jobs",
+        "incomplete": true,
+        "chunked": true,
+        "status": 422,
+        "seconds": 0.003,
+        "counts": {
+          "wallet_accounts": 0,
+          "billable_operations": 0,
+          "wallet_ledger": 0,
+          "jobs": 0
+        }
+      },
+      {
+        "endpoint": "job-billing",
+        "action": "quote",
+        "incomplete": true,
+        "chunked": false,
+        "status": 422,
+        "seconds": 0.004,
+        "counts": {
+          "wallet_accounts": 0,
+          "billable_operations": 0,
+          "wallet_ledger": 0,
+          "jobs": 1
+        }
+      },
+      {
+        "endpoint": "job-billing",
+        "action": "quote",
+        "incomplete": true,
+        "chunked": true,
+        "status": 422,
+        "seconds": 0.004,
+        "counts": {
+          "wallet_accounts": 0,
+          "billable_operations": 0,
+          "wallet_ledger": 0,
+          "jobs": 1
+        }
+      },
+      {
+        "endpoint": "job-billing",
+        "action": "confirm",
+        "incomplete": true,
+        "chunked": false,
+        "status": 422,
+        "seconds": 0.003,
+        "counts": {
+          "wallet_accounts": 0,
+          "billable_operations": 0,
+          "wallet_ledger": 0,
+          "jobs": 1
+        }
+      },
+      {
+        "endpoint": "job-billing",
+        "action": "confirm",
+        "incomplete": true,
+        "chunked": true,
+        "status": 422,
+        "seconds": 0.003,
+        "counts": {
+          "wallet_accounts": 0,
+          "billable_operations": 0,
+          "wallet_ledger": 0,
+          "jobs": 1
+        }
+      },
+      {
+        "endpoint": "job-billing",
+        "complete_quote": true,
+        "chunked": false,
+        "status": 409,
+        "seconds": 0.004
+      },
+      {
+        "endpoint": "job-billing",
+        "complete_quote": true,
+        "chunked": true,
+        "status": 409,
+        "seconds": 0.004
+      }
+    ],
+    "scope": "Own CREATED metadata job,malformed frames rejected before job/finance,complete quote fail-closed with empty verified prices,no funds/prices enabled"
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "incomplete offline create has no job False",
+      "pass": true
+    },
+    {
+      "name": "incomplete offline create has no job True",
+      "pass": true
+    },
+    {
+      "name": "complete chunked offline create succeeds",
+      "pass": true
+    },
+    {
+      "name": "incomplete billing has no financial effect quoteFalse",
+      "pass": true
+    },
+    {
+      "name": "incomplete billing has no financial effect quoteTrue",
+      "pass": true
+    },
+    {
+      "name": "incomplete billing has no financial effect confirmFalse",
+      "pass": true
+    },
+    {
+      "name": "incomplete billing has no financial effect confirmTrue",
+      "pass": true
+    },
+    {
+      "name": "complete quote remains disabled without verified prices False",
+      "pass": true
+    },
+    {
+      "name": "complete quote remains disabled without verified prices True",
+      "pass": true
+    },
+    {
+      "name": "complete ordinary cancel still works",
+      "pass": true
+    },
+    {
+      "name": "job framing no wallet or ledger",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}
