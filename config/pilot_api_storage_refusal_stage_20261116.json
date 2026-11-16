@@ -1,0 +1,26 @@
+{
+  "version": "pilot-api-storage-refusal-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "shared_presession_write_gate",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "raw_source_and_analysis_post_integration",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "localized_authenticated_anonymous_low_storage_checks",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "preserved_report_reads_recovery_and_configuration_guards",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "production_enabled": false,
+  "pilot_globally_enabled": false,
+  "evidence": "verification/pilot-api-storage-refusal-2026-11-16/receipt.json"
+}
