@@ -1,0 +1,19 @@
+{
+  "version": "decline-semantic-presentation-20261116-v1",
+  "scope": "Two newly added semantic scenarios through HTML/PDF text EN/RU/UA only",
+  "completed": 2,
+  "total": 2,
+  "tasks": [
+    {
+      "id": "html_exact_values",
+      "state": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "pdf_unicode_exact_values",
+      "state": "COMPLETE_LOCAL"
+    }
+  ],
+  "evidence": "verification/decline-semantic-presentation-2026-11-16/receipt.json",
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349"
+}
