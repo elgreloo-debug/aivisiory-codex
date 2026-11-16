@@ -1,0 +1,146 @@
+{
+  "completed": false,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": null,
+  "full_storage_profile": null,
+  "low_storage_profile": null,
+  "maximum_content_profile": null,
+  "db_read_timeout_profile": null,
+  "commit_ack_loss_profile": null,
+  "browser_pending_profile": null,
+  "health_session_profile": null,
+  "wall_deadline_profile": null,
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "cpu application wallclock aborts active request",
+      "pass": true
+    },
+    {
+      "name": "cpu only expired request worker stopped",
+      "pass": true
+    },
+    {
+      "name": "cpu next request healthy",
+      "pass": true
+    },
+    {
+      "name": "sql application wallclock aborts active request",
+      "pass": true
+    },
+    {
+      "name": "sql only expired request worker stopped",
+      "pass": true
+    },
+    {
+      "name": "expired SQL connection cancelled by own watchdog",
+      "pass": true
+    },
+    {
+      "name": "sql next request healthy",
+      "pass": true
+    },
+    {
+      "name": "progress application wallclock aborts active request",
+      "pass": true
+    },
+    {
+      "name": "progress only expired request worker stopped",
+      "pass": true
+    },
+    {
+      "name": "progress next request healthy",
+      "pass": true
+    },
+    {
+      "name": "only own active request control corrupted",
+      "pass": true
+    },
+    {
+      "name": "corrupt control cannot leave expired worker running",
+      "pass": false
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    },
+    {
+      "name": "own temporary MySQL ack proxy removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

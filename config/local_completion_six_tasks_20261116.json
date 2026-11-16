@@ -1,9 +1,9 @@
 {
-  "version": "local-six-tasks-20261116-v1",
+  "version": "local-six-tasks-20261116-v2",
   "scope": "Six tasks explicitly proposed in this conversation;criteria/scoped limitations preserved",
-  "completed": 5,
+  "completed": 6,
   "total": 6,
-  "complete_percent": 83.3,
+  "complete_percent": 100,
   "tasks": [
     {
       "id": "browser_retry",
@@ -34,21 +34,17 @@
     },
     {
       "id": "http_deadline",
-      "state": "OPEN_IMPLEMENTATION",
-      "criterion": "Overall wall-clock bound for selected HTTP routes with confirmed stop/resource release and no automatic write retry",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected three PHP handlers: entry through session/auth/DB/CPU/flush; trusted watchdog, confirmed stop and explicit same-key ambiguous COMMIT recovery",
       "evidence": [
-        "verification/local-completion-matrix-2026-11-16/deadline-review.json"
-      ],
-      "remaining": [
-        "Choose and implement full-request supervision",
-        "Cover session lock/authentication/DB/CPU/response phases",
-        "Test expiry/completion races,confirmed stop and ambiguous commit reconciliation"
+        "verification/http-wall-deadline-2026-11-16/receipt.json"
       ],
       "needs_external_api": false,
       "needs_owner_permission_for_normal_local_implementation": false,
       "limits": [
-        "connect timeout2s and read inactivity10s are not overall HTTPdeadline",
-        "pcntl functions absent in inspected CLI image;Apache capability not separately measured"
+        "PHP handler lifecycle only; ingress and Apache queue use separate limits",
+        "Linux Apache candidate only; no rollout, host-failure guarantee or all-route acceptance",
+        "SQL cancellation best effort when database unreachable"
       ]
     },
     {

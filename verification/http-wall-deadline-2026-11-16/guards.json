@@ -1,0 +1,51 @@
+{
+  "connection_retry": {
+    "code": 0,
+    "stdout": "PASS 11 connection retry checks"
+  },
+  "admission": {
+    "code": 0,
+    "stdout": "{\"status\":\"PASS\",\"checks\":47,\"scope\":\"Disposable MySQL;cross-user immediate busy,ACL-before-busy,reentrant\\/nested safeguards,other-project progress,off policy,process death and localization;separate from queue budget\"}"
+  },
+  "session_cleanup": {
+    "code": 0,
+    "stdout": "{\"status\":\"PASS\",\"checks\":14}"
+  },
+  "storage_alert": {
+    "code": 0,
+    "stdout": "{\"status\":\"PASS\",\"checks\":15}"
+  },
+  "db": {
+    "code": 0,
+    "stdout": "DB_READY"
+  },
+  "operations": {
+    "code": 0,
+    "stdout": "OPERATIONS_READY"
+  },
+  "queue": {
+    "code": 0,
+    "stdout": "{\"checked_at\":\"2026-11-16T09:17:40Z\",\"queue_counts\":[],\"groq_counts\":[],\"seo_counts\":[],\"seo_stale_running\":0,\"oldest_pending_seconds\":0,\"stale_running\":0,\"terminal_unreconciled\":0,\"review_required\":0,\"requires_attention\":false,\"policy\":\"Read-only; stale RUNNING needs worker\\/dependency investigation before any financial action\"}"
+  },
+  "php_syntax_files": [
+    "src/Http/HttpWallDeadline.php",
+    "src/Http/http_deadline_watchdog.php",
+    "src/Db.php",
+    "public/api/local_reports.php",
+    "public/api/batch_imports.php",
+    "public/api/large_datasets.php",
+    "scripts/web_ready.php",
+    "tests/fixtures/http_wall_deadline_probe_20261116.php",
+    "tests/fixtures/http_session_holder_20261116.php",
+    "tests/http_wall_deadline_guards_20261116.php"
+  ],
+  "python_ast_files": 3,
+  "own_containers_remaining": 0,
+  "source_permissions": {
+    "status": "PASS",
+    "checked_sources": 467,
+    "issues": [],
+    "mode_only": true,
+    "modifies_permissions": false
+  }
+}

@@ -8,9 +8,10 @@ if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
 HEALTH='php scripts/web_ready.php'
 LEGACY_HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
+wall_ack=os.getenv('AIVISIORY_WEB_WALL_ACK')=='YES'
 beforewrite=os.getenv('AIVISIORY_WEB_BEFORE_WRITE_DISCONNECT')=='YES'
 precommit=os.getenv('AIVISIORY_WEB_PRECOMMIT_DISCONNECT')=='YES' or beforewrite
-proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None;browser_pending_result=None;health_session_result=None
+proxy_created=False;proxy_name='aivisiory-db-ack-'+secrets.token_hex(8);commit_drop_key=secrets.token_hex(16);commit_ack_result=None;browser_pending_result=None;health_session_result=None;wall_deadline_result=None
 created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None;full_storage_result=None;low_storage_result=None;max_content_result=None;db_read_timeout_result=None
 
 def run(args,timeout=30):
@@ -52,7 +53,7 @@ try:
     redactions=[v for k,v in settings.items() if ('PASSWORD' in k or 'SECRET' in k) and len(v)>=4]
     if os.getenv('AIVISIORY_WEB_STORAGE_CONTROL')=='YES':settings['AIVISIORY_LARGE_DATASET_ENABLED']='YES'
     if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES':settings['AIVISIORY_WEB_DB_READ_DRILL']='YES'
-    if os.getenv('AIVISIORY_WEB_COMMIT_ACK_LOSS')=='YES' or precommit:
+    if os.getenv('AIVISIORY_WEB_COMMIT_ACK_LOSS')=='YES' or precommit or wall_ack:
         match=re.search(r'(?:^|;)host=([^;]+)',settings['AIVISIORY_DSN'][6:])
         if not match:raise RuntimeError('OWN_PROXY_UPSTREAM_REQUIRED')
         run(['create','--name',proxy_name,'--network',network,'--memory=64m','--memory-swap=64m','--user',str(os.getuid())+':'+str(os.getgid()),'--cpus=.25','--pids-limit=32','--read-only','--cap-drop=ALL','--security-opt=no-new-privileges:true','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=1','--env','AIVISIORY_COMMIT_ACK_DRILL=YES','--env','UPSTREAM_HOST='+match.group(1),'--env','TARGET_REQUEST_KEY='+commit_drop_key,'--env','OWN_PROXY_FAULT_MODE='+('disconnect_before_write' if beforewrite else ('disconnect_before_commit' if precommit else 'commit_ack_loss')),'--mount','type=bind,src='+str(ROOT/'tests/fixtures/mysql_commit_ack_proxy_20261116.py')+',dst=/tmp/own_commit_ack_proxy.py,readonly','aivisiory-dev:php83','python3','-B','/tmp/own_commit_ack_proxy.py']);proxy_created=True
@@ -63,6 +64,7 @@ try:
         else:raise RuntimeError('OWN_PROXY_NOT_READY')
         settings['AIVISIORY_DSN']=re.sub(r'host=[^;]+','host='+proxy_name,settings['AIVISIORY_DSN'],count=1)
     if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES':settings['AIVISIORY_HEALTH_CORRUPT_DRILL']='YES'
+    if os.getenv('AIVISIORY_WEB_WALL_DEADLINE')=='YES' or os.getenv('AIVISIORY_WEB_WALL_REGRESSION')=='YES' or os.getenv('AIVISIORY_WEB_WALL_POLICY')=='YES':settings.update({'AIVISIORY_HTTP_DEADLINE_ENABLED':'YES','AIVISIORY_HTTP_DEADLINE_SECONDS':os.getenv('AIVISIORY_OWN_DEADLINE_SECONDS','2' if os.getenv('AIVISIORY_WEB_WALL_DEADLINE')=='YES' else '30'),'AIVISIORY_HTTP_DEADLINE_DRILL':'YES'})
     fd,envpath=tempfile.mkstemp(prefix='aivisiory-web-budget-env-',dir='/tmp');os.fchmod(fd,0o600)
     with os.fdopen(fd,'w') as stream:
         for key,value in settings.items():
@@ -70,7 +72,8 @@ try:
             stream.write(key+'='+value+'\n')
     probe_mount=['--mount','type=bind,src='+str(ROOT/'tests/fixtures/web_db_read_timeout_20261116.php')+',dst=/var/www/html/public/logout.php,readonly'] if os.getenv('AIVISIORY_WEB_DB_READ_DRILL')=='YES' else []
     if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES':probe_mount=['--mount','type=bind,src='+str(ROOT/'public/login.php')+',dst=/var/www/html/public/logout.php,readonly','--mount','type=bind,src='+str(ROOT/'tests/fixtures/health_login_corrupt_second_get_20261116.php')+',dst=/var/www/html/public/login.php,readonly']
-    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=1h' if os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES' else '--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly',*probe_mount,'aivisiory-dev:php83','apache2-foreground']);created=True
+    if os.getenv('AIVISIORY_WEB_WALL_DEADLINE')=='YES' or os.getenv('AIVISIORY_WEB_WALL_POLICY')=='YES':probe_mount=['--mount','type=bind,src='+str(ROOT/'tests/fixtures/http_wall_deadline_probe_20261116.php')+',dst=/var/www/html/public/logout.php,readonly']
+    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--tmpfs','/run/aivisiory-http-deadlines:rw,nosuid,nodev,noexec,size=1m,nr_inodes=256,mode=0700,uid=33,gid=33','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd','exec '+HEALTH,'--health-interval=1h' if (os.getenv('AIVISIORY_WEB_HEALTH_FAILURE_CLEANUP')=='YES' or os.getenv('AIVISIORY_WEB_WALL_DEADLINE')=='YES') else '--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly',*probe_mount,'aivisiory-dev:php83','apache2-foreground']);created=True
     os.unlink(envpath);envpath=None;settings.clear();ae.clear();me.clear()
     run(['start',name]);info=json.loads(run(['inspect',name]))[0];host=info['HostConfig']
     check('memory and swap bounded512MiB',host['Memory']==host['MemorySwap']==536870912)
@@ -529,6 +532,117 @@ try:
         run(['exec',name,'php','-r','unlink("/tmp/own-health-corrupt-active");unlink("/tmp/own-health-corrupt-counter");'])
         check('health recovers after corruption removed','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
         health_session_result['failed_second_get_cleanup']=True
+    if os.getenv('AIVISIORY_WEB_WALL_POLICY')=='YES':
+        wall_guards=json.loads(run(['exec','-w','/var/www/html',name,'php','tests/http_wall_deadline_guards_20261116.php']));check('watchdog rejects foreign PID/reused identity/unsafe file',wall_guards['status']=='PASS')
+        diagnostics['watchdog_guards']=wall_guards
+        endpoint=base+'/logout'
+        with opener.open(endpoint+'?mode=ready&deadline=999999',timeout=5) as response:check('trusted30s policy cannot be overridden by request',json.loads(response.read())['limit_seconds']==30)
+        for mode in ['invalid_policy','invalid_zero','invalid_large']:
+            try:opener.open(endpoint+'?mode='+mode,timeout=5);raise AssertionError('INVALID_DEADLINE_POLICY_ACCEPTED')
+            except urllib.error.HTTPError as response:check(mode+' fails closed',response.code==503 and json.loads(response.read())=={'error':'SERVICE_UNAVAILABLE'})
+        with opener.open(endpoint+'?mode=ready',timeout=5) as response:check('valid policy restored for next request',json.loads(response.read())['limit_seconds']==30)
+    if os.getenv('AIVISIORY_WEB_WALL_DEADLINE')=='YES':
+        import http.client
+        endpoint=base+'/logout';profiles=[]
+        def live(pid):return run(['exec',name,'php','-r','echo is_file("/proc/'+str(pid)+'/stat")?"YES":"NO";'])=='YES'
+        def marker(mode):return json.loads(run(['exec',name,'php','-r','echo file_get_contents("/run/aivisiory-http-deadlines/own-'+mode+'.json");']))
+        for mode in ['cpu','sql','progress']:
+            began=time.monotonic();finished=False;raw=b''
+            try:
+                with opener.open(endpoint+'?mode='+mode,timeout=6) as response:raw=response.read();finished=True
+            except (OSError,http.client.HTTPException):pass
+            elapsed=time.monotonic()-began;meta=marker(mode)
+            check(mode+' application wallclock aborts active request',1.5<=elapsed<5 and (not finished or not raw.endswith(b'"state":"READY"}')))
+            for _ in range(40):
+                if not live(meta['pid']):break
+                time.sleep(.05)
+            check(mode+' only expired request worker stopped',not live(meta['pid']))
+            if meta['connection']:
+                for _ in range(40):
+                    gone=run(['exec','-w','/var/www/html',name,'php','-r','require "src/Db.php";$db=AIVisiory\\Infrastructure\\Db::connect();$q=$db->prepare("SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE ID=?");$q->execute(['+str(meta['connection'])+']);echo $q->fetchColumn();'])=='0'
+                    if gone:break
+                    time.sleep(.05)
+                check('expired SQL connection cancelled by own watchdog',gone)
+            profiles.append({'mode':mode,'seconds':round(elapsed,3),'request_process_stopped':True,'sql_connection_stopped':True if meta['connection'] else None})
+            with opener.open(endpoint+'?mode=ready',timeout=5) as response:check(mode+' next request healthy',response.status==200 and json.loads(response.read())['state']=='READY')
+        # Corrupted private control state must fail closed for the already verified own PID.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            def corrupt_request():
+                try:
+                    with opener.open(endpoint+'?mode=corrupt',timeout=5) as response:response.read()
+                except (OSError,http.client.HTTPException):return
+                raise AssertionError('CORRUPT_CONTROL_DID_NOT_STOP')
+            future=pool.submit(corrupt_request)
+            for _ in range(40):
+                if run(['exec',name,'php','-r','echo is_file("/run/aivisiory-http-deadlines/own-corrupt.json")?"YES":"NO";'])=='YES':break
+                time.sleep(.02)
+            target=marker('corrupt')['pid']
+            changed=run(['exec',name,'php','-r','$n=0;foreach(glob("/run/aivisiory-http-deadlines/request-*.json") as $f){$m=json_decode(file_get_contents($f),true);if(($m["pid"]??0)==='+str(target)+'){file_put_contents($f,"corrupt");$n++;}}echo $n;'])
+            check('only own active request control corrupted',changed=='1');future.result(timeout=5)
+            for _ in range(40):
+                if not live(target):break
+                time.sleep(.05)
+            check('corrupt control cannot leave expired worker running',not live(target))
+        with opener.open(endpoint+'?mode=ready',timeout=5) as response:check('corrupt control does not affect next request',response.status==200)
+        # Actual protected API blocked before session/authentication,not a compute-only timer.
+        holder=subprocess.Popen(D+['exec','-i','-w','/var/www/html','-e','AIVISIORY_DISPOSABLE_DB=YES','-e','AIVISIORY_BROWSER_FIXTURE_PATH='+private,name,'php','tests/fixtures/http_session_holder_20261116.php'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        prior=support('SyncAdmissionHttpFixture20261115.php','count')['reports'];payload['request_key']=secrets.token_hex(16)
+        try:
+            check('own user session lock acquired',holder.stdout.readline().strip()=='LOCKED')
+            began=time.monotonic();failed=False
+            try:post()
+            except (OSError,http.client.HTTPException):failed=True
+            check('actual API wallclock includes session wait',failed and 1.5<=time.monotonic()-began<5)
+            check('deadline did not kill unrelated session holder',holder.poll() is None)
+            check('request expired before authentication has no report write',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==prior)
+        finally:
+            try:holder.stdin.write('RELEASE\n');holder.stdin.flush();holder.wait(timeout=3)
+            finally:
+                if holder.poll() is None:holder.kill();holder.wait(timeout=3)
+                for pipe in [holder.stdin,holder.stdout,holder.stderr]:pipe.close()
+        code,saved=post();check('same-key retry after session deadline creates once',code==201 and not saved['replayed'] and saved['charged_cents']==0)
+        check('one report after explicit session retry',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==prior+1)
+        if wall_ack:
+            before_ack=support('SyncAdmissionHttpFixture20261115.php','count')['reports'];payload['request_key']=commit_drop_key;began=time.monotonic();failed=False
+            try:post()
+            except (OSError,http.client.HTTPException):failed=True
+            check('deadline bounds ambiguous COMMIT wait',failed and 1.5<=time.monotonic()-began<5)
+            for _ in range(60):
+                if run(['exec',name,'php','-r','echo count(glob("/run/aivisiory-http-deadlines/request-*.json")?:[]);'])=='0':break
+                time.sleep(.05)
+            check('deadline after COMMIT preserves committed single report',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==before_ack+1)
+            events=[json.loads(line) for line in run(['logs',proxy_name]).splitlines()];check('real COMMIT OK lost during deadline test',sum(e.get('event')=='COMMIT_OK_ACK_DROPPED' for e in events)==1)
+            code,saved=post();check('same-key retry reconciles timed-out COMMIT without duplicate',code==200 and saved['replayed'] and saved['charged_cents']==0)
+            check('no duplicate after deadline COMMIT reconciliation',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==before_ack+1)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            def expired():
+                try:
+                    with opener.open(endpoint+'?mode=cpu',timeout=5) as response:response.read()
+                except (OSError,http.client.HTTPException):return
+                raise AssertionError('CONCURRENT_CPU_NOT_ABORTED')
+            future=pool.submit(expired);time.sleep(.1)
+            with opener.open(endpoint+'?mode=near',timeout=5) as response:healthy=json.loads(response.read());check('concurrent healthy request completes',response.status==200 and healthy['state']=='READY')
+            future.result(timeout=5);check('expired request has different worker than healthy request',marker('cpu')['pid']!=healthy['pid'])
+        try:opener.open(endpoint+'?mode=invalid_policy',timeout=5);raise AssertionError('INVALID_DEADLINE_POLICY_ACCEPTED')
+        except urllib.error.HTTPError as response:check('invalid policy fails closed before work',response.code==503 and json.loads(response.read())=={'error':'SERVICE_UNAVAILABLE'})
+        with opener.open(endpoint+'?mode=ready',timeout=5) as response:check('invalid test policy does not leak into next request',response.status==200)
+        # Reuse one keepalive connection: stopped old guardians must never kill a later request.
+        conn=http.client.HTTPConnection(address,80,timeout=5)
+        pids=[]
+        for _ in range(4):
+            conn.request('GET','/aivisiory/logout?mode=near');response=conn.getresponse();answer=json.loads(response.read());check('normal completion cancels watchdog',response.status==200 and answer['state']=='READY');pids.append(answer['pid'])
+        conn.close();check('keepalive reuses request worker safely',len(set(pids))==1)
+        # At the exact edge either completed response or confirmed request abort is safe.
+        for _ in range(3):
+            try:
+                with opener.open(endpoint+'?mode=edge',timeout=5) as response:check('completion race returns complete JSON',json.loads(response.read())['state']=='READY')
+            except (OSError,http.client.HTTPException):check('expiry race is bounded',True)
+            with opener.open(endpoint+'?mode=ready',timeout=5) as response:check('race does not kill next request',response.status==200)
+        time.sleep(.1)
+        files=run(['exec',name,'php','-r','echo count(glob("/run/aivisiory-http-deadlines/request-*.json")?:[]);'])
+        check('request deadline control files cleaned',files=='0')
+        check('health after all wallclock faults','WEB_READY' in run(['exec','-w','/var/www/html',name,'php','scripts/web_ready.php']))
+        wall_deadline_result={'profiles':profiles,'limit_seconds':2,'keepalive_same_pid':True,'completion_race_attempts':3,'real_api_session_wait_expiry':True,'commit_ack_deadline_reconciliation':wall_ack,'concurrent_request_isolation':True,'control_corruption_fail_closed':True,'control_files_remaining':int(files),'scope':'Own Apache PHP handler lifecycle including entry/session-independent CPU,SQL/progress and flush;network ingress/queue handled separately'}
     check('container survived real requests',json.loads(run(['inspect',name]))[0]['State']['Running'])
     completed=True
 finally:
@@ -545,7 +659,7 @@ finally:
         try:run(['rm','-f',proxy_name]);checks.append({'name':'own temporary MySQL ack proxy removed','pass':True})
         except Exception:errors.append('OWN_PROXY_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'browser_pending_profile':browser_pending_result,'health_session_profile':health_session_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'full_storage_profile':full_storage_result,'low_storage_profile':low_storage_result,'maximum_content_profile':max_content_result,'db_read_timeout_profile':db_read_timeout_result,'commit_ack_loss_profile':commit_ack_result,'browser_pending_profile':browser_pending_result,'health_session_profile':health_session_result,'wall_deadline_profile':wall_deadline_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Own isolated Apache bounded saved-read/replay concurrency profile;not fresh computation endurance or production SLA' if load_result is not None else 'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

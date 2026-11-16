@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/Http/HttpWallDeadline.php';\AIVisiory\Http\HttpWallDeadline::beginForRequest();
 require_once __DIR__.'/../../src/Security.php';require_once __DIR__.'/../../src/SessionGuard.php';require_once __DIR__.'/../../src/Db.php';require_once __DIR__.'/../../src/LocalAnalysis/LocalReportStore.php';require_once __DIR__.'/../../src/LocalAnalysis/WorkspaceText.php';
 require_once __DIR__.'/../../src/LocalAnalysis/SynchronousAnalysisGate.php';
 require_once __DIR__.'/../../src/NetworkAnalysis/NetworkReportStore.php';

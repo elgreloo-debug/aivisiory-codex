@@ -5,6 +5,8 @@ services:
     environment:
       AIVISIORY_ENABLE_MOCK_WORKFLOW: 'NO'
       AIVISIORY_PILOT_LIMITS: 'YES'
+      AIVISIORY_HTTP_DEADLINE_ENABLED: 'YES'
+      AIVISIORY_HTTP_DEADLINE_SECONDS: '30'
       AIVISIORY_GROQ_PRODUCTION_DISPATCH: 'DISABLED'
       AIVISIORY_GROQ_CUSTOMER_BILLING: 'DISABLED'
       AIVISIORY_GROQ_TEST_MODE: 'NO'
@@ -13,6 +15,7 @@ services:
     # Web temporary data shares the512MiB cgroup budget; no persistent data belongs here.
     tmpfs:
       - /tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777
+      - /run/aivisiory-http-deadlines:rw,nosuid,nodev,noexec,size=1m,nr_inodes=256,mode=0700,uid=33,gid=33
     # DB,actual Apache rendering and same-cookie session persistence; no cookie files.
     healthcheck:
       test: [CMD, php, scripts/web_ready.php]
