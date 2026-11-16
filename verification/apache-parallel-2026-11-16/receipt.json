@@ -1,0 +1,82 @@
+{
+  "status": "PASS_BOUNDED_APACHE_PREFORK_SELECTED_PROFILE",
+  "base_commit": "d5c44553e4cd1a1188d67b18694cb2068e955452",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "Candidate prefork4 workers and request-read timeouts;short selected saved-small-report read/replay and own raw sockets;not deployment or maximum-report endurance",
+  "verification": {
+    "policy_checks": 24,
+    "parallel_checks": 25,
+    "header_checks": 23,
+    "body_checks": 23,
+    "parallel_seconds": 60.826,
+    "clients": 8,
+    "cycles": 1519,
+    "http_totals": {
+      "read200": 1519,
+      "replay200": 1501,
+      "busy429": 18
+    },
+    "pair_p95_seconds": 0.745,
+    "pair_max_seconds": 0.866,
+    "max_sampled_memory_current_bytes": 27873280,
+    "memory_value_is_not_peak": true,
+    "saturated_apache_processes_including_parent": 5,
+    "header408_seconds": 10.121,
+    "body403_seconds": 20.02,
+    "body_timeout_independently_logged": true
+  },
+  "known_fixture_error": {
+    "initial_declared_body_bytes": 100000,
+    "login_contract_bytes": 16384,
+    "observed413": "Correct size refusal,not proof of mod_php timeout status mapping",
+    "corrected_declared_bytes": 8000,
+    "independent_controls": "Complete body403 promptly,stalled body403 after20s andreqtimeout log. CSRF expectation preserved."
+  },
+  "reuse_note": "60s/header runs preceded only body maximum/info logging refinement;prefork/RAM/CPU/PID unchanged. Final policy/body probe validate changed branch;60s not repeated.60s constant-progress body boundary remains untested.",
+  "safety": {
+    "existing_containers_restarted": false,
+    "own_container_fixture_cleanup": true,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "production_enabled": false,
+    "pilot_globally_enabled": false
+  },
+  "remaining": [
+    "Maximum-report/fresh-compute sustained load",
+    "Constant-progress body at60s maximum",
+    "Writable layer/uploads/disk budget",
+    "Synchronous HTTP incomplete frames/CPU deadline/DB-loss",
+    "Host-wide and production rollout acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/apache_parallel_stage_20261116.json": "873bac13061327a181919a48eb92c38be0f3273126700d0ef1a4328327afe593",
+    "docs/CODEX_PROGRESS.md": "faa4657d58d35f4337029dac77e7c96f0035057c3adc67902b2b4a9f78aafd17",
+    "docs/CURRENT_STATUS_RU.md": "efbbbc8dc402ce227e1b43ef63d8952f390a880a3887b46d332b493fab1a2083",
+    "docs/WORKER_QUEUE_BUDGETS_RU.md": "f253d398f824aa500d57fca6dd2091be8d3bc64839403d3416981b436782b881",
+    "infra/apache-pilot-budget.conf": "f1c1ed445199447d9592edb4e70ac9e094670ff531f90919a641d0029738fd43",
+    "infra/compose.worker-budgets.yml": "44248fd327e7a8a3fe4cce38af06d9302291fb2dd8d828f14308c3d4fec57c22",
+    "public/login.php": "21c6b1bc1f7ff45c00b576ff7fb496833a00229fe7d0daaa9ca024c941db833e",
+    "tests/validate_web_worker_budget_20261116.py": "2210e008dc67105dfa5c5f8ecde2415d65cefc5220265cee1c4b385f3d38fe79",
+    "tests/web_container_budget_smoke_20261116.py": "b7783ff06202a554f8c4884b01b70bc5a6d55cd6795636939dda08c37aa923ea",
+    "verification/apache-parallel-2026-11-16/body-cause/apache.json": "3210578ef6dbe7473b6a470f6558249bd6a23406c6319cddeefdc936990e74af",
+    "verification/apache-parallel-2026-11-16/body-diagnostic/apache.json": "d485594e78356bfb23ff7b4172ee81180a064258b002f604cd9fc16ea76cb5f0",
+    "verification/apache-parallel-2026-11-16/body-timeout/apache.json": "b14e7df43bfe3bb498d53dcaf9f15d242e274a7e2177104833c54bd31d0cadf8",
+    "verification/apache-parallel-2026-11-16/body-within-contract/apache.json": "3506bd5dbdea8d62ba90965020bafa0e7086e3860da8bcaf9505886218fd597d",
+    "verification/apache-parallel-2026-11-16/header-saturation/apache.json": "b898706335a4823015ec4668439c3a57d1c6ad1c91f41b367f7b969b19e5f77b",
+    "verification/apache-parallel-2026-11-16/health.json": "786abceaa17ad59d72c61a86b249e4f4772b2f1f62fbe7a71a1a4aef32533962",
+    "verification/apache-parallel-2026-11-16/http/apache.json": "4c36159cbf16887716f76d5d8e63762b88ee3b5ebc588f941d1cbe855f7e84b8",
+    "verification/apache-parallel-2026-11-16/policy-final-r2/policy.json": "7531d7ec7229838fb7f65ffaf48fc1088cb9fd554efa8f4386f0d268cc1f0304",
+    "verification/apache-parallel-2026-11-16/policy-final/policy.json": "7531d7ec7229838fb7f65ffaf48fc1088cb9fd554efa8f4386f0d268cc1f0304",
+    "verification/apache-parallel-2026-11-16/policy/policy.json": "935d43493abc97526ec08ae642e3c6a6921d1bbb17225546c08a41f8cf51789c",
+    "verification/apache-parallel-2026-11-16/source-readiness.json": "d30d1363c13f235bbd9d9c32b3666c3ef955868418e1e6cdbe10cf386c23593c"
+  }
+}

@@ -37,9 +37,9 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 POST/тяжёлыеGET защищены,обычныеreads/control исключены;ACL/session/429/localization/release проверены. Исправлен PageSetPDF. [POST](../verification/synchronous-analysis-gate-2026-11-15/receipt.json),[GET](../verification/heavy-get-admission-2026-11-15/receipt.json). ОбщийHTTP+queue бюджет ниже.
 
-## Общий HTTP+worker бюджет — текущая точка
+## Общий HTTP+worker бюджет — завершённый локальный этап
 
-4/4 локально, +4: при pilotYES один общий active/project для защищённых HTTP и offline/SEO/Groq; queued2 сохранён. HTTP проверяет очереди под коротким общим mutex, worker учитывает sync lock, SQL selection пропускает занятый проект.6 process races, held-slot/refusal/retry/финансы/другой проект;100 shared checks, всего9PHP-профилей PASS. HTTP72+Groq42+offline44=158 PASS, owncleanup, DB/operationsREADY, очереди пусты. Старый разрушительный SEO test защищённо SKIP/exit2 (runnerFAIL): пустая БД недоступна, защиту не обходили; реальные текущие SEO paths проверены безопасными профилями. [Receipt](../verification/combined-work-budget-2026-11-15/receipt.json),[rollout](WORKER_QUEUE_BUDGETS_RU.md). Pilot/production/billingoff; полные0/35,0/349 иNO_GO. Далее: deadline и fencing при DB-loss, CPU/RSS/disk и другие endpoints.
+PilotYES:active1/project для защищённыхHTTP иoffline/SEO/Groq,queued2;общийmutex,SQLselection пропускает занятыйпроект.6processraces,9PHP/158HTTPchecks,owncleanup. СтарыйdestructiveSEOtest защищённоSKIP,текущиеSEOpaths принятыбезDROP. [Receipt](../verification/combined-work-budget-2026-11-15/receipt.json). Неhost/deadlineприёмка,flags off.
 
 ## Offline parent/child PDO — завершённые локальные этапы
 
@@ -49,9 +49,13 @@ JobSupervisor наблюдает parent и штатный child, сохраня�
 
 PilotYES bounded CLI ChildConnectionGuard: handshake доclaim/recover/tick,readonlyprobe2s/grace3s,протокол удалён изstdout,review безloop/resend/reset.8PHP-профилейPASS;общийfault иреальныеwrapper happy paths раздельно,неprovider-outageприёмка. [Receipt](../verification/cli-worker-db-guard-2026-11-15/receipt.json). Production/billing/pilotoff.
 
-## Web budget / Apache HTTP500 — текущая точка
+## Web budget и HTTP500 — завершённый локальный этап
 
-4/4,+4: подготовлены web512MiB/CPU1/pids64/log1MiB×2 иDB+HTTP health, без rollout. Реальный Apache выявил0600 уConnectionRetry иещё31src/public PHP/JS. Только32 Git-identical/nonsecret исходника исправлены0644; config/private/данные не тронуты. Broad chmod отклонён auto-review, не выполнен; узкая альтернатива разрешена. Новый read-only `scripts/check_runtime_source_permissions.py` +AGENTS предотвращают незаметную регрессию;Git read-bits не хранит.18Compose/negative и17isolatedApache checks PASS: cgroups,health,save/replay/read,owncleanup. [Receipt](../verification/web-budget-policy-2026-11-16/receipt.json). Действующие контейнеры не менялись,DB/operationsREADY,queues empty,flags off. ДалееApache concurrency/endurance,disk иsynchronousHTTPdeadline/DB-loss;не productioncapacity. Полные0/35,0/349;NO_GO.
+Кандидат web512MiB/CPU1/pids64/log rotation иDB+HTTPhealth. Исправлены mode0600 у32Git-identical src/publicPHP/JS;config/private не менялись,broadchmod отклонён и заменён узкимreview. Read-only source preflight/AGENTS обязательны,Git read-bits не хранит.18policy/17Apachechecks. [Receipt](../verification/web-budget-policy-2026-11-16/receipt.json).
+
+## Apache prefork / parallel — текущая точка
+
+4/4,+4:кандидатprefork4workers/recycle100/keepalive2s,header10–20/body20–60s read-timeouts;неCPUdeadline.60.826s/8clients:1519GET200,1501replay200,18expected429;одинreport,OOM0,p95pair0.745s. Отдельно насыщение4workers+parent/408через10.121s иstalled8kbody403через20.020s сreqtimeout-log;complete8k403быстро. Ранние100kbody probes выходилизаlogin16KiB иполучалиправильный413,fixture исправлена,ожиданияCSRF неослаблены.24policy/25parallel/23header/23bodychecks PASS;owncleanup,DB/operationsREADY,queues empty,flags off. [Receipt](../verification/apache-parallel-2026-11-16/receipt.json),[границы](WORKER_QUEUE_BUDGETS_RU.md). Безdeploy. Далееmaxreport/freshcompute,endurance,steady-progressbody60s,disk иsynchronousHTTP неполное тело/CPUdeadline/DB-loss. Полные0/35,0/349;NO_GO.
 
 ## Следующий шаг и блокеры
 
