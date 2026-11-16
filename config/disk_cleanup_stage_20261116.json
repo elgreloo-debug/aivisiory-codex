@@ -1,0 +1,24 @@
+{
+  "version": "disk-cleanup-20261116-v1",
+  "completed": 3,
+  "total": 3,
+  "scope": "Verified closed-binlog archival/purge,empty-table physical compaction,post-cleanup integrity/readiness",
+  "criteria": [
+    {
+      "id": "closed_logs_preserved_compressed",
+      "state": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "empty_table_space_reclaimed_without_row_loss",
+      "state": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "git_backup_runtime_readiness_verified",
+      "state": "COMPLETE_LOCAL"
+    }
+  ],
+  "evidence": "verification/disk-cleanup-2026-11-16/receipt.json",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "production_enabled": false
+}

@@ -1,0 +1,11 @@
+{
+  "state": "READY",
+  "admitted": true,
+  "profile": "parallel_fresh_maximum",
+  "free_bytes": 3600224256,
+  "required_bytes": 2818572288,
+  "reserve_bytes": 1073741824,
+  "free_inodes": 430567,
+  "required_inodes": 3072,
+  "policy": "Conservative bounded local test budget;no allocation,cleanup or production guarantee"
+}

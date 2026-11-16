@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "private_archive": ".local/binlog-archive-20261116-cfb9b303e5d9/closed-binlogs.tar.gz",
+  "archive_excluded_from_git": true,
+  "archive_bytes": 38802794,
+  "archive_sha256": "53671193349081ea788d0aaf1e674d6d5e7c128b68b03ff538b4e08c07749755",
+  "verified_members": [
+    {
+      "name": "binlog.000032",
+      "bytes": 1075001778,
+      "sha256": "89fc2d667a4dbb33019fd8e6805eb57eaab8d49b5137901e564e0e6876b41452",
+      "events_crc32_verified": 176316
+    },
+    {
+      "name": "binlog.000033",
+      "bytes": 571436132,
+      "sha256": "e06de23cb0228256b9e8d3a578fce7bab2c979f7eeadf34f5e0b0560ec733904",
+      "events_crc32_verified": 2955
+    }
+  ],
+  "active_preserved": "binlog.000034",
+  "replication_channels": 0,
+  "purge": "Only byte-equal SHA256/CRC32-verified closed originals removed via MySQL PURGE",
+  "no_keys_or_user_rows_deleted": true
+}

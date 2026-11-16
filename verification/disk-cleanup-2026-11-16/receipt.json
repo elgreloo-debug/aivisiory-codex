@@ -1,0 +1,39 @@
+{
+  "status": "PASS_SCOPED_SAFE_CLEANUP",
+  "stage": "3/3",
+  "free_before_bytes": 1820135424,
+  "free_after_bytes": 3600220160,
+  "net_freed_bytes": 1780084736,
+  "preserved": [
+    "All205currentDBrowsand78tables",
+    "Oneauthenticated177rowbackup",
+    "Oneprivatecompressedoriginalbinlogarchive",
+    "Newactivebinlog34",
+    "Keys/settings/sealedproofs/Githistory/2activeimages/DBvolume"
+  ],
+  "not_claimed": [
+    "New205rowbackuprestore/PITRdrill",
+    "FreshorparallelloadruntimePASS",
+    "Full35service/349factoracceptance"
+  ],
+  "runtime_product_changed": false,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "sha256": {
+    "config/disk_cleanup_stage_20261116.json": "5bdd79598a634f2cb8eeb9fd7135d43e1c19ba7c8bbf54cadd0198f4d7ac1db9",
+    "config/local_next_ten_tasks_20261116.json": "d1f05ce4c7d3117e3822c897a7ec217ee4de3bfc36cf45629141a6216449e950",
+    "docs/CODEX_PROGRESS.md": "06a5477a7abc677d820868cd23777ccc95cb90bd196ae1eafbcbf4f262dfab9e",
+    "docs/CURRENT_BASELINE_STORAGE_RU.md": "1c2131d5fa99b4c7b6b0bf243f1003f3e8469fa5896122169a78fc4fe8388344",
+    "docs/CURRENT_STATUS_RU.md": "1d4afe0f9e86ed1b95089c85a8be905e6a1ae363074c37dc6cf74b629e447c92",
+    "docs/DISK_CLEANUP_20261116_RU.md": "731442c4ad83bfe0dc2b609846dc8d94f752c1e43be923baad8cc3bb41842c15",
+    "docs/LOCAL_CAPACITY_PLAN_20261116_RU.md": "6cb6955b18d0138953bb581ca4dedb4e4d484b7818817fd8912a61821a308364",
+    "docs/SAFE_STORAGE_CLEANUP_RU.md": "c155002181195174026466d2bb8d25879739d19227f24aaa13d5742984e3448a",
+    "verification/disk-cleanup-2026-11-16/binlog-archive.json": "39330a5494a3db9b488f92a21c0b1b6ae4a7ed8a4fd92b299ee5975707a60b00",
+    "verification/disk-cleanup-2026-11-16/empty-table-compaction.json": "9b8aa40fd17faa18ee85cb780b47a252e230a4b712d9c42734eb18ea763bb69a",
+    "verification/disk-cleanup-2026-11-16/fresh-preflight.json": "5a4a6248e1dc247c8fac5f268d04d88ee0f140a68367f729b94276aeae4faad4",
+    "verification/disk-cleanup-2026-11-16/git-maintenance.json": "a3e45db53c4bc170c3fce4fd75e63563142b9115f8c97ff511958afc172d7cbd",
+    "verification/disk-cleanup-2026-11-16/parallel-preflight.json": "326dda1f7019741fa533533774c8e0024e05747362cc5caf7b40f6ae317607ff",
+    "verification/disk-cleanup-2026-11-16/readiness.json": "6e9309e924b7fac2d3f54780b9783fb1714c87ca0a51e9afa931dd54e44ed77b",
+    "verification/disk-cleanup-2026-11-16/summary.json": "d5b3ad3d5a31001ac9de8707f1fab109f5e8ec576f621ffb6b265c0e10640331"
+  }
+}
