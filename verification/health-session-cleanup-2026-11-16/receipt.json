@@ -1,0 +1,60 @@
+{
+  "status": "PASS_SCOPED_LOCAL_TASK",
+  "base_commit": "edcb5bf8d6fbec84cdc6e694b3c5fedc7bce52fc",
+  "task_scope": "config/local_completion_six_tasks_20261116.json",
+  "verification": {
+    "authoritative_http": "http-failure/apache.json",
+    "apache_checks": 44,
+    "final_guards": "verification/local-completion-matrix-2026-11-16/guards.json",
+    "scoped_secret_and_local_links": "PASS"
+  },
+  "reuse_note": "Later unrelated opt-in harness branches do not invalidate selected scenario. Browser JS unchanged. Storage integration precedes strict partial-write checks,which final15-unit regression covers;no duplicate LOW fill run. Health final44-check profile covers finally-cleanup and20 healthy probes. Historical setup failures retained.",
+  "safety": {
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "existing_containers_restarted": false,
+    "applied_to_existing_containers": false,
+    "own_cleanup_errors": [],
+    "production_enabled": false,
+    "pilot_globally_enabled": false
+  },
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/local_acceptance_overlay_20261116.json": "be3996619e7702f30218807d80e865ab7337405784fc1b2710e679089c663113",
+    "config/local_completion_six_tasks_20261116.json": "0e42d6cab1de7576449f11fa7d8ef01a7ec428b03bea27476e9e02034c58bdae",
+    "docs/CODEX_PROGRESS.md": "1ccccaed2ab12ac77c344e2faf81ffbd1824f24d47543cc104ff357d280e537a",
+    "docs/CURRENT_STATUS_RU.md": "9842e1b06f0ebe8c877af6a92ad0af6851c7b762e2d77abd24aefc172db253f3",
+    "docs/LOCAL_COMPLETION_RU.md": "6446ea832b953a9b7975b79232276a7870db939dc84624f1c9c314bf4d5fa57f",
+    "docs/LOCAL_SIX_TASKS_RU.md": "a26022a293fa901f69bd70db71781bf13c69f43597f430b720fddf7ce50bf013",
+    "public/login.php": "c2e1523ac969c405c37ab63226adc4386f1a88837af166d899bf6d7cc19d644f",
+    "scripts/local_acceptance_status_20261116.py": "5a2e1bf0c84e7afd90a1d2b587ccf12481153ff14cf7fe59074d4aa8db4798f2",
+    "scripts/web_ready.php": "dfa058ab6897ed63b048e0662356c1d580e1f73069808ec8706eb4f9be6b3102",
+    "scripts/web_storage_health.php": "3e4fb0ed16c06a625ba2690fee55727fcc0d15bca57d33e064793914ed7c03ed",
+    "src/Account/AnonymousSessionCleanup.php": "296d27984b06560b6fd7d977e49a7fecc4bf9ef11c409eafa51925319691846c",
+    "src/Operations/StorageAlert.php": "e7bf4ab9c1eabd01819d4790ed1e50e6b52f7c52d75f52a9d9fc012c53416732",
+    "tests/anonymous_session_cleanup_20261116.php": "bc0e326b48a0f4eaf029f80bb6f6c990684fb7b90ed6df7a16e02a3a74ed912c",
+    "tests/fixtures/health_login_corrupt_second_get_20261116.php": "adfbd4136d7b7186e557ff9028249bb0a2b6c91e4b024103e689fb9e9c79ec16",
+    "tests/fixtures/mysql_commit_ack_proxy_20261116.py": "0eee6fbb4587bde8dc7ba2b14266c15a8c18f5ec0b7ddbf71330fa2ae0cb647b",
+    "tests/storage_alert_20261116.php": "6f7e2685da0b5308ad7d885197719004690615f64eab42ba4218427e2d6261f4",
+    "tests/support/browser_pending_recovery_20261116.py": "568b1414c74bb2f23eb22e7c1b0d5c0d8163e85752a7f5989bf9ce2c1a917d26",
+    "tests/web_container_budget_smoke_20261116.py": "feab18a028aec923f7497fe06d9c55036eecbf5d70ea2f24f7a490a6bcf86547",
+    "verification/browser-pending-recovery-2026-11-16/http-r2/apache.json": "ec12c7521ed8129c03cb83d35d7e8cb89d72bdb7aaf8a707c377a337469a29be",
+    "verification/browser-pending-recovery-2026-11-16/http-r3/apache.json": "862ed29c9789c8bcb83519961869794405846fe3176c951179455906c9b3b454",
+    "verification/browser-pending-recovery-2026-11-16/http/apache.json": "ec12c7521ed8129c03cb83d35d7e8cb89d72bdb7aaf8a707c377a337469a29be",
+    "verification/health-session-cleanup-2026-11-16/account-http/account_http.json": "9dd0fc7804877b45f25aade6688e7cd92fa16500a96535131d01247a290d1aa9",
+    "verification/health-session-cleanup-2026-11-16/http-failure/apache.json": "3d26fad2f0f0c1a2dd80c8a5ce1c761a8703206b87fb3330fdb1fdece3c987e1",
+    "verification/health-session-cleanup-2026-11-16/http/apache.json": "708a2889643b74719256dab535c4b76ef866d01ef1f1b6c6c1afbe06420ccbbc",
+    "verification/http-before-write-disconnect-2026-11-16/http/apache.json": "e4cb834762928a85cce3d4b1feadd41f4d5d95312a7873bb9246b89901bc38f3",
+    "verification/local-completion-matrix-2026-11-16/deadline-review.json": "c75c89d349f85418f879bbca9efbd381c95b833aa60018ac48fe369f833b7912",
+    "verification/local-completion-matrix-2026-11-16/guards.json": "06ba6a87fff52635c7aa6c2fee2d3d1f453eff7c5f3cdfb35dbebaa8e1cf03de",
+    "verification/local-completion-matrix-2026-11-16/summary.json": "0f800e1876aee1b1261564fcbd8467b99f50a54b4adb01a444b936c8b300163f",
+    "verification/local-storage-alerts-2026-11-16/http/apache.json": "9f9ea87e84c655523143700be114e76d589466b1fdd9a4182c354ce35575a54c"
+  },
+  "scope": "Own pure-CSRF session cleanup only;never user-data/authenticated session. Successful and failed secondGET probes tested;not general retention or abrupt-kill cleanup.",
+  "unit_checks": 14,
+  "dependent_account_http_checks": 61
+}

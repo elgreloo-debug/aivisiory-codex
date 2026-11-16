@@ -1,0 +1,94 @@
+{
+  "version": "local-six-tasks-20261116-v1",
+  "scope": "Six tasks explicitly proposed in this conversation;criteria/scoped limitations preserved",
+  "completed": 5,
+  "total": 6,
+  "complete_percent": 83.3,
+  "tasks": [
+    {
+      "id": "browser_retry",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Same-page manual retry after503/network loss retains same key and returns committed report;edited input receives new key",
+      "evidence": [
+        "verification/browser-pending-recovery-2026-11-16/receipt.json"
+      ],
+      "limits": [
+        "Chromium EN/RU/UA only",
+        "not tab close/reload persistence or all service clients"
+      ]
+    },
+    {
+      "id": "database_faults",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected generic local-reports path:disconnect before write,inside transaction before COMMIT,and delayed read;safe failure,rollback/recovery/idempotency",
+      "evidence": [
+        "verification/http-before-write-disconnect-2026-11-16/receipt.json",
+        "verification/http-precommit-disconnect-2026-11-16/receipt.json",
+        "verification/apache-db-read-timeout-2026-11-16/receipt.json",
+        "verification/http-commit-ack-loss-2026-11-16/receipt.json"
+      ],
+      "limits": [
+        "not all SQL phases or financial transactions",
+        "read fault is controlled response delay,not host-wide network failure"
+      ]
+    },
+    {
+      "id": "http_deadline",
+      "state": "OPEN_IMPLEMENTATION",
+      "criterion": "Overall wall-clock bound for selected HTTP routes with confirmed stop/resource release and no automatic write retry",
+      "evidence": [
+        "verification/local-completion-matrix-2026-11-16/deadline-review.json"
+      ],
+      "remaining": [
+        "Choose and implement full-request supervision",
+        "Cover session lock/authentication/DB/CPU/response phases",
+        "Test expiry/completion races,confirmed stop and ambiguous commit reconciliation"
+      ],
+      "needs_external_api": false,
+      "needs_owner_permission_for_normal_local_implementation": false,
+      "limits": [
+        "connect timeout2s and read inactivity10s are not overall HTTPdeadline",
+        "pcntl functions absent in inspected CLI image;Apache capability not separately measured"
+      ]
+    },
+    {
+      "id": "acceptance_matrix",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Fixed six-task scope,each criterion/status/evidence/remaining explicit;no guessed overall project percent",
+      "evidence": [
+        "config/local_completion_six_tasks_20261116.json",
+        "verification/local-completion-matrix-2026-11-16/receipt.json"
+      ],
+      "limits": [
+        "denominator6 applies only to this local list,not all launch directions or35/349"
+      ]
+    },
+    {
+      "id": "local_storage_alerts",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Local private LOW/UNKNOWN/recovery notifications,dedup,rotation and no secrets;actual tmpfs samples",
+      "evidence": [
+        "verification/local-storage-alerts-2026-11-16/receipt.json"
+      ],
+      "limits": [
+        "explicit CLI --alerts opt-in",
+        "scheduled/external delivery not enabled"
+      ]
+    },
+    {
+      "id": "health_sessions",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Repeated successful health probes discard own pure-CSRF session;authenticated/user-data sessions cannot be discarded",
+      "evidence": [
+        "verification/health-session-cleanup-2026-11-16/receipt.json"
+      ],
+      "limits": [
+        "not general session retention",
+        "abruptly killed/incomplete probes still need general retention"
+      ]
+    }
+  ],
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "production_enabled": false
+}

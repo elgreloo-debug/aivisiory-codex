@@ -1,6 +1,6 @@
 # Текущее состояние — 16 ноября 2026
 
-В текущем запуске закрыты два локальных HTTP transaction fault этапа — **3/3 и3/3**. До COMMIT:503/rollback иодинновыйreportприsame-keyretry. ПотеряserverCOMMITOK:503,reportужесохранён,retryвернулего бездубликата.28+28checksPASS. [Область](HTTP_TRANSACTION_FAULTS_RU.md). Неallwrite-routes/payments/P05semanticacceptance;absoluteHTTPdeadline,nodecrash,browserpending/manualприёмка открыты. Продуктовыйretryкод/рабочиесервисы/defaultflagsнеизменны,production/API/billingoff,NO_GO.
+В согласованном списке шести локальных задач выполнено **5/6(83,3% этого списка)**:browserretry,выбранныеDBfaults,единыйиндексматрицы,локальныestoragealerts иownhealthsessioncleanup.91/28/59/44HTTPпроверки,14+15unit и61accountPASS. [Точныеобласти/остаток](LOCAL_SIX_TASKS_RU.md). ОбщийHTTPdeadline остаётсяOPEN_IMPLEMENTATION;APIдлянего ненужны. Полнаяприёмка0/35,0/349;общийпроцентпроекта не вычислен. Рабочиеданные/defaultflags/workingcontainersнеизменены;production/API/billingoff,NO_GO.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 

@@ -16,6 +16,12 @@ if(getenv('AIVISIORY_PILOT_LIMITS')==='YES'){
 }
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 $t=AccountText::get($lang);$error=false;$message='';
+if($method==='POST'&&($_POST['action']??null)==='health_session_cleanup'){
+ require_once __DIR__.'/../src/Account/AnonymousSessionCleanup.php';
+ try{AIVisiory\Account\AnonymousSessionCleanup::discard($_POST['csrf']??null);http_response_code(204);}
+ catch(Throwable $e){http_response_code($e->getMessage()==='ANONYMOUS_SESSION_CLEANUP_FAILED'?503:403);echo 'Forbidden';}
+ exit;
+}
 if($method==='POST'){
  try {
   Security::requireCsrf($_POST['csrf']??null);
