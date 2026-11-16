@@ -34,17 +34,9 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 [Receipt](../verification/pilot-fresh-maximum-2026-11-16/receipt.json),[критерии](../config/fresh_maximum_stage_20261116.json):300.323s/30fresh201 EN/RU/UA,41PASS. 365points/URL2048B/358oracle signals+advice;read-byte integrity/replay/exactcount. Cyclemax1.066s,p950.975s;samplememory49.34MB,pids5,noOOM,actualdeadline30. Own report deleted after each verification to bound storage;not retained-archive/rate-limit/concurrent compute/SLA. Initial unbounded run interrupted safely atdiskpressure;cleanup0. Binlog still grows despite rowdeletion;capacity/PITRretention remainsOPEN. Noactivebinlog/backup/userdatadeletion. Aftercleanup1.7GiBfree,DBready. Priorfailedsetup checked clearedsettings;fixed actualcontainerpolicyquery.
 
-## Дополнительная смысловая сверка —2/2
+## Предыдущие выбранные локальные пакеты
 
-[Receipt](../verification/decline-semantic-extension-2026-11-16/receipt.json):8literal cases,independentFraction4/5+Decimal/calendar;924executor checks,4metrics×EN/RU/UA. Year/leap boundary,zeros/recovery,smallcounts,rounded20versusexactthreshold,maxsafeintegerbelow/above/exact. Evidence identity/advice count/repeat verified;product unchanged. Initial test assumedint instead of normalizednumeric;exactdecimalvalues verified. NoDBwrites/providers/PDFload. Это расширение прежних40fixtures,не закрытие полной смысловой/manual/source приёмки.
-
-## Представление новых смысловых примеров —2/2
-
-[Receipt](../verification/decline-semantic-presentation-2026-11-16/receipt.json):114checks,2cases×EN/RU/UA,HTML+actualUnicodePDFtext;maxsafeinteger/zeros/recovery,точныечисла/даты/page/timezone/sourcewarning,renderimmutability.6smallPDFsinmemory,безDB/API,неvisual/PDFUA. Runtimeнеизменён. `python3 scripts/launch_progress_20261116.py` даёт повторяемыйsnapshot:34workstreams(P0=8/P1=11/P2=5/P3=9/P4=1),1779overlappingcriteria;overallpercentNone,formalservices0%,factors0%. Completedlocalstages100% каждый неусреднять вprojectreadiness.
-
-## Список12локальных задач —12/12(100%этогопакета)
-
-[Список/scope](../config/local_twelve_tasks_20261116.json),[receipt](../verification/local-twelve-tasks-2026-11-16/receipt.json),[локальныйсмысл](PILOT_LOCAL_CONTRACT_REVIEW_20261116_RU.md),[deploy/rollback](LOCAL_DEPLOY_ROLLBACK_20261116_RU.md). Матрица12pilotcriteria обнаружила6oldruntime drifts;историческиеproofs сохранены,актуальные проверки прошли. Context30/quality52/calendar92/URL116/comparison52/chain40;семантика1376/numeric16/qualitytruth1504. New8cases savedMySQL24profiles/442checks;errors31keys/97;negativeimports39;form101keyboard/focus/livehooks;operatorquery18+mockACL/audit18;operationsconfig29+4,retention9+previewlegalhold7. Read-onlymigrationplan/status,DB/opsready. No production/API/customerbilling. Ограниченияselectedscopes явные вconfig;12/12неполнаяприёмка35/349. ManualSafari/screen-reader/PDFUA,provider/source,production/restore/SLA не закрыты.
+[Список12задач](LOCAL_TWELVE_TASKS_20261116_RU.md) закрыт12/12 вявныхselectedscopes,неfullserviceacceptance. Дополнительныесемантические8cases924checks/PDFpresentation114 иновые24MySQLprofiles442 входятвlinkedproofs. Свежиелокальныеформы101/словари97/negativeimports39/operatorACL/retention/deploypreparation ранееPASS. Историческиепротоколы сохранены,неповторятьбезsource/scopeоснования.
 
 ## Ёмкость и release-preparation —3/10следующихэтапов
 
@@ -54,6 +46,10 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 [Отчёт](DISK_CLEANUP_20261116_RU.md),[receipt](../verification/disk-cleanup-2026-11-16/receipt.json). Free≈1.70→3.35GiB,+≈1.66GiB. Binlog32/33(1.646GB)→одинprivatearchive38.8MB,SHA256и179271eventCRC32PASS;fsyncmanifestдопоследующегоштатногоPURGE,replication0,active34сохранён. OPTIMIZE4точнопустыхтаблиц:DDL/COUNTидентичны,все78table-rowdigests/205rowsunchanged,schema175→14MiB. Existingencryptedbackup177rowsunchanged/authenticated,необъявленновым205rowrestore;archive/activePITRchainсохранены. Gitgc --no-prune:objectIDs/refs/fsckPASS. Code/keys/proofs/userrows/DBvolume/2imagesсохранены. DB/ops/migrations/2containershealthyPASS. Новыеfresh/parallelcapacityREADYбезизмененияпорогов;runtimeнагрузкаещёнезапускалась.
 
+## Параллельныйfresh и потеряworker —5/10,+2
+
+[Контракт](PARALLEL_FRESH_WORKER_LOSS_20261116_RU.md),[receipt](../verification/pilot-parallel-fresh-2026-11-16/receipt.json). 106ApachechecksPASS:3локали×2проекта,365points/URL2048B/358signals,9freshreports,2concurrentregisteredPHP,read/replay/exactcount/project404. Sameprojectsamekey201/429,explicitreplay200. Samplememory59.55MB,pids8,noOOM;неsustained/SLA. Owncleanup0errors. Первыйharness429неучёлlocalizedmessage;исправленоожиданиепо существующемуконтракту,неproduct. Worker16PASS:own durablekeywordresearchjob/PHPchildSIGKILL,rollback/rowlockrelease,RUNNING→MANUAL_REVIEW;послеconfirmedstopexplicitFAILED→reserveRELEASEровно1,repeatALREADY_RELEASED,newrequestnewjob. Неcontainer/host/OOM/providerfault;реальныеAPI/fundsвыключены. Изменениятолькотесты/документация/configplanning,неruntimeproduct.
+
 ## Следующий шаг и блокеры
 
-ТеперьдоступныparallelfreshApacheвпределахbudgetиworker-lossнаexistingcontainer;выбратьпоP0,неповторятьстарыйsequentialtest. Ростbinlogконтролировать. ManualSafari/screen-reader/PDFUA,новыйrestoreсmaintenance,real-sourceиproductionгейты открыты. Полные0/35,0/349,NO_GO.
+Следующийдоступныйпункт:browserreloadpendingkey persistence;сейчасsame-pageonly. Далееnotificationfaults/selectedHTTP/security/PDFregression. Контролироватьcapacity/binlog;manualSafari/screen-reader/PDFUA,restoreсmaintenance,real-sourceиproductionгейты открыты. Полные0/35,0/349,NO_GO.

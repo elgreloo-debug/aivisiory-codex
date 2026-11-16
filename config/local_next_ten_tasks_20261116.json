@@ -1,7 +1,7 @@
 {
   "version": "local-next-ten-20261116-v1",
   "scope": "Ten next local stages proposed after scoped12/12;not full launch percentage",
-  "completed": 3,
+  "completed": 5,
   "total": 10,
   "tasks": [
     {
@@ -10,13 +10,16 @@
     },
     {
       "id": "parallel_fresh",
-      "state": "OPEN",
+      "state": "COMPLETE_LOCAL",
       "capacity_evidence": "verification/disk-cleanup-2026-11-16/parallel-preflight.json",
-      "note": "Capacity now READY after verified cleanup;concurrent runtime test not executed"
+      "note": "Three bounded two-project maximum fresh waves and same-key races EN/RU/UA;not sustained concurrency or SLA",
+      "evidence": "verification/pilot-parallel-fresh-2026-11-16/receipt.json"
     },
     {
       "id": "worker_loss",
-      "state": "OPEN"
+      "state": "COMPLETE_LOCAL",
+      "evidence": "verification/pilot-parallel-fresh-2026-11-16/worker-loss.json",
+      "note": "Selected durable local job/PHPchild process loss,rollback/review/explicitrelease/repeat;not container/host/provider failure"
     },
     {
       "id": "browser_reload",

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "DB_READY",
+    "OPERATIONS_READY"
+  ],
+  "own_apache_remaining": 0,
+  "existing_containers_restarted": false,
+  "provider_calls": 0,
+  "customer_charges": 0
+}

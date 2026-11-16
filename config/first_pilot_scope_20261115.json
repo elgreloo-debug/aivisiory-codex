@@ -1,5 +1,5 @@
 {
-  "version": "first-pilot-20261115-v10",
+  "version": "first-pilot-20261115-v11",
   "status": "NO_GO",
   "billing": "FREE_ONLY",
   "publication_authorized": false,
@@ -66,7 +66,7 @@
     "sustained_evidence": "verification/decline-content-sustained-2026-11-15/receipt.json",
     "content_calendar_advice_evidence": "verification/decline-content-advice-calendar-2026-11-15/receipt.json",
     "sustained_source_scope": "300-second profile binds preceding runtime hashes;calendar advice text changed afterward,not claimed as a fresh sustained run",
-    "next_local_task": "Full independent semantic pilot review;concurrent fresh maximum computation,node failures,manual Safari/screen-reader/PDF;archive/binlog growth under safe capacity plan",
+    "next_local_task": "Browser reload pending key persistence,notification faults,other selected routes/security/PDF regression;manual and external gates remain",
     "maximum_apache_evidence": "verification/pilot-apache-maximum-2026-11-16/receipt.json",
     "maximum_saved_read_replay_300s_evidence": "verification/pilot-apache-sustained-2026-11-16/receipt.json",
     "apache_db_read_timeout_evidence": "verification/apache-db-read-timeout-2026-11-16/receipt.json",
@@ -79,6 +79,8 @@
     "browser_pending_evidence": "verification/browser-pending-recovery-2026-11-16/receipt.json",
     "http_deadline_scope": "Three PHP handlers entry through flush;not ingress/Apache queue/host SLA;candidate only",
     "fresh_maximum_endurance_evidence": "verification/pilot-fresh-maximum-2026-11-16/receipt.json",
-    "fresh_maximum_scope": "300s/30 sequential fresh reports;EN/RU/UA;own report released after verification,not archive growth or rate-limit endurance"
+    "fresh_maximum_scope": "300s/30 sequential fresh reports;EN/RU/UA;own report released after verification,not archive growth or rate-limit endurance",
+    "parallel_fresh_evidence": "verification/pilot-parallel-fresh-2026-11-16/receipt.json",
+    "parallel_fresh_scope": "Three bounded two-project maximum fresh waves and same-project same-key races EN/RU/UA;not sustained concurrency"
   }
 }
