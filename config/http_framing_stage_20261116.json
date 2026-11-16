@@ -1,0 +1,38 @@
+{
+  "version": "selected-http-framing-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "stalled_declared_length_no_save",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "early_eof_and_chunk_terminator_refusal",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "complete_chunked_length_whitespace_replay",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "offline_create_and_disabled_billing_no_side_effects",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "endpoints": [
+    "/api/local-reports",
+    "/api/offline-jobs",
+    "/api/job-billing"
+  ],
+  "runtime_implementation_changed": false,
+  "production_enabled": false,
+  "evidence": "verification/http-framing-2026-11-16/receipt.json",
+  "remaining": [
+    "other endpoints and proxy/HTTP2 framing",
+    "ambiguous headers and compression limits",
+    "synchronous HTTP compute deadline and DB-loss",
+    "max-report endurance and disk budgets",
+    "real price/consent/reservation/provider acceptance"
+  ]
+}

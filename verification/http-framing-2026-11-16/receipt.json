@@ -1,0 +1,84 @@
+{
+  "status": "PASS_SELECTED_HTTP_FRAMING_WITHOUT_RUNTIME_CHANGE",
+  "base_commit": "3fd5f1fbe3b6614064e21ffa83edd7f07ed1d675",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "runtime_implementation_changed": false,
+  "scope": "Three JSON endpoints under actual isolated Apache;no result/job/financial write from selected incomplete frames. Not all endpoints or proxy configurations.",
+  "authoritative_profiles": {
+    "stalled_length": {
+      "artifact": "baseline/apache.json",
+      "checks": 20,
+      "status": 422,
+      "reports_after": 1
+    },
+    "report_matrix": {
+      "artifact": "matrix-final/apache.json",
+      "checks": 29
+    },
+    "offline_billing": {
+      "artifact": "jobs/apache.json",
+      "checks": 29
+    }
+  },
+  "positive_controls": [
+    "Complete split chunked JSON saves201",
+    "Content-Length and whitespace replay200 same report",
+    "Complete chunked offline create201 then ordinary cancel200",
+    "Complete quotes409 with existing empty verified price policy"
+  ],
+  "negative_controls": [
+    "Valid JSON prefix but missing declared tail timeout",
+    "Premature EOF before declared length",
+    "Missing final chunk terminator",
+    "Complete frame with invalid JSON",
+    "Incomplete offline create and billing quote/confirm"
+  ],
+  "financial_observations": {
+    "wallet_accounts_created": 0,
+    "billable_operations_created": 0,
+    "ledger_rows_created": 0,
+    "actual_prices_enabled": false
+  },
+  "reuse_note": "Stalled20s prefix proof reused after only test-driver/helper extraction;runtime endpoints unchanged. Local matrix rerun after shared raw_request helper added. No sustained/PDF/million-import rerun.",
+  "safety": {
+    "own_fixture_container_cleanup": true,
+    "non_disposable_helper_refused": true,
+    "existing_containers_restarted": false,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "production_enabled": false,
+    "pilot_globally_enabled": false
+  },
+  "remaining": [
+    "Other endpoints/proxy/HTTP2 and conflicting header/compression boundaries",
+    "Synchronous HTTP CPU deadline and DB-loss",
+    "Maximum reports/endurance/disk budget",
+    "Approved price/consent/reservation and actual provider acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/http_framing_stage_20261116.json": "8598977d0dde55fad8d6b501c837e8a99cd13a418420dd020cc2505eeecfa32e",
+    "docs/CODEX_PROGRESS.md": "673116ab88bcfcb7dd931999b7a1eea58e00603e410378d22de6bd6bac63a1e1",
+    "docs/CURRENT_STATUS_RU.md": "f34cddaf4a957e629855adb85ec4caae0a51ba2b362c0df5077bc666bd8e698a",
+    "docs/HTTP_FRAMING_RU.md": "89da2f76f848bb3b25ddef02d035454f4e2a079624d039cc8f2881dcfe986609",
+    "public/api/job-billing.php": "b55b51d558ae9b0695f02dbb731d46b257b97b74b1f7bebd81e491d73921c153",
+    "public/api/local_reports.php": "006b18eeab7acb0294216fd7530201be70d44a3571fa98e83f5e5a097d276693",
+    "public/api/offline-jobs.php": "b066d7914a25b64f04d40c0d45e16c3d86e527faa7bcb0955db46e5549e2016b",
+    "tests/support/HttpFramingFixture20261116.php": "1fe004a8dd7f2c8c6a7dd9f5d49453ce57efba0d283bf936511b83b403edc3b1",
+    "tests/web_container_budget_smoke_20261116.py": "ae2529160f8228c5c4537c066122f31929157488d0f0683d7cccde4899135a5b",
+    "verification/http-framing-2026-11-16/baseline/apache.json": "e1ce29769382f449464745de27fb85f3b08d61c4e07bc3732b97e1a6028b654a",
+    "verification/http-framing-2026-11-16/health.json": "c861e63cfba5ad18461de8f1af365642e5b247e1a52c1958315672b0e034f09f",
+    "verification/http-framing-2026-11-16/jobs/apache.json": "76fabc0fda07696775e349c69bf84ea3b024b360dfa96ddddbe1e936516d1b41",
+    "verification/http-framing-2026-11-16/matrix-final/apache.json": "399079f5e250c52bdcc40aa53559d0ecdf3860ed22ebecf8e10728f0c1b65ba9",
+    "verification/http-framing-2026-11-16/matrix/apache.json": "87bb2411ca5a7ddacef07a4c44ecf5526cd6779ceca8832cfd7fc574e9f51b35",
+    "verification/http-framing-2026-11-16/source-readiness.json": "d30d1363c13f235bbd9d9c32b3666c3ef955868418e1e6cdbe10cf386c23593c"
+  }
+}

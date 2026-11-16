@@ -1,6 +1,6 @@
 # Текущее состояние — 15 ноября 2026
 
-Текущий локальный этап Apache prefork/parallel **4/4**: кандидат4workers, bounded request reading и60s/8-client saved-report read/replay профиль.1519 GET,1501 replay,18 expected429; отдельно подтверждены потолок4workers,header408 иbody timeout сCSRF403/log. [Доказательства](../verification/apache-parallel-2026-11-16/receipt.json). Действующие контейнеры не переключались;max-report/endurance/disk/HTTP CPUdeadline иполная приёмка остаются,production выключен.
+Текущий локальный этап HTTP framing **4/4**: неполные frames отклоняются до report/job/finance; полный chunked иlength replay работают, цены остаются fail-closed. Runtime-правка не понадобилась.20+29+29 локальных HTTP checks PASS. [Проверенная область](HTTP_FRAMING_RU.md). Другие endpoints/proxy,HTTP CPUdeadline/DB-loss,maxreport/disk иполная приёмка остаются;production выключен.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 
