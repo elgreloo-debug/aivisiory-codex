@@ -1,0 +1,26 @@
+{
+  "version": "import-storage-recovery-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "seed_scoped_recoverable_imports",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "low_storage_read_and_project_isolation",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "cancel_replay_and_confirmed_erase",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "own_cleanup_and_storage_recovery",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "production_enabled": false,
+  "pilot_globally_enabled": false,
+  "evidence": "verification/import-storage-recovery-2026-11-16/receipt.json"
+}

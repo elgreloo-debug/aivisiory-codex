@@ -20,25 +20,11 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 Полные0/35 и0/349,146bounded/203unproven;[baseliner22](../verification/acceptance-control-2026-11-10-r22/summary.json). Production dispatch/billingoff,verified_fixed_prices.json пуст;deployment не доказан. Groq boundedActions неinvoice/full acceptance:[остаток](GROQ_CLOSURE_RU.md). [Аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV,11исправленыадресно,9DBPASS;не новыйfull regression. Metadata/content guards и216saved-text сверок историческиприняты:[metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md),[content](../verification/content-input-guards-2026-11-12/receipt.json),[savedtext](../verification/saved-text-oracles-2026-11-12/receipt.json);sourcehashes проверятьпоscope.
 
-## Очереди, индексы и выбор worker — локальные доказательства
+## Очереди и DB guards — предыдущие локальные этапы
 
-Общий queued2/active1 дляoffline/SEO/Groq,REVIEW hold,mutex/rollback/replay проверены.057:3 covering indexes,51migrations verified;150k synthetic archive/64checks,500blocked+1eligible/8contenders,NOT EXISTS≈16%меньшеreads. Однаbackupverified,не новыйrestore/productionSLA. [Budget](../verification/shared-queue-budget-2026-11-15/receipt.json),[index](../verification/shared-queue-index-2026-11-15/receipt.json),[selection](../verification/queue-selection-contention-2026-11-15/receipt.json). Общий HTTP+queue допуск ниже.
+Pilot queued2/active1/project объединяетHTTP/offline/SEO/Groq,REVIEWhold,mutex/rollback/replay.057:3indexes/51migrations,150k archive;выборпропускаетзанятыепроекты. [Queue](../verification/shared-queue-budget-2026-11-15/receipt.json),[index](../verification/shared-queue-index-2026-11-15/receipt.json),[selection](../verification/queue-selection-contention-2026-11-15/receipt.json),[HTTP+queue](../verification/combined-work-budget-2026-11-15/receipt.json). HeavyGET/PageSetPDFguard проверен;старыйdestructiveSEOtest SKIPбезDROP. Неhost/deadline/SLAприёмка.
 
-## HTTP admission — предыдущие локальные этапы
-
-POST/тяжёлыеGET защищены,обычныеreads/control исключены;ACL/session/429/localization/release проверены. Исправлен PageSetPDF. [POST](../verification/synchronous-analysis-gate-2026-11-15/receipt.json),[GET](../verification/heavy-get-admission-2026-11-15/receipt.json). ОбщийHTTP+queue бюджет ниже.
-
-## Общий HTTP+worker бюджет — завершённый локальный этап
-
-PilotYES:active1/project для защищённыхHTTP иoffline/SEO/Groq,queued2;общийmutex,SQLselection пропускает занятыйпроект.6processraces,9PHP/158HTTPchecks,owncleanup. СтарыйdestructiveSEOtest защищённоSKIP,текущиеSEOpaths принятыбезDROP. [Receipt](../verification/combined-work-budget-2026-11-15/receipt.json). Неhost/deadlineприёмка,flags off.
-
-## Offline parent/child PDO — завершённые локальные этапы
-
-JobSupervisor наблюдает parent и штатный child, сохраняет RUNNING/review/reserve при потере соединения; custom commands — opt-in. Handshake3s послеclaim, bounded probe2s, гонка завершения и финальный вывод учтены. [Parent](../verification/offline-db-loss-2026-11-15/receipt.json),[child](../verification/offline-child-db-2026-11-15/receipt.json).6PHP-профилей+52DEMO assertions;не host/cluster или unsupervised приёмка.
-
-## Groq/SEO/monitor guard — завершённый локальный этап
-
-PilotYES bounded CLI ChildConnectionGuard: handshake доclaim/recover/tick,readonlyprobe2s/grace3s,протокол удалён изstdout,review безloop/resend/reset.8PHP-профилейPASS;общийfault иреальныеwrapper happy paths раздельно,неprovider-outageприёмка. [Receipt](../verification/cli-worker-db-guard-2026-11-15/receipt.json). Production/billing/pilotoff.
+Offline parent/child PDO handshake/grace иCLIChildConnectionGuard сохраняютRUNNING/review/reserve приDB-loss,безresend/reset. [Parent](../verification/offline-db-loss-2026-11-15/receipt.json),[child](../verification/offline-child-db-2026-11-15/receipt.json),[CLI](../verification/cli-worker-db-guard-2026-11-15/receipt.json). Wrapperhappy иобщийfault раздельно,неprovider/clusterприёмка. Defaultflags off.
 
 ## Web budget и HTTP500 — завершённый локальный этап
 
@@ -64,17 +50,17 @@ Runtime endpoints не менялись:incomplete length/EOF/chunk/JSON→422 �
 
 4/4:read-only/tmp bytes+inode,LOW<8MiB/10% или<64inode/5%,UNKNOWN failclosed. Fixedstat/no shell,1sbounded. CLIJSON+web_ready preflight;30Apache/39unitPASS. [Receipt](../verification/web-storage-signal-2026-11-16/receipt.json). Неcleanup/deploy/alertdelivery;UIlogin добавленниже.
 
-## Pilot login storage refusal — предыдущий локальный этап
+## Предыдущие storage write guards
 
-4/4:pilot/login LOW/UNKNOWN→503 доsession/CSRF/password,EN/RU/UAalertбезформ/newcookie.54Apache/52DOM/42Chromium/61accountHTTP+policyPASS. [Receipt](../verification/login-storage-refusal-2026-11-16/receipt.json). Неallroutes/атомарнаягарантия.
+Pilot/login иобщиеaccountforms LOW/UNKNOWN→503 доsession,безформ/newcookie/tokenreflection;POSTanalysis/rawbatch+large защищеныаналогично. Normalizedcreate/append/finish ужеRAW_SOURCE_REQUIRED. [Login](../verification/login-storage-refusal-2026-11-16/receipt.json),[API](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json),[account](../verification/account-storage-refusal-2026-11-16/receipt.json). Неallroutes/atomicreserve;defaultflags off.
 
-## Pilot API storage refusal — предыдущий локальный этап
+## Import recovery при LOW — завершено в текущем запуске
 
-4/4:presessiongate POSTanalysis/rawbatch+large,503/Retry60/no-store,querylocale,NO bypass.86Apache/guardsPASS,no newreports/cookie,GETsaved200. [Receipt](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json). Неallroutes/atomicreserve.
+4/4,+4:76Apachechecks приLOWbytes/inodes:status1row,wrong-project404,cancel/replay,eraseconfirmation/erase/404 иrecovery. СобственныеB/Dfixtures/test-onlylargeflag иcleanup;продуктовыйкоднеизменён. [Receipt](../verification/import-storage-recovery-2026-11-16/receipt.json). Неzero-inode/MySQLdiskfull/большойDELETE/legalholdacceptance.
 
-## Account storage refusal — текущая точка
+## Максимальный пилот через Apache — текущая точка
 
-4/4,+4:общийaccount-handler(5modes+ua/register) приpilotYES LOW/UNKNOWN→503 доsession/CSRF/throttle/DB,EN/RU/UAalertбезформ/cookie/tokenreflection.118Apache/61accountHTTP(pilotYES healthy)/52DOM,syntax/AST/465source,DB/operations/queue/owncleanupPASS. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/account-storage-refusal-2026-11-16/receipt.json). Own duplicate stdoutlog3689Bудалён;structuredproofсохранён. Normalizedcreate/append/finishужеRAW_SOURCE_REQUIREDподpilot,новыйguardненужен. ДалееLOWпротоколcontrol/read/deleteимпортов,прочиеroutes,preflightrace/zero-inodes,sessionretention/alerts/runtime,HTTPdeadline/DB-loss ипилотнаясверка. ПроизводственныеAPI/billing/pilotgloballyoff,0/35,0/349,NO_GO. Ручные/внешниеблокерынеизменны.
+3/3,+3:365days/URL2048bytes,независимоеintegeroracle358,полныеchecks/recommendations/context/first-lastsignal,save/read/replay EN/RU/UA наApache512MiB/CPU1/pids64.35checksPASS;memory.peak58753024B(≈56MiB),OOM0;ответы4.38–4.76MB. ENtimingread+replay,другиесsave;неlatencybenchmark. [Receipt](../verification/pilot-apache-maximum-2026-11-16/receipt.json),[матрица](FIRST_PILOT_ACCEPTANCE_RU.md). Обновлёнустаревшийnext_local_task планаv7. Syntax/AST/465source,DB/operations/queue/owncleanupPASS;PDF/миллионныйimport/fullregressionнеповторялись. Далеедлительный/параллельныйmaxreport,HTTPdeadline/DB-loss,sessionretention/alerts/runtime иручная/полнаясверкапилота. Production/API/billing/pilotgloballyoff;0/35,0/349,NO_GO.
 
 ## Следующий шаг и блокеры
 

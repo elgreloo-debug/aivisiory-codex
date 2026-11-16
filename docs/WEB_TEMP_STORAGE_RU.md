@@ -49,3 +49,9 @@
 118 проверок Apache: LOW bytes/inodes, 6 путей × 3 локали × GET/POST, отсутствие форм/cookie/отражения токена, cleanup и recovery. 61 проверка account HTTP lifecycle с pilotYES при здоровом хранилище и 52 DOM-проверки прошли. Syntax, AST, source readability, DB, operations и queue — PASS. SMTP/API не использовались; созданы и очищены собственные fixtures. Шаблон и CSS не менялись: прежний Chromium proof не выдаётся за новую браузерную приёмку.
 
 Нормализованные create/append/finish импорты под pilotYES уже отклоняются RAW_SOURCE_REQUIRED с проверкой ACL; новую проверку503 туда не добавляли. Отмена, чтение и удаление импортов сохранены, отдельный LOW-протокол для них ещё не пройден. Остаток: гонка preflight/write, нулевые inode, прочие routes, session retention, alerts/deployment, HTTP deadline/DB-loss и полная сверка пилота. Флаги глобально выключены, production/billing/API off, полные **0/35 и0/349**, NO_GO.
+
+## Recovery-операции импорта при LOW
+
+[Receipt](../verification/import-storage-recovery-2026-11-16/receipt.json), этап4/4. В собственном Apache с LOW bytes и отдельно LOW inode выполнены чтение status обоих импортов с одной строкой, отказ для другого проекта, cancel и повторный cancel batch, запрет erase без подтверждения, подтверждённый erase large и последующий404. Всего76 checks PASS; после освобождения только своих tmpfs-файлов readiness восстановилась. Продуктовый код менять не потребовалось: общий gate не должен блокировать recovery-операции.
+
+Для теста large dataset enabled включён только в собственном test-контейнере, не глобально. Собственные CLI fixtures создают небольшой batch и large import; HTTP-запросы выполняются от владельца с проверками ACL и confirmation. Cleanup удаляет только свои import metadata/chunks перед удалением собственного tenant. Это не поведение при нулевых inode/bytes, не большие DELETE/MySQL disk full, не legal-hold приёмка и не новый SLA.

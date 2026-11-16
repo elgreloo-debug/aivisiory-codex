@@ -1,0 +1,44 @@
+{
+  "status": "PASS_BOUNDED",
+  "base_commit": "fafbc6af669442e118c9decac72d7e8f407b2ef6",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "LOW bytes/inodes: own imports read/status,wrong-project refusal,cancel/replay,confirmed erase/recovery. No product code change.",
+  "verification": {
+    "apache_checks": 76,
+    "guards": "verification/import-storage-recovery-2026-11-16/guards.json",
+    "changed_text_secrets_and_local_links": "PASS",
+    "reuse": "Driver metadata labels/max-only branch added after LOW protocol;unaffected control assertions not repeated. EN timing covers read/replay only;URL literal byte count corrected before sealing."
+  },
+  "safety": {
+    "existing_containers_restarted": false,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "own_cleanup_errors": [],
+    "production_enabled": false,
+    "pilot_globally_enabled": false,
+    "applied_to_existing_containers": false
+  },
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/first_pilot_scope_20261115.json": "745b96c399b3e4f2022359f7fa3b966a6edbdfeff627c3e537577788b66f7110",
+    "config/import_storage_recovery_stage_20261116.json": "60a77e128a59097186a5bb88965a5dbbb1606e303a06af1f10bbd7b1f71d7957",
+    "config/pilot_apache_maximum_stage_20261116.json": "baeda8ac4c37bdfa407f10f3ed8a6db8102985fd608e0021bbe55f5a41db2e33",
+    "docs/CODEX_PROGRESS.md": "59e76afa1dac506c165647b1f832f2c08f1431bbf73ad37bcb9bd18f039f8e4a",
+    "docs/CURRENT_STATUS_RU.md": "4dd860adf634cec28b491277422fd30d86900668c4c7299bfc51efb234719601",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "ad8620180f2f47f3198937563cfb58837817b38847be283ee75e5f4d2a4aad62",
+    "docs/WEB_TEMP_STORAGE_RU.md": "15df33e3f82512366154db9a8620217527f4482ce725a990e27dfbd63648aa2f",
+    "tests/support/ImportStorageRecoveryFixture20261116.php": "c7b7ff2e8aa987616b663dfd6546450e30cd9c0a91f455246bdefbc93b07875e",
+    "tests/web_container_budget_smoke_20261116.py": "514f460ecc25e14098978d0626d4430185ca106f27aecdcddef0c65eb74fa9c5",
+    "verification/import-storage-recovery-2026-11-16/guards.json": "2782df3e0d0160a5ba014f384791badac021215a3b004c3f01eb214a65196876",
+    "verification/import-storage-recovery-2026-11-16/http/apache.json": "ccd9ab580804cb600c7ac84f82d371ed6f17f272ba55418db08a2e40c4485753",
+    "verification/pilot-apache-maximum-2026-11-16/http/apache.json": "08569c00c19b93f59128a3fe2847897a669335cd1302222186621e42e85f7a7a"
+  }
+}

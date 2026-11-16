@@ -1,0 +1,22 @@
+{
+  "version": "pilot-apache-maximum-20261116-v1",
+  "completed": 3,
+  "total": 3,
+  "tasks": [
+    {
+      "id": "maximum_decline_http_independent_integer_oracle",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "locale_save_read_replay_and_no_charge",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "cgroup_peak_oom_health_and_own_cleanup",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "production_enabled": false,
+  "pilot_globally_enabled": false,
+  "evidence": "verification/pilot-apache-maximum-2026-11-16/receipt.json"
+}

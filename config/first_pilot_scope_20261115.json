@@ -1,5 +1,5 @@
 {
-  "version": "first-pilot-20261115-v6",
+  "version": "first-pilot-20261115-v7",
   "status": "NO_GO",
   "billing": "FREE_ONLY",
   "publication_authorized": false,
@@ -35,7 +35,7 @@
   "configuration_is_planning_only_not_a_runtime_allowlist": true,
   "all_35_services_and_349_factors_retained": true,
   "current_gate_review": {
-    "date": "2026-11-15",
+    "date": "2026-11-16",
     "scope": "Planning review only;bounded evidence is not full acceptance",
     "local_bounded": [
       "numeric_oracles",
@@ -44,7 +44,8 @@
       "content_identity",
       "comparison",
       "html_pdf_machine_checks",
-      "small_report_persistent_workers_300_seconds"
+      "small_report_persistent_workers_300_seconds",
+      "maximum_report_via_candidate_apache_512MiB_EN_RU_UA"
     ],
     "partial": [
       "source_authenticity_and_recommendation_scope",
@@ -62,6 +63,7 @@
     "sustained_evidence": "verification/decline-content-sustained-2026-11-15/receipt.json",
     "content_calendar_advice_evidence": "verification/decline-content-advice-calendar-2026-11-15/receipt.json",
     "sustained_source_scope": "300-second profile binds preceding runtime hashes;calendar advice text changed afterward,not claimed as a fresh sustained run",
-    "next_local_task": "Review shared per-project resource budget across offline,SEO andGroq queues without enabling production"
+    "next_local_task": "Sustained maximum-report workload and HTTP deadline/DB-loss acceptance;manual/source gates remain open",
+    "maximum_apache_evidence": "verification/pilot-apache-maximum-2026-11-16/receipt.json"
   }
 }
