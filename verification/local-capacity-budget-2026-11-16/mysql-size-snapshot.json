@@ -1,0 +1,16 @@
+{
+  "mode": "read-only aggregated filesystem sizes,no secrets or row contents",
+  "filesystem_total_bytes": 8417406976,
+  "free_bytes_at_sample": 1820545024,
+  "mysql_kib": {
+    "test_schema": 179612,
+    "redo": 102404,
+    "undo_001": 32768,
+    "undo_002": 163844,
+    "ibtmp1": 12288,
+    "binlog_total": 1607860
+  },
+  "mysql_and_workspace_reported_same_capacity": true,
+  "not_a_guarantee_for_other_hosts": true,
+  "files_deleted": 0
+}

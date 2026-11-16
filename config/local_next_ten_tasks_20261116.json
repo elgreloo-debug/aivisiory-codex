@@ -1,0 +1,61 @@
+{
+  "version": "local-next-ten-20261116-v1",
+  "scope": "Ten next local stages proposed after scoped12/12;not full launch percentage",
+  "completed": 3,
+  "total": 10,
+  "tasks": [
+    {
+      "id": "capacity",
+      "state": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "parallel_fresh",
+      "state": "BLOCKED_CAPACITY"
+    },
+    {
+      "id": "worker_loss",
+      "state": "OPEN"
+    },
+    {
+      "id": "browser_reload",
+      "state": "OPEN"
+    },
+    {
+      "id": "other_http_routes",
+      "state": "OPEN"
+    },
+    {
+      "id": "notification_faults",
+      "state": "OPEN"
+    },
+    {
+      "id": "pdf_template_regression",
+      "state": "OPEN"
+    },
+    {
+      "id": "pilot_security_review",
+      "state": "OPEN"
+    },
+    {
+      "id": "go_no_go_checklist",
+      "state": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "minimum_access_matrix",
+      "state": "COMPLETE_LOCAL"
+    }
+  ],
+  "capacity_stage": {
+    "completed": 3,
+    "total": 3,
+    "criteria": [
+      "measurement",
+      "budget_and_maintenance_plan",
+      "tested_preallocation_refusal"
+    ]
+  },
+  "evidence": "verification/local-capacity-budget-2026-11-16/receipt.json",
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "release": "NO_GO"
+}

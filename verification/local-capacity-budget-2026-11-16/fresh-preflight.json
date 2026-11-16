@@ -1,0 +1,11 @@
+{
+  "state": "INSUFFICIENT_CAPACITY",
+  "admitted": false,
+  "profile": "fresh_maximum",
+  "free_bytes": 1820528640,
+  "required_bytes": 2751463424,
+  "reserve_bytes": 1073741824,
+  "free_inodes": 430052,
+  "required_inodes": 2560,
+  "policy": "Conservative bounded local test budget;no allocation,cleanup or production guarantee"
+}
