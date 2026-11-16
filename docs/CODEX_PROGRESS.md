@@ -54,6 +54,10 @@ Own genericdecline:доCOMMITdisconnect→rollback/retry201;послеCOMMITACKd
 
 [Receipt](../verification/decline-semantic-extension-2026-11-16/receipt.json):8literal cases,independentFraction4/5+Decimal/calendar;924executor checks,4metrics×EN/RU/UA. Year/leap boundary,zeros/recovery,smallcounts,rounded20versusexactthreshold,maxsafeintegerbelow/above/exact. Evidence identity/advice count/repeat verified;product unchanged. Initial test assumedint instead of normalizednumeric;exactdecimalvalues verified. NoDBwrites/providers/PDFload. Это расширение прежних40fixtures,не закрытие полной смысловой/manual/source приёмки.
 
+## Представление новых смысловых примеров —2/2
+
+[Receipt](../verification/decline-semantic-presentation-2026-11-16/receipt.json):114checks,2cases×EN/RU/UA,HTML+actualUnicodePDFtext;maxsafeinteger/zeros/recovery,точныечисла/даты/page/timezone/sourcewarning,renderimmutability.6smallPDFsinmemory,безDB/API,неvisual/PDFUA. Runtimeнеизменён. `python3 scripts/launch_progress_20261116.py` даёт повторяемыйsnapshot:34workstreams(P0=8/P1=11/P2=5/P3=9/P4=1),1779overlappingcriteria;overallpercentNone,formalservices0%,factors0%. Completedlocalstages100% каждый неусреднять вprojectreadiness.
+
 ## Следующий шаг и блокеры
 
 Приоритет:полная независимая смысловая сверка пилота;concurrentfreshmax иnodefaults требуют безопасного capacitybudget. Safari/screen-reader/PDFmanual открыты;restore требует разрешённой maintenance-конфигурации. Не считать весь план выполненным.

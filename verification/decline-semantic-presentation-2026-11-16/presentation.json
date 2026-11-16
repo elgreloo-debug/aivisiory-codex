@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": 114,
+  "cases": [
+    "zeros_recovery",
+    "safe_integer_below_threshold"
+  ],
+  "locales": [
+    "en",
+    "ru",
+    "ua"
+  ],
+  "pdf_renders": 6,
+  "verification": "Actual Unicode extracted text and HTML:exact integer literals,dates,identity,timezone,unverified-source disclaimer;no render mutation",
+  "scope": "Not visual/manual/PDF-UA acceptance",
+  "database_writes": 0,
+  "provider_calls": 0
+}
