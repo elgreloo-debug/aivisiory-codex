@@ -7,7 +7,7 @@ OUT=output_directory(ROOT,os.getenv('AIVISIORY_WEB_SMOKE_OUT','verification/web-
 if any(OUT.iterdir()):raise RuntimeError('NEW_PROOF_REQUIRED')
 HEALTH='php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null'
 D=['docker','--host=unix:///var/run/docker.sock'];name='aivisiory-web-budget-'+secrets.token_hex(8);private='/tmp/aivisiory-browser-upload-web-budget.json'
-created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None
+created=False;fixture=False;state=None;envpath=None;checks=[];errors=[];completed=False;last_http_status=None;diagnostics={};redactions=[];load_result=None;saturation_result=None;body_result=None;truncated_result=None;framing_result=None;job_framing_result=None;tmpfs_result=None
 
 def run(args,timeout=30):
     r=subprocess.run(D+args,capture_output=True,text=True,timeout=timeout)
@@ -32,6 +32,9 @@ class Config(html.parser.HTMLParser):
 
 try:
     if shutil.disk_usage(ROOT).free<128*1024*1024:raise RuntimeError('LOW_DISK')
+    if os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES':
+        available=int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemAvailable:')))*1024
+        if available<768*1048576:raise RuntimeError('LOW_MEMORY_FOR_OWN_TMPFS_PROBE')
     app=json.loads(run(['inspect','aivisiory-audit-20261103-scheduler-1']))[0]
     mysql=json.loads(run(['inspect','aivisiory-audit-20261103-mysql-1']))[0]
     networks=list(app['NetworkSettings']['Networks']);check('one existing internal network',len(networks)==1)
@@ -46,7 +49,7 @@ try:
         for key,value in settings.items():
             if any(c in value for c in '\r\n\0'):raise RuntimeError('INVALID_ENV_VALUE')
             stream.write(key+'='+value+'\n')
-    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd',HEALTH,'--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly','aivisiory-dev:php83','apache2-foreground']);created=True
+    run(['create','--name',name,'--network',network,'--memory=512m','--memory-swap=512m','--cpus=1','--pids-limit=64','--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777','--log-driver=json-file','--log-opt=max-size=1m','--log-opt=max-file=2','--health-cmd',HEALTH,'--health-interval=15s','--health-timeout=10s','--health-retries=3','--health-start-period=30s','--env-file',envpath,'--mount','type=bind,src='+str(ROOT)+',dst=/var/www/html,readonly','--mount','type=bind,src='+str(ROOT/'infra/apache-pilot-budget.conf')+',dst=/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf,readonly','aivisiory-dev:php83','apache2-foreground']);created=True
     os.unlink(envpath);envpath=None;settings.clear();ae.clear();me.clear()
     run(['start',name]);info=json.loads(run(['inspect',name]))[0];host=info['HostConfig']
     check('memory and swap bounded512MiB',host['Memory']==host['MemorySwap']==536870912)
@@ -257,6 +260,23 @@ try:
         check('complete ordinary cancel still works',status==200 and answer['job']['status']=='REJECTED')
         check('job framing no wallet or ledger',no_funds(financial_counts()))
         job_framing_result={'cases':cases,'scope':'Own CREATED metadata job,malformed frames rejected before job/finance,complete quote fail-closed with empty verified prices,no funds/prices enabled'}
+    if os.getenv('AIVISIORY_WEB_TMPFS_DRILL')=='YES':
+        mounts=run(['exec',name,'sh','-c','grep " /tmp " /proc/mounts'])
+        total=int(run(['exec',name,'php','-r','echo disk_total_space("/tmp");']))
+        probe=subprocess.run(D+['exec','-w','/var/www/html','-e','AIVISIORY_WEB_TMPFS_DRILL=YES',name,'php','tests/fixtures/web_tmpfs_probe_20261116.php'],capture_output=True,text=True,timeout=30)
+        tmpfs_result={'mount':mounts,'total_bytes':total,'probe_exit_code':probe.returncode,'probe_stderr':probe.stderr[-1000:]}
+        if probe.returncode:raise RuntimeError('OWN_TMPFS_PROBE_REFUSED_OR_FAILED')
+        tmpfs_result.update(json.loads(probe.stdout))
+        check('tmpfs actual128MiB quota',tmpfs_result['total_bytes']==134217728)
+        check('tmpfs stops writes at quota',tmpfs_result['write_stopped'] and 120*1048576<=tmpfs_result['written_bytes']<=134217728 and tmpfs_result['free_full_bytes']<=4096)
+        check('tmpfs restored after own file removal',tmpfs_result['free_after_bytes']>=tmpfs_result['free_before_bytes']-1048576)
+        mounts=run(['exec',name,'sh','-c','grep " /tmp " /proc/mounts']);check('tmpfs mount protection',all(option in mounts for option in ['tmpfs','nosuid','nodev','noexec']))
+        inodes=int(run(['exec',name,'stat','-f','-c','%c','/tmp']));check('tmpfs actual inode cap',inodes==16384);tmpfs_result['inodes']=inodes
+        check('health after quota probe','DB_READY' in run(['exec','-w','/var/www/html',name,'sh','-c',HEALTH]))
+        with opener.open(urllib.request.Request(base+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id']),headers=headers),timeout=10) as response:
+            check('authenticated saved report survives quota probe',response.status==200 and json.loads(response.read())['id']==saved['report_id'])
+        status,answer=post();check('authenticated replay survives quota probe',status==200 and answer['replayed'] and answer['report_id']==saved['report_id'])
+
     check('container survived real requests',json.loads(run(['inspect',name]))[0]['State']['Running'])
     completed=True
 finally:
@@ -269,7 +289,7 @@ finally:
         try:run(['rm','-f',name]);checks.append({'name':'own temporary Apache removed','pass':True})
         except Exception:errors.append('OWN_CONTAINER_CLEANUP_FAILED')
     if envpath and os.path.exists(envpath):os.unlink(envpath)
-    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
+    proof={'completed':completed,'parallel_profile':load_result,'saturation_profile':saturation_result,'body_timeout_profile':body_result,'truncated_json_profile':truncated_result,'framing_matrix':framing_result,'job_framing_matrix':job_framing_result,'tmpfs_profile':tmpfs_result,'diagnostics':diagnostics,'checks':checks,'cleanup_errors':errors,'provider_calls':0,'customer_charges':0,'existing_containers_restarted':False,'scope':'Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout'}
     if errors and state:proof['own_fixture_ids']={k:state[k] for k in ['tenant','user','projects']}
     (OUT/'apache.json').write_text(json.dumps(proof,indent=2)+'\n')
     if errors:raise RuntimeError('CLEANUP_REQUIRES_REVIEW')

@@ -1,0 +1,128 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": null,
+  "truncated_json_profile": null,
+  "framing_matrix": null,
+  "job_framing_matrix": null,
+  "tmpfs_profile": {
+    "mount": "tmpfs /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=131072k,nr_inodes=16384 0 0",
+    "total_bytes": 134217728,
+    "probe_exit_code": 0,
+    "probe_stderr": "",
+    "free_before_bytes": 134201344,
+    "written_bytes": 134201344,
+    "write_stopped": true,
+    "free_full_bytes": 0,
+    "free_after_bytes": 134201344,
+    "cgroup_memory_during_fill_bytes": 159862784,
+    "own_file_removed": true,
+    "scope": "Own one-file128MiB tmpfs allocation and cleanup,not application ENOSPC handling or host disk quota",
+    "inodes": 16384
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "tmpfs actual128MiB quota",
+      "pass": true
+    },
+    {
+      "name": "tmpfs stops writes at quota",
+      "pass": true
+    },
+    {
+      "name": "tmpfs restored after own file removal",
+      "pass": true
+    },
+    {
+      "name": "tmpfs mount protection",
+      "pass": true
+    },
+    {
+      "name": "tmpfs actual inode cap",
+      "pass": true
+    },
+    {
+      "name": "health after quota probe",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

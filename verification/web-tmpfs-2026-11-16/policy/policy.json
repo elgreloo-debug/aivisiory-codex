@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": 27,
+  "web": {
+    "memory_bytes": 536870912,
+    "memory_and_swap_bytes": 536870912,
+    "cpus": 1,
+    "pids": 64,
+    "logs": {
+      "max_size": "1m",
+      "max_files": 2
+    }
+  },
+  "web_tmpfs_bytes": 134217728,
+  "web_tmpfs_inodes": 16384,
+  "runner_budget_preserved": true,
+  "production_and_billing_disabled": true,
+  "applied_to_working_containers": false,
+  "scope": "Candidate merged Compose policy and negative mutations;not Apache load,OS enforcement or deployment acceptance",
+  "remaining": [
+    "isolated Apache/application load acceptance",
+    "HTTP execution deadline and DB-loss guard",
+    "web writable layer/uploads/disk budget",
+    "host-wide limits"
+  ]
+}

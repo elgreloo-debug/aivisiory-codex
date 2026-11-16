@@ -10,6 +10,9 @@ services:
       AIVISIORY_GROQ_TEST_MODE: 'NO'
     volumes:
       - ./apache-pilot-budget.conf:/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf:ro
+    # Web temporary data shares the512MiB cgroup budget; no persistent data belongs here.
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777
     # CLI DB readiness alone cannot detect Apache user/source permission failures.
     healthcheck:
       test: [CMD-SHELL, 'php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null']

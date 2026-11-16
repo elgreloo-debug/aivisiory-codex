@@ -1,0 +1,67 @@
+{
+  "status": "PASS_BOUNDED_WEB_TMPFS_POLICY_AND_OWN_QUOTA_DRILL",
+  "base_commit": "4a954ab6094ce4e60a97d5b1bdec8937b3e492fa",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "Candidate web/tmp128MiB/16384inode on own isolated Apache. Shares cgroup512MiB. Not host/writable layer/MySQL/backup disk budget or application behavior while full.",
+  "verification": {
+    "policy_and_negative_checks": 33,
+    "http_checks": 26,
+    "total_tmpfs_bytes": 134217728,
+    "written_own_file_bytes": 134201344,
+    "free_at_limit": 0,
+    "free_before_and_after": 134201344,
+    "inode_cap": 16384,
+    "memory_current_during_fill_bytes": 160382976,
+    "memory_is_not_peak_or_RSS": true,
+    "authenticated_report_and_replay_after_fill": true,
+    "disabled_probe_refused": true
+  },
+  "known_harness_failure": "Initial Docker create did not receive tmpfs option;probe refused before write. Diagnosed missing mount and fixed launcher,guards not weakened. Initial artifacts retained.",
+  "reuse_note": "HTTP-final validates actual filesystem and session/report integrity. Subsequent validator-only duplicate-option fixes verified by policy-final-r2 without repeating filesystem fill. No sustained/PDF/million-import repeats.",
+  "safety": {
+    "only_own_probe_file_deleted": true,
+    "private_fixture_other_tmp_files_preserved": true,
+    "own_container_and_fixture_cleanup": true,
+    "existing_containers_restarted": false,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "applied_to_existing_containers": false,
+    "production_enabled": false,
+    "pilot_globally_enabled": false
+  },
+  "remaining": [
+    "Application ENOSPC/inode exhaustion responses and dedicated monitoring",
+    "Session/tmp retention acceptance",
+    "Maximum concurrent uploads/reports",
+    "Persistent uploads,writable layer,MySQL/backups/offsite disk budgets",
+    "Synchronous HTTP CPU deadline/DB-loss and production rollout"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/web_tmpfs_stage_20261116.json": "9e6d89ade76a6ac3fec6d1293dcc994de1c0d902b8627cb2dd830bf688da14ca",
+    "docs/CODEX_PROGRESS.md": "0b87c41c77d21c150bac3d9d5c613be774e2562874cd0e4adcfe0f952258fc2b",
+    "docs/CURRENT_STATUS_RU.md": "90428bda4498290b185681b36b303ca1d9124f1f4c6a3e1c235347a595fcf164",
+    "docs/WEB_TEMP_STORAGE_RU.md": "521847afc071a5f6a6d17cd1e87712d8a51912bf2912d89b8d40482bd44031b3",
+    "infra/compose.worker-budgets.yml": "721c7eb6f51af5777d1901ab9d6f9a5697a2e34d108cd4dc57585ad67a737c82",
+    "tests/fixtures/web_tmpfs_probe_20261116.php": "d8d2fdf468999dd366f1ae6b2e0be82c8f53c376d479cec814ca53ccd98947f2",
+    "tests/validate_web_worker_budget_20261116.py": "c9a7751a0aed53502d5a8eedc008040e0fb2ef76072975305b6f144106ce98c6",
+    "tests/web_container_budget_smoke_20261116.py": "812c1be9201e4c83234e967bfde0f594160f64b644d54a07aaa6623db7b3f5ab",
+    "verification/web-tmpfs-2026-11-16/health.json": "c93f305443b114df0cbe46256d316ac8dc09aad0b4a782b608d7ba02b761259c",
+    "verification/web-tmpfs-2026-11-16/http-final/apache.json": "cf680c48d36a28379d62825753d17155b41aa723a16d47bbe3dda81736a4853e",
+    "verification/web-tmpfs-2026-11-16/http-r2/apache.json": "70e1f70bb16997d5e0e07f7e975a5a96c45a524e1dcef0825a0cf103784a8fce",
+    "verification/web-tmpfs-2026-11-16/http-r3/apache.json": "866a54ea05a3196fe277a906e4f5f45375cc152520416ce4efaa1f0a82a1efc0",
+    "verification/web-tmpfs-2026-11-16/http/apache.json": "70e1f70bb16997d5e0e07f7e975a5a96c45a524e1dcef0825a0cf103784a8fce",
+    "verification/web-tmpfs-2026-11-16/policy-final-r2/policy.json": "94afb2b6a5476cbb88abafa52dd678020747da047f28b046f93cf9d76a8cd31a",
+    "verification/web-tmpfs-2026-11-16/policy-final/policy.json": "42aff94521f2a7bb93e95f573b9b53bb2ade368d67d0809477c509fbb9e80d2d",
+    "verification/web-tmpfs-2026-11-16/policy/policy.json": "f2855de454587a4529b1df8841f55dabf3bc031efbb325c08f82144d0bb3785c",
+    "verification/web-tmpfs-2026-11-16/source-readiness.json": "d30d1363c13f235bbd9d9c32b3666c3ef955868418e1e6cdbe10cf386c23593c"
+  }
+}
