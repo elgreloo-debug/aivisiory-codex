@@ -20,6 +20,12 @@ def validate(c):
         if service['logging']!={'driver':'json-file','options':{'max-size':'1m','max-file':'2'}}:raise ValueError('LOG_POLICY')
         if e['AIVISIORY_PILOT_LIMITS']!='YES' or e['AIVISIORY_ENABLE_MOCK_WORKFLOW']!='NO':raise ValueError('PILOT_POLICY')
         if e['AIVISIORY_GROQ_PRODUCTION_DISPATCH']!='DISABLED' or e['AIVISIORY_GROQ_CUSTOMER_BILLING']!='DISABLED' or e['AIVISIORY_GROQ_TEST_MODE']!='NO':raise ValueError('PRODUCTION_POLICY')
+    entries=c['services']['web'].get('tmpfs',[])
+    expected={'rw','nosuid','nodev','noexec','size=128m','nr_inodes=16384','mode=1777'}
+    targets=[v.split(':',1) for v in entries if isinstance(v,str) and v.split(':',1)[0]=='/tmp']
+    if len(targets)!=1 or len(targets[0])!=2:raise ValueError('WEB_TMPFS_POLICY')
+    options=targets[0][1].split(',')
+    if len(options)!=len(expected) or set(options)!=expected:raise ValueError('WEB_TMPFS_POLICY')
     health=c['services']['web']['healthcheck']['test']
     if health!=['CMD-SHELL','php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null']:raise ValueError('WEB_HTTP_HEALTH_REQUIRED')
     if not any(v.get('target')=='/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf' and v.get('read_only') for v in c['services']['web']['volumes']):raise ValueError('APACHE_POLICY_MOUNT_REQUIRED')
@@ -62,11 +68,17 @@ def main():
     try:validate(altered)
     except ValueError:checks+=1
     else:raise AssertionError('MISSING_APACHE_MOUNT_ACCEPTED')
+    valid_tmp='/tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777'
+    for bad in [[],['/tmp:rw,size=128m'],[valid_tmp.replace('128m','1g')],[valid_tmp+',exec'],[valid_tmp+',size=1g'],[valid_tmp,valid_tmp.replace('128m','1g')],[valid_tmp,'/tmp'],['/tmp'],['']]:
+        altered=copy.deepcopy(config);altered['services']['web']['tmpfs']=bad
+        try:validate(altered)
+        except ValueError:checks+=1
+        else:raise AssertionError('UNSAFE_TMPFS_ACCEPTED')
     apache=(ROOT/'infra/apache-pilot-budget.conf').read_text();validate_apache(apache);checks+=1
     for key,bad in [('MaxRequestWorkers 4','MaxRequestWorkers 150'),('ServerLimit 4','ServerLimit 256'),('KeepAliveTimeout 2','KeepAliveTimeout 300'),('body=20-60,MinRate=500','body=20,MinRate=500')]:
         try:validate_apache(apache.replace(key,bad))
         except ValueError:checks+=1
         else:raise AssertionError('UNSAFE_APACHE_POLICY_ACCEPTED')
-    result={'status':'PASS','checks':checks,'web':{'memory_bytes':536870912,'memory_and_swap_bytes':536870912,'cpus':1,'pids':64,'logs':{'max_size':'1m','max_files':2}},'runner_budget_preserved':True,'production_and_billing_disabled':True,'applied_to_working_containers':False,'scope':'Candidate merged Compose policy and negative mutations;not Apache load,OS enforcement or deployment acceptance','remaining':['isolated Apache/application load acceptance','HTTP execution deadline and DB-loss guard','web writable layer/uploads/disk budget','host-wide limits']}
+    result={'status':'PASS','checks':checks,'web':{'memory_bytes':536870912,'memory_and_swap_bytes':536870912,'cpus':1,'pids':64,'logs':{'max_size':'1m','max_files':2}},'web_tmpfs_bytes':134217728,'web_tmpfs_inodes':16384,'runner_budget_preserved':True,'production_and_billing_disabled':True,'applied_to_working_containers':False,'scope':'Candidate merged Compose policy and negative mutations;not Apache load,OS enforcement or deployment acceptance','remaining':['isolated Apache/application load acceptance','HTTP execution deadline and DB-loss guard','web writable layer/uploads/disk budget','host-wide limits']}
     (out/'policy.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'status':'PASS','checks':checks}))
 if __name__=='__main__':main()

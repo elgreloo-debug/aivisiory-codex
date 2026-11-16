@@ -1,0 +1,46 @@
+{
+  "version": "web-temporary-storage-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "candidate_web_tmpfs_and_inode_policy",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "actual_quota_stop_and_own_file_cleanup",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "session_report_replay_after_quota",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "policy_negatives_probe_guards_and_readiness",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "web_tmpfs": {
+    "path": "/tmp",
+    "bytes": 134217728,
+    "inodes": 16384,
+    "options": [
+      "rw",
+      "nosuid",
+      "nodev",
+      "noexec",
+      "mode=1777"
+    ]
+  },
+  "memory_charged_to_existing_512MiB_cgroup": true,
+  "applied_to_existing_containers": false,
+  "production_enabled": false,
+  "evidence": "verification/web-tmpfs-2026-11-16/receipt.json",
+  "remaining": [
+    "application ENOSPC/inode-exhaustion responses and dedicated monitoring",
+    "session/tmp retention acceptance",
+    "maximum concurrent upload/report resource acceptance",
+    "web writable layer/persistent uploads/MySQL disk quotas",
+    "HTTP CPU deadline/DB-loss and production rollout"
+  ]
+}

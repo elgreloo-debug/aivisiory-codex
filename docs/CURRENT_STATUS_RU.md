@@ -1,6 +1,6 @@
 # Текущее состояние — 15 ноября 2026
 
-Текущий локальный этап HTTP framing **4/4**: неполные frames отклоняются до report/job/finance; полный chunked иlength replay работают, цены остаются fail-closed. Runtime-правка не понадобилась.20+29+29 локальных HTTP checks PASS. [Проверенная область](HTTP_FRAMING_RU.md). Другие endpoints/proxy,HTTP CPUdeadline/DB-loss,maxreport/disk иполная приёмка остаются;production выключен.
+Текущий локальный этап web temporary storage **4/4**: кандидат `/tmp`128MiB/16384inode сзащитнымиmount flags.33policy и26Apachechecks PASS:запись остановленаquota,удалёнтолькосвойprobe,session/report/replay сохранены. [Область](WEB_TEMP_STORAGE_RU.md). Действующие контейнеры не менялись;ENOSPC/inodeUX,monitoring,sessionretention,persistent/MySQLdisk иHTTP CPUdeadline остаются;production выключен.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 

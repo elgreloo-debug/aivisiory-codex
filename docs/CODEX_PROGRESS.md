@@ -16,15 +16,11 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/семантика/rows доcreate,normalized обход подpilot закрыт. Default flag off;deployment post_max_size17M требуется. [Контракт](RAW_SOURCE_IMPORT_RU.md),[receipt](../verification/raw-source-import-2026-11-15/receipt.json). CLI/native иclient preflight предыдущих этапов не заменяют raw transport. Это не cluster/CPU/RSS/deadline приёмка. Кандидат пилотаdecline/P05 NO_GO;общий объём35/349 сохранён,storage — одна копия/Git/одна backup/sealed proofs.
 
-## Ранее подтверждённые этапы
-
-Подробности сохранены в Git и [автономном отчёте](AUTONOMOUS_WORK_2026_11_15_RU.md). Старые receipts не переписываются; проверять применимость source hashes перед повторным использованием. Полные статусы не повышаются по scoped tests.
-
 ## Сохранённое состояние и ограничения
 
 - Полная приёмка **0/35 сервисов и 0/349 факторов**,146 bounded/203 unproven. Scoped PASS не повышает полную приёмку. [Baseline r22](../verification/acceptance-control-2026-11-10-r22/summary.json).
 - Production dispatch/клиентские списания выключены; verified_fixed_prices.json пуст. Baseline пилота выбран; применение всех runtime-настроек не доказано. [Текущий статус](CURRENT_STATUS_RU.md).
-- Groq реально проверен в Actions worker через GitHub Secret:24 запроса,13718 reported tokens, reference estimate3670microUSD — не invoice. Текущие bounded EN positives9/9 составлены из нескольких запусков; полный смысл, RU/UA/negative/boundary, постоянный deployment worker, invoice и длительная эксплуатация остаются открытыми. [Receipt](../verification/groq-worker-live-2026-11-11/receipt.json), [остаток](GROQ_CLOSURE_RU.md).
+- Groq Actions имеет ограниченные реальные доказательства,не invoice/полную приёмку. Runtime deployment,pricing/consent,invoice иmanual/операционная приёмка открыты;новые вызовы выключены. [Receipt](../verification/groq-worker-live-2026-11-11/receipt.json),[остаток](GROQ_CLOSURE_RU.md).
 - [Аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md):553PASS/11FAIL/12BLOCKED_ENV;11исправлены адресно,9DBпрофилейPASS. Исторические syntax/receipt/cleanup результаты там; не новая общая регрессия.
 - Последние закрытые дефекты:metadata canonical raw/encoded URL syntax иguards content UTF8/NUL/sentenceText≤2MiB. Проверенные valid алгоритмы сохранены. [Metadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md), [content receipt](../verification/content-input-guards-2026-11-12/receipt.json).
 - Сохранённые HTML/PDF дополнительно проверены без rerender:216 сверок/21 пара,60artifact hashes, negative numeric/zero-baseline cases. [Receipt](../verification/saved-text-oracles-2026-11-12/receipt.json).
@@ -57,9 +53,13 @@ PilotYES bounded CLI ChildConnectionGuard: handshake доclaim/recover/tick,read
 
 Кандидат4workers,recycle100,header10–20/body20–60s;неCPUdeadline.60.826s/8clients/1519cycles,18expected429;одинreport,OOM0. Отдельно4worker+parent/header408≈10s,stalled8kbody/reqtimeout≈20s. Первые100k probes превышалиlogin16KiB,fixture исправлена. [Receipt](../verification/apache-parallel-2026-11-16/receipt.json). Безdeploy;maxreport/steady-progress60s/disk/CPUdeadline остаются.
 
-## HTTP framing — текущая точка
+## HTTP framing — завершённый локальный этап
 
-4/4,+4: runtime-дефект не найден, код endpoints не менялся. local-reports stalled validJSON+missing declared tail→422/no save; EOF length/chunked/invalidJSON→422. Completechunked201, length/whitespace replay200 бездубликата. Offlinecreate EOF→422/jobs0; completecreate/cancel работают. Billing quote/confirm EOF→422 дофинансов;completequote409 безverifiedprices. Wallet/operation/ledger0.20+29+29 HTTPchecks PASS,owncleanup,source preflight/AST/helper refusal/DB/operationsPASS,flags off. [Contract](HTTP_FRAMING_RU.md),[receipt](../verification/http-framing-2026-11-16/receipt.json). Длительная нагрузка/PDF не повторялись. Далее другие framing boundaries иsynchronousHTTP CPUdeadline/DB-loss,disk/maxreport;не всяHTTP/финансоваяприёмка. Полные0/35,0/349;NO_GO.
+Runtime endpoints не менялись:incomplete length/EOF/chunk/JSON→422 доsave/job/finance;completechunk201,length/whitespace replay200. Completequote409 безprices,wallet/ledger0.20+29+29 HTTPchecks,owncleanup/healthPASS. [Contract](HTTP_FRAMING_RU.md),[receipt](../verification/http-framing-2026-11-16/receipt.json). Не всяHTTP/финансоваяприёмка.
+
+## Web temporary storage — текущая точка
+
+4/4,+4: кандидат/tmp tmpfs128MiB/16384inode/noexec/nosuid/nodev/mode1777,внутриcgroup512MiB.33policy/negative и26Apachechecks PASS. Own writer остановленнаquota:134201344bytes,free0;послеудалениятолькосвоегофайлаfreeполностьювосстановлено. Session/report/read/replay/health сохранены. Первыепробы отказали:launcherнепередал--tmpfs,исправленаоснастка,guardsнеослаблены. [Contract](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/web-tmpfs-2026-11-16/receipt.json). Defaultprobe refusal,syntax/AST/source/DB/operations/owncleanupPASS,flags off. Безrollout. ДалееENOSPC/inodeUX+monitoring,sessionretention,maxuploads/reports,root/persistent/MySQLdisk иHTTP CPUdeadline/DB-loss. Полные0/35,0/349;NO_GO.
 
 ## Следующий шаг и блокеры
 
