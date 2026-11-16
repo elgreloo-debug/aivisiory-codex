@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "own_cache_removed": [
+    {
+      "file": "scripts/__pycache__/pilot_evidence_index_20261116.cpython-312.pyc",
+      "bytes": 4614
+    }
+  ],
+  "keys_backup_active_binlog_user_data_deleted": false
+}

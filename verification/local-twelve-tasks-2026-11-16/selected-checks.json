@@ -1,0 +1,26 @@
+[
+  {
+    "test": "tests/workbench_error_dictionary_20261116.php",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"checks\":97,\"keys_per_locale\":31,\"scope\":\"Complete ServiceWorkbench client error dictionary EN\\/RU\\/UA anduk alias;not all site translations\"}",
+    "stderr": ""
+  },
+  {
+    "test": "tests/integration/large_dataset_negative_20261106.php",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"assertions\":39,\"scope\":\"Own small fixtures and explicit synthetic quota counters; no repeated million-row load.\"}",
+    "stderr": ""
+  },
+  {
+    "test": "tests/operator_query_filters_v518.php",
+    "exit_code": 0,
+    "stdout": "PASS bounded query parsing and10 malformed search/page filters",
+    "stderr": ""
+  },
+  {
+    "test": "tests/integration/operator_query_v518.php",
+    "exit_code": 0,
+    "stdout": "PASS 18 query integration checks",
+    "stderr": ""
+  }
+]

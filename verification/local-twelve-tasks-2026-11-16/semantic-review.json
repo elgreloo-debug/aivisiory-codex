@@ -1,0 +1,20 @@
+[
+  {
+    "test": "decline_content_semantics_20261115.php",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"checks\":1376,\"cases\":40,\"locales\":4,\"scope\":\"Literal independent semantic oracles;synthetic declared data;not external-source\\/full\\/manual acceptance\"}",
+    "stderr": ""
+  },
+  {
+    "test": "decline_content_numeric_20261115.php",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Content count safe-integer maximum includes float\\/exponent forms;legacy descriptive floats unchanged\"}",
+    "stderr": ""
+  },
+  {
+    "test": "decline_quality_truth_table_20261113.php",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"checks\":1504,\"valid_cases\":12,\"invalid_cases\":22,\"scope\":\"Independent declared-quality truth table both local origins EN\\/RU\\/UA;observations,reason codes,unverified provenance,UI and malformed types\"}",
+    "stderr": ""
+  }
+]

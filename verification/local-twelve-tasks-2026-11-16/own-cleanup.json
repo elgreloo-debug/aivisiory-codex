@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "removed_own_regenerable_cache": [
+    {
+      "file": "scripts/__pycache__/launch_progress_20261116.cpython-312.pyc",
+      "bytes": 3258
+    }
+  ],
+  "fixtures": "Own fixtures cleaned by integration finally blocks;forms cleanup_errors checked separately",
+  "keys_backup_active_binlog_user_data_deleted": false
+}

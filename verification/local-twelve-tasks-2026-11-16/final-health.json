@@ -1,0 +1,8 @@
+{
+  "db": "DB_READY",
+  "operations": "OPERATIONS_READY",
+  "own_apache_remaining": 0,
+  "production_enabled": false,
+  "real_provider_calls": 0,
+  "real_customer_charges": 0
+}

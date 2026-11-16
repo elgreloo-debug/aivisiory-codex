@@ -17,7 +17,7 @@ def snapshot():
             priorities[number]=current
     if sorted(priorities)!=list(range(1,35)):raise ValueError('PRIORITY_PLAN_CHANGED_REVIEW_REQUIRED')
     stages=[]
-    for filename,total in [('local_completion_six_tasks_20261116.json',6),('fresh_maximum_stage_20261116.json',3),('decline_semantic_extension_stage_20261116.json',2),('decline_semantic_presentation_stage_20261116.json',2)]:
+    for filename,total in [('local_completion_six_tasks_20261116.json',6),('fresh_maximum_stage_20261116.json',3),('decline_semantic_extension_stage_20261116.json',2),('decline_semantic_presentation_stage_20261116.json',2),('local_twelve_tasks_20261116.json',12)]:
         config=json.loads((ROOT/'config'/filename).read_text())
         if config['total']!=total or not 0<=config['completed']<=total:raise ValueError('INVALID_STAGE_COUNTER')
         stages.append({'file':'config/'+filename,'completed':config['completed'],'total':total,'percent':100*config['completed']/total})

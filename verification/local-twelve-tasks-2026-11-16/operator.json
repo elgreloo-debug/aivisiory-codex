@@ -1,0 +1,47 @@
+{
+    "scope": "Isolated mock wallet\/job\/operator transactions; no real prices\/API\/PayPal",
+    "checks": [
+        "isolated mock mode explicitly enabled",
+        "test funding exactly once",
+        "mock consent reserves server price",
+        "mock execution commits and charges",
+        "auditor cannot refund",
+        "reason required",
+        "operator refund replay stable",
+        "changed replay rejected",
+        "over refund rejected",
+        "one audit per accepted refund",
+        "revoked operator replay denied",
+        "review list filters scoped job",
+        "operator resolves only terminal review",
+        "uncertain running cannot be released by operator",
+        "other user sees no jobs",
+        "wallet integrity after operator flows",
+        "real connection loss rolls back unfinished wallet write",
+        "mock funding unavailable when disabled"
+    ],
+    "audit": {
+        "ok": true,
+        "wallet_id": 155,
+        "available_cents": 5000,
+        "ledger_available_cents": 5000,
+        "operations": [
+            {
+                "ok": true,
+                "operation_id": 11142,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 11143,
+                "issues": []
+            },
+            {
+                "ok": true,
+                "operation_id": 11144,
+                "issues": []
+            }
+        ],
+        "issues": []
+    }
+}

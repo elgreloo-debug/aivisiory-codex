@@ -1,0 +1,26 @@
+[
+  {
+    "test": "tests/report_comparison_reason_text_v522.php",
+    "exit_code": 0,
+    "stdout": "PASS localized comparison reasons",
+    "stderr": ""
+  },
+  {
+    "test": "tests/operations_preflight_20261106.php",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"assertions\":29}",
+    "stderr": ""
+  },
+  {
+    "test": "tests/stream_schedule_config_20261106.php",
+    "exit_code": 0,
+    "stdout": "{\"status\":\"PASS\",\"assertions\":4}",
+    "stderr": ""
+  },
+  {
+    "test": "tests/integration/import_retention_v521.php",
+    "exit_code": 0,
+    "stdout": "PASS 9 import retention checks",
+    "stderr": ""
+  }
+]

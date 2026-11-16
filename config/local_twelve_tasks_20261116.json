@@ -1,0 +1,125 @@
+{
+  "version": "local-twelve-20261116-v1",
+  "scope": "Selected local verification/preparation criteria for the12owner-requested tasks;not12entire product directions or release acceptance",
+  "total": 12,
+  "completed": 12,
+  "tasks": [
+    {
+      "id": "pilot_matrix",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Current pilot criteria,evidence hashes,limitations and explicit blockers indexed without gate upgrades",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/pilot-matrix-current.json"
+      ],
+      "limits": "Indexed proofs current hash set;all full service gates unchanged"
+    },
+    {
+      "id": "pilot_semantics",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Remaining independent cases identified and implemented for declared local contract",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/semantic-review.json",
+        "verification/local-twelve-tasks-2026-11-16/targeted-refresh.json"
+      ],
+      "limits": "Declared daily-count contract and reviewed48literal examples/quality/calendar/numeric cases;not exhaustive full-service semantic acceptance or authenticated data"
+    },
+    {
+      "id": "new_cases_chain",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "New cases checked through calculation,save,replay,HTML andPDF",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/new-cases-chain.json"
+      ],
+      "limits": "New8cases xEN/RU/UA,clicks identity through realMySQL;four metric identities independently checked by prior pure executor suite;not manualPDFUA"
+    },
+    {
+      "id": "negative_imports",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected quotas,cursors,unknown fields,revocation and request conflicts safely rejected",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/selected-checks.json"
+      ],
+      "limits": "LargeDataset selected negative scenarios on small fixtures and synthetic quota counters;not million-row performance"
+    },
+    {
+      "id": "selected_comparison",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected report compatibility and method/metric/timezone rejection verified in presentation",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/targeted-refresh.json",
+        "verification/local-twelve-tasks-2026-11-16/comparison-retention.json"
+      ],
+      "limits": "Daily count decline contract;currency not a supported dimension here;generic reason text UI/PDF checked separately"
+    },
+    {
+      "id": "selected_error_translations",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected client error dictionaries EN/RU/UA matching keys,nonempty human messages",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/selected-checks.json"
+      ],
+      "limits": "Complete31key ServiceWorkbench errors only;not all pages"
+    },
+    {
+      "id": "selected_form_accessibility",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected pilot forms labels,keyboard,focus and error announcements automatically checked;manual gate separate",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/forms/browser.json"
+      ],
+      "limits": "Content-decline form in Chromium mobile390x844 EN/RU/UK/UA;native validation focus,keyboard and live-region hooks;not screen-reader/Safari/contrast certification"
+    },
+    {
+      "id": "selected_operator_scenarios",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected operator ACL,filters,sort,pagination and audit verified on own test data",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/selected-checks.json",
+        "verification/local-twelve-tasks-2026-11-16/operator.json"
+      ],
+      "limits": "Operator query and isolated mock18ACL/audit workflows plus18pagination checks;not real refunds/invoice reconciliation"
+    },
+    {
+      "id": "retention_config",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected retention intervals,paths,exceptions reject invalid input;preview without user deletion",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/comparison-retention.json",
+        "verification/local-twelve-tasks-2026-11-16/preview.json"
+      ],
+      "limits": "Operations config intervals/paths/keymodes,own preview/legalhold/protected categories;no auto deletion of user data or complete legal policy approval"
+    },
+    {
+      "id": "deploy_rollback",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Current instructions and local checks aligned;required settings and stop criteria explicit,no deployment",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/runbook-checks.json"
+      ],
+      "limits": "Preparation and read-only commands;no migration apply,deployment,traffic switch or restore drill"
+    },
+    {
+      "id": "current_documentation",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Selected current instructions consistent,local links valid,commands verified",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/documentation.json"
+      ],
+      "limits": "Selected current pilot/progress/deploy/baseline instructions;historical archives retain historical status"
+    },
+    {
+      "id": "own_cleanup",
+      "state": "COMPLETE_LOCAL",
+      "criterion": "Only identified own disposable leftovers removed,working data/keys/backup/proofs preserved",
+      "evidence": [
+        "verification/local-twelve-tasks-2026-11-16/own-cleanup.json"
+      ],
+      "limits": "Only own fixtures,testserver,regenerable Pythoncache;activebinlog/keys/backup/user data preserved"
+    }
+  ],
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "production_enabled": false,
+  "complete_percent": 100,
+  "full_launch_percent": null
+}

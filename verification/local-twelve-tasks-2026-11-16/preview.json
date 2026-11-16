@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "checks": 7,
+  "scope": "Own project preview,legalhold,protected categories,immutableplan,no project deletion;own fixture cleanup"
+}
