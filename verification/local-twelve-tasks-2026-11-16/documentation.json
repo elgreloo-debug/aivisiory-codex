@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "documents": [
+    "docs/LOCAL_TWELVE_TASKS_20261116_RU.md",
+    "docs/PILOT_LOCAL_CONTRACT_REVIEW_20261116_RU.md",
+    "docs/LOCAL_DEPLOY_ROLLBACK_20261116_RU.md",
+    "docs/PRODUCTION_DEPLOYMENT_READINESS_v472_RU.md",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+    "docs/CODEX_PROGRESS.md",
+    "docs/CURRENT_STATUS_RU.md"
+  ],
+  "local_links": 101,
+  "commands_verified": "runbook-checks.json",
+  "python_ast_files": 3,
+  "stage_counter": "12/12 selected local scopes,fullreleaseunchanged"
+}

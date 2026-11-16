@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "checks": 442,
+  "profiles": 24,
+  "cases": 8,
+  "locales": 3,
+  "scope": "Real disposableMySQL calculation/save/replay/HTML/PDFtext for new8literal cases,exact tenant report count24,own cleanup in finally",
+  "provider_calls": 0
+}

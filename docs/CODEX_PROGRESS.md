@@ -58,6 +58,10 @@ Own genericdecline:доCOMMITdisconnect→rollback/retry201;послеCOMMITACKd
 
 [Receipt](../verification/decline-semantic-presentation-2026-11-16/receipt.json):114checks,2cases×EN/RU/UA,HTML+actualUnicodePDFtext;maxsafeinteger/zeros/recovery,точныечисла/даты/page/timezone/sourcewarning,renderimmutability.6smallPDFsinmemory,безDB/API,неvisual/PDFUA. Runtimeнеизменён. `python3 scripts/launch_progress_20261116.py` даёт повторяемыйsnapshot:34workstreams(P0=8/P1=11/P2=5/P3=9/P4=1),1779overlappingcriteria;overallpercentNone,formalservices0%,factors0%. Completedlocalstages100% каждый неусреднять вprojectreadiness.
 
+## Список12локальных задач —12/12(100%этогопакета)
+
+[Список/scope](../config/local_twelve_tasks_20261116.json),[receipt](../verification/local-twelve-tasks-2026-11-16/receipt.json),[локальныйсмысл](PILOT_LOCAL_CONTRACT_REVIEW_20261116_RU.md),[deploy/rollback](LOCAL_DEPLOY_ROLLBACK_20261116_RU.md). Матрица12pilotcriteria обнаружила6oldruntime drifts;историческиеproofs сохранены,актуальные проверки прошли. Context30/quality52/calendar92/URL116/comparison52/chain40;семантика1376/numeric16/qualitytruth1504. New8cases savedMySQL24profiles/442checks;errors31keys/97;negativeimports39;form101keyboard/focus/livehooks;operatorquery18+mockACL/audit18;operationsconfig29+4,retention9+previewlegalhold7. Read-onlymigrationplan/status,DB/opsready. No production/API/customerbilling. Ограниченияselectedscopes явные вconfig;12/12неполнаяприёмка35/349. ManualSafari/screen-reader/PDFUA,provider/source,production/restore/SLA не закрыты.
+
 ## Следующий шаг и блокеры
 
-Приоритет:полная независимая смысловая сверка пилота;concurrentfreshmax иnodefaults требуют безопасного capacitybudget. Safari/screen-reader/PDFmanual открыты;restore требует разрешённой maintenance-конфигурации. Не считать весь план выполненным.
+Доrelease:ручнойпротокол пилота;безопасныйcapacitybudgetдляconcurrentfreshmax/nodefaults/binlog;maintenance-доступдляновогоrestore;внешниеисточникипоуслугам. Полные0/35,0/349,NO_GO.

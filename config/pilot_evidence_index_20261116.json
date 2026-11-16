@@ -1,0 +1,71 @@
+{
+  "scope": "Declared daily content decline/P05;bounded proof index,not full service acceptance",
+  "criteria": [
+    {
+      "id": "contract",
+      "receipt": "verification/decline-content-contract-2026-11-15/receipt.json",
+      "remaining": "Verify current-source applicability;source remains user-declared",
+      "current_refresh": "verification/local-twelve-tasks-2026-11-16/runtime-refresh.json"
+    },
+    {
+      "id": "input_quality",
+      "receipt": "verification/decline-content-quality-2026-11-15/receipt.json",
+      "remaining": "Synthetic inputs only",
+      "current_refresh": "verification/local-twelve-tasks-2026-11-16/runtime-refresh.json"
+    },
+    {
+      "id": "calendar",
+      "receipt": "verification/decline-content-calendar-2026-11-15/receipt.json",
+      "remaining": "No real export source verification",
+      "current_refresh": "verification/local-twelve-tasks-2026-11-16/runtime-refresh.json"
+    },
+    {
+      "id": "url",
+      "receipt": "verification/decline-content-url-2026-11-15/receipt.json",
+      "remaining": "Declared page identity only",
+      "current_refresh": "verification/local-twelve-tasks-2026-11-16/runtime-refresh.json"
+    },
+    {
+      "id": "semantics",
+      "receipt": "verification/decline-semantic-extension-2026-11-16/receipt.json",
+      "remaining": "Additional8cases,not exhaustive semantic acceptance"
+    },
+    {
+      "id": "chain",
+      "receipt": "verification/decline-content-chain-2026-11-15/receipt.json",
+      "remaining": "Current renderer applicability;not manual PDF-UA",
+      "current_refresh": "verification/local-twelve-tasks-2026-11-16/runtime-refresh.json"
+    },
+    {
+      "id": "new_case_presentation",
+      "receipt": "verification/decline-semantic-presentation-2026-11-16/receipt.json",
+      "remaining": "24 saved new-case profiles now checked;manual visual/PDF-UA remains open"
+    },
+    {
+      "id": "comparison",
+      "receipt": "verification/decline-content-comparison-2026-11-15/receipt.json",
+      "remaining": "Selected contract only",
+      "current_refresh": "verification/local-twelve-tasks-2026-11-16/runtime-refresh.json"
+    },
+    {
+      "id": "http_stop",
+      "receipt": "verification/http-wall-deadline-2026-11-16/receipt.json",
+      "remaining": "Three handlers;not host failure or ingress queue SLA"
+    },
+    {
+      "id": "fresh_maximum",
+      "receipt": "verification/pilot-fresh-maximum-2026-11-16/receipt.json",
+      "remaining": "Sequential,bounded stored window;not archive/concurrent endurance"
+    },
+    {
+      "id": "manual",
+      "receipt": null,
+      "remaining": "Safari/Firefox,screen-reader,visual PDF/reading order/PDF-UA protocol required"
+    },
+    {
+      "id": "release",
+      "receipt": null,
+      "remaining": "NO_GO;production not authorized and deployment not accepted"
+    }
+  ]
+}

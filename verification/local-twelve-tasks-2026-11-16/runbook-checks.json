@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "php",
+      "scripts/migrate.php",
+      "--plan"
+    ],
+    "exit_code": 0,
+    "stdout": "PLAN 001_foundation.sql sha256=3c2f3498252142b6b06b0280d6ce5809b9b0f925b301315efbd5e47bba446a9e\nPLAN 002_security_controls.sql sha256=bb35c573aa5b72d76aac1a615eb04f9cc9757f2532667e4f9fd28a16c4afee7e\nPLAN 003_content_locale.sql sha256=f9f284b0b4c8e468070799aaf81478ce90b0d7c039b358af14aadbecb7b43605\nPLAN 004_blog_finance_observability.sql sha256=5820cdf7c3ee50eec91da692c263db0c6b499f3ce81cce1d23d801c2c0cacb06\nPLAN 005_wallet_ledger.sql sha256=859fc8c51752cd2469fd888317713e925d997988c91b8150bf997ef70f454640\nPLAN 006_recommendations.sql sha256=75e82809e375fe693e0750d2a1dc15e5037a8172275a3d33442914b18f935cc9\nPLAN 007_demo_pricing.sql sha256=9fad5e77d2c0746903fd8cadece7c8de6619db6aaec70e6f5eabb10b536b4c71\nPLAN 008_google_connections.sql sha256=9698fd4a8100e6a3fcfd78487523b22791a4d3c4b508b4e0e209dd55dba16c58\nPLAN 009_google_signin.sql sha256=d4ba80a4dd0d9e7f7721c964f355d102ce2cd7b1fcf84730e0ecbf71470eaa5b\nPLAN 010_google_unlink.sql sha256=0ad027bec91bbf4f6c2269a424ce5633fdef9655d6736c2d0955467467a80d9b\nPLAN 011_seo_history.sql sha256=fb8517ee337cec3a2cf83dee1b789b0fbf711c99c6078d652a06ddd1b702be49\nPLAN 012_seo_rate_limits.sql sha256=75ffd18f03de44de4506bc4adcc7fcb5d133f8bae1641fcc2456743e6b45ef91\nPLAN 013_seo_jobs.sql sha256=954707d35510df93a5cc35a8292412fe2130450d61396c8a94f63b00285bb1f3\nPLAN 014_growth_actions.sql sha256=260da8443dd11975ba4d06c7b434036f91ac2d287c14b4ad98969b89598b4ccc\nPLAN 015_ai_registry_review.sql sha256=c46634116bce35d89c58d85d3e56942036e49df343eed799d3987154bf632f3a\nPLAN 016_platform_administrators.sql sha256=4c016e21c1abce2a0ef8ccbd8f5fa24e28bddd91c92311a8f2b5d8f0e741cd72\nPLAN 017_platform_provider_credentials.sql sha256=dead67a47267a00dadf1ad9877a09c9be8fef9016a6a364ae04813c26509ddae\nPLAN 018_platform_price_drafts.sql sha256=be6d5a43bf9669ffaf4a0bd7ab9e45dae9d2ac3aa89ea2cf0be2bbb79c1fffd7\nPLAN 019_platform_provider_profiles.sql sha256=2fbe3afe557d17927797297aa780ab843b25d4cfbfd1a12d2d0143e7dd29a847\nPLAN 020_platform_provider_diagnostics.sql sha256=27d5f2d0ff68accfbf71c71b6a6d142398fae81cd731d96f71000c4a0f26d79b\nPLAN 021_provider_live_probe_status.sql sha256=1d023280ee715af8d0f174033443dd2d8d6522a2876385aadf518d05b959761b\nPLAN 022_wallet_reconciliation_v143.sql sha256=2308b0bac33ef8b27740d6190ede53e4d9eadc9cdf37fff0da5db3a577dc6314\nPLAN 023_action_progress.sql sha256=a5a97deb4432ff2ceeb543d1e0578678b0b9e1263f5f46fc39b44c67bd386e46\nPLAN 024_account_lifecycle.sql sha256=32a66925b8423fd75493db8b5d2218455d50c17bca187d83efe6c4981620813c\nPLAN 025_local_page_reports.sql sha256=ac467a6b177fd523117cdf941fdef4b5f0dee182c416fe53025871fd1e171d4a\nPLAN 026_network_analysis_runs.sql sha256=210d6b0ef56b00152fe8a4092ecb16dbc80928cdce06ba36961c1f683da3b407\nPLAN 027_page_set_reports.sql sha256=903e7d6be13fb6215935e9eddada1bf201214943008b01f6c339c431fa0338d9\nPLAN 028_service_runs.sql sha256=66168c09c09917bb6da387bb54798cc1f97cbd34677c258aafebe4f4b3c925e3\nPLAN 029_offline_analysis_jobs.sql sha256=4003d6c513301c1fc82e1d7cc0677a25956b9010a0f8ba7e65d9b11ddeb22f5b\nPLAN 030_offline_analysis_job_results.sql sha256=5cc398422af17704f43f73cfdea4f04387f2d9980a2c8f10ab9730d6296c2948\nPLAN 031_offline_analysis_job_inputs.sql sha256=2c4c2139f0e1e5ae5888b8ce95d88836206f52af91c005b2019036e2929e712b\nPLAN 032_offline_job_billing_links.sql sha256=b3f68c673596ecf327971bd66a3775bc03d959dd2fa6220c9b027795dae3e590\nPLAN 039_page_text_snapshots.sql sha256=48a81a8054f463b094fe399ac18620b991a6658a4166e9adc5b48da90da8ab52\nPLAN 040_page_link_snapshots.sql sha256=983c55c8d937a3746e95c006972aa0f00c0185927d0b6117bdf303cbe7bd8410\nPLAN 041_wallet_topups.sql sha256=f043dddab738ae96d7075ae0e4bd163ea70c2db0e9f0e7ba170bd9eea504a8a9\nPLAN 042_project_comparison_reports.sql sha256=fb9694e74ca997ad682ef00bffb2e789f737a7a5c5eb6c4d5deac585a5f63504\nPLAN 043_support_tickets.sql sha256=a62502b9596993cd9294d6d89f4beaadcd9e8c873e1c0349ecf4b8e94621df94\nPLAN 044_user_notifications.sql sha256=270623404e28069fb6a7145f3daef9cd5c29dee948f11fc63f6143176b162a58\nPLAN 045_notification_membership_cascade.sql sha256=a3bdc81a1d490f04cd42521a39a61cb2c52801cef31e6730eb8e29fea068decc\nPLAN 046_large_job_inputs.sql sha256=e345b470a7c0d5fde61670c4ec66411d4a87aa0b0e5d1726b66137ffdf446012\nPLAN 047_operator_wallet_actions.sql sha256=88c256e008c3088d4cebb0a73ae4e1500b4431b742b47ba428638f1baff12378\nPLAN 048_batch_imports.sql sha256=aecb3c82658b4f7de628dadc597d4d6ca8aa7ff388e9cb4cfe46da3fe37613c0\nPLAN 049_project_archive.sql sha256=7d2d262d55805f63e76e51ec629fcd2633daeadbd60fb95ccc93440ee151aeee\nPLAN 050_project_lifecycle_events.sql sha256=d1aa08977fb416e13f7cef1c748b84df2a4c49bcc5879ab51aa7c39e1975be1b\nPLAN 051_data_lifecycle.sql sha256=16b5ca2bffb33972c4dd8bc4deb85448886fe4489907e04b12ed00fd7ac23152\nPLAN 052_migration_integrity.sql sha256=d13854114da996402c2bdfc6f594d5ed7fb2f2272f0efa36468414963a3fc067\nPLAN 053_import_retention_audit.sql sha256=940f583c045f3e152f10835ecf0d75457d3774986d27b752eeb895511316e3d9\nPLAN 054_large_datasets.sql sha256=fddf3e4de32391f80079b51ac17cf10266838d1eda4dca5ac9d67255e8e46869\nPLAN 055_groq_execution_jobs.sql sha256=d5bc1798318c332894897edd295c98a044f194c5eef67412988003228ed71e4a\nPLAN 056_groq_provider_request_identity.sql sha256=e9efb3d49b0afa8a908f8c975a2f0cf65413975bcfb36519631dffe07f6337fb\nPLAN 057_shared_queue_budget_indexes.sql sha256=f8a6cd3b7841a67e5e40aadde8397f39e5ff98a6b759e9c73ae3ed55590833cc\nNo database connection; no changes made.",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "php",
+      "scripts/migrate.php",
+      "--status"
+    ],
+    "exit_code": 0,
+    "stdout": "SKIP 001_foundation.sql\nSKIP 002_security_controls.sql\nSKIP 003_content_locale.sql\nSKIP 004_blog_finance_observability.sql\nSKIP 005_wallet_ledger.sql\nSKIP 006_recommendations.sql\nSKIP 007_demo_pricing.sql\nSKIP 008_google_connections.sql\nSKIP 009_google_signin.sql\nSKIP 010_google_unlink.sql\nSKIP 011_seo_history.sql\nSKIP 012_seo_rate_limits.sql\nSKIP 013_seo_jobs.sql\nSKIP 014_growth_actions.sql\nSKIP 015_ai_registry_review.sql\nSKIP 016_platform_administrators.sql\nSKIP 017_platform_provider_credentials.sql\nSKIP 018_platform_price_drafts.sql\nSKIP 019_platform_provider_profiles.sql\nSKIP 020_platform_provider_diagnostics.sql\nSKIP 021_provider_live_probe_status.sql\nSKIP 022_wallet_reconciliation_v143.sql\nSKIP 023_action_progress.sql\nSKIP 024_account_lifecycle.sql\nSKIP 025_local_page_reports.sql\nSKIP 026_network_analysis_runs.sql\nSKIP 027_page_set_reports.sql\nSKIP 028_service_runs.sql\nSKIP 029_offline_analysis_jobs.sql\nSKIP 030_offline_analysis_job_results.sql\nSKIP 031_offline_analysis_job_inputs.sql\nSKIP 032_offline_job_billing_links.sql\nSKIP 039_page_text_snapshots.sql\nSKIP 040_page_link_snapshots.sql\nSKIP 041_wallet_topups.sql\nSKIP 042_project_comparison_reports.sql\nSKIP 043_support_tickets.sql\nSKIP 044_user_notifications.sql\nSKIP 045_notification_membership_cascade.sql\nSKIP 046_large_job_inputs.sql\nSKIP 047_operator_wallet_actions.sql\nSKIP 048_batch_imports.sql\nSKIP 049_project_archive.sql\nSKIP 050_project_lifecycle_events.sql\nSKIP 051_data_lifecycle.sql\nSKIP 052_migration_integrity.sql\nSKIP 053_import_retention_audit.sql\nSKIP 054_large_datasets.sql\nSKIP 055_groq_execution_jobs.sql\nSKIP 056_groq_provider_request_identity.sql\nSKIP 057_shared_queue_budget_indexes.sql",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "php",
+      "scripts/db_ready.php"
+    ],
+    "exit_code": 0,
+    "stdout": "DB_READY",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "php",
+      "scripts/operations_health.php",
+      "/var/www/html/.local/local-operations/schedule.json"
+    ],
+    "exit_code": 0,
+    "stdout": "OPERATIONS_READY",
+    "stderr": ""
+  }
+]

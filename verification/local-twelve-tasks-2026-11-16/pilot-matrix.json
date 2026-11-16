@@ -1,0 +1,177 @@
+{
+  "scope": "Declared daily content decline/P05;bounded proof index,not full service acceptance",
+  "criteria": [
+    {
+      "id": "contract",
+      "receipt": "verification/decline-content-contract-2026-11-15/receipt.json",
+      "remaining": "Verify current-source applicability;source remains user-declared",
+      "state": "REVIEW_RUNTIME_DRIFT",
+      "runtime_drift": [
+        "src/Services/LocalDataProcessors.php",
+        "src/ServiceWorkbench/DeclineContentContext.php"
+      ],
+      "other_drift": [
+        "tests/decline_content_context_20261115.php",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+        "docs/CODEX_PROGRESS.md"
+      ],
+      "receipt_sha256": "2250a2fa00ceacbe471ed1bee9018718d12f37c3718932ac0fafbdd09f48c82c",
+      "hashed_files": 7
+    },
+    {
+      "id": "input_quality",
+      "receipt": "verification/decline-content-quality-2026-11-15/receipt.json",
+      "remaining": "Synthetic inputs only",
+      "state": "REVIEW_RUNTIME_DRIFT",
+      "runtime_drift": [
+        "src/ServiceWorkbench/DeclineContentContext.php",
+        "src/Services/LocalDataProcessors.php"
+      ],
+      "other_drift": [
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+        "docs/CODEX_PROGRESS.md"
+      ],
+      "receipt_sha256": "9e3e90c1fd4bb66b5c8debaea42addf0ffaad4c8b91ea7ad0214b0f2b4405de3",
+      "hashed_files": 6
+    },
+    {
+      "id": "calendar",
+      "receipt": "verification/decline-content-calendar-2026-11-15/receipt.json",
+      "remaining": "No real export source verification",
+      "state": "REVIEW_RUNTIME_DRIFT",
+      "runtime_drift": [
+        "src/ServiceWorkbench/Text.php"
+      ],
+      "other_drift": [
+        "config/first_pilot_scope_20261115.json",
+        "docs/CODEX_PROGRESS.md",
+        "docs/CURRENT_STATUS_RU.md",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md"
+      ],
+      "receipt_sha256": "54da68b263d39680992c2f668df09435d30b03d7f89b17ab2bd3f9169efc7d8a",
+      "hashed_files": 51
+    },
+    {
+      "id": "url",
+      "receipt": "verification/decline-content-url-2026-11-15/receipt.json",
+      "remaining": "Declared page identity only",
+      "state": "REVIEW_RUNTIME_DRIFT",
+      "runtime_drift": [
+        "src/ServiceWorkbench/DeclineContentContext.php"
+      ],
+      "other_drift": [
+        "config/first_pilot_scope_20261115.json",
+        "docs/CODEX_PROGRESS.md",
+        "docs/CURRENT_STATUS_RU.md",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md"
+      ],
+      "receipt_sha256": "58527daff0145cb88ba7ff0deaf8c1700b9c6f000da4a1d64b6f2afc2c9cca4b",
+      "hashed_files": 24
+    },
+    {
+      "id": "semantics",
+      "receipt": "verification/decline-semantic-extension-2026-11-16/receipt.json",
+      "remaining": "Additional8cases,not exhaustive semantic acceptance",
+      "state": "BOUNDED_PROOF_CURRENT_RUNTIME",
+      "runtime_drift": [],
+      "other_drift": [
+        "docs/CODEX_PROGRESS.md",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md"
+      ],
+      "receipt_sha256": "bdd7f1226706a485549bb50f60e4cb1208f93afa4e4502d81d391129d264b3d9",
+      "hashed_files": 12
+    },
+    {
+      "id": "chain",
+      "receipt": "verification/decline-content-chain-2026-11-15/receipt.json",
+      "remaining": "Current renderer applicability;not manual PDF-UA",
+      "state": "REVIEW_RUNTIME_DRIFT",
+      "runtime_drift": [
+        "src/Services/LocalDataProcessors.php",
+        "src/ServiceWorkbench/DeclineContentContext.php",
+        "src/ServiceWorkbench/DeclineRecommendations.php",
+        "src/ServiceWorkbench/View.php",
+        "src/ServiceWorkbench/Pdf.php"
+      ],
+      "other_drift": [
+        "tests/integration/decline_content_chain_20261115.php",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+        "docs/CODEX_PROGRESS.md"
+      ],
+      "receipt_sha256": "125270fa4ad2634dbc1e7fa865fbd09021b20c418e461ace4648a08a8cd82772",
+      "hashed_files": 11
+    },
+    {
+      "id": "new_case_presentation",
+      "receipt": "verification/decline-semantic-presentation-2026-11-16/receipt.json",
+      "remaining": "New cases not yet saved/replayed through MySQL",
+      "state": "BOUNDED_PROOF_CURRENT_RUNTIME",
+      "runtime_drift": [],
+      "other_drift": [],
+      "receipt_sha256": "008af1e18ca9989a8a263123a394e77b57eac9542624119fb61e1e9cc9d78a6a",
+      "hashed_files": 12
+    },
+    {
+      "id": "comparison",
+      "receipt": "verification/decline-content-comparison-2026-11-15/receipt.json",
+      "remaining": "Selected contract only",
+      "state": "REVIEW_RUNTIME_DRIFT",
+      "runtime_drift": [
+        "src/ServiceWorkbench/ReportComparison.php"
+      ],
+      "other_drift": [
+        "config/first_pilot_scope_20261115.json",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+        "docs/CODEX_PROGRESS.md"
+      ],
+      "receipt_sha256": "ee7e4b797bd9bf445948ac57b839fc2fd33883c2d6bf97bd85f6c3fa2203f912",
+      "hashed_files": 8
+    },
+    {
+      "id": "http_stop",
+      "receipt": "verification/http-wall-deadline-2026-11-16/receipt.json",
+      "remaining": "Three handlers;not host failure or ingress queue SLA",
+      "state": "BOUNDED_PROOF_CURRENT_RUNTIME",
+      "runtime_drift": [],
+      "other_drift": [
+        "docs/CODEX_PROGRESS.md",
+        "tests/web_container_budget_smoke_20261116.py"
+      ],
+      "receipt_sha256": "6679b0f19b3214edc548619d5b1bedf77c5cce2e2cd53c68fd8776b78dc4c164",
+      "hashed_files": 31
+    },
+    {
+      "id": "fresh_maximum",
+      "receipt": "verification/pilot-fresh-maximum-2026-11-16/receipt.json",
+      "remaining": "Sequential,bounded stored window;not archive/concurrent endurance",
+      "state": "BOUNDED_PROOF_CURRENT_RUNTIME",
+      "runtime_drift": [],
+      "other_drift": [
+        "docs/CODEX_PROGRESS.md",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md"
+      ],
+      "receipt_sha256": "7edff91d28028b52a2f38498c70217c45cf2536142531e6f53f7640d33a69629",
+      "hashed_files": 11
+    },
+    {
+      "id": "manual",
+      "receipt": null,
+      "remaining": "Safari/Firefox,screen-reader,visual PDF/reading order/PDF-UA protocol required",
+      "state": "BLOCKED_MANUAL_OR_RELEASE",
+      "runtime_drift": [],
+      "other_drift": []
+    },
+    {
+      "id": "release",
+      "receipt": null,
+      "remaining": "NO_GO;production not authorized and deployment not accepted",
+      "state": "BLOCKED_MANUAL_OR_RELEASE",
+      "runtime_drift": [],
+      "other_drift": []
+    }
+  ],
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO",
+  "note": "Current indexed hash set is bounded evidence,not proof of unlisted dependencies or complete acceptance"
+}
