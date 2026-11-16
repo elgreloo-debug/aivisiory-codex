@@ -5,6 +5,22 @@ services:
     environment:
       AIVISIORY_ENABLE_MOCK_WORKFLOW: 'NO'
       AIVISIORY_PILOT_LIMITS: 'YES'
+      AIVISIORY_GROQ_PRODUCTION_DISPATCH: 'DISABLED'
+      AIVISIORY_GROQ_CUSTOMER_BILLING: 'DISABLED'
+      AIVISIORY_GROQ_TEST_MODE: 'NO'
+    # CLI DB readiness alone cannot detect Apache user/source permission failures.
+    healthcheck:
+      test: [CMD-SHELL, 'php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null']
+    # Candidate web budget; apply only after isolated Apache/application load acceptance.
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: '1m'
+        max-file: '2'
   runner:
     environment:
       AIVISIORY_DB_USER: aivisiory_test

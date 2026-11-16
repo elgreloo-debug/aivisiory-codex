@@ -1,4 +1,4 @@
-# Краткий журнал Codex — 15 ноября 2026
+# Краткий журнал Codex — 16 ноября 2026
 
 ## Порядок и ограничения
 
@@ -33,9 +33,9 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 Общий queued2/active1 дляoffline/SEO/Groq,REVIEW hold,mutex/rollback/replay проверены.057:3 covering indexes,51migrations verified;150k synthetic archive/64checks,500blocked+1eligible/8contenders,NOT EXISTS≈16%меньшеreads. Однаbackupverified,не новыйrestore/productionSLA. [Budget](../verification/shared-queue-budget-2026-11-15/receipt.json),[index](../verification/shared-queue-index-2026-11-15/receipt.json),[selection](../verification/queue-selection-contention-2026-11-15/receipt.json). Общий HTTP+queue допуск ниже.
 
-## HTTP admission и тяжёлые GET — завершённые локальные этапы
+## HTTP admission — предыдущие локальные этапы
 
-POST local/page_set/service/import иGET service PDF/CSV/compare/page_setPDF используют sync-slot; обычные reads/control исключены. ACL-before-busy,session close послеCSRF,429/RetryAfter1,локализованный HTML navigation/JSON API,finally/kill release. Исправлена зависимость PageSetText вPDF. [POST](../verification/synchronous-analysis-gate-2026-11-15/receipt.json),[GET](../verification/heavy-get-admission-2026-11-15/receipt.json). Независимость sync/queue этих исторических этапов заменена ниже общим бюджетом.
+POST/тяжёлыеGET защищены,обычныеreads/control исключены;ACL/session/429/localization/release проверены. Исправлен PageSetPDF. [POST](../verification/synchronous-analysis-gate-2026-11-15/receipt.json),[GET](../verification/heavy-get-admission-2026-11-15/receipt.json). ОбщийHTTP+queue бюджет ниже.
 
 ## Общий HTTP+worker бюджет — текущая точка
 
@@ -45,9 +45,13 @@ POST local/page_set/service/import иGET service PDF/CSV/compare/page_setPDF и�
 
 JobSupervisor наблюдает parent и штатный child, сохраняет RUNNING/review/reserve при потере соединения; custom commands — opt-in. Handshake3s послеclaim, bounded probe2s, гонка завершения и финальный вывод учтены. [Parent](../verification/offline-db-loss-2026-11-15/receipt.json),[child](../verification/offline-child-db-2026-11-15/receipt.json).6PHP-профилей+52DEMO assertions;не host/cluster или unsupervised приёмка.
 
-## Groq/SEO/monitor child guard — текущая точка
+## Groq/SEO/monitor guard — завершённый локальный этап
 
-4/4,+4: pilotYES bounded CLI использует общий ChildConnectionGuard, служебный ID доclaim/recover/tick, readonly probe2s/handshake3s. Parent удаляет протокол изstdout. При потере связи Groq не продолжаетloop/resend,SEO не reset/requeue,monitor не сообщаетуспех.8 PHP-профилей PASS:11guard/8реальныхCLI/7options/175finance/22Groqqueue/47projectqueue/12process/21heap. Fault proven общим helper, actualwrapper happy paths отдельно;не реальныеprovider-outages. [Receipt](../verification/cli-worker-db-guard-2026-11-15/receipt.json),[rollout](WORKER_QUEUE_BUDGETS_RU.md). DB/operationsREADY,очереди пусты;pilot/production/billingoff. Далее synchronousHTTP/unsupervised paths,host/containerCPU/RSS/disk/deadline иизолированные сбои;реальныйprovider uncertainty остаётся. Полные0/35,0/349;NO_GO.
+PilotYES bounded CLI ChildConnectionGuard: handshake доclaim/recover/tick,readonlyprobe2s/grace3s,протокол удалён изstdout,review безloop/resend/reset.8PHP-профилейPASS;общийfault иреальныеwrapper happy paths раздельно,неprovider-outageприёмка. [Receipt](../verification/cli-worker-db-guard-2026-11-15/receipt.json). Production/billing/pilotoff.
+
+## Web budget / Apache HTTP500 — текущая точка
+
+4/4,+4: подготовлены web512MiB/CPU1/pids64/log1MiB×2 иDB+HTTP health, без rollout. Реальный Apache выявил0600 уConnectionRetry иещё31src/public PHP/JS. Только32 Git-identical/nonsecret исходника исправлены0644; config/private/данные не тронуты. Broad chmod отклонён auto-review, не выполнен; узкая альтернатива разрешена. Новый read-only `scripts/check_runtime_source_permissions.py` +AGENTS предотвращают незаметную регрессию;Git read-bits не хранит.18Compose/negative и17isolatedApache checks PASS: cgroups,health,save/replay/read,owncleanup. [Receipt](../verification/web-budget-policy-2026-11-16/receipt.json). Действующие контейнеры не менялись,DB/operationsREADY,queues empty,flags off. ДалееApache concurrency/endurance,disk иsynchronousHTTPdeadline/DB-loss;не productioncapacity. Полные0/35,0/349;NO_GO.
 
 ## Следующий шаг и блокеры
 

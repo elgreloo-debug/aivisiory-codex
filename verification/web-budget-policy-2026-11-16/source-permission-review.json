@@ -1,0 +1,197 @@
+{
+  "scope": "Only tracked src/public PHP and JS,byte-identical to HEAD,secret-pattern check;no config/scripts/private files",
+  "files": [
+    {
+      "path": "public/assets/js/groq-job.js",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "dd7305eec097a76469b0dae78b2e280dde79173e46c27e35ff05953670c24320"
+    },
+    {
+      "path": "public/assets/js/raw-source-upload.js",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "02ea6f17d379a018a70e8b7313381d93868255bfce39f7d3ecfbfa7220ba226f"
+    },
+    {
+      "path": "public/assets/js/source-file-preflight.js",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "1c41779f441869b759ee97addbe17e8d3a8ed46203345ff3892c8f6cb0171b81"
+    },
+    {
+      "path": "public/blog_sitemap.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "352a10e7583bab0018b9153fe581785210f3be9d1002c442a4487311d524d8cc"
+    },
+    {
+      "path": "public/platform-admin/groq_review.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "79df631fe386c3f2b69bc33ae764debfc44bc84c727716e4200cc6415937181c"
+    },
+    {
+      "path": "src/AI/GroqJobView.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "83c5090d6167cb5d987016ebe1cd7575307185c142c738845c947f0cc6ea8b7b"
+    },
+    {
+      "path": "src/AI/GroqTaskPrompts.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "ea071f6dcab7bba463b5af3ebaba2c184b347ac909c1924db86728efa4178cc3"
+    },
+    {
+      "path": "src/BlogDraftImporter.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "9dad91bd5d11a72af6ef398784db4f9150935d293b805b0f36ef38454954e239"
+    },
+    {
+      "path": "src/BlogSeo.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "7f9933f68d0f3f7d5d34bbb0c73667a8d09b9efe9bfaaec6b2db0b96836db23a"
+    },
+    {
+      "path": "src/BlogText.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "49be072e63ad6eaa5e97582e60454be20465ad467cefaa7139534382da361495"
+    },
+    {
+      "path": "src/ConnectionRetry.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c"
+    },
+    {
+      "path": "src/Http/RawSourceImportEndpoint.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "0cab699b188c72fe43dbd44d5ce05d62d4b0ade02d90171bbe243da8dc53ef86"
+    },
+    {
+      "path": "src/LocalAnalysis/SynchronousAnalysisGate.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "aacdd3b1ce9a1b765045b7dcb69100411318c8a0b4d0fe55f0195b659657f889"
+    },
+    {
+      "path": "src/Operations/BackupArguments.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "3717fd3f1e204070c5172c4abfbcb192c347675e8b95e780322935750b4e90d3"
+    },
+    {
+      "path": "src/Operations/DiskHealth.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5"
+    },
+    {
+      "path": "src/Operations/ScheduleHealth.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "d2ed46754d3164dac386711c9ed855065b22a9763feb20ad906d7ff910bb7abe"
+    },
+    {
+      "path": "src/Seo/ReportListText.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "3a8afbd3ea89c2184a161d1068cf231cc28d532500c985ea341008afd6989c8c"
+    },
+    {
+      "path": "src/ServiceWorkbench/BatchImportText.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "dd38c02f64106be36c562b3665ebda2864e906f5147ac68880f6a245013f9545"
+    },
+    {
+      "path": "src/ServiceWorkbench/ComparisonPresentation.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "01d240c6678aa3c3f048742027ebc95c8250d79e17a12cafa63246fd126c7411"
+    },
+    {
+      "path": "src/ServiceWorkbench/DeclineContentContext.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2"
+    },
+    {
+      "path": "src/ServiceWorkbench/DeclinePdfSections.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "b8e995736652fbd225d673d548a579bf5dfb7cf1a82adbaaa94fa7608e401045"
+    },
+    {
+      "path": "src/ServiceWorkbench/DeclineRecommendations.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "d565c32bd0d213b25d0bfbfb4c39111c1c644f7af4eae8dca47d7113ebd1bee0"
+    },
+    {
+      "path": "src/ServiceWorkbench/GroqExecutionPresentation.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "df8244a1b13f3c379320a3a99450dde7f3fb2d579cf62f77e512e9ce8126b33e"
+    },
+    {
+      "path": "src/ServiceWorkbench/PdfBudget.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "a51fa4bcc4393ddce724761a69a16ab5859b363993bf318aab21457958286cfe"
+    },
+    {
+      "path": "src/ServiceWorkbench/PilotLimits.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "f212c5a0929ee759bfbfc3c0f4ef60729659817397377b75a956ebc6d3815bf2"
+    },
+    {
+      "path": "src/ServiceWorkbench/RawSourceImport.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "68029f2684b71398a9a5750ea51b5af25de2e0dae1de220a278b29e7075af8f0"
+    },
+    {
+      "path": "src/ServiceWorkbench/RecommendationValueText.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "9d4f826c98eb3ab9202dc54a4a8fd8a77d56cd6bd402fa5bd2147458b216e040"
+    },
+    {
+      "path": "src/ServiceWorkbench/ReportBudget.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "8df3b2de0b06034bbb344c67a62ab60dae1f4b2d32f4663f1b9eef8e9f4a548e"
+    },
+    {
+      "path": "src/ServiceWorkbench/SourceFileReceipt.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434"
+    },
+    {
+      "path": "src/Services/ChildConnectionGuard.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "b10fc153e9ea43e63ad6d9a7f163c4a432c6d9ccf5f09f3c69ecbd376025141b"
+    },
+    {
+      "path": "src/Services/OfflineWorkerLimits.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "e2e713208c946a09dcf3fcdf62177f54fd65257740594f7859094469fac079c5"
+    },
+    {
+      "path": "src/Services/ProjectQueueLimits.php",
+      "mode": "0o600",
+      "proposed_mode": "0o644",
+      "sha256": "f8c7addbc975344eaf6325592a72f24a911264d9b9432da92a51c1597926e6a9"
+    }
+  ]
+}
