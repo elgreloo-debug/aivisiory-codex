@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "2/2 additional8case semantic extension,not full service/factor acceptance",
+  "runtime_changed": false,
+  "provider_calls": 0,
+  "database_writes": 0,
+  "full_acceptance": [
+    "0/35",
+    "0/349"
+  ],
+  "sha256": {
+    "config/decline_semantic_extension_stage_20261116.json": "55a0569c2548cd1095655e7fa99379a58bb959359ca01d36637d03b378dc93ad",
+    "docs/CODEX_PROGRESS.md": "63ce67118219f040d04ef8ce4e4ab53c704e798170d09c8c999970b37c0dd411",
+    "docs/FIRST_PILOT_ACCEPTANCE_RU.md": "d8b9ccaebb42c7cb9ffcae52e3d4f88eb69a119ce53892f3d7434dc1970392b2",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "d565c32bd0d213b25d0bfbfb4c39111c1c644f7af4eae8dca47d7113ebd1bee0",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "tests/decline_semantic_extension_20261116.php": "ec218a51a9c4e6f97e9547c3c8673b705781eeb77d6731dada1fe280be33fb6a",
+    "tests/decline_semantic_oracle_20261116.py": "eeebfc9d63eb72764c815f89e2310fc2eb361fd56b438ac5b8e5024c53ccab04",
+    "tests/fixtures/decline_semantic_extension_20261116.json": "efbcebc8eed6bf85cbfbd17306e7da9014911297eb93172b769a67c5d78ae07c",
+    "verification/decline-semantic-extension-2026-11-16/executor.json": "b3b2bef4d3b47dc6256beb6cc2fb66dba1129bbbc3e261d42aa617e87a4919ad",
+    "verification/decline-semantic-extension-2026-11-16/oracle.json": "35be94b75a7aa8a581206a44f34c8c0f1c1b423258309dc4e9d027c596492db9"
+  }
+}

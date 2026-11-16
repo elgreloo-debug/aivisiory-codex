@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": 924,
+  "cases": 8,
+  "metrics": 4,
+  "locales": 3,
+  "scope": "Additional independent semantic examples,not source authenticity/full semantic/manual acceptance",
+  "initial_harness_failure": "strict int expectation incompatible with normalized numeric output;fixed exact decimal-value comparison,no product change",
+  "database_writes": 0,
+  "provider_calls": 0
+}
