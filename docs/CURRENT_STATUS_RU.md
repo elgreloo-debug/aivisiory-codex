@@ -1,6 +1,6 @@
 # Текущее состояние — 16 ноября 2026
 
-Текущий локальный этап web session readiness **4/4**: исправлен false-positive DB+HTTP200 при несохраняющейся PHP-сессии на полном/tmp. Новая общая base/overlay CLI health возвращает отказ при потере same-cookie CSRF и готовность после освобождения места.26Apache/34policy checks иCLI guards PASS. [Область](WEB_SESSION_READINESS_RU.md). Действующие контейнеры не менялись;production/API/списания выключены. ENOSPC UX,sessionretention,другиеstorage/deadline иполнаяприёмка остаются.
+Текущий локальный этап web storage signal **4/4**: новый read-only контроль bytes/inodes в/tmp иранний отказ readiness приLOW/UNKNOWN. СобственныйApache:12MiBfree и31inode→LOW,послеowncleanup→готовность;30Apache/39unit checks PASS. [Область](WEB_TEMP_STORAGE_RU.md). Действующие контейнеры не менялись;production/API/списания выключены. Пользовательский ENOSPC UX,sessionretention,доставкаалертов,другиеstorage/deadline иполнаяприёмка остаются.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 

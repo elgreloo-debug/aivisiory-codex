@@ -1,0 +1,150 @@
+{
+  "status": "PASS_BOUNDED_EARLY_WEB_STORAGE_SIGNAL",
+  "base_commit": "ca1599118f511f40903deb091837649bbb1585fb",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "verification": {
+    "http_checks": 30,
+    "independent_unit_checks": 39,
+    "source_permissions": {
+      "status": "PASS",
+      "checked_sources": 463,
+      "issues": [],
+      "mode_only": true,
+      "modifies_permissions": false
+    },
+    "actual_low_profiles": [
+      {
+        "held": {
+          "stage": "LOW",
+          "mode": "bytes",
+          "sample": {
+            "state": "LOW",
+            "requires_attention": true,
+            "bytes_low": true,
+            "inodes_low": false,
+            "free_bytes": 12582912,
+            "total_bytes": 134217728,
+            "free_inodes": 16377,
+            "total_inodes": 16384
+          }
+        },
+        "signal": {
+          "state": "LOW",
+          "requires_attention": true,
+          "bytes_low": true,
+          "inodes_low": false,
+          "free_bytes": 12582912,
+          "total_bytes": 134217728,
+          "free_inodes": 16377,
+          "total_inodes": 16384
+        },
+        "cleanup": {
+          "own_directory_removed": true,
+          "release_reason": "STDIN",
+          "files_created": 0,
+          "bytes_written": 121618432,
+          "recovered": {
+            "state": "OK",
+            "requires_attention": false,
+            "bytes_low": false,
+            "inodes_low": false,
+            "free_bytes": 134201344,
+            "total_bytes": 134217728,
+            "free_inodes": 16379,
+            "total_inodes": 16384
+          }
+        }
+      },
+      {
+        "held": {
+          "stage": "LOW",
+          "mode": "inodes",
+          "sample": {
+            "state": "LOW",
+            "requires_attention": true,
+            "bytes_low": false,
+            "inodes_low": true,
+            "free_bytes": 134197248,
+            "total_bytes": 134217728,
+            "free_inodes": 31,
+            "total_inodes": 16384
+          }
+        },
+        "signal": {
+          "state": "LOW",
+          "requires_attention": true,
+          "bytes_low": false,
+          "inodes_low": true,
+          "free_bytes": 134197248,
+          "total_bytes": 134217728,
+          "free_inodes": 31,
+          "total_inodes": 16384
+        },
+        "cleanup": {
+          "own_directory_removed": true,
+          "release_reason": "STDIN",
+          "files_created": 16346,
+          "bytes_written": 0,
+          "recovered": {
+            "state": "OK",
+            "requires_attention": false,
+            "bytes_low": false,
+            "inodes_low": false,
+            "free_bytes": 134197248,
+            "total_bytes": 134217728,
+            "free_inodes": 16378,
+            "total_inodes": 16384
+          }
+        }
+      }
+    ],
+    "unknown_when_proc_open_unavailable": true,
+    "default_fixture_refusal": 77,
+    "php_syntax_files": 5,
+    "python_ast": "PASS",
+    "db_operations_queue": "PASS"
+  },
+  "safety": {
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "existing_containers_restarted": false,
+    "applied_to_existing_containers": false,
+    "own_cleanup_errors": [],
+    "automatic_data_deletion": false,
+    "production_enabled": false,
+    "pilot_globally_enabled": false
+  },
+  "scope": "Fixed /tmp bytes/inode early read-only signal and web_ready preflight. No scheduled/external alert delivery,no user ENOSPC UX,no deployment.",
+  "remaining": [
+    "user ENOSPC UX and actual zero-inode behavior",
+    "session retention and GC",
+    "scheduled alert delivery in target web environment",
+    "max reports/uploads and persistent/MySQL disk",
+    "HTTP CPU deadline/DB-loss and full pilot acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/web_storage_signal_stage_20261116.json": "231a97c1d42d3e7b43c1d67a39aa3d7c174ae37fa3cc2addc130341d3e128455",
+    "docs/CODEX_PROGRESS.md": "dfb1b87c6e4e8c628eeefda6bed2373e05b7ee6a28e9e409d643603e77eb4348",
+    "docs/CURRENT_STATUS_RU.md": "0f42018e2beba23c6fb9c6eb15b16f37897b1d7b68247a4e093a62bc1898b13d",
+    "docs/WEB_SESSION_READINESS_RU.md": "63b6e74ecdd2c8e747fa2692769be805f98b3b2bd29f228ea36b921a57971cbd",
+    "docs/WEB_TEMP_STORAGE_RU.md": "2196f497ff65d34b13c2e70705fb700efe7b46a5cf2a3fb3f12824ea58680f4a",
+    "scripts/web_ready.php": "1f5a6db5b683331225bbd612879047634fe03a211a8bd4e3e95fc7ad324b8a78",
+    "scripts/web_storage_health.php": "1bdfc46215a3d2d267f93d56ab80925cd584a22ac97cda16ee2b70b295c6f119",
+    "src/Operations/WebTemporaryStorageHealth.php": "040792fc994a20a24a552d670efef7e2f33dd99dd3608caa774112f27b0ec604",
+    "tests/fixtures/web_storage_low_probe_20261116.php": "bbbd6d708a032487447a27a2a7fc880596c2d01e76c0dcc3fe60a7ea363436dd",
+    "tests/web_container_budget_smoke_20261116.py": "b8ebb52736ffa34a8a73ac221c07fa895acf06c30fcc08022c48c0a4f64f4476",
+    "tests/web_temporary_storage_health_20261116.php": "63f55c1733576332885aa936a8909371cc28614816ce1df0e3402fcd2fae865c",
+    "verification/web-storage-signal-2026-11-16/guards.json": "7fa109f7d1cf23d18a96f43da04b2821ae8775851bae33bc4f425b98a5ea778a",
+    "verification/web-storage-signal-2026-11-16/http/apache.json": "eef0690eb091bad156ab7a72e7f6a22cdff943ea87eb5751e06ce9bd61af2be4",
+    "verification/web-storage-signal-2026-11-16/review.json": "267484c1cc9a00b9d667135c4c905dcedd2481a5ccd1d964acbf2bd8393bc6f7"
+  }
+}

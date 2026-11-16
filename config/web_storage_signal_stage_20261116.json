@@ -1,0 +1,34 @@
+{
+  "version": "web-storage-signal-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "independent_bytes_inode_threshold_contract",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "bounded_readonly_cli_signal_and_unknown_refusal",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "web_ready_preflight_integration",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "actual_low_bytes_and_inodes_recovery_and_own_cleanup",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "policy": {
+    "min_free_bytes": 8388608,
+    "min_free_ratio": 0.1,
+    "min_free_inodes": 64,
+    "min_free_inode_ratio": 0.05
+  },
+  "automatic_deletion": false,
+  "applied_to_existing_containers": false,
+  "external_alert_delivery": false,
+  "production_enabled": false,
+  "evidence": "verification/web-storage-signal-2026-11-16/receipt.json"
+}

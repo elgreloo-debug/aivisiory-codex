@@ -5,6 +5,8 @@ if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 $curl=null;$oldErrors=null;$exitCode=0;
 try{
  if(!extension_loaded('curl')||!class_exists(DOMDocument::class)||!function_exists('libxml_use_internal_errors'))throw new RuntimeException('RUNTIME_NOT_READY');
+ require_once __DIR__.'/../src/Operations/WebTemporaryStorageHealth.php';
+ if(AIVisiory\Operations\WebTemporaryStorageHealth::inspect()['requires_attention'])throw new RuntimeException('TEMPORARY_STORAGE_NOT_READY');
  $oldErrors=libxml_use_internal_errors(true);require_once __DIR__.'/../src/Db.php';
  AIVisiory\Infrastructure\Db::connect()->query('SELECT 1')->fetchColumn();
  $curl=curl_init('http://127.0.0.1/aivisiory/login?lang=en');if($curl===false)throw new RuntimeException('HTTP_NOT_READY');
