@@ -1,6 +1,6 @@
-# Текущее состояние — 15 ноября 2026
+# Текущее состояние — 16 ноября 2026
 
-Текущий локальный этап web temporary storage **4/4**: кандидат `/tmp`128MiB/16384inode сзащитнымиmount flags.33policy и26Apachechecks PASS:запись остановленаquota,удалёнтолькосвойprobe,session/report/replay сохранены. [Область](WEB_TEMP_STORAGE_RU.md). Действующие контейнеры не менялись;ENOSPC/inodeUX,monitoring,sessionretention,persistent/MySQLdisk иHTTP CPUdeadline остаются;production выключен.
+Текущий локальный этап web session readiness **4/4**: исправлен false-positive DB+HTTP200 при несохраняющейся PHP-сессии на полном/tmp. Новая общая base/overlay CLI health возвращает отказ при потере same-cookie CSRF и готовность после освобождения места.26Apache/34policy checks иCLI guards PASS. [Область](WEB_SESSION_READINESS_RU.md). Действующие контейнеры не менялись;production/API/списания выключены. ENOSPC UX,sessionretention,другиеstorage/deadline иполнаяприёмка остаются.
 
 Продолжение: [CODEX_PROGRESS.md](CODEX_PROGRESS.md). Последний широкий [аудит и полный остаток](PROJECT_AUDIT_2026_11_15_RU.md). Рабочая очередь: [P0–P4](LAUNCH_PRIORITY_PLAN_RU.md). Прежняя подробная хронология сохранена в Git и профильных receipts; старые scopes не становятся полной приёмкой.
 

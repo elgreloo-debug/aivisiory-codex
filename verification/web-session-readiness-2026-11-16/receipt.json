@@ -1,0 +1,92 @@
+{
+  "status": "PASS_BOUNDED_WEB_SESSION_READINESS",
+  "base_commit": "e616bd35c8438d48bc22b3c6cf817b2520507886",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "scope": "DB+localhost HTTP200+same-cookie CSRF persistence. Own full tmpfs failure and recovery,not complete application acceptance or production rollout.",
+  "verification": {
+    "http_checks": 26,
+    "policy_and_negative_checks": 34,
+    "full_storage_profile": {
+      "health_exit_code_while_full": 1,
+      "health_stdout": "",
+      "health_stderr": "WEB_NOT_READY",
+      "legacy_health_exit_code": 0,
+      "login_statuses": [
+        200,
+        200
+      ],
+      "session_token_stable": false,
+      "scope": "Own held-full tmpfs;anonymous same-cookie CSRF persistence,not user login with credentials",
+      "own_file_removed": true,
+      "free_after_bytes": 134201344,
+      "session_token_stable_after_recovery": true,
+      "silent_controller_deadline": {
+        "total_bytes": 134217728,
+        "free_before_bytes": 134193152,
+        "written_bytes": 134193152,
+        "write_stopped": true,
+        "free_full_bytes": 0,
+        "free_after_bytes": 134193152,
+        "cgroup_memory_during_fill_bytes": 161095680,
+        "own_file_removed": true,
+        "hold_release_reason": "DEADLINE",
+        "scope": "Own one-file128MiB tmpfs allocation and cleanup,not application ENOSPC handling or host disk quota"
+      }
+    },
+    "final_http": "final-r3/apache.json",
+    "final_policy": "policy-final/policy.json",
+    "cli_guards": "final-guards.json",
+    "baseline_expected_failure": "baseline/apache.json"
+  },
+  "intermediate_proofs": "final/fixed/final-r2 capture incremental session/recovery assertions before final safe hold deadline;not additional acceptance tasks.",
+  "safety": {
+    "only_own_file_fixtures_and_container_deleted": true,
+    "own_cleanup_errors": [],
+    "existing_containers_restarted": false,
+    "applied_to_existing_containers": false,
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "production_enabled": false,
+    "pilot_globally_enabled": false
+  },
+  "remaining": [
+    "application ENOSPC/inode UX and monitoring",
+    "session retention/GC",
+    "maximum uploads/reports and persistent/MySQL disk",
+    "HTTP CPU deadline/DB-loss",
+    "full pilot semantic/manual acceptance and runtime rollout"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/web_session_readiness_stage_20261116.json": "015cc7072533e30da67fed2d1460a409c0e3851635117a952a205da850163e89",
+    "docs/CODEX_PROGRESS.md": "a830e1d45f98c46e26deedf2712c0d6a449a37b81dd09355525167909f225b62",
+    "docs/CURRENT_STATUS_RU.md": "85b0c88bb0b54dcab73e84409f06c2df65ec6e36696f34fbe47768bb45aa1991",
+    "docs/WEB_SESSION_READINESS_RU.md": "825ec09fe39bcb4c8765afb3a757757ab3633899daf56e4c52a288d2c8c9c345",
+    "infra/compose.cloud.yml": "257dbf97915b9a93b778145e85b68ddcfb0d563b4150dcac7341d358113ce1a4",
+    "infra/compose.worker-budgets.yml": "e56235d3f0b0172972704839ba15ba0d5cd414f757fe7680583190943edfbd5c",
+    "public/login.php": "21c6b1bc1f7ff45c00b576ff7fb496833a00229fe7d0daaa9ca024c941db833e",
+    "scripts/web_ready.php": "9d53c91688b9701196e267471907d464f52c964a5ee1a8cc5af4a74816c36b7f",
+    "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+    "tests/fixtures/web_tmpfs_probe_20261116.php": "269ee6f35e6bf9696d3a4a71f833d2d2e6da1acc93802e2bf776d242ceaabeca",
+    "tests/validate_web_worker_budget_20261116.py": "2d3191b129c731fe72532a130107e63aaaf6c37af73ab31867c99c6eeaa6b8b3",
+    "tests/web_container_budget_smoke_20261116.py": "84868b1c32d355df600dd04d49f26cbafffd9582ba94b5ff8a06cedc8cb2afc0",
+    "verification/web-session-readiness-2026-11-16/baseline/apache.json": "18334f939c8a5cf1818ec56762f1c0925257a7ce7f1acc505a7adfbab5146c6b",
+    "verification/web-session-readiness-2026-11-16/cli-guards.json": "113273ece6277eff4274e422663b041a869e3680be60624a3d50e0720536518a",
+    "verification/web-session-readiness-2026-11-16/final-guards.json": "0b13d0636d811f0fa18c03c5161c779c1730a1594deda059b74c8ad613f87504",
+    "verification/web-session-readiness-2026-11-16/final-r2/apache.json": "1736df7486d59abea9cffa0476a7d0a5ef2c09f218318e78771ca480f956d22f",
+    "verification/web-session-readiness-2026-11-16/final-r3/apache.json": "1bc88552e89de9e5e507184d2302c30fd1f19cad6a258c3ddd82c72371c8073a",
+    "verification/web-session-readiness-2026-11-16/final/apache.json": "80f3a79dc945119d012dff74d3964c22214d7276fdffc4ec84cdf876070310bd",
+    "verification/web-session-readiness-2026-11-16/fixed/apache.json": "dced8ee0f91c51ab834939d297b15afde7d97c9ee09764bd17abbf019bf49d35",
+    "verification/web-session-readiness-2026-11-16/policy-final/policy.json": "b769d72a1bca80171b31d0b806d1b00ab0c270c6f6c6f91ba5d3c851842216f6",
+    "verification/web-session-readiness-2026-11-16/policy/policy.json": "94afb2b6a5476cbb88abafa52dd678020747da047f28b046f93cf9d76a8cd31a",
+    "verification/web-session-readiness-2026-11-16/review.json": "da93e9765820134cb371ce83a810af8164ecbc04427b1aa18b9610ff0bcf3252"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": "web-session-readiness-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "reproduce_http200_unpersisted_session_false_positive",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "bounded_db_http_same_cookie_readiness",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "base_overlay_adoption_and_failure_guards",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "full_recovered_storage_and_silent_controller_cleanup",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "applied_to_existing_containers": false,
+  "production_enabled": false,
+  "evidence": "verification/web-session-readiness-2026-11-16/receipt.json"
+}
