@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Http;
 require_once __DIR__.'/../ServiceWorkbench/RawSourceImport.php';require_once __DIR__.'/../Security.php';require_once __DIR__.'/../SessionGuard.php';require_once __DIR__.'/../Db.php';require_once __DIR__.'/../ServiceWorkbench/BatchImportText.php';
+require_once __DIR__.'/TemporaryStorageGate.php';
 use AIVisiory\ServiceWorkbench\{RawSourceImport as R,PilotLimits,BatchImportText as T};use AIVisiory\Security\{Security,SessionGuard};use AIVisiory\Infrastructure\Db;
 final class RawSourceImportEndpoint {
  public static function respond(string $kind):never {
@@ -9,6 +10,7 @@ final class RawSourceImportEndpoint {
   try{
    if(!PilotLimits::enabled())throw new \RuntimeException('RAW_SOURCE_DISABLED');if(($_SERVER['REQUEST_METHOD']??'')!=='POST')throw new \InvalidArgumentException('METHOD_NOT_ALLOWED');
    if(!in_array(strtolower(trim($_SERVER['HTTP_CONTENT_ENCODING']??'identity')),['','identity'],true))throw new \InvalidArgumentException('UNSUPPORTED_CONTENT_TYPE');if((int)($_SERVER['CONTENT_LENGTH']??0)>PilotLimits::MAX_SOURCE_FILE_BYTES+R::HEADER_BYTES)throw new \LengthException('REQUEST_TOO_LARGE');
+   TemporaryStorageGate::check($_GET['lang']??'en');
    session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));SessionGuard::touch();$who=Security::requireIdentity($_SESSION);$stream=fopen('php://input','rb');if(!$stream)throw new \RuntimeException('SOURCE_READ_FAILED');$h=R::header($stream);if(!is_string($h['lang']??'en'))throw new \InvalidArgumentException('INVALID_SOURCE_HEADER');$lang=T::locale($h['lang']??'en');Security::requireCsrf($h['csrf']??null);session_write_close();
    echo json_encode(R::run(Db::connect(),$who['tenant_id'],$who['user_id'],$kind,$h,$stream),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
   }catch(\Throwable $e){

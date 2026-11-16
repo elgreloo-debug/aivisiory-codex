@@ -10,6 +10,7 @@ use AIVisiory\ServiceWorkbench\Store as ServiceStore;use AIVisiory\PageSet\PageS
 Security::headers();header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');
 $method=$_SERVER['REQUEST_METHOD']??'';if(!in_array($method,['GET','POST'],true)){http_response_code(405);header('Allow: GET, POST');echo '{"error":"METHOD_NOT_ALLOWED"}';exit;}
 if((int)($_SERVER['CONTENT_LENGTH']??0)>1100000){http_response_code(413);echo '{"error":"REQUEST_TOO_LARGE"}';exit;}
+if($method==='POST'){require_once __DIR__.'/../../src/Http/TemporaryStorageGate.php';AIVisiory\Http\TemporaryStorageGate::check($_GET['lang']??'en');}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 $syncAdmission=null;$db=null;
 try {

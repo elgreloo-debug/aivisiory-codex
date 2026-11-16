@@ -64,9 +64,13 @@ Runtime endpoints не менялись:incomplete length/EOF/chunk/JSON→422 �
 
 4/4:read-only/tmp bytes+inode,LOW<8MiB/10% или<64inode/5%,UNKNOWN failclosed. Fixedstat/no shell,1sbounded. CLIJSON+web_ready preflight;30Apache/39unitPASS. [Receipt](../verification/web-storage-signal-2026-11-16/receipt.json). Неcleanup/deploy/alertdelivery;UIlogin добавленниже.
 
-## Pilot login storage refusal — текущая точка
+## Pilot login storage refusal — предыдущий локальный этап
 
-4/4,+4:pilotYES/login приLOW/UNKNOWN→503/RetryAfter60/no-store доsession/CSRF/password;EN/RU/UA alert безформ/Google submit/newcookie. AccountPage optionalavailable=true сохраняетостальныеформы.54Apache(full bytes+low bytes/inodes+GET/POST+recovery)/52DOM/42Chromium(390/1280px)/61accountHTTP+accountpolicyPASS.3PHPsyntax/2AST/464source-readability,DB/operations/queue/owncleanupPASS. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/login-storage-refusal-2026-11-16/receipt.json). Неallroutes middleware/атомарнаягарантиязаписи;preflightrace,zero-inode,другиеaccount/APIroutes,sessionretention иmanual/alerts/runtime остаются. Production/billing/API/pilotgloballyoff;0/35,0/349,NO_GO. Пилотнаясверка иHTTPCPUdeadline/DB-loss остаютсявочереди.
+4/4:pilot/login LOW/UNKNOWN→503 доsession/CSRF/password,EN/RU/UAalertбезформ/newcookie.54Apache/52DOM/42Chromium/61accountHTTP+policyPASS. [Receipt](../verification/login-storage-refusal-2026-11-16/receipt.json). Неallroutes/атомарнаягарантия.
+
+## Pilot API storage refusal — текущая точка
+
+4/4,+4:общийpresessiongate дляPOSTlocal-reports иraw-sourcebatch/large. PilotYES LOW/UNKNOWN/invalidpolicy→503/RetryAfter60/no-store/SERVICE_UNAVAILABLE,querylocale;NO bypass.86Apachechecks:bytes/inodes,3routes×3locales×anon/auth,no newcookie/no newreports,GETsaved200,recovery.3syntax/AST/465source,UNKNOWN/invalid/NOguards,DB/operations/queue/owncleanupPASS. [Контракт](WEB_TEMP_STORAGE_RU.md),[receipt](../verification/pilot-api-storage-refusal-2026-11-16/receipt.json). Алгоритмrawнеизменён;массовыйraw/PDF/fullregressionнеповторялись. Неnormalized/chunk/allroutes илиатомарныйreserve. ДалееremainingAPI/accountguards,zero-inode/sessionretention,monitoringdelivery,maxreports,HTTPdeadline/DB-loss ипилотнаясверка. Production/billing/API/pilotgloballyoff,0/35,0/349,NO_GO.
 
 ## Следующий шаг и блокеры
 

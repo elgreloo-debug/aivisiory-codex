@@ -1,0 +1,49 @@
+{
+  "status": "PASS_BOUNDED_PILOT_API_STORAGE_REFUSAL",
+  "base_commit": "de1183ef1a5d72a39ca6e6931a5188a35eb275bf",
+  "stage": {
+    "completed": 4,
+    "total": 4,
+    "newly_completed": 4
+  },
+  "verification": {
+    "apache_checks": 86,
+    "scope": "LOW bytes and inodes;three endpoints,EN/RU/UA,anonymous/authenticated;no new reports/cookie,existing report GET200,recovery",
+    "guards": "guards.json",
+    "syntax_files": 3,
+    "changed_text_secrets_and_local_links": "PASS",
+    "reuse": "Final gate exception handling added after HTTP profile;only invalid configuration path changed and independently checked in guards. No unnecessary HTTP repeat."
+  },
+  "safety": {
+    "provider_calls": 0,
+    "customer_charges": 0,
+    "existing_containers_restarted": false,
+    "applied_to_existing_containers": false,
+    "own_cleanup_errors": [],
+    "production_enabled": false,
+    "pilot_globally_enabled": false
+  },
+  "remaining": [
+    "other normalized/chunk/account/API routes",
+    "preflight/write race and zero-inode behavior",
+    "session retention and monitoring delivery",
+    "max reports,HTTP deadline/DB-loss and full pilot acceptance"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "release": "NO_GO"
+  },
+  "sha256": {
+    "config/pilot_api_storage_refusal_stage_20261116.json": "2bbaa476fbac76a78bb4bd6a9804d70fdef4b014d434c4a7b588d9aa06d69395",
+    "docs/CODEX_PROGRESS.md": "4390562faf01d7f7fc600491dc4b9674f2f184514f43402189174504d3f62a56",
+    "docs/CURRENT_STATUS_RU.md": "0e5673a33036f1ca9186c08cd27fa938172d1552bb8f891cb171e48616955674",
+    "docs/WEB_TEMP_STORAGE_RU.md": "cbd72abea47917503d5af9bcc43e209fc5b055cd50357caf591343114b13cb75",
+    "public/api/local_reports.php": "b4ec2507329eab1e17874b4ca72d00617b03da09063f84cd56aa6340bc8664c2",
+    "src/Http/RawSourceImportEndpoint.php": "07eaa242d95af8bbbdbf0c0b0cb3cd1d1efc2ee54a91121c308af32b9b9cfd52",
+    "src/Http/TemporaryStorageGate.php": "3a612f28988a67a21f5444d92c54d3c139a618dceded7310f84a8bcce018bd18",
+    "tests/web_container_budget_smoke_20261116.py": "fb2bc7c3de654e4e14024f97082a5e6ff2506de0fd4fcc450bad8346093e07e4",
+    "verification/pilot-api-storage-refusal-2026-11-16/guards.json": "0611f2692d632ee865e821fd5438dff58609ef4e0bb91e35caed8bc2072dcf1b",
+    "verification/pilot-api-storage-refusal-2026-11-16/http/apache.json": "11af6fbb50ec1e8e20f38aaa6b6f9824a137c2fa1aafd13d4cc5a405bcd666f6"
+  }
+}

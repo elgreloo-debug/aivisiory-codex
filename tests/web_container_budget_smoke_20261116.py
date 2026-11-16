@@ -333,6 +333,21 @@ try:
                 check(mode+' CLI reports actionable low signal',signal.returncode==1 and sample['state']=='LOW' and sample['requires_attention'] and not signal.stderr)
                 health=subprocess.run(D+['exec','-w','/var/www/html',name,'php','scripts/web_ready.php'],capture_output=True,text=True,timeout=5)
                 check(mode+' readiness refuses before exhaustion',health.returncode==1 and health.stdout=='' and health.stderr.strip()=='WEB_NOT_READY')
+                if os.getenv('AIVISIORY_WEB_STORAGE_API')=='YES':
+                    profile['api_refusals']=[]
+                    count_before=support('SyncAdmissionHttpFixture20261115.php','count')['reports']
+                    for endpoint,content,body in [('/api/local-reports','application/json',json.dumps(payload).encode()),('/api/batch-imports','application/vnd.aivisiory.source',b'invalid-header\nsource'),('/api/large-datasets','application/vnd.aivisiory.source',b'invalid-header\nsource')]:
+                        for locale,language in [('en','en'),('ru','ru'),('ua','uk')]:
+                            for authenticated in [False,True]:
+                                request=urllib.request.Request(base+endpoint+'?lang='+locale,data=body,headers=dict(headers if authenticated else {},**{'Content-Type':content}))
+                                try:opener.open(request,timeout=5);raise AssertionError('LOW_STORAGE_API_NOT_REFUSED')
+                                except urllib.error.HTTPError as response:
+                                    answer=json.loads(response.read())
+                                    check(mode+endpoint+locale+str(authenticated)+' localized503 no cookie',response.code==503 and answer['error']=='SERVICE_UNAVAILABLE' and answer['language']==language and bool(answer['message']) and response.headers.get('Retry-After')=='60' and response.headers.get('Cache-Control')=='no-store' and not response.headers.get('Set-Cookie') and '/tmp' not in answer['message'])
+                                    profile['api_refusals'].append({'endpoint':endpoint,'locale':locale,'authenticated':authenticated,'status':response.code})
+                    check(mode+' refusals create no analysis reports',support('SyncAdmissionHttpFixture20261115.php','count')['reports']==count_before)
+                    with opener.open(urllib.request.Request(base+'/api/local-reports?project_id='+str(project)+'&report_kind=service&report_id='+str(saved['report_id']),headers=headers),timeout=5) as response:
+                        check(mode+' existing authenticated report still readable',response.status==200 and json.loads(response.read())['id']==saved['report_id'])
                 profile['login_refusals']=[]
                 for locale,message,language in [('en','This action is temporarily unavailable. Please try again later.','en'),('ru','Действие временно недоступно. Повторите позже.','ru'),('ua','Дія тимчасово недоступна. Повторіть пізніше.','uk'),('uk','Дія тимчасово недоступна. Повторіть пізніше.','uk')]:
                     for method in ['GET','POST']:
