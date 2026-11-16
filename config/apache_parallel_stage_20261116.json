@@ -1,0 +1,44 @@
+{
+  "version": "apache-prefork-selected-parallel-20261116-v1",
+  "completed": 4,
+  "total": 4,
+  "tasks": [
+    {
+      "id": "candidate_prefork_and_request_read_policy",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "selected60s_eight_client_read_replay",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "deterministic_worker_ceiling_and_input_timeouts",
+      "status": "COMPLETE_LOCAL"
+    },
+    {
+      "id": "policy_negatives_health_cleanup_and_evidence",
+      "status": "COMPLETE_LOCAL"
+    }
+  ],
+  "prefork": {
+    "start_servers": 2,
+    "server_limit": 4,
+    "max_request_workers": 4,
+    "max_connections_per_child": 100
+  },
+  "keep_alive_timeout_seconds": 2,
+  "request_read": {
+    "header": "10-20,MinRate=500",
+    "body": "20-60,MinRate=500"
+  },
+  "applied_to_existing_containers": false,
+  "production_enabled": false,
+  "evidence": "verification/apache-parallel-2026-11-16/receipt.json",
+  "remaining": [
+    "maximum-report/fresh-compute sustained load",
+    "constant-progress body reaching60s maximum",
+    "writable-layer/uploads/disk budget",
+    "synchronous HTTP CPU deadline and DB-loss supervision",
+    "host-wide and production rollout acceptance"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "completed": true,
+  "parallel_profile": {
+    "seconds": 60.826,
+    "clients": 8,
+    "totals": {
+      "read200": 1519,
+      "replay200": 1501,
+      "busy429": 18
+    },
+    "cycles": 1519,
+    "pair_p95_seconds": 0.745,
+    "pair_max_seconds": 0.866,
+    "samples": [
+      {
+        "apache_processes": 3,
+        "memory_bytes": 27873280,
+        "pids": 4,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 22970368,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 24416256,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 23117824,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 24686592,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 23314432,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 24948736,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 25120768,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 25247744,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 25505792,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 25649152,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      },
+      {
+        "apache_processes": 2,
+        "memory_bytes": 25837568,
+        "pids": 3,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n"
+      }
+    ],
+    "scope": "Small saved report reads/idempotent replay on one synthetic project;not fresh/max-report computation or production SLA"
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "parallel profile lasts60s",
+      "pass": true
+    },
+    {
+      "name": "parallel successful reads and replay",
+      "pass": true
+    },
+    {
+      "name": "Apache prefork cap observed",
+      "pass": true
+    },
+    {
+      "name": "memory and pids remained bounded",
+      "pass": true
+    },
+    {
+      "name": "no cgroup OOM kill",
+      "pass": true
+    },
+    {
+      "name": "one saved report after load",
+      "pass": true
+    },
+    {
+      "name": "health after parallel load",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

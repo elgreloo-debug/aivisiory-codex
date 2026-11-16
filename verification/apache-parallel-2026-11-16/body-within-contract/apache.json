@@ -1,0 +1,117 @@
+{
+  "completed": true,
+  "parallel_profile": null,
+  "saturation_profile": null,
+  "body_timeout_profile": {
+    "seconds": 20.02,
+    "status": 403,
+    "status_line": "HTTP/1.1 403 Forbidden",
+    "bytes_declared": 8000,
+    "bytes_sent": 6,
+    "timeout_log": [
+      "[Mon Nov 16 01:27:27.994015 2026] [reqtimeout:info] [pid 18:tid 18] [client 172.19.0.1:40008] AH01382: Request body read timeout"
+    ],
+    "complete_body_status": 403,
+    "scope": "Own8k form within login16KiB limit;complete body403 immediately,stalled body403 after logged20s read timeout. Maximum60s configured,not tested by this inactivity probe;not a CPU execution deadline."
+  },
+  "diagnostics": {},
+  "checks": [
+    {
+      "name": "one existing internal network",
+      "pass": true
+    },
+    {
+      "name": "network has no external routing",
+      "pass": true
+    },
+    {
+      "name": "memory and swap bounded512MiB",
+      "pass": true
+    },
+    {
+      "name": "CPU and pids bounded",
+      "pass": true
+    },
+    {
+      "name": "no published ports",
+      "pass": true
+    },
+    {
+      "name": "source mount read-only",
+      "pass": true
+    },
+    {
+      "name": "logs rotated",
+      "pass": true
+    },
+    {
+      "name": "actual cgroup values",
+      "pass": true
+    },
+    {
+      "name": "Apache login200",
+      "pass": true
+    },
+    {
+      "name": "combined DB and Apache HTTP health succeeds",
+      "pass": true
+    },
+    {
+      "name": "authenticated workspace200",
+      "pass": true
+    },
+    {
+      "name": "real Apache analysis saves",
+      "pass": true
+    },
+    {
+      "name": "same request replays without charge",
+      "pass": true
+    },
+    {
+      "name": "saved report reads200",
+      "pass": true
+    },
+    {
+      "name": "Apache config syntax",
+      "pass": true
+    },
+    {
+      "name": "complete8k body reaches CSRF guard",
+      "pass": true
+    },
+    {
+      "name": "body failure is logged read timeout",
+      "pass": true
+    },
+    {
+      "name": "stalled body still refuses missing CSRF",
+      "pass": true
+    },
+    {
+      "name": "body inactivity timeout bounded",
+      "pass": true
+    },
+    {
+      "name": "health recovers after body timeout",
+      "pass": true
+    },
+    {
+      "name": "container survived real requests",
+      "pass": true
+    },
+    {
+      "name": "own fixture cleanup",
+      "pass": true
+    },
+    {
+      "name": "own temporary Apache removed",
+      "pass": true
+    }
+  ],
+  "cleanup_errors": [],
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "existing_containers_restarted": false,
+  "scope": "Short isolated Apache real application smoke,cgroup readback,source read-only,no published ports,existing disposable MySQL;not sustained load/OOM/disk/production rollout"
+}

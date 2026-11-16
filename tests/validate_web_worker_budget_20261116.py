@@ -22,9 +22,17 @@ def validate(c):
         if e['AIVISIORY_GROQ_PRODUCTION_DISPATCH']!='DISABLED' or e['AIVISIORY_GROQ_CUSTOMER_BILLING']!='DISABLED' or e['AIVISIORY_GROQ_TEST_MODE']!='NO':raise ValueError('PRODUCTION_POLICY')
     health=c['services']['web']['healthcheck']['test']
     if health!=['CMD-SHELL','php scripts/db_ready.php && curl --fail --silent --show-error --max-time 5 "http://127.0.0.1/aivisiory/login?lang=en" >/dev/null']:raise ValueError('WEB_HTTP_HEALTH_REQUIRED')
+    if not any(v.get('target')=='/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf' and v.get('read_only') for v in c['services']['web']['volumes']):raise ValueError('APACHE_POLICY_MOUNT_REQUIRED')
     worker=c['services']['runner'];e=environment(worker)
     if not worker['read_only'] or not any(v.get('target')=='/var/www/html' and v.get('read_only') for v in worker['volumes']):raise ValueError('WORKER_WRITES')
     if e['AIVISIORY_DB_USER']!='aivisiory_test' or e['AIVISIORY_DISPOSABLE_DB']!='NO' or e['AIV_TEST_ALLOW_DESTRUCTIVE']!='NO':raise ValueError('WORKER_PRIVILEGES')
+
+def validate_apache(text):
+    if text.count('<IfModule mpm_prefork_module>')!=1 or text.count('<IfModule reqtimeout_module>')!=1:raise ValueError('APACHE_MODULE_SCOPE')
+    expected={'LogLevel':'warn reqtimeout:info','StartServers':'2','MinSpareServers':'1','MaxSpareServers':'2','ServerLimit':'4','MaxRequestWorkers':'4','MaxConnectionsPerChild':'100','KeepAlive':'On','MaxKeepAliveRequests':'50','KeepAliveTimeout':'2','RequestReadTimeout':'header=10-20,MinRate=500 body=20-60,MinRate=500'}
+    for key,value in expected.items():
+        found=re.findall(r'^\s*'+key+r'\s+([^\n]+)$',text,re.M)
+        if found!=[value]:raise ValueError('APACHE_POLICY')
 
 def main():
     out=output_directory(ROOT,os.getenv('AIVISIORY_WEB_BUDGET_OUT','verification/web-budget-policy-2026-11-16'))
@@ -50,6 +58,15 @@ def main():
     try:validate(altered)
     except ValueError:checks+=1
     else:raise AssertionError('CLI_ONLY_WEB_HEALTH_ACCEPTED')
+    altered=copy.deepcopy(config);altered['services']['web']['volumes']=[v for v in altered['services']['web']['volumes'] if v.get('target')!='/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf']
+    try:validate(altered)
+    except ValueError:checks+=1
+    else:raise AssertionError('MISSING_APACHE_MOUNT_ACCEPTED')
+    apache=(ROOT/'infra/apache-pilot-budget.conf').read_text();validate_apache(apache);checks+=1
+    for key,bad in [('MaxRequestWorkers 4','MaxRequestWorkers 150'),('ServerLimit 4','ServerLimit 256'),('KeepAliveTimeout 2','KeepAliveTimeout 300'),('body=20-60,MinRate=500','body=20,MinRate=500')]:
+        try:validate_apache(apache.replace(key,bad))
+        except ValueError:checks+=1
+        else:raise AssertionError('UNSAFE_APACHE_POLICY_ACCEPTED')
     result={'status':'PASS','checks':checks,'web':{'memory_bytes':536870912,'memory_and_swap_bytes':536870912,'cpus':1,'pids':64,'logs':{'max_size':'1m','max_files':2}},'runner_budget_preserved':True,'production_and_billing_disabled':True,'applied_to_working_containers':False,'scope':'Candidate merged Compose policy and negative mutations;not Apache load,OS enforcement or deployment acceptance','remaining':['isolated Apache/application load acceptance','HTTP execution deadline and DB-loss guard','web writable layer/uploads/disk budget','host-wide limits']}
     (out/'policy.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'status':'PASS','checks':checks}))
 if __name__=='__main__':main()
