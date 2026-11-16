@@ -30,14 +30,6 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 [Список](LOCAL_SIX_TASKS_RU.md),[machine](../config/local_completion_six_tasks_20261116.json). Browsermanualsamekeyretry,DBfaults,health-CSRFcleanup,CLIstoragealerts,матрица иHTTPdeadline закрыты локально. [Deadlinecontract](HTTP_WALL_DEADLINE_RU.md),[proof](../verification/http-wall-deadline-2026-11-16/receipt.json):3PHPhandlersentry→flush,trusted30s,privatewatchdog,CPU/SQL/progress/session/COMMIT/races. Неingress/queue/hostSLA. Кандидат неразвёрнут. Full0/35,0/349;1779overlappingcriteria неweightedprogress.
 
-## Ранее принятые bounded load и local пакеты
-
-[Свежий sequential максимум](../verification/pilot-fresh-maximum-2026-11-16/receipt.json):300s/30reports сboundedstoredwindow,неconcurrent/archivegrowth/SLA. [Шестьзадач](LOCAL_SIX_TASKS_RU.md) иследующиепакетыостаютсяотдельнымисчётчиками,неполнойприёмкой.
-
-## Предыдущие выбранные локальные пакеты
-
-[Список12задач](LOCAL_TWELVE_TASKS_20261116_RU.md) закрыт12/12 вявныхselectedscopes,неfullserviceacceptance. Дополнительныесемантические8cases924checks/PDFpresentation114 иновые24MySQLprofiles442 входятвlinkedproofs. Свежиелокальныеформы101/словари97/negativeimports39/operatorACL/retention/deploypreparation ранееPASS. Историческиепротоколы сохранены,неповторятьбезsource/scopeоснования.
-
 ## Ёмкость и очистка — предыдущие этапы
 
 [Capacityplan](LOCAL_CAPACITY_PLAN_20261116_RU.md):reserve1GiB/10%+2048inode,30boundarychecks иpreDockerrefusal. [Доступы](MINIMUM_EXTERNAL_ACCESS_20261116_RU.md),GoNoGochecker11PASS/currentNO_GO. [Очистка](DISK_CLEANUP_20261116_RU.md):free1.70→3.35GiB;privatecompressedbinlog32/33архив38.8MB,SHA256/179271CRC32PASS,active34сохранён. OPTIMIZE4пустыхтаблицсDDL/rowdigestchecks:78tables/205rowsunchanged,schema175→14MiB. Existingbackup177rowsunchanged/authenticated,не новый205rowrestore;PITRarchiveсохранён. Gitobjects/refs/fsckPASS;никакихkeys/userrows/proofsудалений. Не повторятьcleanupпослекаждоймелкойправки,контролироватьрост.
@@ -55,3 +47,7 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 ## Смысловая сверка — следующий пакет16ноября
 
 [12 критериев и четыре контрпримера](PILOT_SEMANTIC_GAPS_20261116_RU.md), [machine](../config/pilot_semantic_gap_review_20261116.json). Новые gradual−39%/repeating dips/partial recovery/low-volume:4/4 проверены; всего12 независимых cases, Fraction/Decimal/calendar12 иPHP1356PASS(4метрики×3локали). Runtime не изменён, PDF/БД/нагрузка/API не повторялись. Полные0/35,0/349; selected10/10 прежнего списка неизменны. Следующий P0: сопоставимость источников/фильтров и границы полного контракта; ручные/external/restore/SLA блокеры вматрице. Не считать четыре fixtures полной смысловой приёмкой.
+
+## Сопоставимость источников —2/2 локальных критериев
+
+[Дополнение к смысловой матрице](PILOT_SEMANTIC_GAPS_20261116_RU.md):72PASS EN/RU/UA. Разныеproperty/provider/filters/dimensions несопоставимы;matchingmalformed не допускается;sampled подавляетadvice/comparison;ключи нормализуются. Новый gradual no-alert черезHTML/PDF сохраняетunverified и не заявляетисправление. Runtime/БД/API не изменены. Это2/2 выбранных проверок,+2;неприёмка источника/P05. СледующийP0: метаданные отсутствуют с обеихсторон — формально одинаковый пользовательский ряд не подтверждает одинаковыефильтры; проработать fail-closed контракт безпереписывания истории. Полные0/35,0/349,NO_GO.
