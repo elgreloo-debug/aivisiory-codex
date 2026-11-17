@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "stage": "4/4_SELECTED_ACCEPTED_BOUNDARY_GROUPS",
+  "checks": 265,
+  "profiles": 24,
+  "invalid_requests_per_surface": 0,
+  "actual_worker_successes": 24,
+  "actual_worker_failures": 0,
+  "command": "docker --host=unix:///var/run/docker.sock exec -e AIVISIORY_DISPOSABLE_DB=YES aivisiory-audit-20261103-scheduler-1 php tests/integration/decline_surface_predicates_20261117.php --positive",
+  "source_sha256": {
+    "tests/integration/decline_surface_predicates_20261117.php": "3ef294818b3fcef6824c1e0d7b837ecd0a91737d5f1e620b30aac8bb05995254",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/JobBridge.php": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/Services/OfflineJobQueue.php": "63f7d3ce9e4a69d1f8888e96e82bbffc9530b22c4a74ef466747a797c6ab6de1",
+    "src/Services/OfflineJobRunner.php": "51e3367c76ef47b4aa4327f6c496bccd7dec8ba8f62312625674e713bc1d7abb",
+    "src/Services/JobSupervisor.php": "d6690309f9a56e71c09d7a18dbf4cb34fcee8aa1aeaf652e343ce40e8b62a3b2",
+    "src/Services/OfflineJobResultStore.php": "3630e718360eea741528d4858f8661f6f1c04280698e1b1ff48d96ce3531bd35",
+    "public/api/local_reports.php": "9cfecd779fc37615e3d5f5a314852017ce00ffba9d14ca1cd9b8b77b551aeb85",
+    "scripts/run_claimed_job.php": "40db6324758c6390064a7fce3bbff046506513ec78d9d84fad333f38c8b6bddc",
+    "tests/support/DeclineSurfaceCases.php": "6f1a38a4413e319dc6545e187d6753053b2046d280b276d0303b103463f31ed5"
+  },
+  "artifact_sha256": {
+    "verification/decline-surface-positive-2026-11-17/r2/final.log": "f3ae136d3e385402b5d064a2090af72e9f8a6dd75c2dc94f38563985e63543da"
+  },
+  "runtime_changes": false,
+  "cleanup": "Command exit0 confirms own finally cleanup completed; own corrected reports deleted by exact identity; existing data and containers retained.",
+  "reason_for_rerun": "Shared test driver gained positive mode; verify both targeted modes after driver changes. Original case set not rerun.",
+  "limits": "Selected accepted boundary examples across HTTP replay/Store/actual CLIworker;not exhaustive domain or browser/manual/Apache/deployment/source freshness/full service or factor acceptance.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO",
+  "literal_expectations": [
+    "Generic .1→.08 over2calendar days:1alert/-20%;complete=true advice1,complete=false advice0",
+    "Content safe maximum→0 with2048byteURL and leap date:1alert/-100%/advice1",
+    "Content100→80 across DST,escaped URL retained:1alert/-20%/sampled advice0",
+    "Both origins ×EN/RU/UA; original report immutable; no wallet or billing link"
+  ]
+}

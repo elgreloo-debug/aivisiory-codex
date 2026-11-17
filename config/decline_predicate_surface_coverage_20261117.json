@@ -1,5 +1,5 @@
 {
-  "version": "decline-predicate-surface-coverage-20261117-v1",
+  "version": "decline-predicate-surface-coverage-20261117-v3",
   "kind": "SELECTED_CURRENT_RUNTIME_PROOF_NOT_EXHAUSTIVE",
   "receipt": "verification/decline-surface-predicates-2026-11-17/receipt.json",
   "surfaces": [
@@ -61,9 +61,49 @@
   ],
   "positive_scope": "sampled=true retains alert and suppresses recommendations, origins and EN/RU/UA; valid new preparation after failed worker",
   "remaining": [
-    "Complete content key/URL/metric/unit/timezone/calendar/count predicate surface coverage",
-    "Complete quality declarations and generic numeric domain across all surfaces",
-    "Resource/admission/host and manual accessibility/PDF/source authentication/freshness/full factor acceptance"
+    "Review complete predicate equivalence classes for sufficiency;representative examples do not exhaust all valid/invalid inputs",
+    "Full semantic service/P05 applicability,manual accessibility/PDF/source authentication/freshness",
+    "Host/resource/admission/deployment and linked production/finance gates"
   ],
-  "full_gate_promotions": 0
+  "full_gate_promotions": 0,
+  "additional_receipt": "verification/decline-surface-extended-2026-11-17/r2/receipt.json",
+  "extended_case_inventory": {
+    "generic_history": [
+      "negative-value",
+      "boolean-value",
+      "unsafe-integer",
+      "sampled-type",
+      "unknown-point-key"
+    ],
+    "content_daily": [
+      "negative-value",
+      "boolean-value",
+      "unsafe-integer",
+      "sampled-type",
+      "unknown-point-key",
+      "url-0",
+      "url-1",
+      "url-2",
+      "url-3",
+      "daily-gap",
+      "skipped-local-day",
+      "invalid-timezone",
+      "fractional-count",
+      "unsafe-float-count",
+      "incomplete-conflict",
+      "context-metric",
+      "context-unit",
+      "context-period",
+      "context-source",
+      "context-complete",
+      "missing-context-key"
+    ]
+  },
+  "extended_scope": "Both origins × EN/RU/UA across all3surfaces;selected examples,not exhaustive predicates.",
+  "positive_receipt": "verification/decline-surface-positive-2026-11-17/r2/receipt.json",
+  "accepted_boundary_examples": [
+    "generic fractional series over2days with complete/incomplete quality",
+    "content2048byteURL+safe maximum+leap day+complete quality",
+    "content escapedURL+DST+sampled quality"
+  ]
 }
