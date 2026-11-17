@@ -1,5 +1,5 @@
 {
-  "version": "decline-branch-inventory-20261117-v6",
+  "version": "decline-branch-inventory-20261117-v7",
   "service": "decline_detection",
   "review_kind": "STATIC_SOURCE_INVENTORY_WITH_BOUNDED_ORIGIN_INTEGRATION",
   "branches": [
@@ -55,8 +55,8 @@
     "limits": "Selected native count branches;full four branch-origin combinations not reaccepted by these runs"
   },
   "remaining": [
-    "Imported client browser upload/reopen/reanalysis path;not equivalent to prepared input Store tests",
-    "Actual dispatched worker/cancel/failure and full service/factor/manual/source/operational gates remain open"
+    "Actual dispatched worker/cancel/failure acceptance,not just trusted execute function",
+    "Full service/factor semantic/manual/source/operational gates remain open"
   ],
   "full_service_acceptance": "0/35",
   "full_factor_acceptance": "0/349",
@@ -103,5 +103,23 @@
     "job_binding_combinations": 4,
     "evidence": "verification/decline-imported-chain-2026-11-17/receipt.json",
     "limits": "Imported Store/advice/HTML/PDFtext/reanalysis;representative ACL/revocation and sampled output;durable prepare+synthetic RUNNING function,not actual worker/client browser/manual/full acceptance"
+  },
+  "client_file_review": {
+    "status": "BOUNDED_LOCAL_PASS",
+    "stage": "5/5_selected_tasks",
+    "http_checks": 124,
+    "shared_native_checks": 17,
+    "positive_profiles": 12,
+    "formats": [
+      "JSON",
+      "CSV"
+    ],
+    "locales": [
+      "en",
+      "ru",
+      "ua"
+    ],
+    "evidence": "verification/decline-file-http-2026-11-17/receipt.json",
+    "limits": "Actual desktop Chromium/devserver/disposable file paths;not mobile/Safari/screenreader/provider authentication/production/full service acceptance"
   }
 }

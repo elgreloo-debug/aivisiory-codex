@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "execution_profile": "shared_native_only",
+  "checks": [
+    {
+      "name": "native wrapper retained gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "native source retained gsc",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle gsc/metrics.clicks",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle gsc/metrics.impressions",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle gsc/metrics.ctr",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle gsc/metrics.position",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle gsc/status",
+      "status": "PASS"
+    },
+    {
+      "name": "native wrapper retained ga4",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "native source retained ga4",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle ga4/metrics.sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle ga4/metrics.converted_sessions",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle ga4/metrics.conversions",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle ga4/metrics.conversion_rate",
+      "status": "PASS"
+    },
+    {
+      "name": "native independent oracle ga4/metrics.revenue_cents",
+      "status": "PASS"
+    },
+    {
+      "name": "no page errors",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual JSON/CSV file selection→HTTP save→reopen→explicit reimport/reanalysis,read races and invalid-file rejection EN/RU/UA;own fixtures;not production/provider/manual acceptance"
+}

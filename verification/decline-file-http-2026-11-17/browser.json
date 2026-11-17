@@ -1,0 +1,132 @@
+{
+  "completed": false,
+  "checks": [
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "content identity en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "content identity en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "read in progress disables run en",
+      "status": "FAIL"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual JSON/CSV file selection→HTTP save→reopen→explicit reimport/reanalysis,read races and invalid-file rejection EN/RU/UA;own fixtures;not production/provider/manual acceptance"
+}

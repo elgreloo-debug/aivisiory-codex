@@ -1,0 +1,504 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable en/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable en/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "content identity en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable en/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "content identity en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable en/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "read in progress disables run en",
+      "status": "PASS"
+    },
+    {
+      "name": "pending read sends no POST en",
+      "status": "PASS"
+    },
+    {
+      "name": "latest file wins en",
+      "status": "PASS"
+    },
+    {
+      "name": "service change cancels old read en",
+      "status": "PASS"
+    },
+    {
+      "name": "branch change cancels old read en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file blocks form en/broken.json",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file sends no POST en/broken.json",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears failure en",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file blocks form en/oversize.json",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file sends no POST en/oversize.json",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears failure en",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin ru/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result ru/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin ru/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report ru/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable ru/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin ru/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result ru/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin ru/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report ru/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable ru/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin ru/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result ru/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "content identity ru/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin ru/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report ru/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable ru/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin ru/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result ru/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "content identity ru/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin ru/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report ru/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable ru/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "read in progress disables run ru",
+      "status": "PASS"
+    },
+    {
+      "name": "pending read sends no POST ru",
+      "status": "PASS"
+    },
+    {
+      "name": "latest file wins ru",
+      "status": "PASS"
+    },
+    {
+      "name": "service change cancels old read ru",
+      "status": "PASS"
+    },
+    {
+      "name": "branch change cancels old read ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file blocks form ru/broken.json",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file sends no POST ru/broken.json",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears failure ru",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file blocks form ru/oversize.json",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file sends no POST ru/oversize.json",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears failure ru",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin ua/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result ua/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin ua/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report ua/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable ua/0/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin ua/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result ua/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin ua/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report ua/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable ua/0/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin ua/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result ua/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "content identity ua/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin ua/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report ua/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable ua/1/json",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "file origin ua/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "literal result ua/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "content identity ua/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "reopened imported origin ua/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "file HTTP201",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit reanalysis new report ua/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "prior report immutable ua/1/csv",
+      "status": "PASS"
+    },
+    {
+      "name": "read in progress disables run ua",
+      "status": "PASS"
+    },
+    {
+      "name": "pending read sends no POST ua",
+      "status": "PASS"
+    },
+    {
+      "name": "latest file wins ua",
+      "status": "PASS"
+    },
+    {
+      "name": "service change cancels old read ua",
+      "status": "PASS"
+    },
+    {
+      "name": "branch change cancels old read ua",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file blocks form ua/broken.json",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file sends no POST ua/broken.json",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears failure ua",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file blocks form ua/oversize.json",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid file sends no POST ua/oversize.json",
+      "status": "PASS"
+    },
+    {
+      "name": "valid file clears failure ua",
+      "status": "PASS"
+    },
+    {
+      "name": "no page errors",
+      "status": "PASS"
+    }
+  ],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual JSON/CSV file selection→HTTP save→reopen→explicit reimport/reanalysis,read races and invalid-file rejection EN/RU/UA;own fixtures;not production/provider/manual acceptance"
+}

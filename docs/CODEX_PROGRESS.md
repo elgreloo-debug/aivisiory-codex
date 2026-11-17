@@ -64,20 +64,24 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Proof](../verification/decline-branch-origins-2026-11-17/receipt.json):439PASS/12profiles,numericparity/provenance/replay/originconflicts/immutablehistory. Неfullpredicateacceptance.
 
-## Input/quality —17ноября,4/4,+4
+## Input/quality4/4
 
-[Proof](../verification/decline-input-quality-matrix-2026-11-17/receipt.json):1050PASS/12profiles/4branch-origin. Explicitnegative type/date/count/unknownfields,contentidentity/calendar/qualityconflicts;atomicrejection/no poisonedkey.7qualitycases:observationsnotfalsezero,advicegate,unverifiedfalse. EmptyNEEDS_DATA≠zero. Existingproofreview выявилmissingcriticalbindings/drift;новыйscopeвыполненадресно. Runtimeнеизменён,ownDBcleanup;UI/PDF/load/APIнеповторялись. Это4/4selectedcombinations,неexhaustive/full35/349.
+[Proof](../verification/decline-input-quality-matrix-2026-11-17/receipt.json):1050PASS/12profiles,invalid/empty/qualityatomicrejection,no poisonedkey,observationsnotfalsezero/advicegate. Неexhaustive/fullacceptance.
 
 ## Boundaries —17ноября,4/4,+4
 
 [Proof](../verification/decline-boundaries-2026-11-17/receipt.json):88PASS/4branch-origin. Stored365pointsсодним20%alert,366reject;safemax±threshold/exactliterals;integeroverflowобеветви,unsafefloatcontentcountreject,input1MiBoverflowatomic. Synthetic2/6MiBreportbyteexact/+1,25000lineexact/+1,providerisolation. Неpeak364alerts/PDFgeneration/load/hostSLA. Initialno-alertfallbackassertвоснасткеудалёнкакнеприменимый;final88checks,ожиданияпороговсохранены. Runtimeнеизменён,ownDBcleanup,existingproofreviewзаписанбезblanketreuse.
 
-## Сверка14gates иchainfix —17ноября,2/2,+2
+## Предыдущаяchainсверка2/2
 
-[Overlay](../config/local_acceptance_overlay_20261116.json):14/14criteriaсвязанысrecentregistry/origin/quality/boundaryproofs,конкретныйremaining_full_gate_ru,всеOPEN/0promotions. Найденhardcoded24вchainприfixture8→12cases;заменёнcount(cases)×3,неослабленexactrowcount. [Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):646PASS/12cases/36defaultoriginprofiles Store→advice/evidence→HTML/PDFtext→replay/immutablehistory. TargetedPDFнужениз-заизменённогонабораcases/оснастки,необщаярегенерация. Runtimeнеизменён,ownDBcleanup;API/loadнеповторялись.
+[Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):14gatesOPEN/0promotions,hardcoded24исправлендля12cases;646checks/36defaultprofilesStore/HTMLPDF/replay. Неfullacceptance.
 
 ## Importedchain/ACL/quality/JobBridge —17ноября,4/4,+4
 
 [Proof](../verification/decline-imported-chain-2026-11-17/receipt.json):859PASS/36importedchainprofiles+3representativeACL/sampleprofiles;28jobchecks/4branch-origin. Store→evidence/advice→HTML/PDFtext→replay/newkeyreanalysis/immutablehistory. Otherowner/project/revokedread+writeотклонены,restoredaccessсохраняетисторию. Sampledobservationнеfalsezero/advice[]/HTMLPDFwarnings. Jobpreparefreezesversion/origin,changedoriginrejected;syntheticRUNNINGexecuteфункция,неactualworkerdispatch. Owncleanup,нетprovider/funds. Defaultcoreproofreusedby7unchangedhashes;additivetestchangesневыданызановыйdefaultпрогон. Runtimeнеизменён,общаярегрессия/load/APIнеповторялись.
 
-Предыдущийpush6b1ee45успешен. СледующийP0:actualimportedclientbrowserupload/reopen/reanalysis,незасчитыватьpreparedinputchainкакbrowseracceptance. Dispatchedworker/cancel/faults,manual/sourceauth/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Filebrowser/races/recovery —17ноября,5/5,+5
+
+[Proof](../verification/decline-file-http-2026-11-17/receipt.json):124PASSactualJSON/CSV×2branches×EN/RU/UA desktopfile→HTTP→USER_IMPORTED→reopen→explicitreimport/reanalysis/immutablehistory. 17sharednativeGSC/GA4fixturesPASS(безGoogleAPI). RuntimeJSfix:pendingreadblocksrun/submit;generationtokenrejectsstalecompletion(newfile/service/branch);customvalidityblocksbadJSON/oversizePOST,newvalidfileclears. Formchangeнеочищаетактивнуюcustomerror. InitialpendingFAIL/intermediateoversizetimeoutсохранены,r4/sharedPASS/owncleanup0. Sharedonlymodeнеповторяет124declinechecks. JSsyntax/permissions/linksпроверены;PDF/load/APIнеповторялись. Это5/5selectedtasks,неfullproject/manual/mobile/provideracceptance.
+
+Предыдущийpushf127ae9успешен. СледующийP0:actualdispatchedlocalworker/cancel/faults,неtrustedfunctionсимуляция. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
