@@ -12,9 +12,9 @@
 
 Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calendar/quality guards,evidence→advice→HTML/PDF→MySQL/replay. Источник не внешневерифицирован. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),[sustained](../verification/decline-content-sustained-2026-11-15/receipt.json),[advice](../verification/decline-content-advice-calendar-2026-11-15/receipt.json),[calendar](../verification/decline-content-calendar-2026-11-15/receipt.json),[URL](../verification/decline-content-url-2026-11-15/receipt.json). РучныеSafari/screen-reader/PDF-UA,max-report/endurance иполнаясверка открыты;старыеruntime hashes исторические.
 
-## Исходные байты браузерного импорта
+## Raw import
 
-Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/семантика/rows доcreate,normalized обход подpilot закрыт. Default flag off;deployment post_max_size17M требуется. [Контракт](RAW_SOURCE_IMPORT_RU.md),[receipt](../verification/raw-source-import-2026-11-15/receipt.json). CLI/native иclient preflight предыдущих этапов не заменяют raw transport. Это не cluster/CPU/RSS/deadline приёмка. Кандидат пилотаdecline/P05 NO_GO;общий объём35/349 сохранён,storage — одна копия/Git/одна backup/sealed proofs.
+[Контракт](RAW_SOURCE_IMPORT_RU.md),[receipt](../verification/raw-source-import-2026-11-15/receipt.json):2/2local,46MySQL/11header/64ChromiumPASS;16MiB/hash/rowsbefcreate,normalizedpilotbypassclosed. Flagoff,deploypost_max_size17Mнедоказан;неcluster/SLA/fullserviceacceptance.
 
 ## Сохранённое состояние
 
@@ -60,4 +60,8 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 Локальныйcommit3b26c41 предыдущегопакетасохранён;pushранееНЕвыполнен:automaticapprovalreview недоступениз-заusage-limit,неоценкарискакоманды. Необходить/неповторятьбезвосстановленияreview. Новыепакетысохранятьлокально,оGitHubговоритьтолькопослеподтвержденияpush.
 
-СледующийP0:полныйbranchinventory фактическогоExecutor/ServiceInputProtocol+registeredmodes,неочереднойpresentationпакет. Sourceauth/manualSafari/screen-reader/PDFUA/maintenance restore/hostSLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Branch inventory —17ноября,1/1,+1
+
+[Inventory](../config/decline_branch_inventory_20261117.json):статически2calculationbranches×2origins;emptyNEEDS_DATA,sourcequalityмодификатор. HTML/Groqimportнеподдержаныdecline(нерасширятьSUPPORTED). Найденреальныйregistrygap:manifestтолькоobservations,FormSchemas/Executorещёcontentdaily. Sourcehashesзафиксированы;новыйruntimePASSнезаявлен.
+
+СледующийP0:совместимыйfixture+registryupdate+existingrunner дляcontentdaily,затемfullbranch/origincoverage. Pushblockedreviewusage-limitнеобходить. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

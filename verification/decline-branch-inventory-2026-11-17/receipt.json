@@ -1,0 +1,19 @@
+{
+  "status": "PASS_STATIC_INVENTORY",
+  "stage": "1/1",
+  "runtime_execution": "NOT_RUN",
+  "branches": 2,
+  "origin_combinations": 4,
+  "registry_gap": "content_daily missing from historical manifest",
+  "source_hashes": "MATCH",
+  "local_links": 56,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "sha256": {
+    "config/decline_branch_inventory_20261117.json": "d9994f9e06b79eef81ca4cbfa74076476a03253d49795e6eaf00b00332c0f6f8",
+    "docs/CODEX_PROGRESS.md": "7930cb65bbee2063de964bc8643c86c23765e7b7e043c50f424a30549ee9fe8f",
+    "docs/LOCAL_COMPLETION_RU.md": "7fe2dabaefceafb376848f84a6214c1f94cf45ff9c8dfa745689a27d207694b9"
+  }
+}
