@@ -30,11 +30,7 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 ## Предыдущий выбранный список10/10
 
-[Итог/границы](FINAL_LOCAL_TEN_20261116_RU.md),[список](../config/local_next_ten_tasks_20261116.json). HTTPguards/JobBridge/security/PDFregression закрытыselectedscope;неfullproject. Runtimebugsисправлены,сбойныеfixturesсохранены,manualPDFUA/source/deploymentнеприняты. Подробныепротоколыполинкам;неповторятьбезоснования.
-
-## Следующий шаг и блокеры
-
-Выбранные10/10 — локальные scopes, не весь проект. Следующий P0: сверить содержательные пробелы полного контракта decline/content и факторов с текущими доказательствами; закрывать независимые смысловые критерии, не накапливать повторные технические тесты. Полные0/35,0/349,NO_GO. Открыты ручные Safari/screen-reader/PDFUA, реальные источники/выгрузки, restore с разрешённой maintenance-конфигурацией и production-гейты. Capacity/binlog контролировать; автоматизацию не приостанавливать по завершении только этого списка.
+[Итог/границы](FINAL_LOCAL_TEN_20261116_RU.md),[список](../config/local_next_ten_tasks_20261116.json):HTTPguards/JobBridge/security/PDFregression закрытыselectedscope. Неfullproject/manualPDFUA/source/deployment;пруфынеповторятьбезоснования.
 
 ## Предыдущая защита сравнения
 
@@ -90,6 +86,11 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 ИсправленruntimeResultStore:раньшеacceptedcontent>1MiBFAILED;теперьscopednative report-job2MiBgeneric/6MiBcontent,ordinary/provider/unknown/otherservice1MiB,write/readguards. Negativecaps/readtamperPASS. Схемы/productionflagsнеизменены. InitialFAIL/intermediateprobesсохранены;authoritative84final. PDF/load/millionimportнеповторялись. Это100%выбранноголокального6criteriaэтапа,неhost/SLA/network/deployment/linkedproductionacceptance.
 
-Предыдущийpushef6563cуспешен. СледующийP0:полныйсервисныйконтракт+приёмочнаяматрица сраздельнымиlocal/manual/externalгейтами,чтобыboundedпакетынеподменялиготовность. Sourceauth/manual/restore/hostSLA/deploymentостаютсяоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Контракт и приёмочная матрица —17ноября,3/3,+3
 
-17.11: правила экономии уточнены в AGENTS.md/CODEX_EFFICIENCY_RU.md: пустые автозапуски, единый итог, раздельный usage; рекомендация нового чата исключена. Только docs, проверки diff/ссылок.
+[Контракт](DECLINE_CANONICAL_CONTRACT_RU.md):2ветви/2origin,canonicaldataset/result,входныепредикаты,exact20% и границы freshness/обещаний. [Матрица](../config/decline_acceptance_gates_20261117.json):все14gateOPEN,remaining LOCAL/MANUAL/EXTERNAL;устаревший worker-блокер обновлён. [Статическая проверка](../verification/decline-contract-review-2026-11-17/receipt.json):ссылки,hashes,baseline,14IDs,нулевые promotions. Это3/3 документационных пункта,неприёмкасервиса. СледующийP0:предикат→независимыйoracle→исполнительнаяповерхность;затем manual/source/restore/host/deployment. Полные0/35,0/349,NO_GO;production/API/billingoff.
+
+
+## Независимый числовой oracle —17ноября,1/1,+1
+
+[Proof](../verification/decline-numeric-oracle-2026-11-17/receipt.json):122 пары PASS, Fraction независимо проверяет alert на канонических PHP-числах: zero/subnormal/maxfinite, соседние float вокруг порога, safeintграницы generic/content. Networknone/read-only disposablePHP,безБД/API;runtimeнеизменён. Неexhaustive/percent-rounding/всеповерхности. СледующийP0:сопоставить остальныепредикаты сoracle и HTTP/Store/worker;manual/source/deployгейтыоткрыты.

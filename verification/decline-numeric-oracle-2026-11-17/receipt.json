@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "stage": "1/1_SELECTED_NUMERIC_ORACLE_TASK",
+  "cases": 122,
+  "observed_result": {
+    "status": "PASS",
+    "cases": 122,
+    "method": "Independent Fraction on PHP canonical decimal values; integer and binary64 boundary classes"
+  },
+  "command": "docker --host=unix:///var/run/docker.sock run --rm --pull=never --network=none --read-only --memory=512m --cpus=1 --pids-limit=128 --user=1000:1000 --tmpfs /tmp:rw,nosuid,size=32m -v /workspace/aivisiory-codex/src:/work/src:ro -v /workspace/aivisiory-codex/tests:/work/tests:ro -w /work aivisiory-dev:php83 python3 tests/decline_numeric_oracle_20261117.py",
+  "image_id": "sha256:89b303a9bcf7f09f3e26fb9d6fe1be9fbfd511718a979127546715c991ee6102",
+  "checks": [
+    "Zero/subnormal/small/large/max finite binary64, nearest representable neighbours around threshold",
+    "Exact safe integer boundary candidates in generic and content",
+    "Independent Fraction alert predicate and comparison_days",
+    "Python compilation and git diff --check"
+  ],
+  "source_sha256": {
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "tests/decline_numeric_oracle_20261117.py": "8d41dbb684bf36a521f92c403cf5bff096d7499e6ff555c87f3fb5537988229e",
+    "tests/decline_numeric_probe_20261117.php": "b7bbe226d5d6e4b0e6e4614297f213ed173301d803056d7c84e43daf436f1c34"
+  },
+  "limits": [
+    "Selected numerical predicate via LocalDataProcessors only; no HTTP/Store/worker rerun",
+    "Not exhaustive binary64 domain or percentage rounding proof",
+    "No source authenticity/freshness, manual, deployment or full P05 acceptance"
+  ],
+  "runtime_changes": false,
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}

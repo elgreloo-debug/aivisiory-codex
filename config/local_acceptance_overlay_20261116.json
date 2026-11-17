@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261117-v6",
+  "version": "local-acceptance-overlay-20261117-v7",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -101,11 +101,11 @@
     },
     "service:decline_detection:complete_specification": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; docs/DECLINE_CANONICAL_CONTRACT_RU.md; config/decline_acceptance_gates_20261117.json",
       "local_evidence_scope": "Generic and daily-content contracts;user supplied scope,descriptive interpretation",
-      "remaining_full_gate": "Свести текущие2ветви/2origin сcanonicalrequest/response,sourcefreshness иявнымиобещаниямисервиса;невыдаватьgenericнаблюдениязаP05.",
+      "remaining_full_gate": "Проверить соответствие обещаний UI и полного P05 данному контракту; определить достаточность спецификации для полного gate. Подлинность/freshness и полный P05 не подтверждены.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
-      "remaining_full_gate_ru": "Свести текущие2ветви/2origin сcanonicalrequest/response,sourcefreshness иявнымиобещаниямисервиса;невыдаватьgenericнаблюдениязаP05.",
+      "remaining_full_gate_ru": "Проверить соответствие обещаний UI и полного P05 данному контракту; определить достаточность спецификации для полного gate. Подлинность/freshness и полный P05 не подтверждены.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "service:decline_detection:all_branch_oracles": {
@@ -128,11 +128,11 @@
     },
     "service:decline_detection:recommendation_chain": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json",
       "local_evidence_scope": "Evidence/advice/display/reanalysis;no causal or repair inference",
-      "remaining_full_gate": "Default/importedcorechainproofs иactualJSON/CSVdesktopbrowserpathесть;actualdispatchedworker/fullsemantic/manualgatesоткрыты.",
+      "remaining_full_gate": "Default/importedcorechain и actualJSON/CSVdesktopbrowserpath, actualunlinkedworker подтверждены в selectedscope. Остаются полная смысловая приёмка, manualPDFUA и production/deployment гейты.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
-      "remaining_full_gate_ru": "Default/importedcorechainproofs иactualJSON/CSVdesktopbrowserpathесть;actualdispatchedworker/fullsemantic/manualgatesоткрыты.",
+      "remaining_full_gate_ru": "Default/importedcorechain и actualJSON/CSVdesktopbrowserpath, actualunlinkedworker подтверждены в selectedscope. Остаются полная смысловая приёмка, manualPDFUA и production/deployment гейты.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "service:decline_detection:persistence_and_access": {
@@ -191,11 +191,11 @@
     },
     "factor:P05:recommendation_ui_pdf_reanalysis": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-source-http-2026-11-17/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-source-http-2026-11-17/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json",
       "local_evidence_scope": "Selected daily chain,actual HTTP andlocalized output/reanalysis",
-      "remaining_full_gate": "ImportedStore/HTMLPDFtextchain иactualclientfile/reopen/reanalysisподтвержденыselectedscope;manualPDFUA/fullfactorsemantics/workerгейтыоткрыты.",
+      "remaining_full_gate": "ImportedStore/HTMLPDFtextchain, actualclientfile/reopen/reanalysis и actualunlinkedworker подтверждены selectedscope; остаются manualPDFUA и полный факторный смысл/production гейты.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
-      "remaining_full_gate_ru": "ImportedStore/HTMLPDFtextchain иactualclientfile/reopen/reanalysisподтвержденыselectedscope;manualPDFUA/fullfactorsemantics/workerгейтыоткрыты.",
+      "remaining_full_gate_ru": "ImportedStore/HTMLPDFtextchain, actualclientfile/reopen/reanalysis и actualunlinkedworker подтверждены selectedscope; остаются manualPDFUA и полный факторный смысл/production гейты.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     }
   },

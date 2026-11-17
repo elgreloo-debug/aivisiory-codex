@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "kind": "STATIC_DOCUMENTATION_REVIEW_NO_RUNTIME_TESTS",
+  "tasks": [
+    {
+      "id": "canonical-contract",
+      "status": "COMPLETE_DOCUMENTATION"
+    },
+    {
+      "id": "input-predicate-inventory",
+      "status": "COMPLETE_DOCUMENTATION"
+    },
+    {
+      "id": "acceptance-gate-matrix",
+      "status": "COMPLETE_DOCUMENTATION"
+    }
+  ],
+  "stage": "3/3",
+  "checks": [
+    "14 exact gate IDs preserved, all OPEN with classified remaining actions",
+    "overlay statuses unchanged",
+    "baseline hash unchanged",
+    "source hashes match current files",
+    "all evidence and document links exist",
+    "git diff --check PASS"
+  ],
+  "source_sha256": {
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "71f0f5ae7c378d3b28b39b4c0bd18dd78dabe61f6cdd950033acabeddccd75da",
+    "src/ServiceWorkbench/SavedMetricComparison.php": "8db3b97cd5e61de5d969f5f7d95ec6a2d96bf1c6bbb783383ab0cdb8a27f1545",
+    "config/decline_branch_inventory_20261117.json": "8a46c8fd3fdefbfd9276253a546c8ba54da1404f9fc0d793f2a94af106dfb995"
+  },
+  "artifact_sha256": {
+    "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "49ea96962b3c6280a1e79c229e2ade87605e2ea73294a76a7281873391b77359",
+    "config/decline_acceptance_gates_20261117.json": "692feeababa84566262405af93511953f233705f4eb4f7f604e1a85abd57c6e0",
+    "config/local_acceptance_overlay_20261116.json": "8ad296083bdb27b7410facd34c27383d1cac5d6edd915ab54f266cd519228eba"
+  },
+  "limits": "Static review only; historical receipts linked, not rerun or reaccepted. No full service/factor promotions. No runtime/deployment/freshness/manual acceptance.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}
