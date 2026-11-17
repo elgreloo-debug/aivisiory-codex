@@ -44,7 +44,12 @@ try{
  $run=JobSupervisor::run($db,$u,$p,$job['job_id'],15);wk($run['status']==='SUCCEEDED'&&$run['stop_confirmed'],'large worker result succeeds');$r=Results::read($db,$u,$p,$job['job_id']);wk($r['metrics']['alerts']===358&&count($r['recommendations'])===358,'large result retained without truncation');wk(Store::get($db,$f->tenant,$u,$p,$id)===$source,'worker preserves source report');
  // Default/provider/unknown metadata must not borrow the native report allowance.
  foreach(['ordinary_job','other_service','provider_metadata','unknown_method','unknown_source','absolute_overflow'] as $variant){
-  if(in_array($variant,['ordinary_job','other_service'],true)){$testJob=($variant==='other_service'?'report-':'ordinary-').bin2hex(random_bytes(8));Repo::create($db,$u,$p,\AIVisiory\Services\OfflineJobLifecycle::create($testJob,$variant==='other_service'?'keyword_research':'decline_detection'));Queue::enqueue($db,$u,$p,$testJob,[]);}else{[$testId,$testRecord]=$prepare(workerData(true,true));$testJob=$testRecord['job_id'];}
+  if(in_array($variant,['ordinary_job','other_service'],true)){
+   // Report-prefixed fixtures must have a real owned source after the claim ACL fix.
+   // The deliberately different job service still must not borrow the native cap.
+   if($variant==='other_service'){$source=Store::save($db,$f->tenant,$u,$p,'decline_detection',workerData(),bin2hex(random_bytes(16)));$testJob='report-'.$source['report_id'];}else $testJob='ordinary-'.bin2hex(random_bytes(8));
+   Repo::create($db,$u,$p,\AIVisiory\Services\OfflineJobLifecycle::create($testJob,$variant==='other_service'?'keyword_research':'decline_detection'));Queue::enqueue($db,$u,$p,$testJob,[]);
+  }else{[$testId,$testRecord]=$prepare(workerData(true,true));$testJob=$testRecord['job_id'];}
   Queue::claim($db,$u,$p,$testJob);$tooBig=$r;
   if($variant==='provider_metadata')$tooBig['detail']['provider_execution']=[];
   if($variant==='unknown_method')$tooBig['version']='unknown';if($variant==='unknown_source')$tooBig['source']='USER_IMPORTED_AI_OBSERVATIONS';
