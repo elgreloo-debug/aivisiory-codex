@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "local storage audit, safe cleanup and disk-blocked import retries",
+  "free_before_bytes": 3130658816,
+  "free_after_bytes": 3527356416,
+  "net_free_gain_bytes": 396697600,
+  "tests": {
+    "canonical_small_cli": 39,
+    "file_import": 14
+  },
+  "database_tables": 78,
+  "database_rows_preserved": 205,
+  "full_acceptance_unchanged": {
+    "services": 0,
+    "factors": 0
+  },
+  "limitations": [
+    "Not a full functional/security audit of every service",
+    "No restore/PITR drill",
+    "Sealed proofs, unique historical archive, active tools and images retained"
+  ],
+  "files": {
+    "database-compaction.json": "2e7575c46e7486d63ac208511587a30138e3ff6aa1ff75ab057394afb877dd32",
+    "disk-maintenance-20261117.php.txt": "7e84e81d4112d4d12afee4a3c1c24248e1a06ef36eed07d9b3ec01c6c8f79ff4",
+    "binlog-maintenance.log": "fc3d3a0736947adb2b2b02f28845c88254b878620b5743d0004c94ec09ad30b2",
+    "retry-cli.log": "ae80fe4c6a89c28e0540708810bd83cc8d57c377ccbfbf6c3e323e523dd8eebf",
+    "file-cleanup.json": "f46403c0f9e7fafc6346ee0b7f1c271733fd9623b7ea8897f8ecac2ab9cbccdc",
+    "binlog-archive.json": "ee92518225e1d1d4be0df7d774adf05b3844c9907b046668c3433db490eac307",
+    "start.json": "a66c4e0d175f3c2567b1886d7dcd5b4dd5d725012859504ceead9c4453ab4dac",
+    "database-maintenance.log": "357e0348172f9aa32cc705dc24787c8ccf9805865ab1c72d7b985bc032ebc6dc",
+    "post-test-preservation.json": "cf07f979116988324195767aa8897d05f5cef854ff76a8ba23e1177352689b9e",
+    "post-cleanup-check.php.txt": "8cda9444d3748da16ba3d04413adbc56d99a2c506703383fb5a80cac24d2a11d",
+    "archive_binlogs_20261117.py.txt": "6a432545015ee561b4e3c1bebe585fbebc289c478b1eb13dfb847685837f49f5",
+    "retry-canonical-cli/integration.json": "4b87f623243139b426611dd273f24d3b43a66e1f11006a4e078dab10781f0d76"
+  }
+}

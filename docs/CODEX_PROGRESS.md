@@ -36,17 +36,9 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Proof](../verification/decline-result-interpretation-2026-11-17/receipt.json):334checks/36profiles/3PDFtext+16/40regressionsPASS. Вновыхresults/HTML/PDF EN/RU/UA:нетalerts≠нетобщегопадения;cause/trend/quality/fix/sourcefreshness не подтверждены. Метод/историянеизменны. НеfullP05/manual.
 
-## Видимые наблюдения независимо от советов —17ноября,3/3,+3
+## Ранее проверенные локальные компоненты
 
-[Proof](../verification/decline-visible-observations-2026-11-17/receipt.json):исправлен presentation gap:при sampled советы подавлены,но интервалы падения теперь показаны таблицей в serverHTML и clientUI,не только technicalJSON. Локализованы caption/6columnheaders;даты/previous/current/percent/calendar days,без создания советов.206server+194isolatedclient+163actualHTTP=563PASS.36профилей EN/RU/UA×2ветви×2origin×normal/sampled/noalert;15actualHTTPsave/render,включая3sampled. Replay/conflict/CSRF/projectACL/comparison PASS;completed=true/cleanup_errors=[];escaping проверен. PHP/JSsyntax и читаемость PASS. Расчёты/хранение/PDF не менялись;PDF уже показывает suppressed observations,не повторялся. Неmanual/mobile/Safari/fullP05.
-
-## PDF:повторы и точность —3/3
-
-[Proof](../verification/decline-pdf-final-2026-11-17/receipt.json):общие совпадающие шаги вынесены одинраз;HTML/PDFчисла безокругляющего float→string.46precision+126sharedsteps+206HTML=378PASS. RU maximum365points/358alerts/URL2048:225→178pages,3947711→3090366bytes,все358IDs сохранены. Assistantselectedpageinspection,неhuman/PDFUA. Данные/методнеизменны;исходныеFAIL/промежуточныеPDF сохранены.
-
-## Предыдущий ACL и nativeCLI
-
-[ACL proof](../verification/report-job-revocation-2026-11-17/receipt.json):revoked-before-claim reportзапуск закрыт;16new+84workerPASS,VALIDATED сохраняется,restore прав разрешает тотжеjob. Не running revocation/linkedfinance/allqueue acceptance. [CLI proof](../verification/native-cli-current-review-2026-11-17/receipt.json):125PASS actualsmallCLI/parser/replay/atomicity;неperformance/million/realexports. №5/6 PARTIAL.
+Видимые наблюдения: [563PASS](../verification/decline-visible-observations-2026-11-17/receipt.json). PDF: [378PASS,358IDs сохранены](../verification/decline-pdf-final-2026-11-17/receipt.json). ACL revoked-before-claim: [16+84PASS](../verification/report-job-revocation-2026-11-17/receipt.json). NativeCLI: [125PASS](../verification/native-cli-current-review-2026-11-17/receipt.json). Это локальные scopes,неmanual/fullP05;история деталей в Git.
 
 ## Stateless guard и конечные классы —17ноября
 
@@ -60,8 +52,10 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [NativeCLI profile](../verification/native-cli-current-acceptance-2026-11-17/receipt.json):17assertionsPASS,17MiB/7000rows/140chunks,PHP32M peak6MiB. PilotNOтолькоtestprocess.2/4историческихsourceSHAнайдены,2невосстановленывпросмотреннойисторииинеиспользованы;№6PARTIAL. Точныйdiskreserveпосле2.916GiB<3:новыеMySQLпрогоныостановлены,нужнаsafeочистка. [Displaynames](../verification/service-display-names-2026-11-17/receipt.json):исправленыtechnicalserviceIDsвreport/history;8server+4clientPASS,35rootcatalog EN/RU/UKtitlesнепустые. ID/linkнеизменны;№14PARTIAL.
 
+## Очистка диска и повтор заблокированных тестов —17 ноября
+
+[Отчёт](../verification/disk-audit-2026-11-17/REPORT_RU.md),[receipt](../verification/disk-audit-2026-11-17/receipt.json): безопасная очистка выполнена; около380MiB чистого прироста,свободно3.28GiB. 5cache-файлов;3пустыеInnoDBтаблицы уплотнены;78таблиц/205записей сохранены,дигесты совпадают с актуальным encryptedbackup после тестов. Одна свежая backup;binlog32–34 сохранены в одном проверенном архиве47MB,закрытый34штатноpurged,активный35сохранён. Уникальные архивы/sealedproofs/ключи/данные/активныеDockerобразы не удалены. MySQL/scheduler healthy. Ранее disk-blocked canonicalCLI39+fileimport14PASS;малый профиль,неmillionload. №6 остаётсяPARTIAL до полной сверки scope;3/31 без повышения. Старое сообщение2.916GiB выше —состояние до очистки.
+
 ## Следующий шаг и блокеры
 
-Продолжение — №2/4/5 согласованной31очереди:локальный полный смысл P05,цепочка рекомендаций иsecurity review;№1/3 закрыты для текущего canonicaldecline;№6 targetedCLI подтверждён,полныйисторическийscopeещётребуетсверки: не подменять полную приёмку бесконечным добавлением похожих тестов. Проверить оставшиеся классы только при выявленном пробеле. Дальше ручные Safari/Firefox/mobile/screen-reader/PDF-UA, подлинность/полнота/актуальность реальных источников и production-like restore/host/deployment. Для внешних шагов нужны подходящие доступы/данные; ключи в чат не запрашивать. При блокере продолжать независимую разрешённую работу.
-
-История и подробные receipts остаются в Git и профильных каталогах. Полные0/35 и0/349 не повышены;production/API/billing off.
+Продолжить №2/5 согласованной31очереди: полный локальный смысл P05 иsecurityreview;№1/3/4 COMPLETE_LOCAL. №6 требует сводной сверки оригинального scope с актуальнымиCLIproofs. Затем ручные Safari/Firefox/mobile/screen-reader/PDF-UA,реальные источники,production-like restore/host/deployment. При блокере продолжать независимое. Полные0/35 и0/349 не повышены;production/API/billing off. История подробностей в Git/receipts.

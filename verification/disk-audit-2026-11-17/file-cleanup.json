@@ -1,0 +1,73 @@
+{
+  "removed": [
+    {
+      "path": "scripts/__pycache__/local_acceptance_status_20261116.cpython-312.pyc",
+      "bytes": 5278,
+      "sha256": "7d9c14049eb676c5a84eeb34e87d186e7161386fdc62bde44426c044b144ed5a",
+      "reason": "Untracked reproducible Python cache;source preserved"
+    },
+    {
+      "path": "scripts/__pycache__/build_local_completion_20261110.cpython-312.pyc",
+      "bytes": 16014,
+      "sha256": "bf81bc8ce4835449cccc06ebf873eef850f47f3044dec0af0525a0869478fe8b",
+      "reason": "Untracked reproducible Python cache;source preserved"
+    },
+    {
+      "path": "scripts/__pycache__/proof_output_guard.cpython-312.pyc",
+      "bytes": 1263,
+      "sha256": "432530957cc67513d1796136add3338fa56b717fc0e3f5e645c59d687d44557b",
+      "reason": "Untracked reproducible Python cache;source preserved"
+    },
+    {
+      "path": "scripts/__pycache__/local_capacity_budget_20261116.cpython-312.pyc",
+      "bytes": 5036,
+      "sha256": "43c2e5ddcbf3b37592a747e1fe43e62daf82ca68dd7b5308f4c782d21676af32",
+      "reason": "Untracked reproducible Python cache;source preserved"
+    },
+    {
+      "path": "tests/support/__pycache__/browser_pending_recovery_20261116.cpython-312.pyc",
+      "bytes": 9990,
+      "sha256": "d87ff1e549ef8104f7e5d3d82aeb3a817aff5afbcd11dbcc4e2d521b4eecf4bc",
+      "reason": "Untracked reproducible Python cache;source preserved"
+    }
+  ],
+  "retained": [
+    {
+      "path": ".local/pre-reconcile-20261105.tar.gz",
+      "reason": "Some archived versions not confirmed reachable;preserved",
+      "members": [
+        {
+          "member": "AGENTS.md",
+          "git_reachable": true,
+          "git_blob": "a1ae8593dc3a1df70f81197096cc0318e4a1ac1e"
+        },
+        {
+          "member": "docs/COMMERCE_FACTORS_2026_11_04_RU.md",
+          "git_reachable": false,
+          "git_blob": "ec662260f8d6f5200a6600f01badecf808ce0878"
+        },
+        {
+          "member": "docs/CURRENT_STATUS_RU.md",
+          "git_reachable": false,
+          "git_blob": "43e5bbfe88afb42c1d4e1ad108a5014a52378c1c"
+        },
+        {
+          "member": "docs/EXECUTION_QUEUE_RU.md",
+          "git_reachable": true,
+          "git_blob": "c587979317f6e2c561062b00e250e71843a8e78c"
+        },
+        {
+          "member": "verification/commerce-factors-2026-11-04/browser-blocker.json",
+          "git_reachable": false,
+          "git_blob": "86c75c7025c02141e9a13fc09a241da6e37f4f77"
+        },
+        {
+          "member": "verification/commerce-factors-2026-11-04/receipt.json",
+          "git_reachable": true,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      ]
+    }
+  ],
+  "removed_bytes": 37581
+}

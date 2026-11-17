@@ -1,0 +1,91 @@
+"""Privately merge/verify closed recovery logs before native MySQL PURGE."""
+from pathlib import Path
+import os,subprocess,json,hashlib,tarfile,gzip,struct,zlib,re,fcntl,secrets,shutil
+ROOT=Path(__file__).resolve().parents[1];os.umask(0o077)
+D=['docker','--host=unix:///var/run/docker.sock'];C='aivisiory-audit-20261103-mysql-1'
+proof=ROOT/'verification/disk-audit-2026-11-17';old=ROOT/'.local/binlog-archive-20261116-cfb9b303e5d9';manifest=json.loads((old/'manifest.json').read_text());oldarchive=old/'closed-binlogs.tar.gz'
+
+def digest(path):
+ h=hashlib.sha256()
+ with path.open('rb') as f:
+  while data:=f.read(1024*1024):h.update(data)
+ return h.hexdigest()
+def sql(query):
+ return subprocess.check_output(D+['exec','-i',C,'sh','-c','MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot -N -B'],input=query+'\n',text=True,stderr=subprocess.PIPE).strip()
+def no_replication():
+ assert sql('SELECT COUNT(*) FROM performance_schema.replication_connection_configuration;')=='0'
+ assert sql("SELECT COUNT(*) FROM information_schema.PROCESSLIST WHERE COMMAND LIKE 'Binlog Dump%';")=='0'
+def logs():
+ rows=[]
+ for line in sql('SHOW BINARY LOGS;').splitlines():
+  name,size,*extra=line.split('\t');assert re.fullmatch(r'binlog\.[0-9]{6}',name);assert not extra or extra[0]=='No';rows.append((name,int(size)))
+ return rows
+
+def verify_member(f,size):
+ h=hashlib.sha256();read=0
+ def take(n):
+  nonlocal read
+  data=f.read(n)
+  if len(data)!=n:raise RuntimeError('TRUNCATED_BINLOG')
+  h.update(data);read+=n;return data
+ assert take(4)==b'\xfebin';events=0
+ while read<size:
+  header=take(19);length=struct.unpack_from('<I',header,9)[0];assert 23<=length<=size-read+19
+  crc=zlib.crc32(header);remaining=length-23
+  while remaining:
+   part=take(min(1024*1024,remaining));crc=zlib.crc32(part,crc);remaining-=len(part)
+  expected=struct.unpack('<I',take(4))[0];assert crc&0xffffffff==expected;events+=1
+ assert read==size
+ return h.hexdigest(),events
+
+lock=(ROOT/'.local/local-operations/state.json.lock').open('a+b');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+try:
+ baseline=json.loads((proof/'database-compaction.json').read_text());assert baseline['current_backup_matches_database']
+ backup=ROOT/'.local/local-operations/backups'/baseline['fresh_backup']['created'];assert digest(backup)==baseline['fresh_backup']['backup']['sha256']
+ assert not oldarchive.is_symlink() and digest(oldarchive)==manifest['archive_sha256'];no_replication();assert sql("SELECT @@global.binlog_checksum;")=='CRC32';assert sql('SELECT @@global.binlog_encryption;')=='0'
+ sql('FLUSH BINARY LOGS;');current=logs();active=current[-1][0];closed=current[:-1];assert closed
+ directory=ROOT/('.local/binlog-archive-20261117-'+secrets.token_hex(6));directory.mkdir(mode=0o700);pending=directory/'closed-binlogs.tar.gz.pending';archive=directory/'closed-binlogs.tar.gz'
+ expected={m['name']:{'bytes':m['bytes'],'sha256':m['sha256']} for m in manifest['members']};sizes=dict(current)
+ for name,size in closed:assert name not in expected;expected[name]={'bytes':size,'sha256':None}
+ with pending.open('xb') as raw:
+  with gzip.GzipFile(fileobj=raw,mode='wb',filename='',mtime=0,compresslevel=6) as gz:
+   with tarfile.open(fileobj=gz,mode='w|') as dest:
+    with tarfile.open(oldarchive,'r|gz') as source:
+     seen=set()
+     for m in source:
+      assert m.isfile() and m.name in expected and m.name not in seen and m.size==expected[m.name]['bytes'];seen.add(m.name)
+      info=tarfile.TarInfo(m.name);info.size=m.size;info.mode=0o600;dest.addfile(info,source.extractfile(m))
+     assert seen=={m['name'] for m in manifest['members']}
+    for name,size in closed:
+     assert dict(logs())[name]==size and logs()[-1][0]!=name
+     process=subprocess.Popen(D+['exec',C,'cat','/var/lib/mysql/'+name],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+     try:
+      info=tarfile.TarInfo(name);info.size=size;info.mode=0o600;dest.addfile(info,process.stdout);process.stdout.close();error=process.stderr.read();assert process.wait()==0
+     finally:
+      if process.poll() is None:process.kill();process.wait()
+  raw.flush();os.fsync(raw.fileno())
+ verified=[]
+ with tarfile.open(pending,'r|gz') as source:
+  seen=set()
+  for m in source:
+   assert m.isfile() and m.name in expected and m.name not in seen and m.size==expected[m.name]['bytes'];seen.add(m.name)
+   sha,events=verify_member(source.extractfile(m),m.size)
+   if expected[m.name]['sha256'] is not None:assert sha==expected[m.name]['sha256']
+   verified.append({'name':m.name,'bytes':m.size,'sha256':sha,'events_crc32_verified':events})
+  assert seen==set(expected)
+ # Consume gzip through EOF as well as validating every contained binlog event.
+ with gzip.open(pending,'rb') as gz:
+  while gz.read(1024*1024):pass
+ os.replace(pending,archive);fd=os.open(directory,os.O_RDONLY);os.fsync(fd);os.close(fd)
+ result={'phase':'VERIFIED_BEFORE_PURGE','members':verified,'active_preserved':active,'archive_bytes':archive.stat().st_size,'archive_sha256':digest(archive),'replication_channels':0,'supersedes_archive':str(oldarchive.relative_to(ROOT)),'predecessor_archive_sha256':manifest['archive_sha256'],'private_archive':str(archive.relative_to(ROOT)),'backup_authenticated_before':True}
+ def save():
+  path=directory/'manifest.json';tmp=directory/'manifest.pending'
+  with tmp.open('w') as f:json.dump(result,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+  os.replace(tmp,path);fd=os.open(directory,os.O_RDONLY);os.fsync(fd);os.close(fd)
+ save();no_replication();assert digest(backup)==baseline['fresh_backup']['backup']['sha256'];assert logs()[-1][0]==active
+ # Verified private successor retains byte-identical recovery logs;never delete active log.
+ sql("PURGE BINARY LOGS TO '"+active+"';");remaining=logs();assert all(name not in dict(remaining) for name,_ in closed)
+ assert oldarchive.stat().st_size==manifest['archive_bytes'] and digest(oldarchive)==manifest['archive_sha256'];oldbytes=oldarchive.stat().st_size;oldarchive.unlink()
+ result.update({'phase':'PURGED_VERIFIED_CLOSED_ORIGINALS','retired_compressed_predecessor_bytes':oldbytes,'remaining_binlogs':[n for n,_ in remaining],'recovery_members_preserved':True,'free_after_bytes':shutil.disk_usage(ROOT).free});save();(proof/'binlog-archive.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'status':'PASS','closed_logs_preserved':[x['name'] for x in verified],'closed_originals_purged':[n for n,_ in closed],'archive_bytes':result['archive_bytes'],'active_preserved':active,'free_gib':round(result['free_after_bytes']/1024**3,3)}))
+finally:
+ fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
