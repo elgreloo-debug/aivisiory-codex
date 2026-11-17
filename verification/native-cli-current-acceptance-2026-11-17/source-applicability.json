@@ -1,0 +1,34 @@
+{
+  "kind": "HISTORICAL_SOURCE_APPLICABILITY_REVIEW",
+  "sources": [
+    {
+      "path": "scripts/import_large_dataset.php",
+      "historical_sha256": "8b3e2b39498aadc83233215ea8d347b4ec4438d68464c0b9040baf35659762f1",
+      "matching_source_commit": "db8b3c270dd5ba779e106b73284b4862370b05c6",
+      "current_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+      "delta_artifact": "verification/native-cli-current-acceptance-2026-11-17/import_large_dataset-delta.patch"
+    },
+    {
+      "path": "src/ServiceWorkbench/LargeDataset.php",
+      "historical_sha256": null,
+      "matching_source_commit": null,
+      "current_sha256": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+      "status": "HISTORICAL_SOURCE_UNRESOLVED_NOT_REUSED"
+    },
+    {
+      "path": "src/ServiceWorkbench/NativeBatchImport.php",
+      "historical_sha256": null,
+      "matching_source_commit": null,
+      "current_sha256": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+      "status": "HISTORICAL_SOURCE_UNRESOLVED_NOT_REUSED"
+    },
+    {
+      "path": "src/ServiceWorkbench/NativeLargeImportFile.php",
+      "historical_sha256": "07ef4cca8661ff46da2d6468fe9f189440d6405289c9bf92335849e9f0f41f04",
+      "matching_source_commit": "db8b3c270dd5ba779e106b73284b4862370b05c6",
+      "current_sha256": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+      "delta_artifact": "verification/native-cli-current-acceptance-2026-11-17/NativeLargeImportFile-delta.patch"
+    }
+  ],
+  "note": "Use recordedSHA256;receiptbase_commit predates feature. Unresolved source is not accepted as current. Fresh nativeCLI measurement stands on its own."
+}

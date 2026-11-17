@@ -1,5 +1,5 @@
 {
-  "version": "decline-guard-class-inventory-20261117-v1",
+  "version": "decline-guard-class-inventory-20261117-v2",
   "kind": "FINITE_CURRENT_CANONICAL_INPUT_GUARD_CLASS_REVIEW",
   "classes": [
     {
@@ -156,7 +156,7 @@
   "current_source_sha256": {
     "src/ServiceWorkbench/Input.php": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
     "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
-    "src/Services/OfflineServiceGateway.php": "ad7500ba42c40df32629b91eaf7940665dc7fae4a7c103fc541395c3b885b13b",
+    "src/Services/OfflineServiceGateway.php": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
     "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
     "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
     "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
@@ -173,7 +173,8 @@
     "verification/decline-surface-positive-2026-11-17/r2/receipt.json",
     "verification/decline-numeric-oracle-2026-11-17/receipt.json",
     "verification/decline-source-http-2026-11-17/receipt.json",
-    "verification/decline-gateway-validation-2026-11-17/receipt.json"
+    "verification/decline-gateway-validation-2026-11-17/receipt.json",
+    "verification/local-gateway-common-guard-2026-11-17/receipt.json"
   ],
   "coverage_reasoning": "Core guard source hashes unchanged since extended runtime proof;existing class tests and explicit HTTP/Store/CLI integration cover shared calculation predicates. Newly discovered stateless common-guard bypass fixed and freshly tested. Envelope limits/empty-state differences remain explicitly separate. Representative class coverage is not all possible inputs.",
   "task_3": "COMPLETE_LOCAL_FOR_CURRENT_CANONICAL_CONTRACT",
@@ -183,5 +184,6 @@
     "Real source authenticity/freshness",
     "Host/deployment and manual acceptance"
   ],
-  "full_gate_promotions": 0
+  "full_gate_promotions": 0,
+  "latest_review": "CommonGateway guard generalized to executeLocal;decline unchanged and76guard checks freshlyPASS."
 }

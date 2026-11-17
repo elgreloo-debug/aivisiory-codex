@@ -1,0 +1,16 @@
+No syntax errors detected in src/Services/OfflineServiceGateway.php
+{"status":"PASS","checks":12,"services":["action_plan","growth_opportunities","ctr_opportunities"],"scope":"Common secret\/UTF8\/size policy in3non-decline local paths;valid results unchanged;no external\/provider\/payment calls"}
+{"status":"PASS","checks":76,"scope":"Shared size\/depth\/secret guards on workbench and stateless decline;literal valid generic\/content metrics retained;no API\/provider\/financial calls"}
+PASS verified gateway v330: 25 local, 4 bound, 6 unavailable
+PASS verified operational v335
+PASS verified offline batch
+{
+    "status": "PASS",
+    "assertions": 247,
+    "registered": 35,
+    "fixture_processors": 4,
+    "fixture_replays_not_functional_executors": 31,
+    "live_api_calls": 0,
+    "billing_calls": 0
+}
+{"status":"PASS","checks":16,"scope":"Actual offline gateway paths,Unicode\/URL correctness,versioned normalization,no dispatch or billing eligibility"}

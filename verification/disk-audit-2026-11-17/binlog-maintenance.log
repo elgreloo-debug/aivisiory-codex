@@ -1,0 +1,1 @@
+{"status": "PASS", "closed_logs_preserved": ["binlog.000032", "binlog.000033", "binlog.000034"], "closed_originals_purged": ["binlog.000034"], "archive_bytes": 47118190, "active_preserved": "binlog.000035", "free_gib": 3.298}

@@ -1,0 +1,18 @@
+<?php
+require __DIR__.'/../src/Db.php';
+require __DIR__.'/../src/Operations/OperationsConfig.php';
+require __DIR__.'/../src/Operations/StreamBackupRotation.php';
+use AIVisiory\Operations\{OperationsConfig,StreamSnapshot,StreamBackupRotation};
+$c=OperationsConfig::load(__DIR__.'/local-operations/schedule.json');
+$l=fopen($c['state_file'].'.lock','c'); if(!flock($l,LOCK_EX|LOCK_NB))exit(77);
+$key=base64_decode(trim(file_get_contents($c['backup_key_file'])),true);
+$db=AIVisiory\Infrastructure\Db::connect();
+$live=__DIR__.'/post-cleanup.aivs';
+try {
+StreamSnapshot::export($db,$live,$key);$a=StreamSnapshot::verify($live,$key);
+$paths=glob($c['backup_directory'].'/stream-*.aivs');if(count($paths)!==1)throw new RuntimeException('ONE_BACKUP_REQUIRED');
+$b=StreamSnapshot::verify($paths[0],$key);
+$equal=$a['table_digests']===$b['table_digests'];
+if(!$equal)throw new RuntimeException('POST_TEST_DATABASE_DIFFERS');
+echo json_encode(['status'=>'PASS','all_table_digests_match_retained_backup'=>$equal,'backup_directory'=>StreamBackupRotation::verifyDirectory($c['backup_directory'],$key),'tables'=>$a['tables'],'rows'=>$a['rows']],JSON_PRETTY_PRINT);
+} finally {if(is_file($live))unlink($live);flock($l,LOCK_UN);fclose($l);}

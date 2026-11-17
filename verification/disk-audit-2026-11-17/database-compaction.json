@@ -1,0 +1,93 @@
+{
+    "status": "PASS",
+    "tables": 78,
+    "rows": 205,
+    "all_table_digests_before_after_equal": true,
+    "compacted_empty_tables": [
+        {
+            "table": "service_runs",
+            "rows_before_after": 0,
+            "data_free_before": 133169152,
+            "schema_identical": true,
+            "result": [
+                {
+                    "Table": "aivisiory_integration_test.service_runs",
+                    "Op": "optimize",
+                    "Msg_type": "note",
+                    "Msg_text": "Table does not support optimize, doing recreate + analyze instead"
+                },
+                {
+                    "Table": "aivisiory_integration_test.service_runs",
+                    "Op": "optimize",
+                    "Msg_type": "status",
+                    "Msg_text": "OK"
+                }
+            ]
+        },
+        {
+            "table": "large_dataset_rows",
+            "rows_before_after": 0,
+            "data_free_before": 12582912,
+            "schema_identical": true,
+            "result": [
+                {
+                    "Table": "aivisiory_integration_test.large_dataset_rows",
+                    "Op": "optimize",
+                    "Msg_type": "note",
+                    "Msg_text": "Table does not support optimize, doing recreate + analyze instead"
+                },
+                {
+                    "Table": "aivisiory_integration_test.large_dataset_rows",
+                    "Op": "optimize",
+                    "Msg_type": "status",
+                    "Msg_text": "OK"
+                }
+            ]
+        },
+        {
+            "table": "service_import_row_keys",
+            "rows_before_after": 0,
+            "data_free_before": 6291456,
+            "schema_identical": true,
+            "result": [
+                {
+                    "Table": "aivisiory_integration_test.service_import_row_keys",
+                    "Op": "optimize",
+                    "Msg_type": "note",
+                    "Msg_text": "Table does not support optimize, doing recreate + analyze instead"
+                },
+                {
+                    "Table": "aivisiory_integration_test.service_import_row_keys",
+                    "Op": "optimize",
+                    "Msg_type": "status",
+                    "Msg_text": "OK"
+                }
+            ]
+        }
+    ],
+    "nonempty_preserved": [],
+    "backup_authenticated_before": true,
+    "fresh_backup": {
+        "created": "stream-20261117-120022-62368a78a0bf.aivs",
+        "format": "aivisiory-stream-v1",
+        "verified": true,
+        "retained": 1,
+        "removed": [
+            "stream-20261116-235915-11697dacb761.aivs"
+        ],
+        "unverified_preserved": [],
+        "requires_attention": false,
+        "backup": {
+            "format": "aivisiory-stream-v1",
+            "tables": 78,
+            "rows": 205,
+            "bytes": 136792,
+            "sha256": "a616841a8fb43ad5f4c3e9938fe61af1df51880a6d953049c3576f8c518f6cdc",
+            "encrypted": true,
+            "verified": true
+        }
+    },
+    "current_backup_matches_database": true,
+    "keep": 1,
+    "not_claimed": "No restore/PITR rehearsal;no privilege grants,source-key/data deletion or production changes."
+}

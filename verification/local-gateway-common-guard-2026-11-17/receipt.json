@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "kind": "COMMON_EXECUTELOCAL_GUARD_SECURITY_FIX",
+  "checks": {
+    "new_non_decline": 12,
+    "decline_guard_regression": 76,
+    "gateway_fixture_contract": 247,
+    "unicode": 16,
+    "verified_gateway": "PASS",
+    "operational": "PASS",
+    "batch": "PASS"
+  },
+  "source_sha256": {
+    "src/Services/OfflineServiceGateway.php": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+    "src/ServiceWorkbench/Input.php": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+    "tests/local_gateway_common_guard_20261117.php": "a7d86be7b348a6ea27e2ad881d08c2b9cd98f460309df58c5f9605147e7202ef",
+    "tests/decline_gateway_validation_20261117.php": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84"
+  },
+  "artifact_sha256": {
+    "verification/local-gateway-common-guard-2026-11-17/after.log": "7c908e3df51a3b96cbfb2aaddbf53c5c02015c1949d9bcec77fda6f4d477fb49",
+    "verification/local-gateway-common-guard-2026-11-17/before.log": "a4e7ffa9db48446f0cae3ce013ea95da15a03df5c7d1e5b9b904b2bd78d4a400"
+  },
+  "before": "action_plan accepted reserved api_key;before.log retains reproduction.",
+  "change": "Every executeLocal call now uses existing basic validation,without source normalization. Provider/bound-fixture branches and numerical algorithms unchanged.",
+  "limits": "Local common-guard fix,not complete security audit or35functional service acceptance.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}

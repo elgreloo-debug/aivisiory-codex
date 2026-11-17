@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "groups": [
+    {
+      "proof": "verification/decline-pdf-final-2026-11-17/receipt.json",
+      "matched_current_dependencies": [
+        "src/ServiceWorkbench/Pdf.php",
+        "src/ServiceWorkbench/DeclinePdfSections.php",
+        "src/ServiceWorkbench/DeclineRecommendations.php",
+        "src/ServiceWorkbench/DeclineObservations.php",
+        "src/ServiceWorkbench/Executor.php"
+      ],
+      "state": "REUSED_FOR_RECORDED_SCOPE_ONLY"
+    },
+    {
+      "proof": "verification/decline-visible-observations-2026-11-17/receipt.json",
+      "matched_current_dependencies": [
+        "src/ServiceWorkbench/View.php",
+        "public/analysis_workspace.php",
+        "public/assets/js/service-workbench.js"
+      ],
+      "state": "REUSED_CONTENT_SCOPE_WITH_CONTROLLED_LABEL_DELTA",
+      "controlled_deltas": [
+        {
+          "path": "src/ServiceWorkbench/View.php",
+          "recorded_sha256": "92b57083e010f9efa29c441a55058baea68b9aee7e368b5b183d6cf573d769c4",
+          "current_sha256": "54fdbc01e9e11a5783b16ded4d26b20dac2277712458da9f1a072d02310d502d",
+          "reason": "Only human-readable service heading/history label changed;data/advice/rendering body unchanged.",
+          "current_smoke": "verification/service-display-names-2026-11-17/receipt.json"
+        },
+        {
+          "path": "public/assets/js/service-workbench.js",
+          "recorded_sha256": "77e82daa8049e3331d025bf9acdcdf461d3356d23e9eecc2b4d48d0e40300608",
+          "current_sha256": "96710e8921b3d13603f2049335da304553f0b5b3d65196e12e5da660528daf22",
+          "reason": "Only human-readable service heading/history label changed;data/advice/rendering body unchanged.",
+          "current_smoke": "verification/service-display-names-2026-11-17/receipt.json"
+        }
+      ]
+    },
+    {
+      "proof": "verification/decline-surface-extended-2026-11-17/r2/receipt.json",
+      "matched_current_dependencies": [
+        "src/ServiceWorkbench/Store.php",
+        "src/ServiceWorkbench/JobBridge.php",
+        "src/Services/LocalDataProcessors.php",
+        "src/ServiceWorkbench/DeclineContentContext.php",
+        "src/ServiceWorkbench/DeclaredQuality.php"
+      ],
+      "state": "REUSED_FOR_RECORDED_SCOPE_ONLY"
+    },
+    {
+      "proof": "verification/report-job-revocation-2026-11-17/receipt.json",
+      "matched_current_dependencies": [
+        "src/Services/OfflineJobQueue.php",
+        "src/Security.php",
+        "src/Services/JobSupervisor.php"
+      ],
+      "state": "REUSED_FOR_RECORDED_SCOPE_ONLY"
+    }
+  ],
+  "note": "Only listed dependency/scopes reused. Shared protocol normalization was separately verified by latest1651guard/protocol regressions;fresh semantic/comparison checks bind current result behavior. Not every historical receipt promoted."
+}

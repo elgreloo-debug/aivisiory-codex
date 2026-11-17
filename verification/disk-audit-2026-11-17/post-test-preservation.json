@@ -1,0 +1,15 @@
+{
+    "status": "PASS",
+    "all_table_digests_match_retained_backup": true,
+    "backup_directory": {
+        "files": [
+            {
+                "file": "stream-20261117-120022-62368a78a0bf.aivs",
+                "valid": true
+            }
+        ],
+        "ok": true
+    },
+    "tables": 78,
+    "rows": 205
+}

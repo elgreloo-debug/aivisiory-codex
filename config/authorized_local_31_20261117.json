@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v3",
+  "version": "authorized-local-31-20261117-v4",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -35,8 +35,11 @@
       "id": 4,
       "title": "Цепочка рекомендаций",
       "completion_condition": "Наблюдение,объяснение,действие и повторная проверка согласованы;при недостаточных данных нет выдуманных советов.",
-      "status": "PARTIAL",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "COMPLETE_LOCAL",
+      "note": "Локальнаяцепочка текущегоdeclineконтракта;неполныйP05/прочиеуслуги/manualPDFUA/provider/deployment.",
+      "evidence": [
+        "verification/decline-advice-local-acceptance-2026-11-17/receipt.json"
+      ]
     },
     {
       "id": 5,
@@ -45,7 +48,8 @@
       "status": "PARTIAL",
       "note": "Существующая частичная реализация не равна полной приёмке пункта.",
       "evidence": [
-        "verification/report-job-revocation-2026-11-17/receipt.json"
+        "verification/report-job-revocation-2026-11-17/receipt.json",
+        "verification/local-gateway-common-guard-2026-11-17/receipt.json"
       ],
       "remaining": "Полное security review,linked finance/other queues/running revocation не закрыты."
     },
@@ -56,9 +60,10 @@
       "status": "PARTIAL",
       "note": "Существующая частичная реализация не равна полной приёмке пункта.",
       "evidence": [
-        "verification/native-cli-current-review-2026-11-17/receipt.json"
+        "verification/native-cli-current-review-2026-11-17/receipt.json",
+        "verification/native-cli-current-acceptance-2026-11-17/receipt.json"
       ],
-      "remaining": "Сопоставить полный исторический performance/memory scope с текущими ограничениями;125checks сами по себе не закрывают весь пункт."
+      "remaining": "ТекущийnativeCLI17MiB/7000rows/32M принят;полныйисторическийcanonicalCLI scope не подтверждён,2sourceснимка невосстановлены в просмотреннойистории;новыеMySQLпрогоныblocked<3GiB."
     },
     {
       "id": 7,
@@ -113,8 +118,11 @@
       "id": 14,
       "title": "Комплектность переводов",
       "completion_condition": "Ключи EN/RU/UA совпадают;нет пустых сообщений,смешения языков и необъяснённых кодов.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "PARTIAL",
+      "note": "Report/history name labels fixed;full page/message key inventory and all locale states remain.",
+      "evidence": [
+        "verification/service-display-names-2026-11-17/receipt.json"
+      ]
     },
     {
       "id": 15,
@@ -236,7 +244,7 @@
       "note": "Существующая частичная реализация не равна полной приёмке пункта."
     }
   ],
-  "completed": 2,
+  "completed": 3,
   "total": 31,
   "count_policy": "Считать только весь completion_condition,не проверки или scoped подпакеты. Не является процентом проекта.",
   "full_services": "0/35",

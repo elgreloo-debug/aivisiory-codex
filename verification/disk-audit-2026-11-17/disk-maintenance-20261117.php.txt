@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||getenv('AIVISIORY_STORAGE_MAINTENANCE')!=='YES')exit(77);
+require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Operations/OperationsConfig.php';require_once __DIR__.'/../src/Operations/StreamBackupRotation.php';
+use AIVisiory\Operations\{OperationsConfig,StreamSnapshot as S,StreamBackupRotation as Rotation};
+$root=dirname(__DIR__);$proof=$root.'/verification/disk-audit-2026-11-17';$private=$root.'/.local/disk-maintenance-20261117';$lock=null;
+try{
+ if(file_exists($proof.'/database-compaction.json')||file_exists($private))throw new RuntimeException('NEW_OUTPUT_REQUIRED');mkdir($private,0700);
+ $c=OperationsConfig::load($root.'/.local/local-operations/schedule.json');if(($c['backup_format']??null)!=='stream-v1')throw new RuntimeException('STREAM_FORMAT_REQUIRED');
+ $lock=fopen($c['state_file'].'.lock','c');if(!$lock||!flock($lock,LOCK_EX|LOCK_NB))throw new RuntimeException('SCHEDULE_BUSY');
+ $key=base64_decode(trim(file_get_contents($c['backup_key_file'])),true);if(!is_string($key)||strlen($key)!==32)throw new RuntimeException('BACKUP_KEY_REQUIRED');
+ $db=AIVisiory\Infrastructure\Db::connect();if($db->query('SELECT DATABASE()')->fetchColumn()!=='aivisiory_integration_test')throw new RuntimeException('DISPOSABLE_DB_REQUIRED');
+ foreach([['offline_analysis_jobs','RUNNING'],['seo_jobs','running'],['groq_execution_jobs','RUNNING']] as [$table,$status]){$q=$db->prepare('SELECT COUNT(*) FROM '.$table.' WHERE '.($table==='groq_execution_jobs'?'state':'status').'=?');$q->execute([$status]);if((int)$q->fetchColumn()>0)throw new RuntimeException('ACTIVE_WORK_PRESERVED');}
+ $directory=Rotation::verifyDirectory($c['backup_directory'],$key);if(!$directory['ok'])throw new RuntimeException('EXISTING_BACKUP_NOT_AUTHENTIC');
+ $beforePath=$private.'/before.aivs';$before=S::export($db,$beforePath,$key);$beforeVerified=S::verify($beforePath,$key);
+ $candidates=$db->query("SELECT TABLE_NAME,DATA_FREE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE='InnoDB' AND DATA_FREE>=1048576 ORDER BY DATA_FREE DESC")->fetchAll(PDO::FETCH_ASSOC);$done=[];$skipped=[];
+ $db->exec('SET SESSION lock_wait_timeout=10');$db->exec('SET SESSION innodb_lock_wait_timeout=10');
+ foreach($candidates as $candidate){$table=$candidate['TABLE_NAME'];if(!preg_match('/^[a-z0-9_]+$/D',$table))throw new RuntimeException('INVALID_TABLE');$count=(int)$db->query('SELECT COUNT(*) FROM `'.$table.'`')->fetchColumn();if($count!==0){$skipped[]=['table'=>$table,'rows'=>$count];continue;}
+  $ddl=$db->query('SHOW CREATE TABLE `'.$table.'`')->fetch(PDO::FETCH_NUM)[1];$result=$db->query('OPTIMIZE TABLE `'.$table.'`')->fetchAll(PDO::FETCH_ASSOC);if((int)$db->query('SELECT COUNT(*) FROM `'.$table.'`')->fetchColumn()!==0||$db->query('SHOW CREATE TABLE `'.$table.'`')->fetch(PDO::FETCH_NUM)[1]!==$ddl)throw new RuntimeException('TABLE_CONTENT_OR_SCHEMA_CHANGED');$done[]=['table'=>$table,'rows_before_after'=>0,'data_free_before'=>(int)$candidate['DATA_FREE'],'schema_identical'=>true,'result'=>$result];
+ }
+ $afterPath=$private.'/after.aivs';$after=S::export($db,$afterPath,$key);$verified=S::verify($afterPath,$key);if($beforeVerified['table_digests']!==$verified['table_digests']||$beforeVerified['rows']!==$verified['rows'])throw new RuntimeException('DATABASE_DIGEST_CHANGED');
+ // Same established backup mechanism: publish/authenticate a current copy before keep1 rotation.
+ $rotation=Rotation::run($db,$c['backup_directory'],$key,1);$current=S::verify($c['backup_directory'].'/'.$rotation['created'],$key);if($current['table_digests']!==$verified['table_digests'])throw new RuntimeException('CURRENT_BACKUP_DIGEST_CHANGED');
+ $report=['status'=>'PASS','tables'=>$verified['tables'],'rows'=>$verified['rows'],'all_table_digests_before_after_equal'=>true,'compacted_empty_tables'=>$done,'nonempty_preserved'=>$skipped,'backup_authenticated_before'=>true,'fresh_backup'=>$rotation,'current_backup_matches_database'=>true,'keep'=>1,'not_claimed'=>'No restore/PITR rehearsal;no privilege grants,source-key/data deletion or production changes.'];file_put_contents($proof.'/database-compaction.json',json_encode($report,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL);
+ unlink($beforePath);unlink($afterPath);rmdir($private);echo json_encode(['status'=>'PASS','tables'=>$verified['tables'],'rows'=>$verified['rows'],'compacted'=>count($done),'fresh_verified_backup_keep'=>1]).PHP_EOL;
+}catch(Throwable $e){$code=preg_match('/^[A-Z][A-Z0-9_]+$/D',$e->getMessage())?$e->getMessage():'MAINTENANCE_FAILED';file_put_contents($proof.'/database-failure.json',json_encode(['status'=>'FAIL','code'=>$code,'type'=>get_class($e)]));fwrite(STDERR,$code.PHP_EOL);exit(1);}finally{if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}}

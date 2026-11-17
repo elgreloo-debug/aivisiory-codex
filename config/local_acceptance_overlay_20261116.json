@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261117-v16",
+  "version": "local-acceptance-overlay-20261117-v17",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -55,7 +55,7 @@
         },
         "full_acceptance": false
       },
-      "evidence": "verification/native-cli-current-review-2026-11-17/receipt.json"
+      "evidence": "verification/native-cli-current-review-2026-11-17/receipt.json; verification/native-cli-current-acceptance-2026-11-17/receipt.json"
     },
     "service:decline_detection:repeat_cancel_retry": {
       "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-concurrency-2026-11-13/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/r2/receipt.json; verification/decline-surface-positive-2026-11-17/r2/receipt.json; verification/report-job-revocation-2026-11-17/receipt.json",
@@ -129,7 +129,7 @@
     },
     "service:decline_detection:recommendation_chain": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/r2/receipt.json; verification/decline-surface-positive-2026-11-17/r2/receipt.json; verification/decline-result-interpretation-2026-11-17/receipt.json; verification/decline-visible-observations-2026-11-17/receipt.json; verification/decline-pdf-final-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/r2/receipt.json; verification/decline-surface-positive-2026-11-17/r2/receipt.json; verification/decline-result-interpretation-2026-11-17/receipt.json; verification/decline-visible-observations-2026-11-17/receipt.json; verification/decline-pdf-final-2026-11-17/receipt.json; verification/decline-advice-local-acceptance-2026-11-17/receipt.json",
       "local_evidence_scope": "Evidence/advice/display/reanalysis;no causal or repair inference",
       "remaining_full_gate": "Default/importedcorechain и actualJSON/CSVdesktopbrowserpath, actualunlinkedworker подтверждены в selectedscope. Остаются полная смысловая приёмка, manualPDFUA и production/deployment гейты.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
@@ -192,7 +192,7 @@
     },
     "factor:P05:recommendation_ui_pdf_reanalysis": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-source-http-2026-11-17/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json; verification/decline-result-interpretation-2026-11-17/receipt.json; verification/decline-visible-observations-2026-11-17/receipt.json; verification/decline-pdf-final-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-source-http-2026-11-17/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json; verification/decline-result-interpretation-2026-11-17/receipt.json; verification/decline-visible-observations-2026-11-17/receipt.json; verification/decline-pdf-final-2026-11-17/receipt.json; verification/decline-advice-local-acceptance-2026-11-17/receipt.json",
       "local_evidence_scope": "Selected daily chain,actual HTTP andlocalized output/reanalysis",
       "remaining_full_gate": "ImportedStore/HTMLPDFtextchain, actualclientfile/reopen/reanalysis и actualunlinkedworker подтверждены selectedscope; остаются manualPDFUA и полный факторный смысл/production гейты.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",

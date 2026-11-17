@@ -1,0 +1,2 @@
+{"status":"PASS","checks":106,"scope":"Observed dates\/values\/gaps,no causal claim,quality and zero-base counterexamples EN\/RU\/UA"}
+{"status":"PASS","checks":1376,"cases":40,"locales":4,"scope":"Literal independent semantic oracles;synthetic declared data;not external-source\/full\/manual acceptance"}

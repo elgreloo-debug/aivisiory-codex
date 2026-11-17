@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "kind": "CURRENT_NATIVE_CLI_ORIGINAL_SMALL_STREAMING_PROFILE",
+  "checks": 17,
+  "profile": {
+    "bytes": 17954148,
+    "rows": 7000,
+    "chunks": 140,
+    "sha256": "14da13414090120de8e86016045777108b310907f316bd662e345552c7a61f22",
+    "peak_allocated_bytes": 6291456
+  },
+  "php_memory_limit": "32M",
+  "pilot_flag": "NO only in this test process;17MiB profile is not a16MiB pilot acceptance",
+  "source_sha256": {
+    "scripts/import_large_dataset.php": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+    "src/ServiceWorkbench/LargeDataset.php": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+    "src/ServiceWorkbench/NativeBatchImport.php": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+    "src/ServiceWorkbench/NativeLargeImportFile.php": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+    "src/ServiceWorkbench/SourceFileReceipt.php": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+    "tests/integration/native_large_cli_20261110.php": "0aa72b63f75bde912bd4d898528f373f9854ac4a9eb042e90e9f993a725d6ad6"
+  },
+  "artifact_sha256": {
+    "verification/native-cli-current-acceptance-2026-11-17/source-applicability.json": "33f312245d0b6f41d5d3b8dfbe41fbecf49f8b92d1d19a453bccfbe0cefee3d0",
+    "verification/native-cli-current-acceptance-2026-11-17/NativeLargeImportFile-delta.patch": "f7feaaf758d5445273c450c916b99a86643371b917783ec177dda4e7a7fbb26f",
+    "verification/native-cli-current-acceptance-2026-11-17/native-cli.log": "16760943f1eabc370185020b98e721764cbaf18096591b72ebf49228c5207b2e",
+    "verification/native-cli-current-acceptance-2026-11-17/import_large_dataset-delta.patch": "f36ba1e66f4d051fb40075eb92cb010ecb592848a6b3ccdb3472de5933f8cf04",
+    "verification/native-cli-current-acceptance-2026-11-17/cli/integration.json": "64373e4e4bc2f81e8fafc17e15dbf2540e215fb4b491a42a8f41dd8caae667de"
+  },
+  "reason": "Historical nativeCLI source drift;rerun original17MiB/7000rows profile,not million import.",
+  "historical_review": "Exact recorded source SHA256 matched2of4 reviewed paths;unresolved2not reused. See source-applicability.json;search bounded160path commits.",
+  "disk_after_gib": 2.916,
+  "blocker": "Below3GiB reserve afterrun;no further MySQL profiles started. CanonicalCLI/historical full scope still REVIEW_REQUIRED;task6 remainsPARTIAL.",
+  "cleanup": "Test exit0 confirms own fixture/tempfile cleanup. No externalAPI or customercharges.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}
