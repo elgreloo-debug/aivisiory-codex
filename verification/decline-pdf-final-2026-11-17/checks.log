@@ -1,0 +1,6 @@
+No syntax errors detected in src/ServiceWorkbench/DeclinePdfSections.php
+No syntax errors detected in src/ServiceWorkbench/DeclineObservations.php
+{"status":"PASS","checks":40,"targeted_pdf_exports":6,"scope":"Lossless canonical numeric display in HTML\/PDF under low PHP precision;generic\/content3locales;no calculation or saved-data mutation"}
+{"status":"PASS","checks":126,"profiles":6,"targeted_pdf_exports":6,"scope":"Exact common-step grouping at same index only;every individual ID\/fix\/step and input immutability retained;not full visual\/PDFUA acceptance"}
+{"status":"PASS","checks":206,"profiles":36,"scope":"Literal normal\/sampled\/no-alert results through serverHTML,localized table headers\/values\/escaping;no fabricated recommendations,not full service acceptance"}
+{"status":"PASS","points":365,"alerts":358,"recommendations":358,"url_bytes":2048,"pdf_bytes":3090366,"scope":"Single RU maximum-shaped content report for selected page visual\/layout review;not all report variants\/PDFUA\/full service acceptance"}

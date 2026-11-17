@@ -1,0 +1,6 @@
+No syntax errors detected in src/ServiceWorkbench/DeclinePdfSections.php
+PHP Fatal error:  Uncaught RuntimeException: individual fix retained in /var/www/html/tests/decline_pdf_shared_steps_20261117.php:7
+Stack trace:
+#0 /var/www/html/tests/decline_pdf_shared_steps_20261117.php(15): sharedStep()
+#1 {main}
+  thrown in /var/www/html/tests/decline_pdf_shared_steps_20261117.php on line 7

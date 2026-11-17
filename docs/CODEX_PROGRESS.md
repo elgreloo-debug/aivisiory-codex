@@ -28,9 +28,9 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Raw source import](RAW_SOURCE_IMPORT_RU.md):байты/hash/строки до создания;flag off,production post_max_size17M не подтверждён. [Queue budget](WORKER_QUEUE_BUDGETS_RU.md),[HTTP deadline](HTTP_WALL_DEADLINE_RU.md),[финальные10локальных](FINAL_LOCAL_TEN_20261116_RU.md) — локальные scopes,не rollout/hostSLA. [Groq остаток](GROQ_CLOSURE_RU.md):Actions happy path не заменяет deployment-secret,полный смысл,эксплуатацию и настоящий invoice/usage-export. Реальные клиентские цены не утверждены. Не повторять общую регрессию/PDF/load/million imports без изменения соответствующего кода или нового риска.
 
-## Форма и смысловые обещания —17ноября,3/3,+3
+## Форма и смысловые обещания —3/3
 
-[Proof](../verification/decline-form-contract-2026-11-17/receipt.json):исправлена проекция legacy draft в FormSchemas:2–365 точек,запрет лишних полей точки;content integer≤9007199254740991, generic number сохранён. Режим назван снижением показателя страницы. До запуска видны EN/RU/UA пояснения:соседнее падение≥20% не доказывает причину/тренд/качество;нет сигналов≠нет проблем;подлинность/freshness не проверены. Остальные34формы неизменны;PHP lint,60Chromium checks EN/RU/UK/UA PASS. r4 — финальный;ранние сбои изолированной оснастки сохранены. Не HTTP/branch-data-retention/manual/PDF/полная приёмка. Расчёты/исторические результаты не менялись.
+[Proof](../verification/decline-form-contract-2026-11-17/receipt.json):runtime2–365/strictpoints/contentinteger проецируются вформу;название про показатель страницы,scope/freshnesslimits EN/RU/UA видны до запуска.60Chromium PASS,34другихформы неизменны. Не fullP05/manual.
 
 ## Интерпретация результата —17ноября,3/3,+3
 
@@ -39,6 +39,10 @@ Restore-drill заблокирован подходящими maintenance-пра
 ## Видимые наблюдения независимо от советов —17ноября,3/3,+3
 
 [Proof](../verification/decline-visible-observations-2026-11-17/receipt.json):исправлен presentation gap:при sampled советы подавлены,но интервалы падения теперь показаны таблицей в serverHTML и clientUI,не только technicalJSON. Локализованы caption/6columnheaders;даты/previous/current/percent/calendar days,без создания советов.206server+194isolatedclient+163actualHTTP=563PASS.36профилей EN/RU/UA×2ветви×2origin×normal/sampled/noalert;15actualHTTPsave/render,включая3sampled. Replay/conflict/CSRF/projectACL/comparison PASS;completed=true/cleanup_errors=[];escaping проверен. PHP/JSsyntax и читаемость PASS. Расчёты/хранение/PDF не менялись;PDF уже показывает suppressed observations,не повторялся. Неmanual/mobile/Safari/fullP05.
+
+## PDF:повторы и точность —17ноября,3/3,+3
+
+[Proof](../verification/decline-pdf-final-2026-11-17/receipt.json):один RU maximum365points/358alerts/URL2048bytes. Найдены и исправлены2presentationдефекта:одинаковые шаги повторялись358раз;float→string округлял наблюдение9007199254740991,хотярекомендациябылаточной. Общие шаги теперь выводятсяодинраз только приполномсовпадении позиции/текста;индивидуальныешаги сохранены. HTML/PDF используют канонический JSON-number с восстановлением serialize_precision. Финальные46precision+126sharedsteps+206HTML=378PASS;всех358IDs/хронологическихзаписей сохранены.225→178pages,3947711→3090366bytes. Assistant imageinspection selected before/intermediate/final pages:нетвидимогообрезания,финальныезначенияполные. Это неhuman/PDFUA/allpages acceptance. InitialharnessFAIL/промежуточныеPDF сохранены;данные/математика/методнеизменны.
 
 ## Следующий шаг и блокеры
 

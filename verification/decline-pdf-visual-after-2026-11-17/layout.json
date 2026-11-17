@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "before_pages": 225,
+  "after_pages": 178,
+  "selected_pages": [
+    1,
+    89,
+    178
+  ],
+  "before_pdf_bytes": 3947711,
+  "after_pdf_bytes": 3091648,
+  "unique_recommendation_ids": 358,
+  "chronological_findings": 358,
+  "tagged": true,
+  "note": "Logical text checks ignore page line boundaries;this is not PDFUA certification."
+}
