@@ -1,0 +1,24 @@
+{
+  "status": "PASS_LOCAL_SOURCE_METADATA_FORM",
+  "stage": "1/1",
+  "browser_checks": 33,
+  "local_links": 38,
+  "syntax": "PHP/Python/JSON/JS PASS",
+  "runtime_permissions": 470,
+  "provider_calls": 0,
+  "database_writes": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "limits": "Optional JSON input,isolated actual renderer/collector;not full HTTP/manual/provider acceptance. Sandbox Chromium launch failed at setsockopt;authorized local launch passed.",
+  "sha256": {
+    "config/pilot_semantic_gap_review_20261116.json": "7acb18adf88e2d07577aa8b9eb4cfe9be3938c1f0bcf65450a6ffd8c97693833",
+    "docs/CODEX_PROGRESS.md": "8dfe0101f139a73ce8982d027032422b990fc0325e3edb2039a8241d51c82996",
+    "docs/PILOT_SEMANTIC_GAPS_20261116_RU.md": "b110e824a0e862995c87954c7d5adc3ef4156596bbcb4a545b18385d5f2c4f84",
+    "src/ServiceWorkbench/FormSchemas.php": "9e0209ff27ad79c31f9fee40abf926dc2ac4a34f5b77943ca7c65e90a84ff291",
+    "tests/browser_decline_source_form_20261117.py": "b1455ac4af97ac54348d2b361443d81386f78489863f5971fba2e211dd80b4f1",
+    "verification/decline-source-form-2026-11-17/backend-reuse.json": "c49eb6ec0a5410df0a545014dae7b6afda49b0a8a98f2621f2a3974c0148f9c4",
+    "verification/decline-source-form-2026-11-17/browser.json": "478b6cb9cb6d9da9740fcadb898f6c69c69221b66522cad84b641a11bd7563e2",
+    "verification/decline-source-form-2026-11-17/schema.json": "599829181e2de40ed5e423d22726903d0060658d6f19e956ee94aaf2e876362b"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS_UNCHANGED_SCOPED_SOURCES",
+  "source_receipt": "verification/decline-missing-scope-2026-11-17/receipt.json",
+  "sources": {
+    "src/ServiceWorkbench/ReportComparison.php": {
+      "expected": "409988eaabf901013ab7e9d3a86f6636979b23fb9dd373ff6758e6e44922cd7b",
+      "actual": "409988eaabf901013ab7e9d3a86f6636979b23fb9dd373ff6758e6e44922cd7b"
+    },
+    "tests/decline_missing_scope_20261117.php": {
+      "expected": "dca67e83a7f12af8c798b4515a49efc7d2f013311d7a3207ca03770e8b4be74d",
+      "actual": "dca67e83a7f12af8c798b4515a49efc7d2f013311d7a3207ca03770e8b4be74d"
+    },
+    "tests/integration/decline_missing_scope_20261117.php": {
+      "expected": "1f941de8bcacc9d12934a9e48fcb09c14e40c6dd685ca1aa9c9e3feb150911ea",
+      "actual": "1f941de8bcacc9d12934a9e48fcb09c14e40c6dd685ca1aa9c9e3feb150911ea"
+    }
+  },
+  "limits": "Selected backend rejection/explicit comparison preserved,not a new HTTP execution"
+}

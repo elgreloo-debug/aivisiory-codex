@@ -4,9 +4,9 @@
 
 Владелец поручил автономно выполнять доступные задачи по [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), не останавливаться после каждого пакета. Production, публикации, платежи и реальные API не включать. Полная приёмка 0/35 и 0/349; baseline146 bounded/203unproven не повышен. Старый decline7/8 — отдельный исторический scope.
 
-## Исторические проверки иинфраструктура
+## Исторические проверки и инфраструктура
 
-Предыдущие SEO/metadata/comparison/offline bounded проверки иraw/backup guards — в [автономном отчёте](AUTONOMOUS_WORK_2026_11_15_RU.md). Retention inventory78tables/unreviewed0 read-only. Новыйrestore BLOCKED правамиapp-user;временныйwildcardALLPRIVILEGES отклонён auto-review и неисполнен. Нужна разрешённая maintenance-конфигурация;отказ не обходить. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Ключи,однаbackup,sealedproofs ирабочие данные сохранены.
+[Аудит](AUTONOMOUS_WORK_2026_11_15_RU.md). Retention78tables/unreviewed0. RestoreBLOCKED правами;предыдущий wildcardALLPRIVILEGES отклонён auto-review,необходить. Нужна approvedmaintenance конфигурация;[runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Данные/keys/backup/sealedproofsсохранены.
 
 ## Пилот decline/content — ограниченная область
 
@@ -44,12 +44,12 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 
 Выбранные10/10 — локальные scopes, не весь проект. Следующий P0: сверить содержательные пробелы полного контракта decline/content и факторов с текущими доказательствами; закрывать независимые смысловые критерии, не накапливать повторные технические тесты. Полные0/35,0/349,NO_GO. Открыты ручные Safari/screen-reader/PDFUA, реальные источники/выгрузки, restore с разрешённой maintenance-конфигурацией и production-гейты. Capacity/binlog контролировать; автоматизацию не приостанавливать по завершении только этого списка.
 
-## Смысловые границы и источники
-
-[Матрица и контрпримеры](PILOT_SEMANTIC_GAPS_20261116_RU.md):gradual−39%/repeating dips/partial recovery/low-volume,12cases/Fraction-oracle иPHP1356PASS. Следом72source/no-alert checks EN/RU/UA. Это synthetic bounded доказательства,неfullP05;историческиеhashes не blanketcurrent.
-
 ## Отсутствующий source scope —17ноября,1/1,+1
 
 [Исправление и ограничения](PILOT_SEMANTIC_GAPS_20261116_RU.md),[receipt](../verification/decline-missing-scope-2026-11-17/receipt.json). Reproduced обаcontentreportsбезsource→COMPARABLE;теперь MISSING_SOURCE_CONTEXT/INCOMPARABLE/changes[]. Версияcomparison17ноября,числоваяметодика прежняя,историянеизменна,genericlegacyсохранён. Новый21 иownMySQL/HTML/PDF21PASS;source72/content52/calendar92/sourcegeneral193/period86/nested28/integrity14/legacyPASS. 470sourcepermissionsPASS. Production/API/billingoff,полные0/35,0/349,NO_GO.
 
-СледующийP0: клиентский ввод source scope и понятное объяснение отсутствующих метаданных безподстановки фиктивногоcomplete. Реальнаяподлинность,manualSafari/screen-reader/PDFUA,maintenance restore,host/SLA иdeployment открыты. Продолжать доступную локальную очередь; не объявлятьвесьпроект готовым.
+## Клиентский source scope —17ноября,1/1,+1
+
+[Контракт/границы](PILOT_SEMANTIC_GAPS_20261116_RU.md),[receipt](../verification/decline-source-form-2026-11-17/receipt.json). FormSchemas content-ветка получила optional JSON source metadata сEN/RU/UA title/hint. Поле пустое,placeholder property/timezone пустые,complete=false/sampled=true:ничего автоматическинеподтверждается. Existing renderer/collector,новыйJS/APIнепонадобился. Chromium33PASS:label/hint/focus,omission,explicitobject,invalidJSON,branchswitch. Серверныеproofs reused толькопосле SHAсверки unchangedruntime. PHPsyntax/JSON/AST/links/permissionsпроверены;PDF/БД/loadнеповторялись.
+
+СледующийP0: удобный структурированный ввод source metadata и end-to-end сравнение изклиентскойформы. Подлинностьисточника,manualSafari/screen-reader/PDFUA,maintenance restore,host/SLA,deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

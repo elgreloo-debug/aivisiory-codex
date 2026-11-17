@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": 33,
+  "locales": [
+    "en",
+    "ru",
+    "ua"
+  ],
+  "scope": "Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;not full HTTP/manual accessibility",
+  "provider_calls": 0
+}
