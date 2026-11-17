@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "scope": "Linked report-job membership ACL at start and result commit;disposable DEMO finance only",
+  "new_checks": 28,
+  "regression": {
+    "claim_revocation": 16,
+    "result_revocation": 18,
+    "paid_workflow": 35,
+    "static_policy_contracts": 3
+  },
+  "before": "REVOKED_LINKED_JOB_STARTED reproduced",
+  "fix": "Membership/report locks before wallet/operation/job locks for report-prefixed jobs;legacy non-report path preserved",
+  "verified": [
+    "Both tenant and project revocation deny start with identical wallet/operation/ledger/job state",
+    "Revocation after start denies result commit and preserves RUNNING job and reserve",
+    "Explicit restoration permits completion and125-cent DEMO settlement",
+    "Replay does not change ledger or wallet;wallet conservation audit passes",
+    "Paid workflow covers parallel settlement/refund and bounded3-job drain"
+  ],
+  "limits": [
+    "No production prices or customer charges",
+    "Other queues/generic job tenant ACL/linked cancellation policy not fully accepted",
+    "Completed earned settlement policy unchanged;not retroactive deletion/refund",
+    "No real API or payment provider calls;full0/35 and0/349 unchanged"
+  ],
+  "source_sha256": {
+    "src/Finance/OfflineJobStart.php": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+    "src/Services/ReportJobAccess.php": "01e15ab209d8ba4ffeddc30f423c0d70f867f30adb28a82678069c3044609488",
+    "src/Services/OfflineJobResultStore.php": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+    "src/Finance/OfflineJobSettlement.php": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+    "tests/integration/linked_report_revocation_20261117.php": "ebabb723b23fb4ad697c4334ca2cf60d52c8079b3eef522209bb443afda233f2",
+    "tests/integration/paid_workflow_v516.php": "84e2d51cda75d283e13d55294aff59ef80449415e243f100bab6fd358e8d94f0"
+  },
+  "artifacts": {
+    "verification/linked-report-revocation-2026-11-17/final-linked.log": "d430e15cd307079ef524b899a19cdd1c59e9c34f6265b46be7f308ba005120ff",
+    "verification/linked-report-revocation-2026-11-17/after.log": "22866c48c5989b86c84706a396105a3622cc9880ab7dace52cd6e82478ecf34f",
+    "verification/linked-report-revocation-2026-11-17/paid-workflow.log": "c90f1c49723b00752e32b5fdf6903557e42402d454c1711193675c7fd20643fb",
+    "verification/linked-report-revocation-2026-11-17/before.log": "da57714281b166ae2aa4ffc8ce8e1d317cd39021f30765874a8c97ce20db1446",
+    "verification/linked-report-revocation-2026-11-17/paid-workflow/paid-workflow.json": "32f4bbb94ddf46139a65c61083283ad58404205d060aa31b4729b62bf3904795",
+    "verification/linked-report-revocation-2026-11-17/paid-workflow/queue-load.json": "77607700b6e79e30285d9b4aa1a23ee778d259be6e1230e4649e1d739a1811e9"
+  },
+  "cleanup": "All integration commands exit0;finally removes own test wallets/jobs/tenant,temporary pricing file. Existing data not deleted."
+}
