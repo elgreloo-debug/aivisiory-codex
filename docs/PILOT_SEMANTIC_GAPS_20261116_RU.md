@@ -58,3 +58,13 @@ Content-форма получила отдельный конструктор б
 Через HTTP проверены exactsamekeyreplay200/sameid,changeddata409,wrongCSRF403,другойпроект404 иreadbackисходногоfilter. Создание идётреальнымPOST201/Store/MySQL;production/provider/payment не используются. Cleanup собственной tenant-оснастки и временного PHP-сервера безошибок. Первый запуск не открыл форму из-за отсутствия established proxy/bypass options в новой оснастке; сохранён как completed=false, невыданзаPASS. Рабочийruntime неизменён.
 
 **2/2 выбранного этапа, +1:** конструктор иполный локальный HTTP save/comparison приняты в этом scope. Это PHP dev-server/Chromium, не rolloutApache, ручнаядоступность/Safari,providerauth илиприёмкавсех35/349. ИсторическиеPDF/loadнеповторялись. Полные0/35,0/349,NO_GO. СледующийP0 — семантика сравнения одинаковыхдеклараций при разных периодах/метриках ипределывывода «изменение», безобещанияпричины/исправления.
+
+## Смысл сравнения периодов и метрик —17ноября
+
+Добавлено клиентское ограничение в scalar comparison record EN/RU/UA: изменение измеренных значений не устанавливает причину, статистически значимый тренд или успешное исправление. Равная длительность не учитывает сезонность и пересечение дат. Оно выводится существующими UI/HTML/PDF-renderers; сохранённые отчёты и числовая методика не переписываются.
+
+Пять независимых synthetic-сценариев: same-window, shifted equal-length, overlapping equal-length, longer period, different metric. Literal исходный ряд100→50→50→50 даёт1alert, новый100→85→72→61 —0 при суммарном−39%. Сравнение показывает CHANGED1→0, но не repaired. Даты каждого периода раскрыты. Longerperiod→PERIOD_SCOPE_MISMATCH, differentmetric→IDENTITY_MISMATCH/content_context безложныхchanges. Overlap разрешён как описательное сравнение, не независимая оценка эффекта.
+
+78новыхchecks/3локали PASS, scalar222/HTMLPDF72/period86 PASS. После изменения общего presentationrecord повторён фактический HTTP/UI-путь106PASS с проверкойвидимогопоясненияEN/RU/UA,ACL/replay/CSRF иowncleanup. PDF экспортированы только для трёх новых shifted примеров и целевых shared-regressions; массовый PDF и нагрузка не повторялись.
+
+2/2 выбранного смыслового пакета:матрица5случаев иограничениевыводоввпредставлении. Это bounded acceptance,неполныйP05/35услуг/349факторов. Реальныеисточники,manual/hostSLA/restore/deployостаютсяоткрыты;production/API/billingoff. СледующийP0 — выбор критерия полного локального P05 из общейматрицы вместо продолжения только presentation-пакетов.

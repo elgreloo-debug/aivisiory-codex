@@ -1,0 +1,438 @@
+{
+  "completed": true,
+  "checks": [
+    {
+      "name": "workspace HTTP200 en/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create en/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope en/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "same key replay en",
+      "status": "PASS"
+    },
+    {
+      "name": "same key changed data rejected en",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong csrf rejected en",
+      "status": "PASS"
+    },
+    {
+      "name": "other project report hidden en",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 en/same",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create en/same",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope en/same",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 en/different",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create en/different",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope en/different",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 en/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create en/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope en/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 en/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status en/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused en/1",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit en/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 en/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status en/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused en/2",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit en/2",
+      "status": "PASS"
+    },
+    {
+      "name": "no false changes en/2",
+      "status": "PASS"
+    },
+    {
+      "name": "precise source reason en/2",
+      "status": "PASS"
+    },
+    {
+      "name": "localized visible reason en/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 en/3",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status en/3",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused en/3",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit en/3",
+      "status": "PASS"
+    },
+    {
+      "name": "no false changes en/3",
+      "status": "PASS"
+    },
+    {
+      "name": "precise source reason en/3",
+      "status": "PASS"
+    },
+    {
+      "name": "localized visible reason en/3",
+      "status": "PASS"
+    },
+    {
+      "name": "baseline scope preserved en",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 ru/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create ru/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope ru/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "same key replay ru",
+      "status": "PASS"
+    },
+    {
+      "name": "same key changed data rejected ru",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong csrf rejected ru",
+      "status": "PASS"
+    },
+    {
+      "name": "other project report hidden ru",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 ru/same",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create ru/same",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope ru/same",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 ru/different",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create ru/different",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope ru/different",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 ru/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create ru/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope ru/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 ru/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status ru/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused ru/1",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit ru/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 ru/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status ru/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused ru/2",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit ru/2",
+      "status": "PASS"
+    },
+    {
+      "name": "no false changes ru/2",
+      "status": "PASS"
+    },
+    {
+      "name": "precise source reason ru/2",
+      "status": "PASS"
+    },
+    {
+      "name": "localized visible reason ru/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 ru/3",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status ru/3",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused ru/3",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit ru/3",
+      "status": "PASS"
+    },
+    {
+      "name": "no false changes ru/3",
+      "status": "PASS"
+    },
+    {
+      "name": "precise source reason ru/3",
+      "status": "PASS"
+    },
+    {
+      "name": "localized visible reason ru/3",
+      "status": "PASS"
+    },
+    {
+      "name": "baseline scope preserved ru",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 ua/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create ua/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope ua/baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "same key replay ua",
+      "status": "PASS"
+    },
+    {
+      "name": "same key changed data rejected ua",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong csrf rejected ua",
+      "status": "PASS"
+    },
+    {
+      "name": "other project report hidden ua",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 ua/same",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create ua/same",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope ua/same",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 ua/different",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create ua/different",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope ua/different",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace HTTP200 ua/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTP create ua/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "request scope ua/missing",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 ua/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status ua/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused ua/1",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit ua/1",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 ua/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status ua/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused ua/2",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit ua/2",
+      "status": "PASS"
+    },
+    {
+      "name": "no false changes ua/2",
+      "status": "PASS"
+    },
+    {
+      "name": "precise source reason ua/2",
+      "status": "PASS"
+    },
+    {
+      "name": "localized visible reason ua/2",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison HTTP200 ua/3",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison status ua/3",
+      "status": "PASS"
+    },
+    {
+      "name": "comparison result focused ua/3",
+      "status": "PASS"
+    },
+    {
+      "name": "visible interpretation limit ua/3",
+      "status": "PASS"
+    },
+    {
+      "name": "no false changes ua/3",
+      "status": "PASS"
+    },
+    {
+      "name": "precise source reason ua/3",
+      "status": "PASS"
+    },
+    {
+      "name": "localized visible reason ua/3",
+      "status": "PASS"
+    },
+    {
+      "name": "baseline scope preserved ua",
+      "status": "PASS"
+    },
+    {
+      "name": "no page errors",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "navigation": {
+      "status": 200,
+      "title": "Аналіз і рекомендації | AIVisiory",
+      "workspace_forms": 1
+    }
+  },
+  "cleanup_errors": [],
+  "scope": "Actual source builder→HTTP save/replay/conflict/CSRF/project ACL→comparison UI EN/RU/UA;own synthetic fixtures;not Apache/production/manual/provider acceptance"
+}
