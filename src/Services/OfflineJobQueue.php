@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace AIVisiory\Services;
 require_once __DIR__.'/ProjectQueueLimits.php';require_once __DIR__.'/OfflineJobLifecycle.php';
 require_once __DIR__.'/MySqlOfflineJobRepository.php';
+require_once __DIR__.'/ReportJobAccess.php';
 /** Non-billable durable offline queue. Only a trusted worker may claim jobs. */
 final class OfflineJobQueue {
  public const MAX_INPUT_BYTES=2097152;
@@ -65,25 +66,11 @@ final class OfflineJobQueue {
    $db->commit();return $next;
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{ProjectQueueLimits::release($db,$gate);}
  }
- /** Recheck report ownership and current memberships before acquiring its job lock.
-  * Same membership -> report -> job order as JobBridge preparation.
-  * Only the unlinked report path uses this method; other offline inputs are unchanged.
-  */
- private static function lockReportAccess(\PDO $db,int $user,int $project,string $job):void {
-  if(!str_starts_with($job,'report-'))return;
-  if(!preg_match('/^report-([1-9][0-9]{0,18})$/D',$job,$m)||filter_var($m[1],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]])===false)throw new \DomainException('JOB_NOT_FOUND');
-  $q=$db->prepare('SELECT tenant_id FROM service_runs WHERE id=? AND project_id=? AND user_id=?');$q->execute([(int)$m[1],$project,$user]);$tenant=$q->fetchColumn();
-  if($tenant===false)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
-  require_once __DIR__.'/../Security.php';
-  \AIVisiory\Security\Security::lockProjectAccess($db,(int)$tenant,$user,$project);
-  $q=$db->prepare('SELECT tenant_id FROM service_runs WHERE id=? AND project_id=? AND user_id=? FOR UPDATE');$q->execute([(int)$m[1],$project,$user]);
-  if($q->fetchColumn()!=$tenant)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
- }
  /** Claim exactly one validated job. The worker is responsible for execution and completion. */
  public static function claim(\PDO $db,int $userId,int $projectId,string $jobId):array {
   self::assertDb($db);$gate=ProjectQueueLimits::begin($db,'offline',$projectId);
   try {
-   self::lockReportAccess($db,$userId,$projectId,$jobId);
+   ReportJobAccess::lock($db,$userId,$projectId,$jobId);
    $select=$db->prepare('SELECT snapshot_json,revision FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=? FOR UPDATE');
    $select->execute([$userId,$projectId,$jobId]);$row=$select->fetch(\PDO::FETCH_ASSOC);
    if(!$row)throw new \DomainException('JOB_NOT_FOUND');

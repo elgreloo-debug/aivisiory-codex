@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Services;
 require_once __DIR__.'/OfflineJobLifecycle.php';
+require_once __DIR__.'/ReportJobAccess.php';
 require_once __DIR__.'/../ServiceWorkbench/ReportBudget.php';
 /** Persist verified offline results atomically with SUCCEEDED state. No billing. */
 final class OfflineJobResultStore {
@@ -23,6 +24,8 @@ final class OfflineJobResultStore {
   if(strlen($json)>self::MAX_LOCAL_REPORT_BYTES||(!str_starts_with($jobId,'report-')&&strlen($json)>self::DEFAULT_BYTES))throw new \LengthException('JOB_RESULT_TOO_LARGE');
   $db->beginTransaction();
   try {
+   // Revalidate under membership locks: revocation after claim must block publication.
+   ReportJobAccess::lock($db,$userId,$projectId,$jobId);
    $q=$db->prepare('SELECT snapshot_json,revision,status,service_id FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=? FOR UPDATE');
    $q->execute([$userId,$projectId,$jobId]);$row=$q->fetch(\PDO::FETCH_ASSOC);
    if(!$row)throw new \DomainException('JOB_NOT_FOUND');

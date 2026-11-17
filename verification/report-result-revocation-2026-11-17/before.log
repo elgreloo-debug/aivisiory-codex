@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught LogicException: REVOKED_RUNNING_RESULT_COMMITTED in /var/www/html/tests/integration/report_result_revocation_20261117.php:16
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/integration/report_result_revocation_20261117.php on line 16

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "Report-bound offline result commit rechecks current project and tenant membership under locks",
+  "new_checks": 18,
+  "prior_claim_checks": 16,
+  "actual_worker_checks": 84,
+  "regression": "Five storage/runner/financial-policy/API contract checks PASS;financial ones static,not real settlement acceptance",
+  "before": "REVOKED_RUNNING_RESULT_COMMITTED reproduced",
+  "failure_policy": "Denied completion rolls back;RUNNING snapshot/revision preserved,no result. Restoration permits explicit completion;no automatic retry or cancellation.",
+  "concurrency": "Two MySQL connections: revocation UPDATE times out while membership locks held;after release revocation succeeds. Not full concurrent process stress.",
+  "limits": [
+    "Other queues/linked financial start and settlement need independent review",
+    "Historical completed results not retroactively deleted",
+    "No real API,production or customer charges"
+  ],
+  "source_sha256": {
+    "src/Services/ReportJobAccess.php": "01e15ab209d8ba4ffeddc30f423c0d70f867f30adb28a82678069c3044609488",
+    "src/Services/OfflineJobQueue.php": "a41fe14b7e47839a746cdaf7fd2108728588263a99e38f838d720b8e20d194b6",
+    "src/Services/OfflineJobResultStore.php": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+    "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+    "tests/integration/report_result_revocation_20261117.php": "dace984873447e3de425ff81b58208985eb87ab63d6080d35fb52638d1951cf5"
+  },
+  "artifacts": {
+    "verification/report-result-revocation-2026-11-17/after.log": "97c1f6bd6f9d6d955c6b9c3d12a03f524ee25287d0773c8fb2bb0e1c5ff998cf",
+    "verification/report-result-revocation-2026-11-17/regression.log": "2e86c962b98af45b8adfd348e3229e1481464293fdd7bcaf8d0e21a85e98cb0c",
+    "verification/report-result-revocation-2026-11-17/before.log": "39d10305e703bcfde404b4d7e582d2ad4f4741003ff27ac9e2455ddc2a2967a9"
+  }
+}
