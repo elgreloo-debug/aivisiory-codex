@@ -48,11 +48,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Receipt](../verification/decline-comparison-semantics-2026-11-17/receipt.json):78semantic/106HTTP/222scalar/72HTMLPDF/86periodPASS;no-cause/trend/fix/seasonality/overlap note,неfullP05. Историянеизменна.
 
-## Полная traceability decline/P05 —17ноября,1/1,+1
+## Полная traceability
 
-[Overlay](../config/local_acceptance_overlay_20261116.json),[review](../verification/pilot-full-gate-traceability-2026-11-17/applicability.json):14fullcriteria(10service+4factor) получилиboundedссылки/scope/точныйremaininggate. ВсеOPEN,0promotions.12receiptsSHAreview:3сruntime drift,историческиепруфынеповышены. Immutablebaselinehash/14IDs/links/remainingvalidated. Runtime/PDF/load/APIнеповторялись.
-
-Предыдущийpushбылзаблокированautomaticreviewusage-limit,неunsafe-actionрешением;локальныеcommitsсохранены. Неподтверждённыйpushнезаявлятьуспешным.
+[Overlay](../config/local_acceptance_overlay_20261116.json):14service/P05criteriaимеютboundedссылки/scope/конкретныеremaininggates. Baselinehashпроверен,всеOPEN/0promotions. Историческиепруфынеповышатьбезsource/scopeпроверки.
 
 ## Branch inventory
 
@@ -62,9 +60,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Proof](../verification/decline-registered-mode-2026-11-17/receipt.json):literalfixture/manifest,protocol44/Store132/selection10PASS. Genericрежимсохранён,35services/349factors/60modes. Толькоboundedselectedcoverage.
 
-## Branch-origin —17ноября,4/4,+4
+## Branch-origin4/4
 
-[Proof](../verification/decline-branch-origins-2026-11-17/receipt.json):439checks/12profilesEN/RU/UA. Дваregisteredрежима×дваorigin,существующиеliteralfixtures. Numericparity,distinctsource,ownkeyreplay,crossoriginconflict,invalidoriginatomicrejection,immutablehistoryPASS. Runtimeнеизменён,ownDBfixturecleanup;API/PDF/loadнеповторялись. Это4/4комбинации,неfullpredicate/35/349acceptance.
+[Proof](../verification/decline-branch-origins-2026-11-17/receipt.json):439PASS/12profiles,numericparity/provenance/replay/originconflicts/immutablehistory. Неfullpredicateacceptance.
 
 ## Input/quality —17ноября,4/4,+4
 
@@ -78,4 +76,8 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Overlay](../config/local_acceptance_overlay_20261116.json):14/14criteriaсвязанысrecentregistry/origin/quality/boundaryproofs,конкретныйremaining_full_gate_ru,всеOPEN/0promotions. Найденhardcoded24вchainприfixture8→12cases;заменёнcount(cases)×3,неослабленexactrowcount. [Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):646PASS/12cases/36defaultoriginprofiles Store→advice/evidence→HTML/PDFtext→replay/immutablehistory. TargetedPDFнужениз-заизменённогонабораcases/оснастки,необщаярегенерация. Runtimeнеизменён,ownDBcleanup;API/loadнеповторялись.
 
-Предыдущийpushccb8708успешен. СледующийP0:importedreportchain(нечисловаяparity,афактическиеevidence/advice/UI/PDF/reanalysis),сначаласверкаexistingproofs. Manual/sourceauth/restore/SLA/deploymentостаютсяоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Importedchain/ACL/quality/JobBridge —17ноября,4/4,+4
+
+[Proof](../verification/decline-imported-chain-2026-11-17/receipt.json):859PASS/36importedchainprofiles+3representativeACL/sampleprofiles;28jobchecks/4branch-origin. Store→evidence/advice→HTML/PDFtext→replay/newkeyreanalysis/immutablehistory. Otherowner/project/revokedread+writeотклонены,restoredaccessсохраняетисторию. Sampledobservationнеfalsezero/advice[]/HTMLPDFwarnings. Jobpreparefreezesversion/origin,changedoriginrejected;syntheticRUNNINGexecuteфункция,неactualworkerdispatch. Owncleanup,нетprovider/funds. Defaultcoreproofreusedby7unchangedhashes;additivetestchangesневыданызановыйdefaultпрогон. Runtimeнеизменён,общаярегрессия/load/APIнеповторялись.
+
+Предыдущийpush6b1ee45успешен. СледующийP0:actualimportedclientbrowserupload/reopen/reanalysis,незасчитыватьpreparedinputchainкакbrowseracceptance. Dispatchedworker/cancel/faults,manual/sourceauth/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
