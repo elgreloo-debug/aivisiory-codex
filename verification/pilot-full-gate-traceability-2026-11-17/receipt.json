@@ -1,0 +1,24 @@
+{
+  "status": "PASS_TRACEABILITY_ONLY",
+  "stage": "1/1",
+  "criteria_mapped": 14,
+  "receipts_reviewed": 12,
+  "receipts_with_runtime_drift": 3,
+  "full_gate_promotions": 0,
+  "baseline_hash": "MATCH",
+  "static": "PythonAST/JSON/links/diff PASS",
+  "links": 54,
+  "runtime_changes": false,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "push_state": "Blocked by previous automatic approval review usage limit;not retried without restored reviewer",
+  "sha256": {
+    "config/local_acceptance_overlay_20261116.json": "0460e8304c5055f245bb0c0b5d6e92eda6fcb1f6b72613a06444cb160cf9ef90",
+    "docs/CODEX_PROGRESS.md": "1e0ed58efbefc736507c9b50585192c158bd98086807d6ef8b7d8b89d4b5ce02",
+    "docs/LOCAL_COMPLETION_RU.md": "899c0033addacee40e171731bfe6c87d51489b357eaa01320b0cb30dd15c92c1",
+    "tests/pilot_full_gate_traceability_20261117.py": "63bdf4a7b759dd4635bd92cdafc42ce2d48f813056b571e5028deca6ffa1717a",
+    "verification/pilot-full-gate-traceability-2026-11-17/applicability.json": "c1e1cfee3576e9b2b5cbc23d7b6de2ee23c9ef303f3e459ac8ca753425cf5c78"
+  }
+}

@@ -35,3 +35,13 @@ Native schemas: [dual event consistency](NATIVE_EVENT_METRICS_2026_11_10_RU.md) 
 История: [контексты источника обеих сторон](COMPARISON_CONTEXT_2026_11_10_RU.md) теперь валидируются до сравнения;missingfilters не приравниваются к[];старые отчёты не переписываются. history:identity остаётсяOPEN для полнойматрицы.
 
 Backend истории: [compound periods иnested scalar metrics](COMPARISON_PERIODS_NESTED_2026_11_10_RU.md) исправлены. General-service compare UI/API иполнаяhistoryматрица не объявляютсяготовыми.
+
+## Сверка полного decline/P05 gate —17ноября
+
+В [действующем overlay](../config/local_acceptance_overlay_20261116.json) обновлены14критериев:10сервисных и4P05. Для каждого указаны bounded evidence scope, действующие ссылки иточный остаток fullgate. СтатусыосталисьOPEN,полные0/35 и0/349. Это исправление traceability,непереименование subset вfullacceptance.
+
+[Applicability review](../verification/pilot-full-gate-traceability-2026-11-17/applicability.json) сравнилSHAзаписи12receipts:втрёх есть runtime drift. Такие исторические протоколы не объявлены текущим полным подтверждением;совпадение частифайловнеобновляетвесьreceipt. Машинныйтест проверяет immutablebaselinehash,существование14IDs,ссылки,непустыеscope/остаток и0promotions. Массовыетесты/PDF/импорты неповторялись.
+
+СледующийP0 — branchinventory по фактическому Executor/ServiceInputProtocol иregisteredmodes,включаяlegacy/generic,contentdaily,разрешённыеorigin/importветви. Затем независимые критерии каждого применимого режима;provider/manual/SLA/restore/deployment блокеры остаются отдельными. Данныйпакет1/1:обновлениесвязейобщейматрицы завершено,полнаяуслуганепринята.
+
+[Статический branch inventory decline](../config/decline_branch_inventory_20261117.json) связывает2расчётныеветви×2origin,quality/provenance modifiers иemptyNEEDS_DATA. HTML иGroqimport не являются применимыми режимами decline:runtimeихотклоняет;универсальныйversiondiscriminator нерасширяетSUPPORTED. Найден registrygap:старыйmanifest знаеттолькоobservations,аFormSchemas/Executor — ещёcontentdaily. Следующийлокальныйпункт — добавитьсовместимыйliteralfixture иобновитьmanifest вместе ссуществующимrunner;неподставлятьвнегоfixtureдругойформы. Этостатическийreview,неfreshruntimeacceptance.
