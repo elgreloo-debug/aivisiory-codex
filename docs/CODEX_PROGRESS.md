@@ -74,4 +74,8 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Proof](../verification/decline-boundaries-2026-11-17/receipt.json):88PASS/4branch-origin. Stored365pointsсодним20%alert,366reject;safemax±threshold/exactliterals;integeroverflowобеветви,unsafefloatcontentcountreject,input1MiBoverflowatomic. Synthetic2/6MiBreportbyteexact/+1,25000lineexact/+1,providerisolation. Неpeak364alerts/PDFgeneration/load/hostSLA. Initialno-alertfallbackassertвоснасткеудалёнкакнеприменимый;final88checks,ожиданияпороговсохранены. Runtimeнеизменён,ownDBcleanup,existingproofreviewзаписанбезblanketreuse.
 
-Предыдущийpushe88ba41успешен. СледующийP0:свестиactualbranch/originproofs с14fullcriteria,выделитьконкретныеоставшиесялокальныепробелы,неприбавлятьfullприёмкупоselectedматрицам. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Сверка14gates иchainfix —17ноября,2/2,+2
+
+[Overlay](../config/local_acceptance_overlay_20261116.json):14/14criteriaсвязанысrecentregistry/origin/quality/boundaryproofs,конкретныйremaining_full_gate_ru,всеOPEN/0promotions. Найденhardcoded24вchainприfixture8→12cases;заменёнcount(cases)×3,неослабленexactrowcount. [Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):646PASS/12cases/36defaultoriginprofiles Store→advice/evidence→HTML/PDFtext→replay/immutablehistory. TargetedPDFнужениз-заизменённогонабораcases/оснастки,необщаярегенерация. Runtimeнеизменён,ownDBcleanup;API/loadнеповторялись.
+
+Предыдущийpushccb8708успешен. СледующийP0:importedreportchain(нечисловаяparity,афактическиеevidence/advice/UI/PDF/reanalysis),сначаласверкаexistingproofs. Manual/sourceauth/restore/SLA/deploymentостаютсяоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

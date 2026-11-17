@@ -23,6 +23,6 @@ try{
   }
   $replay=Store::save($f->db,$f->tenant,$f->user,$f->projects[0],'decline_detection',$data,$key,$lang);nc($replay['replayed']&&$replay['report_id']===$save['report_id'],'replay');nc(Store::get($f->db,$f->tenant,$f->user,$f->projects[0],$save['report_id'])===$a,'unchanged');$profiles++;
  }
- $q=$f->db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');$q->execute([$f->tenant]);nc((int)$q->fetchColumn()===24,'exact-row-count');
- echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'scope'=>'8new literals x3locales through real MySQL save,replay,HTML andPDF extracted text;not manual/source/full acceptance']).PHP_EOL;
+ $q=$f->db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');$q->execute([$f->tenant]);nc((int)$q->fetchColumn()===count($cases)*3,'exact-row-count');
+ echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'cases'=>count($cases),'scope'=>'Current literal fixture set x3locales through real MySQL save,replay,HTML andPDF extracted text;not manual/source/full acceptance']).PHP_EOL;
 }finally{$f->db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);$f->cleanup();}
