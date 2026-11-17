@@ -1,0 +1,14 @@
+{
+    "status": "PASS",
+    "assertions": 17,
+    "details": {
+        "large": {
+            "bytes": 17954148,
+            "rows": 7000,
+            "chunks": 140,
+            "sha256": "14da13414090120de8e86016045777108b310907f316bd662e345552c7a61f22",
+            "peak_allocated_bytes": 6291456
+        }
+    },
+    "scope": "Actual native CLI\/PHP32M\/MySQL supplied GSC\/GA4;not provider orfull factor acceptance"
+}

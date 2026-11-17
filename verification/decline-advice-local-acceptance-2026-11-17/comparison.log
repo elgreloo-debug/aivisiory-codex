@@ -1,0 +1,1 @@
+{"status":"PASS","checks":78,"cases":5,"locales":3,"scope":"Literal alert1\u21920,period duration\/overlap and metric mismatch;not causal\/source\/full acceptance","provider_calls":0}

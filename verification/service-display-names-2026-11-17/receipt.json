@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "kind": "LOCALIZED_REPORT_AND_HISTORY_LABEL_FIX",
+  "checks": {
+    "actual_server_render": 8,
+    "actual_client_label_function": 4,
+    "catalog_root_titles_missing": 0,
+    "registered_roots": 35,
+    "javascript_syntax": "PASS"
+  },
+  "source_sha256": {
+    "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+    "src/ServiceWorkbench/View.php": "54fdbc01e9e11a5783b16ded4d26b20dac2277712458da9f1a072d02310d502d",
+    "public/assets/js/service-workbench.js": "96710e8921b3d13603f2049335da304553f0b5b3d65196e12e5da660528daf22",
+    "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11"
+  },
+  "artifact_sha256": {
+    "verification/service-display-names-2026-11-17/client.log": "a78c0b1d42a5b3af5acf4a6e4e189a848743b7cf503e30f36d9ceb7ca2b41ac4",
+    "verification/service-display-names-2026-11-17/catalog-audit.json": "fac1f69c12481f47b9af9b30d579590daae8b4c53e647ba5fb36d3dd30d80953",
+    "verification/service-display-names-2026-11-17/server.log": "89e7da7c2af62715e20dc940f92305457137b330ea5b6f9366095affdb7794a8"
+  },
+  "scope": "Use known catalog names in report heading and history EN/RU/UK/UA;storedservice IDs/link IDs unchanged;legacyunknown ID fallback retained. Catalog loaded once per history list. Not complete locale/UI acceptance or actualHTTP/browser replay.",
+  "full_services": "0/35",
+  "full_factors": "0/349"
+}

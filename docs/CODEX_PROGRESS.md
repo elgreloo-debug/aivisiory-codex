@@ -8,7 +8,7 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 ## Порученная очередь31
 
-Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто2/31:№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
+Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто3/31:№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline;№4 — локальная цепочка рекомендаций. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
 
 ## Текущий P0: decline/content и P05
 
@@ -16,9 +16,9 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Матрица 14 критериев](../config/decline_acceptance_gates_20261117.json): все OPEN, оставшиеся LOCAL/MANUAL/EXTERNAL действия разделены. Матрица — снимок контракта, новые bounded proofs добавляются через [overlay](../config/local_acceptance_overlay_20261116.json). Не считать завершение документационного пакета полной приёмкой сервиса/P05. [Пилотная матрица](FIRST_PILOT_ACCEPTANCE_RU.md) сохраняет NO_GO.
 
-## Предыдущий этап: входные условия —4/4
+## Предыдущие входные границы
 
-[Покрытие](../config/decline_predicate_surface_coverage_20261117.json),[negative r2](../verification/decline-surface-extended-2026-11-17/r2/receipt.json),[positive r2](../verification/decline-surface-positive-2026-11-17/r2/receipt.json):1453+265 PASS,HTTP/Store/actualworker URL/calendar/count/quality. Owncleanup,источник immutable,no wallet/billing. Отрицательные классы и допустимые URL2048/leap/DST/safe maximum проверены selectedscope,не exhaustive/fullP05. Повторы не суммировать; runtime вычислений не менялся.
+[Inventory](../config/decline_guard_class_inventory_20261117.json),[negative](../verification/decline-surface-extended-2026-11-17/r2/receipt.json),[positive](../verification/decline-surface-positive-2026-11-17/r2/receipt.json):canonical inputs,неfullP05. Историяподробностейвreceipts/Git.
 
 ## Применимые локальные основания
 
@@ -53,6 +53,12 @@ Restore-drill заблокирован подходящими maintenance-пра
 [Proof](../verification/decline-gateway-validation-2026-11-17/receipt.json):воспроизведён обход общего secret/depth/size guard через stateless Gateway. Исправлено только для decline:validateSuppliedData делегирует существующему basic,без новых нормализаций источников.76common/typed +33actualHTTP +16localdata+46calendar+30context+1203protocol/60modes+247gatewayfixture=1651PASS;repeats не суммировать. RealHTTP обаendpoint EN/RU/UA,invalidreportнепишется,valid metrics/nochargeсохранены. Остальные35servicefullgates не повышены;247fixturechecksнефункциональнаяприёмка35услуг.
 
 [Inventory25классов](../config/decline_guard_class_inventory_20261117.json):конечный текущий canonicalcontract;CoreLDP/context/quality hashes совпадают сextendedproof,новыйboundarygap закрыт. №3 COMPLETE_LOCAL;неallvalues/allimports/fullP05/host/manual. Empty/envelope различия путей документированы. Queue2/31,+1;№2/4/5частичные.
+
+## Локальная цепочка и общий Gateway —17ноября
+
+[Advice acceptance](../verification/decline-advice-local-acceptance-2026-11-17/receipt.json):106specific+1376content+78comparison=1560PASS;8критериев текущегоdeclineконтракта приняты,№4 COMPLETE_LOCAL.16зависимостей сверены;14exact+2controlled labeldelta сcurrent smoke. НеfullP05/provider/manual/deployment. [CommonGateway fix](../verification/local-gateway-common-guard-2026-11-17/receipt.json):action_plan пропускалapi_key. Теперь весьexecuteLocal используетbasic guard безнормализацииисточника.12nondecline+76decline+247fixture+16Unicode иverified/operational/batchPASS;№5PARTIAL.
+
+[NativeCLI profile](../verification/native-cli-current-acceptance-2026-11-17/receipt.json):17assertionsPASS,17MiB/7000rows/140chunks,PHP32M peak6MiB. PilotNOтолькоtestprocess.2/4историческихsourceSHAнайдены,2невосстановленывпросмотреннойисторииинеиспользованы;№6PARTIAL. Точныйdiskreserveпосле2.916GiB<3:новыеMySQLпрогоныостановлены,нужнаsafeочистка. [Displaynames](../verification/service-display-names-2026-11-17/receipt.json):исправленыtechnicalserviceIDsвreport/history;8server+4clientPASS,35rootcatalog EN/RU/UKtitlesнепустые. ID/linkнеизменны;№14PARTIAL.
 
 ## Следующий шаг и блокеры
 

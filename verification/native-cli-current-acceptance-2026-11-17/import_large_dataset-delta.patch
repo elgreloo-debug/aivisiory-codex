@@ -1,0 +1,9 @@
+diff --git a/scripts/import_large_dataset.php b/scripts/import_large_dataset.php
+index 79275dc..82fc972 100644
+--- a/scripts/import_large_dataset.php
++++ b/scripts/import_large_dataset.php
+@@ -10,3 +10,3 @@ try{
+  if(!is_file($o['metadata'])||filesize($o['metadata'])>16384)throw new InvalidArgumentException('INVALID_LARGE_METADATA');$m=json_decode(file_get_contents($o['metadata']),true,16,JSON_THROW_ON_ERROR);if(!is_array($m)||array_is_list($m)||isset($m['native']))throw new InvalidArgumentException('INVALID_LARGE_METADATA');
+- if(!is_file($o['file'])||is_link($o['file'])||filesize($o['file'])>D::MAX_BYTES)throw new InvalidArgumentException('LARGE_FILE_SIZE');\AIVisiory\ServiceWorkbench\BatchImport::metadata($o['service'],$m);$native=N::recognizes($o['file']);$preflight=$native?N::inspect($o['file'],$o['service'],$m):LargeImportFile::inspect($o['file'],$o['service'],$m);if($native)$m=$preflight['metadata_input'];$digest=$preflight['sha256'];
++ clearstatcache(true,$o['file']);if(!is_file($o['file'])||is_link($o['file'])||filesize($o['file'])>D::MAX_BYTES)throw new InvalidArgumentException('LARGE_FILE_SIZE');\AIVisiory\ServiceWorkbench\PilotLimits::sourceBytes((int)filesize($o['file']));\AIVisiory\ServiceWorkbench\BatchImport::metadata($o['service'],$m);$native=N::recognizes($o['file']);$preflight=$native?N::inspect($o['file'],$o['service'],$m):LargeImportFile::inspect($o['file'],$o['service'],$m);if($native)$m=$preflight['metadata_input'];$digest=$preflight['sha256'];
+  $db=AIVisiory\Infrastructure\Db::connect();$t=(int)$o['tenant'];$u=(int)$o['user'];$p=(int)$o['project'];$s=D::create($db,$t,$u,$p,$o['service'],$m,$digest,$o['key']);$generator=$native?N::chunks($o['file'],$preflight):LargeImportFile::chunks($o['file'],$o['service'],$m);$sequence=0;

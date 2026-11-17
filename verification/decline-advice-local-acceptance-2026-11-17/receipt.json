@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "kind": "COMPLETE_LOCAL_CURRENT_DECLINE_ADVICE_CHAIN_REVIEW",
+  "task_4": "COMPLETE_LOCAL",
+  "criteria": [
+    {
+      "id": "evidence-values",
+      "condition": "Точные даты/значения/проценты и календарный интервал из наблюдения",
+      "status": "PASS_LOCAL",
+      "evidence": "verification/decline-advice-local-acceptance-2026-11-17/semantics.log"
+    },
+    {
+      "id": "readonly-action",
+      "condition": "Совет проверить выгрузку/качество/журналы,не менять сайт по одному сигналу",
+      "status": "PASS_LOCAL",
+      "evidence": "verification/decline-advice-local-acceptance-2026-11-17/semantics.log"
+    },
+    {
+      "id": "no-fabricated-impact",
+      "condition": "Причина/прогноз/цена/выручка не выдуманы",
+      "status": "PASS_LOCAL",
+      "evidence": "verification/decline-advice-local-acceptance-2026-11-17/semantics.log"
+    },
+    {
+      "id": "quality-suppression",
+      "condition": "При sampled/incomplete нетсоветов,измеренные наблюдения сохраняются",
+      "status": "PASS_LOCAL",
+      "evidence": "verification/decline-advice-local-acceptance-2026-11-17/semantics.log"
+    },
+    {
+      "id": "identity-and-origin",
+      "condition": "Контекстстраницы/метрики/единиц/timezone и непроверенное происхождение раскрыты",
+      "status": "PASS_LOCAL",
+      "evidence": "verification/decline-advice-local-acceptance-2026-11-17/semantics.log"
+    },
+    {
+      "id": "presentation",
+      "condition": "ТекущиеHTML/client/PDF показывают наблюдения и ограничения безавтоприменения",
+      "status": "PASS_LOCAL",
+      "evidence": "verification/decline-advice-local-acceptance-2026-11-17/dependency-review.json"
+    },
+    {
+      "id": "durability",
+      "condition": "Store/replay/CLIworker сохраняютданные иoriginalhistory;scopeпроверен",
+      "status": "PASS_LOCAL",
+      "evidence": "verification/decline-advice-local-acceptance-2026-11-17/dependency-review.json"
+    },
+    {
+      "id": "reanalysis",
+      "condition": "Повторныеизмерения описательные;другойscope/метрика/период невыдаютсязаисправление",
+      "status": "PASS_LOCAL",
+      "evidence": "verification/decline-advice-local-acceptance-2026-11-17/comparison.log"
+    }
+  ],
+  "fresh_checks": {
+    "specific_advice": 106,
+    "content_cases": 1376,
+    "comparison": 78,
+    "total": 1560,
+    "content_fixture_cases": 40,
+    "comparison_cases": 5
+  },
+  "reused_evidence": "dependency-review.json records exact matches for14dependencies and2controlled label deltas withcurrent smoke;only recorded scopes reused. Not blanket promotion of old receipts.",
+  "source_sha256": {
+    "src/ServiceWorkbench/Executor.php": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "e91f618012e664930c6a52845317eeac3d6a7332b5e9d01b76ba18b621f4d983",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/ServiceWorkbench/JobBridge.php": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+    "src/ServiceWorkbench/View.php": "54fdbc01e9e11a5783b16ded4d26b20dac2277712458da9f1a072d02310d502d",
+    "src/ServiceWorkbench/Pdf.php": "9a4a6f6ecbe67aedde58498cd6f5487d17f78b1ba69006339a9a8dc37571426e",
+    "src/ServiceWorkbench/DeclinePdfSections.php": "9cc38fce169e4eeb7bb29d991da5cace6848e87f9292abbeb9e2d60d44cbb1e1",
+    "src/ServiceWorkbench/DeclineObservations.php": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+    "src/ServiceWorkbench/SavedMetricComparison.php": "8db3b97cd5e61de5d969f5f7d95ec6a2d96bf1c6bbb783383ab0cdb8a27f1545",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+    "src/Services/OfflineServiceGateway.php": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+    "tests/decline_specific_advice_20261113.php": "5102eaf83d8cc40e0507cc115c4068221ef87ba4e942810db9e0c8c13dfa5f97",
+    "tests/decline_content_semantics_20261115.php": "6806bee66a412922f5ee97d62f2b0b39bb45677b4c0bc9a6263f0885ec12251e",
+    "tests/decline_comparison_semantics_20261117.php": "a6ec8c7dd33861e8f3a5b128a7b104d0706f7e5ae29c40c14f93796181a9a732",
+    "src/ServiceWorkbench/Catalog.php": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+    "public/assets/js/service-workbench.js": "96710e8921b3d13603f2049335da304553f0b5b3d65196e12e5da660528daf22"
+  },
+  "artifact_sha256": {
+    "verification/decline-advice-local-acceptance-2026-11-17/dependency-review.json": "87fbf77d678c62bda6ed63b1ab50f07d2dad3b7cb101cf4ece8f1c0b5f80a643",
+    "verification/decline-advice-local-acceptance-2026-11-17/semantics.log": "5e79e8cc54a2a9110189386e5520b2a175499c47f37e04d79ff9805dfbb7d451",
+    "verification/decline-advice-local-acceptance-2026-11-17/comparison.log": "f15aa72ea26061b937140db8da42039140e0b9a14abcd3c8171c1e0e6c074504"
+  },
+  "limits": "Local advice chain of current generic/content decline only. Full P05/other services,real provider authenticity/freshness,human/manual/wholePDFUA,host/deployment and commercial acceptance remain open. Stateless API returns its own raw result envelope;no recommendation layer is invented there.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO",
+  "controlled_label_delta": "After semantic run,only service heading/history labels changed;current server/client label smoke passed. PDF/data/advice logic unchanged. See dependency-review controlled deltas."
+}

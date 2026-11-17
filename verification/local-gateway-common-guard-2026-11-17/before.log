@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught LogicException: COMMON_GUARD_BYPASS action_plan SECRET_FIELD_NOT_ALLOWED in /var/www/html/tests/local_gateway_common_guard_20261117.php:9
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/local_gateway_common_guard_20261117.php on line 9
