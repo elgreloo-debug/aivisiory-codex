@@ -1,0 +1,41 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/Store.php';require_once __DIR__.'/ReportComparison.php';require_once __DIR__.'/DatasetComparisonText.php';require_once __DIR__.'/MetricText.php';
+/** Read-only scalar history mode. Does not bypass GSC/GA4 row-integrity comparisons. */
+final class SavedMetricComparison {
+ public const VERSION='saved-metric-comparison-20261110';
+ public const SERVICES=['post_fix_impact','growth_opportunities','decline_detection'];public const PAGE_SIZE=25;
+ public static function get(\PDO $db,int $t,int $u,int $p,int $a,int $b,array $filters=[],int $page=1):array{$left=Store::get($db,$t,$u,$p,$a);$right=Store::get($db,$t,$u,$p,$b);$x=$left['result'];$y=$right['result'];$x['id']=$a;$y['id']=$b;return self::compare($x,$y,$filters,$page);}
+ public static function compare(array $a,array $b,array $filters=[],int $page=1):array {
+  if(!in_array($a['service']??null,self::SERVICES,true)||!in_array($b['service']??null,self::SERVICES,true))throw new \InvalidArgumentException('UNSUPPORTED_COMPARISON_SERVICE');
+  $metric=$filters['metric']??null;
+  if($page<1||$page>100000||array_diff(array_keys($filters),['metric']))throw new \InvalidArgumentException('INVALID_COMPARISON_FILTERS');
+  if(array_key_exists('metric',$filters)&&(!is_string($metric)||$metric===''||strlen($metric)>2048||!preg_match('//u',$metric)||preg_match('/[\x00-\x1f\x7f]/',$metric)))throw new \InvalidArgumentException('INVALID_COMPARISON_FILTERS');
+  $c=ReportComparison::compare($a,$b);$rows=[];
+  foreach($c['changes'] as $row)$rows[$row['metric']]=['metric'=>$row['metric'],'change'=>$row,'reason'=>null];
+  foreach($c['not_measured'] as $row)$rows[$row['metric']]=['metric'=>$row['metric'],'change'=>null,'reason'=>$row['reason']];
+  if(isset($filters['metric']))$rows=isset($rows[$filters['metric']])?[$filters['metric']=>$rows[$filters['metric']]]:[];
+  ksort($rows,SORT_STRING);$total=count($rows);$selected=array_slice(array_values($rows),($page-1)*self::PAGE_SIZE,self::PAGE_SIZE);
+  foreach($selected as &$row){$row['baseline_period']=self::period($a['metric_provenance'][$row['metric']]['period']??null);$row['current_period']=self::period($b['metric_provenance'][$row['metric']]['period']??null);}unset($row);
+  return ['version'=>self::VERSION,'comparison_kind'=>'SCALAR_METRICS','status'=>$total===0&&isset($filters['metric'])?'INCOMPARABLE':$c['status'],'reason'=>$total===0&&isset($filters['metric'])&&$c['reason']===null?'NO_MATCHING_METRICS':$c['reason'],'filters'=>$filters,'page'=>$page,'page_size'=>self::PAGE_SIZE,'total_groups'=>$total,'total_pages'=>(int)ceil($total/self::PAGE_SIZE),'groups'=>$selected,'baseline'=>self::metadata($a),'current'=>self::metadata($b),'mismatched_fields'=>$c['mismatched_fields'],'comparison_version'=>$c['comparison_version']];
+ }
+ private static function metadata(array $r):array{return ['id'=>$r['id']??null,'service'=>$r['service'],'method_version'=>$r['version']??null,'analyzed_at'=>$r['analyzed_at']??null];}
+ private static function period(mixed $p,int $depth=0):?array{if(!is_array($p)||$depth>1)return null;$out=[];foreach(['kind','start','end'] as $key)if(is_string($p[$key]??null))$out[$key]=mb_substr($p[$key],0,80);foreach(['baseline','current'] as $key)if(isset($p[$key]))$out[$key]=self::period($p[$key],$depth+1);return $out;}
+ private static function periodText(?array $p,array $mt):string{
+  if($p===null)return $mt['missing'];
+  if(($p['kind']??null)==='COMPARISON_RANGE')return $mt['before'].': '.self::periodText($p['baseline']??null,$mt).' / '.$mt['after'].': '.self::periodText($p['current']??null,$mt);
+  return MetricText::period(['period'=>$p],$mt);
+ }
+ public static function record(array $c,int $project,string $lang):array{
+  $t=DatasetComparisonText::get($lang);$mt=MetricText::labels($lang);$flat=['status'=>$t['states'][$c['status']],'status_code'=>$c['status'],'reason'=>$c['reason']===null?null:($c['reason']==='NO_MATCHING_METRICS'?$t['scalar_empty']:ReportComparison::reasonText($c['reason'],$lang)),'changes'=>[],'not_measured'=>[],'limitations'=>[]];
+  foreach($c['groups'] as $row){$name=MetricText::name($row['metric'],$mt).' ['.$row['metric'].']';if($row['change']!==null){$change=$row['change'];$change['metric']=$name;$change['unit']=$mt[$change['unit']]??$change['unit'];if(is_string($change['currency']??null)){$change['unit'].=' '.$change['currency'];unset($change['currency']);}$flat['changes'][]=$change;}else $flat['not_measured'][]=['metric'=>$name,'reason'=>ReportComparison::reasonText($row['reason'],$lang)];
+   $flat['limitations'][]=$t['period'].' · '.$name.': '.$mt['before'].' '.self::periodText($row['baseline_period'],$mt).' → '.$mt['after'].' '.self::periodText($row['current_period'],$mt);
+  }
+  $flat['limitations'][]=match($lang){'ru'=>'Изменение измеренных значений не устанавливает причину, статистически значимый тренд или успешное исправление. Равная длительность периодов не учитывает сезонность и пересечение дат.','uk','ua'=>'Зміна виміряних значень не встановлює причину, статистично значущий тренд або успішне виправлення. Однакова тривалість періодів не враховує сезонність і перетин дат.',default=>'A change in measured values does not establish a cause, a statistically significant trend or a successful fix. Equal period duration does not account for seasonality or overlapping dates.'};
+  foreach(['baseline','current'] as $side)$flat['limitations'][]=$t[$side].': '.$c[$side]['id'].' · '.$c[$side]['service'].' · '.$t['method'].': '.$c[$side]['method_version'];
+  if($c['mismatched_fields'])$flat['limitations'][]=implode(', ',$c['mismatched_fields']);
+  $flat['limitations'][]=$t['filter'].': '.json_encode($c['filters'],JSON_UNESCAPED_UNICODE);$flat['limitations'][]=$t['page'].': '.$c['page'].' · '.$t['scalar_items'].': '.$c['total_groups'];foreach(['scalar_scope','scalar_page_limit','unverified','no_charge'] as $key)$flat['limitations'][]=$t[$key];
+  return ['id'=>$c['current']['id']??0,'created_at'=>gmdate('Y-m-d H:i:s'),'result'=>['service'=>'history','status'=>'PARTIAL','project_id'=>$project,'source'=>'PROJECT_STORED_REPORTS','observed_at'=>$c['current']['analyzed_at'],'url'=>null,'metric_provenance'=>[],'metrics'=>[],'detail'=>['metric_comparison'=>$flat],'checks'=>[],'recommendations'=>[],'limits'=>[$t['scalar_title']]]];
+ }
+}

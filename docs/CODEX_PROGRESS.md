@@ -48,14 +48,12 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 
 [Missing-scope receipt](../verification/decline-missing-scope-2026-11-17/receipt.json):contentбезsource→INCOMPARABLE/MISSING_SOURCE_CONTEXT;версияcomparison17ноября,historyimmutable/genericlegacyсохранены. Unit21/ownMySQLHTMLPDF21/source72/content52/calendar92/general193/period86/nested28/integrity14/legacyPASS. Неprovider/fullP05.
 
-## Клиентский source scope —17ноября
+## Source builder и HTTP — предыдущий этап2/2
 
-[Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md):FormSchemas optional JSON,пустое поле иplaceholderfalse/true безподтверждения. Следом добавлен structuredbuilderresource/timezone/filters,completeunchecked/sampleunknown,explicitapply,duplicatefilterrejection,disablewithnativeinput. JSON остаётсядлясложногоконтекста.
+[Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md),[HTTP97](../verification/decline-source-http-2026-11-17/r2/browser.json). OptionalJSON/структурированныйresource,time,filterbuilder,explicitcomplete/sample;безautoauth. Chromium60+ownMySQL18,затемactualHTTP97 EN/RU/UA сreplay/conflict/CSRF/project404/comparison иowncleanup. Firstproxy/fixtureorderошибкисохранены;неruntimebugs. НеApache/rollout/manual/provider.
 
-[Receipt](../verification/decline-source-builder-2026-11-17/receipt.json):Chromium60PASS(33старых+27новых),actualbrowserpayloads→ownMySQLStore→comparison18PASS;strictcanonicalcontentroundtrip,changedfiltersdenied,historyunchanged,owncleanup. Initialfixtureorderfailureсохранён;correctedexistingvalidator,неизменёнbusinesscontract. 470runtimepermissions/syntax/linksPASS. RuntimeJSизменён;старыеполныеbrowserproofs автоматическинеобновлены. PDF/load/APIнеповторялись.
+## Семантика сравнения —17ноября,2/2,+2
 
-## HTTP save/comparison —17ноября,2/2,+1
+[Receipt](../verification/decline-comparison-semantics-2026-11-17/receipt.json):5literalcase/3locale78PASS:1→0alertпродолжаетgradual−39%,same/shifted/overlap disclosure,longerperiod/differentmetricdenied. Scalarrecord получиллокализованныйno-cause/no-trend/no-fix/seasonality/overlap note безизмененияистории/числовойметодики. UIHTTP106,sharedscalar222,HTMLPDF72,period86PASS;owncleanup0errors. 470sourcepermissionsPASS. Это2/2 selectedsemanticpackage,неfullP05/35/349. MassPDF/loadнеповторялись,толькоtargetedновыепримеры.
 
-[Протокол](../verification/decline-source-http-2026-11-17/r2/browser.json):97PASS actualChromium EN/RU/UA→PHPHTTP→StoreMySQL→comparisonform. 12ownreports:same/different/missing source. SamecontextCOMPARABLE;differentfilter/MISSING contextINCOMPARABLE,changes[],localizedvisible reason/focus. HTTPcreate201,exactkeyreplay200sameid,changeddata409,CSRF403,otherproject404,originalscopepreserved. Ownfixtures/servercleanup0errors. Первыйharness безproxy/bypass неоткрылформу;послевосстановлениясуществующихoptionsPASS,неruntimefix. Это2/2 выбранногопакета,неfullproject;devserverнеApache/rollout/manual/providerauth. PDF/load/APIнеповторялись.
-
-СледующийP0:семантикасравненияразныхпериодов/метрик иограничениявыводаизменений безпричинности/обещанияисправления. Manual/sourceauth/maintenance restore/hostSLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+СледующийP0:полныйлокальныйP05 критерийизобщейматрицы,непродолжатьбесконечнопакетыpresentation. Sourceauth/manualSafari/screen-reader/PDFUA/maintenance restore/hostSLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

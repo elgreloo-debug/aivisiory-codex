@@ -1,0 +1,36 @@
+{
+  "status": "PASS_BOUNDED_COMPARISON_SEMANTICS",
+  "stage": "2/2",
+  "completed_this_run": 2,
+  "checks": {
+    "new_semantic": 78,
+    "cases": 5,
+    "locales": 3,
+    "scalar": 222,
+    "HTML_PDF": 72,
+    "periods": 86,
+    "HTTP_UI": 106,
+    "runtime_permissions": 470,
+    "links": 37
+  },
+  "syntax": "PHP/PythonAST/JSON/diff PASS",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "historical_reports_rewritten": false,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "limits": "Descriptive equal-duration comparisons can overlap;no causal/statistical/repair inference. Own disposable fixtures cleaned,devserver not production Apache. Targeted exports only,no mass PDF/load.",
+  "sha256": {
+    "config/pilot_semantic_gap_review_20261116.json": "9d905f82928a9e3ad0cde602df916b51c5edb8420215ecc803baf634717b93ce",
+    "docs/CODEX_PROGRESS.md": "8b5681f24e01169bb32426985a7f00dac01bc0f745fe8fcc54984f43ad74c18f",
+    "docs/PILOT_SEMANTIC_GAPS_20261116_RU.md": "11b3d4b9bc8a4d40a95e2c599c6bcae247d1149549c33358021b32796367e7c1",
+    "src/ServiceWorkbench/SavedMetricComparison.php": "8db3b97cd5e61de5d969f5f7d95ec6a2d96bf1c6bbb783383ab0cdb8a27f1545",
+    "tests/browser_decline_source_http_20261117.py": "356d4dfc88946ebda01232817d1a958ed60250be2ed9604166e69c617092acef",
+    "tests/decline_comparison_semantics_20261117.php": "a6ec8c7dd33861e8f3a5b128a7b104d0706f7e5ae29c40c14f93796181a9a732",
+    "verification/decline-comparison-semantics-2026-11-17/browser/browser.json": "8d38c31e954c39eff21a1567cc1140b8a884b49297450868d2023f112d49f374",
+    "verification/decline-comparison-semantics-2026-11-17/checks.log": "f15aa72ea26061b937140db8da42039140e0b9a14abcd3c8171c1e0e6c074504",
+    "verification/decline-comparison-semantics-2026-11-17/comparison_display_labels_20261115.php.log": "17070f47ff5110e11adae350e64e5c8b5ba524213c98ea6770b355786eaf80ce",
+    "verification/decline-comparison-semantics-2026-11-17/comparison_periods_20261110.php.log": "7ed76849d2dd96d6f5272daf12e64d04c26e276b1f199be68a570671fe791306",
+    "verification/decline-comparison-semantics-2026-11-17/saved_metric_comparison_20261110.php.log": "550ab99144fe25e557de5ad3d6fa3610c2b986247afaf92328870fe4489f491c"
+  }
+}

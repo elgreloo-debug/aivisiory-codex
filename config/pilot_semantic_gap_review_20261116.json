@@ -1,5 +1,5 @@
 {
-  "version": "pilot-semantic-gap-review-20261117-v6",
+  "version": "pilot-semantic-gap-review-20261117-v7",
   "service": "decline_detection",
   "factor": "P05",
   "factor_name": "Declining Content",
@@ -131,5 +131,14 @@
     "limits": "Simple textual filter pairs,explicit apply;advanced JSON preserved,provider/manual acceptance open",
     "http_evidence": "verification/decline-source-http-2026-11-17/r2/browser.json",
     "http_limits": "Dev-server/Chromium/own disposable fixtures;not production Apache/provider/manual/full acceptance"
+  },
+  "period_metric_semantics": {
+    "status": "BOUNDED_LOCAL",
+    "stage": "2/2",
+    "cases": 5,
+    "checks": 78,
+    "http_checks": 106,
+    "evidence": "verification/decline-comparison-semantics-2026-11-17/receipt.json",
+    "limits": "Descriptive comparisons,not seasonality control,causal/statistical/full acceptance"
   }
 }

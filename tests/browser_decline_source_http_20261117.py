@@ -115,6 +115,8 @@ try:
                 record=response.json();check('comparison status '+lang+'/'+str(index),record['comparison']['status']==expected)
                 page.locator('#dataset-comparison-result:not([aria-busy])').wait_for()
                 check('comparison result focused '+lang+'/'+str(index),page.locator('#dataset-comparison-result').evaluate('(e)=>e===document.activeElement'))
+                interpretation={'en':'does not establish a cause','ru':'не устанавливает причину','ua':'не встановлює причину'}[lang]
+                check('visible interpretation limit '+lang+'/'+str(index),interpretation in page.locator('#dataset-comparison-result').inner_text())
                 if reason:
                     check('no false changes '+lang+'/'+str(index),record['display']['changes']==[])
                     check('precise source reason '+lang+'/'+str(index),all(r['reason']==reason for r in record['comparison']['groups']))
