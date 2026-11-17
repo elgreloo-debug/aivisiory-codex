@@ -24,6 +24,7 @@ foreach(['en','ru','uk','ua'] as $lang){
   if($comp['status']!=='INCOMPARABLE'||$comp['reason']!=='INVALID_SOURCE_CONTEXT'||$comp['changes']!==[]||serialize($old)!==$before)throw new RuntimeException('INVALID_HISTORICAL_CALENDAR_COMPARABLE');$n++;
  }
  $d['content_context']['timezone']='Europe/Kyiv';$d['history'][0]['date']='2026-03-28';$d['history'][1]['date']='2026-03-29';$good=E::run('decline_detection',$d,7,$lang);
+ $goodInput=$d+['_source_context'=>['property'=>'example.com','timezone'=>'Europe/Kyiv','filters'=>[],'complete'=>true,'sampled'=>false]];$good=E::run('decline_detection',$goodInput,7,$lang);
  if(R::compare($good,$good)['status']!=='COMPARABLE')throw new RuntimeException('DST_COMPARE_REJECTED');$n++;
 }
 foreach([
