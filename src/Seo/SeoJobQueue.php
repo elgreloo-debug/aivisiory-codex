@@ -85,7 +85,7 @@ final class SeoJobQueue {
   if(!preg_match('/^[a-f0-9]{64}$/D',$token))throw new \InvalidArgumentException('INVALID_TOKEN');
   if(\AIVisiory\ServiceWorkbench\PilotLimits::enabled())return self::claimPilot($db,$token);
   // One atomic UPDATE claims at most one eligible job. Expired leases may be retried.
-  $q=$db->prepare("UPDATE seo_jobs SET status='running',attempts=attempts+1,locked_until=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 180 SECOND),worker_token=:token WHERE (status='queued' AND available_at<=UTC_TIMESTAMP() OR status='running' AND locked_until<UTC_TIMESTAMP()) AND attempts<3 ORDER BY id LIMIT 1");
+  $q=$db->prepare("UPDATE seo_jobs SET status='running',attempts=attempts+1,locked_until=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 180 SECOND),worker_token=:token WHERE (status='queued' AND available_at<=UTC_TIMESTAMP() OR status='running' AND locked_until<UTC_TIMESTAMP()) AND attempts<3 AND ".\AIVisiory\Services\ProjectQueueLimits::seoActorSql('seo_jobs')." ORDER BY id LIMIT 1");
   $q->execute(['token'=>$token]);if($q->rowCount()!==1)return null;
   $q=$db->prepare("SELECT id,tenant_id,project_id,url_id,user_id,attempts FROM seo_jobs WHERE worker_token=:token AND status='running' LIMIT 1");$q->execute(['token'=>$token]);return $q->fetch(\PDO::FETCH_ASSOC)?:null;
  }
@@ -94,7 +94,7 @@ final class SeoJobQueue {
   try{
    $q=$db->query(\AIVisiory\Services\ProjectQueueLimits::candidateSql('seo'));$id=$q->fetchColumn();
    if(!$id){$db->commit();return null;}
-   $q=$db->prepare("UPDATE seo_jobs SET status='running',attempts=attempts+1,locked_until=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 180 SECOND),worker_token=? WHERE id=? AND status='queued'");$q->execute([$token,$id]);if($q->rowCount()!==1)throw new \RuntimeException('JOB_CLAIM_CONFLICT');
+   $q=$db->prepare("UPDATE seo_jobs SET status='running',attempts=attempts+1,locked_until=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 180 SECOND),worker_token=? WHERE id=? AND status='queued' AND ".\AIVisiory\Services\ProjectQueueLimits::seoActorSql('seo_jobs')."");$q->execute([$token,$id]);if($q->rowCount()!==1)throw new \RuntimeException('JOB_CLAIM_CONFLICT');
    $q=$db->prepare('SELECT id,tenant_id,project_id,url_id,user_id,attempts FROM seo_jobs WHERE id=?');$q->execute([$id]);$job=$q->fetch(\PDO::FETCH_ASSOC);$db->commit();return $job;
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}finally{\AIVisiory\Services\ProjectQueueLimits::release($db,$gate);}
  }

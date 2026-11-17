@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: revoked job must not be claimed in /var/www/html/tests/integration/seo_claim_revocation_20261117.php:7
+Stack trace:
+#0 /var/www/html/tests/integration/seo_claim_revocation_20261117.php(15): scr()
+#1 {main}
+  thrown in /var/www/html/tests/integration/seo_claim_revocation_20261117.php on line 7
