@@ -1,0 +1,3 @@
+{"status":"PASS","checks":14,"pilot":"YES","scope":"Actual queue claims only,no network fetch;tenant\/project revocation,skip without starvation,restoration,attempt preservation,lease fencing"}
+{"status":"PASS","checks":47,"scope":"Actual disposable MySQL, independent admission\/claim races across two users offline+SEO, bypass\/replay\/cancel\/retry\/expired lease\/fence and disabled policy; no fetching\/provider calls"}
+{"status":"PASS","checks":98,"scope":"Actual disposable MySQL mixed admission\/claim races across three queues\/two users;sync-worker races and held-slot exclusion,shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only"}

@@ -32,10 +32,6 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Proof](../verification/decline-result-interpretation-2026-11-17/receipt.json):334checks/36profiles/3PDFtext+16/40regressionsPASS. Вновыхresults/HTML/PDF EN/RU/UA:нетalerts≠нетобщегопадения;cause/trend/quality/fix/sourcefreshness не подтверждены. Метод/историянеизменны. НеfullP05/manual.
 
-## Ранее проверенные локальные компоненты
-
-Видимые наблюдения: [563PASS](../verification/decline-visible-observations-2026-11-17/receipt.json). PDF: [378PASS,358IDs сохранены](../verification/decline-pdf-final-2026-11-17/receipt.json). ACL revoked-before-claim: [16+84PASS](../verification/report-job-revocation-2026-11-17/receipt.json). NativeCLI: [125PASS](../verification/native-cli-current-review-2026-11-17/receipt.json). Это локальные scopes,неmanual/fullP05;история деталей в Git.
-
 ## Локальная цепочка и общий Gateway
 
 [Advice](../verification/decline-advice-local-acceptance-2026-11-17/receipt.json):1560PASS,8критериев текущего declineконтракта;№4 COMPLETE_LOCAL. НеfullP05/provider/manual/deployment. [Общий guard](../verification/local-gateway-common-guard-2026-11-17/receipt.json):закрыт пропускapi_key через action_plan,весьexecuteLocal используетbasic безнормализацииисточника.12nondecline+76decline+247fixture+16Unicode иverified/operational/batchPASS;№5PARTIAL. [25классов](../config/decline_guard_class_inventory_20261117.json):№3COMPLETE_LOCAL текущегоcanonicalконтракта,неallservices/fullP05. [Displaynames](../verification/service-display-names-2026-11-17/receipt.json):8server+4clientPASS,35rootcatalogtitlesEN/RU/UKнепустые,ID/linkнеизменны;№14PARTIAL.
@@ -56,6 +52,10 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Proof](../verification/linked-report-revocation-2026-11-17/receipt.json):воспроизведён финансовый старт после отзыва прав. OfflineJobStart теперь берёт membership/report locks до wallet/operation/job.28новыхactualMySQLchecks:tenant/projectrevocation доclaim ипослестарта;отказсохраняетjob/reserve/ledger,resultнепишется;послевосстановленияявноезавершение,125cDEMOsettlement/replay,conservationPASS. Регрессия16claim+18result+35paidworkflow(гонкиsettlement/refund,3jobdrain)+3staticpolicyPASS. Толькоdisposableкошельки/своиfixtures;production/API/customerchargesoff. №5PARTIAL,очередь4/31,+0.
 
+## SEO:отзыв доступа до claim
+
+[Proof](../verification/seo-claim-revocation-2026-11-17/receipt.json):воспроизведён claim SEOjob отозванного пользователя. Currenttenant/projectmembership фильтрует legacyUPDATE,pilotSELECT иpilotUPDATE(повторнаяпроверкапослевыбора).28новыхchecks(PilotYES/NO),9readACL+47projectbudget+98sharedrace(final)+4staticPASS. Прошлыйsharedrun100PASS;условныеветвигонок даютразноечислоassertions,повторынесуммировать. Revokedjobнерасходуетattempt/lease,незадерживаетразрешённыеjob;restoration/leasefencingPASS. Безnetwork. Отзывпослеclaimнеостанавливаеттекущийfetch. CancelHTTP:identity/CSRF/projectACL;domainCREATED/VALIDATEDonly,неRUNNING. №5PARTIAL,4/31,+0.
+
 ## Следующий шаг и блокеры
 
-Продолжить №2/5:полный локальный смыслP05 иsecurityreview otherqueues/genericjobACL/cancellation. №1/3/4/6 COMPLETE_LOCAL. Ручныебраузеры/mobile/screen-reader/PDF-UA,реальныеисточники,restore/host/deployment остаются. Полные0/35 и0/349,NO_GO;production/API/billingoff.
+Продолжить №2/5:P05 иsecurityreview genericofflineACL/прочиеqueues/сетеваяотмена. №1/3/4/6COMPLETE_LOCAL. Manualбраузеры/mobile/screen-reader/PDF-UA,реальныеисточники,restore/host/deployment остаются. Полные0/35,0/349,NO_GO;production/API/billingoff.

@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Current SEO actor membership at queue claim selection and atomic state change;no fetch/provider calls",
+  "new_checks": {
+    "legacy": 14,
+    "pilot": 14
+  },
+  "regression_current": {
+    "seo_read_access": 9,
+    "project_queue": 47,
+    "shared_three_queues": 98,
+    "static_contracts": 4
+  },
+  "repeated_check_counts_not_summed": true,
+  "shared_checks_note": "Concurrent race outcomes exercise conditional assertions;prior run100 and final98 both PASS,not identical assertion counts. See logs.",
+  "before": "Revoked job claimed in legacy mode reproduced",
+  "fix": "Shared SEO actor predicate requires active tenant/project membership and matching project tenant. Applied to legacy UPDATE, pilot candidate SELECT and pilot UPDATE to recheck candidate-to-claim window.",
+  "behavior": [
+    "Revoked job retains queued state,attempts and lease",
+    "Later eligible job is selected instead of starving behind revoked request",
+    "Restoration permits original job with attempt1",
+    "Stale lease token rejected",
+    "Expired legacy claims also filtered by current actor predicate"
+  ],
+  "cancellation_review": "HTTP cancel requires session identity,CSRF and current projectAccess;domain permits only CREATED/VALIDATED or replayREJECTED. Existing47-check queue regression covers cancellation/retry/fence. No new cancellation implementation claimed.",
+  "remaining": [
+    "Revocation after claim does not terminate an already running fetch",
+    "No end-to-end network cancellation or full SEO/security acceptance",
+    "Generic offline-job ACL and other queues require further review"
+  ],
+  "source_sha256": {
+    "src/Seo/SeoJobQueue.php": "3bb9f4ee3657e35b5e420da51e9261fa49eb5eb8fc0a733c89710b7f6730ee64",
+    "src/Services/ProjectQueueLimits.php": "6e96c28106b4c30c689cf0e6e74a407add5c2db3b1d2b6288be9f50e6507b220",
+    "tests/integration/seo_claim_revocation_20261117.php": "b8aaf1e4fa0906d14dc65084cf2a7888c62850a21517c1fe4ac3006b9969395d",
+    "public/api/offline-jobs.php": "c3fb89ca69dee21c7f8a03824b52e425d8343d5010b1078f9e93532a10b1c52e",
+    "src/Services/OfflineJobCancellation.php": "0d4ccc20e2b6b345d96ee67d09626aae08e1aef469595c5949355a6646a3eb5b"
+  },
+  "artifacts": {
+    "verification/seo-claim-revocation-2026-11-17/pilot.log": "458f6e5503c80204614e3a5cde917124a7ac96f903af50f3124e295595ecc7a8",
+    "verification/seo-claim-revocation-2026-11-17/legacy.log": "a8266fb14e4d6fcad5880950cc55492f115c4ed7e79106328209106b00612b44",
+    "verification/seo-claim-revocation-2026-11-17/final-pilot.log": "41721297a244d9fb052454558dcbfeef74ae1f08d5287c9303cfa2de42671b93",
+    "verification/seo-claim-revocation-2026-11-17/regression.log": "f5a3ce05950dc7019c74af69686abbb0512361b3c155aa097d6e786fb8dc2d56",
+    "verification/seo-claim-revocation-2026-11-17/before.log": "22e72745ec22742a0cefbaa537d5fc13d61cc7e6fd2eee9ba183ce917ffe37c7"
+  },
+  "cleanup": "Fixture finally removed own jobs/URLs/tenant;all final commands exit0. Full0/35,0/349 unchanged;production/API/billingoff."
+}

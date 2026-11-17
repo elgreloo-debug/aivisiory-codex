@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v6",
+  "version": "authorized-local-31-20261117-v7",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -51,9 +51,10 @@
         "verification/report-job-revocation-2026-11-17/receipt.json",
         "verification/local-gateway-common-guard-2026-11-17/receipt.json",
         "verification/report-result-revocation-2026-11-17/receipt.json",
-        "verification/linked-report-revocation-2026-11-17/receipt.json"
+        "verification/linked-report-revocation-2026-11-17/receipt.json",
+        "verification/seo-claim-revocation-2026-11-17/receipt.json"
       ],
-      "remaining": "Linked reportstart/result membership revocation проверены,DEMOsettlement/replayregressionPASS;общийsecurityreview,otherqueues/genericACL/cancellation остаются."
+      "remaining": "Report/linkedreport иSEOclaim currentmembership проверены;genericofflineACL,прочиеqueue/сетеваяотмена иполныйsecurityreview остаются."
     },
     {
       "id": 6,

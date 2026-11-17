@@ -1,0 +1,9 @@
+No syntax errors detected in src/Seo/SeoJobQueue.php
+No syntax errors detected in src/Services/ProjectQueueLimits.php
+{"status":"PASS","checks":9,"scope":"Real MySQL project\/tenant revocation,status and aggregate isolation,shared active membership"}
+{"status":"PASS","checks":47,"scope":"Actual disposable MySQL, independent admission\/claim races across two users offline+SEO, bypass\/replay\/cancel\/retry\/expired lease\/fence and disabled policy; no fetching\/provider calls"}
+{"status":"PASS","checks":100,"scope":"Actual disposable MySQL mixed admission\/claim races across three queues\/two users;sync-worker races and held-slot exclusion,shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only"}
+SEO queue contract OK
+seo_queue_reliability_v77 OK (unit/static; no MySQL concurrency test)
+seo_queue_atomic_v84 static contract OK
+seo_queue_access_v85 static contract OK
