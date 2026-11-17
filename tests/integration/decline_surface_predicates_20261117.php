@@ -1,0 +1,58 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/JobBridge.php';
+require_once __DIR__.'/../../src/Services/JobSupervisor.php';
+use AIVisiory\ServiceWorkbench\{Store,JobBridge};
+use AIVisiory\Services\{JobSupervisor,OfflineJobQueue as Queue,OfflineJobResultStore as Results};
+use AIVisiory\Security\Security;
+$f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$u=$f->user;$n=0;$profiles=[];$server=null;$sid=null;$log=tempnam('/tmp','decline-surface-');$oldPilot=getenv('AIVISIORY_PILOT_LIMITS');
+function surfaceCheck(bool $ok,string $why):void{global $n;if(!$ok)throw new RuntimeException($why);$n++;}
+function surfaceClear(PDO $db,int $u,int $p,string $id):void{
+ foreach(['offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_jobs'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE user_id=? AND project_id=? AND job_id=?')->execute([$u,$p,$id]);
+}
+try{
+ putenv('AIVISIORY_PILOT_LIMITS=YES');
+ session_start(Security::sessionOptions(false));$sid=session_id();$csrf=bin2hex(random_bytes(32));$_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>$csrf];session_write_close();
+ $socket=stream_socket_server('tcp://127.0.0.1:0');if(!$socket)throw new RuntimeException('PORT_UNAVAILABLE');$address=stream_socket_get_name($socket,false);fclose($socket);
+ $server=proc_open([PHP_BINARY,'-S',$address,'-t','public','scripts/dev_router.php'],[0=>['file','/dev/null','r'],1=>['file',$log,'a'],2=>['file',$log,'a']],$pipes,dirname(__DIR__,2));if(!is_resource($server))throw new RuntimeException('SERVER_START_FAILED');
+ $ready=false;for($i=0;$i<50;$i++){$s=@stream_socket_client('tcp://'.$address,$errno,$errstr,.1);if($s){fclose($s);$ready=true;break;}usleep(50000);}if(!$ready)throw new RuntimeException('SERVER_NOT_READY');
+ $post=function(array $data,string $key,string $lang)use($address,$p,$csrf,$sid):array{
+  $body=json_encode(['report_kind'=>'service','project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','data'=>$data,'request_key'=>$key,'lang'=>$lang],JSON_THROW_ON_ERROR);
+  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>$body,'ignore_errors'=>true,'timeout'=>10]]);
+  $raw=file_get_contents('http://'.$address.'/aivisiory/api/local-reports',false,$context);if($raw===false)throw new RuntimeException('HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,64,JSON_THROW_ON_ERROR)];
+ };
+ $count=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');
+ foreach([false,true] as $content)foreach([false,true] as $imported)foreach(['en','ru','ua'] as $lang){
+  $data=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]],'_source_context'=>['sampled'=>true]];
+  if($content)$data['content_context']=['page_url'=>'https://example.com/surface','metric'=>'clicks','unit'=>'count','timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];if($imported)$data['_input_origin']='USER_IMPORTED';
+  $saved=Store::save($db,$f->tenant,$u,$p,'decline_detection',$data,bin2hex(random_bytes(16)),$lang);$id=$saved['report_id'];$original=Store::get($db,$f->tenant,$u,$p,$id);
+  $bad=$data;$bad['history'][1]['date']=$bad['history'][0]['date'];$cases=[['duplicate-date',$bad,'INVALID_HISTORY','INVALID_HISTORY']];
+  $bad=$data;$bad['history'][1]['value']='80';$cases[]=['numeric-string',$bad,'INVALID_NUMERIC_METRIC','INVALID_REQUEST'];
+  if($content){$bad=$data;$bad['content_context']=null;$cases[]=['null-content',$bad,'INVALID_CONTENT_CONTEXT','INVALID_CONTENT_CONTEXT'];$bad=$data;$bad['_source_context']['timezone']='Europe/Kyiv';$cases[]=['timezone-conflict',$bad,'INVALID_SOURCE_TIMEZONE','INVALID_SOURCE_TIMEZONE'];}
+  foreach($cases as [$label,$bad,$error,$httpError]){
+   $count->execute([$f->tenant]);$before=(int)$count->fetchColumn();$key=bin2hex(random_bytes(16));
+   try{Store::save($db,$f->tenant,$u,$p,'decline_detection',$bad,$key,$lang);throw new LogicException('INVALID_STORE_ACCEPT');}catch(InvalidArgumentException $e){surfaceCheck($e->getMessage()===$error,'Store '.$label);}
+   [$status,$reply]=$post($bad,$key,$lang);surfaceCheck($status===422&&($reply['error']??null)===$httpError,'HTTP '.$label.' status='.$status.' error='.($reply['error']??'missing'));
+   $count->execute([$f->tenant]);surfaceCheck((int)$count->fetchColumn()===$before&&!$db->inTransaction(),'atomic rejection '.$label);
+   // Deliberate corruption of this test's own durable input checks defense in depth.
+   // Public preparation cannot create this invalid input: it is report-hash-bound.
+   $job=JobBridge::prepare($db,$f->tenant,$u,$p,$id,$data,$lang);$input=Queue::readInput($db,$u,$p,$job['job_id']);$input['data']=$bad;
+   $db->prepare('UPDATE offline_analysis_job_inputs SET input_json=? WHERE user_id=? AND project_id=? AND job_id=?')->execute([Queue::encodeInput($input),$u,$p,$job['job_id']]);
+   $run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);surfaceCheck($run['status']==='FAILED'&&$run['stop_confirmed'],'worker rejects '.$label);
+   surfaceCheck(Results::read($db,$u,$p,$job['job_id'])===null,'no invalid result '.$label);
+   surfaceCheck(Store::get($db,$f->tenant,$u,$p,$id)===$original,'source report immutable '.$label);surfaceClear($db,$u,$p,$job['job_id']);
+   [$status,$reply]=$post($data,$key,$lang);surfaceCheck($status===201&&($reply['replayed']??true)===false,'same rejected key can recover '.$label);
+   surfaceCheck($reply['saved']['result']['metrics']['alerts']===1&&$reply['saved']['result']['recommendations']===[],'HTTP sampled observations/advice '.$label);
+  }
+  $job=JobBridge::prepare($db,$f->tenant,$u,$p,$id,$data,$lang);$run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);surfaceCheck($run['status']==='SUCCEEDED'&&$run['stop_confirmed'],'valid worker recovery');surfaceCheck(($run['billing']['decision']??null)==='NO_BILLING_LINK','no billing link');$result=Results::read($db,$u,$p,$job['job_id']);
+  surfaceCheck($result['metrics']['alerts']===1&&$result['recommendations']===[]&&$result['source']===($imported?'USER_IMPORTED':'USER_SUPPLIED_DATA'),'worker sampled observations and origin');surfaceCheck($result['detail']['data_quality']['independently_verified']===false,'not provider authenticated');surfaceClear($db,$u,$p,$job['job_id']);
+  $profiles[]=['content'=>$content,'imported'=>$imported,'lang'=>$lang,'invalid_cases'=>count($cases)];
+ }
+ surfaceCheck((int)$db->query('SELECT COUNT(*) FROM wallet_accounts WHERE user_id='.$u)->fetchColumn()===0,'no customer wallet');
+ echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'scope'=>'Selected invalid predicates through real HTTP/Store/actual CLI worker;own durable-input corruption is not a public exploit;sampled suppression and recovery;not exhaustive/full service acceptance']).PHP_EOL;
+}finally{
+ if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);
+ foreach(['offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_jobs','service_runs'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE project_id=?')->execute([$p]);
+ if($sid){$file=(session_save_path()?:sys_get_temp_dir()).'/sess_'.$sid;if(is_file($file))unlink($file);}$f->cleanup();if($oldPilot===false)putenv('AIVISIORY_PILOT_LIMITS');else putenv('AIVISIORY_PILOT_LIMITS='.$oldPilot);
+}
