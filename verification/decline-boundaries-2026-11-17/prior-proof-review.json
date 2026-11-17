@@ -1,0 +1,23 @@
+{
+  "verification/decline-origin-parity-2026-11-13/receipt.json": {
+    "missing_direct_critical_bindings": [
+      "src/Services/LocalDataProcessors.php",
+      "src/ServiceWorkbench/ServiceInputProtocol.php"
+    ],
+    "changed_bound_runtime": [
+      "src/ServiceWorkbench/PdfBudget.php",
+      "src/ServiceWorkbench/ReportBudget.php"
+    ],
+    "decision": "Historical selected scope retained. No blanket current acceptance;new boundary matrix is separate,does not rerun peak/load."
+  },
+  "verification/pilot-apache-maximum-2026-11-16/receipt.json": {
+    "missing_direct_critical_bindings": [
+      "src/Services/LocalDataProcessors.php",
+      "src/ServiceWorkbench/ReportBudget.php",
+      "src/ServiceWorkbench/PdfBudget.php",
+      "src/ServiceWorkbench/ServiceInputProtocol.php"
+    ],
+    "changed_bound_runtime": [],
+    "decision": "Historical selected scope retained. No blanket current acceptance;new boundary matrix is separate,does not rerun peak/load."
+  }
+}
