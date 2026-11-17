@@ -1,0 +1,33 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/Security.php';
+use AIVisiory\Security\Security;
+function protocolHttpCheck(bool $ok,string $why):void{global $n;if(!$ok)throw new RuntimeException($why);$n++;}
+$f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$u=$f->user;$n=0;$profiles=[];$server=null;$sid=null;$log=tempnam('/tmp','decline-surface-');$oldPilot=getenv('AIVISIORY_PILOT_LIMITS');
+function surfaceCheck(bool $ok,string $why):void{global $n;if(!$ok)throw new RuntimeException($why);$n++;}
+function surfaceClear(PDO $db,int $u,int $p,string $id):void{
+ foreach(['offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_jobs'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE user_id=? AND project_id=? AND job_id=?')->execute([$u,$p,$id]);
+}
+try{
+ putenv('AIVISIORY_PILOT_LIMITS=YES');
+ session_start(Security::sessionOptions(false));$sid=session_id();$csrf=bin2hex(random_bytes(32));$_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>$csrf];session_write_close();
+ $socket=stream_socket_server('tcp://127.0.0.1:0');if(!$socket)throw new RuntimeException('PORT_UNAVAILABLE');$address=stream_socket_get_name($socket,false);fclose($socket);
+ $server=proc_open([PHP_BINARY,'-S',$address,'-t','public','scripts/dev_router.php'],[0=>['file','/dev/null','r'],1=>['file',$log,'a'],2=>['file',$log,'a']],$pipes,dirname(__DIR__,2));if(!is_resource($server))throw new RuntimeException('SERVER_START_FAILED');
+ $ready=false;for($i=0;$i<50;$i++){$s=@stream_socket_client('tcp://'.$address,$errno,$errstr,.1);if($s){fclose($s);$ready=true;break;}usleep(50000);}if(!$ready)throw new RuntimeException('SERVER_NOT_READY');
+ $post=function(array $data,bool $saved,string $lang)use($address,$p,$csrf,$sid):array{
+  $request=['project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','lang'=>$lang];
+  if($saved)$request+=['report_kind'=>'service','data'=>$data,'request_key'=>bin2hex(random_bytes(16))];else $request['input']=$data;
+  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>json_encode($request,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
+  $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($saved?'local-reports':'local-analyze'),false,$context);if($raw===false)throw new RuntimeException('HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,64,JSON_THROW_ON_ERROR)];
+ };
+ $base=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];$cases=[];$bad=$base;$bad['_source_context']=['filters'=>['api_key'=>'not-a-real-key']];$cases[]=$bad;$bad=$base;$deep=['value'=>1];for($i=0;$i<17;$i++)$deep=['nested'=>$deep];$bad['_source_context']=['filters'=>$deep];$cases[]=$bad;$bad=$base;$bad['_source_context']=['property'=>str_repeat('x',1048577)];$cases[]=$bad;
+ $count=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');
+ foreach(['en','ru','ua'] as $lang){
+  foreach($cases as $data){$count->execute([$f->tenant]);$before=(int)$count->fetchColumn();foreach([false,true] as $saved){[$status,$reply]=$post($data,$saved,$lang);protocolHttpCheck($status===422,'same HTTP rejection '.($saved?'saved':'stateless'));}$count->execute([$f->tenant]);protocolHttpCheck((int)$count->fetchColumn()===$before,'no invalid report');}
+  [$status,$reply]=$post($base,false,$lang);protocolHttpCheck($status===200&&$reply['result']['result']['metrics']['alerts']===1,'stateless literal result');protocolHttpCheck($reply['billing_status']==='NOT_BILLABLE'&&$reply['charged_cents']===0,'no charge');
+ }
+ echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real HTTP stateless and saved decline EN/RU/UA share size/depth/secret rejection and no invalid persistence;valid stateless metrics/nocharge unchanged']).PHP_EOL;
+}finally{
+ if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);$db->prepare('DELETE FROM service_runs WHERE project_id=?')->execute([$p]);if($sid){$file=(session_save_path()?:sys_get_temp_dir()).'/sess_'.$sid;if(is_file($file))unlink($file);}$f->cleanup();if($oldPilot===false)putenv('AIVISIORY_PILOT_LIMITS');else putenv('AIVISIORY_PILOT_LIMITS='.$oldPilot);
+}

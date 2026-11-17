@@ -1,5 +1,5 @@
 {
-  "version": "decline-local-claims-20261117-v1",
+  "version": "decline-local-claims-20261117-v2",
   "review_kind": "CURRENT_STATIC_CONTRACT_REVIEW_WITH_SCOPED_HISTORICAL_AND_CURRENT_EVIDENCE",
   "contract_document": "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
   "claims": [
@@ -68,7 +68,7 @@
     }
   ],
   "source_sha256": {
-    "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "a332e24be91f89ff8c9790d64a1104e2a60b8a338d2d0e8896dcd43432a684e1",
+    "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "d538ffcdba99ea59a63a448080a29353545802fec6a8db5db7139b8599bb6ed0",
     "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
     "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
     "src/ServiceWorkbench/DeclineObservations.php": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
@@ -88,5 +88,6 @@
   "local_task_1": "COMPLETE_CURRENT_IMPLEMENTED_CONTRACT_REVIEW",
   "full_services": "0/35",
   "full_factors": "0/349",
-  "release": "NO_GO"
+  "release": "NO_GO",
+  "guard_inventory": "config/decline_guard_class_inventory_20261117.json"
 }

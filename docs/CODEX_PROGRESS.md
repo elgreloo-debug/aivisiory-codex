@@ -8,7 +8,7 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 ## Порученная очередь31
 
-Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыт1/31:№1 — контракт текущей локальной реализации. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
+Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто2/31:№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
 
 ## Текущий P0: decline/content и P05
 
@@ -40,18 +40,22 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Proof](../verification/decline-visible-observations-2026-11-17/receipt.json):исправлен presentation gap:при sampled советы подавлены,но интервалы падения теперь показаны таблицей в serverHTML и clientUI,не только technicalJSON. Локализованы caption/6columnheaders;даты/previous/current/percent/calendar days,без создания советов.206server+194isolatedclient+163actualHTTP=563PASS.36профилей EN/RU/UA×2ветви×2origin×normal/sampled/noalert;15actualHTTPsave/render,включая3sampled. Replay/conflict/CSRF/projectACL/comparison PASS;completed=true/cleanup_errors=[];escaping проверен. PHP/JSsyntax и читаемость PASS. Расчёты/хранение/PDF не менялись;PDF уже показывает suppressed observations,не повторялся. Неmanual/mobile/Safari/fullP05.
 
-## PDF:повторы и точность —17ноября,3/3,+3
+## PDF:повторы и точность —3/3
 
-[Proof](../verification/decline-pdf-final-2026-11-17/receipt.json):один RU maximum365points/358alerts/URL2048bytes. Найдены и исправлены2presentationдефекта:одинаковые шаги повторялись358раз;float→string округлял наблюдение9007199254740991,хотярекомендациябылаточной. Общие шаги теперь выводятсяодинраз только приполномсовпадении позиции/текста;индивидуальныешаги сохранены. HTML/PDF используют канонический JSON-number с восстановлением serialize_precision. Финальные46precision+126sharedsteps+206HTML=378PASS;всех358IDs/хронологическихзаписей сохранены.225→178pages,3947711→3090366bytes. Assistant imageinspection selected before/intermediate/final pages:нетвидимогообрезания,финальныезначенияполные. Это неhuman/PDFUA/allpages acceptance. InitialharnessFAIL/промежуточныеPDF сохранены;данные/математика/методнеизменны.
+[Proof](../verification/decline-pdf-final-2026-11-17/receipt.json):общие совпадающие шаги вынесены одинраз;HTML/PDFчисла безокругляющего float→string.46precision+126sharedsteps+206HTML=378PASS. RU maximum365points/358alerts/URL2048:225→178pages,3947711→3090366bytes,все358IDs сохранены. Assistantselectedpageinspection,неhuman/PDFUA. Данные/методнеизменны;исходныеFAIL/промежуточныеPDF сохранены.
 
-## Report-job ACL и текущий nativeCLI —17ноября
+## Предыдущий ACL и nativeCLI
 
-[Security proof](../verification/report-job-revocation-2026-11-17/receipt.json):воспроизведён запуск после revocation. Исправлен unlinked report claim:current tenant/project membership проверяется и блокируется перед report/job lock в порядке prepare.16новых+84worker PASS;denial сохраняетVALIDATED/revision,безresult;послевосстановленияправтотжеjobуспешен. Queueinput/financialstartstatic PASS. Legacy budgetfixture заменён на реально принадлежащий source,ожиданияcap/atomicity не ослаблены. Не running-revocation/linkedfinance/allqueue security acceptance. BeforeFAIL/initialregressionFAIL сохранены.
+[ACL proof](../verification/report-job-revocation-2026-11-17/receipt.json):revoked-before-claim reportзапуск закрыт;16new+84workerPASS,VALIDATED сохраняется,restore прав разрешает тотжеjob. Не running revocation/linkedfinance/allqueue acceptance. [CLI proof](../verification/native-cli-current-review-2026-11-17/receipt.json):125PASS actualsmallCLI/parser/replay/atomicity;неperformance/million/realexports. №5/6 PARTIAL.
 
-[NativeCLI proof](../verification/native-cli-current-review-2026-11-17/receipt.json):78metric+30parser+17MySQL/realCLI=125PASS,small imports/conflict/replay/atomicity. Не allperformance/memory/million/clientexports/fullfactor. №5/6 остаютсяPARTIAL в31;полные0/35,0/349 неизменны.
+## Stateless guard и конечные классы —17ноября
+
+[Proof](../verification/decline-gateway-validation-2026-11-17/receipt.json):воспроизведён обход общего secret/depth/size guard через stateless Gateway. Исправлено только для decline:validateSuppliedData делегирует существующему basic,без новых нормализаций источников.76common/typed +33actualHTTP +16localdata+46calendar+30context+1203protocol/60modes+247gatewayfixture=1651PASS;repeats не суммировать. RealHTTP обаendpoint EN/RU/UA,invalidreportнепишется,valid metrics/nochargeсохранены. Остальные35servicefullgates не повышены;247fixturechecksнефункциональнаяприёмка35услуг.
+
+[Inventory25классов](../config/decline_guard_class_inventory_20261117.json):конечный текущий canonicalcontract;CoreLDP/context/quality hashes совпадают сextendedproof,новыйboundarygap закрыт. №3 COMPLETE_LOCAL;неallvalues/allimports/fullP05/host/manual. Empty/envelope различия путей документированы. Queue2/31,+1;№2/4/5частичные.
 
 ## Следующий шаг и блокеры
 
-Продолжение — пункты1–4 и5 согласованной31очереди:конечнаяполнота локального P05,рекомендаций иsecurity review;№6 targetedCLI подтверждён,полныйисторическийscopeещётребуетсверки: не подменять полную приёмку бесконечным добавлением похожих тестов. Проверить оставшиеся классы только при выявленном пробеле. Дальше ручные Safari/Firefox/mobile/screen-reader/PDF-UA, подлинность/полнота/актуальность реальных источников и production-like restore/host/deployment. Для внешних шагов нужны подходящие доступы/данные; ключи в чат не запрашивать. При блокере продолжать независимую разрешённую работу.
+Продолжение — №2/4/5 согласованной31очереди:локальный полный смысл P05,цепочка рекомендаций иsecurity review;№1/3 закрыты для текущего canonicaldecline;№6 targetedCLI подтверждён,полныйисторическийscopeещётребуетсверки: не подменять полную приёмку бесконечным добавлением похожих тестов. Проверить оставшиеся классы только при выявленном пробеле. Дальше ручные Safari/Firefox/mobile/screen-reader/PDF-UA, подлинность/полнота/актуальность реальных источников и production-like restore/host/deployment. Для внешних шагов нужны подходящие доступы/данные; ключи в чат не запрашивать. При блокере продолжать независимую разрешённую работу.
 
 История и подробные receipts остаются в Git и профильных каталогах. Полные0/35 и0/349 не повышены;production/API/billing off.

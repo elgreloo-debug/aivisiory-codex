@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261117-v15",
+  "version": "local-acceptance-overlay-20261117-v16",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -102,7 +102,7 @@
     },
     "service:decline_detection:complete_specification": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; docs/DECLINE_CANONICAL_CONTRACT_RU.md; config/decline_acceptance_gates_20261117.json; verification/decline-form-contract-2026-11-17/receipt.json; verification/decline-result-interpretation-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; docs/DECLINE_CANONICAL_CONTRACT_RU.md; config/decline_acceptance_gates_20261117.json; verification/decline-form-contract-2026-11-17/receipt.json; verification/decline-result-interpretation-2026-11-17/receipt.json; verification/decline-gateway-validation-2026-11-17/receipt.json; config/decline_guard_class_inventory_20261117.json",
       "local_evidence_scope": "Generic and daily-content contracts;user supplied scope,descriptive interpretation",
       "remaining_full_gate": "Проверить соответствие обещаний UI и полного P05 данному контракту; определить достаточность спецификации для полного gate. Подлинность/freshness и полный P05 не подтверждены.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
@@ -120,7 +120,7 @@
     },
     "service:decline_detection:invalid_empty_boundary": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-content-quality-2026-11-15/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-boundaries-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/r2/receipt.json; verification/decline-surface-positive-2026-11-17/r2/receipt.json",
+      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-content-quality-2026-11-15/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-boundaries-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/receipt.json; verification/decline-surface-extended-2026-11-17/r2/receipt.json; verification/decline-surface-positive-2026-11-17/r2/receipt.json; verification/decline-gateway-validation-2026-11-17/receipt.json; config/decline_guard_class_inventory_20261117.json",
       "local_evidence_scope": "Daily identity/calendar/count/source guards",
       "remaining_full_gate": "Выбранныетипы/даты/качество/365/366/overflowподтверждены;остаютсяfullpredicateinventory иприменимостьвходныхконтрактовкоостальнымисполнительнымповерхностям.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",

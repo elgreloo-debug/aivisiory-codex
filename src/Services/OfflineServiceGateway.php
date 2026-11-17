@@ -167,6 +167,7 @@ final class OfflineServiceGateway {
  public function executeLocal(string $id,array $input):array {
   $service=$this->services[$id]??null;
   if($service===null)throw new \InvalidArgumentException('UNKNOWN_SERVICE');
+  if($id==='decline_detection'){require_once __DIR__.'/../ServiceWorkbench/ServiceInputProtocol.php';\AIVisiory\ServiceWorkbench\ServiceInputProtocol::validateSuppliedData($input);}
   foreach($service['inputs'] as $field){if(!array_key_exists($field,$input)||$input[$field]===null||$input[$field]===''||$input[$field]===[])throw new \InvalidArgumentException('MISSING_INPUT:'.$field);}
   if(in_array($id,LocalPageAnalyzer::SUPPORTED,true))return OfflineResultMetadata::attach(LocalPageAnalyzer::run($id,$input)+['output_contract'=>$service['output_contract']],'LOCAL_PAGE_ANALYZER');
   if(in_array($id,LocalDataProcessors::SUPPORTED,true))return OfflineResultMetadata::attach(LocalDataProcessors::run($id,$input)+['output_contract'=>$service['output_contract']],'LOCAL_DATA_PROCESSOR');
