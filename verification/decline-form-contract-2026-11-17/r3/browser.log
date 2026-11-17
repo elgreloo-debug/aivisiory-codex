@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/aivisiory-codex/tests/browser_decline_form_contract_20261117.py", line 34, in <module>
+    assert history.input_value() == ('' if branch == 0 else '[{"date":"2026-01-01","value":100},{"date":"2026-01-02","value":80}]'); checks += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

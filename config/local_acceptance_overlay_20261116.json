@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261117-v10",
+  "version": "local-acceptance-overlay-20261117-v11",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -66,13 +66,13 @@
       "latest_review": "2026-11-17-selected-negative-and-positive-surfaces"
     },
     "service:decline_detection:browser_all_locales": {
-      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json",
+      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/decline-form-contract-2026-11-17/receipt.json",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "status": "OPEN",
       "local_evidence_scope": "Real Chromium EN/RU/UA source-builder/save/comparison",
       "remaining_full_gate": "ActualJSON/CSVdesktopChromium EN/RU/UA/2branches import→save→reopen→reimport/reanalysisPASS;missingmobile/Safari/Firefox/manualallmodeacceptance.",
       "remaining_full_gate_ru": "ActualJSON/CSVdesktopChromium EN/RU/UA/2branches import→save→reopen→reimport/reanalysisPASS;missingmobile/Safari/Firefox/manualallmodeacceptance.",
-      "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
+      "latest_review": "2026-11-17-form-contract-scope-alignment"
     },
     "service:decline_detection:row_size_time_limits": {
       "evidence": "verification/pilot-fresh-maximum-2026-11-16/receipt.json; verification/http-wall-deadline-2026-11-16/receipt.json; verification/decline-boundaries-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json",
@@ -101,12 +101,12 @@
     },
     "service:decline_detection:complete_specification": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; docs/DECLINE_CANONICAL_CONTRACT_RU.md; config/decline_acceptance_gates_20261117.json",
+      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; docs/DECLINE_CANONICAL_CONTRACT_RU.md; config/decline_acceptance_gates_20261117.json; verification/decline-form-contract-2026-11-17/receipt.json",
       "local_evidence_scope": "Generic and daily-content contracts;user supplied scope,descriptive interpretation",
       "remaining_full_gate": "Проверить соответствие обещаний UI и полного P05 данному контракту; определить достаточность спецификации для полного gate. Подлинность/freshness и полный P05 не подтверждены.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "remaining_full_gate_ru": "Проверить соответствие обещаний UI и полного P05 данному контракту; определить достаточность спецификации для полного gate. Подлинность/freshness и полный P05 не подтверждены.",
-      "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
+      "latest_review": "2026-11-17-form-contract-scope-alignment"
     },
     "service:decline_detection:all_branch_oracles": {
       "status": "OPEN",
@@ -164,12 +164,12 @@
     },
     "factor:P05:specification": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-form-contract-2026-11-17/receipt.json",
       "local_evidence_scope": "Declared page/metric daily drop threshold;explicit trend/cause/quality exclusions",
       "remaining_full_gate": "ПолныйсмыслDecliningContentнеприравниватькdailythreshold;причинность/качество/статистическийтренднеподтверждены.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "remaining_full_gate_ru": "ПолныйсмыслDecliningContentнеприравниватькdailythreshold;причинность/качество/статистическийтренднеподтверждены.",
-      "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
+      "latest_review": "2026-11-17-form-contract-scope-alignment"
     },
     "factor:P05:source_contract": {
       "status": "OPEN",

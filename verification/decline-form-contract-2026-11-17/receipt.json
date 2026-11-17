@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "stage": "3/3_SELECTED_FORM_CONTRACT_TASKS",
+  "criteria": [
+    "Project strict current history/count contract into form metadata",
+    "Name page metric branch without implying content quality",
+    "Expose localized limitations before launch in accessible field descriptions"
+  ],
+  "checks": {
+    "browser": 60,
+    "schema_parity": "PASS:other34forms unchanged",
+    "php_syntax": "PASS"
+  },
+  "source_sha256": {
+    "src/ServiceWorkbench/FormSchemas.php": "7a4b7171684ad45916f56280b759f5ce44339c5df1cafb0d03d23f59be79ece2",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "public/assets/js/service-workbench.js": "32d192d21650f3d3617724a72a7344b43bfc2c61e7df80be16b4d67f4fc912b9",
+    "tests/browser_decline_form_contract_20261117.py": "e20eebb312d9c006d0be79741e49da3c9a9105c5ea7a808497beaff989a77fab"
+  },
+  "artifact_sha256": {
+    "verification/decline-form-contract-2026-11-17/schema-check.log": "c8176de21eda704553618fee3581aa2e1f50eeebd157f5cdc84487a07251c8a2",
+    "verification/decline-form-contract-2026-11-17/schema.json": "876f21ee171430ac8c2be1cf6223f8ed0dc660b3a56a2324eb7c50cc7b94d5dc",
+    "verification/decline-form-contract-2026-11-17/browser.log": "c8168f50375aed8e279253d222b5391152ce6de24576486da2fdb4326c5061eb",
+    "verification/decline-form-contract-2026-11-17/r2/schema.json": "876f21ee171430ac8c2be1cf6223f8ed0dc660b3a56a2324eb7c50cc7b94d5dc",
+    "verification/decline-form-contract-2026-11-17/r2/browser.log": "7cd64a31536c37ce93e24bbcd63be6f61698024e51344f17ff788366ef92e796",
+    "verification/decline-form-contract-2026-11-17/r4/schema.json": "876f21ee171430ac8c2be1cf6223f8ed0dc660b3a56a2324eb7c50cc7b94d5dc",
+    "verification/decline-form-contract-2026-11-17/r4/browser.log": "d13967553348f1de10e545b8bd674d6e6d39abe41ce50246384f2a5896d3f188",
+    "verification/decline-form-contract-2026-11-17/r4/browser.json": "9d04bfb8973e4ce70963f8db47e5882a8df50b9f7dfb2fb4500a5ad3984c6f22",
+    "verification/decline-form-contract-2026-11-17/r3/schema.json": "876f21ee171430ac8c2be1cf6223f8ed0dc660b3a56a2324eb7c50cc7b94d5dc",
+    "verification/decline-form-contract-2026-11-17/r3/browser.log": "18bc980cc5b117a4091929a896ca888b0f5c568d5ff0d5179176336ca2bfb96c"
+  },
+  "commands": [
+    "php -l src/ServiceWorkbench/FormSchemas.php",
+    "python3 tests/browser_decline_form_contract_20261117.py --out verification/decline-form-contract-2026-11-17/r4",
+    "Compare FormSchemas HEAD baseline to current;only decline may differ;assert runtime row/count constraints"
+  ],
+  "attempt_history": [
+    "Sandbox Chromium launch denied setsockopt;approved escalation used for local renderer only.",
+    "Initial fixture missing invalidateFileRead callback prevented branch switching. A mistaken assumption about retained input was removed.",
+    "r4 supplies callback stub and explicitly clears test input per branch;no JS errors. Earlier failed logs retained."
+  ],
+  "limits": "Isolated real Chromium renderer;not actual HTTP submission, cross-branch data retention, Safari/Firefox/mobile/manual screenreader/PDF-UA or full service/P05 acceptance. No calculation/result schema changes.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}
