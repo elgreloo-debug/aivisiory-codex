@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "pages": 178,
+  "pdf_bytes": 3090366,
+  "unique_ids": 358,
+  "chronological_findings": 358,
+  "exact_maximum_observation": true,
+  "selected_pages": [
+    2,
+    178
+  ],
+  "tagged": true
+}

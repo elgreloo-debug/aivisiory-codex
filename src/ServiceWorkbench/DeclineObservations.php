@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/DeclineRecommendations.php';
 /** Measured observations remain visible even when quality suppresses advice. */
 final class DeclineObservations {
  public static function labels(string $lang):array {
@@ -17,7 +18,7 @@ final class DeclineObservations {
   $out='<section class="decline-observations"><div class="table-responsive"><table><caption>'.$escape($labels['caption']).'</caption><thead><tr>';
   foreach($labels as $key=>$label)if($key!=='caption')$out.='<th scope="col">'.$escape($label).'</th>';
   $out.='</tr></thead><tbody>';
-  foreach($result['detail']['alerts'] as $alert){$out.='<tr>';foreach($labels as $key=>$label)if($key!=='caption')$out.='<td>'.$escape($alert[$key]??'—').'</td>';$out.='</tr>';}
+  foreach($result['detail']['alerts'] as $alert){$out.='<tr>';foreach($labels as $key=>$label)if($key!=='caption')$out.='<td>'.$escape(is_int($alert[$key]??null)||is_float($alert[$key]??null)?DeclineRecommendations::number($alert[$key]):($alert[$key]??'—')).'</td>';$out.='</tr>';}
   return $out.'</tbody></table></div></section>';
  }
 }

@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "stage": "3/3_SELECTED_PDF_AND_PRECISION_TASKS",
+  "criteria": [
+    "Group only identical same-position implementation steps common to all recommendations",
+    "Preserve canonical numeric observations in serverHTML and PDF",
+    "Inspect selected before/intermediate/final pages and retain all358IDs/chronological findings"
+  ],
+  "checks": {
+    "lossless_precision": 46,
+    "shared_steps": 126,
+    "server_observations_regression": 206,
+    "final_total": 378,
+    "earlier_content_compact_regression_before_precision_change": 64
+  },
+  "maximum": {
+    "points": 365,
+    "alerts": 358,
+    "url_bytes": 2048,
+    "before_pages": 225,
+    "final_pages": 178,
+    "before_bytes": 3947711,
+    "final_bytes": 3090366,
+    "ids": 358,
+    "chronological_findings": 358
+  },
+  "visual_review": {
+    "kind": "ASSISTANT_SELECTED_PAGE_IMAGE_INSPECTION_NOT_HUMAN_SIGNOFF",
+    "before": [
+      1,
+      113,
+      225
+    ],
+    "intermediate": [
+      1,
+      2,
+      89,
+      178
+    ],
+    "final": [
+      2,
+      178
+    ],
+    "observed": "Selected pages have readable text,wrapped long URL and visible final limitations. Final page2 now shows exact9007199254740991 and4503599627370495;no visible overlap/clipping on inspected pages."
+  },
+  "source_sha256": {
+    "src/ServiceWorkbench/DeclinePdfSections.php": "9cc38fce169e4eeb7bb29d991da5cace6848e87f9292abbeb9e2d60d44cbb1e1",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "e91f618012e664930c6a52845317eeac3d6a7332b5e9d01b76ba18b621f4d983",
+    "src/ServiceWorkbench/DeclineObservations.php": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+    "src/ServiceWorkbench/Pdf.php": "9a4a6f6ecbe67aedde58498cd6f5487d17f78b1ba69006339a9a8dc37571426e",
+    "src/ServiceWorkbench/Executor.php": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+    "tests/decline_pdf_visual_fixture_20261117.php": "b3dd8910fb859c087ee0667cd61c7e92b80fc3f8093af2a1b590075f1feb25ba",
+    "tests/decline_pdf_shared_steps_20261117.php": "d3f2962be231d027ac2de242b1c4ba9b14646d887f7b6c62eced2909e9d19c38",
+    "tests/decline_display_precision_20261117.php": "54b9b097eb6ca676aae43bdbc2c904cc85822de062b1826154ca216994d5d2ac"
+  },
+  "artifact_sha256": {
+    "verification/decline-pdf-visual-2026-11-17/generation.log": "cf9cfc57f457af3731f8989e349505996bf5628f9f1f0fa90ecbf7f4a52720a4",
+    "verification/decline-pdf-visual-2026-11-17/page-1.png": "fbe11a88c9dfe258a5ca9d88b2c3a1989698ae37f93ffed3c3a586da1101dfbb",
+    "verification/decline-pdf-visual-2026-11-17/selected-pages.json": "5eea17040292be5c08a549435bd8cbe66d9cdfca3fbe2db424676032dc822b54",
+    "verification/decline-pdf-visual-2026-11-17/page-113.png": "9214f55b647a09b7283ca04ccd9ef9865fa8a326a98201c5d53cc042085dc665",
+    "verification/decline-pdf-visual-2026-11-17/maximum-ru.pdf": "2aef28d89847de8c0700b0c4dae3efd596b6f56b0e98c92e437c46d351d3896d",
+    "verification/decline-pdf-visual-2026-11-17/page-225.png": "4a3ecc078e24591292e0a87db624c402f8f0ff1031d38b1baa5df6a3a947fabe",
+    "verification/decline-pdf-visual-2026-11-17/unicode.txt": "939eea4208e91626ec6898b8c014c4a61e940a3ccc8a3168414c4a4f771b1843",
+    "verification/decline-pdf-visual-after-2026-11-17/checks.log": "0d510936419bb1b631101db90bd385809fe331368a3cf978143cad62dd94d0a7",
+    "verification/decline-pdf-visual-after-2026-11-17/page-89.png": "ce4b385039a2ce69a084ab2a4c570c10bcdbe90d575bb86f2891c53c39f68be9",
+    "verification/decline-pdf-visual-after-2026-11-17/page-1.png": "c46f8bd6d7b2784095051384ccd7c0873b52215be2462b0db51a22e5a822be51",
+    "verification/decline-pdf-visual-after-2026-11-17/layout.json": "9e88014831a18c6105810edeef3f40f8f2c76e64c3bb6c818fb79f6ead33dd93",
+    "verification/decline-pdf-visual-after-2026-11-17/page-2.png": "9300477c8270b9b28c6ea04af43115cbf95c1bfcca6ec54637c6296481ace4da",
+    "verification/decline-pdf-visual-after-2026-11-17/maximum-ru.pdf": "4fa05c51592f92c4ea3ef879947d1794a40b116c714a085a7257cb005f536010",
+    "verification/decline-pdf-visual-after-2026-11-17/final-checks.log": "3fcd98be0bb446b00f65e159074ad3a0cf0aa3da8b29e7ab61ad18de64e36b63",
+    "verification/decline-pdf-visual-after-2026-11-17/page-178.png": "c53b15c755ef8e2e1241e7e095a6ca3c999db2ddda7d1a864b311beb28a403d0",
+    "verification/decline-pdf-visual-after-2026-11-17/unicode.txt": "8ba78b3ce7fdb4e5f9bceb1dbfefe0c85717e90dba7ab3620335498732296c8a",
+    "verification/decline-pdf-final-2026-11-17/checks.log": "d8ab5277e0e08eb7b1607010d3e7812f374fee91022ea1e061299eeb0b4956ec",
+    "verification/decline-pdf-final-2026-11-17/layout.json": "42207f5c4a679f61a28a247a88384b0b6596200e68131a02b4da64fbaae31953",
+    "verification/decline-pdf-final-2026-11-17/page-2.png": "cdd8481bd284fe3b0bf4cf7856dcbb240fee144cc265be0e168e026f24874ef9",
+    "verification/decline-pdf-final-2026-11-17/precision-final.log": "accfdfa97fab9e5faec01c363804da3a4631ff80da0b7363d75b1fcf5023ad18",
+    "verification/decline-pdf-final-2026-11-17/maximum-ru.pdf": "669561d189adc9fff3b1b3f0a3d2f827854a34cfa8f2739e9fdc6df9ca3033e6",
+    "verification/decline-pdf-final-2026-11-17/page-178.png": "54080fd690a4b703f22180d1b284707c8c6c12a54ff708a8ef03c389b2132125",
+    "verification/decline-pdf-final-2026-11-17/unicode.txt": "9ca14685014aa2f0ed898ec1cc96c6b8b6b8c1f4d3313e79811a972e151c7ed6"
+  },
+  "before_renderer_commit": "0e45fafd437f0fee6ecd3a90584cf87f7bd49762",
+  "before_decline_pdf_sections_sha256": "b8e995736652fbd225d673d548a579bf5dfb7cf1a82adbaaa94fa7608e401045",
+  "initial_checks": "First shared-step test falsely joined text across page headers/footers;fixed text comparison to exclude PDF Artifact blocks. Initial log retained. A line-anchored logical-text inventory was corrected because extractor emits continuous text; final regex verifies358IDs and consecutive headings.",
+  "change_scope": "Presentation only;no math,method version,schema,stored reports,provider/payment or production changes. Different per-rec steps stay individual. Canonical formatter restores serialize_precision after use.",
+  "limits": "One maximum-shaped RU report,selected pages only;small targeted EN/RU/UA text/regression cases. Not exhaustive visual review,all service reports,screenreader/PDFUA or full P05/host/deployment acceptance. Tagged tree presence alone is not accessibility certification.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}

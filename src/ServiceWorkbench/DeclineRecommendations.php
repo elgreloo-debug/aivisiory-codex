@@ -4,7 +4,7 @@ namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/DeclineContentContext.php';
 /** Review supplied observations; never infer a cause, metric identity or a repair. */
 final class DeclineRecommendations {
- private static function number(int|float $value):string{
+ public static function number(int|float $value):string{
   $old=ini_get('serialize_precision');try{ini_set('serialize_precision','-1');return json_encode($value,JSON_THROW_ON_ERROR);}finally{if($old!==false)ini_set('serialize_precision',$old);}
  }
  public static function apply(array $rec,array $e,string $lang):array{

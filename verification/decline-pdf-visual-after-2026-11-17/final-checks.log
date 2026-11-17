@@ -1,0 +1,3 @@
+{"status":"PASS","checks":126,"profiles":6,"targeted_pdf_exports":6,"scope":"Exact common-step grouping at same index only;every individual ID\/fix\/step and input immutability retained;not full visual\/PDFUA acceptance"}
+{"status":"PASS","checks":64,"pdf_bytes":{"en":477578,"ru":484828,"uk":483194,"ua":483194},"scope":"Shared content printed once,all finding IDs and endpoints retained,no mutation;not visual\/manual acceptance"}
+{"status":"PASS","points":365,"alerts":358,"recommendations":358,"url_bytes":2048,"pdf_bytes":3091648,"scope":"Single RU maximum-shaped content report for selected page visual\/layout review;not all report variants\/PDFUA\/full service acceptance"}
