@@ -91,3 +91,5 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 ИсправленruntimeResultStore:раньшеacceptedcontent>1MiBFAILED;теперьscopednative report-job2MiBgeneric/6MiBcontent,ordinary/provider/unknown/otherservice1MiB,write/readguards. Negativecaps/readtamperPASS. Схемы/productionflagsнеизменены. InitialFAIL/intermediateprobesсохранены;authoritative84final. PDF/load/millionimportнеповторялись. Это100%выбранноголокального6criteriaэтапа,неhost/SLA/network/deployment/linkedproductionacceptance.
 
 Предыдущийpushef6563cуспешен. СледующийP0:полныйсервисныйконтракт+приёмочнаяматрица сраздельнымиlocal/manual/externalгейтами,чтобыboundedпакетынеподменялиготовность. Sourceauth/manual/restore/hostSLA/deploymentостаютсяоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+
+17.11: правила экономии уточнены в AGENTS.md/CODEX_EFFICIENCY_RU.md: пустые автозапуски, единый итог, раздельный usage; рекомендация нового чата исключена. Только docs, проверки diff/ссылок.
