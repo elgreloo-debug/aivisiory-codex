@@ -1,0 +1,7 @@
+No syntax errors detected in src/Finance/OfflineJobStart.php
+{"status":"PASS","checks":20,"profiles":["project_memberships","tenant_memberships"],"scope":"Disposable DEMO wallet only;linked report start revocation and unchanged reserve,restoration,settlement replay;no production prices or customer charges"}
+{"status":"PASS","checks":16,"profiles":["project_memberships","tenant_memberships"],"scope":"Unlinked report job revocation before claim,unchanged state\/no child result,real CLI after restoring access;not running cancellation or linked finance acceptance"}
+{"status":"PASS","checks":18,"profiles":["project_memberships","tenant_memberships"],"scope":"Report job membership revocation between claim and commit;no result\/unchanged RUNNING state;explicit retry after restoration;not cancellation or linked finance acceptance"}
+PASS v358 atomic-start contract (static; MySQL integration pending)
+PASS v355 fixed-price billing policy and static settlement safeguards
+PASS linked wallet guards v353 (static and validation only)

@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught LogicException: REVOKED_LINKED_JOB_STARTED in /var/www/html/tests/integration/linked_report_revocation_20261117.php:30
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/integration/linked_report_revocation_20261117.php on line 30

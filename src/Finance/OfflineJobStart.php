@@ -5,7 +5,7 @@ require_once __DIR__.'/JobBillingPolicy.php';
 require_once __DIR__.'/../Services/OfflineJobQueue.php';
 use AIVisiory\Services\OfflineJobLifecycle;
 use AIVisiory\Services\OfflineJobQueue;
-/** Atomic start of a billing-linked offline job. Lock order: wallet, operation, job. */
+/** Atomic start of a billing-linked offline job. Lock order for reports: membership, report, wallet, operation, job. */
 final class OfflineJobStart {
  public static function claim(\PDO $db,int $userId,int $projectId,string $jobId):array {
   JobBillingPolicy::bindingKey($userId,$projectId,$jobId);
@@ -13,6 +13,7 @@ final class OfflineJobStart {
   if($db->inTransaction())throw new \DomainException('NESTED_START_TRANSACTION');
   $gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'offline',$projectId);
   try {
+   \AIVisiory\Services\ReportJobAccess::lock($db,$userId,$projectId,$jobId);
    $s=$db->prepare('SELECT id FROM wallet_accounts WHERE user_id=? AND currency=? FOR UPDATE');
    $s->execute([$userId,'USD']);$walletId=(int)$s->fetchColumn();
    if($walletId<1)throw new \DomainException('WALLET_NOT_FOUND');

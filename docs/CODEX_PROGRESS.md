@@ -16,10 +16,6 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Матрица 14 критериев](../config/decline_acceptance_gates_20261117.json): все OPEN, оставшиеся LOCAL/MANUAL/EXTERNAL действия разделены. Матрица — снимок контракта, новые bounded proofs добавляются через [overlay](../config/local_acceptance_overlay_20261116.json). Не считать завершение документационного пакета полной приёмкой сервиса/P05. [Пилотная матрица](FIRST_PILOT_ACCEPTANCE_RU.md) сохраняет NO_GO.
 
-## Предыдущие входные границы
-
-[Inventory](../config/decline_guard_class_inventory_20261117.json),[negative](../verification/decline-surface-extended-2026-11-17/r2/receipt.json),[positive](../verification/decline-surface-positive-2026-11-17/r2/receipt.json):canonical inputs,неfullP05. Историяподробностейвreceipts/Git.
-
 ## Применимые локальные основания
 
 [Localworker](../verification/local-worker-stage-2026-11-17/receipt.json):6/6scope;84checks актуально повторены после новой claim ACL ниже. Native result budget2MiB generic/6MiB content,default/provider1MiB. [Numeric oracle](../verification/decline-numeric-oracle-2026-11-17/receipt.json):122 независимые пары. [Filebrowser](../verification/decline-file-http-2026-11-17/receipt.json),[comparison semantics](../verification/decline-comparison-semantics-2026-11-17/receipt.json),[sourceHTTP](../verification/decline-source-http-2026-11-17/r2/browser.json):исторические scoped proofs,применять после source/scope review. Подробности прежних этапов в Git/receipts.
@@ -56,6 +52,10 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Proof](../verification/native-cli-applicability-final-2026-11-17/receipt.json):свереныcurrentSHAв125targeted/17nativeproofs;freshcanonical39JSONцеликом совпадает с историческимsmallprofile1001rows/32M;file14PASSпослеочистки. Native17954148bytes/7000rows/140chunks,peak6MiB under32M. Дваисторическихsourceснимка unresolved иНЕиспользуются. №6COMPLETE_LOCAL именноreview;неповышатьполныйimports:native-cli/million/host/customerexports. Queue4/31,+1.
 
+## Linked report:отзыв прав и резерв
+
+[Proof](../verification/linked-report-revocation-2026-11-17/receipt.json):воспроизведён финансовый старт после отзыва прав. OfflineJobStart теперь берёт membership/report locks до wallet/operation/job.28новыхactualMySQLchecks:tenant/projectrevocation доclaim ипослестарта;отказсохраняетjob/reserve/ledger,resultнепишется;послевосстановленияявноезавершение,125cDEMOsettlement/replay,conservationPASS. Регрессия16claim+18result+35paidworkflow(гонкиsettlement/refund,3jobdrain)+3staticpolicyPASS. Толькоdisposableкошельки/своиfixtures;production/API/customerchargesoff. №5PARTIAL,очередь4/31,+0.
+
 ## Следующий шаг и блокеры
 
-Продолжить №2/5:полный локальный смыслP05 иsecurityreview linkedfinancialstart/settlement/otherqueues. №1/3/4/6 COMPLETE_LOCAL. РучныеSafari/Firefox/mobile/screen-reader/PDF-UA,реальныеисточники,production-like restore/host/deployment остаются. Приблокере продолжать независимое. Полные0/35 и0/349,NO_GO;production/API/billingoff.
+Продолжить №2/5:полный локальный смыслP05 иsecurityreview otherqueues/genericjobACL/cancellation. №1/3/4/6 COMPLETE_LOCAL. Ручныебраузеры/mobile/screen-reader/PDF-UA,реальныеисточники,restore/host/deployment остаются. Полные0/35 и0/349,NO_GO;production/API/billingoff.

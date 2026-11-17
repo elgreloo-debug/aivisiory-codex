@@ -1,0 +1,1 @@
+{"status":"PASS","checks":28,"profiles":["project_memberships","tenant_memberships"],"scope":"Disposable DEMO wallet only;linked report start revocation and unchanged reserve,restoration,settlement replay;no production prices or customer charges"}
