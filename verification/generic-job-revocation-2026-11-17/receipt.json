@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "Generic offline jobs current membership at enqueue,claim,result commit;applies also to linked generic start through shared helper",
+  "before": "REVOKED_GENERIC_enqueue_ACCEPTED reproduced",
+  "new_checks": 32,
+  "regression": {
+    "report_claim": 16,
+    "report_commit": 18,
+    "linked_report": 28,
+    "actual_worker": 84,
+    "project_queue": 47,
+    "shared_queue": 100,
+    "static_contracts": 3
+  },
+  "fix": "For non-report job IDs resolve tenant from current project and lock tenant/project memberships before job lock. Enqueue now calls same access boundary. Historical helper class name preserved.",
+  "verified": [
+    "Both tenant/project revocation deny all3stages",
+    "Denied enqueue stores no input;denied completion stores no result",
+    "Snapshot/revision unchanged and transaction rolled back",
+    "Restoring rights permits explicit progression of same job",
+    "Actual workers and mixed queue race/limits remain passing"
+  ],
+  "remaining": [
+    "No automatic termination/cancellation of running computation",
+    "Low-level repository create/read/advance remain trusted caller APIs,not direct public authorization boundary",
+    "Full security review/production/host not accepted"
+  ],
+  "source_sha256": {
+    "src/Services/ReportJobAccess.php": "49331f881cf863a25deaace6caaac88d9719ddf74fcfd429b55d2f957de96468",
+    "src/Services/OfflineJobQueue.php": "9897a635ca48c3268c90be78989e0f3fc04bb22e07466ef9b48347f6b7aebc18",
+    "src/Services/OfflineJobResultStore.php": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+    "src/Finance/OfflineJobStart.php": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+    "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+    "tests/integration/generic_job_revocation_20261117.php": "066087c600e8997f51fe49b681c78b463532411a31ef8c0ebc92f005fab29374"
+  },
+  "artifacts": {
+    "verification/generic-job-revocation-2026-11-17/after.log": "c6550d0bcfe020561a9d25ea7b89ff0b20c98d1cfd21d08f3e177139f635cead",
+    "verification/generic-job-revocation-2026-11-17/regression.log": "7e7101b6f713d1803eb90e525896b00b1727d5b863b6a1b409dec66b52f54f89",
+    "verification/generic-job-revocation-2026-11-17/before.log": "48fc82580239740904bb1c93227e847cbf642d81e67f6b48e8c12f13b3fd46fb"
+  },
+  "cleanup": "Own fixtures removed in finally;all final commands exit0. No production,real API,customer charges. Full0/35,0/349 unchanged."
+}

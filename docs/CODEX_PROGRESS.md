@@ -24,14 +24,6 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Raw source import](RAW_SOURCE_IMPORT_RU.md):байты/hash/строки до создания;flag off,production post_max_size17M не подтверждён. [Queue budget](WORKER_QUEUE_BUDGETS_RU.md),[HTTP deadline](HTTP_WALL_DEADLINE_RU.md),[финальные10локальных](FINAL_LOCAL_TEN_20261116_RU.md) — локальные scopes,не rollout/hostSLA. [Groq остаток](GROQ_CLOSURE_RU.md):Actions happy path не заменяет deployment-secret,полный смысл,эксплуатацию и настоящий invoice/usage-export. Реальные клиентские цены не утверждены. Не повторять общую регрессию/PDF/load/million imports без изменения соответствующего кода или нового риска.
 
-## Форма и контракт
-
-[Form proof](../verification/decline-form-contract-2026-11-17/receipt.json):strict2–365/contentinteger/локализованныйscope;60ChromiumPASS,34формы неизменны. [Claim review](../config/decline_local_claim_review_20261117.json):9текущихутверждений иunsupportedclaims сопоставлены с runtime/доказательствами;№1очереди31COMPLETE_LOCAL. Неfullservice/P05.
-
-## Интерпретация результата —3/3
-
-[Proof](../verification/decline-result-interpretation-2026-11-17/receipt.json):334checks/36profiles/3PDFtext+16/40regressionsPASS. Вновыхresults/HTML/PDF EN/RU/UA:нетalerts≠нетобщегопадения;cause/trend/quality/fix/sourcefreshness не подтверждены. Метод/историянеизменны. НеfullP05/manual.
-
 ## Локальная цепочка и общий Gateway
 
 [Advice](../verification/decline-advice-local-acceptance-2026-11-17/receipt.json):1560PASS,8критериев текущего declineконтракта;№4 COMPLETE_LOCAL. НеfullP05/provider/manual/deployment. [Общий guard](../verification/local-gateway-common-guard-2026-11-17/receipt.json):закрыт пропускapi_key через action_plan,весьexecuteLocal используетbasic безнормализацииисточника.12nondecline+76decline+247fixture+16Unicode иverified/operational/batchPASS;№5PARTIAL. [25классов](../config/decline_guard_class_inventory_20261117.json):№3COMPLETE_LOCAL текущегоcanonicalконтракта,неallservices/fullP05. [Displaynames](../verification/service-display-names-2026-11-17/receipt.json):8server+4clientPASS,35rootcatalogtitlesEN/RU/UKнепустые,ID/linkнеизменны;№14PARTIAL.
@@ -56,6 +48,10 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Proof](../verification/seo-claim-revocation-2026-11-17/receipt.json):воспроизведён claim SEOjob отозванного пользователя. Currenttenant/projectmembership фильтрует legacyUPDATE,pilotSELECT иpilotUPDATE(повторнаяпроверкапослевыбора).28новыхchecks(PilotYES/NO),9readACL+47projectbudget+98sharedrace(final)+4staticPASS. Прошлыйsharedrun100PASS;условныеветвигонок даютразноечислоassertions,повторынесуммировать. Revokedjobнерасходуетattempt/lease,незадерживаетразрешённыеjob;restoration/leasefencingPASS. Безnetwork. Отзывпослеclaimнеостанавливаеттекущийfetch. CancelHTTP:identity/CSRF/projectACL;domainCREATED/VALIDATEDonly,неRUNNING. №5PARTIAL,4/31,+0.
 
+## Generic offline:права enqueue/claim/commit
+
+[Proof](../verification/generic-job-revocation-2026-11-17/receipt.json):воспроизведён enqueueпослеотзывправ. ReportJobAccess(историческоеимя) длянеreportjob находитtenantпроекта идержитmembership locks доjobwrite;enqueue теперьиспользуеттотжебарьер,claim/commit/linkedstartунаследовалипроверку.32новыхchecks(tenant/project×3стадии):rollback,нетinput/result,revisionнеизменна,явноевосстановлениеPASS. Регрессия16claim+18commit+28linked+84worker+47projectqueue+100sharedqueue+3staticPASS. НеавтоматическаяостановкаRUNNING;repositorycreate/read/advanceостаютсяtrustedcallerAPI. №5PARTIAL,4/31,+0.
+
 ## Следующий шаг и блокеры
 
-Продолжить №2/5:P05 иsecurityreview genericofflineACL/прочиеqueues/сетеваяотмена. №1/3/4/6COMPLETE_LOCAL. Manualбраузеры/mobile/screen-reader/PDF-UA,реальныеисточники,restore/host/deployment остаются. Полные0/35,0/349,NO_GO;production/API/billingoff.
+Продолжить №2/5:P05,оставшиесяsecurityграницы/отменаRUNNING. №1/3/4/6COMPLETE_LOCAL. Manualбраузеры/mobile/screen-reader/PDF-UA,реальныеисточники,restore/host/deployment остаются. Полные0/35,0/349,NO_GO;production/API/billingoff.

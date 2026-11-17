@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught LogicException: REVOKED_GENERIC_enqueue_ACCEPTED in /var/www/html/tests/integration/generic_job_revocation_20261117.php:17
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/integration/generic_job_revocation_20261117.php on line 17
