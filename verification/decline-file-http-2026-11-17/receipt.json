@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "BOUNDED_CLIENT_FILE_PATHS_AND_READ_SAFETY",
+  "stage": "5/5",
+  "tasks": [
+    "JSONfile_save_reopen_reanalysis",
+    "CSVfile_save_reopen_reanalysis",
+    "async_read_generation_pending_submit_service_branch_cancellation",
+    "invalid_file_blocking_visible_error_and_recovery",
+    "shared_GSC_GA4_native_wrapper_regression"
+  ],
+  "checks": {
+    "decline_http": 124,
+    "shared_native_only": 17,
+    "runtime_permissions": 470,
+    "links": 55
+  },
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "limits": "Desktop Chromium/PHP devserver/own disposable fixtures;not manual/mobile/Safari/production/provider acceptance. r1 pending-read failure andr2 oversize-warning failure retained;r3 passed before branch guard;r4 finalJS;shared-only harness addition did not change runtime. No PDF/load repeats.",
+  "sha256": {
+    "config/decline_branch_inventory_20261117.json": "af61162fa619d50bb3f19bc8b3913e4ab0158c905176cfb51e0f485f8aef4d7a",
+    "config/local_acceptance_overlay_20261116.json": "824f3d254089ee29baf57bc63cfd49e0362f0ef6c54c99a6e8d6074cbbc8b3aa",
+    "docs/CODEX_PROGRESS.md": "b01e68c32147de41cbd428a1b186efdb7507299b5b4f929ade09d8702379fd8d",
+    "docs/LOCAL_COMPLETION_RU.md": "d6d9ed58c144a2517bc534aeeb833945976767a0c7f63d67cad7a3ca6613b807",
+    "public/assets/js/service-workbench.js": "32d192d21650f3d3617724a72a7344b43bfc2c61e7df80be16b4d67f4fc912b9",
+    "tests/browser_decline_file_http_20261117.py": "b9bdc8e0428f4c83137c566de1f05ae4fba475dd9250a1b9b46150721eef98f4",
+    "verification/decline-file-http-2026-11-17/browser.json": "f7f7edacc63e5afe6b5e54d7263ed2a862c353190f46b69a905557c47633a43b",
+    "verification/decline-file-http-2026-11-17/r2/browser.json": "f309f2518360580e27d0b9e4742f1b079a06999ae844698c51e68ff1c2104952",
+    "verification/decline-file-http-2026-11-17/r3/browser.json": "4982be478756570e0d20c0ca69a36b35196d3bcbceda9a7349195d0e7774e140",
+    "verification/decline-file-http-2026-11-17/r4/browser.json": "d9dcf900be20d539d388570cb056996a9685eaed9ac38d1285a5ef2b2739e2e6",
+    "verification/decline-file-http-2026-11-17/shared/browser.json": "975087f850f7aa3f5eb5c3a1ef02ed10c3c3a0082cac62a854e8e311c9391e78"
+  }
+}
