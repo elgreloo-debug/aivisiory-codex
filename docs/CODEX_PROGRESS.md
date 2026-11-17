@@ -34,11 +34,9 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 [Capacityplan](LOCAL_CAPACITY_PLAN_20261116_RU.md):reserve1GiB/10%+2048inode,30boundarychecks иpreDockerrefusal. [Доступы](MINIMUM_EXTERNAL_ACCESS_20261116_RU.md),GoNoGochecker11PASS/currentNO_GO. [Очистка](DISK_CLEANUP_20261116_RU.md):free1.70→3.35GiB;privatecompressedbinlog32/33архив38.8MB,SHA256/179271CRC32PASS,active34сохранён. OPTIMIZE4пустыхтаблицсDDL/rowdigestchecks:78tables/205rowsunchanged,schema175→14MiB. Existingbackup177rowsunchanged/authenticated,не новый205rowrestore;PITRarchiveсохранён. Gitobjects/refs/fsckPASS;никакихkeys/userrows/proofsудалений. Не повторятьcleanupпослекаждоймелкойправки,контролироватьрост.
 
-## Завершение выбранного списка — 10/10, +3
+## Предыдущий выбранный список10/10
 
-[Итог и точные границы](FINAL_LOCAL_TEN_20261116_RU.md), [машинный список](../config/local_next_ten_tasks_20261116.json). Исправлены обход shared admission через local_analyze, неверные HTTP-коды CSRF/source lookup offline-jobs и версия content-context в JobBridge. Ещё три API получили opt-in PHP deadline; всего выбранных шесть. Production/API/billing off, deployment не изменён.
-
-HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadline2s, изолированный proxy outage/recovery, scoped cleanup. Security22 PASS; из-за общего JobBridge дополнительно worker-loss16, raw-import46, negative-import39, lifecycle2 PASS. Старые клиентские доказательства применены только после сверки четырёх неизменённых runtime hashes. PDF: один фиксированный synthetic stored scenario EN/RU/UA, шесть страниц; точное совпадение PDF/text/raster, 11 negative controls. Все шесть страниц просмотрены; перенос блока через страницу отмечен, ручная доступность PDF не принята. Начальные неудачи и исправления fixtures сохранены, не скрыты.
+[Итог/границы](FINAL_LOCAL_TEN_20261116_RU.md),[список](../config/local_next_ten_tasks_20261116.json). HTTPguards/JobBridge/security/PDFregression закрытыselectedscope;неfullproject. Runtimebugsисправлены,сбойныеfixturesсохранены,manualPDFUA/source/deploymentнеприняты. Подробныепротоколыполинкам;неповторятьбезоснования.
 
 ## Следующий шаг и блокеры
 
@@ -56,4 +54,10 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 
 [Receipt](../verification/decline-comparison-semantics-2026-11-17/receipt.json):5literalcase/3locale78PASS:1→0alertпродолжаетgradual−39%,same/shifted/overlap disclosure,longerperiod/differentmetricdenied. Scalarrecord получиллокализованныйno-cause/no-trend/no-fix/seasonality/overlap note безизмененияистории/числовойметодики. UIHTTP106,sharedscalar222,HTMLPDF72,period86PASS;owncleanup0errors. 470sourcepermissionsPASS. Это2/2 selectedsemanticpackage,неfullP05/35/349. MassPDF/loadнеповторялись,толькоtargetedновыепримеры.
 
-СледующийP0:полныйлокальныйP05 критерийизобщейматрицы,непродолжатьбесконечнопакетыpresentation. Sourceauth/manualSafari/screen-reader/PDFUA/maintenance restore/hostSLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Полная traceability decline/P05 —17ноября,1/1,+1
+
+[Overlay](../config/local_acceptance_overlay_20261116.json),[review](../verification/pilot-full-gate-traceability-2026-11-17/applicability.json):14fullcriteria(10service+4factor) получилиboundedссылки/scope/точныйremaininggate. ВсеOPEN,0promotions.12receiptsSHAreview:3сruntime drift,историческиепруфынеповышены. Immutablebaselinehash/14IDs/links/remainingvalidated. Runtime/PDF/load/APIнеповторялись.
+
+Локальныйcommit3b26c41 предыдущегопакетасохранён;pushранееНЕвыполнен:automaticapprovalreview недоступениз-заusage-limit,неоценкарискакоманды. Необходить/неповторятьбезвосстановленияreview. Новыепакетысохранятьлокально,оGitHubговоритьтолькопослеподтвержденияpush.
+
+СледующийP0:полныйbranchinventory фактическогоExecutor/ServiceInputProtocol+registeredmodes,неочереднойpresentationпакет. Sourceauth/manualSafari/screen-reader/PDFUA/maintenance restore/hostSLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

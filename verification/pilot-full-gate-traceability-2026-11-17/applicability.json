@@ -1,0 +1,168 @@
+{
+  "review": "READ_ONLY_NO_TEST_RERUN",
+  "receipts": {
+    "verification/decline-comparison-semantics-2026-11-17/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 11,
+      "matching": 11,
+      "changed": [],
+      "missing": [],
+      "runtime_drift": []
+    },
+    "verification/decline-concurrency-2026-11-13/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 9,
+      "matching": 4,
+      "changed": [
+        "config/decline_local_stage_20261113.json",
+        "docs/CODEX_PROGRESS.md",
+        "docs/CURRENT_STATUS_RU.md",
+        "docs/DECLINE_LOCAL_ACCEPTANCE_2026_11_13_RU.md",
+        "docs/DECLINE_STAGE_CHECKLIST_RU.md"
+      ],
+      "missing": [],
+      "runtime_drift": []
+    },
+    "verification/decline-content-chain-2026-11-15/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 11,
+      "matching": 3,
+      "changed": [
+        "src/Services/LocalDataProcessors.php",
+        "src/ServiceWorkbench/DeclineContentContext.php",
+        "src/ServiceWorkbench/DeclineRecommendations.php",
+        "src/ServiceWorkbench/View.php",
+        "src/ServiceWorkbench/Pdf.php",
+        "tests/integration/decline_content_chain_20261115.php",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+        "docs/CODEX_PROGRESS.md"
+      ],
+      "missing": [],
+      "runtime_drift": [
+        "src/Services/LocalDataProcessors.php",
+        "src/ServiceWorkbench/DeclineContentContext.php",
+        "src/ServiceWorkbench/DeclineRecommendations.php",
+        "src/ServiceWorkbench/View.php",
+        "src/ServiceWorkbench/Pdf.php"
+      ]
+    },
+    "verification/decline-content-contract-2026-11-15/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 7,
+      "matching": 2,
+      "changed": [
+        "src/Services/LocalDataProcessors.php",
+        "src/ServiceWorkbench/DeclineContentContext.php",
+        "tests/decline_content_context_20261115.php",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+        "docs/CODEX_PROGRESS.md"
+      ],
+      "missing": [],
+      "runtime_drift": [
+        "src/Services/LocalDataProcessors.php",
+        "src/ServiceWorkbench/DeclineContentContext.php"
+      ]
+    },
+    "verification/decline-content-quality-2026-11-15/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 6,
+      "matching": 2,
+      "changed": [
+        "src/ServiceWorkbench/DeclineContentContext.php",
+        "src/Services/LocalDataProcessors.php",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+        "docs/CODEX_PROGRESS.md"
+      ],
+      "missing": [],
+      "runtime_drift": [
+        "src/ServiceWorkbench/DeclineContentContext.php",
+        "src/Services/LocalDataProcessors.php"
+      ]
+    },
+    "verification/decline-missing-scope-2026-11-17/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 19,
+      "matching": 16,
+      "changed": [
+        "config/pilot_semantic_gap_review_20261116.json",
+        "docs/CODEX_PROGRESS.md",
+        "docs/PILOT_SEMANTIC_GAPS_20261116_RU.md"
+      ],
+      "missing": [],
+      "runtime_drift": []
+    },
+    "verification/decline-semantic-gap-review-2026-11-16/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 6,
+      "matching": 3,
+      "changed": [
+        "config/pilot_semantic_gap_review_20261116.json",
+        "docs/CODEX_PROGRESS.md",
+        "docs/PILOT_SEMANTIC_GAPS_20261116_RU.md"
+      ],
+      "missing": [],
+      "runtime_drift": []
+    },
+    "verification/decline-source-http-2026-11-17/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 6,
+      "matching": 2,
+      "changed": [
+        "config/pilot_semantic_gap_review_20261116.json",
+        "docs/CODEX_PROGRESS.md",
+        "docs/PILOT_SEMANTIC_GAPS_20261116_RU.md",
+        "tests/browser_decline_source_http_20261117.py"
+      ],
+      "missing": [],
+      "runtime_drift": []
+    },
+    "verification/http-wall-deadline-2026-11-16/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 31,
+      "matching": 27,
+      "changed": [
+        "docs/CODEX_PROGRESS.md",
+        "docs/CURRENT_STATUS_RU.md",
+        "docs/HTTP_WALL_DEADLINE_RU.md",
+        "tests/web_container_budget_smoke_20261116.py"
+      ],
+      "missing": [],
+      "runtime_drift": []
+    },
+    "verification/pilot-fresh-maximum-2026-11-16/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 11,
+      "matching": 6,
+      "changed": [
+        "config/first_pilot_scope_20261115.json",
+        "docs/CODEX_PROGRESS.md",
+        "docs/FIRST_PILOT_ACCEPTANCE_RU.md",
+        "tests/support/SyncAdmissionHttpFixture20261115.php",
+        "tests/web_container_budget_smoke_20261116.py"
+      ],
+      "missing": [],
+      "runtime_drift": []
+    },
+    "verification/pilot-pdf-regression-2026-11-16/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 30,
+      "matching": 30,
+      "changed": [],
+      "missing": [],
+      "runtime_drift": []
+    },
+    "verification/pilot-security-review-2026-11-16/receipt.json": {
+      "scope": "Historical declared scope only;matching subset does not renew full proof",
+      "declared_sha_entries": 53,
+      "matching": 51,
+      "changed": [
+        "config/first_pilot_scope_20261115.json",
+        "docs/CODEX_PROGRESS.md"
+      ],
+      "missing": [],
+      "runtime_drift": []
+    }
+  },
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349"
+}
