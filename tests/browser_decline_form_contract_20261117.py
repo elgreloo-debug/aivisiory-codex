@@ -1,0 +1,48 @@
+"""Current form contract and actual renderer: scope disclosure before execution."""
+from pathlib import Path
+import argparse, json
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--out', required=True)
+args = parser.parse_args()
+out = (root / args.out).resolve()
+if not out.is_relative_to(root / 'verification'):
+    raise RuntimeError('VERIFICATION_OUTPUT_REQUIRED')
+if (out / 'browser.json').exists():
+    raise RuntimeError('NEW_PROOF_REQUIRED')
+schema = json.loads((out / 'schema.json').read_text())
+source = (root / 'public/assets/js/service-workbench.js').read_text()
+functions = source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
+checks = 0
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+    for lang in ['en', 'ru', 'uk', 'ua']:
+        locale = 'uk' if lang == 'ua' else lang
+        page = browser.new_page()
+        page_errors = []
+        page.on('pageerror', lambda error: page_errors.append(str(error)))
+        page.set_content('<form><select id="service-select"><option>decline_detection</option></select><input id="selected-url-id" value="0"><div id="service-html-field"><textarea id="service-html"></textarea></div><div id="service-profile-fields"></div></form>')
+        page.evaluate('''([schema,lang,functions])=>{window.c={lang};window.by=id=>document.getElementById(id);window.branchSelections={};window.profileSchema=()=>{const i=branchSelections.decline_detection||0;return {...schema.branches[i],branches:schema.branches,branchIndex:i}};window.syncQueryField=()=>{};window.syncProfileFields=()=>{};window.clearFieldError=()=>{};window.invalidateFileRead=()=>{};window.eval(functions);renderServiceProfile();}''', [schema, lang, functions])
+        for branch in [0, 1]:
+            page.select_option('#service-input-branch', str(branch))
+            history = page.locator('#service-field-history')
+            hint = history.get_attribute('aria-describedby')
+            assert hint and page.locator('#'+hint).is_visible(); checks += 1
+            assert page.locator('#'+hint).inner_text() == schema['branches'][branch]['properties']['history']['description'][locale]; checks += 1
+            assert history.input_value() == ''; checks += 1
+            assert history.evaluate('(e)=>e.labels.length') == 1; checks += 1
+            history.focus(); assert history.evaluate('(e)=>document.activeElement===e'); checks += 1
+            history.fill('[{"date":"2026-01-01","value":100},{"date":"2026-01-02","value":80}]')
+            assert history.evaluate('(e)=>e.checkValidity()'); checks += 1
+            history.fill('')
+        option = page.locator('#service-input-branch option[value="1"]')
+        assert option.inner_text() == schema['branches'][1]['label'][locale]; checks += 1
+        assert page.locator('#service-content-page_url').count() == 1; checks += 1
+        assert not page_errors, page_errors; checks += 1
+        page.close()
+    browser.close()
+report = {'status':'PASS','checks':checks,'scope':'Actual isolated production renderer EN/RU/UK/UA, both branches, visible described scope, label/focus/empty initial values; not HTTP/browser-family/manual/PDF or full service acceptance'}
+(out / 'browser.json').write_text(json.dumps(report, indent=2)+'\n')
+print(json.dumps(report))

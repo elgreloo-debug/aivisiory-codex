@@ -1,0 +1,130 @@
+{
+  "branches": [
+    {
+      "properties": {
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "date",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 365,
+          "minItems": 2,
+          "description": {
+            "en": "Supply 2–365 dated values in increasing order, using only date and value in each point. Alerts describe a drop of at least 20% between adjacent supplied values. This does not establish a cause, a statistical trend or content quality. No alerts does not mean no problems. Source authenticity and freshness are not independently verified.",
+            "ru": "Передайте 2–365 значений по возрастанию дат; в каждой точке допустимы только date и value. Сигнал означает падение не менее 20% между соседними переданными значениями. Это не устанавливает причину, статистический тренд или качество контента. Отсутствие сигналов не означает отсутствие проблем. Подлинность и актуальность источника независимо не проверены.",
+            "uk": "Передайте 2–365 значень за зростанням дат; у кожній точці допустимі лише date і value. Сигнал означає падіння щонайменше на 20% між сусідніми переданими значеннями. Це не встановлює причину, статистичний тренд або якість контенту. Відсутність сигналів не означає відсутності проблем. Справжність і актуальність джерела незалежно не перевірені."
+          }
+        }
+      },
+      "required": [
+        "history"
+      ],
+      "label": {
+        "en": "Generic numeric observations",
+        "ru": "Произвольные числовые наблюдения",
+        "uk": "Довільні числові спостереження"
+      }
+    },
+    {
+      "properties": {
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "date",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 365,
+          "minItems": 2,
+          "description": {
+            "en": "Supply 2–365 dated values in increasing order, using only date and value in each point. Alerts describe a drop of at least 20% between adjacent supplied values. This does not establish a cause, a statistical trend or content quality. No alerts does not mean no problems. Source authenticity and freshness are not independently verified.",
+            "ru": "Передайте 2–365 значений по возрастанию дат; в каждой точке допустимы только date и value. Сигнал означает падение не менее 20% между соседними переданными значениями. Это не устанавливает причину, статистический тренд или качество контента. Отсутствие сигналов не означает отсутствие проблем. Подлинность и актуальность источника независимо не проверены.",
+            "uk": "Передайте 2–365 значень за зростанням дат; у кожній точці допустимі лише date і value. Сигнал означає падіння щонайменше на 20% між сусідніми переданими значеннями. Це не встановлює причину, статистичний тренд або якість контенту. Відсутність сигналів не означає відсутності проблем. Справжність і актуальність джерела незалежно не перевірені."
+          }
+        },
+        "content_context": {
+          "type": "object",
+          "example": {
+            "page_url": "https://example.com/article",
+            "metric": "clicks",
+            "unit": "count",
+            "timezone": "UTC",
+            "period": "day",
+            "complete": true,
+            "source": "USER_DECLARED"
+          },
+          "title": {
+            "en": "Content and metric context (JSON)",
+            "ru": "Контекст контента и метрики (JSON)",
+            "uk": "Контекст контенту й метрики (JSON)"
+          },
+          "description": {
+            "en": "Declare one page, metric, timezone and complete daily counts. The source remains unverified. Replace the example with your data.",
+            "ru": "Укажите одну страницу, метрику, часовой пояс и полные дневные счётчики. Источник не подтверждён. Замените пример своими данными.",
+            "uk": "Укажіть одну сторінку, метрику, часовий пояс і повні денні лічильники. Джерело не підтверджено. Замініть приклад власними даними."
+          }
+        },
+        "_source_context": {
+          "type": "object",
+          "example": {
+            "property": "",
+            "timezone": "",
+            "filters": {},
+            "complete": false,
+            "sampled": true
+          },
+          "title": {
+            "en": "Source metadata for report comparison (JSON, optional)",
+            "ru": "Метаданные источника для сравнения отчётов (JSON, необязательно)",
+            "uk": "Метадані джерела для порівняння звітів (JSON, необов’язково)"
+          },
+          "description": {
+            "en": "Enter the actual resource, the same IANA timezone, filters, and explicit complete/sampled flags. Empty means unknown source scope; reports cannot be compared. Set complete=true and sampled=false only when supported by your export. Matching declarations do not authenticate a source.",
+            "ru": "Укажите фактический ресурс, тот же часовой пояс IANA, фильтры и явные complete/sampled. Пустое поле означает неизвестный охват: отчёты нельзя сравнить. Указывайте complete=true и sampled=false только по данным выгрузки. Совпадение деклараций не подтверждает подлинность источника.",
+            "uk": "Укажіть фактичний ресурс, той самий часовий пояс IANA, фільтри та явні complete/sampled. Порожнє поле означає невідоме охоплення: звіти не можна порівняти. Указуйте complete=true і sampled=false лише за даними вивантаження. Збіг декларацій не підтверджує справжність джерела."
+          }
+        }
+      },
+      "required": [
+        "history",
+        "content_context"
+      ],
+      "label": {
+        "en": "Page metric decline: complete daily counts",
+        "ru": "Снижение показателя страницы: полные дневные счётчики",
+        "uk": "Зниження показника сторінки: повні денні лічильники"
+      }
+    }
+  ],
+  "note": null,
+  "schema_state": "STATIC_NOT_RUNTIME_VERIFIED"
+}

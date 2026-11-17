@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/aivisiory-codex/tests/browser_decline_form_contract_20261117.py", line 39, in <module>
+    assert page.locator('#service-content-page_url').count() == 1; checks += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

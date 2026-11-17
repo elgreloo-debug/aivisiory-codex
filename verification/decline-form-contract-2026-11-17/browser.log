@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/aivisiory-codex/tests/browser_decline_form_contract_20261117.py", line 32, in <module>
+    assert history.input_value() == ''; checks += 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
