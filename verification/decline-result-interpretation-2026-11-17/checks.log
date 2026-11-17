@@ -1,0 +1,4 @@
+No syntax errors detected in src/ServiceWorkbench/Executor.php
+{"status":"PASS","checks":334,"profiles":36,"targeted_pdf_exports":3,"scope":"Literal no-alert cumulative decline\/positive\/sampled cases across2branches2origins3locales;result+HTML and3actualPDFtext exports;not visual\/PDFUA\/fullP05 acceptance"}
+PASS 16 local data assertions
+{"status":"PASS","checks":40,"scope":"Content identity in observations,recommendation,HTML,PDF generation and repeat;no visual\/manual PDF acceptance"}

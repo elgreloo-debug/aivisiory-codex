@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "stage": "3/3_SELECTED_RESULT_SCOPE_TASKS",
+  "criteria": [
+    "Always include decline interpretation limits,including zero alerts and suppressed advice",
+    "Verify EN/RU/UA result/HTML across literal cumulative-drop,alert and sampled cases",
+    "Verify3actualPDFtext exports and related regressions"
+  ],
+  "checks": {
+    "new": 334,
+    "profiles": 36,
+    "targeted_pdf_exports": 3,
+    "local_data_regression": 16,
+    "content_chain_regression": 40,
+    "php_lint": "PASS",
+    "runtime_source_readable": "470PASS"
+  },
+  "command": "docker --host=unix:///var/run/docker.sock exec aivisiory-audit-20261103-scheduler-1 sh -c \"php -l src/ServiceWorkbench/Executor.php && php tests/decline_result_interpretation_20261117.php && php tests/local_data_v238.php && php tests/decline_content_chain_20261115.php\"",
+  "source_sha256": {
+    "src/ServiceWorkbench/Executor.php": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/View.php": "32aeda652602784347945aef14c0b36c0c9d475344655407146db33fe2119d91",
+    "src/ServiceWorkbench/Pdf.php": "9a4a6f6ecbe67aedde58498cd6f5487d17f78b1ba69006339a9a8dc37571426e",
+    "src/ServiceWorkbench/DeclinePdfSections.php": "b8e995736652fbd225d673d548a579bf5dfb7cf1a82adbaaa94fa7608e401045",
+    "public/assets/js/service-workbench.js": "32d192d21650f3d3617724a72a7344b43bfc2c61e7df80be16b4d67f4fc912b9",
+    "tests/decline_result_interpretation_20261117.php": "a6c45e2c32d481bf68fd3e422c496faa8143f7523acdd9c6129025200bdb463e"
+  },
+  "artifact_sha256": {
+    "verification/decline-result-interpretation-2026-11-17/checks.log": "a8f7d13be5cffa70f0e2c3f8eb1e58d7bae875b2174ccf7a6f3a8ff532d10e6f"
+  },
+  "change_scope": "New decline result limits only; no algorithm,metric,method-version,schema,payment or historical stored-report mutation. Other services do not get this decline interpretation.",
+  "historical_proof_note": "Executor hash changed in presentation-limit construction; old whole-Executor hashes are historical,not fresh current acceptance. LocalDataProcessors computation unchanged.",
+  "limits": "Result and serverHTML plus PDF text;clientJS only static-reviewed to render r.limits. Not actual browser flow/visual PDF/PDFUA/full semantic P05/source freshness/production acceptance.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}
