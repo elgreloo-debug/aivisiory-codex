@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught LogicException: INVALID_INPUT_ACCEPTED stateless secret-field in /var/www/html/tests/decline_gateway_validation_20261117.php:12
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/decline_gateway_validation_20261117.php on line 12

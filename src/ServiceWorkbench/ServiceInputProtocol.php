@@ -10,6 +10,8 @@ final class ServiceInputProtocol {
   if($data!==[]&&array_is_list($data))throw new \InvalidArgumentException('INVALID_SERVICE_INPUT');Input::clean($data);
   if(strlen(json_encode($data,JSON_THROW_ON_ERROR))>1048576)throw new \InvalidArgumentException('INPUT_TOO_LARGE');
  }
+ /** Shared transport-independent guard; does not enable source normalization. */
+ public static function validateSuppliedData(array $data):void {self::basic($data);}
  public static function normalize(string $service,array $data):array {
   self::basic($data);
   if(array_key_exists('_groq_import',$data)){require_once __DIR__.'/../AI/GroqImportReceipt.php';\AIVisiory\AI\GroqImportReceipt::validate($data,$service);return $data;}

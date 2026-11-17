@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "kind": "CANONICAL_DECLINE_INPUT_CLASS_REVIEW_WITH_STATELESS_GUARD_FIX",
+  "checks": {
+    "final_common_and_typed_classes": 76,
+    "real_HTTP": 33,
+    "local_data": 16,
+    "calendar_and_schema": 46,
+    "content_context": 30,
+    "shared_protocol_regression": 1203,
+    "gateway_fixture_contract_regression": 247,
+    "total_nonduplicated": 1651
+  },
+  "source_sha256": {
+    "src/ServiceWorkbench/Input.php": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+    "src/Services/OfflineServiceGateway.php": "ad7500ba42c40df32629b91eaf7940665dc7fae4a7c103fc541395c3b885b13b",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/ServiceWorkbench/MetricContract.php": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+    "tests/decline_gateway_validation_20261117.php": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+    "tests/integration/decline_protocol_http_20261117.php": "3c913abf13786b5948223a2d23c517df027315370738555dbe68e6d5fb2c682c"
+  },
+  "artifact_sha256": {
+    "verification/decline-gateway-validation-2026-11-17/final-guard.log": "382fd158bdf92e796add7b90707313966b48946d84353c873d22b5eb024d7a77",
+    "verification/decline-gateway-validation-2026-11-17/after.log": "1dfca98e0413310cc010f414e69beb5f7ccaed2ebc61ef76312f8a0a3bbbdc55",
+    "verification/decline-gateway-validation-2026-11-17/final-classes.log": "d7c8ff481083197180489123410cf6ea89671b13c770e77c7b8c659e9da948de",
+    "verification/decline-gateway-validation-2026-11-17/before.log": "2b6fff96e3e24e9513cd184679fd7428b12f370111afb924866536c2fcaef86c",
+    "verification/decline-gateway-validation-2026-11-17/http-and-regression.log": "78978abf26127a6b4fe333d91df56e30450f80f7130af2361bcfd50f33511119"
+  },
+  "before": "Stateless Gateway accepted a forbidden api_key field;before.log retains failing reproduction.",
+  "change": "Only stateless decline now calls the same basic validator as workbench. No new source normalization/import modes enabled;other service paths unchanged.",
+  "scope": "Finite guard classes of currently implemented canonical decline inputs;not exhaustive values/cartesian combinations,complete P05/provider truth,all import formats or production acceptance.",
+  "transport_distinctions": "Empty workbench input can be NEEDS_DATA;stateless requires history. Queue envelope has own limits;report data is validated by Executor. Different envelopes are intentional,not byte-identical APIs.",
+  "cleanup": "Own HTTP fixtures/session/server cleanup completed;commands exit0. No external provider calls or customer charges.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}

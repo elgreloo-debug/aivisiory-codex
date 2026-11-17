@@ -1,0 +1,11 @@
+{"status":"PASS","checks":33,"scope":"Real HTTP stateless and saved decline EN\/RU\/UA share size\/depth\/secret rejection and no invalid persistence;valid stateless metrics\/nocharge unchanged"}
+{"status":"PASS","assertions":1203,"covered_modes":60,"failures":[]}
+{
+    "status": "PASS",
+    "assertions": 247,
+    "registered": 35,
+    "fixture_processors": 4,
+    "fixture_replays_not_functional_executors": 31,
+    "live_api_calls": 0,
+    "billing_calls": 0
+}
