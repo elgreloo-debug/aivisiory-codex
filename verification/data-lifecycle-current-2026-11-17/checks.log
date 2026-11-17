@@ -1,0 +1,3 @@
+PASS 66 data lifecycle integration checks
+PASS 86 retention inventory/read-only/new-schema checks; probe table and fixtures removed
+{"status":"PASS","checks":7,"scope":"Own project preview,legalhold,protected categories,immutable repeated plan;no purge or scheduled deletion"}

@@ -2,7 +2,15 @@
 """Real local HTTP, including password and platform TOTP authentication; no external APIs."""
 from pathlib import Path
 import os,subprocess,json,secrets,socket,time,re,urllib.request,urllib.parse,urllib.error,http.cookiejar
-root=Path(__file__).resolve().parents[2];out=root/'verification/offline-lifecycle-2026-11-03';checks=[];ids=None;server=None
+root=Path(__file__).resolve().parents[2]
+relative=os.getenv('AIVISIORY_LIFECYCLE_HTTP_OUT','verification/offline-lifecycle-2026-11-03')
+if not re.fullmatch(r'verification/[A-Za-z0-9_/-]+',relative) or '..' in relative:raise RuntimeError('INVALID_PROOF_OUTPUT')
+out=root/relative
+for parent in [out,*out.parents]:
+ if parent==root:break
+ if parent.is_symlink() or (parent/'receipt.json').exists():raise RuntimeError('SEALED_PROOF_OUTPUT')
+if (out/'http.json').exists():raise RuntimeError('NEW_PROOF_OUTPUT_REQUIRED')
+checks=[];ids=None;server=None
 if os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES' or 'dbname=aivisiory_integration_test;' not in os.getenv('AIVISIORY_DSN',''):raise SystemExit(77)
 env=os.environ.copy();env['PRIVACY_TEST_PASSWORD']=secrets.token_hex(24)
 def php(code):

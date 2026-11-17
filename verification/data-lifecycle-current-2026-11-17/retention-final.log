@@ -1,0 +1,1 @@
+{"status":"PASS","checks":17,"scope":"Own fixtures only;dryrun\/legalhold\/bounded expiry and purge\/audit rollback\/idempotency\/completed report exceptions;no schedule enabled"}

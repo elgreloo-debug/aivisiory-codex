@@ -1,0 +1,3 @@
+PASS 66 data lifecycle integration checks
+PASS 17 lifecycle UI/policy checks
+/usr/bin/python3
