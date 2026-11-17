@@ -1,5 +1,5 @@
 {
-  "version": "decline-branch-inventory-20261117-v7",
+  "version": "decline-branch-inventory-20261117-v8",
   "service": "decline_detection",
   "review_kind": "STATIC_SOURCE_INVENTORY_WITH_BOUNDED_ORIGIN_INTEGRATION",
   "branches": [
@@ -55,8 +55,8 @@
     "limits": "Selected native count branches;full four branch-origin combinations not reaccepted by these runs"
   },
   "remaining": [
-    "Actual dispatched worker/cancel/failure acceptance,not just trusted execute function",
-    "Full service/factor semantic/manual/source/operational gates remain open"
+    "Full service/factor semantic/manual/source/operational acceptance,not promoted by6localworkercriteria",
+    "Permanent deployment,host/SLA/whole-network failure,linked financial/provider acceptance remain open"
   ],
   "full_service_acceptance": "0/35",
   "full_factor_acceptance": "0/349",
@@ -121,5 +121,12 @@
     ],
     "evidence": "verification/decline-file-http-2026-11-17/receipt.json",
     "limits": "Actual desktop Chromium/devserver/disposable file paths;not mobile/Safari/screenreader/provider authentication/production/full service acceptance"
+  },
+  "local_worker_acceptance": {
+    "status": "COMPLETE_LOCAL_STAGE",
+    "stage": "6/6",
+    "checks": 84,
+    "evidence": "verification/local-worker-stage-2026-11-17/receipt.json",
+    "limits": "Actual unlinked local CLI/supervisor,large result,cancel before dispatch and RUNNING deny,ownchild faults/recovery/scopeddrain;not production/host/SLA/network/linkedfinance/provider acceptance"
   }
 }

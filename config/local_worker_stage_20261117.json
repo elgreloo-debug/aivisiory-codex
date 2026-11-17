@@ -1,0 +1,47 @@
+{
+  "version": "local-worker-stage-20261117-v1",
+  "total": 6,
+  "completed": 6,
+  "scope": "Unlinked local offline worker/decline jobs;no billing/provider/production acceptance",
+  "excluded": [
+    "Host/kernel/RSS/cgroup/whole-network failure and SLA",
+    "Permanent production supervisor deployment",
+    "Linked financial settlement and real provider dispatch"
+  ],
+  "tasks": [
+    {
+      "id": "actual_cli_execution",
+      "status": "COMPLETE_LOCAL",
+      "done_when": "Both registered decline branches and both origins execute through real JobSupervisor/run_claimed_job CLI child;terminal replay cannot execute or overwrite result."
+    },
+    {
+      "id": "large_result_storage",
+      "status": "COMPLETE_LOCAL",
+      "done_when": "Accepted large native content report survives real worker completion andread without truncation;ordinary/provider/unknown/other-service payloads retain default cap andread integrity guard."
+    },
+    {
+      "id": "predispatch_cancellation",
+      "status": "COMPLETE_LOCAL",
+      "done_when": "Cancel before dispatch becomes terminal/idempotent REJECTED,not claimable andno result/billing link."
+    },
+    {
+      "id": "running_cancel_completion_race",
+      "status": "COMPLETE_LOCAL",
+      "done_when": "During a real supervised own gated child,RUNNING cancellation is denied;release permits one successful completion,not synthetic lifecycle execution."
+    },
+    {
+      "id": "crash_timeout_explicit_recovery",
+      "status": "COMPLETE_LOCAL",
+      "done_when": "Own child exit37/SIGKILL/deadline produce confirmed FAILED with no result,actualSQLrollback/rowlockrelease;no automatic retry,explicit new request succeeds."
+    },
+    {
+      "id": "bounded_scoped_drain",
+      "status": "COMPLETE_LOCAL",
+      "done_when": "Real run_offline_queue CLI obeys limit1 andproject scope;remaining pending job handled once,emptydrain doesnot repeat;no wallet or billing link created."
+    }
+  ],
+  "status": "COMPLETE_LOCAL",
+  "evidence": "verification/local-worker-stage-2026-11-17/receipt.json",
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349"
+}

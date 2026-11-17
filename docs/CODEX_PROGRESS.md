@@ -68,20 +68,26 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Proof](../verification/decline-input-quality-matrix-2026-11-17/receipt.json):1050PASS/12profiles,invalid/empty/qualityatomicrejection,no poisonedkey,observationsnotfalsezero/advicegate. Неexhaustive/fullacceptance.
 
-## Boundaries —17ноября,4/4,+4
+## Предыдущие boundaries4/4
 
-[Proof](../verification/decline-boundaries-2026-11-17/receipt.json):88PASS/4branch-origin. Stored365pointsсодним20%alert,366reject;safemax±threshold/exactliterals;integeroverflowобеветви,unsafefloatcontentcountreject,input1MiBoverflowatomic. Synthetic2/6MiBreportbyteexact/+1,25000lineexact/+1,providerisolation. Неpeak364alerts/PDFgeneration/load/hostSLA. Initialno-alertfallbackassertвоснасткеудалёнкакнеприменимый;final88checks,ожиданияпороговсохранены. Runtimeнеизменён,ownDBcleanup,existingproofreviewзаписанбезblanketreuse.
+[Proof](../verification/decline-boundaries-2026-11-17/receipt.json):88PASS/4branch-origin,365/366,safeinteger/inputoverflow/byte-linepolicies,неpeak/PDF/hostSLA. Currentworkerрезультатынижеотдельно.
 
 ## Предыдущаяchainсверка2/2
 
 [Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):14gatesOPEN/0promotions,hardcoded24исправлендля12cases;646checks/36defaultprofilesStore/HTMLPDF/replay. Неfullacceptance.
 
-## Importedchain/ACL/quality/JobBridge —17ноября,4/4,+4
+## Предыдущая importedchain4/4
 
-[Proof](../verification/decline-imported-chain-2026-11-17/receipt.json):859PASS/36importedchainprofiles+3representativeACL/sampleprofiles;28jobchecks/4branch-origin. Store→evidence/advice→HTML/PDFtext→replay/newkeyreanalysis/immutablehistory. Otherowner/project/revokedread+writeотклонены,restoredaccessсохраняетисторию. Sampledobservationнеfalsezero/advice[]/HTMLPDFwarnings. Jobpreparefreezesversion/origin,changedoriginrejected;syntheticRUNNINGexecuteфункция,неactualworkerdispatch. Owncleanup,нетprovider/funds. Defaultcoreproofreusedby7unchangedhashes;additivetestchangesневыданызановыйdefaultпрогон. Runtimeнеизменён,общаярегрессия/load/APIнеповторялись.
+[Proof](../verification/decline-imported-chain-2026-11-17/receipt.json):859chain/28jobbindingPASS,representativeACL/sampledwarnings,defaultproofreusedbyhashes. Trustedfunctionнебылаactualworker;новыйэтапнижеотдельно.
 
-## Filebrowser/races/recovery —17ноября,5/5,+5
+## Предыдущийfilebrowser5/5
 
-[Proof](../verification/decline-file-http-2026-11-17/receipt.json):124PASSactualJSON/CSV×2branches×EN/RU/UA desktopfile→HTTP→USER_IMPORTED→reopen→explicitreimport/reanalysis/immutablehistory. 17sharednativeGSC/GA4fixturesPASS(безGoogleAPI). RuntimeJSfix:pendingreadblocksrun/submit;generationtokenrejectsstalecompletion(newfile/service/branch);customvalidityblocksbadJSON/oversizePOST,newvalidfileclears. Formchangeнеочищаетактивнуюcustomerror. InitialpendingFAIL/intermediateoversizetimeoutсохранены,r4/sharedPASS/owncleanup0. Sharedonlymodeнеповторяет124declinechecks. JSsyntax/permissions/linksпроверены;PDF/load/APIнеповторялись. Это5/5selectedtasks,неfullproject/manual/mobile/provideracceptance.
+[Proof](../verification/decline-file-http-2026-11-17/receipt.json):124HTTP/17sharednativePASS,actualJSON/CSV/reopen/reanalysis,read-generation/pending-submit/invalidfile/customerrorfixes. Owncleanup,безprovider/PDF/load. Неmanual/mobile/Safariacceptance.
 
-Предыдущийpushf127ae9успешен. СледующийP0:actualdispatchedlocalworker/cancel/faults,неtrustedfunctionсимуляция. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Localworker —17ноября,6/6,+6
+
+[Критерии/границы](LOCAL_WORKER_ACCEPTANCE_20261117_RU.md),[proof](../verification/local-worker-stage-2026-11-17/receipt.json).84checksPASS:actualsupervisor/run_claimed_job4branch-origin,large358alertresult,pre-dispatchcancel/idempotence,RUNNINGdenialсrealgatedchild,exit37/SIGKILL/timeout/confirmedstop/SQLrollback+NOWAITrowlockrelease/no autoretry/explicitnewrequestrecovery,actualqueueCLIlimit/projectscope/no repeat. Ownfixturecleanup,0wallets/linksвосновнойматрице. Sharedregression8scriptsPASS+35DEMOfinancialchecks,no actualprovider/customercharges.
+
+ИсправленruntimeResultStore:раньшеacceptedcontent>1MiBFAILED;теперьscopednative report-job2MiBgeneric/6MiBcontent,ordinary/provider/unknown/otherservice1MiB,write/readguards. Negativecaps/readtamperPASS. Схемы/productionflagsнеизменены. InitialFAIL/intermediateprobesсохранены;authoritative84final. PDF/load/millionimportнеповторялись. Это100%выбранноголокального6criteriaэтапа,неhost/SLA/network/deployment/linkedproductionacceptance.
+
+Предыдущийpushef6563cуспешен. СледующийP0:полныйсервисныйконтракт+приёмочнаяматрица сраздельнымиlocal/manual/externalгейтами,чтобыboundedпакетынеподменялиготовность. Sourceauth/manual/restore/hostSLA/deploymentостаютсяоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

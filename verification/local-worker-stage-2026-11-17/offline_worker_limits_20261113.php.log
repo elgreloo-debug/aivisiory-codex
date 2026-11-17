@@ -1,0 +1,1 @@
+{"status":"PASS","checks":21,"parent_peak_bytes":2097152,"scope":"Real PHP child256M heap\/300MiB allocation failure, noisy-worker kill\/64KiB outputs, selected deadline and default-off; not RSS\/CPU\/container or provider cancellation"}

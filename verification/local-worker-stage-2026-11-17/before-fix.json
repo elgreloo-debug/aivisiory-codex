@@ -1,0 +1,1 @@
+{"status":"FAIL","checks":21,"completed":["actual_cli_execution"],"errors":["large worker result succeeds"],"scope":"Six local unlinked worker criteria,actual CLI processes and own child faults;not host\/SLA\/network partition\/production\/billing\/provider acceptance","provider_calls":0,"customer_charges":0}
