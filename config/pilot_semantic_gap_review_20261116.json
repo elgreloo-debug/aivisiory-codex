@@ -1,5 +1,5 @@
 {
-  "version": "pilot-semantic-gap-review-20261117-v3",
+  "version": "pilot-semantic-gap-review-20261117-v4",
   "service": "decline_detection",
   "factor": "P05",
   "factor_name": "Declining Content",
@@ -108,5 +108,18 @@
     "comparison_version": "report-comparison-20261117-content-source-required",
     "evidence": "verification/decline-missing-scope-2026-11-17/receipt.json",
     "limits": "Content-only comparison;user declarations not authenticated;generic historical contract preserved"
+  },
+  "source_scope_form": {
+    "status": "IMPLEMENTED_LOCAL",
+    "field": "_source_context",
+    "optional": true,
+    "default": "EMPTY_NO_DECLARATION",
+    "browser_checks": 33,
+    "locales": [
+      "en",
+      "ru",
+      "ua"
+    ],
+    "limits": "JSON input;isolated production renderer/collector,not full HTTP/manual acceptance"
   }
 }
