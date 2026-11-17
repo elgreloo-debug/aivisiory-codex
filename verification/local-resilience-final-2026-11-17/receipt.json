@@ -1,0 +1,84 @@
+{
+  "status": "COMPLETE_LOCAL",
+  "task_id": 16,
+  "original_completion_condition": "Согласованные локальные worker/MySQL faults не создают двойной или частичный результат.",
+  "checks": 169,
+  "breakdown": [
+    84,
+    10,
+    9,
+    16,
+    38,
+    12
+  ],
+  "criteria": [
+    {
+      "id": "child_faults",
+      "status": "PASS",
+      "condition": "Own exit37/SIGKILL/deadline:confirmedstop,SQLrollback,lockrelease,no partial result"
+    },
+    {
+      "id": "lost_connections",
+      "status": "PASS",
+      "condition": "Own parent/child PDO killed or required handshake absent:stop child,retainRUNNING/manualreview,no fresh-connection settle"
+    },
+    {
+      "id": "connect_recovery",
+      "status": "PASS",
+      "condition": "Port1connectionfailure bounded;nextduehealth reconnects;invalidcredentials not retried;noduplicate not-due execution"
+    },
+    {
+      "id": "linked_worker_death",
+      "status": "PASS",
+      "condition": "Own linked worker killed:transactionrollback,reserve conserved,no fabricated success;explicit terminal reconciliation releases once"
+    },
+    {
+      "id": "access_revocation",
+      "status": "PASS",
+      "condition": "Tenant/projectrevocation stops own unlinked/DEMOlinked child;reservehold,nocharge/retry"
+    },
+    {
+      "id": "completion_and_cancel_races",
+      "status": "PASS",
+      "condition": "Committed completion wins timeout race;RUNNINGcancel denied;predispatchcancel terminal/replayed;explicit new request works"
+    },
+    {
+      "id": "probe_deadline",
+      "status": "PASS",
+      "condition": "Probe itself bounded;unhealthyprobe stops ownchild;healthyprobe preserves execution deadline"
+    }
+  ],
+  "source_sha256": {
+    "src/Services/JobSupervisor.php": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+    "src/Services/ProcessDeadline.php": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+    "src/Services/OfflineJobRunner.php": "51e3367c76ef47b4aa4327f6c496bccd7dec8ba8f62312625674e713bc1d7abb",
+    "src/Services/OfflineJobResultStore.php": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+    "src/Services/OfflineJobQueue.php": "9897a635ca48c3268c90be78989e0f3fc04bb22e07466ef9b48347f6b7aebc18",
+    "src/Services/ReportJobAccess.php": "49331f881cf863a25deaace6caaac88d9719ddf74fcfd429b55d2f957de96468",
+    "scripts/probe_mysql_connection.php": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+    "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
+    "src/ConnectionRetry.php": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+    "src/Finance/OfflineJobRecovery.php": "ef69f8763407015b52981a35f51cb34e654ffcb2882c61411dd97c07df4a2cfd",
+    "src/Finance/OfflineJobSettlement.php": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+    "src/Finance/OfflineJobStart.php": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+    "tests/integration/local_worker_acceptance_20261117.php": "2917199633e373a2655a8aee809693831bc196d1bb7d8f4e6388d87dae1039ef",
+    "tests/integration/offline_db_loss_20261115.php": "6f458b3eadb3176e0cd3c93378d8bf758916f62d17cfe3f4b75ccca0e8eaaa5d",
+    "tests/integration/db_recovery_20261115.php": "5986bda1fffbd7df49491d010898c546c0015de5d8e3e16941689f63161d8d0a",
+    "tests/integration/own_worker_loss_20261116.php": "1d75ab2dc26a6fde97464497ed79ae2f30d038eb3175beb93b7102381192fb10",
+    "tests/integration/running_job_access_stop_20261117.php": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+    "tests/process_deadline_health_20261115.php": "22d27b74c2ba6f9eca9a5a5255b60028e4a782e391981ffbf7342764389187c1"
+  },
+  "artifacts": {
+    "verification/local-resilience-final-2026-11-17/checks.log": "3dce80f672f311bd386579a5d44a2ac0aa7322314b46d0bd57c28546d280ca36"
+  },
+  "source_applicability": "Fresh tests under current runtime. Later scheduler health-notification change validated by extended16-check health test in monitoring receipt;worker/finance runtime unchanged after this run.",
+  "excluded": [
+    "Whole shared MySQL server/container/host/network partition loss",
+    "Kernel/RSS/cgroup/OOM/process-tree fencing and production SLA",
+    "Real provider/PayPal/customer charges",
+    "Full service/factor acceptance and manual browser/PDF review"
+  ],
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "production": false
+}

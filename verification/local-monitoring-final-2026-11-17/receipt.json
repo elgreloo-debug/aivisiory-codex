@@ -1,0 +1,83 @@
+{
+  "status": "COMPLETE_LOCAL",
+  "task_id": 17,
+  "original_completion_condition": "Обязательные локальные отказы обнаруживаются;безопасные уведомления проверены.",
+  "checks": 199,
+  "authoritative_breakdown": {
+    "all_queue_signals": 59,
+    "health_failure_recovery_uncertain": 16,
+    "review_nonterminal": 8,
+    "SEO": 13,
+    "local_schedule": 11,
+    "readiness": 23,
+    "disk_alert": 15,
+    "storage_alert": 15,
+    "temporary_storage": 39
+  },
+  "not_summed": "Intermediate/repeated runs retained;only final profiles count here. Health recovery contains overlapping resilience assertions,do not treat combined counts as independent tests.",
+  "defect": "Health MySQL failure persisted FAILED but emitted no alert. Reproduced before-health.log.",
+  "fix": "Scheduler observer emits private health failure/uncertain alert;LocalSchedule observes uncertain health without replay;AlertSpool allowlists scheduler_health state. Healthy next due tick emits recovery.",
+  "criteria": [
+    {
+      "id": "offline_stale_backlog_terminal_review",
+      "status": "PASS"
+    },
+    {
+      "id": "seo_stale_backlog",
+      "status": "PASS"
+    },
+    {
+      "id": "synthetic_groq_stale_backlog_review",
+      "status": "PASS"
+    },
+    {
+      "id": "health_connection_loss_recovery_uncertain",
+      "status": "PASS"
+    },
+    {
+      "id": "scheduler_failure_staleness_future_notificationerror_readiness",
+      "status": "PASS"
+    },
+    {
+      "id": "disk_low_unknown_temporary_storage",
+      "status": "PASS"
+    },
+    {
+      "id": "safe_allowlist_no_secrets_private_permissions",
+      "status": "PASS"
+    },
+    {
+      "id": "deduplication_and_recovery",
+      "status": "PASS"
+    },
+    {
+      "id": "read_only_no_retry_or_financial_action",
+      "status": "PASS"
+    }
+  ],
+  "source_sha256": {
+    "scripts/operations_schedule.php": "02ce6584a1e457743de07762ff4ca84ba6e9e1eed5337bd725bb1a0a58a381bc",
+    "src/Operations/LocalSchedule.php": "c6a4d874ebb2fad0cfba02d1a65e146ef950d060bc9262a720d3a1a497bf6c2a",
+    "src/Operations/AlertSpool.php": "ffbc76c0944a1f822d2c4f2de89a76f40df1b0683084b9469d35bab65b779f0a",
+    "src/Operations/ScheduleHealth.php": "d2ed46754d3164dac386711c9ed855065b22a9763feb20ad906d7ff910bb7abe",
+    "src/Operations/DiskHealth.php": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5",
+    "src/Operations/StorageAlert.php": "e7bf4ab9c1eabd01819d4790ed1e50e6b52f7c52d75f52a9d9fc012c53416732",
+    "src/Services/QueueHealth.php": "60f660de3c5e9db68374acaebb678337d546e4e834b3f349be05069177d8ae69",
+    "tests/integration/health_failure_notification_20261117.php": "da9a10cf9fb30544cf1384580ae0bc3f22831007aeeab2493098aabb32c99e17",
+    "tests/integration/local_monitoring_signals_20261117.php": "210b5b6062418aef31559b677481c3935b248509b3edb6628622443ed09ab053"
+  },
+  "artifacts": {
+    "verification/local-monitoring-final-2026-11-17/checks.log": "7652f1c13fa40674c32cfcfde23cc65f89015a8b5d7b45b3ddb4751ad7d2bff5",
+    "verification/local-monitoring-final-2026-11-17/before-health.log": "f2c239ceb59fbd563a748086d96b89f5f5dde57c888fbf2b6df9c9d020a29ec9",
+    "verification/local-monitoring-final-2026-11-17/final-signals.log": "38cad623d09a4e24e85986ed4b01355316bbcd977803f2a3642593c809449a75",
+    "verification/local-monitoring-final-2026-11-17/final-health.log": "c4e7c2d2ec5d58ff4006a72a6396f2b3d5d4894b3bfcbe6888ff14b0b90ac52f",
+    "verification/local-monitoring-final-2026-11-17/final.log": "ea58c114766ee8fac3fea43377e78f345be47e6c0a3efefcf0cfcd10c6ecac5c"
+  },
+  "limits": [
+    "Local private alert spool only;no email/SMS/network delivery or production rollout",
+    "Disk boundaries tested with bounded samples/probes,not full host ENOSPC stress",
+    "Groq monitoring uses synthetic DB states,no provider requests",
+    "No claim of permanent supervision/offsite alerts or human response SLA"
+  ],
+  "cleanup": "Own DBfixtures,temporary scheduler/alert directories removed in finally;all final commands exit0. Production/API/customerbillingoff;full0/35,0/349 unchanged."
+}

@@ -1,0 +1,2 @@
+PASS 16 real health failure/recovery/uncertainty checks; no business writes or shared server interruption
+PASS 11 local schedule assertions
