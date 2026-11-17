@@ -1,5 +1,5 @@
 {
-  "version": "p1-top-level-input-modes-20261106",
+  "version": "p1-top-level-input-modes-20261117-content-daily",
   "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical/quality predicate or full service acceptance.",
   "mode_definition": "Top-level independent input shape/transport or authorized server-context dispatch; not every combination of numerical predicates.",
   "services": [
@@ -1196,6 +1196,21 @@
           "api_resolved_fields": [],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
           "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "content_daily",
+          "fixture": "tests/fixtures/decline_registered_modes_20261117.json",
+          "case": "content_daily",
+          "source": "Literal independent100→80 threshold and100→81 counterexample,declared page/metric daily identity",
+          "required_business_fields": [
+            "history",
+            "content_context"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject malformed content identity/dates/counts;source remains user-declared and unverified",
+          "oracle_status": "INDEPENDENT_LITERALS_BOUNDED_VERIFIED",
           "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
         }
       ],

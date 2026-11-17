@@ -1,0 +1,25 @@
+{
+    "status": "PASS",
+    "assertions": 38,
+    "canonical_services": 35,
+    "covered_modes": 2,
+    "modes": {
+        "decline_detection\/observations": {
+            "service_id": "decline_detection",
+            "executor_service": "decline_detection",
+            "mode": "observations",
+            "fixture": "tests\/fixtures\/semantic_acceptance_20261103\/services.json#cases.decline_detection",
+            "status": "PASS"
+        },
+        "decline_detection\/content_daily": {
+            "service_id": "decline_detection",
+            "executor_service": "decline_detection",
+            "mode": "content_daily",
+            "fixture": "tests\/fixtures\/decline_registered_modes_20261117.json#cases.content_daily",
+            "status": "PASS"
+        }
+    },
+    "failures": [],
+    "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical\/quality predicate or full service acceptance.",
+    "fully_accepted_services": 0
+}

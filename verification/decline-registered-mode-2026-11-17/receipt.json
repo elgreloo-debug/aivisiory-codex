@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "BOUNDED_REGISTERED_DECLINE_MODES",
+  "stage": "1/1",
+  "checks": {
+    "protocol_final": 44,
+    "selected_store": 132,
+    "selection": 10,
+    "canonical_services": 35,
+    "factors": 349,
+    "registered_modes": 60,
+    "links": 57
+  },
+  "limits": "Default origin existing protocol/Store fixtures EN/RU/UK;not fresh four branch-origin/full service/factor/manual/provider acceptance. Protocol intermediate38 retained;final fixture uses scalar context assertions to avoid JSON key-order dependence. Oracle metadata changed after checks,not algorithm or fixture.",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "sha256": {
+    "config/decline_branch_inventory_20261117.json": "4159045c0056be73f5bb6ab69490a0c1312f83298b8170b68d2565b90c4a4d01",
+    "config/service_input_modes_20261106.json": "5a2af92aaad125567d5e54ccdcd92d48e8b424fff876d4ba85d13da91b4df574",
+    "docs/CODEX_PROGRESS.md": "ad0fc443d15fa01365cb62b4b6e87302f74d67f6764cdbed029fcd6ee2835c5f",
+    "docs/LOCAL_COMPLETION_RU.md": "f142a0242b053b8a4efbb9de5e7c5af62e6198912f165b74999920c1aa669c3e",
+    "tests/fixtures/decline_registered_modes_20261117.json": "9bbc9bc435771adc35293bb6ba669660404d7aea272cbebe0c882813d81fc9e3",
+    "tests/service_p2_store_20261109.php": "998a6ab74d2773f6c0556ca33d6a0b8e05c5e441450e41fb96113247ea2214ae",
+    "verification/decline-registered-mode-2026-11-17/protocol-final/protocol.json": "3831c8e6fc2689222094f37b37216decbfd16c35e36d5dd2960d6da24eeeb067",
+    "verification/decline-registered-mode-2026-11-17/protocol/protocol.json": "99e3d7ca747396d66797fab1afa4199bf424f709f54498552c83d0e420a968ba",
+    "verification/decline-registered-mode-2026-11-17/store/store.json": "9f9f75dd5dd11868101e5af0927acd4591b60dae8598c46c250a9ac04579d024"
+  }
+}
