@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: running revoke watchdog reason in /var/www/html/tests/integration/running_job_access_stop_20261117.php:16
+Stack trace:
+#0 /var/www/html/tests/integration/running_job_access_stop_20261117.php(24): ras()
+#1 {main}
+  thrown in /var/www/html/tests/integration/running_job_access_stop_20261117.php on line 16

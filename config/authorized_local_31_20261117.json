@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v8",
+  "version": "authorized-local-31-20261117-v9",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -53,9 +53,10 @@
         "verification/report-result-revocation-2026-11-17/receipt.json",
         "verification/linked-report-revocation-2026-11-17/receipt.json",
         "verification/seo-claim-revocation-2026-11-17/receipt.json",
-        "verification/generic-job-revocation-2026-11-17/receipt.json"
+        "verification/generic-job-revocation-2026-11-17/receipt.json",
+        "verification/running-job-access-stop-2026-11-17/receipt.json"
       ],
-      "remaining": "Generic enqueue/claim/commit,report/linkedreport иSEOclaim currentmembership проверены;полныйsecurityreview,прочиеqueues/сетеваяотмена инизкоуровневыеcallerграницы остаются."
+      "remaining": "Текущиеoffline/SEOmembershipграницыпроверены;watchdogостанавливаетсвойchildприотзыве,резервсохраняетсядляreview. Полныйsecurityreview/сетеваяотмена/деревопроцессов/публичнаяRUNNINGcancelполитикаостаются."
     },
     {
       "id": 6,

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "scope": "Trusted local offline supervisor watches active project/tenant membership and stops owned PHP child;manual review hold",
+  "new_checks": 38,
+  "profiles": [
+    "unlinked/project",
+    "unlinked/tenant",
+    "DEMO-linked/project",
+    "DEMO-linked/tenant"
+  ],
+  "before": "Before patch child was not stopped on revocation;test failed expected ACCESS_REVOKED (deadline eventually stopped child).",
+  "regression": {
+    "actual_worker": 84,
+    "own_mysql_connection_loss": 10,
+    "deadline_health": 12,
+    "linked_report_finance": 28,
+    "deadline_contract": "PASS normal/deadline/confirmed stop/input streaming"
+  },
+  "behavior": [
+    "Bounded2second separate-process probe retains original1or2connection-ID compatibility",
+    "Optional trusted --scope user project uses current database membership;exit3 exclusively denotes denied access",
+    "Supervisor polls using existing periodic watchdog;ACCESS_REVOKED separated from dependency failure",
+    "Actual own PID observed dead and child survival marker absent",
+    "DurableRUNNING/manual review retained;no result,automatic retry,charge or reserve release",
+    "If child already completed during probe,existing committed completion race handling preserved"
+  ],
+  "not_claimed": [
+    "No public RUNNING cancel endpoint or immediate cancellation promise",
+    "No process-tree/remote provider/OS-wide fencing",
+    "No arbitrary external process termination",
+    "No automatic reconciliation/release policy",
+    "No full security/service/factor acceptance"
+  ],
+  "source_sha256": {
+    "src/Services/JobSupervisor.php": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+    "scripts/probe_mysql_connection.php": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+    "src/Services/ProcessDeadline.php": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+    "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+    "tests/integration/running_job_access_stop_20261117.php": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb"
+  },
+  "artifacts": {
+    "verification/running-job-access-stop-2026-11-17/after.log": "be92d555e4aaa3cd3029ef13587830bcfa9fb7c57b0e5d7a70dd025cfe39a05a",
+    "verification/running-job-access-stop-2026-11-17/regression.log": "22d9821c25361c9e00d0ce619f643000c1c1014695b42cd4a82ab9feb3791189",
+    "verification/running-job-access-stop-2026-11-17/before.log": "7f5503aeaf193b4f6ae09f7c0a0541635d5f5401c19ed2fed6a88881ef848cda"
+  },
+  "cleanup": "Actual child exits confirmed. Own fixture wallet/jobs/tenant/temp markers removed in finally. No real API/production/customer charges;full0/35,0/349 unchanged."
+}

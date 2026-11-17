@@ -1,0 +1,5 @@
+{"status":"PASS","checks":84,"completed":["actual_cli_execution","large_result_storage","predispatch_cancellation","running_cancel_completion_race","crash_timeout_explicit_recovery","bounded_scoped_drain"],"errors":[],"scope":"Six local unlinked worker criteria,actual CLI processes and own child faults;not host\/SLA\/network partition\/production\/billing\/provider acceptance","provider_calls":0,"customer_charges":0}
+{"status":"PASS","checks":10,"scope":"Own disposable MySQL connection killed by trusted child;bounded separate-process probe;confirmed child stop,manual review hold,no automatic retry\/settlement;healthy deadline"}
+{"status":"PASS","checks":12,"scope":"Real local child termination and periodic trusted health probe;not process-tree\/OS fencing"}
+PASS normal child, real deadline, confirmed stop, bounded input streaming
+{"status":"PASS","checks":28,"profiles":["project_memberships","tenant_memberships"],"scope":"Disposable DEMO wallet only;linked report start revocation and unchanged reserve,restoration,settlement replay;no production prices or customer charges"}
