@@ -12,16 +12,9 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Матрица 14 критериев](../config/decline_acceptance_gates_20261117.json): все OPEN, оставшиеся LOCAL/MANUAL/EXTERNAL действия разделены. Матрица — снимок контракта, новые bounded proofs добавляются через [overlay](../config/local_acceptance_overlay_20261116.json). Не считать завершение документационного пакета полной приёмкой сервиса/P05. [Пилотная матрица](FIRST_PILOT_ACCEPTANCE_RU.md) сохраняет NO_GO.
 
-## Последний этап: входные условия на трёх поверхностях —4/4,+4
+## Предыдущий этап: входные условия —4/4
 
-[Покрытие и остаток](../config/decline_predicate_surface_coverage_20261117.json). Закрыты выбранные группы URL/calendar/count/quality через HTTP/Store/actual CLI worker: отрицательные и положительные примеры. Runtime приложения не менялся.
-
-- [Отрицательные r2](../verification/decline-surface-extended-2026-11-17/r2/receipt.json):1453 PASS,12 профилей EN/RU/UA,156 невалидных запросов на каждой поверхности и12 корректных worker-восстановлений. URL fragment/userinfo/percent/2049bytes; daily gap/Apia/invalid timezone; negative/bool/unsafe integer/fraction/unsafe float; sampled type/complete conflict/context schema. HTTP422, атомарный отказ Store, worker FAILED без результата, исходный отчёт неизменён, тот же отклонённый key пригоден для корректного запроса.
-- [Допустимые границы r2](../verification/decline-surface-positive-2026-11-17/r2/receipt.json):265 PASS,24 профиля/worker-запуска. Generic .1→.08 за2 дня:1 alert/−20%; complete=true даёт1 совет, incomplete подавляет совет. Content safe maximum→0 с URL2048bytes и leap day:1 alert/−100%/1 совет. Content100→80 через DST с сохранением escaped URL:1 alert/−20%,sampled подавляет совет. Оба origin ×EN/RU/UA.
-
-Итого1718 проверок двух финальных режимов; повторы не суммируются как новые задачи. Повтор r2 обоснован добавлением positive-режима в общий тестовый драйвер. Первые успешные протоколы сохранены отдельно. Исходный original case set не запускался заново. Own fixture/session/server cleanup завершён, рабочие контейнеры сохранены; wallet/billing links не создавались. Корректные временные отчёты удалялись только по точному id/tenant/project/user.
-
-Это выбранные классы, не исчерпывающее доказательство всех входов/поверхностей, browser/manual/Apache/deployment или full P05. Мутация собственного durable input проверяет защиту worker; это не публичный обход report-bound подготовки.
+[Покрытие](../config/decline_predicate_surface_coverage_20261117.json),[negative r2](../verification/decline-surface-extended-2026-11-17/r2/receipt.json),[positive r2](../verification/decline-surface-positive-2026-11-17/r2/receipt.json):1453+265 PASS,HTTP/Store/actualworker URL/calendar/count/quality. Owncleanup,источник immutable,no wallet/billing. Отрицательные классы и допустимые URL2048/leap/DST/safe maximum проверены selectedscope,не exhaustive/fullP05. Повторы не суммировать; runtime вычислений не менялся.
 
 ## Предыдущие актуальные локальные доказательства
 
@@ -42,6 +35,10 @@ Restore-drill заблокирован подходящими maintenance-пра
 ## Интерпретация результата —17ноября,3/3,+3
 
 [Proof](../verification/decline-result-interpretation-2026-11-17/receipt.json):устранён пробел пояснения в отчёте безсигналов/советов. Новые decline results всегда содержат EN/RU/UA:соседнее падение≥20%;нетсигналов не исключает общего снижения;нет доказательства cause/trend/quality/fix;источник/freshness не подтверждены. 334checks/36profiles PASS,3actualPDFtext;регрессии16localdata+40contentchain PASS,PHP lint/470readable PASS. Literal100→85→72→61 по-прежнему0alerts при−39%заинтервал. Метод/числа/схема/история неизменны. Executorhash изменён только limits;старые wholeExecutorproofs исторические. Неactualbrowser/visualPDF/PDFUA/fullP05.
+
+## Видимые наблюдения независимо от советов —17ноября,3/3,+3
+
+[Proof](../verification/decline-visible-observations-2026-11-17/receipt.json):исправлен presentation gap:при sampled советы подавлены,но интервалы падения теперь показаны таблицей в serverHTML и clientUI,не только technicalJSON. Локализованы caption/6columnheaders;даты/previous/current/percent/calendar days,без создания советов.206server+194isolatedclient+163actualHTTP=563PASS.36профилей EN/RU/UA×2ветви×2origin×normal/sampled/noalert;15actualHTTPsave/render,включая3sampled. Replay/conflict/CSRF/projectACL/comparison PASS;completed=true/cleanup_errors=[];escaping проверен. PHP/JSsyntax и читаемость PASS. Расчёты/хранение/PDF не менялись;PDF уже показывает suppressed observations,не повторялся. Неmanual/mobile/Safari/fullP05.
 
 ## Следующий шаг и блокеры
 

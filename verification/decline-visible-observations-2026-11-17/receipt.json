@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "stage": "3/3_SELECTED_OBSERVATION_PRESENTATION_TASKS",
+  "criteria": [
+    "Visible localized serverHTML observation table independently of advice",
+    "Visible localized client table with literal values,column semantics and escaping",
+    "Real HTTP save/render including sampled cases and preserved replay/CSRF/ACL/comparison"
+  ],
+  "checks": {
+    "server": 206,
+    "isolated_client": 194,
+    "real_HTTP_browser": 163,
+    "total": 563,
+    "php_syntax": "PASS",
+    "javascript_syntax": "PASS"
+  },
+  "profiles": {
+    "server_and_isolated_client": 36,
+    "HTTP": 15,
+    "locales": [
+      "en",
+      "ru",
+      "ua"
+    ]
+  },
+  "source_sha256": {
+    "src/ServiceWorkbench/DeclineObservations.php": "f48e9e548ddeb6a7deba2d00d25e35146b4fa09d14cb95b685dc3c3219444344",
+    "src/ServiceWorkbench/View.php": "92b57083e010f9efa29c441a55058baea68b9aee7e368b5b183d6cf573d769c4",
+    "public/analysis_workspace.php": "c498c2716c64a93b7977aac4847fbf2f9c3d1c66f5d5af6316e1da5e1e36fc13",
+    "public/assets/js/service-workbench.js": "77e82daa8049e3331d025bf9acdcdf461d3356d23e9eecc2b4d48d0e40300608",
+    "src/ServiceWorkbench/Executor.php": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+    "tests/decline_visible_observations_20261117.php": "1feec48a1b37f54ec14df7e5ef81158336fc191e1dcaab853e2f2e7892be73c8",
+    "tests/browser_decline_observations_20261117.py": "549be23e0b127711439c43b6d4c1f1a12f4f016dabbb7403d9c7191b9d204d82",
+    "tests/browser_decline_source_http_20261117.py": "41de67de2b40017704ce5cf1ac8c73f83f40e73227623893a10ee42d7a0f1527"
+  },
+  "artifact_sha256": {
+    "verification/decline-visible-observations-2026-11-17/php.log": "44f6f5c4ad79c544a76460ecbb8c040b09b05ccef55f661e0da6f6f145bcd8fa",
+    "verification/decline-visible-observations-2026-11-17/http-run.log": "9abdff23575a2726e0d007dea4676e752cc9bb85f9a8a4b7ce6b86cd82829a64",
+    "verification/decline-visible-observations-2026-11-17/browser.log": "e682a9ae7b879caf42c826fbe4a93c056455e2f4905dbe86dda8b4b4550ad103",
+    "verification/decline-visible-observations-2026-11-17/browser.json": "1ffe3218a2749f6786ff1824022c3644d7351adb18db593acc45e9fa9a52ecc8",
+    "verification/decline-visible-observations-2026-11-17/fixtures.json": "5e5f9f51b387fb09bffc16328453627d587c71cb6521f682ca6bb1dcc1489fcd",
+    "verification/decline-visible-observations-2026-11-17/http/browser.json": "34b8836a906eaf0331833e71e3decc843b5268673d244c4c154427c1022dc3e8"
+  },
+  "commands": [
+    "docker exec existing scheduler php tests/decline_visible_observations_20261117.php verification/decline-visible-observations-2026-11-17/fixtures.json",
+    "python3 tests/browser_decline_observations_20261117.py --out verification/decline-visible-observations-2026-11-17",
+    "AIVISIORY_OBSERVATIONS_HTTP=YES AIVISIORY_SOURCE_HTTP_OUT=verification/decline-visible-observations-2026-11-17/http python3 tests/browser_decline_source_http_20261117.py"
+  ],
+  "change_scope": "Presentation only:read existing alerts into server/client tables;no new recommendations,algorithm,method version,financial or stored-result changes. PDF already displays suppressed observations;PDF code unchanged and not rerun.",
+  "cleanup": "Actual HTTP completed=true,cleanup_errors=[];own fixtures/session/server cleaned;existing containers/data retained.",
+  "limits": "Representative supplied/imported normal/sampled/no-alert cases;not full P05/contentquality,source authentication/freshness,Firefox/Safari/mobile/manual/PDFUA/host/deployment acceptance.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}
