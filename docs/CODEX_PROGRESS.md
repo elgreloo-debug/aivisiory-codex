@@ -36,9 +36,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Missing-scope receipt](../verification/decline-missing-scope-2026-11-17/receipt.json):contentбезsource→INCOMPARABLE/MISSING_SOURCE_CONTEXT;версияcomparison17ноября,historyimmutable/genericlegacyсохранены. Unit21/ownMySQLHTMLPDF21/source72/content52/calendar92/general193/period86/nested28/integrity14/legacyPASS. Неprovider/fullP05.
 
-## Source builder и HTTP — предыдущий этап2/2
+## Source builder и HTTP —2/2
 
-[Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md),[HTTP97](../verification/decline-source-http-2026-11-17/r2/browser.json). OptionalJSON/структурированныйresource,time,filterbuilder,explicitcomplete/sample;безautoauth. Chromium60+ownMySQL18,затемactualHTTP97 EN/RU/UA сreplay/conflict/CSRF/project404/comparison иowncleanup. Firstproxy/fixtureorderошибкисохранены;неruntimebugs. НеApache/rollout/manual/provider.
+[Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md),[HTTP97](../verification/decline-source-http-2026-11-17/r2/browser.json):EN/RU/UA,save/comparison/replay/conflict/CSRF/project404/owncleanup. Неmanual/provider/deploy.
 
 ## Предыдущая семантика сравнения2/2
 
@@ -68,9 +68,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Proof](../verification/decline-boundaries-2026-11-17/receipt.json):88PASS/4branch-origin,365/366,safeinteger/inputoverflow/byte-linepolicies,неpeak/PDF/hostSLA. Currentworkerрезультатынижеотдельно.
 
-## Предыдущаяchainсверка2/2
+## Предыдущая chain-сверка
 
-[Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):14gatesOPEN/0promotions,hardcoded24исправлендля12cases;646checks/36defaultprofilesStore/HTMLPDF/replay. Неfullacceptance.
+[Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):14gatesOPEN/0promotions,646checks/36profiles. Неfullacceptance.
 
 ## Предыдущие imported/browser этапы
 
