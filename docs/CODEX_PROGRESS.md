@@ -8,7 +8,7 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 ## Порученная очередь31
 
-Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто3/31:№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline;№4 — локальная цепочка рекомендаций. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
+Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто4/31:№6 — ревью применимости CLI-доказательств (не полная приёмка импортов);№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline;№4 — локальная цепочка рекомендаций. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
 
 ## Текущий P0: decline/content и P05
 
@@ -40,22 +40,22 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 Видимые наблюдения: [563PASS](../verification/decline-visible-observations-2026-11-17/receipt.json). PDF: [378PASS,358IDs сохранены](../verification/decline-pdf-final-2026-11-17/receipt.json). ACL revoked-before-claim: [16+84PASS](../verification/report-job-revocation-2026-11-17/receipt.json). NativeCLI: [125PASS](../verification/native-cli-current-review-2026-11-17/receipt.json). Это локальные scopes,неmanual/fullP05;история деталей в Git.
 
-## Stateless guard и конечные классы —17ноября
+## Локальная цепочка и общий Gateway
 
-[Proof](../verification/decline-gateway-validation-2026-11-17/receipt.json):воспроизведён обход общего secret/depth/size guard через stateless Gateway. Исправлено только для decline:validateSuppliedData делегирует существующему basic,без новых нормализаций источников.76common/typed +33actualHTTP +16localdata+46calendar+30context+1203protocol/60modes+247gatewayfixture=1651PASS;repeats не суммировать. RealHTTP обаendpoint EN/RU/UA,invalidreportнепишется,valid metrics/nochargeсохранены. Остальные35servicefullgates не повышены;247fixturechecksнефункциональнаяприёмка35услуг.
-
-[Inventory25классов](../config/decline_guard_class_inventory_20261117.json):конечный текущий canonicalcontract;CoreLDP/context/quality hashes совпадают сextendedproof,новыйboundarygap закрыт. №3 COMPLETE_LOCAL;неallvalues/allimports/fullP05/host/manual. Empty/envelope различия путей документированы. Queue2/31,+1;№2/4/5частичные.
-
-## Локальная цепочка и общий Gateway —17ноября
-
-[Advice acceptance](../verification/decline-advice-local-acceptance-2026-11-17/receipt.json):106specific+1376content+78comparison=1560PASS;8критериев текущегоdeclineконтракта приняты,№4 COMPLETE_LOCAL.16зависимостей сверены;14exact+2controlled labeldelta сcurrent smoke. НеfullP05/provider/manual/deployment. [CommonGateway fix](../verification/local-gateway-common-guard-2026-11-17/receipt.json):action_plan пропускалapi_key. Теперь весьexecuteLocal используетbasic guard безнормализацииисточника.12nondecline+76decline+247fixture+16Unicode иverified/operational/batchPASS;№5PARTIAL.
-
-[NativeCLI profile](../verification/native-cli-current-acceptance-2026-11-17/receipt.json):17assertionsPASS,17MiB/7000rows/140chunks,PHP32M peak6MiB. PilotNOтолькоtestprocess.2/4историческихsourceSHAнайдены,2невосстановленывпросмотреннойисторииинеиспользованы;№6PARTIAL. Точныйdiskreserveпосле2.916GiB<3:новыеMySQLпрогоныостановлены,нужнаsafeочистка. [Displaynames](../verification/service-display-names-2026-11-17/receipt.json):исправленыtechnicalserviceIDsвreport/history;8server+4clientPASS,35rootcatalog EN/RU/UKtitlesнепустые. ID/linkнеизменны;№14PARTIAL.
+[Advice](../verification/decline-advice-local-acceptance-2026-11-17/receipt.json):1560PASS,8критериев текущего declineконтракта;№4 COMPLETE_LOCAL. НеfullP05/provider/manual/deployment. [Общий guard](../verification/local-gateway-common-guard-2026-11-17/receipt.json):закрыт пропускapi_key через action_plan,весьexecuteLocal используетbasic безнормализацииисточника.12nondecline+76decline+247fixture+16Unicode иverified/operational/batchPASS;№5PARTIAL. [25классов](../config/decline_guard_class_inventory_20261117.json):№3COMPLETE_LOCAL текущегоcanonicalконтракта,неallservices/fullP05. [Displaynames](../verification/service-display-names-2026-11-17/receipt.json):8server+4clientPASS,35rootcatalogtitlesEN/RU/UKнепустые,ID/linkнеизменны;№14PARTIAL.
 
 ## Очистка диска и повтор заблокированных тестов —17 ноября
 
-[Отчёт](../verification/disk-audit-2026-11-17/REPORT_RU.md),[receipt](../verification/disk-audit-2026-11-17/receipt.json): безопасная очистка выполнена; около380MiB чистого прироста,свободно3.28GiB. 5cache-файлов;3пустыеInnoDBтаблицы уплотнены;78таблиц/205записей сохранены,дигесты совпадают с актуальным encryptedbackup после тестов. Одна свежая backup;binlog32–34 сохранены в одном проверенном архиве47MB,закрытый34штатноpurged,активный35сохранён. Уникальные архивы/sealedproofs/ключи/данные/активныеDockerобразы не удалены. MySQL/scheduler healthy. Ранее disk-blocked canonicalCLI39+fileimport14PASS;малый профиль,неmillionload. №6 остаётсяPARTIAL до полной сверки scope;3/31 без повышения. Старое сообщение2.916GiB выше —состояние до очистки.
+[Отчёт](../verification/disk-audit-2026-11-17/REPORT_RU.md),[receipt](../verification/disk-audit-2026-11-17/receipt.json): безопасная очистка выполнена; около380MiB чистого прироста,свободно3.28GiB. 5cache-файлов;3пустыеInnoDBтаблицы уплотнены;78таблиц/205записей сохранены,дигесты совпадают с актуальным encryptedbackup после тестов. Одна свежая backup;binlog32–34 сохранены в одном проверенном архиве47MB,закрытый34штатноpurged,активный35сохранён. Уникальные архивы/sealedproofs/ключи/данные/активныеDockerобразы не удалены. MySQL/scheduler healthy. Ранее disk-blocked canonicalCLI39+fileimport14PASS;малый профиль,неmillionload. Полная приёмка не повышена;актуальное ревью №6 ниже.
+
+## Отзыв доступа перед сохранением результата
+
+[Proof](../verification/report-result-revocation-2026-11-17/receipt.json):воспроизведён commit результата после отзыва прав ужеRUNNINGзадания. Общий ReportJobAccess удерживает tenant/projectmembership→report locks приclaim иcommit.18новых checks(two-connection serialization)+16claim+84actualworkerPASS;5static/policy/runnerконтрактовPASS. При отзыве transactionrollback,результата нет,RUNNING/revisionсохранены;после восстановления прав разрешено явное завершение. Неавтоматическаяотмена,неполная linkedfinance/otherqueueacceptance. RuntimepermissionsPASS;production/API/billingoff.
+
+## CLI:ревью применимости завершено
+
+[Proof](../verification/native-cli-applicability-final-2026-11-17/receipt.json):свереныcurrentSHAв125targeted/17nativeproofs;freshcanonical39JSONцеликом совпадает с историческимsmallprofile1001rows/32M;file14PASSпослеочистки. Native17954148bytes/7000rows/140chunks,peak6MiB under32M. Дваисторическихsourceснимка unresolved иНЕиспользуются. №6COMPLETE_LOCAL именноreview;неповышатьполныйimports:native-cli/million/host/customerexports. Queue4/31,+1.
 
 ## Следующий шаг и блокеры
 
-Продолжить №2/5 согласованной31очереди: полный локальный смысл P05 иsecurityreview;№1/3/4 COMPLETE_LOCAL. №6 требует сводной сверки оригинального scope с актуальнымиCLIproofs. Затем ручные Safari/Firefox/mobile/screen-reader/PDF-UA,реальные источники,production-like restore/host/deployment. При блокере продолжать независимое. Полные0/35 и0/349 не повышены;production/API/billing off. История подробностей в Git/receipts.
+Продолжить №2/5:полный локальный смыслP05 иsecurityreview linkedfinancialstart/settlement/otherqueues. №1/3/4/6 COMPLETE_LOCAL. РучныеSafari/Firefox/mobile/screen-reader/PDF-UA,реальныеисточники,production-like restore/host/deployment остаются. Приблокере продолжать независимое. Полные0/35 и0/349,NO_GO;production/API/billingoff.

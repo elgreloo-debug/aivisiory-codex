@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v4",
+  "version": "authorized-local-31-20261117-v5",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -49,21 +49,23 @@
       "note": "Существующая частичная реализация не равна полной приёмке пункта.",
       "evidence": [
         "verification/report-job-revocation-2026-11-17/receipt.json",
-        "verification/local-gateway-common-guard-2026-11-17/receipt.json"
+        "verification/local-gateway-common-guard-2026-11-17/receipt.json",
+        "verification/report-result-revocation-2026-11-17/receipt.json"
       ],
-      "remaining": "Полное security review,linked finance/other queues/running revocation не закрыты."
+      "remaining": "Reportclaim и commit membership проверены;полный securityreview,linkedfinance/otherqueues/cancellation остаются."
     },
     {
       "id": 6,
       "title": "Актуальность native CLI-импорта",
       "completion_condition": "Применимость исторических nativeCLI доказательств проверена;изменившиеся сценарии и оставшиеся пробелы явно отмечены.",
-      "status": "PARTIAL",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта.",
+      "status": "COMPLETE_LOCAL",
+      "note": "Закрыто ревью применимости по исходному критерию пункта6: актуальные сценарии/дельты/пробелы явно отмечены. Не полная приёмка импортов.",
       "evidence": [
         "verification/native-cli-current-review-2026-11-17/receipt.json",
-        "verification/native-cli-current-acceptance-2026-11-17/receipt.json"
+        "verification/native-cli-current-acceptance-2026-11-17/receipt.json",
+        "verification/native-cli-applicability-final-2026-11-17/receipt.json"
       ],
-      "remaining": "ТекущийnativeCLI17MiB/7000rows/32M принят;полныйисторическийcanonicalCLI scope не подтверждён,2sourceснимка невосстановлены в просмотреннойистории;новыеMySQLпрогоныblocked<3GiB."
+      "remaining": "Исторические2sourceснимка не используются;million/customerexports/host и полная приёмка не подтверждены. Diskblocker устранён,39+14 PASS."
     },
     {
       "id": 7,

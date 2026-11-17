@@ -1,0 +1,33 @@
+{
+  "status": "COMPLETE_LOCAL_REVIEW",
+  "criterion": "Task6: applicability reviewed;changed scenarios and gaps explicitly marked. Not all historical gates accepted.",
+  "evidence_sha256": {
+    "verification/native-cli-current-review-2026-11-17/receipt.json": "fdcd0646ab060f7cad8777c9334156fabc4ccefe5893ae52c7624bb2ace97ffb",
+    "verification/native-cli-current-acceptance-2026-11-17/receipt.json": "d0db48641717bcbfe4f4e24d54d9065efea356d8e0b83e11f364f4d3ea6a0a09",
+    "verification/native-cli-current-acceptance-2026-11-17/source-applicability.json": "33f312245d0b6f41d5d3b8dfbe41fbecf49f8b92d1d19a453bccfbe0cefee3d0",
+    "verification/disk-audit-2026-11-17/retry-canonical-cli/integration.json": "4b87f623243139b426611dd273f24d3b43a66e1f11006a4e078dab10781f0d76",
+    "verification/disk-audit-2026-11-17/retry-cli.log": "ae80fe4c6a89c28e0540708810bd83cc8d57c377ccbfbf6c3e323e523dd8eebf"
+  },
+  "current_source_sha256": {
+    "src/ServiceWorkbench/SourceFileReceipt.php": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+    "src/ServiceWorkbench/NativeLargeImportFile.php": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+    "tests/native_large_file_20261110.php": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
+    "src/ServiceWorkbench/LargeDataset.php": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+    "src/ServiceWorkbench/NativeBatchImport.php": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+    "scripts/import_large_dataset.php": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+    "tests/native_event_metrics_20261110.php": "3f20d49fafa113402ea85fc9b40cddb9c8796153ed14a1c3b5decc4ac5ca3446",
+    "tests/integration/native_large_cli_20261110.php": "0aa72b63f75bde912bd4d898528f373f9854ac4a9eb042e90e9f993a725d6ad6",
+    "tests/integration/native_event_atomicity_20261110.php": "915c405c7d5da9bed0244b6f50cc9fbef430f3e298e5eb9ac4f2c0ed5f256e76"
+  },
+  "native_profile": "Fresh17assertions,17954148bytes/7000rows/140chunks,32M PHP,6MiB peak;independent of unresolved historical hashes",
+  "canonical_profile": "Fresh39assertions:entire integration JSON identical to historical small-regression1001rows/32M/8MiBpeak",
+  "file_import": "Fresh14assertions PASS in retry-cli.log at commit48c4e75;import sources unchanged since that commit",
+  "historical_disposition": "Two historical source hashes found and delta reviewed;LargeDataset/NativeBatchImport historical sources unresolved and NOT reused. Current source matched fresh reviewed/native measurements. Old source-applicability kept unchanged.",
+  "remaining_gaps": [
+    "No blanket restoration of historical acceptance or full imports:native-cli criterion",
+    "No million-row,real customer export,host/RSS/deployment acceptance",
+    "Full factor/service acceptance unchanged0/35,0/349"
+  ],
+  "repeated_tests": false,
+  "reason": "Source/profile applicability and supersession review;no code change in import paths,no reason to repeat expensive tests"
+}
