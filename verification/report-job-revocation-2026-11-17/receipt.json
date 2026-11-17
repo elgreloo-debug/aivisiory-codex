@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "kind": "SCOPED_UNLINKED_REPORT_CLAIM_ACL",
+  "details": {
+    "new_checks": 16,
+    "worker_regression": 84,
+    "queue_input_static": "PASS",
+    "financial_start_static": "PASS",
+    "before": "REVOKED_REPORT_JOB_STARTED reproduced",
+    "limits": "Unlinked report jobs only,before claim. No linked financial policy change;running-job revocation/cancellation,other queue ACLs and full security acceptance remain open."
+  },
+  "source_sha256": {
+    "src/Services/OfflineJobQueue.php": "6b11668c7911c6ce1098e2af0156c9f5b4f114f8290b9a3676adda6d1691d864",
+    "src/Security.php": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+    "src/ServiceWorkbench/JobBridge.php": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+    "src/Services/JobSupervisor.php": "d6690309f9a56e71c09d7a18dbf4cb34fcee8aa1aeaf652e343ce40e8b62a3b2",
+    "tests/integration/report_job_revocation_20261117.php": "af5720cae245fc0042a4cd7530b5d525bb52671e0cc5edbaaa53840a28b9b0b0",
+    "tests/integration/local_worker_acceptance_20261117.php": "2917199633e373a2655a8aee809693831bc196d1bb7d8f4e6388d87dae1039ef"
+  },
+  "artifact_sha256": {
+    "verification/report-job-revocation-2026-11-17/after.log": "75d5700e93ec39723f619c6eb2a757073e680b66d2e6e7e0fca30a60d9373f73",
+    "verification/report-job-revocation-2026-11-17/final.log": "90cf69e79b94f15d84191c31f6a7a96167e37fe088ee2e8c69ea00f2936c08fb",
+    "verification/report-job-revocation-2026-11-17/before.log": "a9756b28a7febace22914938f0f80aa94f83e351b9b9969d9017db7afde3db63"
+  },
+  "cleanup": "Commands exited0;own fixture finally cleanup completed. No production/provider/customer charges.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}

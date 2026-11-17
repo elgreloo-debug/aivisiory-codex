@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "kind": "CURRENT_TARGETED_NATIVE_CLI_REVIEW",
+  "details": {
+    "checks": 125,
+    "breakdown": [
+      78,
+      30,
+      17
+    ],
+    "limits": "Fresh selected parser/metric/real small CLI/atomicity/replay checks only. Not all historical performance/memory gates,real customer exports,million imports or full factor acceptance."
+  },
+  "source_sha256": {
+    "scripts/import_large_dataset.php": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+    "src/ServiceWorkbench/LargeDataset.php": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+    "src/ServiceWorkbench/NativeBatchImport.php": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+    "src/ServiceWorkbench/NativeLargeImportFile.php": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+    "tests/native_event_metrics_20261110.php": "3f20d49fafa113402ea85fc9b40cddb9c8796153ed14a1c3b5decc4ac5ca3446",
+    "tests/native_large_file_20261110.php": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
+    "tests/integration/native_event_atomicity_20261110.php": "915c405c7d5da9bed0244b6f50cc9fbef430f3e298e5eb9ac4f2c0ed5f256e76"
+  },
+  "artifact_sha256": {
+    "verification/native-cli-current-review-2026-11-17/checks.log": "0f6b1110caff712d440a56f243a2154831192bbce25bb1e6fb02b2d1c648bc6e"
+  },
+  "cleanup": "Commands exited0;own fixture finally cleanup completed. No production/provider/customer charges.",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}

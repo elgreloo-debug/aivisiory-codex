@@ -1,0 +1,4 @@
+PHP Fatal error:  Uncaught LogicException: REVOKED_REPORT_JOB_STARTED in /var/www/html/tests/integration/report_job_revocation_20261117.php:15
+Stack trace:
+#0 {main}
+  thrown in /var/www/html/tests/integration/report_job_revocation_20261117.php on line 15

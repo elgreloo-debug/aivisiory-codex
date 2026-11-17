@@ -1,0 +1,92 @@
+{
+  "version": "decline-local-claims-20261117-v1",
+  "review_kind": "CURRENT_STATIC_CONTRACT_REVIEW_WITH_SCOPED_HISTORICAL_AND_CURRENT_EVIDENCE",
+  "contract_document": "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+  "claims": [
+    {
+      "id": "branch-selection",
+      "statement": "Две ветви generic_history/content_daily;наличие content_context требует строгой проверки без fallback.",
+      "source": "src/ServiceWorkbench/Executor.php",
+      "evidence": "verification/decline-surface-predicates-2026-11-17/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "id": "origins",
+      "statement": "Absent origin→USER_SUPPLIED_DATA;только явный USER_IMPORTED;это не подтверждение провайдера.",
+      "source": "src/ServiceWorkbench/Executor.php",
+      "evidence": "verification/decline-branch-origins-2026-11-17/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "id": "adjacent-threshold",
+      "statement": "Соседнее падение≥20%,previous>0,canonicaldecimal;не совокупный тренд/причина/качество.",
+      "source": "src/Services/LocalDataProcessors.php",
+      "evidence": "verification/decline-numeric-oracle-2026-11-17/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "id": "content-identity",
+      "statement": "Одна страница/метрика/count/day/IANA/complete,consecutive dates;generic не обещает эту идентичность.",
+      "source": "src/ServiceWorkbench/DeclineContentContext.php",
+      "evidence": "verification/decline-surface-extended-2026-11-17/r2/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "id": "quality",
+      "statement": "sampled/incomplete сохраняет наблюдения без советов;content incomplete конфликтует с complete=true.",
+      "source": "src/ServiceWorkbench/DeclaredQuality.php",
+      "evidence": "verification/decline-surface-positive-2026-11-17/r2/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "id": "source-freshness",
+      "statement": "USER_DECLARED и analyzed_at не подтверждают подлинность/полноту/свежесть выгрузки.",
+      "source": "src/ServiceWorkbench/Executor.php",
+      "evidence": "verification/decline-result-interpretation-2026-11-17/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "id": "durable-boundaries",
+      "statement": "local_analyze stateless;Store durable/replay/ACL;JobBridge frozen authorized input;unlinked claim rechecks membership.",
+      "source": "src/ServiceWorkbench/JobBridge.php",
+      "evidence": "verification/report-job-revocation-2026-11-17/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "id": "visible-evidence",
+      "statement": "Наблюдения видны независимо от советов;нетalerts≠нетобщегопадения.",
+      "source": "src/ServiceWorkbench/DeclineObservations.php",
+      "evidence": "verification/decline-visible-observations-2026-11-17/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    },
+    {
+      "id": "pdf-display",
+      "statement": "Числа канонические,общие шаги группируются только при точном совпадении;индивидуальные данные не переписываются.",
+      "source": "src/ServiceWorkbench/DeclinePdfSections.php",
+      "evidence": "verification/decline-pdf-final-2026-11-17/receipt.json",
+      "review": "SUPPORTED_WITH_EXPLICIT_LIMITS"
+    }
+  ],
+  "source_sha256": {
+    "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "a332e24be91f89ff8c9790d64a1104e2a60b8a338d2d0e8896dcd43432a684e1",
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclineObservations.php": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+    "src/ServiceWorkbench/DeclinePdfSections.php": "9cc38fce169e4eeb7bb29d991da5cace6848e87f9292abbeb9e2d60d44cbb1e1",
+    "src/ServiceWorkbench/Executor.php": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+    "src/ServiceWorkbench/JobBridge.php": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/Services/OfflineJobQueue.php": "6b11668c7911c6ce1098e2af0156c9f5b4f114f8290b9a3676adda6d1691d864"
+  },
+  "not_claimed": [
+    "Полный P05 DecliningContent не равен одному соседнему dailythreshold",
+    "Статистическая значимость/причина/качество/исправление не установлены",
+    "Происхождение/ownership/полнота/freshness реальных источников не проверены",
+    "Полная human/manual/PDFUA/host/deployment/financial приёмка не завершена"
+  ],
+  "historical_proof_policy": "Evidence links describe their recorded scopes. This is a source review,not a rerun or global reacceptance of all old hashes.",
+  "local_task_1": "COMPLETE_CURRENT_IMPLEMENTED_CONTRACT_REVIEW",
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO"
+}
