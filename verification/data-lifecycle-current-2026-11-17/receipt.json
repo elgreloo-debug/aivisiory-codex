@@ -1,0 +1,78 @@
+{
+  "status": "COMPLETE_LOCAL",
+  "tasks": [
+    18,
+    19
+  ],
+  "scope": "Current local project purge/account access erasure and temporary-import retention mechanism;ownfixtures only",
+  "checks": {
+    "lifecycle_backend": 66,
+    "lifecycle_HTTP": 30,
+    "lifecycle_UI_policy": 17,
+    "retention_inventory": 86,
+    "retention_preview_scope": 7,
+    "retention_atomicity": 17
+  },
+  "repeat_policy": "Initial/final lifecycle run retained;66counts only once. Scope overlap exists between lifecycle and retention;not full service acceptance.",
+  "criteria": {
+    "18": [
+      "owner/admin and tenant isolation",
+      "archived project and explicit hostname/hash/key confirmation",
+      "plan changed and replay conflicts",
+      "active jobs/monitoring/imports and financial links prevent unsafe purge",
+      "project/account legalholds",
+      "unknown schema failclosed",
+      "derived child deletion order and transaction/audit rollback",
+      "password reauth/CSRF and session revocation;shared content and financial/audit records retained and disclosed"
+    ],
+    "19": [
+      "read-only inventory and preview with no deletion authorization",
+      "temporary expiry and terminal-only age threshold",
+      "legalhold exclusion in preview and actual cleanup",
+      "bounded limit and repeated cleanup no-op",
+      "audit failure rolls back removed content",
+      "completed reports/recent terminal states preserved",
+      "unreviewed tables block project purge;business retention periods not inferred"
+    ]
+  },
+  "test_hardening": [
+    "Legacy lifecycle fixture refuses global cleanup when other eligible candidates exist",
+    "HTTP proof output validates path and refuses symlinks/sealed/reused output",
+    "New retention test refuses nonempty preexisting cleanup candidates"
+  ],
+  "first_retention_attempt": "Fixture setup error:creating second import normally expires earlier stale import. Corrected by creating both before setting expiry. No runtime defect claimed;failure log preserved.",
+  "source_sha256": {
+    "src/DataLifecycle/ProjectErasure.php": "2ed643b5ad9b275218e1e207c59fcf5187ff9e20a27f89fc8a8d6645959384c6",
+    "src/DataLifecycle/AccountErasure.php": "3504c951862c059c6c05bb9dbef490ce22019e4f8d482efb12ca8a40ac161cbc",
+    "src/DataLifecycle/LegalHold.php": "da8ce8ae9b7247bcd0c5ff53c1a24f93d24cae4e39166f5b5735dad2d6afa6a7",
+    "src/DataLifecycle/Policy.php": "6411570635f5a8616d47ca72003f3fb89ff0f1c9ae1dd594e415b0288b18161b",
+    "src/DataLifecycle/RetentionInventory.php": "2aacd1757728142bf97c2457e3487c8d44fa7935ef90d13a96a104dc6c3ec2d7",
+    "src/ServiceWorkbench/BatchImport.php": "f210506a0d6ca26e77e96bb9c9f0fc4349cc42caa4ad5e092bb8e8e138d89830",
+    "tests/integration/data_lifecycle.php": "d2d4a84bcca86288d7e36eac12c7f59787e5f51aa11776b0b4522ca964e790c2",
+    "tests/integration/data_lifecycle_http.py": "0095b73c967ae354be7ce764b8d089e6cbe56d7a465ce92f5cb3c213765d1bef",
+    "tests/integration/retention_atomicity_20261117.php": "907a7a9dcf7f0e540804d82aca88c4ffa1fd472e8634dc3e518324a55da0e542",
+    "tests/retention_inventory_20261109.php": "81307745d98af45631ab94a693aa70f30f8d175a08ce121fa12e423757c0ac8d",
+    "tests/integration/retention_preview_scope_20261116.php": "777174691386163d5a87ce5ea5c93990cdc8c575b5c10d6ebd8c25e88c88228d",
+    "tests/data_lifecycle_ui.php": "2d1fc6e635831070489c7435fc7a8392a838376414cde7c0d26c4757ed05d037",
+    "config/data_lifecycle_policy.json": "ff7bbb65300a9423b470b8cbd89ff134c89c516c644a0d3da68c78b6428a85d0"
+  },
+  "artifacts": {
+    "verification/data-lifecycle-current-2026-11-17/checks.log": "a6dc1007825826fcd839f34f23e96a3f0e4236517f3b8437b64b664a0469849d",
+    "verification/data-lifecycle-current-2026-11-17/retention.log": "03e556e3c8038011263bfe490c711fa30588da60538039607dbdb336b1334736",
+    "verification/data-lifecycle-current-2026-11-17/lifecycle-final.log": "34b5f4e478bd02409e3dbe5183f7cbe53a78ec0ee56cde2e52e7984f40125135",
+    "verification/data-lifecycle-current-2026-11-17/http.log": "871901e6af4600d99f5db28852a7affe9a9851ffbb87573d5759be2e8d6e1e18",
+    "verification/data-lifecycle-current-2026-11-17/retention-final.log": "68b287cf4dfa2853b92957bf4f1d43d4cc8cc927bb5195fb9a4d731672ca7fd5",
+    "verification/data-lifecycle-current-2026-11-17/http/http.json": "f3f7d400c6f8b8545c9b55246cc335e675eac0a0b54e12c61b34f57f2e60e30c",
+    "verification/data-lifecycle-current-2026-11-17/fixture-runs/20261117-130534-8be86f1a/integration.json": "d0e3b21e23efbda55d20256e82dd038a4e1ad7c6cf184672dab9c3abf80ef586",
+    "verification/data-lifecycle-current-2026-11-17/fixture-runs/20261117-130853-21f29f0e/integration.json": "d0e3b21e23efbda55d20256e82dd038a4e1ad7c6cf184672dab9c3abf80ef586"
+  },
+  "limits": [
+    "No deletion of user records or actual backup;only own testfixtures",
+    "No automatic retention schedule enabled",
+    "Temporary-import lifecycle only;business/legal durations remain unapproved/null in inventory",
+    "Account closure pseudonymizes login/revokes local access;shared/financial/audit records retained;remote OAuth revocation not performed",
+    "HTTP devserver loopback only;manual browser/production/host acceptance separate",
+    "Full services0/35,factors0/349 unchanged;production/API/customerbillingoff"
+  ],
+  "cleanup": "Commands exit0;ownfixtures and temporary server cleaned in finally. Ownnew proof dirs consolidated;own pycache removed."
+}

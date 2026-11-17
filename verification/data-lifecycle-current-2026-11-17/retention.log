@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: dryrun eligible count in /var/www/html/tests/integration/retention_atomicity_20261117.php:9
+Stack trace:
+#0 /var/www/html/tests/integration/retention_atomicity_20261117.php(17): rat()
+#1 {main}
+  thrown in /var/www/html/tests/integration/retention_atomicity_20261117.php on line 9

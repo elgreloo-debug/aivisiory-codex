@@ -8,7 +8,7 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 ## Порученная очередь31
 
-Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто6/31:№16 — локальные отказы worker/MySQL;№17 — локальный мониторинг;№6 — ревью применимости CLI-доказательств (не полная приёмка импортов);№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline;№4 — локальная цепочка рекомендаций. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
+Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто8/31:№18 — локальный lifecycle;№19 — локальный retention;№16 — локальные отказы worker/MySQL;№17 — локальный мониторинг;№6 — ревью применимости CLI-доказательств (не полная приёмка импортов);№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline;№4 — локальная цепочка рекомендаций. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
 
 ## Текущий P0: decline/content и P05
 
@@ -42,6 +42,10 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Мониторинг](../verification/local-monitoring-final-2026-11-17/receipt.json):199PASS(finalprofiles,повторынесуммировать). Найден/исправленреальныйпробел:FAILEDhealthприMySQLoutageнепосылалalert. Теперьhealthfailure/NEEDS_REVIEWсоздаютprivateallowlisted/deduplicatedсигнал;recoveryпроверен,uncertainнеперезапускается. Offline/SEO/syntheticGroqstale/backlog/review,readiness/notificationerrors,дисковыеboundary/privatealertsPASS. №17COMPLETE_LOCAL:локальныйspool,неemail/production/hostENOSPC/SLA. Своиfixtures/tempочищены. Очередь6/31,+2;35/349неповышены.
 
+## Lifecycle/retention —№18/19COMPLETE_LOCAL
+
+[Proof](../verification/data-lifecycle-current-2026-11-17/receipt.json):66backend+30actualHTTP+17UIpolicy;86inventory+7preview+17atomicretentionPASS. Толькосвоиfixtures:projectpurge/accountpseudonymization/CSRF/reauth/ACL/replay/schemafailclosed/childorder/holds/activework/financialexceptions/auditrollback. Retention:dryrun/age/limit/holds/idempotency/completedreportexceptions;аудитныйсбойоткатываеточистку. Тестыукреплены:глобальнаяочистканезапускаетсяприпрежнихкандидатах;HTTPoutнеперезаписываетsealedproof. ПервыйretentionFAIL —порядокfixtures,исправленбезruntimeправки. Business/legalсрокинепридуманы,автосcheduleнеактивирован;удалялитькотестовыезаписи. Удалениеаккаунтасохраняетshared/financial/audit,remoteOAuthrevocationнеподтверждён. Очередь8/31,+2;35/349неповышены.
+
 ## Следующий шаг и блокеры
 
-P0:№2/5(P05/полныйsecurityreview),№18/19(data lifecycle/retention). №1/3/4/6/16/17COMPLETE_LOCAL. Manualбраузеры/mobile/screen-reader/PDF-UA,реальныеисточники,restore/host/deploymentостаются. Полные0/35,0/349,NO_GO;production/API/billingoff.
+P0:№2/5(P05/полныйsecurityreview);далееP1импорт/result/history/UIпоочереди. №1/3/4/6/16/17/18/19COMPLETE_LOCAL. Businessretentiondurations/productionдоступы/realexports/manualбраузеры/PDF-UA/restore/hostостаютсявнешнимиусловиями. Полные0/35,0/349,NO_GO;production/API/billingoff.
