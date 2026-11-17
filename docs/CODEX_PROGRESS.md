@@ -1,94 +1,42 @@
-# Краткий журнал Codex — 17 ноября 2026
+# Точка продолжения Codex — 17 ноября 2026
 
 ## Порядок и ограничения
 
-Владелец поручил автономно выполнять доступные задачи по [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), не останавливаться после каждого пакета. Production, публикации, платежи и реальные API не включать. Полная приёмка 0/35 и 0/349; baseline146 bounded/203unproven не повышен. Старый decline7/8 — отдельный исторический scope.
+Работать автономно по AGENTS.md и [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), продолжая независимые разрешённые пункты. Production, публикации, платежи и реальные API выключены. Полная приёмка **0/35 сервисов, 0/349 факторов, NO_GO**. Исторический baseline:146 bounded/203 unproven; ограниченные тесты эти счётчики не повышают. [Baseline r22](../verification/acceptance-control-2026-11-10-r22/summary.json).
 
-## Исторические ограничения
+Restore-drill заблокирован подходящими maintenance-правами. Предыдущий wildcard ALL PRIVILEGES отклонён auto-review; отказ не обходить, права приложения не расширять. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Данные, ключи, backup и sealed proofs сохранять.
 
-RestoreBLOCKED maintenanceправами;wildcardALLPRIVILEGES ранееотклонёнauto-review,необходить. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Данные/keys/backup/sealedproofsсохранены.
+## Текущий P0: decline/content и P05
 
-## Пилот decline/content — ограниченная область
+[Канонический контракт](DECLINE_CANONICAL_CONTRACT_RU.md): generic_history и content_daily × USER_SUPPLIED_DATA/USER_IMPORTED. Generic описывает переданные наблюдения; content — заявленные page/metric/count/IANA/complete/day,2–365 точек. Точное условие соседнего падения20% не устанавливает причину, качество контента, статистический тренд или успешное исправление. Источник не аутентифицирован; analyzed_at не подтверждает свежесть выгрузки.
 
-Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calendar/quality guards,evidence→advice→HTML/PDF→MySQL/replay. Источник не внешневерифицирован. [Матрица](FIRST_PILOT_ACCEPTANCE_RU.md),[sustained](../verification/decline-content-sustained-2026-11-15/receipt.json),[advice](../verification/decline-content-advice-calendar-2026-11-15/receipt.json),[calendar](../verification/decline-content-calendar-2026-11-15/receipt.json),[URL](../verification/decline-content-url-2026-11-15/receipt.json). РучныеSafari/screen-reader/PDF-UA,max-report/endurance иполнаясверка открыты;старыеruntime hashes исторические.
+[Матрица 14 критериев](../config/decline_acceptance_gates_20261117.json): все OPEN, оставшиеся LOCAL/MANUAL/EXTERNAL действия разделены. Матрица — снимок контракта, новые bounded proofs добавляются через [overlay](../config/local_acceptance_overlay_20261116.json). Не считать завершение документационного пакета полной приёмкой сервиса/P05. [Пилотная матрица](FIRST_PILOT_ACCEPTANCE_RU.md) сохраняет NO_GO.
 
-## Raw import
+## Последний этап: входные условия на трёх поверхностях —4/4,+4
 
-[Контракт](RAW_SOURCE_IMPORT_RU.md),[receipt](../verification/raw-source-import-2026-11-15/receipt.json):2/2local,46MySQL/11header/64ChromiumPASS;16MiB/hash/rowsbefcreate,normalizedpilotbypassclosed. Flagoff,deploypost_max_size17Mнедоказан;неcluster/SLA/fullserviceacceptance.
+[Покрытие и остаток](../config/decline_predicate_surface_coverage_20261117.json). Закрыты выбранные группы URL/calendar/count/quality через HTTP/Store/actual CLI worker: отрицательные и положительные примеры. Runtime приложения не менялся.
 
-## Сохранённое состояние
+- [Отрицательные r2](../verification/decline-surface-extended-2026-11-17/r2/receipt.json):1453 PASS,12 профилей EN/RU/UA,156 невалидных запросов на каждой поверхности и12 корректных worker-восстановлений. URL fragment/userinfo/percent/2049bytes; daily gap/Apia/invalid timezone; negative/bool/unsafe integer/fraction/unsafe float; sampled type/complete conflict/context schema. HTTP422, атомарный отказ Store, worker FAILED без результата, исходный отчёт неизменён, тот же отклонённый key пригоден для корректного запроса.
+- [Допустимые границы r2](../verification/decline-surface-positive-2026-11-17/r2/receipt.json):265 PASS,24 профиля/worker-запуска. Generic .1→.08 за2 дня:1 alert/−20%; complete=true даёт1 совет, incomplete подавляет совет. Content safe maximum→0 с URL2048bytes и leap day:1 alert/−100%/1 совет. Content100→80 через DST с сохранением escaped URL:1 alert/−20%,sampled подавляет совет. Оба origin ×EN/RU/UA.
 
-Полные0/35,0/349,146bounded/203unproven;[baseline](../verification/acceptance-control-2026-11-10-r22/summary.json). Productiondispatch/billingoff;цены/deploymentнеподтверждены. [Groq](GROQ_CLOSURE_RU.md). Историческиепруфы применятьпосле scope/hashesсверки.
+Итого1718 проверок двух финальных режимов; повторы не суммируются как новые задачи. Повтор r2 обоснован добавлением positive-режима в общий тестовый драйвер. Первые успешные протоколы сохранены отдельно. Исходный original case set не запускался заново. Own fixture/session/server cleanup завершён, рабочие контейнеры сохранены; wallet/billing links не создавались. Корректные временные отчёты удалялись только по точному id/tenant/project/user.
 
-## Предыдущая устойчивость
+Это выбранные классы, не исчерпывающее доказательство всех входов/поверхностей, browser/manual/Apache/deployment или full P05. Мутация собственного durable input проверяет защиту worker; это не публичный обход report-bound подготовки.
 
-[Queuebudget](../verification/shared-queue-budget-2026-11-15/receipt.json),[webbudget](../verification/web-budget-policy-2026-11-16/receipt.json),[HTTPfaults](HTTP_TRANSACTION_FAULTS_RU.md):boundedпроверки/кандидаты,неrollout/hostSLA/financialacceptance. Подробнаяисторияиscopeвreceipts;неповторятьбезоснования.
+## Предыдущие актуальные локальные доказательства
 
-## Предыдущие6/6локальныхзадач
+- [Surface original3/3](../verification/decline-surface-predicates-2026-11-17/receipt.json):337 PASS/12 профилей,duplicate date/numeric string/null content/timezone conflict. Initial harness FAIL: wallets вместо wallet_accounts; исправлена оснастка, runtime не менялся. Этот старый driver hash исторический; runtime hashes сверены новым этапом.
+- [Числовой oracle1/1](../verification/decline-numeric-oracle-2026-11-17/receipt.json):122 пары, независимый Fraction на канонических PHP-числах,subnormal/maxfinite/пороговые соседи/safe integer. Только числовой предикат, не весь сервис.
+- [Local worker6/6](../verification/local-worker-stage-2026-11-17/receipt.json):84 основных checks,8 regression scripts,35 DEMO financial checks. Actual CLI4branch-origin,large358alerts,cancel/idempotence,RUNNING denial,crash/kill/timeout/SQLrollback+NOWAIT/noautoretry/scopeddrain. Исправлен native result budget2MiB generic/6MiB content;default/provider1MiB. Не host/SLA/network/deployment/linked finance.
+- [File browser5/5](../verification/decline-file-http-2026-11-17/receipt.json):124 HTTP/17 shared native PASS,Chromium JSON/CSV/reopen/reanalysis. [Imported chain](../verification/decline-imported-chain-2026-11-17/receipt.json),[branch origins](../verification/decline-branch-origins-2026-11-17/receipt.json),[input quality](../verification/decline-input-quality-matrix-2026-11-17/receipt.json),[boundaries](../verification/decline-boundaries-2026-11-17/receipt.json). Старые proofs применять после проверки source/scope.
+- [Source HTTP](../verification/decline-source-http-2026-11-17/r2/browser.json),[comparison semantics](../verification/decline-comparison-semantics-2026-11-17/receipt.json),[missing scope](../verification/decline-missing-scope-2026-11-17/receipt.json):EN/RU/UA,scope/replay/conflict/CSRF/project isolation,без ложной причинности;история неизменна.
 
-[Список](LOCAL_SIX_TASKS_RU.md),[deadlinecontract](HTTP_WALL_DEADLINE_RU.md). Browserretry/selectedDBfaults/storage/health/deadlineзакрытыselectedscope;неingress/hostSLA/deployment/35/349. Detailsвlinkedproofs.
+## Общие технические основания
 
-## Предыдущий выбранный список10/10
+[Raw source import](RAW_SOURCE_IMPORT_RU.md):байты/hash/строки до создания;flag off,production post_max_size17M не подтверждён. [Queue budget](WORKER_QUEUE_BUDGETS_RU.md),[HTTP deadline](HTTP_WALL_DEADLINE_RU.md),[финальные10локальных](FINAL_LOCAL_TEN_20261116_RU.md) — локальные scopes,не rollout/hostSLA. [Groq остаток](GROQ_CLOSURE_RU.md):Actions happy path не заменяет deployment-secret,полный смысл,эксплуатацию и настоящий invoice/usage-export. Реальные клиентские цены не утверждены. Не повторять общую регрессию/PDF/load/million imports без изменения соответствующего кода или нового риска.
 
-[Итог/границы](FINAL_LOCAL_TEN_20261116_RU.md),[список](../config/local_next_ten_tasks_20261116.json):HTTPguards/JobBridge/security/PDFregression закрытыselectedscope. Неfullproject/manualPDFUA/source/deployment;пруфынеповторятьбезоснования.
+## Следующий шаг и блокеры
 
-## Предыдущая защита сравнения
+Следующий P0 — содержательное ревью достаточности классов контракта и соответствия обещаний UI/P05: не подменять полную приёмку бесконечным добавлением похожих тестов. Проверить оставшиеся классы только при выявленном пробеле. Дальше ручные Safari/Firefox/mobile/screen-reader/PDF-UA, подлинность/полнота/актуальность реальных источников и production-like restore/host/deployment. Для внешних шагов нужны подходящие доступы/данные; ключи в чат не запрашивать. При блокере продолжать независимую разрешённую работу.
 
-[Missing-scope receipt](../verification/decline-missing-scope-2026-11-17/receipt.json):contentбезsource→INCOMPARABLE/MISSING_SOURCE_CONTEXT;версияcomparison17ноября,historyimmutable/genericlegacyсохранены. Unit21/ownMySQLHTMLPDF21/source72/content52/calendar92/general193/period86/nested28/integrity14/legacyPASS. Неprovider/fullP05.
-
-## Source builder и HTTP —2/2
-
-[Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md),[HTTP97](../verification/decline-source-http-2026-11-17/r2/browser.json):EN/RU/UA,save/comparison/replay/conflict/CSRF/project404/owncleanup. Неmanual/provider/deploy.
-
-## Предыдущая семантика сравнения2/2
-
-[Receipt](../verification/decline-comparison-semantics-2026-11-17/receipt.json):78semantic/106HTTP/222scalar/72HTMLPDF/86periodPASS;no-cause/trend/fix/seasonality/overlap note,неfullP05. Историянеизменна.
-
-## Полная traceability
-
-[Overlay](../config/local_acceptance_overlay_20261116.json):14service/P05criteriaимеютboundedссылки/scope/конкретныеremaininggates. Baselinehashпроверен,всеOPEN/0promotions. Историческиепруфынеповышатьбезsource/scopeпроверки.
-
-## Branch inventory
-
-[Inventory](../config/decline_branch_inventory_20261117.json):2calculationbranches×2origins,emptyNEEDS_DATA/sourcequalitymodifiers. HTML/Groqimportнеподдержаныdecline;SUPPORTEDнерасширять. Полныйscopeнепринят.
-
-## Реестр contentdaily
-
-[Proof](../verification/decline-registered-mode-2026-11-17/receipt.json):literalfixture/manifest,protocol44/Store132/selection10PASS. Genericрежимсохранён,35services/349factors/60modes. Толькоboundedselectedcoverage.
-
-## Branch-origin4/4
-
-[Proof](../verification/decline-branch-origins-2026-11-17/receipt.json):439PASS/12profiles,numericparity/provenance/replay/originconflicts/immutablehistory. Неfullpredicateacceptance.
-
-## Input/quality4/4
-
-[Proof](../verification/decline-input-quality-matrix-2026-11-17/receipt.json):1050PASS/12profiles,invalid/empty/qualityatomicrejection,no poisonedkey,observationsnotfalsezero/advicegate. Неexhaustive/fullacceptance.
-
-## Предыдущие boundaries4/4
-
-[Proof](../verification/decline-boundaries-2026-11-17/receipt.json):88PASS/4branch-origin,365/366,safeinteger/inputoverflow/byte-linepolicies,неpeak/PDF/hostSLA. Currentworkerрезультатынижеотдельно.
-
-## Предыдущая chain-сверка
-
-[Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):14gatesOPEN/0promotions,646checks/36profiles. Неfullacceptance.
-
-## Предыдущие imported/browser этапы
-
-[Importedchain4/4](../verification/decline-imported-chain-2026-11-17/receipt.json):859chain/28jobbindingPASS;trustedexecute не был actualworker. [Filebrowser5/5](../verification/decline-file-http-2026-11-17/receipt.json):124HTTP/17sharednativePASS,desktopChromiumJSON/CSV/reopen/reanalysis,readgeneration/pending/errorfixes. Неmanual/Safari/provider/fullacceptance;новыйworkerниже.
-
-## Localworker —17ноября,6/6
-
-[Критерии](LOCAL_WORKER_ACCEPTANCE_20261117_RU.md),[proof](../verification/local-worker-stage-2026-11-17/receipt.json):84checks/8regressions/35DEMOfinancialPASS. ActualCLI4branchorigin,large358alerts,cancel/idempotence,RUNNINGdeny,crash/kill/timeout/SQLrollback+NOWAIT/noautoretry/scopeddrain. Исправленscopedresultbudget:2MiBgeneric/6MiBcontent;default/provider1MiB. Неhost/SLA/network/deployment/linkedfinance/fullacceptance. Исторические initialFAIL сохранены.
-
-## Контракт и приёмочная матрица —17ноября,3/3,+3
-
-[Контракт](DECLINE_CANONICAL_CONTRACT_RU.md):2ветви/2origin,canonicaldataset/result,входныепредикаты,exact20% и границы freshness/обещаний. [Матрица](../config/decline_acceptance_gates_20261117.json):все14gateOPEN,remaining LOCAL/MANUAL/EXTERNAL;устаревший worker-блокер обновлён. [Статическая проверка](../verification/decline-contract-review-2026-11-17/receipt.json):ссылки,hashes,baseline,14IDs,нулевые promotions. Это3/3 документационных пункта,неприёмкасервиса. СледующийP0:предикат→независимыйoracle→исполнительнаяповерхность;затем manual/source/restore/host/deployment. Полные0/35,0/349,NO_GO;production/API/billingoff.
-
-
-## Независимый числовой oracle —17ноября,1/1,+1
-
-[Proof](../verification/decline-numeric-oracle-2026-11-17/receipt.json):122 пары PASS, Fraction независимо проверяет alert на канонических PHP-числах: zero/subnormal/maxfinite, соседние float вокруг порога, safeintграницы generic/content. Networknone/read-only disposablePHP,безБД/API;runtimeнеизменён. Неexhaustive/percent-rounding/всеповерхности. СледующийP0:сопоставить остальныепредикаты сoracle и HTTP/Store/worker;manual/source/deployгейтыоткрыты.
-
-## Входные предикаты:HTTP/Store/worker —17ноября,3/3,+3
-
-[Proof](../verification/decline-surface-predicates-2026-11-17/receipt.json),[покрытие/остаток](../config/decline_predicate_surface_coverage_20261117.json):337PASS/12profiles EN/RU/UA. Duplicate-date/numeric-string в2ветвях/2origin;null-content/timezone-conflict вcontent. HTTP422+samekeyrecovery,Storeatomicrejection,36actualworkerFAILEDбезresult+12validrecovery;sampled сохраняетalertбезadvice,sourceimmutable,0wallet/no billinglink. Ownfixtures/session/servercleanupPASS. InitialharnessFAIL:wallets→wallet_accounts,неruntimebug. Runtimeнеизменён;неexhaustive/Apache/manual/production. СледующийP0:остальныеcontentURL/keys/calendar/count/qualityпредикаты→поверхности;полные0/35,0/349,NO_GO.
+История и подробные receipts остаются в Git и профильных каталогах. Полные0/35 и0/349 не повышены;production/API/billing off.
