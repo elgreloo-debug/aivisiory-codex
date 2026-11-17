@@ -1,4 +1,4 @@
-# Краткий журнал Codex — 16 ноября 2026
+# Краткий журнал Codex — 17 ноября 2026
 
 ## Порядок и ограничения
 
@@ -44,10 +44,12 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 
 Выбранные10/10 — локальные scopes, не весь проект. Следующий P0: сверить содержательные пробелы полного контракта decline/content и факторов с текущими доказательствами; закрывать независимые смысловые критерии, не накапливать повторные технические тесты. Полные0/35,0/349,NO_GO. Открыты ручные Safari/screen-reader/PDFUA, реальные источники/выгрузки, restore с разрешённой maintenance-конфигурацией и production-гейты. Capacity/binlog контролировать; автоматизацию не приостанавливать по завершении только этого списка.
 
-## Смысловая сверка — следующий пакет16ноября
+## Смысловые границы и источники
 
-[12 критериев и четыре контрпримера](PILOT_SEMANTIC_GAPS_20261116_RU.md), [machine](../config/pilot_semantic_gap_review_20261116.json). Новые gradual−39%/repeating dips/partial recovery/low-volume:4/4 проверены; всего12 независимых cases, Fraction/Decimal/calendar12 иPHP1356PASS(4метрики×3локали). Runtime не изменён, PDF/БД/нагрузка/API не повторялись. Полные0/35,0/349; selected10/10 прежнего списка неизменны. Следующий P0: сопоставимость источников/фильтров и границы полного контракта; ручные/external/restore/SLA блокеры вматрице. Не считать четыре fixtures полной смысловой приёмкой.
+[Матрица и контрпримеры](PILOT_SEMANTIC_GAPS_20261116_RU.md):gradual−39%/repeating dips/partial recovery/low-volume,12cases/Fraction-oracle иPHP1356PASS. Следом72source/no-alert checks EN/RU/UA. Это synthetic bounded доказательства,неfullP05;историческиеhashes не blanketcurrent.
 
-## Сопоставимость источников —2/2 локальных критериев
+## Отсутствующий source scope —17ноября,1/1,+1
 
-[Дополнение к смысловой матрице](PILOT_SEMANTIC_GAPS_20261116_RU.md):72PASS EN/RU/UA. Разныеproperty/provider/filters/dimensions несопоставимы;matchingmalformed не допускается;sampled подавляетadvice/comparison;ключи нормализуются. Новый gradual no-alert черезHTML/PDF сохраняетunverified и не заявляетисправление. Runtime/БД/API не изменены. Это2/2 выбранных проверок,+2;неприёмка источника/P05. СледующийP0: метаданные отсутствуют с обеихсторон — формально одинаковый пользовательский ряд не подтверждает одинаковыефильтры; проработать fail-closed контракт безпереписывания истории. Полные0/35,0/349,NO_GO.
+[Исправление и ограничения](PILOT_SEMANTIC_GAPS_20261116_RU.md),[receipt](../verification/decline-missing-scope-2026-11-17/receipt.json). Reproduced обаcontentreportsбезsource→COMPARABLE;теперь MISSING_SOURCE_CONTEXT/INCOMPARABLE/changes[]. Версияcomparison17ноября,числоваяметодика прежняя,историянеизменна,genericlegacyсохранён. Новый21 иownMySQL/HTML/PDF21PASS;source72/content52/calendar92/sourcegeneral193/period86/nested28/integrity14/legacyPASS. 470sourcepermissionsPASS. Production/API/billingoff,полные0/35,0/349,NO_GO.
+
+СледующийP0: клиентский ввод source scope и понятное объяснение отсутствующих метаданных безподстановки фиктивногоcomplete. Реальнаяподлинность,manualSafari/screen-reader/PDFUA,maintenance restore,host/SLA иdeployment открыты. Продолжать доступную локальную очередь; не объявлятьвесьпроект готовым.

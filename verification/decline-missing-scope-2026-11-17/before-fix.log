@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: BOTH_ABSENT_MUST_NOT_COMPARE in /var/www/html/tests/decline_missing_scope_20261117.php:6
+Stack trace:
+#0 /var/www/html/tests/decline_missing_scope_20261117.php(10): missingScope()
+#1 {main}
+  thrown in /var/www/html/tests/decline_missing_scope_20261117.php on line 6
