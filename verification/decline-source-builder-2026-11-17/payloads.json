@@ -1,0 +1,104 @@
+[
+  {
+    "locale": "en",
+    "data": {
+      "history": [
+        {
+          "date": "2026-01-01",
+          "value": 100
+        },
+        {
+          "date": "2026-01-02",
+          "value": 50
+        }
+      ],
+      "content_context": {
+        "page_url": "https://example.com/article",
+        "metric": "clicks",
+        "unit": "count",
+        "timezone": "UTC",
+        "period": "day",
+        "complete": true,
+        "source": "USER_DECLARED"
+      },
+      "_source_context": {
+        "property": "example.com",
+        "timezone": "UTC",
+        "filters": {
+          "country": "UA",
+          "device": "mobile"
+        },
+        "complete": true,
+        "sampled": false
+      }
+    }
+  },
+  {
+    "locale": "ru",
+    "data": {
+      "history": [
+        {
+          "date": "2026-01-01",
+          "value": 100
+        },
+        {
+          "date": "2026-01-02",
+          "value": 50
+        }
+      ],
+      "content_context": {
+        "page_url": "https://example.com/article",
+        "metric": "clicks",
+        "unit": "count",
+        "timezone": "UTC",
+        "period": "day",
+        "complete": true,
+        "source": "USER_DECLARED"
+      },
+      "_source_context": {
+        "property": "example.com",
+        "timezone": "UTC",
+        "filters": {
+          "country": "UA",
+          "device": "mobile"
+        },
+        "complete": true,
+        "sampled": false
+      }
+    }
+  },
+  {
+    "locale": "ua",
+    "data": {
+      "history": [
+        {
+          "date": "2026-01-01",
+          "value": 100
+        },
+        {
+          "date": "2026-01-02",
+          "value": 50
+        }
+      ],
+      "content_context": {
+        "page_url": "https://example.com/article",
+        "metric": "clicks",
+        "unit": "count",
+        "timezone": "UTC",
+        "period": "day",
+        "complete": true,
+        "source": "USER_DECLARED"
+      },
+      "_source_context": {
+        "property": "example.com",
+        "timezone": "UTC",
+        "filters": {
+          "country": "UA",
+          "device": "mobile"
+        },
+        "complete": true,
+        "sampled": false
+      }
+    }
+  }
+]

@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: content roundtrip in /var/www/html/tests/integration/decline_source_builder_20261117.php:8
+Stack trace:
+#0 /var/www/html/tests/integration/decline_source_builder_20261117.php(13): builderCheck()
+#1 {main}
+  thrown in /var/www/html/tests/integration/decline_source_builder_20261117.php on line 8

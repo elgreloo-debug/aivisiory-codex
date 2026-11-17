@@ -1,0 +1,29 @@
+{
+  "status": "PASS_BOUNDED_SOURCE_BUILDER",
+  "stage": "1/2",
+  "open": "Full client HTTP save/comparison path",
+  "browser_checks": 60,
+  "mysql_checks": 18,
+  "syntax": "JS/PythonAST/JSON PASS",
+  "links": 36,
+  "runtime_permissions": 470,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "limits": "Actual renderer/collector payload→Store own disposable fixture→comparison,not full HTTP/manual/provider acceptance. Initial integration harness JSON-key-order failure retained;canonical strict validation fixed. Own fixtures cleaned.",
+  "sha256": {
+    "config/pilot_semantic_gap_review_20261116.json": "c667a938905b1591fb443f4c82bc271f1ddc62c811cf64f8d991a68d2df8d05d",
+    "docs/CODEX_PROGRESS.md": "69938f0302cf7bcea22267825184835ad163030a11b6bd3aba634bbf0160b003",
+    "docs/PILOT_SEMANTIC_GAPS_20261116_RU.md": "dee91d9cef906e6a002f878acc22e555d8dc1d5c217088448acfd70852230266",
+    "public/assets/js/service-workbench.js": "e901e820e7f9e80802e539d7a4524df41d3f2b3e432303558733743aaa758163",
+    "tests/browser_decline_source_builder_20261117.py": "5ae6f80e88b49fd09ad0d2bae74ad5f14d55cde4aba52f5658b1fbf99a245d4e",
+    "tests/browser_decline_source_form_20261117.py": "28b641987066a60946c7542bf7f231ddaf1bf64da07a32aad384a425e33f677d",
+    "tests/integration/decline_source_builder_20261117.php": "b36ff1455faa8e2ea0084208c2afd9108fe9c01ff1793a30771491360e5c376d",
+    "verification/decline-source-builder-2026-11-17/browser.json": "17056cda6cbc0ee0024d7e14ba49ad18575fbd830106f939878be4324db7e55e",
+    "verification/decline-source-builder-2026-11-17/integration-final.log": "9aa01b7c2e221afb75ca85496cc8971e88f8b67df7d2888782fa5f43bbfd4b02",
+    "verification/decline-source-builder-2026-11-17/integration.log": "2a9e540e998cc054aa87ab445fff50a0a091e657fec61e87c58cbee0016fcabf",
+    "verification/decline-source-builder-2026-11-17/payloads.json": "cbad7e5fe3b3928d8cbbd6c4475adf086b8e5fb5825c8915e57fedaa8b5b1e0d",
+    "verification/decline-source-builder-2026-11-17/schema.json": "599829181e2de40ed5e423d22726903d0060658d6f19e956ee94aaf2e876362b"
+  }
+}

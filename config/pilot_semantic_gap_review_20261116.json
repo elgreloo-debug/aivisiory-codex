@@ -1,5 +1,5 @@
 {
-  "version": "pilot-semantic-gap-review-20261117-v4",
+  "version": "pilot-semantic-gap-review-20261117-v5",
   "service": "decline_detection",
   "factor": "P05",
   "factor_name": "Declining Content",
@@ -121,5 +121,13 @@
       "ua"
     ],
     "limits": "JSON input;isolated production renderer/collector,not full HTTP/manual acceptance"
+  },
+  "source_scope_builder": {
+    "status": "IMPLEMENTED_LOCAL",
+    "stage": "1/2",
+    "browser_checks": 60,
+    "mysql_checks": 18,
+    "http_path": "OPEN",
+    "limits": "Simple textual filter pairs,explicit apply;advanced JSON preserved,provider/manual acceptance open"
   }
 }
