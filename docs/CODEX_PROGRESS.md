@@ -24,13 +24,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Queuebudget](../verification/shared-queue-budget-2026-11-15/receipt.json),[webbudget](../verification/web-budget-policy-2026-11-16/receipt.json),[HTTPfaults](HTTP_TRANSACTION_FAULTS_RU.md):boundedпроверки/кандидаты,неrollout/hostSLA/financialacceptance. Подробнаяисторияиscopeвreceipts;неповторятьбезоснования.
 
-## Шесть локальных задач —6/6(100%этогосписка)
+## Предыдущие6/6локальныхзадач
 
-[Список](LOCAL_SIX_TASKS_RU.md),[machine](../config/local_completion_six_tasks_20261116.json). Browsermanualsamekeyretry,DBfaults,health-CSRFcleanup,CLIstoragealerts,матрица иHTTPdeadline закрыты локально. [Deadlinecontract](HTTP_WALL_DEADLINE_RU.md),[proof](../verification/http-wall-deadline-2026-11-16/receipt.json):3PHPhandlersentry→flush,trusted30s,privatewatchdog,CPU/SQL/progress/session/COMMIT/races. Неingress/queue/hostSLA. Кандидат неразвёрнут. Full0/35,0/349;1779overlappingcriteria неweightedprogress.
-
-## Ёмкость и очистка — предыдущие этапы
-
-[Capacityplan](LOCAL_CAPACITY_PLAN_20261116_RU.md):reserve1GiB/10%+2048inode,30boundarychecks иpreDockerrefusal. [Доступы](MINIMUM_EXTERNAL_ACCESS_20261116_RU.md),GoNoGochecker11PASS/currentNO_GO. [Очистка](DISK_CLEANUP_20261116_RU.md):free1.70→3.35GiB;privatecompressedbinlog32/33архив38.8MB,SHA256/179271CRC32PASS,active34сохранён. OPTIMIZE4пустыхтаблицсDDL/rowdigestchecks:78tables/205rowsunchanged,schema175→14MiB. Existingbackup177rowsunchanged/authenticated,не новый205rowrestore;PITRarchiveсохранён. Gitobjects/refs/fsckPASS;никакихkeys/userrows/proofsудалений. Не повторятьcleanupпослекаждоймелкойправки,контролироватьрост.
+[Список](LOCAL_SIX_TASKS_RU.md),[deadlinecontract](HTTP_WALL_DEADLINE_RU.md). Browserretry/selectedDBfaults/storage/health/deadlineзакрытыselectedscope;неingress/hostSLA/deployment/35/349. Detailsвlinkedproofs.
 
 ## Предыдущий выбранный список10/10
 
@@ -62,9 +58,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Inventory](../config/decline_branch_inventory_20261117.json):2calculationbranches×2origins,emptyNEEDS_DATA/sourcequalitymodifiers. HTML/Groqimportнеподдержаныdecline;SUPPORTEDнерасширять. Полныйscopeнепринят.
 
-## Реестр contentdaily —17ноября,1/1,+1
+## Реестр contentdaily
 
-[Proof](../verification/decline-registered-mode-2026-11-17/receipt.json):совместимыйliteralfixture100→80/100→81,contentdailyвmanifest. Existingprotocol44checks/2modes,Store132checks/2modes,selection10PASS. Genericobservationsсохранён. Storetestпроверяетверсиюсdata,какruntime;строгоеожиданиенепонижено. Все35services/349factorsсохранены;этоbounded2modefixturecoverage,неполнаяbranch-origin/факторнаяприёмка. Runtimeалгоритмнеизменён,ownDBfixturesочищены,PDF/load/APIнеповторялись.
+[Proof](../verification/decline-registered-mode-2026-11-17/receipt.json):literalfixture/manifest,protocol44/Store132/selection10PASS. Genericрежимсохранён,35services/349factors/60modes. Толькоboundedselectedcoverage.
 
 ## Branch-origin —17ноября,4/4,+4
 
@@ -74,4 +70,8 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Proof](../verification/decline-input-quality-matrix-2026-11-17/receipt.json):1050PASS/12profiles/4branch-origin. Explicitnegative type/date/count/unknownfields,contentidentity/calendar/qualityconflicts;atomicrejection/no poisonedkey.7qualitycases:observationsnotfalsezero,advicegate,unverifiedfalse. EmptyNEEDS_DATA≠zero. Existingproofreview выявилmissingcriticalbindings/drift;новыйscopeвыполненадресно. Runtimeнеизменён,ownDBcleanup;UI/PDF/load/APIнеповторялись. Это4/4selectedcombinations,неexhaustive/full35/349.
 
-Предыдущийpush980eddeуспешен. СледующийP0:применимость365point/safeinteger/byteграницдляобоихbranch-origin,сначаласверкаexistingproofs,безмассовыхповторов. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Boundaries —17ноября,4/4,+4
+
+[Proof](../verification/decline-boundaries-2026-11-17/receipt.json):88PASS/4branch-origin. Stored365pointsсодним20%alert,366reject;safemax±threshold/exactliterals;integeroverflowобеветви,unsafefloatcontentcountreject,input1MiBoverflowatomic. Synthetic2/6MiBreportbyteexact/+1,25000lineexact/+1,providerisolation. Неpeak364alerts/PDFgeneration/load/hostSLA. Initialno-alertfallbackassertвоснасткеудалёнкакнеприменимый;final88checks,ожиданияпороговсохранены. Runtimeнеизменён,ownDBcleanup,existingproofreviewзаписанбезblanketreuse.
+
+Предыдущийpushe88ba41успешен. СледующийP0:свестиactualbranch/originproofs с14fullcriteria,выделитьконкретныеоставшиесялокальныепробелы,неприбавлятьfullприёмкупоselectedматрицам. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
