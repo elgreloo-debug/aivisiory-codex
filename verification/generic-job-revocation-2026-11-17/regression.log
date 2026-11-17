@@ -1,0 +1,5 @@
+{"status":"PASS","checks":47,"scope":"Actual disposable MySQL, independent admission\/claim races across two users offline+SEO, bypass\/replay\/cancel\/retry\/expired lease\/fence and disabled policy; no fetching\/provider calls"}
+{"status":"PASS","checks":100,"scope":"Actual disposable MySQL mixed admission\/claim races across three queues\/two users;sync-worker races and held-slot exclusion,shared review hold,financial refusal,replay,other-project progress,legacy off;injected transport only"}
+PASS: API route contract, worker CLI guard, queue transaction contract, invalid worker arguments
+PASS offline result storage contract v346 (static; no MySQL connected)
+PASS v358 atomic-start contract (static; MySQL integration pending)

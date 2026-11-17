@@ -53,6 +53,7 @@ final class OfflineJobQueue {
   self::assertDb($db);$json=self::encodeInput($input);
   $gate=ProjectQueueLimits::begin($db,'offline',$projectId);
   try {
+   ReportJobAccess::lock($db,$userId,$projectId,$jobId);
    $select=$db->prepare('SELECT snapshot_json,revision FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=? FOR UPDATE');
    $select->execute([$userId,$projectId,$jobId]);$row=$select->fetch(\PDO::FETCH_ASSOC);
    if(!$row)throw new \DomainException('JOB_NOT_FOUND');
