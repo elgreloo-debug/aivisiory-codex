@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v9",
+  "version": "authorized-local-31-20261117-v10",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -141,15 +141,21 @@
       "id": 16,
       "title": "Локальные отказы worker/MySQL",
       "completion_condition": "Согласованные локальные worker/MySQL faults не создают двойной или частичный результат.",
-      "status": "PARTIAL",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "COMPLETE_LOCAL",
+      "note": "Исходный локальный критерий принят по текущей матрице;не production/host/внешняя интеграционная приёмка.",
+      "evidence": [
+        "verification/local-resilience-final-2026-11-17/receipt.json"
+      ]
     },
     {
       "id": 17,
       "title": "Локальный мониторинг",
       "completion_condition": "Обязательные локальные отказы обнаруживаются;безопасные уведомления проверены.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "COMPLETE_LOCAL",
+      "note": "Исходный локальный критерий принят по текущей матрице;не production/host/внешняя интеграционная приёмка.",
+      "evidence": [
+        "verification/local-monitoring-final-2026-11-17/receipt.json"
+      ]
     },
     {
       "id": 18,

@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: health failure notification exists in /var/www/html/tests/integration/health_failure_notification_20261117.php:8
+Stack trace:
+#0 /var/www/html/tests/integration/health_failure_notification_20261117.php(21): drCheck()
+#1 {main}
+  thrown in /var/www/html/tests/integration/health_failure_notification_20261117.php on line 8

@@ -1,0 +1,8 @@
+{"status":"PASS","checks":36,"scope":"Real MySQL offline stale\/backlog\/terminal-unresolved\/review signals through private sanitized deduplicated local alert\/recovery;no network delivery or financial mutation"}
+{"status":"PASS","checks":8,"scope":"Synthetic zero-balance review operation,nonterminal job immediate attention,read-only,no actual money\/provider"}
+{"status":"PASS","checks":13,"scope":"Actual MySQL SEO counts,stale\/queued attention,read-only snapshot,no job mutation\/retry"}
+PASS 11 local schedule assertions
+{"status":"PASS","checks":23,"scope":"Failed\/missing\/uncertain enabled tasks,notification failure,stale\/future timestamps;disabled task excluded"}
+PASS 15 disk/alert checks
+{"status":"PASS","checks":15}
+{"status":"PASS","checks":39}

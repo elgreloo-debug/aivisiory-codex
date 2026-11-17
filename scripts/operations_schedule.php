@@ -17,6 +17,10 @@ try{
   if(($config['backup_format']??'legacy')==='stream-v1')return AIVisiory\Operations\StreamBackupRotation::run($db,$config['backup_directory'],$key,$config['backup_keep']??7);
   return AIVisiory\Operations\BackupRotation::run($db,$config['backup_directory'],$key,$config['backup_keep']??7);
  };
- $observe=static function(string $id,array $entry)use($config):?array{return $id==='backup'?AIVisiory\Operations\BackupAlert::record($config['alert_directory'],$entry):null;};
+ $observe=static function(string $id,array $entry)use($config):?array{
+  if($id==='backup')return AIVisiory\Operations\BackupAlert::record($config['alert_directory'],$entry);
+  if($id==='health'&&($entry['state']??null)!=='SUCCEEDED')return AIVisiory\Operations\AlertSpool::record($config['alert_directory'],['requires_attention'=>true,'scheduler_health'=>$entry['state']??'UNKNOWN']);
+  return null;
+ };
  do{$result=AIVisiory\Operations\LocalSchedule::tick($config['state_file'],$config['tasks'],$execute,time(),$observe);echo json_encode($result,JSON_THROW_ON_ERROR).PHP_EOL;if(!$loop)exit($result['state']==='ATTENTION'?1:0);sleep(10);}while(true);
 }catch(Throwable $e){if(isset($config)&&!$check&&array_filter($config['tasks'],static fn($t)=>$t['id']==='backup'&&$t['enabled'])){try{AIVisiory\Operations\BackupAlert::record($config['alert_directory'],['state'=>'FAILED','error'=>AIVisiory\Operations\BackupAlert::safeCode($e->getMessage())]);}catch(Throwable $ignored){}}$code=preg_match('/^[A-Z][A-Z0-9_]{2,79}$/D',$e->getMessage())?$e->getMessage():'SCHEDULE_UNAVAILABLE';fwrite(STDERR,$code.PHP_EOL);exit(2);}

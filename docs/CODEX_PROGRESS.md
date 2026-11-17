@@ -8,7 +8,7 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 ## Порученная очередь31
 
-Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто4/31:№6 — ревью применимости CLI-доказательств (не полная приёмка импортов);№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline;№4 — локальная цепочка рекомендаций. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
+Владелец поручил весь [список31](../config/authorized_local_31_20261117.json) без повторного «продолжай». Сохранены порядок и критерии. Закрыто6/31:№16 — локальные отказы worker/MySQL;№17 — локальный мониторинг;№6 — ревью применимости CLI-доказательств (не полная приёмка импортов);№1 — контракт текущей локальной реализации;№3 — конечные классы канонических входов decline;№4 — локальная цепочка рекомендаций. Остальные пункты комплексные,scoped проверки не закрывают их автоматически. При внешнем/ручном блокере продолжать независимое.
 
 ## Текущий P0: decline/content и P05
 
@@ -28,30 +28,20 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Отчёт](../verification/disk-audit-2026-11-17/REPORT_RU.md),[receipt](../verification/disk-audit-2026-11-17/receipt.json): безопасная очистка выполнена; около380MiB чистого прироста,свободно3.28GiB. 5cache-файлов;3пустыеInnoDBтаблицы уплотнены;78таблиц/205записей сохранены,дигесты совпадают с актуальным encryptedbackup после тестов. Одна свежая backup;binlog32–34 сохранены в одном проверенном архиве47MB,закрытый34штатноpurged,активный35сохранён. Уникальные архивы/sealedproofs/ключи/данные/активныеDockerобразы не удалены. MySQL/scheduler healthy. Ранее disk-blocked canonicalCLI39+fileimport14PASS;малый профиль,неmillionload. Полная приёмка не повышена;актуальное ревью №6 ниже.
 
-## Отзыв доступа перед сохранением результата
-
-[Proof](../verification/report-result-revocation-2026-11-17/receipt.json):воспроизведён commit результата после отзыва прав ужеRUNNINGзадания. Общий ReportJobAccess удерживает tenant/projectmembership→report locks приclaim иcommit.18новых checks(two-connection serialization)+16claim+84actualworkerPASS;5static/policy/runnerконтрактовPASS. При отзыве transactionrollback,результата нет,RUNNING/revisionсохранены;после восстановления прав разрешено явное завершение. Неавтоматическаяотмена,неполная linkedfinance/otherqueueacceptance. RuntimepermissionsPASS;production/API/billingoff.
-
 ## CLI:ревью применимости завершено
 
 [Proof](../verification/native-cli-applicability-final-2026-11-17/receipt.json):свереныcurrentSHAв125targeted/17nativeproofs;freshcanonical39JSONцеликом совпадает с историческимsmallprofile1001rows/32M;file14PASSпослеочистки. Native17954148bytes/7000rows/140chunks,peak6MiB under32M. Дваисторическихsourceснимка unresolved иНЕиспользуются. №6COMPLETE_LOCAL именноreview;неповышатьполныйimports:native-cli/million/host/customerexports. Queue4/31,+1.
 
-## Linked report:отзыв прав и резерв
+## Проверенные границы доступа
 
-[Proof](../verification/linked-report-revocation-2026-11-17/receipt.json):воспроизведён финансовый старт после отзыва прав. OfflineJobStart теперь берёт membership/report locks до wallet/operation/job.28новыхactualMySQLchecks:tenant/projectrevocation доclaim ипослестарта;отказсохраняетjob/reserve/ledger,resultнепишется;послевосстановленияявноезавершение,125cDEMOsettlement/replay,conservationPASS. Регрессия16claim+18result+35paidworkflow(гонкиsettlement/refund,3jobdrain)+3staticpolicyPASS. Толькоdisposableкошельки/своиfixtures;production/API/customerchargesoff. №5PARTIAL,очередь4/31,+0.
+Текущиеfixes/proofs: [linkedreport](../verification/linked-report-revocation-2026-11-17/receipt.json),[SEOclaim](../verification/seo-claim-revocation-2026-11-17/receipt.json),[genericoffline](../verification/generic-job-revocation-2026-11-17/receipt.json),[runningstop](../verification/running-job-access-stop-2026-11-17/receipt.json). Tenant/projectmembership проверяютсяenqueue/claim/commit;watchdogостанавливаетсвойchildприотзыве,резервдержитсядляreview. НеpublicRUNNINGcancel/remoteproviderfencing/fullsecurityacceptance. №5PARTIAL.
 
-## SEO:отзыв доступа до claim
+## Завершена локальная устойчивость и мониторинг —№16/17
 
-[Proof](../verification/seo-claim-revocation-2026-11-17/receipt.json):воспроизведён claim SEOjob отозванного пользователя. Currenttenant/projectmembership фильтрует legacyUPDATE,pilotSELECT иpilotUPDATE(повторнаяпроверкапослевыбора).28новыхchecks(PilotYES/NO),9readACL+47projectbudget+98sharedrace(final)+4staticPASS. Прошлыйsharedrun100PASS;условныеветвигонок даютразноечислоassertions,повторынесуммировать. Revokedjobнерасходуетattempt/lease,незадерживаетразрешённыеjob;restoration/leasefencingPASS. Безnetwork. Отзывпослеclaimнеостанавливаеттекущийfetch. CancelHTTP:identity/CSRF/projectACL;domainCREATED/VALIDATEDonly,неRUNNING. №5PARTIAL,4/31,+0.
+[Отказы](../verification/local-resilience-final-2026-11-17/receipt.json):169PASS,currentactualworker/crash/SIGKILL/timeout,SQLrollback/lockrelease,ownPDOloss/handshake,connectoutage/recovery/auth,noautoretry,DEMOreserve/reconcileonce,accessrevocation. №16COMPLETE_LOCAL. Неwholehost/sharedserver/networkpartition/OOM/SLA/provideracceptance.
 
-## Generic offline:права enqueue/claim/commit
-
-[Proof](../verification/generic-job-revocation-2026-11-17/receipt.json):воспроизведён enqueueпослеотзывправ. ReportJobAccess(историческоеимя) длянеreportjob находитtenantпроекта идержитmembership locks доjobwrite;enqueue теперьиспользуеттотжебарьер,claim/commit/linkedstartунаследовалипроверку.32новыхchecks(tenant/project×3стадии):rollback,нетinput/result,revisionнеизменна,явноевосстановлениеPASS. Регрессия16claim+18commit+28linked+84worker+47projectqueue+100sharedqueue+3staticPASS. НеавтоматическаяостановкаRUNNING;repositorycreate/read/advanceостаютсяtrustedcallerAPI. №5PARTIAL,4/31,+0.
-
-## RUNNING:остановка приотзыве прав
-
-[Proof](../verification/running-job-access-stop-2026-11-17/receipt.json):watchdog ранее проверялтолькоDBconnections;теперь boundedprobe проверяетcurrentproject/tenantmembership черезtrusted --scope user project. Exit3=ACCESS_REVOKED,dependencyfailureостаётсяотдельной.38новыхactualchildchecks:2membership×unlinked/DEMOlinked,PIDdead/stopconfirmed,нетresult,нетretry/charge/release,RUNNING/manualreviewholdсохранён. Регрессия84worker+10DBloss+12health+28linked=134PASS,deadlinecontractPASS. НепубличнаяRUNNINGcancelоперация,неprocess-tree/remoteproviderfencing,неавтоматическаясверкарезерва. №5PARTIAL,4/31,+0.
+[Мониторинг](../verification/local-monitoring-final-2026-11-17/receipt.json):199PASS(finalprofiles,повторынесуммировать). Найден/исправленреальныйпробел:FAILEDhealthприMySQLoutageнепосылалalert. Теперьhealthfailure/NEEDS_REVIEWсоздаютprivateallowlisted/deduplicatedсигнал;recoveryпроверен,uncertainнеперезапускается. Offline/SEO/syntheticGroqstale/backlog/review,readiness/notificationerrors,дисковыеboundary/privatealertsPASS. №17COMPLETE_LOCAL:локальныйspool,неemail/production/hostENOSPC/SLA. Своиfixtures/tempочищены. Очередь6/31,+2;35/349неповышены.
 
 ## Следующий шаг и блокеры
 
-Продолжить №2/5:P05,оставшийсяsecurityreview/политикаявнойRUNNINGcancel/reconciliation. №1/3/4/6COMPLETE_LOCAL. Manualбраузеры/mobile/screen-reader/PDF-UA,реальныеисточники,restore/host/deployment остаются. Полные0/35,0/349,NO_GO;production/API/billingoff.
+P0:№2/5(P05/полныйsecurityreview),№18/19(data lifecycle/retention). №1/3/4/6/16/17COMPLETE_LOCAL. Manualбраузеры/mobile/screen-reader/PDF-UA,реальныеисточники,restore/host/deploymentостаются. Полные0/35,0/349,NO_GO;production/API/billingoff.

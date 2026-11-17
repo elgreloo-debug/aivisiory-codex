@@ -11,7 +11,7 @@ final class LocalSchedule {
   try{
    $state=is_file($stateFile)?json_decode((string)file_get_contents($stateFile),true,32,JSON_THROW_ON_ERROR):['version'=>1,'tasks'=>[]];if(($state['version']??null)!==1||!is_array($state['tasks']??null))throw new \RuntimeException('INVALID_SCHEDULE_STATE');$runs=[];
    foreach($normalized as $id=>$task){if(!$task['enabled'])continue;$previous=$state['tasks'][$id]??[];
-    if(in_array($previous['state']??null,['RUNNING','NEEDS_REVIEW'],true)){$state['tasks'][$id]['state']='NEEDS_REVIEW';if($observe&&$id==='backup'){try{$state['tasks'][$id]['notification']=$observe($id,['state'=>'NEEDS_REVIEW','error'=>'BACKUP_NEEDS_REVIEW']);}catch(\Throwable $e){$state['tasks'][$id]['notification']=['emitted'=>false,'error'=>'LOCAL_ALERT_WRITE_FAILED'];}}$runs[]=['task'=>$id,'state'=>'NEEDS_REVIEW'];continue;}
+    if(in_array($previous['state']??null,['RUNNING','NEEDS_REVIEW'],true)){$state['tasks'][$id]['state']='NEEDS_REVIEW';if($observe&&in_array($id,['backup','health'],true)){try{$state['tasks'][$id]['notification']=$observe($id,['state'=>'NEEDS_REVIEW','error'=>($id==='backup'?'BACKUP_NEEDS_REVIEW':'HEALTH_NEEDS_REVIEW')]);}catch(\Throwable $e){$state['tasks'][$id]['notification']=['emitted'=>false,'error'=>'LOCAL_ALERT_WRITE_FAILED'];}}$runs[]=['task'=>$id,'state'=>'NEEDS_REVIEW'];continue;}
     if(isset($previous['next_at'])&&!is_int($previous['next_at']))throw new \RuntimeException('INVALID_SCHEDULE_STATE');if(($previous['next_at']??0)>$now)continue;
     $state['tasks'][$id]=['state'=>'RUNNING','started_at'=>$now];self::save($stateFile,$state);
     try{$result=$execute($id);$entry=['state'=>'SUCCEEDED','completed_at'=>$now,'next_at'=>$now+$task['interval_seconds'],'result'=>$result];}

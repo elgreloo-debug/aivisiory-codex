@@ -9,6 +9,7 @@ final class AlertSpool {
   chmod($real,0700);$lock=fopen($real.'/tick.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new \RuntimeException('ALERT_LOCK_FAILED');chmod($real.'/tick.lock',0600);
   try{
    $signal=['requires_attention'=>($health['requires_attention']??false)===true,'stale_running'=>(int)($health['stale_running']??0),'terminal_unreconciled'=>(int)($health['terminal_unreconciled']??0),'review_required'=>(int)($health['review_required']??0),'queue_backlog'=>($health['oldest_pending_seconds']??0)>900];
+   if(isset($health['scheduler_health']))$signal['scheduler_health']=in_array($health['scheduler_health'],['FAILED','NEEDS_REVIEW'],true)?$health['scheduler_health']:'UNKNOWN';
    if(isset($health['disk'])){
     $states=[];foreach($health['disk']['filesystems']??[] as $sample)$states[]=in_array($sample['state']??null,['OK','LOW','UNKNOWN'],true)?$sample['state']:'UNKNOWN';
     $signal['disk_state']=in_array('UNKNOWN',$states,true)?'UNKNOWN':(in_array('LOW',$states,true)?'LOW':'OK');
