@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aivisiory_integration_test.wallets' doesn't exist in /var/www/html/tests/integration/decline_surface_predicates_20261117.php:52
+Stack trace:
+#0 /var/www/html/tests/integration/decline_surface_predicates_20261117.php(52): PDO->query()
+#1 {main}
+  thrown in /var/www/html/tests/integration/decline_surface_predicates_20261117.php on line 52

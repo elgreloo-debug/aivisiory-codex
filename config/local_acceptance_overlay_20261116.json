@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261117-v7",
+  "version": "local-acceptance-overlay-20261117-v8",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -57,13 +57,13 @@
       }
     },
     "service:decline_detection:repeat_cancel_retry": {
-      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-concurrency-2026-11-13/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json",
+      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-concurrency-2026-11-13/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "status": "OPEN",
       "local_evidence_scope": "HTTP exact-key replay/conflict,own races and known sync cancellation limits",
       "remaining_full_gate": "ActualunlinkedCLI/replay/cancel-before-dispatch/RUNNING-deny/ownchildcrash-kill-timeout/newrequestrecovery/scopeddrainPASS;host/network/deployment/linkedproviderоперационныегейтыоткрыты.",
       "remaining_full_gate_ru": "ActualunlinkedCLI/replay/cancel-before-dispatch/RUNNING-deny/ownchildcrash-kill-timeout/newrequestrecovery/scopeddrainPASS;host/network/deployment/linkedproviderоперационныегейтыоткрыты.",
-      "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
+      "latest_review": "2026-11-17-selected-predicate-surface-check"
     },
     "service:decline_detection:browser_all_locales": {
       "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json",
@@ -119,21 +119,21 @@
     },
     "service:decline_detection:invalid_empty_boundary": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-content-quality-2026-11-15/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-boundaries-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-contract-2026-11-15/receipt.json; verification/decline-content-quality-2026-11-15/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-boundaries-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json",
       "local_evidence_scope": "Daily identity/calendar/count/source guards",
       "remaining_full_gate": "Выбранныетипы/даты/качество/365/366/overflowподтверждены;остаютсяfullpredicateinventory иприменимостьвходныхконтрактовкоостальнымисполнительнымповерхностям.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "remaining_full_gate_ru": "Выбранныетипы/даты/качество/365/366/overflowподтверждены;остаютсяfullpredicateinventory иприменимостьвходныхконтрактовкоостальнымисполнительнымповерхностям.",
-      "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
+      "latest_review": "2026-11-17-selected-predicate-surface-check"
     },
     "service:decline_detection:recommendation_chain": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json; verification/decline-surface-predicates-2026-11-17/receipt.json",
       "local_evidence_scope": "Evidence/advice/display/reanalysis;no causal or repair inference",
       "remaining_full_gate": "Default/importedcorechain и actualJSON/CSVdesktopbrowserpath, actualunlinkedworker подтверждены в selectedscope. Остаются полная смысловая приёмка, manualPDFUA и production/deployment гейты.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "remaining_full_gate_ru": "Default/importedcorechain и actualJSON/CSVdesktopbrowserpath, actualunlinkedworker подтверждены в selectedscope. Остаются полная смысловая приёмка, manualPDFUA и production/deployment гейты.",
-      "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
+      "latest_review": "2026-11-17-selected-predicate-surface-check"
     },
     "service:decline_detection:persistence_and_access": {
       "status": "OPEN",

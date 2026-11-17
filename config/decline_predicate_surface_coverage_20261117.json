@@ -1,0 +1,69 @@
+{
+  "version": "decline-predicate-surface-coverage-20261117-v1",
+  "kind": "SELECTED_CURRENT_RUNTIME_PROOF_NOT_EXHAUSTIVE",
+  "receipt": "verification/decline-surface-predicates-2026-11-17/receipt.json",
+  "surfaces": [
+    "HTTP_local_reports",
+    "Store_save",
+    "actual_CLI_worker"
+  ],
+  "predicates": [
+    {
+      "id": "strictly_increasing_dates",
+      "branches": [
+        "generic_history",
+        "content_daily"
+      ],
+      "status": "PASS_SELECTED",
+      "surfaces": [
+        "HTTP_local_reports",
+        "Store_save",
+        "actual_CLI_worker"
+      ]
+    },
+    {
+      "id": "numeric_type",
+      "branches": [
+        "generic_history",
+        "content_daily"
+      ],
+      "status": "PASS_SELECTED",
+      "surfaces": [
+        "HTTP_local_reports",
+        "Store_save",
+        "actual_CLI_worker"
+      ]
+    },
+    {
+      "id": "nonnull_content_context",
+      "branches": [
+        "content_daily"
+      ],
+      "status": "PASS_SELECTED",
+      "surfaces": [
+        "HTTP_local_reports",
+        "Store_save",
+        "actual_CLI_worker"
+      ]
+    },
+    {
+      "id": "source_timezone_agreement",
+      "branches": [
+        "content_daily"
+      ],
+      "status": "PASS_SELECTED",
+      "surfaces": [
+        "HTTP_local_reports",
+        "Store_save",
+        "actual_CLI_worker"
+      ]
+    }
+  ],
+  "positive_scope": "sampled=true retains alert and suppresses recommendations, origins and EN/RU/UA; valid new preparation after failed worker",
+  "remaining": [
+    "Complete content key/URL/metric/unit/timezone/calendar/count predicate surface coverage",
+    "Complete quality declarations and generic numeric domain across all surfaces",
+    "Resource/admission/host and manual accessibility/PDF/source authentication/freshness/full factor acceptance"
+  ],
+  "full_gate_promotions": 0
+}

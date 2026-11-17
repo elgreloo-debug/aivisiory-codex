@@ -36,9 +36,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Missing-scope receipt](../verification/decline-missing-scope-2026-11-17/receipt.json):contentбезsource→INCOMPARABLE/MISSING_SOURCE_CONTEXT;версияcomparison17ноября,historyimmutable/genericlegacyсохранены. Unit21/ownMySQLHTMLPDF21/source72/content52/calendar92/general193/period86/nested28/integrity14/legacyPASS. Неprovider/fullP05.
 
-## Source builder и HTTP — предыдущий этап2/2
+## Source builder и HTTP —2/2
 
-[Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md),[HTTP97](../verification/decline-source-http-2026-11-17/r2/browser.json). OptionalJSON/структурированныйresource,time,filterbuilder,explicitcomplete/sample;безautoauth. Chromium60+ownMySQL18,затемactualHTTP97 EN/RU/UA сreplay/conflict/CSRF/project404/comparison иowncleanup. Firstproxy/fixtureorderошибкисохранены;неruntimebugs. НеApache/rollout/manual/provider.
+[Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md),[HTTP97](../verification/decline-source-http-2026-11-17/r2/browser.json):EN/RU/UA,save/comparison/replay/conflict/CSRF/project404/owncleanup. Неmanual/provider/deploy.
 
 ## Предыдущая семантика сравнения2/2
 
@@ -68,23 +68,17 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Proof](../verification/decline-boundaries-2026-11-17/receipt.json):88PASS/4branch-origin,365/366,safeinteger/inputoverflow/byte-linepolicies,неpeak/PDF/hostSLA. Currentworkerрезультатынижеотдельно.
 
-## Предыдущаяchainсверка2/2
+## Предыдущая chain-сверка
 
-[Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):14gatesOPEN/0promotions,hardcoded24исправлендля12cases;646checks/36defaultprofilesStore/HTMLPDF/replay. Неfullacceptance.
+[Proof](../verification/decline-chain-reconcile-2026-11-17/receipt.json):14gatesOPEN/0promotions,646checks/36profiles. Неfullacceptance.
 
-## Предыдущая importedchain4/4
+## Предыдущие imported/browser этапы
 
-[Proof](../verification/decline-imported-chain-2026-11-17/receipt.json):859chain/28jobbindingPASS,representativeACL/sampledwarnings,defaultproofreusedbyhashes. Trustedfunctionнебылаactualworker;новыйэтапнижеотдельно.
+[Importedchain4/4](../verification/decline-imported-chain-2026-11-17/receipt.json):859chain/28jobbindingPASS;trustedexecute не был actualworker. [Filebrowser5/5](../verification/decline-file-http-2026-11-17/receipt.json):124HTTP/17sharednativePASS,desktopChromiumJSON/CSV/reopen/reanalysis,readgeneration/pending/errorfixes. Неmanual/Safari/provider/fullacceptance;новыйworkerниже.
 
-## Предыдущийfilebrowser5/5
+## Localworker —17ноября,6/6
 
-[Proof](../verification/decline-file-http-2026-11-17/receipt.json):124HTTP/17sharednativePASS,actualJSON/CSV/reopen/reanalysis,read-generation/pending-submit/invalidfile/customerrorfixes. Owncleanup,безprovider/PDF/load. Неmanual/mobile/Safariacceptance.
-
-## Localworker —17ноября,6/6,+6
-
-[Критерии/границы](LOCAL_WORKER_ACCEPTANCE_20261117_RU.md),[proof](../verification/local-worker-stage-2026-11-17/receipt.json).84checksPASS:actualsupervisor/run_claimed_job4branch-origin,large358alertresult,pre-dispatchcancel/idempotence,RUNNINGdenialсrealgatedchild,exit37/SIGKILL/timeout/confirmedstop/SQLrollback+NOWAITrowlockrelease/no autoretry/explicitnewrequestrecovery,actualqueueCLIlimit/projectscope/no repeat. Ownfixturecleanup,0wallets/linksвосновнойматрице. Sharedregression8scriptsPASS+35DEMOfinancialchecks,no actualprovider/customercharges.
-
-ИсправленruntimeResultStore:раньшеacceptedcontent>1MiBFAILED;теперьscopednative report-job2MiBgeneric/6MiBcontent,ordinary/provider/unknown/otherservice1MiB,write/readguards. Negativecaps/readtamperPASS. Схемы/productionflagsнеизменены. InitialFAIL/intermediateprobesсохранены;authoritative84final. PDF/load/millionimportнеповторялись. Это100%выбранноголокального6criteriaэтапа,неhost/SLA/network/deployment/linkedproductionacceptance.
+[Критерии](LOCAL_WORKER_ACCEPTANCE_20261117_RU.md),[proof](../verification/local-worker-stage-2026-11-17/receipt.json):84checks/8regressions/35DEMOfinancialPASS. ActualCLI4branchorigin,large358alerts,cancel/idempotence,RUNNINGdeny,crash/kill/timeout/SQLrollback+NOWAIT/noautoretry/scopeddrain. Исправленscopedresultbudget:2MiBgeneric/6MiBcontent;default/provider1MiB. Неhost/SLA/network/deployment/linkedfinance/fullacceptance. Исторические initialFAIL сохранены.
 
 ## Контракт и приёмочная матрица —17ноября,3/3,+3
 
@@ -94,3 +88,7 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 ## Независимый числовой oracle —17ноября,1/1,+1
 
 [Proof](../verification/decline-numeric-oracle-2026-11-17/receipt.json):122 пары PASS, Fraction независимо проверяет alert на канонических PHP-числах: zero/subnormal/maxfinite, соседние float вокруг порога, safeintграницы generic/content. Networknone/read-only disposablePHP,безБД/API;runtimeнеизменён. Неexhaustive/percent-rounding/всеповерхности. СледующийP0:сопоставить остальныепредикаты сoracle и HTTP/Store/worker;manual/source/deployгейтыоткрыты.
+
+## Входные предикаты:HTTP/Store/worker —17ноября,3/3,+3
+
+[Proof](../verification/decline-surface-predicates-2026-11-17/receipt.json),[покрытие/остаток](../config/decline_predicate_surface_coverage_20261117.json):337PASS/12profiles EN/RU/UA. Duplicate-date/numeric-string в2ветвях/2origin;null-content/timezone-conflict вcontent. HTTP422+samekeyrecovery,Storeatomicrejection,36actualworkerFAILEDбезresult+12validrecovery;sampled сохраняетalertбезadvice,sourceimmutable,0wallet/no billinglink. Ownfixtures/session/servercleanupPASS. InitialharnessFAIL:wallets→wallet_accounts,неruntimebug. Runtimeнеизменён;неexhaustive/Apache/manual/production. СледующийP0:остальныеcontentURL/keys/calendar/count/qualityпредикаты→поверхности;полные0/35,0/349,NO_GO.
