@@ -1,0 +1,14 @@
+{
+  "status": "PASS_UNCHANGED_SCOPED_DEPENDENCIES",
+  "receipt": "verification/decline-chain-reconcile-2026-11-17/receipt.json",
+  "sha256": {
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "d565c32bd0d213b25d0bfbfb4c39111c1c644f7af4eae8dca47d7113ebd1bee0",
+    "src/ServiceWorkbench/View.php": "32aeda652602784347945aef14c0b36c0c9d475344655407146db33fe2119d91",
+    "src/ServiceWorkbench/Pdf.php": "9a4a6f6ecbe67aedde58498cd6f5487d17f78b1ba69006339a9a8dc37571426e",
+    "tests/fixtures/decline_semantic_extension_20261116.json": "8262c1410319f4ac79680dfa7a2ff78869bf07399ccdbf428bbbf863003a346b"
+  },
+  "limits": "Prior default-origin core proof retained;new default-origin checks not claimed rerun. Additive imported selection and stricter common assertions tested under imported path."
+}

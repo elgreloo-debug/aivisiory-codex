@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261117-v3",
+  "version": "local-acceptance-overlay-20261117-v4",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -57,12 +57,12 @@
       }
     },
     "service:decline_detection:repeat_cancel_retry": {
-      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-concurrency-2026-11-13/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json",
+      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-concurrency-2026-11-13/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "status": "OPEN",
       "local_evidence_scope": "HTTP exact-key replay/conflict,own races and known sync cancellation limits",
-      "remaining_full_gate": "Сверитьтекущиеconcurrency/ACKloss/recoveryproofsдляобоихorigin иreport-jobповерхности;синхронныйрасчётсампосебенепредоставляетdurablecancel.",
-      "remaining_full_gate_ru": "Сверитьтекущиеconcurrency/ACKloss/recoveryproofsдляобоихorigin иreport-jobповерхности;синхронныйрасчётсампосебенепредоставляетdurablecancel.",
+      "remaining_full_gate": "Importedexplicitreanalysis/replayimmutablehistory иpreparejobbindingPASS;actualdispatch/cancel/ACKloss/nodefailuremanualproductiongatesнеприняты.",
+      "remaining_full_gate_ru": "Importedexplicitreanalysis/replayimmutablehistory иpreparejobbindingPASS;actualdispatch/cancel/ACKloss/nodefailuremanualproductiongatesнеприняты.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "service:decline_detection:browser_all_locales": {
@@ -128,20 +128,20 @@
     },
     "service:decline_detection:recommendation_chain": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json",
       "local_evidence_scope": "Evidence/advice/display/reanalysis;no causal or repair inference",
-      "remaining_full_gate": "Свежаяцепочка12cases×3localesпроверенаUSER_SUPPLIED_DATA;незачитыватьеёавтоматическизаUI/PDFвсехimported/workerрежимов.",
+      "remaining_full_gate": "Defaultcoreproofreusedbyunchangedruntimehashes;imported12cases×3localesfreshchain/reanalysisPASS. Осталсяactualclientimport/browser иdispatchedworker,полныйсемантический/ручнойgate.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
-      "remaining_full_gate_ru": "Свежаяцепочка12cases×3localesпроверенаUSER_SUPPLIED_DATA;незачитыватьеёавтоматическизаUI/PDFвсехimported/workerрежимов.",
+      "remaining_full_gate_ru": "Defaultcoreproofreusedbyunchangedruntimehashes;imported12cases×3localesfreshchain/reanalysisPASS. Осталсяactualclientimport/browser иdispatchedworker,полныйсемантический/ручнойgate.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "service:decline_detection:persistence_and_access": {
       "status": "OPEN",
-      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/pilot-security-review-2026-11-16/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json",
+      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/pilot-security-review-2026-11-16/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json",
       "local_evidence_scope": "Own MySQL/HTTP selected modes,ACL/revocation,project isolation and immutable history",
-      "remaining_full_gate": "CurrentStore/ACLдлядвухregisteredветвейиoriginparityесть;остаютсяпроверкаактуальностиimportedACL/revocation/concurrency/workerfailureсценариев.",
+      "remaining_full_gate": "ImportedStore/replay иrepresentativeowner/project/revocationPASS;JobBridge4originbindingsPASS. Неactualdispatchedworker/concurrency/failure/fullACLmatrix.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
-      "remaining_full_gate_ru": "CurrentStore/ACLдлядвухregisteredветвейиoriginparityесть;остаютсяпроверкаактуальностиimportedACL/revocation/concurrency/workerfailureсценариев.",
+      "remaining_full_gate_ru": "ImportedStore/replay иrepresentativeowner/project/revocationPASS;JobBridge4originbindingsPASS. Неactualdispatchedworker/concurrency/failure/fullACLmatrix.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "service:decline_detection:visual_pdf_and_reading_order": {
@@ -191,11 +191,11 @@
     },
     "factor:P05:recommendation_ui_pdf_reanalysis": {
       "status": "OPEN",
-      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-source-http-2026-11-17/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json",
+      "evidence": "verification/decline-content-chain-2026-11-15/receipt.json; verification/decline-source-http-2026-11-17/receipt.json; verification/decline-comparison-semantics-2026-11-17/receipt.json; verification/decline-chain-reconcile-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json",
       "local_evidence_scope": "Selected daily chain,actual HTTP andlocalized output/reanalysis",
-      "remaining_full_gate": "Freshdefaultoriginchainнеполнаяfullfactorцепочкавсехисточников/worker/manualUI/PDF;импортнуюцепочкупроверятьотдельно.",
+      "remaining_full_gate": "Imported12cases/36profilesStore→evidence/advice→HTML/PDFtext→reanalysisPASS. Неactualclientbrowser/manualPDFUA/fullfactorsemanticacceptance.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
-      "remaining_full_gate_ru": "Freshdefaultoriginchainнеполнаяfullfactorцепочкавсехисточников/worker/manualUI/PDF;импортнуюцепочкупроверятьотдельно.",
+      "remaining_full_gate_ru": "Imported12cases/36profilesStore→evidence/advice→HTML/PDFtext→reanalysisPASS. Неactualclientbrowser/manualPDFUA/fullfactorsemanticacceptance.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     }
   },

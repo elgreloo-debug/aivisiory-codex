@@ -1,5 +1,5 @@
 {
-  "version": "decline-branch-inventory-20261117-v5",
+  "version": "decline-branch-inventory-20261117-v6",
   "service": "decline_detection",
   "review_kind": "STATIC_SOURCE_INVENTORY_WITH_BOUNDED_ORIGIN_INTEGRATION",
   "branches": [
@@ -55,8 +55,8 @@
     "limits": "Selected native count branches;full four branch-origin combinations not reaccepted by these runs"
   },
   "remaining": [
-    "Full criterion-by-criterion evidence reconciliation;do not equate selected matrices with exhaustive acceptance",
-    "All full-service/P05/manual/source/operational gates remain open"
+    "Imported client browser upload/reopen/reanalysis path;not equivalent to prepared input Store tests",
+    "Actual dispatched worker/cancel/failure and full service/factor/manual/source/operational gates remain open"
   ],
   "full_service_acceptance": "0/35",
   "full_factor_acceptance": "0/349",
@@ -92,5 +92,16 @@
     "checks": 88,
     "evidence": "verification/decline-boundaries-2026-11-17/receipt.json",
     "limits": "365points one-alert report;366reject;safe-integer literals;overflow and synthetic byte/line policies. Not peak364alerts/PDF rendering/load/host SLA"
+  },
+  "imported_chain_review": {
+    "status": "BOUNDED_LOCAL_PASS",
+    "stage": "4/4_selected_tasks",
+    "chain_checks": 859,
+    "chain_profiles": 36,
+    "extra_acl_sampled_profiles": 3,
+    "job_binding_checks": 28,
+    "job_binding_combinations": 4,
+    "evidence": "verification/decline-imported-chain-2026-11-17/receipt.json",
+    "limits": "Imported Store/advice/HTML/PDFtext/reanalysis;representative ACL/revocation and sampled output;durable prepare+synthetic RUNNING function,not actual worker/client browser/manual/full acceptance"
   }
 }
