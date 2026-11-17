@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "BOUNDED_INPUT_EMPTY_QUALITY_MATRIX",
+  "stage": "4/4",
+  "checks": 1050,
+  "profiles": 12,
+  "runtime_changed": false,
+  "prior_proof_review": "Recorded drift/missing dependency bindings;not blanket reuse",
+  "links": 53,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "limits": "Selected explicit cases,not exhaustive/resource/semantic/manual/provider acceptance. Own disposable fixtures cleaned;no UI/PDF/load/API repeats.",
+  "sha256": {
+    "config/decline_branch_inventory_20261117.json": "b0d06e5f90a22254168627d43ed8b558c18d7ea8d3486d5b9e4005a5a9bc170f",
+    "docs/CODEX_PROGRESS.md": "750307b415560c955b74cbeb06e59ea7ef4ee5035188e6f3d2750a87698581ce",
+    "docs/LOCAL_COMPLETION_RU.md": "c350167e696ee88b435997c23c3df5fe0fef9862b45de0812813da78a3263c9a",
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "71f0f5ae7c378d3b28b39b4c0bd18dd78dabe61f6cdd950033acabeddccd75da",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "tests/integration/decline_input_quality_matrix_20261117.php": "1e07107c47fbd160dee94a2e63956c09c98b8f2a26d35360aec5f21632c27a4f",
+    "verification/decline-input-quality-matrix-2026-11-17/checks.json": "de7bb6b94662bfac937c28999c1d2c882e797fb2b15aa9f8f3a272521d68ed77",
+    "verification/decline-input-quality-matrix-2026-11-17/prior-proof-review.json": "eb81553274313a15f2f22474e0c30af760687195dd9e41ecc2923907ec3948d5",
+    "verification/decline-input-quality-matrix-2026-11-17/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
