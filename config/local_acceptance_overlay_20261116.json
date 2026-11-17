@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261117-v5",
+  "version": "local-acceptance-overlay-20261117-v6",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -57,12 +57,12 @@
       }
     },
     "service:decline_detection:repeat_cancel_retry": {
-      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-concurrency-2026-11-13/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json",
+      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/decline-concurrency-2026-11-13/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-input-quality-matrix-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/decline-file-http-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "status": "OPEN",
       "local_evidence_scope": "HTTP exact-key replay/conflict,own races and known sync cancellation limits",
-      "remaining_full_gate": "File-readcancel/service/branchchange иimportednewkeyreanalysisPASS;реальныйdurableworker/cancel/nodefault/ACKlossfullscopeнеподтверждён.",
-      "remaining_full_gate_ru": "File-readcancel/service/branchchange иimportednewkeyreanalysisPASS;реальныйdurableworker/cancel/nodefault/ACKlossfullscopeнеподтверждён.",
+      "remaining_full_gate": "ActualunlinkedCLI/replay/cancel-before-dispatch/RUNNING-deny/ownchildcrash-kill-timeout/newrequestrecovery/scopeddrainPASS;host/network/deployment/linkedproviderоперационныегейтыоткрыты.",
+      "remaining_full_gate_ru": "ActualunlinkedCLI/replay/cancel-before-dispatch/RUNNING-deny/ownchildcrash-kill-timeout/newrequestrecovery/scopeddrainPASS;host/network/deployment/linkedproviderоперационныегейтыоткрыты.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "service:decline_detection:browser_all_locales": {
@@ -75,12 +75,12 @@
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "service:decline_detection:row_size_time_limits": {
-      "evidence": "verification/pilot-fresh-maximum-2026-11-16/receipt.json; verification/http-wall-deadline-2026-11-16/receipt.json; verification/decline-boundaries-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json",
+      "evidence": "verification/pilot-fresh-maximum-2026-11-16/receipt.json; verification/http-wall-deadline-2026-11-16/receipt.json; verification/decline-boundaries-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
       "status": "OPEN",
       "local_evidence_scope": "Bounded365point/300s/window and opt-in PHP deadline",
-      "remaining_full_gate": "365points/1alert иsyntheticbyte/linecapsнеприёмкаpeak364alerts,rollout/ingress/hostresourcefaults илиSLA.",
-      "remaining_full_gate_ru": "365points/1alert иsyntheticbyte/linecapsнеприёмкаpeak364alerts,rollout/ingress/hostresourcefaults илиSLA.",
+      "remaining_full_gate": "Large358alertcontentreportactualworkerresultstore/readPASS;scoped2/6MiB/nativebudget/default1MiBisolationисправлены. Неhostcgroup/RSS/CPU/network/SLA/deploymentприёмка.",
+      "remaining_full_gate_ru": "Large358alertcontentreportactualworkerresultstore/readPASS;scoped2/6MiB/nativebudget/default1MiBisolationисправлены. Неhostcgroup/RSS/CPU/network/SLA/deploymentприёмка.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "resilience:faults": {
@@ -137,11 +137,11 @@
     },
     "service:decline_detection:persistence_and_access": {
       "status": "OPEN",
-      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/pilot-security-review-2026-11-16/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json",
+      "evidence": "verification/decline-source-http-2026-11-17/receipt.json; verification/pilot-security-review-2026-11-16/receipt.json; verification/decline-registered-mode-2026-11-17/receipt.json; verification/decline-branch-origins-2026-11-17/receipt.json; verification/decline-imported-chain-2026-11-17/receipt.json; verification/local-worker-stage-2026-11-17/receipt.json",
       "local_evidence_scope": "Own MySQL/HTTP selected modes,ACL/revocation,project isolation and immutable history",
-      "remaining_full_gate": "ImportedStore/replay иrepresentativeowner/project/revocationPASS;JobBridge4originbindingsPASS. Неactualdispatchedworker/concurrency/failure/fullACLmatrix.",
+      "remaining_full_gate": "Actualworkeratomicresults/replay/ownrollback+rowlockreleasePASS;manual/operational/deployment/linkedfinancefullgatesнеповышены.",
       "scoped_note": "Traceability update only. Historical receipts require source-hash applicability review;no full gate promoted.",
-      "remaining_full_gate_ru": "ImportedStore/replay иrepresentativeowner/project/revocationPASS;JobBridge4originbindingsPASS. Неactualdispatchedworker/concurrency/failure/fullACLmatrix.",
+      "remaining_full_gate_ru": "Actualworkeratomicresults/replay/ownrollback+rowlockreleasePASS;manual/operational/deployment/linkedfinancefullgatesнеповышены.",
       "latest_review": "2026-11-17-after-registered-origin-quality-boundaries-chain"
     },
     "service:decline_detection:visual_pdf_and_reading_order": {

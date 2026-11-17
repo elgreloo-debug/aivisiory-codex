@@ -1,3 +1,5 @@
+Актуализация17ноября: **локальный worker-этап6/6**,84основныхchecks,8regressionscripts и35DEMOfinancialchecksPASS. [Критерии/границы](LOCAL_WORKER_ACCEPTANCE_20261117_RU.md). Исправленscopedresultbudgetдлякрупноголокальногоdecline;default/providerпределнерасширен. Полные0/35 и0/349,NO_GO;production/API/billingoff. Ниже исторические этапы.
+
 Обновление16ноября: выбранный следующий список **10/10, +3** в ограниченных локальных областях. [Итог](FINAL_LOCAL_TEN_20261116_RU.md): HTTP61, security22, PDF regression3локали/6страниц и11negative controls PASS. Полные0/35 и0/349, NO_GO; production/API/billingoff. Ниже исторические состояния.
 
 Обновление16ноября: [безопасныйповторпослеreload](BROWSER_PENDING_RELOAD_20261116_RU.md) и[сбоиspool](LOCAL_NOTIFICATION_FAULTS_20261116_RU.md) проверены;следующийлокальныйсписок7/10. Securityreviewчастичный;полные0/35 и0/349,productionNO_GO.
