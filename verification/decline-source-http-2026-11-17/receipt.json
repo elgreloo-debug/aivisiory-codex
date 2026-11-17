@@ -1,0 +1,24 @@
+{
+  "status": "PASS_LOCAL_BROWSER_HTTP_SAVE_COMPARISON",
+  "stage": "2/2",
+  "completed_this_run": 1,
+  "checks": 97,
+  "runtime_changed": false,
+  "local_links": 38,
+  "python_AST_JSON_diff": "PASS",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "scope": "Own Chromium/PHP dev-server/disposable MySQL fixtures;HTTP save,replay,conflict,CSRF,project404,comparison UI. Not production Apache/provider/manual/full semantic acceptance.",
+  "cleanup_errors": [],
+  "initial_failure": "Missing established proxy/bypass browser options;first completed=false retained",
+  "sha256": {
+    "config/pilot_semantic_gap_review_20261116.json": "f954305cf829ea6ce9a1c2d08784b6bc31b3f29cd664b4125b8829d8cac19c91",
+    "docs/CODEX_PROGRESS.md": "5c6da7cbea73a469437164ebfb00f3151e70b96b63aaa0f83e369b4014402de6",
+    "docs/PILOT_SEMANTIC_GAPS_20261116_RU.md": "b74c59971c6b7c38eba036adfd573a324dd66475cd72120d4730728b1ec48d6a",
+    "tests/browser_decline_source_http_20261117.py": "e5ac600daa3455e164a72403fc1fc9b28807cf06f64fa3488d8402cefd34a0dc",
+    "verification/decline-source-http-2026-11-17/browser.json": "cac292fa5998eda03fc2d2be48f40f3ff6b0055189c20c92d4a925dc65a5df3d",
+    "verification/decline-source-http-2026-11-17/r2/browser.json": "05bf6761ec6c18b44265d12540064c6b14c27d85cc0de55ffb96d8f94a589d2f"
+  }
+}

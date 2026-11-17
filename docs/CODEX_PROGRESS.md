@@ -44,9 +44,9 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 
 Выбранные10/10 — локальные scopes, не весь проект. Следующий P0: сверить содержательные пробелы полного контракта decline/content и факторов с текущими доказательствами; закрывать независимые смысловые критерии, не накапливать повторные технические тесты. Полные0/35,0/349,NO_GO. Открыты ручные Safari/screen-reader/PDFUA, реальные источники/выгрузки, restore с разрешённой maintenance-конфигурацией и production-гейты. Capacity/binlog контролировать; автоматизацию не приостанавливать по завершении только этого списка.
 
-## Отсутствующий source scope —17ноября,1/1,+1
+## Предыдущая защита сравнения
 
-[Исправление и ограничения](PILOT_SEMANTIC_GAPS_20261116_RU.md),[receipt](../verification/decline-missing-scope-2026-11-17/receipt.json). Reproduced обаcontentreportsбезsource→COMPARABLE;теперь MISSING_SOURCE_CONTEXT/INCOMPARABLE/changes[]. Версияcomparison17ноября,числоваяметодика прежняя,историянеизменна,genericlegacyсохранён. Новый21 иownMySQL/HTML/PDF21PASS;source72/content52/calendar92/sourcegeneral193/period86/nested28/integrity14/legacyPASS. 470sourcepermissionsPASS. Production/API/billingoff,полные0/35,0/349,NO_GO.
+[Missing-scope receipt](../verification/decline-missing-scope-2026-11-17/receipt.json):contentбезsource→INCOMPARABLE/MISSING_SOURCE_CONTEXT;версияcomparison17ноября,historyimmutable/genericlegacyсохранены. Unit21/ownMySQLHTMLPDF21/source72/content52/calendar92/general193/period86/nested28/integrity14/legacyPASS. Неprovider/fullP05.
 
 ## Клиентский source scope —17ноября
 
@@ -54,4 +54,8 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 
 [Receipt](../verification/decline-source-builder-2026-11-17/receipt.json):Chromium60PASS(33старых+27новых),actualbrowserpayloads→ownMySQLStore→comparison18PASS;strictcanonicalcontentroundtrip,changedfiltersdenied,historyunchanged,owncleanup. Initialfixtureorderfailureсохранён;correctedexistingvalidator,неизменёнbusinesscontract. 470runtimepermissions/syntax/linksPASS. RuntimeJSизменён;старыеполныеbrowserproofs автоматическинеобновлены. PDF/load/APIнеповторялись.
 
-Текущийпакет1/2:конструкторреализован;полныйHTTPcomparisonпутьOPEN,неподменятьего browserpayload→PHPпроверкой. СледующийP0:сохранение/сравнениечерезклиентскийHTTP,ACL/error/samekey. Manual/sourceauth/maintenance restore/hostSLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## HTTP save/comparison —17ноября,2/2,+1
+
+[Протокол](../verification/decline-source-http-2026-11-17/r2/browser.json):97PASS actualChromium EN/RU/UA→PHPHTTP→StoreMySQL→comparisonform. 12ownreports:same/different/missing source. SamecontextCOMPARABLE;differentfilter/MISSING contextINCOMPARABLE,changes[],localizedvisible reason/focus. HTTPcreate201,exactkeyreplay200sameid,changeddata409,CSRF403,otherproject404,originalscopepreserved. Ownfixtures/servercleanup0errors. Первыйharness безproxy/bypass неоткрылформу;послевосстановлениясуществующихoptionsPASS,неruntimefix. Это2/2 выбранногопакета,неfullproject;devserverнеApache/rollout/manual/providerauth. PDF/load/APIнеповторялись.
+
+СледующийP0:семантикасравненияразныхпериодов/метрик иограничениявыводаизменений безпричинности/обещанияисправления. Manual/sourceauth/maintenance restore/hostSLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

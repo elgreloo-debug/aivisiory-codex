@@ -1,0 +1,7 @@
+{
+  "completed": false,
+  "checks": [],
+  "details": {},
+  "cleanup_errors": [],
+  "scope": "Actual source builder→HTTP save/replay/conflict/CSRF/project ACL→comparison UI EN/RU/UA;own synthetic fixtures;not Apache/production/manual/provider acceptance"
+}
