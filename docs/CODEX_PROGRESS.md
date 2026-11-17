@@ -18,7 +18,7 @@ Raw import локально2/2:46MySQL/11header/64Chromium PASS,16MiB/hash/се�
 
 ## Сохранённое состояние
 
-Полные0/35 и0/349,146bounded/203unproven;[baseline](../verification/acceptance-control-2026-11-10-r22/summary.json). Production dispatch/billingoff,цены не утверждены,deployment не доказан. [ОстатокGroq](GROQ_CLOSURE_RU.md),[аудит15ноября](PROJECT_AUDIT_2026_11_15_RU.md),[историческаяmetadata](METADATA_LOCAL_ACCEPTANCE_2026_11_12_RU.md). Историческиеproofs применять только после проверкиscope/hashes.
+Полные0/35,0/349,146bounded/203unproven;[baseline](../verification/acceptance-control-2026-11-10-r22/summary.json). Productiondispatch/billingoff;цены/deploymentнеподтверждены. [Groq](GROQ_CLOSURE_RU.md). Историческиепруфы применятьпосле scope/hashesсверки.
 
 ## Предыдущие queue/web/storage этапы
 
@@ -48,8 +48,10 @@ HTTP61 PASS: ACL/CSRF, replay/conflict, shared slot EN/RU/UA, own session deadli
 
 [Исправление и ограничения](PILOT_SEMANTIC_GAPS_20261116_RU.md),[receipt](../verification/decline-missing-scope-2026-11-17/receipt.json). Reproduced обаcontentreportsбезsource→COMPARABLE;теперь MISSING_SOURCE_CONTEXT/INCOMPARABLE/changes[]. Версияcomparison17ноября,числоваяметодика прежняя,историянеизменна,genericlegacyсохранён. Новый21 иownMySQL/HTML/PDF21PASS;source72/content52/calendar92/sourcegeneral193/period86/nested28/integrity14/legacyPASS. 470sourcepermissionsPASS. Production/API/billingoff,полные0/35,0/349,NO_GO.
 
-## Клиентский source scope —17ноября,1/1,+1
+## Клиентский source scope —17ноября
 
-[Контракт/границы](PILOT_SEMANTIC_GAPS_20261116_RU.md),[receipt](../verification/decline-source-form-2026-11-17/receipt.json). FormSchemas content-ветка получила optional JSON source metadata сEN/RU/UA title/hint. Поле пустое,placeholder property/timezone пустые,complete=false/sampled=true:ничего автоматическинеподтверждается. Existing renderer/collector,новыйJS/APIнепонадобился. Chromium33PASS:label/hint/focus,omission,explicitobject,invalidJSON,branchswitch. Серверныеproofs reused толькопосле SHAсверки unchangedruntime. PHPsyntax/JSON/AST/links/permissionsпроверены;PDF/БД/loadнеповторялись.
+[Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md):FormSchemas optional JSON,пустое поле иplaceholderfalse/true безподтверждения. Следом добавлен structuredbuilderresource/timezone/filters,completeunchecked/sampleunknown,explicitapply,duplicatefilterrejection,disablewithnativeinput. JSON остаётсядлясложногоконтекста.
 
-СледующийP0: удобный структурированный ввод source metadata и end-to-end сравнение изклиентскойформы. Подлинностьисточника,manualSafari/screen-reader/PDFUA,maintenance restore,host/SLA,deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+[Receipt](../verification/decline-source-builder-2026-11-17/receipt.json):Chromium60PASS(33старых+27новых),actualbrowserpayloads→ownMySQLStore→comparison18PASS;strictcanonicalcontentroundtrip,changedfiltersdenied,historyunchanged,owncleanup. Initialfixtureorderfailureсохранён;correctedexistingvalidator,неизменёнbusinesscontract. 470runtimepermissions/syntax/linksPASS. RuntimeJSизменён;старыеполныеbrowserproofs автоматическинеобновлены. PDF/load/APIнеповторялись.
+
+Текущийпакет1/2:конструкторреализован;полныйHTTPcomparisonпутьOPEN,неподменятьего browserpayload→PHPпроверкой. СледующийP0:сохранение/сравнениечерезклиентскийHTTP,ACL/error/samekey. Manual/sourceauth/maintenance restore/hostSLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

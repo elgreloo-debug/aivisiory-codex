@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'verification/decline-source-form-2026-11-17'
 schema=json.loads((OUT/'schema.json').read_text())
 source=(ROOT/'public/assets/js/service-workbench.js').read_text()
-functions=source[source.index(' function contentFields('):source.index(' function attributedCountValue(')]
+functions=source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
 collector=next(line for line in source.splitlines() if line.startswith(' function collectProfileData('))
 checks=0
 with sync_playwright() as p:
