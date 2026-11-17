@@ -77,7 +77,7 @@ try:
         page.on('request',lambda req:requests.append(req.post_data_json) if req.method=='POST' and '/api/local-reports' in req.url else None)
         for lang in ['en','ru','ua']:
             reports=[]
-            for profile in ['baseline','same','different','missing']:
+            for profile in (['baseline','same','different','missing','sampled'] if ENV.get('AIVISIORY_OBSERVATIONS_HTTP')=='YES' else ['baseline','same','different','missing']):
                 nav=page.goto(base+'/analysis-workspace?project_id='+str(project)+'&lang='+lang)
                 details['navigation']={'status':nav.status,'title':page.title(),'workspace_forms':page.locator('#service-form').count()}
                 check('workspace HTTP200 '+lang+'/'+profile,nav.status==200 and page.locator('#service-form').count()==1)
@@ -89,12 +89,20 @@ try:
                 if profile!='missing':
                     page.fill('#service-source-property','example.com');page.fill('#service-source-timezone','UTC')
                     page.fill('#service-source-filters','device='+('desktop' if profile=='different' else 'mobile'))
-                    page.check('#service-source-complete');page.select_option('#service-source-sampled','false');page.click('#service-source-apply')
+                    page.check('#service-source-complete');page.select_option('#service-source-sampled','true' if profile=='sampled' else 'false');page.click('#service-source-apply')
                 with page.expect_response(lambda r:r.request.method=='POST' and '/api/local-reports' in r.url) as reply:page.click('#service-run')
                 response=reply.value;check('HTTP create '+lang+'/'+profile,response.status==201)
                 record=response.json();reports.append(record['report_id'])
                 page.wait_for_function('()=>document.getElementById("service-run").disabled===false')
                 check('request scope '+lang+'/'+profile,('_source_context' in requests[-1]['data'])==(profile!='missing'))
+                if ENV.get('AIVISIORY_OBSERVATIONS_HTTP')=='YES':
+                    table=page.locator('#service-content .decline-observations table')
+                    check('visible observations '+lang+'/'+profile,table.count()==1 and table.is_visible())
+                    check('literal observation cells '+lang+'/'+profile,table.locator('tbody td').all_inner_texts()==['2026-01-01','2026-01-02','100','50','-50','1'])
+                    check('table column semantics '+lang+'/'+profile,table.locator('th[scope="col"]').count()==6)
+                    if profile=='sampled':
+                        check('sampled observations without advice '+lang,record['saved']['result']['metrics']['alerts']==1 and record['saved']['result']['recommendations']==[] and page.locator('#service-content details.recommendation').count()==0)
+
                 if profile=='baseline':
                     request=requests[-1]
                     replay=context.request.post(base+'/api/local-reports',data=request)
