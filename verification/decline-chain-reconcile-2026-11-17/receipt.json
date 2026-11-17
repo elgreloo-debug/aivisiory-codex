@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "scope": "BOUNDED_DEFAULT_ORIGIN_CHAIN_AND_FULL_GATE_RECONCILIATION",
+  "stage": "2/2",
+  "checks": 646,
+  "cases": 12,
+  "profiles": 36,
+  "criteria_reviewed": 14,
+  "full_gate_promotions": 0,
+  "runtime_changed": false,
+  "links": 53,
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "limits": "Fresh12case default-origin Store/HTML/PDF text/replay proof,not imported/manual/worker/all-factor acceptance. Exact row count follows fixture cardinality;no oracle weakened. Targeted renders justified by expanded fixture;own disposable cleanup.",
+  "sha256": {
+    "config/local_acceptance_overlay_20261116.json": "34c65da4ca8630ea620bbbd77df6cbe6d0cfb566650cffc2e8266be2f4333da4",
+    "docs/CODEX_PROGRESS.md": "b5e9abddd0dfd5d012910fe9efa12e1dfa6e01235500ae254e6aeaf82f5898e7",
+    "docs/LOCAL_COMPLETION_RU.md": "d036ce014d10467227c145ece31d1f478b5476316ef62b524105ad3d53eb9d08",
+    "src/ServiceWorkbench/DeclineRecommendations.php": "d565c32bd0d213b25d0bfbfb4c39111c1c644f7af4eae8dca47d7113ebd1bee0",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/Pdf.php": "9a4a6f6ecbe67aedde58498cd6f5487d17f78b1ba69006339a9a8dc37571426e",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/ServiceWorkbench/View.php": "32aeda652602784347945aef14c0b36c0c9d475344655407146db33fe2119d91",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "tests/fixtures/decline_semantic_extension_20261116.json": "8262c1410319f4ac79680dfa7a2ff78869bf07399ccdbf428bbbf863003a346b",
+    "tests/integration/decline_new_cases_chain_20261116.php": "fbbe66430a7f666ef516913f8e9d4d6e36abe7534748a70c5edcc75292361ed5",
+    "verification/decline-chain-reconcile-2026-11-17/checks.json": "44242f13a2d761ed076d14820b92f0b3ee0d8db38bc7a82b1f16daaced5c808b",
+    "verification/decline-chain-reconcile-2026-11-17/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
