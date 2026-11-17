@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "BOUNDED_REGISTERED_BRANCH_ORIGIN_LITERALS",
+  "stage": "4/4",
+  "profiles": 12,
+  "checks": 439,
+  "runtime_changed": false,
+  "static_links": 52,
+  "source_inventory_hashes": "MATCH",
+  "provider_calls": 0,
+  "customer_charges": 0,
+  "full_service_acceptance": "0/35",
+  "full_factor_acceptance": "0/349",
+  "limitations": "Not all negative/quality/resource/semantic predicates or full acceptance. Own disposable writes and cleanup only;no PDF/load/API repeats.",
+  "sha256": {
+    "config/decline_branch_inventory_20261117.json": "a2a73ace9234bee20e009be3803f5afa655c32bd6c97443382a164a3495ec6dd",
+    "config/service_input_modes_20261106.json": "5a2af92aaad125567d5e54ccdcd92d48e8b424fff876d4ba85d13da91b4df574",
+    "docs/CODEX_PROGRESS.md": "0552336a5a3ce3893cb21de24e41932916e85d7ccbd3b7dbbff34a374799400b",
+    "docs/LOCAL_COMPLETION_RU.md": "6b8a54a591ffec00990ae5fccebb5b33b765d140f33ff7e618d3bafee99885e7",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "71f0f5ae7c378d3b28b39b4c0bd18dd78dabe61f6cdd950033acabeddccd75da",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "tests/fixtures/decline_registered_modes_20261117.json": "9bbc9bc435771adc35293bb6ba669660404d7aea272cbebe0c882813d81fc9e3",
+    "tests/fixtures/semantic_acceptance_20261103/services.json": "676be16e7e825b4ee0dfa4ba2dc007ca797af393a878fea828f3a3afcfd1f193",
+    "tests/integration/decline_branch_origins_20261117.php": "8596315a470b6bdb96e17e346dde456106fbe07701dda33a5d2788e25f0db24c",
+    "verification/decline-branch-origins-2026-11-17/checks.json": "841cec026892ef84bcecaba0889d81b2f328357fd37ae1a835c67817b65e79ad",
+    "verification/decline-branch-origins-2026-11-17/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
