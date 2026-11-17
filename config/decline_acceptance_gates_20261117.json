@@ -1,0 +1,247 @@
+{
+  "version": "decline-acceptance-gates-20261117-v1",
+  "kind": "STATIC_CONTRACT_AND_GATE_REVIEW_NOT_RUNTIME_ACCEPTANCE",
+  "contract": "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+  "source_sha256": {
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/DeclineContentContext.php": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+    "src/ServiceWorkbench/DeclaredQuality.php": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+    "src/ServiceWorkbench/Executor.php": "f005ba7ff02e878ae90cdb15e215bdda1006ad1ea7bda532b98ac00896eaead7",
+    "src/ServiceWorkbench/ServiceInputProtocol.php": "71f0f5ae7c378d3b28b39b4c0bd18dd78dabe61f6cdd950033acabeddccd75da",
+    "src/ServiceWorkbench/SavedMetricComparison.php": "8db3b97cd5e61de5d969f5f7d95ec6a2d96bf1c6bbb783383ab0cdb8a27f1545",
+    "config/decline_branch_inventory_20261117.json": "8a46c8fd3fdefbfd9276253a546c8ba54da1404f9fc0d793f2a94af106dfb995"
+  },
+  "criteria": [
+    {
+      "id": "service:decline_detection:repeat_cancel_retry",
+      "status": "OPEN",
+      "bounded_scope": "HTTP exact-key replay/conflict,own races and known sync cancellation limits",
+      "evidence": [
+        "verification/decline-source-http-2026-11-17/receipt.json",
+        "verification/decline-concurrency-2026-11-13/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
+        "verification/decline-imported-chain-2026-11-17/receipt.json",
+        "verification/decline-file-http-2026-11-17/receipt.json",
+        "verification/local-worker-stage-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "EXTERNAL": "Host/network/deployment и связанные production/provider/finance гейты."
+      },
+      "full_gate_remaining": "ActualunlinkedCLI/replay/cancel-before-dispatch/RUNNING-deny/ownchildcrash-kill-timeout/newrequestrecovery/scopeddrainPASS;host/network/deployment/linkedproviderоперационныегейтыоткрыты."
+    },
+    {
+      "id": "service:decline_detection:browser_all_locales",
+      "status": "OPEN",
+      "bounded_scope": "Real Chromium EN/RU/UA source-builder/save/comparison",
+      "evidence": [
+        "verification/decline-source-http-2026-11-17/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "verification/decline-chain-reconcile-2026-11-17/receipt.json",
+        "verification/decline-file-http-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "MANUAL": "Safari/Firefox/mobile и ручной пользовательский проход всех заявленных режимов."
+      },
+      "full_gate_remaining": "ActualJSON/CSVdesktopChromium EN/RU/UA/2branches import→save→reopen→reimport/reanalysisPASS;missingmobile/Safari/Firefox/manualallmodeacceptance."
+    },
+    {
+      "id": "service:decline_detection:row_size_time_limits",
+      "status": "OPEN",
+      "bounded_scope": "Bounded365point/300s/window and opt-in PHP deadline",
+      "evidence": [
+        "verification/pilot-fresh-maximum-2026-11-16/receipt.json",
+        "verification/http-wall-deadline-2026-11-16/receipt.json",
+        "verification/decline-boundaries-2026-11-17/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "verification/local-worker-stage-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "EXTERNAL": "Фактические cgroup/RSS/CPU/network/SLA и deployment."
+      },
+      "full_gate_remaining": "Large358alertcontentreportactualworkerresultstore/readPASS;scoped2/6MiB/nativebudget/default1MiBisolationисправлены. Неhostcgroup/RSS/CPU/network/SLA/deploymentприёмка."
+    },
+    {
+      "id": "service:decline_detection:complete_specification",
+      "status": "OPEN",
+      "bounded_scope": "Generic and daily-content contracts;user supplied scope,descriptive interpretation",
+      "evidence": [
+        "verification/decline-content-contract-2026-11-15/receipt.json",
+        "verification/decline-comparison-semantics-2026-11-17/receipt.json",
+        "verification/decline-registered-mode-2026-11-17/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+        "config/decline_acceptance_gates_20261117.json"
+      ],
+      "remaining_actions": {
+        "LOCAL": "Проверить соответствие обещаний UI и полного P05 данному контракту; определить достаточность спецификации для полного gate."
+      },
+      "full_gate_remaining": "Проверить соответствие обещаний UI и полного P05 данному контракту; определить достаточность спецификации для полного gate. Подлинность/freshness и полный P05 не подтверждены."
+    },
+    {
+      "id": "service:decline_detection:all_branch_oracles",
+      "status": "OPEN",
+      "bounded_scope": "12 literal numeric/counterexample cases and5 period/metric cases",
+      "evidence": [
+        "verification/decline-comparison-semantics-2026-11-17/receipt.json",
+        "verification/decline-semantic-gap-review-2026-11-16/receipt.json",
+        "verification/decline-registered-mode-2026-11-17/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "LOCAL": "Сопоставить каждый числовой/quality-предикат с независимым oracle и явно выявить непокрытые классы."
+      },
+      "full_gate_remaining": "Ревьюдостаточностичисловых/qualityпредикатов:registeredthresholdfixturesнеисчерпываютвсенативныедопустимыечисла/сценарии."
+    },
+    {
+      "id": "service:decline_detection:invalid_empty_boundary",
+      "status": "OPEN",
+      "bounded_scope": "Daily identity/calendar/count/source guards",
+      "evidence": [
+        "verification/decline-content-contract-2026-11-15/receipt.json",
+        "verification/decline-content-quality-2026-11-15/receipt.json",
+        "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
+        "verification/decline-boundaries-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "LOCAL": "Сопоставить предикаты контракта со всеми исполнительными поверхностями; сохранить различие пустого/невалидного/нулевого."
+      },
+      "full_gate_remaining": "Выбранныетипы/даты/качество/365/366/overflowподтверждены;остаютсяfullpredicateinventory иприменимостьвходныхконтрактовкоостальнымисполнительнымповерхностям."
+    },
+    {
+      "id": "service:decline_detection:recommendation_chain",
+      "status": "OPEN",
+      "bounded_scope": "Evidence/advice/display/reanalysis;no causal or repair inference",
+      "evidence": [
+        "verification/decline-content-chain-2026-11-15/receipt.json",
+        "verification/decline-comparison-semantics-2026-11-17/receipt.json",
+        "verification/decline-chain-reconcile-2026-11-17/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "verification/decline-imported-chain-2026-11-17/receipt.json",
+        "verification/decline-file-http-2026-11-17/receipt.json",
+        "verification/local-worker-stage-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "LOCAL": "Провести смысловое ревью evidence→advice для полного заявленного объёма, включая подавление по качеству.",
+        "MANUAL": "Ручная смысловая и PDF/UA приёмка полного факторного результата."
+      },
+      "full_gate_remaining": "Default/importedcorechain и actualJSON/CSVdesktopbrowserpath, actualunlinkedworker подтверждены в selectedscope. Остаются полная смысловая приёмка, manualPDFUA и production/deployment гейты."
+    },
+    {
+      "id": "service:decline_detection:persistence_and_access",
+      "status": "OPEN",
+      "bounded_scope": "Own MySQL/HTTP selected modes,ACL/revocation,project isolation and immutable history",
+      "evidence": [
+        "verification/decline-source-http-2026-11-17/receipt.json",
+        "verification/pilot-security-review-2026-11-16/receipt.json",
+        "verification/decline-registered-mode-2026-11-17/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "verification/decline-imported-chain-2026-11-17/receipt.json",
+        "verification/local-worker-stage-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "EXTERNAL": "Эксплуатационная конфигурация, восстановление и связанные финансовые гейты."
+      },
+      "full_gate_remaining": "Actualworkeratomicresults/replay/ownrollback+rowlockreleasePASS;manual/operational/deployment/linkedfinancefullgatesнеповышены."
+    },
+    {
+      "id": "service:decline_detection:visual_pdf_and_reading_order",
+      "status": "OPEN",
+      "bounded_scope": "One fixed reference6pages and targeted semantic Unicode output",
+      "evidence": [
+        "verification/pilot-pdf-regression-2026-11-16/receipt.json",
+        "verification/decline-comparison-semantics-2026-11-17/receipt.json",
+        "verification/decline-chain-reconcile-2026-11-17/receipt.json",
+        "verification/decline-boundaries-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "MANUAL": "Визуальные переносы и порядок чтения полного набора заявленных PDF."
+      },
+      "full_gate_remaining": "ИзвлечённыйUnicode12casesиlinecapsнеподтверждаютвизуальныепереносы/readingorder/PDFUAвсехрежимов."
+    },
+    {
+      "id": "service:decline_detection:accessibility_and_pdfua",
+      "status": "OPEN",
+      "bounded_scope": "Selected labels/focus/visible localized reasons",
+      "evidence": [
+        "verification/decline-source-http-2026-11-17/receipt.json",
+        "verification/decline-chain-reconcile-2026-11-17/receipt.json",
+        "verification/decline-input-quality-matrix-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "MANUAL": "Фактический screen-reader, клавиатура, контраст и PDF/UA."
+      },
+      "full_gate_remaining": "Осталисьфактическиеscreen-reader/контраст/полнаяклавиатураиPDFUA;машинныйтекстнеравенручнойприёмке."
+    },
+    {
+      "id": "factor:P05:specification",
+      "status": "OPEN",
+      "bounded_scope": "Declared page/metric daily drop threshold;explicit trend/cause/quality exclusions",
+      "evidence": [
+        "verification/decline-content-contract-2026-11-15/receipt.json",
+        "verification/decline-comparison-semantics-2026-11-17/receipt.json",
+        "verification/decline-registered-mode-2026-11-17/receipt.json",
+        "verification/decline-chain-reconcile-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "LOCAL": "Сверить полный P05 с ограниченным daily-контрактом, не обещать причинность/качество/тренд."
+      },
+      "full_gate_remaining": "ПолныйсмыслDecliningContentнеприравниватькdailythreshold;причинность/качество/статистическийтренднеподтверждены."
+    },
+    {
+      "id": "factor:P05:source_contract",
+      "status": "OPEN",
+      "bounded_scope": "Explicit user metadata,unknown scope incomparable,source remains unverified",
+      "evidence": [
+        "verification/decline-source-http-2026-11-17/receipt.json",
+        "verification/decline-missing-scope-2026-11-17/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "verification/decline-input-quality-matrix-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "EXTERNAL": "Подтвердить происхождение/владение/полноту/актуальность реальной выгрузки там, где они обещаются."
+      },
+      "full_gate_remaining": "USER_IMPORTEDнеproviderverified;нужныфактическиепроисхождение/владение/полнота/актуальностьтам,гдеэтообещается."
+    },
+    {
+      "id": "factor:P05:algorithm_and_counterexamples",
+      "status": "OPEN",
+      "bounded_scope": "Independent literals exact threshold/gradual/low volume/periods/metric identity",
+      "evidence": [
+        "verification/decline-semantic-gap-review-2026-11-16/receipt.json",
+        "verification/decline-comparison-semantics-2026-11-17/receipt.json",
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "verification/decline-boundaries-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "LOCAL": "Согласовать полную факторную область P05 и независимые контрпримеры; daily threshold не заменяет фактор."
+      },
+      "full_gate_remaining": "Полныйфакторныйgateнеисчерпывается12contentliteralcasesи4registeredcombos;остаютсяявныйполныйконтракт/ветвиприменимости."
+    },
+    {
+      "id": "factor:P05:recommendation_ui_pdf_reanalysis",
+      "status": "OPEN",
+      "bounded_scope": "Selected daily chain,actual HTTP andlocalized output/reanalysis",
+      "evidence": [
+        "verification/decline-content-chain-2026-11-15/receipt.json",
+        "verification/decline-source-http-2026-11-17/receipt.json",
+        "verification/decline-comparison-semantics-2026-11-17/receipt.json",
+        "verification/decline-chain-reconcile-2026-11-17/receipt.json",
+        "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
+        "verification/decline-imported-chain-2026-11-17/receipt.json",
+        "verification/decline-file-http-2026-11-17/receipt.json",
+        "verification/local-worker-stage-2026-11-17/receipt.json"
+      ],
+      "remaining_actions": {
+        "MANUAL": "Ручная смысловая и PDF/UA приёмка полного факторного результата."
+      },
+      "full_gate_remaining": "ImportedStore/HTMLPDFtextchain, actualclientfile/reopen/reanalysis и actualunlinkedworker подтверждены selectedscope; остаются manualPDFUA и полный факторный смысл/production гейты."
+    }
+  ],
+  "closed_full_gates": 0,
+  "full_services": "0/35",
+  "full_factors": "0/349",
+  "release": "NO_GO",
+  "historical_evidence_policy": "Ссылки обеспечивают traceability, не повторный прогон и не подтверждение текущей применимости hashes.",
+  "next_priority": "LOCAL: predicate→independent oracle→surface coverage; затем ручные/внешние гейты по условиям доступа."
+}
