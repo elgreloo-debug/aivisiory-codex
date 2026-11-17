@@ -4,9 +4,9 @@
 
 Владелец поручил автономно выполнять доступные задачи по [плану P0–P4](LAUNCH_PRIORITY_PLAN_RU.md), не останавливаться после каждого пакета. Production, публикации, платежи и реальные API не включать. Полная приёмка 0/35 и 0/349; baseline146 bounded/203unproven не повышен. Старый decline7/8 — отдельный исторический scope.
 
-## Исторические проверки и инфраструктура
+## Исторические ограничения
 
-[Аудит](AUTONOMOUS_WORK_2026_11_15_RU.md). Retention78tables/unreviewed0. RestoreBLOCKED правами;предыдущий wildcardALLPRIVILEGES отклонён auto-review,необходить. Нужна approvedmaintenance конфигурация;[runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Данные/keys/backup/sealedproofsсохранены.
+RestoreBLOCKED maintenanceправами;wildcardALLPRIVILEGES ранееотклонёнauto-review,необходить. [Runbook](RESTORE_RUNBOOK_2026_11_06_RU.md). Данные/keys/backup/sealedproofsсохранены.
 
 ## Пилот decline/content — ограниченная область
 
@@ -58,9 +58,9 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 Предыдущийpushбылзаблокированautomaticreviewusage-limit,неunsafe-actionрешением;локальныеcommitsсохранены. Неподтверждённыйpushнезаявлятьуспешным.
 
-## Branch inventory —17ноября,1/1,+1
+## Branch inventory
 
-[Inventory](../config/decline_branch_inventory_20261117.json):статически2calculationbranches×2origins;emptyNEEDS_DATA,sourcequalityмодификатор. HTML/Groqimportнеподдержаныdecline(нерасширятьSUPPORTED). Найденреальныйregistrygap:manifestтолькоobservations,FormSchemas/Executorещёcontentdaily. Sourcehashesзафиксированы;новыйruntimePASSнезаявлен.
+[Inventory](../config/decline_branch_inventory_20261117.json):2calculationbranches×2origins,emptyNEEDS_DATA/sourcequalitymodifiers. HTML/Groqimportнеподдержаныdecline;SUPPORTEDнерасширять. Полныйscopeнепринят.
 
 ## Реестр contentdaily —17ноября,1/1,+1
 
@@ -70,4 +70,8 @@ Daily page/metric/count/IANA/complete/user-declared,2..365точек;URL/calenda
 
 [Proof](../verification/decline-branch-origins-2026-11-17/receipt.json):439checks/12profilesEN/RU/UA. Дваregisteredрежима×дваorigin,существующиеliteralfixtures. Numericparity,distinctsource,ownkeyreplay,crossoriginconflict,invalidoriginatomicrejection,immutablehistoryPASS. Runtimeнеизменён,ownDBfixturecleanup;API/PDF/loadнеповторялись. Это4/4комбинации,неfullpredicate/35/349acceptance.
 
-Предыдущийpush1c0ab2fвыполненуспешно,включаянакопленныелокальныеcommits. СледующийP0:отрицательные/пустые/qualityпредикатыподвсемиbranch-origin,сначалапроверкаприменимостистарыхproofs. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Input/quality —17ноября,4/4,+4
+
+[Proof](../verification/decline-input-quality-matrix-2026-11-17/receipt.json):1050PASS/12profiles/4branch-origin. Explicitnegative type/date/count/unknownfields,contentidentity/calendar/qualityconflicts;atomicrejection/no poisonedkey.7qualitycases:observationsnotfalsezero,advicegate,unverifiedfalse. EmptyNEEDS_DATA≠zero. Existingproofreview выявилmissingcriticalbindings/drift;новыйscopeвыполненадресно. Runtimeнеизменён,ownDBcleanup;UI/PDF/load/APIнеповторялись. Это4/4selectedcombinations,неexhaustive/full35/349.
+
+Предыдущийpush980eddeуспешен. СледующийP0:применимость365point/safeinteger/byteграницдляобоихbranch-origin,сначаласверкаexistingproofs,безмассовыхповторов. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.

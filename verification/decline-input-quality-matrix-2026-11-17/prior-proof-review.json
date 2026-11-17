@@ -1,0 +1,25 @@
+{
+  "verification/decline-quality-table-2026-11-13/receipt.json": {
+    "missing_critical_bindings": [
+      "src/Services/LocalDataProcessors.php",
+      "src/ServiceWorkbench/DeclaredQuality.php",
+      "src/ServiceWorkbench/DeclineContentContext.php",
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/Store.php"
+    ],
+    "changed_runtime": [],
+    "decision": "Historical scope only;new selected cross-branch checks executed,no blanket reuse"
+  },
+  "verification/decline-content-quality-2026-11-15/receipt.json": {
+    "missing_critical_bindings": [
+      "src/ServiceWorkbench/DeclaredQuality.php",
+      "src/ServiceWorkbench/Executor.php",
+      "src/ServiceWorkbench/Store.php"
+    ],
+    "changed_runtime": [
+      "src/ServiceWorkbench/DeclineContentContext.php",
+      "src/Services/LocalDataProcessors.php"
+    ],
+    "decision": "Historical scope only;new selected cross-branch checks executed,no blanket reuse"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "decline-branch-inventory-20261117-v3",
+  "version": "decline-branch-inventory-20261117-v4",
   "service": "decline_detection",
   "review_kind": "STATIC_SOURCE_INVENTORY_WITH_BOUNDED_ORIGIN_INTEGRATION",
   "branches": [
@@ -55,7 +55,7 @@
     "limits": "Selected native count branches;full four branch-origin combinations not reaccepted by these runs"
   },
   "remaining": [
-    "Remaining negative/empty/quality predicate coverage per branch and origin",
+    "Resource/size/maximal numeric boundary applicability review across both branches/origins",
     "All full-service/P05/manual/source/operational gates remain open"
   ],
   "full_service_acceptance": "0/35",
@@ -77,5 +77,13 @@
     "checks": 439,
     "evidence": "verification/decline-branch-origins-2026-11-17/receipt.json",
     "limits": "Registered threshold literal fixtures;not all quality/resource/semantic predicates or full service/factor acceptance"
+  },
+  "input_quality_coverage": {
+    "status": "BOUNDED_LOCAL_PASS",
+    "combinations": "4/4",
+    "profiles": 12,
+    "checks": 1050,
+    "evidence": "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
+    "limits": "Selected explicit type/date/count/empty/quality cases;not exhaustive predicates/resource limits/manual/full service/factor acceptance"
   }
 }
