@@ -1,5 +1,5 @@
 {
-  "version": "decline-branch-inventory-20261117-v1",
+  "version": "decline-branch-inventory-20261117-v2",
   "service": "decline_detection",
   "review_kind": "STATIC_SOURCE_AND_EXISTING_EVIDENCE_NOT_NEW_EXECUTION",
   "branches": [
@@ -47,14 +47,15 @@
   "registry_gap": {
     "path": "config/service_input_modes_20261106.json",
     "registered_modes": [
-      "observations"
+      "observations",
+      "content_daily"
     ],
-    "missing": "content_daily",
-    "resolution": "Add compatible literal fixture and update registry/test consumer together;do not inject incompatible fixture shape into existing generic runners"
+    "status": "RESOLVED_LOCAL",
+    "evidence": "verification/decline-registered-mode-2026-11-17/receipt.json",
+    "limits": "Selected native count branches;full four branch-origin combinations not reaccepted by these runs"
   },
   "remaining": [
-    "Executable registry/fixture synchronization for content_daily",
-    "Current per-branch and origin requirement coverage reconciliation",
+    "Current per-branch/origin full requirement coverage reconciliation",
     "All full-service/P05/manual/source/operational gates remain open"
   ],
   "full_service_acceptance": "0/35",
@@ -67,6 +68,6 @@
     "src/ServiceWorkbench/JobBridge.php": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
     "src/AI/OfflineAIService.php": "f8609ccf3a7a3cddfc54f64237487cb0f8433d5cd811cd3a4aac86eabcfe29c7",
     "src/AI/GroqImportReceipt.php": "7fceda9c4dc219444856217e8f2fab8716e854a5fc7d1a428c1a0b42b36ddafd",
-    "config/service_input_modes_20261106.json": "6a8b8709a916a7af0c4a7ceab20917e204b04e254fbb87d3c1f81c717b4fddac"
+    "config/service_input_modes_20261106.json": "5a2af92aaad125567d5e54ccdcd92d48e8b424fff876d4ba85d13da91b4df574"
   }
 }

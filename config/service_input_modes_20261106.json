@@ -1,0 +1,1531 @@
+{
+  "version": "p1-top-level-input-modes-20261117-content-daily",
+  "scope": "All35 canonical local workbench input modes and four feature aliases (39 executor identities total). This protocol does not certify every numerical/quality predicate or full service acceptance.",
+  "mode_definition": "Top-level independent input shape/transport or authorized server-context dispatch; not every combination of numerical predicates.",
+  "services": [
+    {
+      "service_id": "page_seo",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/p2_page_mobile_20261109.json",
+          "case": "page_seo",
+          "source": "Independent markup/width boundary oracle and counterexample;P2 persistence/atomic rejection",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "technical_seo",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "technical_seo",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "site_graph",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "technical_seo/site_graph",
+          "source": "authored supplemental oracle",
+          "required_business_fields": [
+            "site_graph"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "url_inventory",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "technical_seo/url_inventory",
+          "source": "authored supplemental oracle",
+          "required_business_fields": [
+            "url_inventory"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "metadata",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "metadata",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "content",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "content",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "keyword_recommendations",
+      "modes": [
+        {
+          "id": "keyword_rows",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "keyword_recommendations",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "start",
+            "end",
+            "rows"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "url_topic",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "keyword_recommendations/url_topic",
+          "source": "authored supplemental oracle",
+          "required_business_fields": [
+            "topic"
+          ],
+          "authorized_context": [
+            "explicit url or selected saved URL context"
+          ],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": [
+        {
+          "service_id": "keyword_research",
+          "id": "canonical_feature",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "keyword_research/canonical_feature",
+          "required_business_fields": [
+            "start",
+            "end",
+            "rows"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ]
+    },
+    {
+      "service_id": "gsc_queries",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/p2_gsc_queries_20261109.json",
+          "case": "gsc_queries/observations",
+          "source": "Independent distinct-query aggregates and empty counterexamples;P2 persistence",
+          "required_business_fields": [
+            "start",
+            "end",
+            "rows"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "native_envelope",
+          "fixture": "tests/fixtures/p2_gsc_queries_20261109.json",
+          "case": "gsc_queries/native_envelope",
+          "source": "Independent distinct-query aggregates and empty counterexamples;P2 persistence",
+          "normalization": "NativeImport supplied envelope; not a live API source",
+          "required_business_fields": [
+            "provider",
+            "period",
+            "response",
+            "request_context.dimensions"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "csv_envelope",
+          "fixture": "tests/fixtures/p2_gsc_queries_20261109.json",
+          "case": "gsc_queries/csv_envelope",
+          "source": "Independent distinct-query aggregates and empty counterexamples;P2 persistence",
+          "normalization": "CsvDataset supplied CSV; parser/precision rules unchanged",
+          "required_business_fields": [
+            "_csv"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "rank_tracking",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "rank_tracking",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "observed_at",
+            "keyword",
+            "location",
+            "rows"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "competitor_analysis",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "competitor_analysis",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "start",
+            "end",
+            "pages"
+          ],
+          "authorized_context": [
+            "own-page URL context"
+          ],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "content_gaps",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "content_gaps",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "start",
+            "end",
+            "pages"
+          ],
+          "authorized_context": [
+            "own-page URL context"
+          ],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "search_intent",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "search_intent",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "observed_at",
+            "provider",
+            "model",
+            "facts",
+            "suggestions"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "search_intent/html",
+          "source": "authored supplemental oracle",
+          "required_business_fields": [
+            "html",
+            "query"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "ai_page_analysis",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "ai_page_analysis",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "observed_at",
+            "provider",
+            "model",
+            "facts",
+            "suggestions"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": [
+        {
+          "service_id": "seo_copilot",
+          "id": "priorities",
+          "fixture": "tests/fixtures/p2_copilot_20261109.json",
+          "case": "seo_copilot/priorities",
+          "source_limit": "Deterministic report extraction only; freeform remains NEEDS_CONNECTION",
+          "required_business_fields": [
+            "intent"
+          ],
+          "authorized_context": [
+            "authorized saved report except freeform deferred mode"
+          ],
+          "api_resolved_fields": [
+            "report_id"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Real saved action_plan producer;independent counts and copied action identity"
+        },
+        {
+          "service_id": "seo_copilot",
+          "id": "critical",
+          "fixture": "tests/fixtures/p2_copilot_20261109.json",
+          "case": "seo_copilot/critical",
+          "source_limit": "Deterministic report extraction only; freeform remains NEEDS_CONNECTION",
+          "required_business_fields": [
+            "intent"
+          ],
+          "authorized_context": [
+            "authorized saved report except freeform deferred mode"
+          ],
+          "api_resolved_fields": [
+            "report_id"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Real saved action_plan producer;independent counts and copied action identity"
+        },
+        {
+          "service_id": "seo_copilot",
+          "id": "summary",
+          "fixture": "tests/fixtures/p2_copilot_20261109.json",
+          "case": "seo_copilot/summary",
+          "source_limit": "Deterministic report extraction only; freeform remains NEEDS_CONNECTION",
+          "required_business_fields": [
+            "intent"
+          ],
+          "authorized_context": [
+            "authorized saved report except freeform deferred mode"
+          ],
+          "api_resolved_fields": [
+            "report_id"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Real saved action_plan producer;independent counts and copied action identity"
+        },
+        {
+          "service_id": "seo_copilot",
+          "id": "freeform",
+          "fixture": "tests/fixtures/p2_copilot_20261109.json",
+          "case": "seo_copilot/freeform",
+          "source_limit": "Deterministic report extraction only; freeform remains NEEDS_CONNECTION",
+          "required_business_fields": [
+            "intent"
+          ],
+          "authorized_context": [
+            "authorized saved report except freeform deferred mode"
+          ],
+          "api_resolved_fields": [
+            "report_id"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Real saved action_plan producer;independent counts and copied action identity"
+        }
+      ]
+    },
+    {
+      "service_id": "geo_readiness",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "geo_readiness",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "ai_mentions",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "ai_mentions",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "entity",
+            "responses"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "pagespeed",
+      "modes": [
+        {
+          "id": "field_samples",
+          "fixture": "tests/fixtures/p2_performance_20261109.json",
+          "case": "pagespeed/field_samples",
+          "source": "Independent p75 and score boundaries;P2 persistence/atomic rejection",
+          "required_business_fields": [
+            "observed_at",
+            "kind",
+            "lcp_ms OR inp_ms OR cls OR ttfb_ms OR fcp_ms"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "lab",
+          "fixture": "tests/fixtures/p2_performance_20261109.json",
+          "case": "pagespeed/lab",
+          "source": "Independent p75 and score boundaries;P2 persistence/atomic rejection",
+          "required_business_fields": [
+            "observed_at",
+            "kind=lab",
+            "lighthouse_performance"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "mobile",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/p2_page_mobile_20261109.json",
+          "case": "mobile/observations",
+          "source": "Independent markup/width boundary oracle and counterexample;P2 persistence/atomic rejection",
+          "required_business_fields": [
+            "observed_at",
+            "viewport_width",
+            "content_width"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/p2_page_mobile_20261109.json",
+          "case": "mobile/html",
+          "source": "Independent markup/width boundary oracle and counterexample;P2 persistence/atomic rejection",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "schema",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "schema",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "images",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "images",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "internal_links",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "internal_links",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": [
+        {
+          "service_id": "cannibalization",
+          "id": "canonical_feature",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "cannibalization/canonical_feature",
+          "required_business_fields": [
+            "start",
+            "end",
+            "rows"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "service_id": "cannibalization",
+          "id": "native_envelope",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "cannibalization/native_envelope",
+          "normalization": "NativeImport supplied envelope; not a live API source",
+          "required_business_fields": [
+            "provider",
+            "period",
+            "response",
+            "request_context.dimensions"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "service_id": "cannibalization",
+          "id": "csv_envelope",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "cannibalization/csv_envelope",
+          "normalization": "CsvDataset supplied CSV; parser/precision rules unchanged",
+          "required_business_fields": [
+            "_csv"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ]
+    },
+    {
+      "service_id": "broken_links",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/link_response_factors_20261109.json",
+          "case": "broken_links/html",
+          "source": "Independent A21/E08 supplied-capture states/counts andinternal-only repair counterexample",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "indexability",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/p2_crawl_20261109.json",
+          "case": "indexability",
+          "source": "Independent supplied-capture oracle and counterexample;P2 persistence/atomic rejection",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "robots_sitemap",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/p2_crawl_20261109.json",
+          "case": "robots_sitemap",
+          "source": "Independent supplied-capture oracle and counterexample;P2 persistence/atomic rejection",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "page URL: saved URL context or direct Executor url"
+          ],
+          "api_resolved_fields": [
+            "url_id (saved project URL)"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "backlinks",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "backlinks",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "observed_at",
+            "target_url",
+            "rows"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "gsc",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/p2_gsc_20261109.json",
+          "case": "gsc/observations",
+          "source": "Independent GSC arithmetic, empty-data counterexample and P2 persistence",
+          "required_business_fields": [
+            "start",
+            "end",
+            "rows"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "native_envelope",
+          "fixture": "tests/fixtures/p2_gsc_20261109.json",
+          "case": "gsc/native_envelope",
+          "source": "Independent GSC arithmetic, empty-data counterexample and P2 persistence",
+          "normalization": "NativeImport supplied envelope; not a live API source",
+          "required_business_fields": [
+            "provider",
+            "period",
+            "response",
+            "request_context.dimensions"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "csv_envelope",
+          "fixture": "tests/fixtures/p2_gsc_20261109.json",
+          "case": "gsc/csv_envelope",
+          "source": "Independent GSC arithmetic, empty-data counterexample and P2 persistence",
+          "normalization": "CsvDataset supplied CSV; parser/precision rules unchanged",
+          "required_business_fields": [
+            "_csv"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "ga4",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/p2_ga4_20261109.json",
+          "case": "ga4/observations",
+          "source": "Independent signed money, fractional events and unknown-rate oracles;P2 persistence",
+          "required_business_fields": [
+            "start",
+            "end",
+            "currency",
+            "rows"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "native_envelope",
+          "fixture": "tests/fixtures/p2_ga4_20261109.json",
+          "case": "ga4/native_envelope",
+          "source": "Independent signed money, fractional events and unknown-rate oracles;P2 persistence",
+          "normalization": "NativeImport supplied envelope; not a live API source",
+          "required_business_fields": [
+            "provider",
+            "period",
+            "response"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "csv_envelope",
+          "fixture": "tests/fixtures/p2_ga4_20261109.json",
+          "case": "ga4/csv_envelope",
+          "source": "Independent signed money, fractional events and unknown-rate oracles;P2 persistence",
+          "normalization": "CsvDataset supplied CSV; parser/precision rules unchanged",
+          "required_business_fields": [
+            "_csv"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_CONNECTION",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "ctr_opportunities",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/p2_opportunities_20261109.json",
+          "case": "ctr_opportunities",
+          "source": "Independent distinct heuristic gates, priorities and negative cases;P2 persistence",
+          "required_business_fields": [
+            "gsc_metrics"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "ranking_opportunities",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/p2_opportunities_20261109.json",
+          "case": "ranking_opportunities",
+          "source": "Independent distinct heuristic gates, priorities and negative cases;P2 persistence",
+          "required_business_fields": [
+            "gsc_metrics"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "conversion_opportunities",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/p2_conversion_growth_20261109.json",
+          "case": "conversion_opportunities",
+          "source": "Independent quality suppression and descriptive growth boundaries;Store/UI/PDF chain",
+          "required_business_fields": [
+            "gsc",
+            "ga4"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "decline_detection",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "decline_detection",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "history"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "content_daily",
+          "fixture": "tests/fixtures/decline_registered_modes_20261117.json",
+          "case": "content_daily",
+          "source": "Literal independent100→80 threshold and100→81 counterexample,declared page/metric daily identity",
+          "required_business_fields": [
+            "history",
+            "content_context"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject malformed content identity/dates/counts;source remains user-declared and unverified",
+          "oracle_status": "INDEPENDENT_LITERALS_BOUNDED_VERIFIED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "growth_opportunities",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/p2_conversion_growth_20261109.json",
+          "case": "growth_opportunities",
+          "source": "Independent quality suppression and descriptive growth boundaries;Store/UI/PDF chain",
+          "required_business_fields": [
+            "history",
+            "keywords"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "action_plan",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "action_plan",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "findings"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "fix_verification",
+      "modes": [
+        {
+          "id": "html",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "fix_verification",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "html"
+          ],
+          "authorized_context": [
+            "authorized saved HTML baseline",
+            "page URL context"
+          ],
+          "api_resolved_fields": [
+            "report_id",
+            "url_id"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": true,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context",
+        "http_evidence",
+        "crawl_evidence"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "post_fix_impact",
+      "modes": [
+        {
+          "id": "observations",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "post_fix_impact",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "baseline",
+            "gsc",
+            "ga4"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": [
+        {
+          "service_id": "revenue_attribution",
+          "id": "canonical_feature",
+          "fixture": "tests/fixtures/attribution_signed_20261109.json",
+          "case": "revenue_attribution/canonical_feature",
+          "required_business_fields": [
+            "start",
+            "end",
+            "currency",
+            "model",
+            "orders"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Independent signed minor-unit allocations andactual Store/PDF chain;new isolated method"
+        },
+        {
+          "service_id": "revenue_attribution",
+          "id": "first_touch",
+          "fixture": "tests/fixtures/attribution_signed_20261109.json",
+          "case": "revenue_attribution/first_touch",
+          "required_business_fields": [
+            "start",
+            "end",
+            "currency",
+            "model",
+            "orders"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Independent signed minor-unit allocations andactual Store/PDF chain;new isolated method"
+        },
+        {
+          "service_id": "revenue_attribution",
+          "id": "last_touch",
+          "fixture": "tests/fixtures/attribution_signed_20261109.json",
+          "case": "revenue_attribution/last_touch",
+          "required_business_fields": [
+            "start",
+            "end",
+            "currency",
+            "model",
+            "orders"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS",
+          "source": "Independent signed minor-unit allocations andactual Store/PDF chain;new isolated method"
+        }
+      ]
+    },
+    {
+      "service_id": "history",
+      "modes": [
+        {
+          "id": "saved_history",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "history",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [],
+          "authorized_context": [
+            "authorized records slice"
+          ],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "CONTEXT_HISTORY",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "monitoring",
+      "modes": [
+        {
+          "id": "readings",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "monitoring",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [
+            "observed_at",
+            "readings",
+            "rules"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        },
+        {
+          "id": "schedule",
+          "fixture": "tests/fixtures/p1_input_modes_20261106/extra.json",
+          "case": "monitoring/schedule",
+          "source": "authored supplemental oracle",
+          "required_business_fields": [
+            "schedule",
+            "rules"
+          ],
+          "authorized_context": [],
+          "api_resolved_fields": [],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    },
+    {
+      "service_id": "reports",
+      "modes": [
+        {
+          "id": "saved_report",
+          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
+          "case": "reports",
+          "source": "independently authored positive/counterexample from existing fixture",
+          "required_business_fields": [],
+          "authorized_context": [
+            "authorized saved report"
+          ],
+          "api_resolved_fields": [
+            "report_id"
+          ],
+          "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
+          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
+        }
+      ],
+      "empty_status": "NEEDS_DATA",
+      "html_supported": false,
+      "source_scope": "SUPPLIED_OR_AUTHORIZED_CONTEXT_NOT_PROVIDER_VERIFIED",
+      "optional_modifiers": [
+        "_input_origin",
+        "_source_context"
+      ],
+      "feature_modes": []
+    }
+  ],
+  "transport_services": {
+    "native": [
+      "gsc",
+      "gsc_queries",
+      "ga4",
+      "cannibalization"
+    ],
+    "csv": [
+      "gsc",
+      "gsc_queries",
+      "ga4",
+      "cannibalization"
+    ]
+  },
+  "side_workflows": {
+    "batch_and_retained_datasets": {
+      "services": [
+        "gsc",
+        "ga4"
+      ],
+      "scope": "Separate bounded APIs/CLI, not extra Executor modes; earlier local proofs reused by dependency scope.",
+      "tests": [
+        "tests/integration/large_dataset_negative_20261106.php",
+        "tests/native_import_v516.php"
+      ]
+    }
+  }
+}

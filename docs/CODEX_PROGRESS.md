@@ -50,18 +50,22 @@ CandidateApache512MiB/CPU1/pids64,tmpfs128MiB,headers/bodylimits;runtime sourcep
 
 [Контракт](PILOT_SEMANTIC_GAPS_20261116_RU.md),[HTTP97](../verification/decline-source-http-2026-11-17/r2/browser.json). OptionalJSON/структурированныйresource,time,filterbuilder,explicitcomplete/sample;безautoauth. Chromium60+ownMySQL18,затемactualHTTP97 EN/RU/UA сreplay/conflict/CSRF/project404/comparison иowncleanup. Firstproxy/fixtureorderошибкисохранены;неruntimebugs. НеApache/rollout/manual/provider.
 
-## Семантика сравнения —17ноября,2/2,+2
+## Предыдущая семантика сравнения2/2
 
-[Receipt](../verification/decline-comparison-semantics-2026-11-17/receipt.json):5literalcase/3locale78PASS:1→0alertпродолжаетgradual−39%,same/shifted/overlap disclosure,longerperiod/differentmetricdenied. Scalarrecord получиллокализованныйno-cause/no-trend/no-fix/seasonality/overlap note безизмененияистории/числовойметодики. UIHTTP106,sharedscalar222,HTMLPDF72,period86PASS;owncleanup0errors. 470sourcepermissionsPASS. Это2/2 selectedsemanticpackage,неfullP05/35/349. MassPDF/loadнеповторялись,толькоtargetedновыепримеры.
+[Receipt](../verification/decline-comparison-semantics-2026-11-17/receipt.json):78semantic/106HTTP/222scalar/72HTMLPDF/86periodPASS;no-cause/trend/fix/seasonality/overlap note,неfullP05. Историянеизменна.
 
 ## Полная traceability decline/P05 —17ноября,1/1,+1
 
 [Overlay](../config/local_acceptance_overlay_20261116.json),[review](../verification/pilot-full-gate-traceability-2026-11-17/applicability.json):14fullcriteria(10service+4factor) получилиboundedссылки/scope/точныйremaininggate. ВсеOPEN,0promotions.12receiptsSHAreview:3сruntime drift,историческиепруфынеповышены. Immutablebaselinehash/14IDs/links/remainingvalidated. Runtime/PDF/load/APIнеповторялись.
 
-Локальныйcommit3b26c41 предыдущегопакетасохранён;pushранееНЕвыполнен:automaticapprovalreview недоступениз-заusage-limit,неоценкарискакоманды. Необходить/неповторятьбезвосстановленияreview. Новыепакетысохранятьлокально,оGitHubговоритьтолькопослеподтвержденияpush.
+Предыдущийpushбылзаблокированautomaticreviewusage-limit,неunsafe-actionрешением;локальныеcommitsсохранены. Неподтверждённыйpushнезаявлятьуспешным.
 
 ## Branch inventory —17ноября,1/1,+1
 
 [Inventory](../config/decline_branch_inventory_20261117.json):статически2calculationbranches×2origins;emptyNEEDS_DATA,sourcequalityмодификатор. HTML/Groqimportнеподдержаныdecline(нерасширятьSUPPORTED). Найденреальныйregistrygap:manifestтолькоobservations,FormSchemas/Executorещёcontentdaily. Sourcehashesзафиксированы;новыйruntimePASSнезаявлен.
 
-СледующийP0:совместимыйfixture+registryupdate+existingrunner дляcontentdaily,затемfullbranch/origincoverage. Pushblockedreviewusage-limitнеобходить. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
+## Реестр contentdaily —17ноября,1/1,+1
+
+[Proof](../verification/decline-registered-mode-2026-11-17/receipt.json):совместимыйliteralfixture100→80/100→81,contentdailyвmanifest. Existingprotocol44checks/2modes,Store132checks/2modes,selection10PASS. Genericobservationsсохранён. Storetestпроверяетверсиюсdata,какruntime;строгоеожиданиенепонижено. Все35services/349factorsсохранены;этоbounded2modefixturecoverage,неполнаяbranch-origin/факторнаяприёмка. Runtimeалгоритмнеизменён,ownDBfixturesочищены,PDF/load/APIнеповторялись.
+
+Automaticreview сноваобработалновыеDockerchecks;предыдущийpushнеподтверждён,прифинальномсохранениипроверитьодинpush. СледующийP0:четыреbranch-originкомбинации иполныесервисныеграницыпоактуальнымproofs. Sourceauth/manual/restore/SLA/deploymentоткрыты. Полные0/35,0/349,NO_GO;production/API/billingoff.
