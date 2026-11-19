@@ -17,4 +17,15 @@ jobs:
           extensions: mbstring
           coverage: none
       - name: Run offline contracts
-        run: bash scripts/run_autonomous_contracts.sh
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/run_autonomous_contracts.sh 2>&1 | tee autonomous-contracts.log
+      - name: Upload autonomous test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autonomous-contracts-log
+          path: autonomous-contracts.log
+          if-no-files-found: warn
+          retention-days: 14
