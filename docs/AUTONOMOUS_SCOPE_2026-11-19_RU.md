@@ -75,3 +75,10 @@ php tests/unit/analytics_negative_contract_v522.php
 - `tests/unit/csv_contract_v523.php`: 10 сценариев CSV, включая положительные импорты GSC/GA4 и ошибки заголовков, дат, денежных сумм.
 - Точный запуск: `bash scripts/run_autonomous_contracts.sh` в корне клонированного репозитория. Результат CI по проверенному коммиту пока не получен (combined statuses: пустой список), поэтому **PASS не подтверждён**.
 - Установка CI и создание тестов — не доказательство исправности CSV. Любое падение workflow необходимо исправить и повторно выполнить до зелёного результата.
+
+## Проверка GitHub Actions и JSON (19.11.2026)
+- Запрошены `fetch_commit_workflow_runs` и `get_commit_combined_status` для коммитов `dc54ca5`, `eb51549`, `6980703`. Ответ: пустые списки запусков и статусов. **Ограничение:** доступный метод workflow runs фильтрует только PR-triggered runs, поэтому отсутствие записей не доказывает отсутствие push-запуска; CI PASS/FAIL неизвестен.
+- Исправлено в `src/ServiceWorkbench/Input.php`: имена секретных JSON-полей теперь проверяются после `trim` и приведения к нижнему регистру. Ранее `' refresh_token '` обходил список запрещённых имён.
+- Добавлен отрицательный тест на `'  ReFrEsH_ToKeN  '` в `tests/unit/input_contract_v523.php`.
+- Тест после изменения **не исполнен в GitHub Actions**; этапы 2 и 3 остаются открытыми.
+- Проверить CI можно вручную в GitHub: Actions → Autonomous PHP contracts → нужный run → php-contracts → Run offline contracts. Важно фиксировать commit SHA, результат, ошибки и повторное исполнение после исправления.
