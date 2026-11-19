@@ -27,7 +27,7 @@ $missing=Analytics::ga4($base+['currency'=>'USD','rows'=>[
 ]]);
 $check($missing['metrics']['converted_sessions']===null&&$missing['metrics']['conversion_rate']===null,'GA4 missing converted sessions not inferred');
 $overflowRows=[];
-for($i=1;$i<=10;$i++)$overflowRows[]=['date'=>sprintf('2026-10-%02d',$i),'query'=>'q'.$i,'url'=>'https://example.org/a','clicks'=>1000000000000,'impressions'=>1000000000000,'position'=>1];
+for($i=1;$i<=10;$i++)$overflowRows[]=['date'=>sprintf('2026-10-%02d',$i),'query'=>'q'.$i,'url'=>'https://example.org/a','clicks'=>1000000000000,'impressions'=>1000000000000,'position'=>1000];
 try{Analytics::gsc($base+['rows'=>$overflowRows]);throw new RuntimeException('overflow accepted');}
-catch(InvalidArgumentException $e){$check($e->getMessage()==='METRIC_TOTAL_TOO_LARGE','GSC overflow rejected');}
+catch(InvalidArgumentException $e){$check($e->getMessage()==='METRIC_TOTAL_TOO_LARGE','GSC weighted-position overflow rejected');}
 echo 'PASS '.$n." metric contract assertions\n";
