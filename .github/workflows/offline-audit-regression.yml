@@ -26,6 +26,11 @@ jobs:
           php -l src/Services/LocalDataProcessors.php
           php tests/decline_numeric_oracles.php
           php tests/decline_content_daily_oracles.php
+      - name: Existing P05 recommendation and quality chain regressions
+        run: |
+          php tests/decline_content_quality_20261115.php
+          php tests/decline_specific_advice_20261113.php
+          php tests/decline_content_chain_20261115.php
       - name: Registry validator and regression tests
         run: |
           python3 scripts/validate_authorized_local_31.py
