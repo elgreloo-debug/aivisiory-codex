@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../../src/ServiceWorkbench/Input.php';
+use AIVisiory\ServiceWorkbench\Input;
+$n=0;
+$check=static function(bool $v,string $label)use(&$n):void{if(!$v)throw new RuntimeException($label);$n++;};
+$reject=static function(callable $fn,string $error)use(&$n):void{try{$fn();throw new RuntimeException('Accepted invalid '.$error);}catch(InvalidArgumentException $e){if($e->getMessage()!==$error)throw new RuntimeException('Expected '.$error.', got '.$e->getMessage());$n++;}};
+$check(Input::date('2024-02-29')==='2024-02-29','leap day');
+$reject(static fn()=>Input::date('2025-02-29'),'INVALID_DATE');
+$reject(static fn()=>Input::date('2026-13-01'),'INVALID_DATE');
+$check(Input::stamp('2026-10-10T23:59:59Z')==='2026-10-10T23:59:59Z','UTC stamp');
+$reject(static fn()=>Input::stamp('2026-10-10T23:59:60Z'),'INVALID_TIME');
+$check(Input::period(['start'=>'2026-01-01','end'=>'2026-01-01'])['start']==='2026-01-01','same-day period');
+$reject(static fn()=>Input::period(['start'=>'2026-10-02','end'=>'2026-10-01']),'INVALID_PERIOD');
+$check(Input::integer(0)===0,'zero integer');
+$reject(static fn()=>Input::integer('10'),'INVALID_INTEGER');
+$reject(static fn()=>Input::number(INF),'INVALID_METRIC');
+$reject(static fn()=>Input::number(-1),'INVALID_METRIC');
+$check(Input::rows([],1000,true)===[],'allowed empty rows');
+$reject(static fn()=>Input::rows([]),'INVALID_ROWS');
+$reject(static fn()=>Input::rows([['bad']]),'INVALID_ROW');
+$check(Input::text(' abc ')==='abc','text trimming');
+$reject(static fn()=>Input::text("a\0b"),'INVALID_TEXT');
+Input::clean(['nested'=>['safe'=>'value']]);$n++;
+$reject(static fn()=>Input::clean(['nested'=>['refresh_token'=>'x']]),'SECRET_FIELD_NOT_ALLOWED');
+$reject(static fn()=>Input::clean(['value'=>new stdClass()]),'INVALID_VALUE');
+echo 'PASS '.$n." input contract assertions\n";
