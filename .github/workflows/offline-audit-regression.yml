@@ -151,3 +151,40 @@ jobs:
           AIV_TEST_MYSQL_PASSWORD: local_only_test
           AIV_TEST_ISOLATED_SCHEMA: 'YES'
         run: php tests/integration/tenant_scope_mysql_ci.php
+
+  import-mysql-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_import_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom
+          coverage: none
+      - name: Create disposable import schema and lifecycle guards
+        run: |
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/001_foundation.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/028_service_runs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/048_batch_imports.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci -e "CREATE TABLE data_lifecycle_mutex(id TINYINT UNSIGNED PRIMARY KEY); INSERT INTO data_lifecycle_mutex VALUES(1); CREATE TABLE data_legal_holds(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,scope VARCHAR(16) NOT NULL,subject_id BIGINT UNSIGNED NOT NULL,tenant_id BIGINT UNSIGNED NULL,released_at DATETIME NULL);"
+      - name: Import persistence, replay, atomic rollback and membership revocation
+        env:
+          AIV_TEST_MYSQL_DSN: mysql:host=127.0.0.1;port=3306;dbname=aivisiory_import_ci;charset=utf8mb4
+          AIV_TEST_MYSQL_USER: root
+          AIV_TEST_MYSQL_PASSWORD: local_only_test
+          AIV_TEST_ISOLATED_SCHEMA: 'YES'
+        run: php tests/integration/batch_import_mysql_ci.php
