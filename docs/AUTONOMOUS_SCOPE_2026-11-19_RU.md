@@ -68,3 +68,10 @@ php tests/unit/analytics_negative_contract_v522.php
 - Полный `tests/unit/input_contract_v523.php` в точном checkout GitHub **не запускался**; 19/19 PASS не заявляется.
 - Для воспроизведения в полноценном checkout: `php tests/unit/input_contract_v523.php`, `php tests/unit/url_reference_contract_v523.php`. Проверки GSC/GA4 требуют установленного `mbstring`.
 - Этапы 1–7 по-прежнему открыты; частичная проверка не означает 100%-й результат.
+
+## Дополнение: воспроизводимый запуск и CSV (v523)
+- `scripts/run_autonomous_contracts.sh`: единый fail-closed запуск синтаксической проверки пяти PHP-файлов и семи автономных тестовых файлов.
+- `.github/workflows/autonomous-contracts.yml`: GitHub Actions для push, PR и ручного запуска; PHP 8.4 + mbstring; запускает тесты **из checkout репозитория**, без внешних API.
+- `tests/unit/csv_contract_v523.php`: 10 сценариев CSV, включая положительные импорты GSC/GA4 и ошибки заголовков, дат, денежных сумм.
+- Точный запуск: `bash scripts/run_autonomous_contracts.sh` в корне клонированного репозитория. Результат CI по проверенному коммиту пока не получен (combined statuses: пустой список), поэтому **PASS не подтверждён**.
+- Установка CI и создание тестов — не доказательство исправности CSV. Любое падение workflow необходимо исправить и повторно выполнить до зелёного результата.
