@@ -54,3 +54,11 @@ No automatic promotion of readiness gates is authorized by these scoped PASS res
 - Новая проверка `scripts/verify_inventory_contracts.py` включена в offline-regression и прошла. Подсчёт записей не равен полной сертификации сервисов/факторов.
 - Сверены SHA PHP `Analytics.php`, `Input.php`, `BatchImport.php`, `NativeImport.php`: файлы в `main` и канонической ветке различаются, автоматическое перезаписывание запрещено до диффа и регрессии.
 - Удаление остальных веток и production release по-прежнему запрещены до полного учёта уникальных изменений, восстановления доказательств и E2E-приёмки.
+
+
+## Итог проверки 19 ноября, 14:46 UTC — восстановление оригинала
+- Оригинальный `verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json` восстановлен из исторического Git blob `65e2bca02a0764219913ce902ca41d1961f0b600` ветки `codex/aivisiory-r8-2026-11-04`, без изменения содержания или контрольной суммы.
+- PR #14 https://github.com/elgreloo-debug/aivisiory-codex/pull/14 объединён в `AIVisiory.com_work_last` (squash `cdc365af86b033df821101cb81e02c3994a47a75`).
+- Проверочный CI https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/44546501969: **все 5 заданий PASS** — offline-regression, import-mysql-integration, wallet-mysql-integration, tenant-scope-mysql, immutable-evidence-gate.
+- Этот PASS означает прохождение данного набора проверок, **не** полную E2E-сертификацию 35 сервисов/349 факторов, браузерного UX, live API или production.
+- Уникальные изменения всё ещё есть в `main`, `codex/aivisiory-r8-2026-11-04`, а также других divergent ветках; без построчного анализа не удалять. В доступном GitHub-коннекторе отсутствуют операции смены default branch и удаления веток. Не утверждать, что они выполнены.
