@@ -16,18 +16,20 @@ jobs:
           php-version: '8.4'
           extensions: mbstring
           coverage: none
-      - name: Verify service and factor inventory
-        run: python3 scripts/verify_inventory_contracts.py
-      - name: Run offline contracts
+      - name: Audit tracked repository and run offline contracts
         shell: bash
         run: |
           set -o pipefail
-          bash scripts/run_autonomous_contracts.sh 2>&1 | tee autonomous-contracts.log
+          {
+            python3 scripts/audit_repository_inventory.py
+            python3 scripts/verify_inventory_contracts.py
+            bash scripts/run_autonomous_contracts.sh
+          } 2>&1 | tee autonomous-contracts.log
       - name: Upload autonomous test log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: autonomous-contracts-log
-          path: autonomous-contracts.log
+          path: |\n            autonomous-contracts.log\n            repository-inventory-audit.json
           if-no-files-found: warn
           retention-days: 14
