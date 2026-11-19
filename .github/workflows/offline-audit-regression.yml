@@ -11,6 +11,14 @@ on:
 permissions:
   contents: read
 jobs:
+  immutable-evidence-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate immutable pilot baseline and traceability (fail closed)
+        run: python3 tests/pilot_full_gate_traceability_20261117.py
+
   offline-regression:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -83,7 +91,6 @@ jobs:
       - name: Pilot P05 acceptance gates and current bounded numeric oracles
         run: |
           python3 tests/pilot_gate_integrity_ci.py
-          python3 tests/pilot_full_gate_traceability_20261117.py
           php tests/decline_content_numeric_20261115.php
           php tests/decline_content_semantics_20261115.php
           php tests/decline_content_comparison_20261115.php
