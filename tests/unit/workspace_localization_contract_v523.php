@@ -7,7 +7,7 @@ $check=static function(bool $ok,string $label)use(&$n):void{if(!$ok)throw new Ru
 $check(WorkspaceText::locale('ua')==='uk','UA route resolves Ukrainian translations');
 $check(WorkspaceText::locale('ru')==='ru','RU route');
 $check(WorkspaceText::locale('en')==='en','EN route');
-$methods=['get','actions','recommendationLabels'];
+$methods=['get','actions','metrics','recommendationDetails'];
 $ref=new ReflectionClass(WorkspaceText::class);
 foreach($methods as $method){
  if(!$ref->hasMethod($method))continue;
