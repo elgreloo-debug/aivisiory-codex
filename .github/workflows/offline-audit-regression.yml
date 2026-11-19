@@ -90,6 +90,18 @@ jobs:
           php tests/dataset_factors_v516.php
       - name: Verify immutable service/factor inventory counts (not certification)
         run: python3 scripts/verify_inventory_contracts.py
+      - name: Imported autonomous contract regressions (main branch preserved)
+        run: |
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/analytics_cannibalization_contract_v522.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/analytics_metric_contract_v522.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/analytics_negative_contract_v522.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/analytics_safe_totals_v522.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/csv_contract_v523.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/input_contract_v523.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/json_security_contract_v523.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/native_context_contract_v523.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/url_reference_contract_v523.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/unit/workspace_localization_contract_v523.php
       - name: Pilot P05 acceptance gates and current bounded numeric oracles
         run: |
           python3 tests/pilot_gate_integrity_ci.py
