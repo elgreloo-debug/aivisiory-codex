@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../src/Operations/LocalSchedule.php';
+use AIVisiory\Operations\{LocalSchedule as S,BackupAlert as A};
+$dir=sys_get_temp_dir().'/backup-signal-'.bin2hex(random_bytes(8));mkdir($dir,0700);$n=0;$secret='SYNTHETIC_TOKEN_DO_NOT_PERSIST';$tasks=[['id'=>'backup','enabled'=>true,'interval_seconds'=>60]];$state=$dir.'/state.json';$observe=static fn($id,$entry)=>A::record($dir.'/alerts',$entry);
+function bn(bool $v,string $label):void{global $n;$n++;if(!$v)throw new RuntimeException($label);}
+try{
+ $result=S::tick($state,$tasks,static function()use($secret){throw new RuntimeException($secret);},100,$observe);bn($result['state']==='ATTENTION','failure requires attention');$s=json_decode(file_get_contents($state),true);bn($s['tasks']['backup']['error']==='BACKUP_FAILED','exception code allowlist');bn(!str_contains(file_get_contents($state),$secret)&&!str_contains(file_get_contents($dir.'/alerts/backup-alerts.jsonl'),$secret),'no secret in state or notification');
+ S::tick($state,$tasks,static function()use($secret){throw new RuntimeException($secret);},160,$observe);bn(count(file($dir.'/alerts/backup-alerts.jsonl'))===1,'unchanged failure deduplicated');
+ S::tick($state,$tasks,static fn()=>['requires_attention'=>true,'unverified_preserved'=>['DO_NOT_LOG_FILENAME_SECRET']],220,$observe);$events=array_map(static fn($x)=>json_decode($x,true),file($dir.'/alerts/backup-alerts.jsonl'));bn($events[1]['type']==='BACKUP_UNVERIFIED'&&$events[1]['signal']['unverified_count']===1,'corruption signal');bn(!str_contains(file_get_contents($dir.'/alerts/backup-alerts.jsonl'),'DO_NOT_LOG_FILENAME_SECRET'),'no archive names in notification');
+ S::tick($state,$tasks,static fn()=>['verified'=>true],280,$observe);$events=array_map(static fn($x)=>json_decode($x,true),file($dir.'/alerts/backup-alerts.jsonl'));bn($events[2]['type']==='BACKUP_RECOVERED','recovery signal');S::tick($state,$tasks,static fn()=>['verified'=>true],340,$observe);bn(count(file($dir.'/alerts/backup-alerts.jsonl'))===3,'daily successes do not spam');
+ $s=json_decode(file_get_contents($state),true);$s['tasks']['backup']['state']='RUNNING';file_put_contents($state,json_encode($s));$r=S::tick($state,$tasks,static function(){throw new LogicException('uncertain task rerun');},400,$observe);bn($r['state']==='ATTENTION'&&json_decode(file_get_contents($state),true)['tasks']['backup']['state']==='NEEDS_REVIEW','uncertain backup not rerun');
+ $other=$dir.'/other.json';$r=S::tick($other,$tasks,static fn()=>['verified'=>true],1,static function()use($secret){throw new RuntimeException($secret);});$s=json_decode(file_get_contents($other),true);bn($r['state']==='ATTENTION'&&$s['tasks']['backup']['state']==='SUCCEEDED'&&$s['tasks']['backup']['notification']['error']==='LOCAL_ALERT_WRITE_FAILED','alert failure surfaced without invalidating successful archive');
+ echo json_encode(['status'=>'PASS','assertions'=>$n])."\n";
+}finally{foreach(glob($dir.'/alerts/*') as $p)unlink($p);if(is_dir($dir.'/alerts'))rmdir($dir.'/alerts');foreach(glob($dir.'/*') as $p)unlink($p);rmdir($dir);}
