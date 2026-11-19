@@ -23,6 +23,7 @@ jobs:
         run: |
           php -v
           php -m | grep -i mbstring
+          command -v pdftotext
       - name: PHP syntax and independent P05 oracle tests
         run: |
           php -l tests/decline_numeric_oracles.php
@@ -35,6 +36,7 @@ jobs:
           php tests/decline_content_quality_20261115.php
           php tests/decline_specific_advice_20261113.php
           php tests/decline_content_chain_bounded.php
+          php tests/decline_content_chain_20261115.php
       - name: Registry validator and regression tests
         run: |
           python3 scripts/validate_authorized_local_31.py
