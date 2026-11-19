@@ -19,6 +19,7 @@ for test in \
   tests/unit/url_reference_contract_v523.php \
   tests/unit/input_contract_v523.php \
   tests/unit/json_security_contract_v523.php \
+  tests/unit/native_context_contract_v523.php \
   tests/unit/csv_contract_v523.php \
   tests/unit/analytics_safe_totals_v522.php \
   tests/unit/analytics_metric_contract_v522.php \
