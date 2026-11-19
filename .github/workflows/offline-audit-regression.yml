@@ -51,3 +51,37 @@ jobs:
         run: |
           python3 scripts/validate_authorized_local_31.py
           python3 -m unittest discover -s tests -p 'test_validate_authorized_local_31.py' -v
+
+  wallet-mysql-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_wallet_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom
+          coverage: none
+      - name: Prepare disposable wallet schema
+        run: |
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_wallet_ci < sql/005_wallet_ledger.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_wallet_ci < sql/022_wallet_reconciliation_v143.sql
+      - name: Run wallet reservation and idempotency MySQL integration
+        env:
+          AIV_TEST_MYSQL_DSN: mysql:host=127.0.0.1;port=3306;dbname=aivisiory_wallet_ci;charset=utf8mb4
+          AIV_TEST_MYSQL_USER: root
+          AIV_TEST_MYSQL_PASSWORD: local_only_test
+        run: php tests/integration/wallet_mysql_v142.php
