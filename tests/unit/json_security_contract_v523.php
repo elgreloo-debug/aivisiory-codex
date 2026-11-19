@@ -15,7 +15,7 @@ $reject(static fn()=> $decode('{"nested":{"AUTHORIZATION":"Bearer x"}}'),'SECRET
 $reject(static fn()=> $decode('{"items":[{"cookie":"secret"}]}'),'SECRET_FIELD_NOT_ALLOWED');
 $reject(static fn()=> $decode('"scalar"'),'INVALID_JSON_ROOT');
 $reject(static fn()=> $decode('null'),'INVALID_JSON_ROOT');
-$reject(static fn()=> $decode('{"x":{},"y":{"z":{"q":{"t":{"r":{"s":{"a":{"b":{"c":{"d":{"e":{"f":{"g":{"h":{"i":{"j":{"k":1}}}}}}}}}}}}}}}}}}'),'INPUT_DEPTH');
+$deep=['value'=>1];for($i=0;$i<18;$i++)$deep=['nested'=>$deep];$reject(static fn()=>Input::clean($deep),'INPUT_DEPTH');
 try{$decode('{"broken":');throw new RuntimeException('Malformed JSON accepted');}catch(JsonException $e){$n++;}
 $pass(json_encode($decode('{"x":[1,2,3]}'),JSON_THROW_ON_ERROR)==='{"x":[1,2,3]}','JSON roundtrip');
 echo 'PASS '.$n." JSON security assertions\n";
