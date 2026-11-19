@@ -60,3 +60,11 @@ php tests/unit/analytics_negative_contract_v522.php
 - Локально выполнен `php -l` и **12/12 PASS** на вручную перенесённой копии `src/Crawl/UrlReference.php` в PHP 8.4.24. Локальный путь: `/mnt/data/aivisiory-check/UrlReference.php` и `test.php`.
 - Проверены 6 положительных и 6 отрицательных URL-сценариев. Это не проверка всей кодовой базы и не запуск тестового файла непосредственно из GitHub. Нативные `mbstring`/MySQL для этих URL-проверок не требуются.
 - Статус этапа 3: **частично**; CSV, даты и JSON пока не получили полной исполняемой приёмки.
+
+## Дополнение v523: входные данные и исполняемые проверки
+- Создан `tests/unit/input_contract_v523.php` (19 отдельных утверждений: даты, UTC timestamp, периоды, числа, строки, массивы, секретные поля).
+- Локально: `php -l` точной вручную перенесённой версии `src/ServiceWorkbench/Input.php` — **PASS**; 7 отдельных проверок методов `Input::date`, `Input::stamp`, `Input::clean` — **7/7 PASS** на PHP 8.4.24.
+- Для изолированного запуска Input.php был использован минимальный локальный stub класса UrlReference; метод `Input::url` в этом запуске **не вызывался**, и stub не относится к коду GitHub. Это ограничение существенно для интерпретации результата.
+- Полный `tests/unit/input_contract_v523.php` в точном checkout GitHub **не запускался**; 19/19 PASS не заявляется.
+- Для воспроизведения в полноценном checkout: `php tests/unit/input_contract_v523.php`, `php tests/unit/url_reference_contract_v523.php`. Проверки GSC/GA4 требуют установленного `mbstring`.
+- Этапы 1–7 по-прежнему открыты; частичная проверка не означает 100%-й результат.
