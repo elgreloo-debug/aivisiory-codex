@@ -29,6 +29,22 @@ try {
         $projects[]=(int)$db->lastInsertId();
         $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$tenants[$i],$projects[$i],$users[$i]]);
     }
+    // Database-level tenant isolation must reject a cross-tenant project membership,
+    // even when an application accidentally attempts the wrong insert.
+    $crossTenantRejected=false;
+    try {
+        $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$tenants[0],$projects[1],$users[0]]);
+    } catch (PDOException $e) {
+        $crossTenantRejected=$e->getCode()==='23000';
+    }
+    scopeAssert($crossTenantRejected,'cross-tenant membership foreign key accepted');
+    $crossTenantUrlRejected=false;
+    try {
+        $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$tenants[0],$projects[1],'https://invalid.example/',hash('sha256','https://invalid.example/',true)]);
+    } catch (PDOException $e) {
+        $crossTenantUrlRejected=$e->getCode()==='23000';
+    }
+    scopeAssert($crossTenantUrlRejected,'cross-tenant URL foreign key accepted');
     $query=$db->prepare('SELECT p.id FROM projects p JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id AND pm.user_id=? AND pm.revoked_at IS NULL WHERE p.id=? AND p.tenant_id=?');
     $visible=static function(int $user,int $project,int $tenant)use($query):bool {
         $query->execute([$user,$user,$project,$tenant]); return $query->fetchColumn()!==false;
@@ -42,5 +58,5 @@ try {
     $db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenants[0],$projects[0],$users[0]]);
     $db->prepare('UPDATE tenant_memberships SET revoked_at=NOW() WHERE tenant_id=? AND user_id=?')->execute([$tenants[0],$users[0]]);
     scopeAssert(!$visible($users[0],$projects[0],$tenants[0]),'revoked tenant access');
-    echo "PASS: isolated MySQL relational scope, tenant mismatch, project and tenant revocation (6 assertions)\n";
+    echo "PASS: isolated MySQL relational scope, tenant mismatch, project and tenant revocation (8 assertions)\n";
 } finally { if($db->inTransaction())$db->rollBack(); }
