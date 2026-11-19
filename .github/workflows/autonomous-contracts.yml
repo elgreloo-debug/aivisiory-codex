@@ -23,6 +23,12 @@ jobs:
         run: |
           set -o pipefail
           bash scripts/run_autonomous_contracts.sh 2>&1 | tee autonomous-contracts.log
+      - name: Historical retry and memory regression
+        run: |
+          php -l src/Http/BoundedRetry.php
+          php -l src/Operations/SnapshotMemoryBudget.php
+          php tests/bounded_retry_20261105.php
+          php tests/snapshot_memory_budget_20261105.php
       - name: Upload autonomous test log
         if: always()
         uses: actions/upload-artifact@v4
