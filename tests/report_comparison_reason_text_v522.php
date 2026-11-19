@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/../src/ServiceWorkbench/ReportComparison.php';
 require_once __DIR__.'/../src/ServiceWorkbench/View.php';
 require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
+require_once __DIR__.'/support/PdfUnicodeText.php';
 
 use AIVisiory\ServiceWorkbench\ReportComparison;
 
@@ -21,5 +22,5 @@ foreach(['ru'=>'Периоды различаются или несопоста�
 }
 $pdfSaved=['id'=>1,'created_at'=>'2026-10-30 00:00:00','result'=>['service'=>'gsc','status'=>'PARTIAL','source'=>'USER_IMPORTED','url'=>null,'metric_provenance'=>[],'detail'=>['metric_comparison'=>['status'=>'PARTIAL_COMPARISON','changes'=>[],'not_measured'=>[['metric'=>'clicks','reason'=>'PERIOD_SCOPE_MISMATCH']],'limitations'=>[]]],'checks'=>[],'recommendations'=>[],'limits'=>[]]];
 $pdf=\AIVisiory\ServiceWorkbench\Pdf::render($pdfSaved,'ru');
-if(!str_contains($pdf,strtoupper(bin2hex(mb_convert_encoding('Периоды различаются или несопоставимы.','UTF-16BE','UTF-8')))))throw new RuntimeException('PDF_REASON_NOT_LOCALIZED');
+if(!str_contains(PdfUnicodeText::extract($pdf),'Периоды различаются или несопоставимы.'))throw new RuntimeException('PDF_REASON_NOT_LOCALIZED');
 echo "PASS localized comparison reasons\n";
