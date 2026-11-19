@@ -8,6 +8,7 @@ $dsn=(string)getenv('AIV_TEST_MYSQL_DSN');
 if (!str_starts_with($dsn,'mysql:') || !str_contains($dsn,'dbname=aivisiory_scope_ci')) {
     throw new RuntimeException('ISOLATED_SCOPE_SCHEMA_REQUIRED');
 }
+require_once __DIR__.'/../../src/Security.php';
 $db=new PDO($dsn,(string)getenv('AIV_TEST_MYSQL_USER'),(string)getenv('AIV_TEST_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
 function scopeAssert(bool $value,string $message):void { if(!$value)throw new RuntimeException($message); }
 $tag=bin2hex(random_bytes(8));
@@ -53,10 +54,27 @@ try {
     scopeAssert(!$visible($users[1],$projects[0],$tenants[0]),'cross-tenant exposure');
     scopeAssert(!$visible($users[0],$projects[1],$tenants[1]),'foreign project exposure');
     scopeAssert(!$visible($users[0],$projects[0],$tenants[1]),'tenant mismatch exposed');
+    // Exercise the application's actual locking authorization boundary, not
+    // only a hand-written SQL predicate used by this test.
+    $authorized=static function(int $tenant,int $user,int $project)use($db):bool {
+        try {
+            \AIVisiory\Security\Security::lockProjectAccess($db,$tenant,$user,$project);
+            return true;
+        } catch (RuntimeException $e) {
+            if($e->getMessage()!=='FORBIDDEN')throw $e;
+            return false;
+        }
+    };
+    scopeAssert($authorized($tenants[0],$users[0],$projects[0]),'application ACL denied owner');
+    scopeAssert(!$authorized($tenants[0],$users[1],$projects[0]),'application ACL allowed foreign user');
+    scopeAssert(!$authorized($tenants[1],$users[0],$projects[1]),'application ACL allowed foreign tenant');
+    scopeAssert(!$authorized($tenants[1],$users[0],$projects[0]),'application ACL allowed mismatched tenant');
     $db->prepare('UPDATE project_memberships SET revoked_at=NOW() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenants[0],$projects[0],$users[0]]);
     scopeAssert(!$visible($users[0],$projects[0],$tenants[0]),'revoked project access');
+    scopeAssert(!$authorized($tenants[0],$users[0],$projects[0]),'application ACL allowed revoked project');
     $db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenants[0],$projects[0],$users[0]]);
     $db->prepare('UPDATE tenant_memberships SET revoked_at=NOW() WHERE tenant_id=? AND user_id=?')->execute([$tenants[0],$users[0]]);
     scopeAssert(!$visible($users[0],$projects[0],$tenants[0]),'revoked tenant access');
-    echo "PASS: isolated MySQL relational scope, tenant mismatch, project and tenant revocation (8 assertions)\n";
+    scopeAssert(!$authorized($tenants[0],$users[0],$projects[0]),'application ACL allowed revoked tenant');
+    echo "PASS: isolated MySQL relational scope, tenant mismatch, project and tenant revocation (14 assertions)\n";
 } finally { if($db->inTransaction())$db->rollBack(); }
