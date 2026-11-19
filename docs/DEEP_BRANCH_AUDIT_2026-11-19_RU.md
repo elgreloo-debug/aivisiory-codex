@@ -46,3 +46,11 @@ No automatic promotion of readiness gates is authorized by these scoped PASS res
 - Исправлен GA4 CSV-контракт отсутствующей валюты. Диагностика missing/mismatched baseline теперь явная. Проверка доказательств сохранена и выделена в отдельный обязательный CI job; весь CI пока НЕ PASS.
 - Не удалять ветки, содержащие неперенесённые изменения: `main` и `codex/aivisiory-r8-2026-11-04`. Сохранить все ветки до завершения безопасной консолидации.
 - Никакие live API, production, платежи не включались. Full acceptance 0/35 и 0/349, NO-GO.
+
+
+## Дополнение — 19 ноября, 14:07 UTC
+- PR #13 (перенос из `main` двух независимых инструментов инвентаризации) успешно объединён: `b669e7e7c57690127f8977df926ba9f3eddf4785`.
+- Проверен PR CI https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/44539881367: offline-regression PASS, import-mysql-integration PASS, wallet-mysql-integration PASS, tenant-scope-mysql PASS, immutable-evidence-gate FAIL из-за отсутствующего оригинального `matrix.json`.
+- Новая проверка `scripts/verify_inventory_contracts.py` включена в offline-regression и прошла. Подсчёт записей не равен полной сертификации сервисов/факторов.
+- Сверены SHA PHP `Analytics.php`, `Input.php`, `BatchImport.php`, `NativeImport.php`: файлы в `main` и канонической ветке различаются, автоматическое перезаписывание запрещено до диффа и регрессии.
+- Удаление остальных веток и production release по-прежнему запрещены до полного учёта уникальных изменений, восстановления доказательств и E2E-приёмки.
