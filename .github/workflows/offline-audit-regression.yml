@@ -37,6 +37,12 @@ jobs:
           php tests/decline_specific_advice_20261113.php
           php tests/decline_content_chain_bounded.php
           php tests/decline_content_chain_20261115.php
+      - name: Offline blog SEO, translations and AI contract regressions
+        run: |
+          php tests/blog_related_contract_20261112.php
+          php tests/blog_seo_20261112.php
+          php tests/content_error_translations_20261115.php
+          php tests/ai_response_contract_v148.php
       - name: Registry validator and regression tests
         run: |
           python3 scripts/validate_authorized_local_31.py
