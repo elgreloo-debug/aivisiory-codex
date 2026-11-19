@@ -27,4 +27,6 @@ $reject(static fn()=>CsvDataset::parse('ga4',"date,url,channel,sessions,conversi
 $reject(static fn()=>CsvDataset::parse('gsc',"date,query,url,clicks,impressions,position\n20261010,ab\0cd,https://example.org/,1,2,1\n"),'INVALID_CSV_DATASET');
 $reject(static fn()=>CsvDataset::parse('gsc',"date,query,url,clicks,impressions,position\n20261010,a,file:///etc/passwd,1,2,1\n"),'INVALID_REFERENCE');
 $reject(static fn()=>CsvDataset::parse('ga4',"date,url,channel,sessions,conversions,revenue_cents,currency\n20261010,http://127.0.0.1\\evil,organic,1,1,100,USD\n"),'INVALID_REFERENCE');
+$reject(static fn()=>CsvDataset::parse('gsc',"date,query,url,clicks,impressions,position\n20261010,a,https://example.org/,1,2,1\n",['period'=>['start'=>'2026-10-11','end'=>'2026-10-12']]),'CSV_DATE_OUTSIDE_PERIOD');
+$check(CsvDataset::parse('gsc',"date,query,url,clicks,impressions,position\n20261010,a,https://example.org/,1,2,1\n",['period'=>['start'=>'2026-10-09','end'=>'2026-10-11']])['start']==='2026-10-09','CSV date inside supplied period');
 echo 'PASS '.$n." CSV contract assertions\n";
