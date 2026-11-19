@@ -26,8 +26,8 @@ final class Analytics {
    $url=$r['url'];
    $queryPages[$queryKey]['pages'][$url]??=['url'=>$url,'clicks'=>0,'impressions'=>0,'weighted_position_sum'=>0,'observed_days'=>[]];
    $p=&$queryPages[$queryKey]['pages'][$url];
-   $p['clicks']+=$r['clicks'];$p['impressions']+=$r['impressions'];
-   $p['weighted_position_sum']+=$r['position']*$r['impressions'];
+   $p['clicks']=self::sum($p['clicks'],$r['clicks']);$p['impressions']=self::sum($p['impressions'],$r['impressions']);
+   $p['weighted_position_sum']+=$r['position']*$r['impressions'];if(!is_finite($p['weighted_position_sum'])||$p['weighted_position_sum']>9007199254740991)throw new \InvalidArgumentException('METRIC_TOTAL_TOO_LARGE');
    $p['observed_days'][$r['date']]=true;unset($p);
   }
   $overlaps=[];$overlapQueries=[];
@@ -41,7 +41,7 @@ final class Analytics {
    if(count($group['pages'])<2)continue;
    $pages=[];$total=0;
    foreach($group['pages'] as $page){
-    $total+=$page['impressions'];
+    $total=self::sum($total,$page['impressions']);
     $pages[]=['url'=>$page['url'],'clicks'=>$page['clicks'],'impressions'=>$page['impressions'],
      'weighted_average_position'=>$page['weighted_position_sum']/$page['impressions'],
      'observed_days'=>count($page['observed_days'])];
