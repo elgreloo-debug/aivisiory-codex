@@ -21,4 +21,5 @@ $reject(static fn()=>CsvDataset::parse('gsc',"date,query,url,clicks,impressions,
 $reject(static fn()=>CsvDataset::parse('gsc',"date,query,url,clicks,impressions,position\n20260230,a,https://example.org/,1,2,1\n"),'INVALID_DATE');
 $reject(static fn()=>CsvDataset::parse('ga4',"date,url,channel,sessions,conversions,revenue,currency\n20261010,https://example.org/,organic,1,1,12.345,USD\n"),'CSV_MONEY_PRECISION_LOSS');
 $reject(static fn()=>CsvDataset::parse('ga4',"date,url,channel,sessions,conversions,revenue,revenue_cents,currency\n20261010,https://example.org/,organic,1,1,12,1200,USD\n"),'AMBIGUOUS_REVENUE_COLUMNS');
+$reject(static fn()=>CsvDataset::parse('ga4',"date,url,channel,sessions,conversions,revenue,currency\n20261010,https://example.org/,organic,1,1,999999999999.99,USD\n"),'INVALID_CSV_MONEY');
 echo 'PASS '.$n." CSV contract assertions\n";
