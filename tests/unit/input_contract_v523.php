@@ -23,5 +23,6 @@ $check(Input::text(' abc ')==='abc','text trimming');
 $reject(static fn()=>Input::text("a\0b"),'INVALID_TEXT');
 Input::clean(['nested'=>['safe'=>'value']]);$n++;
 $reject(static fn()=>Input::clean(['nested'=>['refresh_token'=>'x']]),'SECRET_FIELD_NOT_ALLOWED');
+$reject(static fn()=>Input::clean(['nested'=>['  ReFrEsH_ToKeN  '=>'x']]),'SECRET_FIELD_NOT_ALLOWED');
 $reject(static fn()=>Input::clean(['value'=>new stdClass()]),'INVALID_VALUE');
 echo 'PASS '.$n." input contract assertions\n";
