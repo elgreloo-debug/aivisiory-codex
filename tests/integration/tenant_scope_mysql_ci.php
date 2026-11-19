@@ -1,0 +1,46 @@
+<?php
+declare(strict_types=1);
+/** Isolated MySQL relational scope and revocation checks; synthetic disposable database only. */
+if (getenv('AIV_TEST_MYSQL_DSN') === false || getenv('AIV_TEST_ISOLATED_SCHEMA') !== 'YES') {
+    fwrite(STDERR, "SKIP: isolated MySQL test schema required\n"); exit(77);
+}
+$dsn=(string)getenv('AIV_TEST_MYSQL_DSN');
+if (!str_starts_with($dsn,'mysql:') || !str_contains($dsn,'dbname=aivisiory_scope_ci')) {
+    throw new RuntimeException('ISOLATED_SCOPE_SCHEMA_REQUIRED');
+}
+$db=new PDO($dsn,(string)getenv('AIV_TEST_MYSQL_USER'),(string)getenv('AIV_TEST_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
+function scopeAssert(bool $value,string $message):void { if(!$value)throw new RuntimeException($message); }
+$tag=bin2hex(random_bytes(8));
+$db->beginTransaction();
+try {
+    $tenants=[]; foreach([1,2] as $i) {
+        $db->prepare('INSERT INTO tenants(name) VALUES(?)')->execute(['ci-scope-'.$tag.'-'.$i]);
+        $tenants[]=(int)$db->lastInsertId();
+    }
+    $users=[]; foreach([1,2] as $i) {
+        $db->prepare('INSERT INTO users(email) VALUES(?)')->execute(['scope-'.$tag.'-'.$i.'@example.invalid']);
+        $users[]=(int)$db->lastInsertId();
+    }
+    foreach([0,1] as $i) {
+        $db->prepare("INSERT INTO tenant_memberships(tenant_id,user_id,role) VALUES(?,?,'owner')")->execute([$tenants[$i],$users[$i]]);
+    }
+    $projects=[]; foreach([0,1] as $i) {
+        $db->prepare('INSERT INTO projects(tenant_id,hostname) VALUES(?,?)')->execute([$tenants[$i],'scope-'.$i.'.example.invalid']);
+        $projects[]=(int)$db->lastInsertId();
+        $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$tenants[$i],$projects[$i],$users[$i]]);
+    }
+    $query=$db->prepare('SELECT p.id FROM projects p JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id AND pm.user_id=? AND pm.revoked_at IS NULL WHERE p.id=? AND p.tenant_id=?');
+    $visible=static function(int $user,int $project,int $tenant)use($query):bool {
+        $query->execute([$user,$user,$project,$tenant]); return $query->fetchColumn()!==false;
+    };
+    scopeAssert($visible($users[0],$projects[0],$tenants[0]),'owner denied');
+    scopeAssert(!$visible($users[1],$projects[0],$tenants[0]),'cross-tenant exposure');
+    scopeAssert(!$visible($users[0],$projects[1],$tenants[1]),'foreign project exposure');
+    scopeAssert(!$visible($users[0],$projects[0],$tenants[1]),'tenant mismatch exposed');
+    $db->prepare('UPDATE project_memberships SET revoked_at=NOW() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenants[0],$projects[0],$users[0]]);
+    scopeAssert(!$visible($users[0],$projects[0],$tenants[0]),'revoked project access');
+    $db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenants[0],$projects[0],$users[0]]);
+    $db->prepare('UPDATE tenant_memberships SET revoked_at=NOW() WHERE tenant_id=? AND user_id=?')->execute([$tenants[0],$users[0]]);
+    scopeAssert(!$visible($users[0],$projects[0],$tenants[0]),'revoked tenant access');
+    echo "PASS: isolated MySQL relational scope, tenant mismatch, project and tenant revocation (6 assertions)\n";
+} finally { if($db->inTransaction())$db->rollBack(); }
