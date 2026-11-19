@@ -9,7 +9,7 @@ final class NativeImport {
   foreach(['property','timezone','search_type','provider'] as $key)if(isset($context[$key]))$context[$key]=Input::text($context[$key],500);
   if(isset($context['timezone']))try{new \DateTimeZone($context['timezone']);}catch(\Throwable $e){throw new \InvalidArgumentException('INVALID_SOURCE_TIMEZONE');}
   foreach(['sampled','complete'] as $key)if(isset($context[$key])&&!is_bool($context[$key]))throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');
-  if(isset($context['dimensions'])){if(!is_array($context['dimensions'])||!array_is_list($context['dimensions']))throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');sort($context['dimensions'],SORT_STRING);}
+  if(isset($context['dimensions'])){if(!is_array($context['dimensions'])||!array_is_list($context['dimensions'])||count(array_filter($context['dimensions'],'is_string'))!==count($context['dimensions'])||count(array_unique($context['dimensions']))!==count($context['dimensions']))throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');sort($context['dimensions'],SORT_STRING);}
   if(isset($context['filters'])&&!is_array($context['filters']))throw new \InvalidArgumentException('INVALID_SOURCE_FILTERS');
   $sort=function(array $a)use(&$sort):array{foreach($a as &$v)if(is_array($v))$v=$sort($v);unset($v);if(!array_is_list($a))ksort($a,SORT_STRING);return $a;};
   if(strlen(json_encode($context,JSON_THROW_ON_ERROR))>16384)throw new \InvalidArgumentException('SOURCE_CONTEXT_TOO_LARGE');return $sort($context);
