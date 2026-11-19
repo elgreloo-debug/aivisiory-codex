@@ -4,9 +4,17 @@ cd "$(dirname "$0")/.."
 command -v php >/dev/null || { echo 'BLOCKED: php CLI unavailable' >&2; exit 2; }
 php -r 'if(PHP_VERSION_ID<80100){fwrite(STDERR,"BLOCKED: PHP >=8.1 required\n");exit(2);}'
 php -r 'if(!extension_loaded("mbstring")){fwrite(STDERR,"BLOCKED: mbstring extension required for GSC/GA4\n");exit(2);}'
-for source in src/Crawl/UrlReference.php src/ServiceWorkbench/Input.php src/ServiceWorkbench/CsvDataset.php src/ServiceWorkbench/Analytics.php src/ServiceWorkbench/BatchImport.php; do
-  php -l "$source"
+if command -v git >/dev/null && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  mapfile -d '' php_files < <(git ls-files -z -- '*.php')
+  (("${#php_files[@]}" > 0)) || { echo 'BLOCKED: no tracked PHP files' >&2; exit 2; }
+else
+  echo 'BLOCKED: full tracked PHP lint requires git checkout' >&2
+  exit 2
+fi
+for source in "${php_files[@]}"; do
+  php -l "$source" >/dev/null || { echo "FAIL PHP syntax: $source" >&2; exit 1; }
 done
+echo "PASS PHP syntax: ${#php_files[@]} tracked files"
 for test in \
   tests/unit/url_reference_contract_v523.php \
   tests/unit/input_contract_v523.php \
