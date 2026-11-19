@@ -22,8 +22,10 @@ jobs:
       - name: PHP syntax and independent P05 oracle tests
         run: |
           php -l tests/decline_numeric_oracles.php
+          php -l tests/decline_content_daily_oracles.php
           php -l src/Services/LocalDataProcessors.php
           php tests/decline_numeric_oracles.php
+          php tests/decline_content_daily_oracles.php
       - name: Registry validator and regression tests
         run: |
           python3 scripts/validate_authorized_local_31.py
