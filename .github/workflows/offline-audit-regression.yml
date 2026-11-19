@@ -89,3 +89,36 @@ jobs:
         run: |
           php tests/integration/wallet_mysql_v142.php
           php tests/integration/wallet_reconciliation_mysql_v143.php
+
+  tenant-scope-mysql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_scope_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Prepare isolated tenant/project schema
+        run: mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_scope_ci < sql/001_foundation.sql
+      - name: Assert tenant/project isolation and membership revocation
+        env:
+          AIV_TEST_MYSQL_DSN: mysql:host=127.0.0.1;port=3306;dbname=aivisiory_scope_ci;charset=utf8mb4
+          AIV_TEST_MYSQL_USER: root
+          AIV_TEST_MYSQL_PASSWORD: local_only_test
+          AIV_TEST_ISOLATED_SCHEMA: 'YES'
+        run: php tests/integration/tenant_scope_mysql_ci.php
