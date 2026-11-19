@@ -22,7 +22,7 @@ jobs:
       - name: Verify PHP environment
         run: |
           php -v
-          php -m | grep -i '^mbstring
+          php -m | grep -i mbstring
       - name: PHP syntax and independent P05 oracle tests
         run: |
           php -l tests/decline_numeric_oracles.php
