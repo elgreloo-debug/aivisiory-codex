@@ -82,3 +82,9 @@ php tests/unit/analytics_negative_contract_v522.php
 - Добавлен отрицательный тест на `'  ReFrEsH_ToKeN  '` в `tests/unit/input_contract_v523.php`.
 - Тест после изменения **не исполнен в GitHub Actions**; этапы 2 и 3 остаются открытыми.
 - Проверить CI можно вручную в GitHub: Actions → Autonomous PHP contracts → нужный run → php-contracts → Run offline contracts. Важно фиксировать commit SHA, результат, ошибки и повторное исполнение после исправления.
+
+## Исправления CSV-импорта (v523, 19.11.2026)
+- `CsvDataset::parse`: при конвертации `revenue` в `revenue_cents` добавлена проверка диапазона **до** умножения, исключающая некорректное целочисленное значение; ошибка `INVALID_CSV_MONEY`.
+- GA4 CSV: отсутствие валюты или неверный код отклоняется на границе импорта с `CSV_CURRENCY_REQUIRED`, а не передаётся в анализ.
+- `tests/unit/csv_contract_v523.php`: добавлены негативные тесты на слишком крупную сумму, отсутствующую и неверную валюту.
+- Изменения внесены в GitHub. Подтверждённого успешного запуска `bash scripts/run_autonomous_contracts.sh` на коммите с этими изменениями пока **нет**. Нельзя считать этап CSV завершённым на 100%.
