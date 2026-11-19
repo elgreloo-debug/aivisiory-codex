@@ -28,6 +28,15 @@ jobs:
           php -v
           php -m | grep -i mbstring
           command -v pdftotext
+      - name: Lint all tracked PHP source, scripts and tests
+        run: |
+          git ls-files -z '*.php' | xargs -0 -r -P 4 -n 1 php -l > /tmp/aivisiory-php-lint.log
+          printf 'PHP files checked: '
+          wc -l < /tmp/aivisiory-php-lint.log
+          if grep -v '^No syntax errors detected in ' /tmp/aivisiory-php-lint.log; then
+            echo 'Unexpected PHP lint output'
+            exit 1
+          fi
       - name: PHP syntax and independent P05 oracle tests
         run: |
           php -l tests/decline_numeric_oracles.php
