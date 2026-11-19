@@ -1,0 +1,33 @@
+name: Autonomous PHP contracts
+on:
+  push:
+    branches: [AIVisiory.com_work_last]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  php-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP 8.4 with mbstring
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+          coverage: none
+      - name: Verify service and factor inventory
+        run: python3 scripts/verify_inventory_contracts.py
+      - name: Run offline contracts
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/run_autonomous_contracts.sh 2>&1 | tee autonomous-contracts.log
+      - name: Upload autonomous test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autonomous-contracts-log
+          path: autonomous-contracts.log
+          if-no-files-found: warn
+          retention-days: 14
