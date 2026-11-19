@@ -47,6 +47,11 @@ jobs:
           php tests/blog_seo_20261112.php
           php tests/content_error_translations_20261115.php
           php tests/ai_response_contract_v148.php
+      - name: Offline 35-service paths and 349-factor dataset regression
+        run: |
+          php tests/all_35_service_paths_v230.php
+          php tests/all_35_offline_gateway_v231.php
+          php tests/dataset_factors_v516.php
       - name: Registry validator and regression tests
         run: |
           python3 scripts/validate_authorized_local_31.py
