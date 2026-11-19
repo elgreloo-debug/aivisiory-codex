@@ -6,10 +6,11 @@ require_once __DIR__.'/Input.php';
 /** Deterministic calculations on explicitly imported data. No live observations or causal claims. */
 final class Analytics {
  public const ATTRIBUTION_VERSION='revenue-attribution-20261109-signed';
+ private static function safeNonnegativeSum(int $a,int $b):int {if($a<0||$b<0||$a>9007199254740991-$b)throw new \InvalidArgumentException('METRIC_TOTAL_TOO_LARGE');return $a+$b;}
  public static function gsc(array $d):array {
   $period=Input::period($d);$rows=Input::rows($d['rows']??null,1000,true);$seen=[];$out=[];$clicks=0;$impressions=0;$weighted=0;
   foreach($rows as $r){$date=Input::date($r['date']??null);if($date<$period['start']||$date>$period['end'])throw new \InvalidArgumentException('ROW_OUTSIDE_PERIOD');$query=Input::text($r['query']??null);$url=Input::url($r['url']??null);$device=Input::text($r['device']??'all',20);$country=Input::text($r['country']??'all',20);$c=Input::integer($r['clicks']??null);$i=Input::integer($r['impressions']??null);if($c>$i)throw new \InvalidArgumentException('INCONSISTENT_GSC');$p=$r['position']??null;if($i>0){$p=Input::number($p,1000);if($p<1)throw new \InvalidArgumentException('INVALID_POSITION');}elseif($p!==null)throw new \InvalidArgumentException('POSITION_WITHOUT_IMPRESSIONS');
-   $key=json_encode([$date,Input::key($query),$url,$device,$country]);if(isset($seen[$key]))throw new \InvalidArgumentException('DUPLICATE_GSC_ROW');$seen[$key]=true;$out[]=['date'=>$date,'query'=>$query,'url'=>$url,'device'=>$device,'country'=>$country,'clicks'=>$c,'impressions'=>$i,'position'=>$p];$clicks+=$c;$impressions+=$i;$weighted+=($p??0)*$i;
+   $key=json_encode([$date,Input::key($query),$url,$device,$country]);if(isset($seen[$key]))throw new \InvalidArgumentException('DUPLICATE_GSC_ROW');$seen[$key]=true;$out[]=['date'=>$date,'query'=>$query,'url'=>$url,'device'=>$device,'country'=>$country,'clicks'=>$c,'impressions'=>$i,'position'=>$p];$clicks=self::safeNonnegativeSum($clicks,$c);$impressions=self::safeNonnegativeSum($impressions,$i);$weighted+=($p??0)*$i;if(!is_finite($weighted)||$weighted>9007199254740991)throw new \InvalidArgumentException('METRIC_TOTAL_TOO_LARGE');
   }
   return ['period'=>$period,'rows'=>$out,'metrics'=>['clicks'=>$clicks,'impressions'=>$impressions,'ctr'=>$impressions?$clicks/$impressions:null,'position'=>$impressions?$weighted/$impressions:null],'method'=>'SUM_CLICKS_IMPRESSIONS_WEIGHT_POSITION; supplied query/page/date/device/country granularity only'];
  }
