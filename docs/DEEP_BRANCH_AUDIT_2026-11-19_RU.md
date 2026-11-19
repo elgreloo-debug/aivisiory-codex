@@ -37,3 +37,12 @@ Earlier in same offline-regression run, fixture tests reported 80 checks and ser
 5. Repository branch comparison does not establish sync with uncommitted local files or private archives.
 
 No automatic promotion of readiness gates is authorized by these scoped PASS results.
+
+
+## Дополнение — регрессия и исправления 19 ноября, 13:50 UTC
+- PR #12 объединён в каноническую ветку, squash SHA `3010014cb366bdc31450783032599f816acb6cc9`.
+- Полный прогон https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/44536608918: offline-regression PASS, import-mysql-integration PASS, wallet-mysql-integration PASS, tenant-scope-mysql PASS.
+- Отдельный immutable-evidence-gate FAIL (ожидаемая безопасная блокировка): отсутствует `verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json` с SHA-256 `8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff`.
+- Исправлен GA4 CSV-контракт отсутствующей валюты. Диагностика missing/mismatched baseline теперь явная. Проверка доказательств сохранена и выделена в отдельный обязательный CI job; весь CI пока НЕ PASS.
+- Не удалять ветки, содержащие неперенесённые изменения: `main` и `codex/aivisiory-r8-2026-11-04`. Сохранить все ветки до завершения безопасной консолидации.
+- Никакие live API, production, платежи не включались. Full acceptance 0/35 и 0/349, NO-GO.
