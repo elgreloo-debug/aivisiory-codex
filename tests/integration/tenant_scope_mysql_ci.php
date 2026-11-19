@@ -69,12 +69,23 @@ try {
     scopeAssert(!$authorized($tenants[0],$users[1],$projects[0]),'application ACL allowed foreign user');
     scopeAssert(!$authorized($tenants[1],$users[0],$projects[1]),'application ACL allowed foreign tenant');
     scopeAssert(!$authorized($tenants[1],$users[0],$projects[0]),'application ACL allowed mismatched tenant');
+    // An authorized second project in the same tenant must not grant access
+    // to a different project once that project's membership is revoked.
+    $db->prepare('INSERT INTO projects(tenant_id,hostname) VALUES(?,?)')->execute([$tenants[0],'second-'.$tag.'.example.invalid']);
+    $secondProject=(int)$db->lastInsertId();
+    $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$tenants[0],$secondProject,$users[0]]);
+    scopeAssert($authorized($tenants[0],$users[0],$secondProject),'second authorized project denied');
+    scopeAssert(!$authorized(0,$users[0],$projects[0]),'zero tenant accepted');
+    scopeAssert(!$authorized($tenants[0],0,$projects[0]),'zero user accepted');
+    scopeAssert(!$authorized($tenants[0],$users[0],0),'zero project accepted');
     $db->prepare('UPDATE project_memberships SET revoked_at=NOW() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenants[0],$projects[0],$users[0]]);
     scopeAssert(!$visible($users[0],$projects[0],$tenants[0]),'revoked project access');
     scopeAssert(!$authorized($tenants[0],$users[0],$projects[0]),'application ACL allowed revoked project');
+    scopeAssert($authorized($tenants[0],$users[0],$secondProject),'revoking one project denied another');
     $db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenants[0],$projects[0],$users[0]]);
     $db->prepare('UPDATE tenant_memberships SET revoked_at=NOW() WHERE tenant_id=? AND user_id=?')->execute([$tenants[0],$users[0]]);
     scopeAssert(!$visible($users[0],$projects[0],$tenants[0]),'revoked tenant access');
     scopeAssert(!$authorized($tenants[0],$users[0],$projects[0]),'application ACL allowed revoked tenant');
-    echo "PASS: isolated MySQL relational scope, tenant mismatch, project and tenant revocation (14 assertions)\n";
+    scopeAssert(!$authorized($tenants[0],$users[0],$secondProject),'tenant revocation left second project accessible');
+    echo "PASS: isolated MySQL relational scope, tenant mismatch, project and tenant revocation (20 assertions)\n";
 } finally { if($db->inTransaction())$db->rollBack(); }
