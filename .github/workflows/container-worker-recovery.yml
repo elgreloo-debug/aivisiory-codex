@@ -66,10 +66,11 @@ jobs:
             exit_code=$(docker wait "$cid")
             running=$(docker inspect -f '{{.State.Running}}' "$cid")
             oom=$(docker inspect -f '{{.State.OOMKilled}}' "$cid")
-            python3 - "$proof/stopped.json" "$cid" "$exit_code" "$running" "$oom" <<'PY'
+            container_hostname=$(docker inspect -f '{{.Config.Hostname}}' "$cid")
+            python3 - "$proof/stopped.json" "$cid" "$exit_code" "$running" "$oom" "$container_hostname" <<'PY'
           import json,sys
-          path,cid,code,running,oom=sys.argv[1:]
-          with open(path,'w') as f: json.dump({'container_id':cid,'exit_code':int(code),'running':running=='true','oom_killed':oom=='true'},f)
+          path,cid,code,running,oom,hostname=sys.argv[1:]
+          with open(path,'w') as f: json.dump({'container_id':cid,'container_hostname':hostname,'exit_code':int(code),'running':running=='true','oom_killed':oom=='true'},f)
           PY
             test "$exit_code" = 137
             php tests/integration/container_worker_recovery_20261115.php verify "$proof"
