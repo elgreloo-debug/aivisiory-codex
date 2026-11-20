@@ -12,9 +12,18 @@ function aclDenied(callable $call,string $message):void{
 try{
  $p=$f->projects[0];$otherProject=$f->projects[1];
  $data=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
- $saved=Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,bin2hex(random_bytes(16)));
+ $requestKey=bin2hex(random_bytes(16));
+ $saved=Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,$requestKey);
  $id=$saved['report_id'];$original=Store::get($db,$f->tenant,$f->user,$p,$id);
  aclAssert($original['result']['service']==='decline_detection','owner report readable');
+ $replay=Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,$requestKey);
+ aclAssert($replay['replayed']===true&&$replay['report_id']===$id,'same input and key replays original report');
+ $altered=$data;$altered['history'][1]['value']=79;
+ try{Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$altered,$requestKey);throw new LogicException('CONFLICT_ACCEPTED');}
+ catch(DomainException $e){aclAssert($e->getMessage()==='IDEMPOTENCY_CONFLICT','changed input with same key rejected');}
+ aclAssert(!$db->inTransaction(),'idempotency conflict rolled back');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$p)['total']===1,'replay and conflict create no extra reports');
+
  aclDenied(fn()=>Store::get($db,$f->tenant,$f->other,$p,$id),'other member cannot read owner report');
  aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$otherProject,$id),'cross-project read');
  $ownPage=Store::page($db,$f->tenant,$f->user,$p,1,'decline_detection');
