@@ -62,7 +62,16 @@ jobs:
               sleep 0.2
             done
             if [ "$ready" -ne 1 ]; then docker logs "$cid"; exit 1; fi
-            if [ "$mode" = kill ]; then docker kill "$cid" >/dev/null; fi
+            if [ "$mode" = kill ]; then
+              if [ "$(docker inspect -f '{{.State.Running}}' "$cid")" = true ]; then
+                docker kill "$cid" >/dev/null
+              else
+                echo "::error::Worker exited before SIGKILL; inspect container logs"
+                docker logs "$cid" || true
+                docker inspect -f 'status={{.State.Status}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}}' "$cid"
+                exit 1
+              fi
+            fi
             exit_code=$(docker wait "$cid")
             running=$(docker inspect -f '{{.State.Running}}' "$cid")
             oom=$(docker inspect -f '{{.State.OOMKilled}}' "$cid")
