@@ -47,6 +47,23 @@ try{
  $forgedCount=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=?');
  $forgedCount->execute([$f->tenant,$p]);
  protocolHttpCheck((int)$forgedCount->fetchColumn()===0,'unauthenticated and forged requests create no reports');
+ // A revoked project membership must deny analysis and saved reports at the HTTP boundary.
+ $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);
+ try{
+  foreach(['local-analyze','local-reports'] as $endpoint){
+   $sample=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
+   $payload=['project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','lang'=>'en'];
+   if($endpoint==='local-reports')$payload+=['report_kind'=>'service','data'=>$sample,'request_key'=>bin2hex(random_bytes(16))];
+   else $payload['input']=$sample;
+   $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\\r\\nCookie: PHPSESSID=".$sid."\\r\\nConnection: close\\r\\n",'content'=>json_encode($payload,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
+   $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.$endpoint,false,$context);
+   protocolHttpCheck(is_string($raw),'revoked project HTTP response');
+   preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$match);
+   protocolHttpCheck((int)($match[1]??0)===403,'revoked project '.$endpoint.' denied');
+  }
+ }finally{$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);}
+ $forgedCount->execute([$f->tenant,$p]);
+ protocolHttpCheck((int)$forgedCount->fetchColumn()===0,'revoked membership HTTP requests create no reports');
  $base=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];$cases=[];$bad=$base;$bad['_source_context']=['filters'=>['api_key'=>'not-a-real-key']];$cases[]=$bad;$bad=$base;$deep=['value'=>1];for($i=0;$i<17;$i++)$deep=['nested'=>$deep];$bad['_source_context']=['filters'=>$deep];$cases[]=$bad;$bad=$base;$bad['_source_context']=['property'=>str_repeat('x',1048577)];$cases[]=$bad;
  $count=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');
  foreach(['en','ru','ua'] as $lang){
