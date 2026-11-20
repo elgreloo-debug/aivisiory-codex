@@ -23,7 +23,11 @@ try{
  ci(Pdf::render(Store::get($db,$f->tenant,$f->user,$f->projects[0],$s['report_id']),$lang)===$pdf,'persisted PDF deterministic replay');
  $history=Store::page($db,$f->tenant,$f->user,$f->projects[0],1,'decline_detection');
  ci($history['total']>=1&&in_array((string)$s['report_id'],array_map(static fn($row)=>(string)$row['id'],$history['items']),true),'saved report visible in owner history');
+ $beforeInvalid=Store::page($db,$f->tenant,$f->user,$f->projects[0],1,'decline_detection')['total'];
  $bad=$d;$bad['content_context']['metric']='revenue';try{Store::save($db,$f->tenant,$f->user,$f->projects[0],'decline_detection',$bad,bin2hex(random_bytes(16)),$lang);throw new LogicException('invalid saved');}catch(InvalidArgumentException $e){ci($e->getMessage()==='INVALID_CONTENT_CONTEXT');}ci(!$db->inTransaction());
+ ci(Store::page($db,$f->tenant,$f->user,$f->projects[0],1,'decline_detection')['total']===$beforeInvalid,'invalid input cannot create history entry');
+ ci(Store::get($db,$f->tenant,$f->user,$f->projects[0],$s['report_id'])===$a,'invalid input cannot mutate saved report');
+ ci(Pdf::render(Store::get($db,$f->tenant,$f->user,$f->projects[0],$s['report_id']),$lang)===$pdf,'invalid input cannot mutate saved PDF');
  }
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Actual isolated MySQL content context,method,evidence,replay,immutable saved report,invalid rejection']).PHP_EOL;
 }finally{$db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);$f->cleanup();}
