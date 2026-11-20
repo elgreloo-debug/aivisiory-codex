@@ -18,6 +18,8 @@ jobs:
           coverage: none
       - name: Verify service and factor inventory
         run: python3 scripts/verify_inventory_contracts.py
+      - name: Check service and factor readiness matrices (integrity, not certification)
+        run: python3 scripts/check_autonomous_readiness_matrix.py
       - name: Run offline contracts
         shell: bash
         run: |
