@@ -261,6 +261,9 @@ jobs:
           # The shared LargeDatasetFixture cleanup references these unrelated tables.
           # Empty placeholders are fixture-only; this job does NOT certify lifecycle/large-dataset migrations.
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "CREATE TABLE large_datasets(id BIGINT PRIMARY KEY,project_id BIGINT); CREATE TABLE data_legal_holds(id BIGINT PRIMARY KEY,tenant_id BIGINT); CREATE TABLE data_deletion_events(id BIGINT PRIMARY KEY,tenant_id BIGINT);"
+      - name: Provision authenticated HTTP session fields for disposable P05 fixture
+        run: |
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "ALTER TABLE users ADD COLUMN credentials_version BIGINT UNSIGNED NOT NULL DEFAULT 1, ADD COLUMN deleted_at DATETIME NULL;"
       - name: P05 content save, evidence, replay, invalid rejection and source quality
         env:
           AIVISIORY_DISPOSABLE_DB: 'YES'
