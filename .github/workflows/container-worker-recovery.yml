@@ -1,0 +1,84 @@
+name: Disposable container worker recovery (no external APIs)
+on:
+  workflow_dispatch:
+  push:
+    branches: [AIVisiory.com_work_last]
+    paths:
+      - 'src/Finance/**'
+      - 'src/Services/**'
+      - 'tests/integration/container_worker_recovery_20261115.php'
+      - '.github/workflows/container-worker-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  container-crash-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      AIVISIORY_DISPOSABLE_DB: 'YES'
+      AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+      AIVISIORY_DB_USER: root
+      AIVISIORY_DB_PASSWORD: local_only_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql,mbstring,dom
+          coverage: none
+      - name: Prepare isolated wallet and worker schema
+        run: |
+          set -euo pipefail
+          for migration in 001_foundation 028_service_runs 029_offline_analysis_jobs 030_offline_analysis_job_results 031_offline_analysis_job_inputs 046_large_job_inputs 005_wallet_ledger 013_seo_jobs 055_groq_execution_jobs 032_offline_job_billing_links; do
+            mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < "sql/${migration}.sql"
+          done
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "CREATE TABLE large_datasets(id BIGINT PRIMARY KEY,project_id BIGINT); CREATE TABLE data_legal_holds(id BIGINT PRIMARY KEY,tenant_id BIGINT); CREATE TABLE data_deletion_events(id BIGINT PRIMARY KEY,tenant_id BIGINT);"
+      - name: Build isolated PHP worker container
+        run: |
+          printf 'FROM php:8.3-cli\nRUN docker-php-ext-install pdo_mysql\n' | docker build -t aivisiory-recovery-php -f - .
+      - name: Verify real container SIGKILL and OOM recovery
+        run: |
+          set -euo pipefail
+          for mode in kill oom; do
+            proof="verification/worker-recovery-2026-11-15/$mode"
+            mkdir -p "$proof"
+            cid=$(docker run -d --network host --memory 256m --memory-swap 256m --mount "type=bind,src=$PWD,dst=/app" -w /app \
+              -e AIVISIORY_DISPOSABLE_DB -e AIVISIORY_DSN -e AIVISIORY_DB_USER -e AIVISIORY_DB_PASSWORD \
+              aivisiory-recovery-php php tests/integration/container_worker_recovery_20261115.php "$mode" "$proof")
+            ready=0
+            for i in $(seq 1 100); do
+              if [ -s "$proof/ready.json" ]; then ready=1; break; fi
+              if [ "$(docker inspect -f '{{.State.Running}}' "$cid")" != true ]; then break; fi
+              sleep 0.2
+            done
+            if [ "$ready" -ne 1 ]; then docker logs "$cid"; exit 1; fi
+            if [ "$mode" = kill ]; then docker kill "$cid" >/dev/null; fi
+            exit_code=$(docker wait "$cid")
+            running=$(docker inspect -f '{{.State.Running}}' "$cid")
+            oom=$(docker inspect -f '{{.State.OOMKilled}}' "$cid")
+            python3 - "$proof/stopped.json" "$cid" "$exit_code" "$running" "$oom" <<'PY'
+          import json,sys
+          path,cid,code,running,oom=sys.argv[1:]
+          with open(path,'w') as f: json.dump({'container_id':cid,'exit_code':int(code),'running':running=='true','oom_killed':oom=='true'},f)
+          PY
+            test "$exit_code" = 137
+            php tests/integration/container_worker_recovery_20261115.php verify "$proof"
+            docker rm "$cid" >/dev/null
+          done
+      - name: Publish disposable recovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: disposable-container-recovery-evidence
+          path: verification/worker-recovery-2026-11-15/*/{recovery.json,stopped.json}
+          if-no-files-found: ignore
