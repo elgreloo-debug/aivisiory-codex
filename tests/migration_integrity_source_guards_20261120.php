@@ -44,7 +44,15 @@ try {
         static fn() => MigrationIntegrity::inspect($db, [$a]),
         'MIGRATION_SOURCE_UNREADABLE'
     );
-    echo json_encode(['status'=>'PASS', 'assertions'=>3], JSON_THROW_ON_ERROR)."\n";
+    expectSourceGuard(
+        static fn() => MigrationIntegrity::inspect($db, [null]),
+        'MIGRATION_SOURCE_UNREADABLE'
+    );
+    expectSourceGuard(
+        static fn() => MigrationIntegrity::inspect($db, [42]),
+        'MIGRATION_SOURCE_UNREADABLE'
+    );
+    echo json_encode(['status'=>'PASS', 'assertions'=>5], JSON_THROW_ON_ERROR)."\n";
 } finally {
     @unlink($a.'/001.sql');
     @unlink($b.'/001.sql');
