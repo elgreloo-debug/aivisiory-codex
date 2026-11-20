@@ -221,3 +221,45 @@ jobs:
           AIV_TEST_MYSQL_PASSWORD: local_only_test
           AIV_TEST_ISOLATED_SCHEMA: 'YES'
         run: php tests/integration/batch_import_mysql_ci.php
+
+  p05-disposable-mysql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom
+          coverage: none
+      - name: Prepare disposable P05 relational schema
+        run: |
+          set -e
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/001_foundation.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/028_service_runs.sql
+          # The shared LargeDatasetFixture cleanup references these unrelated tables.
+          # Empty placeholders are fixture-only; this job does NOT certify lifecycle/large-dataset migrations.
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "CREATE TABLE large_datasets(id BIGINT PRIMARY KEY); CREATE TABLE data_legal_holds(id BIGINT PRIMARY KEY,tenant_id BIGINT); CREATE TABLE data_deletion_events(id BIGINT PRIMARY KEY,tenant_id BIGINT);"
+      - name: P05 content save, evidence, replay, invalid rejection and source quality
+        env:
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          php tests/integration/decline_content_chain_20261115.php
+          php tests/integration/decline_input_quality_matrix_20261117.php
+          php tests/integration/decline_branch_origins_20261117.php
