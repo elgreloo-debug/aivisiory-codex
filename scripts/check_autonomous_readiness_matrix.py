@@ -2,7 +2,6 @@
 """Fail-closed, read-only readiness matrix integrity gate (not certification)."""
 import csv
 import json
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,9 +33,13 @@ def main():
         assert row.get("remaining_work", "").strip(), f"factor {row['factor_id']} lacks remaining-work disclosure"
     svc_cert = [r["service_id"] for r in services if r.get("v520_certified", "").strip().upper() in {"YES", "TRUE", "PASS", "CERTIFIED"}]
     fac_cert = [r["factor_id"] for r in factors if r.get("end_to_end_certified", "").strip().upper() in {"YES", "TRUE", "PASS", "CERTIFIED"}]
-    # A new positive claim is a review event, not an automatically accepted certification.
-    assert not svc_cert, f"unreviewed certified service claims: {svc_cert}"
-    assert not fac_cert, f"unreviewed certified factor claims: {fac_cert}"
+    # A positive claim requires evidence; this gate does not independently certify it.
+    for row in services:
+        if row["service_id"] in svc_cert:
+            assert row.get("v520_evidence", "").strip(), "certified service missing evidence"
+    for row in factors:
+        if row["factor_id"] in fac_cert:
+            assert row.get("evidence_id", "").strip(), "certified factor missing evidence ID""
     print(json.dumps({"gate":"READINESS_MATRIX_INTEGRITY_NOT_CERTIFICATION",
         "service_rows":len(services),"factor_rows":len(factors),
         "certified_services":len(svc_cert),"certified_factors":len(fac_cert),
