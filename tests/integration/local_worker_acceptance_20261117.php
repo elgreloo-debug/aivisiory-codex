@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/JobBridge.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/Pdf.php';
 require_once __DIR__.'/../../src/Services/JobSupervisor.php';
 require_once __DIR__.'/../../src/Services/OfflineJobCancellation.php';
 require_once __DIR__.'/../../src/Services/OfflineJobBatchWorker.php';
@@ -35,7 +36,7 @@ function workerData(bool $content=false,bool $imported=false):array{
 $prepare=function(array $data,?int $project=null)use($db,$f,$u,$p):array{$project??=$p;$saved=Store::save($db,$f->tenant,$u,$project,'decline_detection',$data,bin2hex(random_bytes(16)));return [$saved['report_id'],JobBridge::prepare($db,$f->tenant,$u,$project,$saved['report_id'],$data)];};
 try{
  //1. Real production supervisor and run_claimed_job child,not a RUNNING copy.
- foreach([false,true] as $content)foreach([false,true] as $imported){[$id,$job]=$prepare(workerData($content,$imported));$run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);wk($run['status']==='SUCCEEDED'&&$run['stop_confirmed']&&$run['exit_code']===0,'actual CLI worker succeeds');$r=Results::read($db,$u,$p,$job['job_id']);wk($r['source']===($imported?'USER_IMPORTED':'USER_SUPPLIED_DATA')&&$r['metrics']['alerts']===1,'worker source/literal');wk(($run['billing']['decision']??null)==='NO_BILLING_LINK','unlinked worker never charges');wkFail(fn()=>JobSupervisor::run($db,$u,$p,$job['job_id'],8),'JOB_NOT_CLAIMABLE');wk(Results::read($db,$u,$p,$job['job_id'])===$r,'repeat cannot overwrite result');}
+ foreach([false,true] as $content)foreach([false,true] as $imported){[$id,$job]=$prepare(workerData($content,$imported));$run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);wk($run['status']==='SUCCEEDED'&&$run['stop_confirmed']&&$run['exit_code']===0,'actual CLI worker succeeds');$r=Results::read($db,$u,$p,$job['job_id']);wk($r['source']===($imported?'USER_IMPORTED':'USER_SUPPLIED_DATA')&&$r['metrics']['alerts']===1,'worker source/literal');wk(($run['billing']['decision']??null)==='NO_BILLING_LINK','unlinked worker never charges');$sourceReport=Store::get($db,$f->tenant,$u,$p,$id);$exportReport=$sourceReport;$exportReport['result']=$r;$pdf=\AIVisiory\ServiceWorkbench\Pdf::render($exportReport,$content?'ru':'en');wk(str_starts_with($pdf,'%PDF-')&&strlen($pdf)>1024,'actual worker result renders bounded PDF');wkFail(fn()=>JobSupervisor::run($db,$u,$p,$job['job_id'],8),'JOB_NOT_CLAIMABLE');wk(Results::read($db,$u,$p,$job['job_id'])===$r,'repeat cannot overwrite result');}
  $done[]='actual_cli_execution';
  //2. Maximum-shaped accepted content report must survive the worker result store too.
  $large=workerData(true,true);$large['history']=[];$date=new DateTimeImmutable('2024-01-01',new DateTimeZone('UTC'));$v=9007199254740991;
