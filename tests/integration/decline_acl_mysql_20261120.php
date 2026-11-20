@@ -40,6 +40,14 @@ try{
  aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$p,$otherUserSave['report_id']),'owner cannot read other member report');
  aclAssert(Store::page($db,$f->tenant,$f->other,$p)['total']===1,'other member sees only own report');
  aclAssert(Store::page($db,$f->tenant,$f->user,$p)['total']===1,'owner cannot list other member report');
+ $crossProjectKey=bin2hex(random_bytes(16));
+ $crossProjectSave=Store::save($db,$f->tenant,$f->user,$otherProject,'decline_detection',$data,$crossProjectKey);
+ aclAssert($crossProjectSave['replayed']===false,'same member may create other project report');
+ aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$p,$crossProjectSave['report_id']),'other project report cannot be fetched in first project');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$otherProject)['total']===1,'second project history contains own second project report');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$p)['total']===1,'first project history excludes second project report');
+ $db->prepare('DELETE FROM service_runs WHERE id=? AND tenant_id=?')->execute([$crossProjectSave['report_id'],$f->tenant]);
+
  $db->prepare('DELETE FROM service_runs WHERE id=? AND tenant_id=?')->execute([$otherUserSave['report_id'],$f->tenant]);
  aclAssert(Store::page($db,$f->tenant,$f->other,$p)['total']===0,'other member history empty');
  aclAssert(Store::page($db,$f->tenant,$f->user,$otherProject)['total']===0,'other project history empty');
