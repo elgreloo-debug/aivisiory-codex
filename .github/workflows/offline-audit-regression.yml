@@ -109,6 +109,8 @@ jobs:
           php tests/decline_content_semantics_20261115.php
           php tests/decline_content_comparison_20261115.php
           php tests/decline_result_interpretation_20261117.php
+          php tests/integration/decline_surface_predicates_20261117.php
+          php tests/integration/decline_input_quality_matrix_20261117.php
       - name: Registry validator and regression tests
         run: |
           python3 scripts/validate_authorized_local_31.py
