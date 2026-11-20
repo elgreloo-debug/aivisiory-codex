@@ -21,6 +21,16 @@ try{
   $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>json_encode($request,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
   $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($saved?'local-reports':'local-analyze'),false,$context);if($raw===false)throw new RuntimeException('HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,64,JSON_THROW_ON_ERROR)];
  };
+ // A missing session must be rejected before either endpoint can analyze or persist.
+ foreach(['local-analyze','local-reports'] as $endpoint){
+  $body=['project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','lang'=>'en','input'=>['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]]];
+  if($endpoint==='local-reports'){$body['report_kind']='service';$body['data']=$body['input'];unset($body['input']);$body['request_key']=bin2hex(random_bytes(16));}
+  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\\r\\nConnection: close\\r\\n",'content'=>json_encode($body,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
+  $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.$endpoint,false,$context);
+  protocolHttpCheck(is_string($raw),'anonymous HTTP response');
+  preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$match);
+  protocolHttpCheck((int)($match[1]??0)===401,'anonymous '.$endpoint.' rejected');
+ }
  $base=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];$cases=[];$bad=$base;$bad['_source_context']=['filters'=>['api_key'=>'not-a-real-key']];$cases[]=$bad;$bad=$base;$deep=['value'=>1];for($i=0;$i<17;$i++)$deep=['nested'=>$deep];$bad['_source_context']=['filters'=>$deep];$cases[]=$bad;$bad=$base;$bad['_source_context']=['property'=>str_repeat('x',1048577)];$cases[]=$bad;
  $count=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');
  foreach(['en','ru','ua'] as $lang){
