@@ -70,6 +70,14 @@ try{
   foreach($cases as $data){$count->execute([$f->tenant]);$before=(int)$count->fetchColumn();foreach([false,true] as $saved){[$status,$reply]=$post($data,$saved,$lang);protocolHttpCheck($status===422,'same HTTP rejection '.($saved?'saved':'stateless').' status='.$status.' response='.substr(json_encode($reply,JSON_UNESCAPED_SLASHES),0,400).' server='.substr((string)file_get_contents($log),-1200));}$count->execute([$f->tenant]);protocolHttpCheck((int)$count->fetchColumn()===$before,'no invalid report');}
   [$status,$reply]=$post($base,false,$lang);protocolHttpCheck($status===200&&$reply['result']['result']['metrics']['alerts']===1,'stateless literal result');protocolHttpCheck($reply['billing_status']==='NOT_BILLABLE'&&$reply['charged_cents']===0,'no charge');
  }
+ // Positive HTTP persistence must create exactly one report and never charge.
+ $count->execute([$f->tenant]);$beforeValid=(int)$count->fetchColumn();
+ [$savedStatus,$savedReply]=$post($base,true,'en');
+ protocolHttpCheck(in_array($savedStatus,[200,201],true),'valid saved HTTP status='.$savedStatus.' body='.substr(json_encode($savedReply),0,350));
+ protocolHttpCheck(isset($savedReply['report_id'])&&(int)$savedReply['report_id']>0,'valid HTTP report identifier');
+ $count->execute([$f->tenant]);
+ protocolHttpCheck((int)$count->fetchColumn()===$beforeValid+1,'valid saved HTTP creates exactly one report');
+ protocolHttpCheck(($savedReply['charged_cents']??0)===0,'local saved HTTP does not charge');
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real HTTP stateless and saved decline EN/RU/UA share size/depth/secret rejection and no invalid persistence;valid stateless metrics/nocharge unchanged']).PHP_EOL;
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);$db->prepare('DELETE FROM service_runs WHERE project_id=?')->execute([$p]);if($sid){$file=(session_save_path()?:sys_get_temp_dir()).'/sess_'.$sid;if(is_file($file))unlink($file);}$f->cleanup();if($oldPilot===false)putenv('AIVISIORY_PILOT_LIMITS');else putenv('AIVISIORY_PILOT_LIMITS='.$oldPilot);
