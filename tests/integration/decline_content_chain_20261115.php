@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/Pdf.php';
+require_once __DIR__.'/../support/PdfUnicodeText.php';
 use AIVisiory\ServiceWorkbench\Store;
 use AIVisiory\ServiceWorkbench\Pdf;
 $f=new LargeDatasetFixture();$db=$f->db;$n=0;
@@ -14,6 +15,11 @@ try{
  // Export the actual persisted report, not a separately fabricated Executor result.
  $pdf=Pdf::render($a,$lang);
  ci(str_starts_with($pdf,'%PDF-')&&strlen($pdf)>500,'persisted PDF signature');
+ $pdfText=PdfUnicodeText::extract($pdf);
+ ci(str_contains($pdfText,$c['page_url']),'persisted PDF contains original source URL');
+ foreach($a['result']['recommendations'] as $recommendation){
+  ci(str_contains($pdfText,$recommendation['recommendation_id']),'persisted PDF retains recommendation evidence ID');
+ }
  ci(Pdf::render(Store::get($db,$f->tenant,$f->user,$f->projects[0],$s['report_id']),$lang)===$pdf,'persisted PDF deterministic replay');
  $history=Store::page($db,$f->tenant,$f->user,$f->projects[0],1,'decline_detection');
  ci($history['total']>=1&&in_array((string)$s['report_id'],array_map(static fn($row)=>(string)$row['id'],$history['items']),true),'saved report visible in owner history');
