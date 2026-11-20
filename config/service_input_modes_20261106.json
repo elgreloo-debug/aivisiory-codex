@@ -1186,16 +1186,16 @@
       "modes": [
         {
           "id": "observations",
-          "fixture": "tests/fixtures/semantic_acceptance_20261103/services.json",
-          "case": "decline_detection",
-          "source": "independently authored positive/counterexample from existing fixture",
+          "fixture": "tests/fixtures/decline_observations_independent_20261120.json",
+          "case": "observations",
+          "source": "independently authored 100-to-80 threshold and 100-to-81 counterexample",
           "required_business_fields": [
             "history"
           ],
           "authorized_context": [],
           "api_resolved_fields": [],
           "missing_input_policy": "Reject missing required data or return explicit needs-data/connection; never fabricate provider verification.",
-          "oracle_status": "INDEPENDENT_EXPECTATIONS_REQUIRED",
+          "oracle_status": "INDEPENDENT_LITERALS_BOUNDED_VERIFIED",
           "branch_scope": "TOP_LEVEL_INPUT_MODE_NOT_ALL_NUMERIC_DECISION_PATHS"
         },
         {
