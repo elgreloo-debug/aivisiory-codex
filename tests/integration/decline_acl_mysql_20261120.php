@@ -25,6 +25,12 @@ try{
   aclDenied(fn()=>Store::page($db,$f->tenant,$f->user,$p),'revoked project history');
   aclDenied(fn()=>Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,bin2hex(random_bytes(16))),'revoked project new save');
  }finally{$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$f->user]);}
+ $db->prepare('UPDATE tenant_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND user_id=?')->execute([$f->tenant,$f->user]);
+ try{
+  aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$p,$id),'revoked tenant report read');
+  aclDenied(fn()=>Store::page($db,$f->tenant,$f->user,$p),'revoked tenant history');
+  aclDenied(fn()=>Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,bin2hex(random_bytes(16))),'revoked tenant new save');
+ }finally{$db->prepare('UPDATE tenant_memberships SET revoked_at=NULL WHERE tenant_id=? AND user_id=?')->execute([$f->tenant,$f->user]);}
  aclAssert(Store::get($db,$f->tenant,$f->user,$p,$id)===$original,'report unchanged after denied access');
  aclAssert(!$db->inTransaction(),'denied saves rollback transaction');
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real disposable MySQL P05 report owner isolation, cross-project isolation, revoked project access, history, rollback; not all ACL roles']).PHP_EOL;
