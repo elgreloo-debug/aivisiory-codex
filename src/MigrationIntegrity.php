@@ -4,7 +4,12 @@ namespace AIVisiory\Infrastructure;
 /** Never repairs a mismatching hash; legacy initialization is explicit and labelled. */
 final class MigrationIntegrity {
  public static function inspect(\PDO $db,array $files):array {
-  $sources=[];foreach($files as $file)$sources[basename($file)]=hash_file('sha256',$file);
+  $sources=[];foreach($files as $file){
+   if(!is_string($file)||!is_file($file)||!is_readable($file))throw new \RuntimeException('MIGRATION_SOURCE_UNREADABLE');
+   $name=basename($file);if(isset($sources[$name]))throw new \RuntimeException('MIGRATION_DUPLICATE_FILENAME');
+   $hash=hash_file('sha256',$file);if(!is_string($hash))throw new \RuntimeException('MIGRATION_SOURCE_UNREADABLE');
+   $sources[$name]=$hash;
+  }
   $applied=$db->query('SELECT filename FROM schema_migrations ORDER BY filename')->fetchAll(\PDO::FETCH_COLUMN);
   $exists=(int)$db->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='schema_migration_integrity'")->fetchColumn()>0;
   $rows=$exists?$db->query('SELECT filename,sha256 FROM schema_migration_integrity')->fetchAll(\PDO::FETCH_KEY_PAIR):[];$missing=[];$changed=[];$unknown=[];
