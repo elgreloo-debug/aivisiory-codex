@@ -275,3 +275,5 @@ jobs:
           php tests/integration/decline_content_maximum_20261115.php
           php tests/integration/decline_job_origin_binding_20261117.php
           php tests/integration/local_worker_acceptance_20261117.php
+          php tests/integration/decline_protocol_http_20261117.php
+          php tests/integration/report_job_revocation_20261117.php
