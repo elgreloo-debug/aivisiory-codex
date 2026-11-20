@@ -262,4 +262,4 @@ jobs:
         run: |
           php tests/integration/decline_content_chain_20261115.php
           php tests/integration/decline_input_quality_matrix_20261117.php
-          php tests/integration/decline_branch_origins_20261117.php
+          # decline_branch_origins requires a historical fixture absent from this branch; do not claim its coverage.
