@@ -48,6 +48,7 @@ try {
  echo json_encode(['billing_status'=>'NOT_BILLABLE','charged_cents'=>0,'result'=>$result],JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
 } catch(InvalidArgumentException|JsonException $e){$media=$e->getMessage()==='UNSUPPORTED_CONTENT_TYPE';http_response_code($media?415:422);echo json_encode(['error'=>$media?'UNSUPPORTED_MEDIA_TYPE':'INVALID_REQUEST']);}
 catch(Throwable $e){
+ if(getenv('AIVISIORY_DISPOSABLE_DB')==='YES')error_log('LOCAL_ANALYSIS_DISPOSABLE_DIAGNOSTIC '.get_class($e).' '.preg_replace('/[^A-Z0-9_]/i','_',substr($e->getMessage(),0,100)));
  $busy=$e->getMessage()==='SYNCHRONOUS_ANALYSIS_BUSY';$status=$busy?429:Security::errorCode($e);if($busy)header('Retry-After: 1');http_response_code($status===500?503:$status);
  $body=['error'=>match($status){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',429=>'SYNCHRONOUS_ANALYSIS_BUSY',500=>'LOCAL_ANALYSIS_UNAVAILABLE',default=>'REQUEST_FAILED'}];
  if($busy)$body['message']=\AIVisiory\ServiceWorkbench\Text::errors(\AIVisiory\LocalAnalysis\WorkspaceText::locale(is_string($request['lang']??null)?$request['lang']:'en'))['analysis_busy'];
