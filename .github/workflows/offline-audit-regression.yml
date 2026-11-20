@@ -264,3 +264,4 @@ jobs:
           php tests/integration/decline_input_quality_matrix_20261117.php
           php tests/integration/decline_branch_origins_20261117.php
           php tests/integration/decline_acl_mysql_20261120.php
+          php tests/integration/decline_content_maximum_20261115.php
