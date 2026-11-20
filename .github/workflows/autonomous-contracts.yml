@@ -37,6 +37,7 @@ jobs:
           php tests/snapshot_ddl_scope.php
           php tests/stream_snapshot_codec_20261106.php
           php tests/backup_notifications_20261106.php
+          php tests/migration_integrity_source_guards_20261120.php
           php tests/dataset_comparison_20261105.php
       - name: Upload autonomous test log
         if: always()
