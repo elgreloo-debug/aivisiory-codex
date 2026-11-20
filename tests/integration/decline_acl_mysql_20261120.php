@@ -2,7 +2,9 @@
 declare(strict_types=1);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/Pdf.php';
 use AIVisiory\ServiceWorkbench\Store;
+use AIVisiory\ServiceWorkbench\Pdf;
 $f=new LargeDatasetFixture();$db=$f->db;$n=0;
 function aclAssert(bool $ok,string $message):void{global $n;if(!$ok)throw new RuntimeException('P05 ACL '.$message);$n++;}
 function aclDenied(callable $call,string $message):void{
@@ -16,6 +18,12 @@ try{
  $saved=Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,$requestKey);
  $id=$saved['report_id'];$original=Store::get($db,$f->tenant,$f->user,$p,$id);
  aclAssert($original['result']['service']==='decline_detection','owner report readable');
+ $originalPdf=Pdf::render($original,'en');
+ aclAssert(str_starts_with($originalPdf,'%PDF-'),'owner persisted PDF render');
+ // The PDF renderer accepts an already-authorized report; unauthorized callers
+ // must be denied by Store::get before any report bytes are exposed.
+ aclDenied(fn()=>Pdf::render(Store::get($db,$f->tenant,$f->other,$p,$id),'en'),'other member cannot export owner PDF');
+ aclDenied(fn()=>Pdf::render(Store::get($db,$f->tenant,$f->user,$otherProject,$id),'en'),'cross-project PDF export');
  $replay=Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,$requestKey);
  aclAssert($replay['replayed']===true&&$replay['report_id']===$id,'same input and key replays original report');
  $altered=$data;$altered['history'][1]['value']=79;
@@ -54,16 +62,19 @@ try{
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$f->user]);
  try{
   aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$p,$id),'revoked project report read');
+  aclDenied(fn()=>Pdf::render(Store::get($db,$f->tenant,$f->user,$p,$id),'en'),'revoked project PDF export');
   aclDenied(fn()=>Store::page($db,$f->tenant,$f->user,$p),'revoked project history');
   aclDenied(fn()=>Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,bin2hex(random_bytes(16))),'revoked project new save');
  }finally{$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$f->user]);}
  $db->prepare('UPDATE tenant_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND user_id=?')->execute([$f->tenant,$f->user]);
  try{
   aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$p,$id),'revoked tenant report read');
+  aclDenied(fn()=>Pdf::render(Store::get($db,$f->tenant,$f->user,$p,$id),'en'),'revoked tenant PDF export');
   aclDenied(fn()=>Store::page($db,$f->tenant,$f->user,$p),'revoked tenant history');
   aclDenied(fn()=>Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,bin2hex(random_bytes(16))),'revoked tenant new save');
  }finally{$db->prepare('UPDATE tenant_memberships SET revoked_at=NULL WHERE tenant_id=? AND user_id=?')->execute([$f->tenant,$f->user]);}
  aclAssert(Store::get($db,$f->tenant,$f->user,$p,$id)===$original,'report unchanged after denied access');
+ aclAssert(Pdf::render(Store::get($db,$f->tenant,$f->user,$p,$id),'en')===$originalPdf,'authorized PDF unchanged after revoked access attempts');
  aclAssert(!$db->inTransaction(),'denied saves rollback transaction');
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real disposable MySQL P05 report owner isolation, cross-project isolation, revoked project access, history, rollback; not all ACL roles']).PHP_EOL;
 }finally{
