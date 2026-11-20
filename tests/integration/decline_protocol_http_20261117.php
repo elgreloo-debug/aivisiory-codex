@@ -43,6 +43,10 @@ try{
   preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$match);
   protocolHttpCheck(in_array((int)($match[1]??0),[401,403],true),'invalid CSRF '.$endpoint.' denied');
  }
+ // A forged CSRF must never create a report, even if the session is valid.
+ $forgedCount=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=?');
+ $forgedCount->execute([$f->tenant,$p]);
+ protocolHttpCheck((int)$forgedCount->fetchColumn()===0,'unauthenticated and forged requests create no reports');
  $base=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];$cases=[];$bad=$base;$bad['_source_context']=['filters'=>['api_key'=>'not-a-real-key']];$cases[]=$bad;$bad=$base;$deep=['value'=>1];for($i=0;$i<17;$i++)$deep=['nested'=>$deep];$bad['_source_context']=['filters'=>$deep];$cases[]=$bad;$bad=$base;$bad['_source_context']=['property'=>str_repeat('x',1048577)];$cases[]=$bad;
  $count=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');
  foreach(['en','ru','ua'] as $lang){
