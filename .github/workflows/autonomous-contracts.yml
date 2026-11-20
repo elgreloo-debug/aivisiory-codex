@@ -16,6 +16,18 @@ jobs:
           php-version: '8.4'
           extensions: mbstring
           coverage: none
+      - name: Compile all tracked Python scripts and tests before execution
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          paths = subprocess.check_output(['git', 'ls-files', '-z', '*.py']).decode().split('\0')
+          checked = 0
+          for name in filter(None, paths):
+              source = pathlib.Path(name).read_bytes()
+              compile(source, name, 'exec')
+              checked += 1
+          print(f'Python syntax: {checked} tracked files PASS')
+          PY
       - name: Verify service and factor inventory
         run: python3 scripts/verify_inventory_contracts.py
       - name: Check service and factor readiness matrices (integrity, not certification)
