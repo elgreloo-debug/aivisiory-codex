@@ -34,6 +34,13 @@ try{
  aclAssert(Store::page($db,$f->tenant,$f->user,$p,1,'all','all','newest','nonexistent')['total']===0,'non-numeric search no leak');
  try{Store::page($db,$f->tenant,$f->user,$p,0);throw new LogicException('INVALID_PAGE_ACCEPTED');}
  catch(InvalidArgumentException $e){aclAssert($e->getMessage()==='INVALID_FILTER','invalid page rejected');}
+ $otherUserKey=bin2hex(random_bytes(16));
+ $otherUserSave=Store::save($db,$f->tenant,$f->other,$p,'decline_detection',$data,$otherUserKey);
+ aclAssert($otherUserSave['replayed']===false,'other member may create own report');
+ aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$p,$otherUserSave['report_id']),'owner cannot read other member report');
+ aclAssert(Store::page($db,$f->tenant,$f->other,$p)['total']===1,'other member sees only own report');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$p)['total']===1,'owner cannot list other member report');
+ $db->prepare('DELETE FROM service_runs WHERE id=? AND tenant_id=?')->execute([$otherUserSave['report_id'],$f->tenant]);
  aclAssert(Store::page($db,$f->tenant,$f->other,$p)['total']===0,'other member history empty');
  aclAssert(Store::page($db,$f->tenant,$f->user,$otherProject)['total']===0,'other project history empty');
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$f->user]);
