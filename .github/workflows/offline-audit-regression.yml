@@ -2,7 +2,6 @@ name: Offline audit regression (no APIs)
 on:
   push:
     branches:
-      - work/offline-audit-20261119
       - AIVisiory.com_work_last
   pull_request:
     branches:
