@@ -77,7 +77,13 @@ try{
  protocolHttpCheck(isset($savedReply['report_id'])&&(int)$savedReply['report_id']>0,'valid HTTP report identifier');
  $count->execute([$f->tenant]);
  protocolHttpCheck((int)$count->fetchColumn()===$beforeValid+1,'valid saved HTTP creates exactly one report');
- protocolHttpCheck(($savedReply['charged_cents']??0)===0,'local saved HTTP does not charge');
+ protocolHttpCheck(($savedReply['charged_cents']??0)===0,'local saved HTTP does not charge'); 
+ // Verify the persisted report is actually readable through the ACL-aware store.
+ require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
+ $persisted=\\AIVisiory\\ServiceWorkbench\\Store::get($db,$f->tenant,$u,$p,(int)$savedReply['report_id']);
+ protocolHttpCheck(($persisted['result']['service']??null)==='decline_detection','HTTP saved report is readable from MySQL');
+ protocolHttpCheck(($persisted['result']['result']['metrics']['alerts']??null)===1,'HTTP saved result has expected numeric oracle');
+
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real HTTP stateless and saved decline EN/RU/UA share size/depth/secret rejection and no invalid persistence;valid stateless metrics/nocharge unchanged']).PHP_EOL;
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);$db->prepare('DELETE FROM service_runs WHERE project_id=?')->execute([$p]);if($sid){$file=(session_save_path()?:sys_get_temp_dir()).'/sess_'.$sid;if(is_file($file))unlink($file);}$f->cleanup();if($oldPilot===false)putenv('AIVISIORY_PILOT_LIMITS');else putenv('AIVISIORY_PILOT_LIMITS='.$oldPilot);
