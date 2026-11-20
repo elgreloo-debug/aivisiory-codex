@@ -39,7 +39,7 @@ def main():
             assert row.get("v520_evidence", "").strip(), "certified service missing evidence"
     for row in factors:
         if row["factor_id"] in fac_cert:
-            assert row.get("evidence_id", "").strip(), "certified factor missing evidence ID""
+            assert row.get("evidence_id", "").strip(), "certified factor missing evidence ID"
     print(json.dumps({"gate":"READINESS_MATRIX_INTEGRITY_NOT_CERTIFICATION",
         "service_rows":len(services),"factor_rows":len(factors),
         "certified_services":len(svc_cert),"certified_factors":len(fac_cert),
