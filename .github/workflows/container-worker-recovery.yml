@@ -104,6 +104,27 @@ jobs:
             fi
             mv "$proof/stopped.valid.json" "$proof/stopped.json"
             echo "PASS forged container identity rejected for $mode"
+            if [ "$mode" = oom ]; then
+              cp "$proof/stopped.json" "$proof/stopped.valid.json"
+              python3 - "$proof/stopped.json" <<'PY'
+          import json,sys
+          path=sys.argv[1]
+          with open(path) as f: proof=json.load(f)
+          proof['oom_killed']=False
+          with open(path,'w') as f: json.dump(proof,f)
+          PY
+              if php tests/integration/container_worker_recovery_20261115.php verify "$proof" > "$proof/forged-oom-attempt.log" 2>&1; then
+                echo "::error::Missing Docker OOMKilled attestation was accepted"
+                exit 1
+              fi
+              if ! grep -q 'CONFIRMED_OWN_CONTAINER_STOP_REQUIRED' "$proof/forged-oom-attempt.log"; then
+                cat "$proof/forged-oom-attempt.log"
+                echo "::error::Missing OOM attestation rejected for unexpected reason"
+                exit 1
+              fi
+              mv "$proof/stopped.valid.json" "$proof/stopped.json"
+              echo "PASS missing OOMKilled attestation rejected"
+            fi
             docker rm "$cid" >/dev/null
           done
       - name: Publish disposable recovery evidence
