@@ -250,6 +250,9 @@ jobs:
           set -e
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/001_foundation.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/028_service_runs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/029_offline_analysis_jobs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/030_offline_analysis_job_results.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/031_offline_analysis_job_inputs.sql
           # The shared LargeDatasetFixture cleanup references these unrelated tables.
           # Empty placeholders are fixture-only; this job does NOT certify lifecycle/large-dataset migrations.
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "CREATE TABLE large_datasets(id BIGINT PRIMARY KEY,project_id BIGINT); CREATE TABLE data_legal_holds(id BIGINT PRIMARY KEY,tenant_id BIGINT); CREATE TABLE data_deletion_events(id BIGINT PRIMARY KEY,tenant_id BIGINT);"
@@ -265,3 +268,4 @@ jobs:
           php tests/integration/decline_branch_origins_20261117.php
           php tests/integration/decline_acl_mysql_20261120.php
           php tests/integration/decline_content_maximum_20261115.php
+          php tests/integration/decline_job_origin_binding_20261117.php
