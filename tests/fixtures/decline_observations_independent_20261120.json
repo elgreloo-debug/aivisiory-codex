@@ -1,0 +1,43 @@
+{
+  "version": "decline-observations-independent-20261120",
+  "scope": "Independent synthetic day-over-day threshold oracle; not provider-verified or full acceptance",
+  "cases": {
+    "observations": {
+      "input": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 80
+          }
+        ]
+      },
+      "expected_paths": {
+        "metrics.alerts": 1,
+        "metrics.points_checked": 2,
+        "detail.alerts.0.change_percent": -20
+      },
+      "counterexample_input": {
+        "history": [
+          {
+            "date": "2026-01-01",
+            "value": 100
+          },
+          {
+            "date": "2026-01-02",
+            "value": 81
+          }
+        ]
+      },
+      "counterexample_expected_paths": {
+        "metrics.alerts": 0,
+        "detail.alerts": [],
+        "recommendations": []
+      },
+      "independent_reason": "100 to 80 equals 20 percent decline; 100 to 81 equals 19 percent decline; threshold inclusive."
+    }
+  }
+}
