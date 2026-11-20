@@ -17,6 +17,14 @@ try{
  aclAssert($original['result']['service']==='decline_detection','owner report readable');
  aclDenied(fn()=>Store::get($db,$f->tenant,$f->other,$p,$id),'other member cannot read owner report');
  aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$otherProject,$id),'cross-project read');
+ $ownPage=Store::page($db,$f->tenant,$f->user,$p,1,'decline_detection');
+ aclAssert($ownPage['total']===1&&count($ownPage['items'])===1&&(int)$ownPage['items'][0]['id']===$id,'owner filtered history');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$p,1,'all','all','oldest')['total']===1,'owner oldest sort');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$p,1,'all','all','most_issues')['total']===1,'owner issue sort');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$p,1,'all','all','newest',(string)$id)['total']===1,'owner report id search');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$p,1,'all','all','newest','nonexistent')['total']===0,'non-numeric search no leak');
+ try{Store::page($db,$f->tenant,$f->user,$p,0);throw new LogicException('INVALID_PAGE_ACCEPTED');}
+ catch(InvalidArgumentException $e){aclAssert($e->getMessage()==='INVALID_FILTER','invalid page rejected');}
  aclAssert(Store::page($db,$f->tenant,$f->other,$p)['total']===0,'other member history empty');
  aclAssert(Store::page($db,$f->tenant,$f->user,$otherProject)['total']===0,'other project history empty');
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$f->user]);
