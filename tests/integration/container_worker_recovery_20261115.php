@@ -27,7 +27,7 @@ if($argv[1]!=='verify'){
  sleep(120);throw new RuntimeException('EXPECTED_EXTERNAL_KILL');
 }
 $meta=json_decode(file_get_contents($dir.'/ready.json'),true,32,JSON_THROW_ON_ERROR);$stop=json_decode(file_get_contents($dir.'/stopped.json'),true,32,JSON_THROW_ON_ERROR);
-if($stop['running']!==false||$stop['exit_code']!==137||!str_starts_with($stop['container_id'],$meta['hostname'])||($meta['mode']==='oom'&&$stop['oom_killed']!==true))throw new RuntimeException('CONFIRMED_OWN_CONTAINER_STOP_REQUIRED');
+if($stop['running']!==false||$stop['exit_code']!==137||!str_starts_with($stop['container_id'],$meta['hostname'])||($meta['mode']==='oom'&&$stop['oom_killed']!==true))throw new RuntimeException('CONFIRMED_OWN_CONTAINER_STOP_REQUIRED mode='.$meta['mode'].' running='.json_encode($stop['running']).' exit='.$stop['exit_code'].' cid='.substr($stop['container_id'],0,12).' hostname='.$meta['hostname'].' oom='.json_encode($stop['oom_killed']));
 $f=(new ReflectionClass(LargeDatasetFixture::class))->newInstanceWithoutConstructor();$f->db=AIVisiory\Infrastructure\Db::connect();foreach(['tenant','user','other','projects'] as $key)$f->$key=$meta[$key];$db=$f->db;$p=$f->projects[0];$user=$f->user;$wallet=$meta['wallet'];$checks=0;
 function wr(bool $ok):void{global $checks;if(!$ok)throw new RuntimeException('WORKER_RECOVERY_FAILED');$checks++;}
 try{
