@@ -21,9 +21,20 @@ final class MigrationIntegrity {
  public static function recordMissing(\PDO $db,array $files,array $newNames,bool $baseline):array {
   $state=self::inspect($db,$files);self::assertUnchanged($state);if(!$state['initialized'])return $state;
   $map=[];foreach($files as $file)$map[basename($file)]=$file;
+  $expected=[];foreach($state['missing'] as $name){
+   $file=$map[$name]??null;
+   if(!is_string($file)||!is_file($file)||!is_readable($file))throw new \RuntimeException('MIGRATION_SOURCE_UNREADABLE');
+   $hash=hash_file('sha256',$file);
+   if(!is_string($hash))throw new \RuntimeException('MIGRATION_SOURCE_UNREADABLE');
+   $expected[$name]=$hash;
+  }
   foreach($state['missing'] as $name)if(!in_array($name,$newNames,true)&&!$baseline)throw new \RuntimeException('MIGRATION_INTEGRITY_BASELINE_REQUIRED');
   $owns=!$db->inTransaction();if($owns)$db->beginTransaction();
-  try{$q=$db->prepare('INSERT INTO schema_migration_integrity(filename,sha256,origin) VALUES(?,?,?)');foreach($state['missing'] as $name)$q->execute([$name,hash_file('sha256',$map[$name]),in_array($name,$newNames,true)?'APPLIED_WITH_HASH':'LEGACY_BASELINE']);if($owns)$db->commit();}catch(\Throwable $e){if($owns&&$db->inTransaction())$db->rollBack();throw $e;}
+  try{$q=$db->prepare('INSERT INTO schema_migration_integrity(filename,sha256,origin) VALUES(?,?,?)');foreach($state['missing'] as $name){
+   $current=hash_file('sha256',$map[$name]);
+   if(!is_string($current)||!hash_equals($expected[$name],$current))throw new \RuntimeException('MIGRATION_SOURCE_CHANGED');
+   $q->execute([$name,$current,in_array($name,$newNames,true)?'APPLIED_WITH_HASH':'LEGACY_BASELINE']);
+  }if($owns)$db->commit();}catch(\Throwable $e){if($owns&&$db->inTransaction())$db->rollBack();throw $e;}
   return self::inspect($db,$files);
  }
 }
