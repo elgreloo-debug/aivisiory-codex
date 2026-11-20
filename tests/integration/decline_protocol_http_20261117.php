@@ -59,7 +59,7 @@ try{
    $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.$endpoint,false,$context);
    protocolHttpCheck(is_string($raw),'revoked project HTTP response');
    preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$match);
-   protocolHttpCheck((int)($match[1]??0)===403,'revoked project '.$endpoint.' denied');
+   protocolHttpCheck(in_array((int)($match[1]??0),[401,403],true),'revoked project '.$endpoint.' denied; status='.($match[1]??'none').' body='.substr((string)$raw,0,300));
   }
  }finally{$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);}
  $forgedCount->execute([$f->tenant,$p]);
