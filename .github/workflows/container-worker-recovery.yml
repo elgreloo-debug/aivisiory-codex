@@ -52,7 +52,7 @@ jobs:
           for mode in kill oom; do
             proof="verification/worker-recovery-2026-11-15/$mode"
             mkdir -p "$proof"
-            cid=$(docker run -d --network host --memory 256m --memory-swap 256m --mount "type=bind,src=$PWD,dst=/app" -w /app \
+            cid=$(docker run -d --hostname "aivisiory-worker-$mode" --network host --memory 256m --memory-swap 256m --mount "type=bind,src=$PWD,dst=/app" -w /app \
               -e AIVISIORY_DISPOSABLE_DB -e AIVISIORY_DSN -e AIVISIORY_DB_USER -e AIVISIORY_DB_PASSWORD \
               aivisiory-recovery-php php tests/integration/container_worker_recovery_20261115.php "$mode" "$proof")
             ready=0
