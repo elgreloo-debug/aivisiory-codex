@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
+use AIVisiory\ServiceWorkbench\Store;
+$f=new LargeDatasetFixture();$db=$f->db;$n=0;
+function aclAssert(bool $ok,string $message):void{global $n;if(!$ok)throw new RuntimeException('P05 ACL '.$message);$n++;}
+function aclDenied(callable $call,string $message):void{
+ try{$call();throw new LogicException('P05 ACL unexpectedly allowed '.$message);}
+ catch(RuntimeException $e){aclAssert(in_array($e->getMessage(),['FORBIDDEN','LOCAL_REPORT_NOT_FOUND'],true),$message.': '.$e->getMessage());}
+}
+try{
+ $p=$f->projects[0];$otherProject=$f->projects[1];
+ $data=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
+ $saved=Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,bin2hex(random_bytes(16)));
+ $id=$saved['report_id'];$original=Store::get($db,$f->tenant,$f->user,$p,$id);
+ aclAssert($original['result']['service']==='decline_detection','owner report readable');
+ aclDenied(fn()=>Store::get($db,$f->tenant,$f->other,$p,$id),'other member cannot read owner report');
+ aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$otherProject,$id),'cross-project read');
+ aclAssert(Store::page($db,$f->tenant,$f->other,$p)['total']===0,'other member history empty');
+ aclAssert(Store::page($db,$f->tenant,$f->user,$otherProject)['total']===0,'other project history empty');
+ $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$f->user]);
+ try{
+  aclDenied(fn()=>Store::get($db,$f->tenant,$f->user,$p,$id),'revoked project report read');
+  aclDenied(fn()=>Store::page($db,$f->tenant,$f->user,$p),'revoked project history');
+  aclDenied(fn()=>Store::save($db,$f->tenant,$f->user,$p,'decline_detection',$data,bin2hex(random_bytes(16))),'revoked project new save');
+ }finally{$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$f->user]);}
+ aclAssert(Store::get($db,$f->tenant,$f->user,$p,$id)===$original,'report unchanged after denied access');
+ aclAssert(!$db->inTransaction(),'denied saves rollback transaction');
+ echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real disposable MySQL P05 report owner isolation, cross-project isolation, revoked project access, history, rollback; not all ACL roles']).PHP_EOL;
+}finally{
+ if($db->inTransaction())$db->rollBack();
+ $db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
+ $f->cleanup();
+}
