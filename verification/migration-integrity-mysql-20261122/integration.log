@@ -1,0 +1,1 @@
+{"status":"PASS","checks":16,"scope":"Actual MySQL session-local temporary metadata tables,SQL failure batch rollback,hash\/origin\/replay\/drift\/orphan guards;persistent migration history unchanged;not migration DDL\/restore\/concurrency acceptance"}

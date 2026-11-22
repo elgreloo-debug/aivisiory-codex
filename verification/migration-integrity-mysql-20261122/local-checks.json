@@ -1,0 +1,29 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base_sha": "8cf5618ce61a065b1ff1f7cded5f8f291220fa29",
+  "implementation": "Existing MigrationIntegrity runtime unchanged;add actual MySQL regression and mandatory CI step",
+  "checks": 16,
+  "injected_fault": "CHECK rejects second hash insert;entire owned batch rolls back",
+  "verified": [
+    "explicit baseline required before writes",
+    "exact hashes and APPLIED_WITH_HASH/LEGACY_BASELINE origins",
+    "replay no rewrite",
+    "source drift cannot overwrite metadata",
+    "orphan metadata detected",
+    "caller transaction ownership preserved",
+    "both persistent metadata tables unchanged after temporary fixtures dropped"
+  ],
+  "fixture_boundary": "Requires disposable integration_test DSN and existing persistent metadata;creates only session-local TEMPORARY tables locally;CI provisions base metadata only in its disposable service",
+  "source_sha256": {
+    "src/MigrationIntegrity.php": "97debedc3650ebba3df3d0fed92b26c3fbf7fb6819579d974fbdd4463de84734",
+    "tests/integration/migration_integrity_atomicity_20261122.php": "e695a26409f21b83abe1d246eb5b167b7cec4baea32c689e30ece02b31f9a2ca",
+    ".github/workflows/offline-audit-regression.yml": "529f6f2bea0300b78cc5eac82a9d74584e12f7f6abd21812a3b4f55d33c9d336"
+  },
+  "limits": [
+    "Not migration DDL execution or database restore",
+    "Not cross-connection migration concurrency acceptance",
+    "No app permission expansion,persistent history change,provider/production/customer billing",
+    "Full0/35services,0/349factors unchanged"
+  ],
+  "ci": "Pending actual PR head checks"
+}

@@ -1,0 +1,4 @@
+No syntax errors detected in tests/integration/migration_integrity_atomicity_20261122.php
+{"status":"PASS","assertions":5}
+PASS: parsed 51 migration files, 100 statements; malformed SQL rejected
+PASS migration uses shared MySQL server policy (MariaDB excluded)

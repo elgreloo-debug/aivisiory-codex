@@ -1,5 +1,11 @@
 # Точка продолжения Codex — 17 ноября 2026
 
+## P0: MySQL-атомарность metadata миграций
+
+Новыйtargetedtest `migration_integrity_atomicity_20261122.php` проверяетреальныйSQLнаTEMPORARYтаблицах,неизменяяпостояннуюисторию.16PASS:сбойвторогоINSERT→rollbackвсейпартии,explicitbaseline,hash/origin/replay/drift/orphan/callertransaction. [Локальныйжурнал](../verification/migration-integrity-mysql-20261122/local-checks.json). TestдобавленотдельнымшагомвсуществующийdisposableMySQLCI;runtimeMigrationIntegrityнеизменён. ЭтонеDDL/restore/межсоединительнаяconcurrencyприёмка. CIновогоPRещёPENDING;full0/35,0/349неповышены.
+
+ПредыдущиеP0этапыподтверждены: [PR18](https://github.com/elgreloo-debug/aivisiory-codex/pull/18) merge`a6ca74d3`, [PR19](https://github.com/elgreloo-debug/aivisiory-codex/pull/19) merge`8cf5618c`,уобоих7/7CIнаPRheadиcanonicalmergeSHA. ИхлокальныеPENDINGreceiptsнижесохраняютсостояниенамоменткоммита,необновлённыйCIстатус.
+
 ## P0: ограниченное ожидание backup-уведомления
 
 От canonical`a6ca74d3`:реальнымдочернимPHPпроцессомвоспроизведенозависаниеBackupAlertназахваченномlock. LOCK_NBвозвращаетLOCAL_ALERT_WRITE_FAILEDбезожиданияdeadline,предыдущиесостояние/журналсохраняются;schedulerсохраняетSUCCEEDEDрезультатзадачиипоказываетсбойуведомления. [Локальныепроверки](../verification/backup-alert-contention-20261122/local-checks.json):11new+10existingnotificationchecks иbackup/healthрегрессииPASS. Actualархив/DBнепроверяютсяэтимcallbackтестом. НовыйтестподключёнвautonomousCI;PRhead/mergeSHAтребуютреальногоPASS,покаPENDING. Готовность0/35,0/349неповышена.
