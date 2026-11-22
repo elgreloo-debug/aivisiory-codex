@@ -1,0 +1,57 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "e7789e477f2d702ca011bcd0483c2579ce9570ab",
+  "reproduction": "Registered/server cap365;old JS accepts366-point JSON file without client validity error;formal preflight assertion fails before fix",
+  "repair": "Read selected FormSchemas history.maxItems on JSON/CSV load and final collected input before POST;missing/malformed cap fails closed;no truncation",
+  "checks": 91,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "branches": [
+    "generic_history",
+    "content_daily"
+  ],
+  "formats": [
+    "JSON",
+    "CSV"
+  ],
+  "real_explicit_365_saves": 16,
+  "server_guard_bypass_rejections": 8,
+  "actual_statuses": [
+    201,
+    422
+  ],
+  "uses_response_doubles": false,
+  "coverage": [
+    "366-point JSON/CSV file blocked before dispatch with existing localized error",
+    "365-point files load without auto analysis and save with points_checked365 and USER_IMPORTED",
+    "raw JSON and typed profile history cannot bypass collected-data cap",
+    "server independently rejects366 despite direct valid-CSRF request bypassing client JS",
+    "missing registered cap blocks dispatch",
+    "old reports immutable,no jobs/wallet created"
+  ],
+  "fixture_note": "Real FormSchemas and form labels replace minimalist metadata;existing validation assertion follows rendered history field rather than absent-fixture fallback textarea",
+  "regressions": {
+    "actual_save_and_history_filters": 62,
+    "authenticated_history": 58,
+    "actual_report_preparation": 62
+  },
+  "server_limits_analysis_methods_financial_contracts_changed": false,
+  "ci": "PENDING",
+  "limitations": [
+    "Client preflight is not server authorization or validation replacement",
+    "Only decline history cap;not full validation of all source types/services",
+    "Component fixture;not fullworkspace/manual/PDF-UA/customer exports or full P05",
+    "0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "sha256": {
+    "public/assets/js/service-workbench.js": "589dce1dbd3898592db921881e91ca6cb5c78fadec14a88dc9809a9529106925",
+    "tests/browser_decline_history_cap_20261122.cjs": "467b1d0cb4bd4e7a664b2ac6bb6ab02266bd9c3a276871eb4fdeb11b351f2148",
+    "tests/browser_workbench_save_races_20261122.cjs": "8b9639a0d03653a5c793a724ae62071da7218fb48d7df8eed68ac472095bc8ff",
+    "tests/support/AuthenticatedHistoryFixture20261122.php": "55e79d1f0471ff224933554f3d13ef88878d02ae6d1e130bf2ce09c0efaed0c9",
+    "tests/support/AuthenticatedHistoryRouter20261122.php": "20fe5df68dfce675fc9a267e116dd2b44cae37e803b5a5e810703758c8f08a56"
+  }
+}

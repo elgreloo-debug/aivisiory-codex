@@ -343,3 +343,4 @@ jobs:
           CHROME_BIN="$(command -v google-chrome)" node tests/browser_authenticated_history_20261122.cjs
           CHROME_BIN="$(command -v google-chrome)" node tests/browser_report_preparation_races_20261122.cjs
           CHROME_BIN="$(command -v google-chrome)" node tests/browser_workbench_save_races_20261122.cjs
+          CHROME_BIN="$(command -v google-chrome)" node tests/browser_decline_history_cap_20261122.cjs
