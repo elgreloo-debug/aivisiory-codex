@@ -1,5 +1,9 @@
 # Точка продолжения Codex — 17 ноября 2026
 
+## P0: ограниченное ожидание backup-уведомления
+
+От canonical`a6ca74d3`:реальнымдочернимPHPпроцессомвоспроизведенозависаниеBackupAlertназахваченномlock. LOCK_NBвозвращаетLOCAL_ALERT_WRITE_FAILEDбезожиданияdeadline,предыдущиесостояние/журналсохраняются;schedulerсохраняетSUCCEEDEDрезультатзадачиипоказываетсбойуведомления. [Локальныепроверки](../verification/backup-alert-contention-20261122/local-checks.json):11new+10existingnotificationchecks иbackup/healthрегрессииPASS. Actualархив/DBнепроверяютсяэтимcallbackтестом. НовыйтестподключёнвautonomousCI;PRhead/mergeSHAтребуютреальногоPASS,покаPENDING. Готовность0/35,0/349неповышена.
+
 ## P0: восстановление CI канонической ветки
 
 В PR-ветке от `AIVisiory.com_work_last@4f55b836` исправлен `tests/integration/decline_protocol_http_20261117.php`: удвоенный namespace separator ломал lint; MySQL numeric oracle обращался к лишнему `result`. Теперь читается реальный контракт Store и строго проверяются `NOT_BILLABLE`/0c. [Локальные журналы](../verification/canonical-ci-repair-20261122/local-checks.json):1165PHP lint,53actualHTTP/MySQL,10offlinecontracts,5migrationguards,10backupalert PASS;baseline не повышен. GitHub CI требуется на итоговом SHA PR;до его проверки PENDING. Runtime/схема/ожидание1alert не изменены. Старый незакоммиченный comparison-пакет сохранён в stash,не перенесён автоматически. Старые доказательства,оставшиеся untracked после checkout,сохранены.

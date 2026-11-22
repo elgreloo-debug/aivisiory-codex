@@ -1,0 +1,5 @@
+No syntax errors detected in src/Operations/BackupAlert.php
+No syntax errors detected in tests/backup_alert_contention_20261122.php
+{"status":"PASS","checks":11,"scope":"Real separate PHP process\/file-lock contention;state preservation,local scheduler notification failure,release\/recovery;backup execution callback synthetic,no actual archives or DB"}
+{"status":"PASS","assertions":10}
+Could not open input file: tests/local_schedule_20261105.php

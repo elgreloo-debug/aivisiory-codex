@@ -1,0 +1,17 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base_sha": "a6ca74d3beae509637d1a94379663eb67cad2f24",
+  "defect": "BackupAlert used blocking flock;contended alert held scheduler until external timeout",
+  "fix": "LOCK_EX|LOCK_NB;existingfailclosederror and signalpreservation maintained",
+  "positive_negative_integration": "11 assertions;separate real PHP child,real held lock,previous state/log preserved,local scheduler observesnotificationfailure,release/dedup/recovery/redaction",
+  "backup_notifications_assertions": 10,
+  "scope": "Notifier and local scheduler only;backup callback synthetic,no actual archives/DB/provider/customer payments",
+  "local_environment_note": "Oldtests/local_schedule_20261105.php absent oncanonical;not imported. Existing backupnotification/schedulehealth/dependencytests used instead. See logs.",
+  "ci": "New regression wired into existing autonomous-contracts workflow;pending PR headchecks",
+  "source_sha256": {
+    "src/Operations/BackupAlert.php": "cce7494326313b27de679fe5245fe848b5f2710ee06a25e3ac33835bbeccde82",
+    "tests/backup_alert_contention_20261122.php": "fc79f0d8652abf3d5d8bd35391a1ee47593c46e2e912c1ab1a2f28b7c892b887",
+    ".github/workflows/autonomous-contracts.yml": "05dac31bb690c8872fac7e714d56644ad629e24a4d07b75e6c0d2453ecb3f1b7"
+  },
+  "full_acceptance": "0/35services,0/349factors;NO_GO unchanged"
+}
