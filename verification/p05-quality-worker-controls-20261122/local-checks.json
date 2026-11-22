@@ -1,0 +1,65 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "7b3b72730b694f9b2c8f4750861650c8089f5019",
+  "gap": "Existing numeric surface profiles all used sampled=true; no real-child positive advice control or incomplete reason control",
+  "implementation": "Separate --quality-controls mode reuses existing actual transports and isolated fixture; no runtime change",
+  "checks": 468,
+  "profiles": 12,
+  "locales": [
+    "en"
+  ],
+  "origins": [
+    "USER_SUPPLIED_DATA",
+    "USER_IMPORTED"
+  ],
+  "independent_expectations": {
+    "history": [
+      100,
+      80
+    ],
+    "alerts": 1,
+    "change_percent": -20,
+    "clean_recommendations": 1,
+    "blocked_recommendations": 0,
+    "incomplete_reasons": [
+      "DECLARED_INCOMPLETE"
+    ],
+    "incomplete_sampled_reasons": [
+      "DECLARED_INCOMPLETE",
+      "DECLARED_SAMPLED"
+    ],
+    "content_sampled_reasons": [
+      "DECLARED_SAMPLED"
+    ],
+    "independently_verified": false
+  },
+  "surfaces": [
+    "Executor",
+    "real stateless HTTP",
+    "MySQL Store",
+    "saved HTTP replay",
+    "actual JobSupervisor child and result persistence"
+  ],
+  "other_assertions": [
+    "recommendation evidence retains100,80,-20",
+    "source report immutable",
+    "origin retained",
+    "zero charges and NO_BILLING_LINK"
+  ],
+  "test_development_note": "Initial assertion compared JSON object key order; normalized nested declaration keys, preserving strict values/types. No product failure claimed.",
+  "ci": "PENDING",
+  "limitations": [
+    "EN integration only; locale/UI/PDF checks remain separate",
+    "No real sources/provider/payment/host certification",
+    "All full P05 criteria remain OPEN;0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "sha256": {
+    "tests/integration/decline_numeric_surfaces_20261122.php": "fa87c8ba38ede79f42c85d2546bba2e69286836a08828c4aba92cdb37b12a09b"
+  },
+  "regressions": {
+    "numeric_surface_checks": 480,
+    "numeric_profiles": 20,
+    "declared_quality_truth_table_checks": 1504,
+    "content_quality_checks": 52
+  }
+}

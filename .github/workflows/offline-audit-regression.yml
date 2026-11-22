@@ -298,6 +298,7 @@ jobs:
           php tests/integration/local_worker_acceptance_20261117.php
           php tests/integration/decline_protocol_http_20261117.php
           php tests/integration/decline_numeric_surfaces_20261122.php
+          php tests/integration/decline_numeric_surfaces_20261122.php --quality-controls
           php tests/integration/decline_method_transition_20261122.php
           php tests/integration/report_job_revocation_20261117.php
       - name: Verify migration-integrity SQL batch rollback and hash guards

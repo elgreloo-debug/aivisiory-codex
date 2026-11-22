@@ -19,6 +19,17 @@ $cases=[
  ['subnormal-percent',false,1e-320,8e-321,1,-20.0],
  ['safe-count-percent',true,9007199254740000,7205309043829264,1,-20.0],
 ];
+// Reuse transport/fixture boundaries for an independent quality truth table, not more numeric cases.
+$qualityMode=($argv[1]??'')==='--quality-controls';
+if(isset($argv[1])&&!$qualityMode)throw new InvalidArgumentException('UNKNOWN_TEST_MODE');
+if($qualityMode)$cases=[
+ ['quality-absent',false,100,80,1,-20.0,null,1,[]],
+ ['quality-explicit-clean',false,100,80,1,-20.0,['complete'=>true,'sampled'=>false],1,[]],
+ ['quality-incomplete',false,100,80,1,-20.0,['complete'=>false],0,['DECLARED_INCOMPLETE']],
+ ['quality-incomplete-sampled',false,100,80,1,-20.0,['complete'=>false,'sampled'=>true],0,['DECLARED_INCOMPLETE','DECLARED_SAMPLED']],
+ ['quality-content-clean',true,100,80,1,-20.0,['complete'=>true,'sampled'=>false],1,[]],
+ ['quality-content-sampled',true,100,80,1,-20.0,['complete'=>true,'sampled'=>true],0,['DECLARED_SAMPLED']],
+];
 $f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$u=$f->user;$server=null;$sid=null;$log=tempnam(sys_get_temp_dir(),'numeric-surfaces-');$oldPilot=getenv('AIVISIORY_PILOT_LIMITS');$n=0;$profiles=0;
 $check=static function(bool $ok,string $label)use(&$n):void{if(!$ok)throw new RuntimeException($label);$n++;};
 try{
@@ -32,25 +43,37 @@ try{
   $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>json_encode($body,JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION),'ignore_errors'=>true,'timeout'=>10]]);
   $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($saved?'local-reports':'local-analyze'),false,$context);if(!is_string($raw))throw new RuntimeException('HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,64,JSON_THROW_ON_ERROR)];
  };
- foreach($cases as [$label,$content,$previous,$current,$expected,$percent])foreach([false,true] as $imported){
-  $data=['history'=>[['date'=>'2026-01-01','value'=>$previous],['date'=>'2026-01-02','value'=>$current]],'_source_context'=>['sampled'=>true]];
+ foreach($cases as $case)foreach([false,true] as $imported){
+  [$label,$content,$previous,$current,$expected,$percent]=$case;
+  $context=$qualityMode?$case[6]:['sampled'=>true];$expectedAdvice=$qualityMode?$case[7]:0;$expectedReasons=$qualityMode?$case[8]:['DECLARED_SAMPLED'];
+  $data=['history'=>[['date'=>'2026-01-01','value'=>$previous],['date'=>'2026-01-02','value'=>$current]]];if($context!==null)$data['_source_context']=$context;
   if($content)$data['content_context']=['page_url'=>'https://example.com/numeric','metric'=>'clicks','unit'=>'count','timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];if($imported)$data['_input_origin']='USER_IMPORTED';$origin=$imported?'USER_IMPORTED':'USER_SUPPLIED_DATA';
-  $validate=static function(array $r,string $surface)use($check,$label,$expected,$percent,$previous,$current):void{
+  $validate=static function(array $r,string $surface)use($check,$label,$expected,$percent,$previous,$current,$qualityMode,$context,$expectedAdvice,$expectedReasons):void{
    $check(($r['metrics']['alerts']??null)===$expected,$label.' '.$surface.' alert oracle');
    $alerts=$r['detail']['alerts']??[];$check(count($alerts)===$expected,$label.' '.$surface.' detail count');
    if($expected){$a=$alerts[0];$check((float)$a['previous']===(float)$previous&&(float)$a['current']===(float)$current,$label.' '.$surface.' numeric identity');$check($a['comparison_days']===1&&(float)$a['change_percent']===$percent,$label.' '.$surface.' percent/calendar');}
-   $check(($r['recommendations']??null)===[],$label.' '.$surface.' sampled advice suppressed');
+   $check(is_array($r['recommendations']??null)&&count($r['recommendations'])===$expectedAdvice,$label.' '.$surface.' literal advice count');
+   if($qualityMode){
+    $q=$r['detail']['data_quality'];
+    $check($q['recommendations_suppressed']===($expectedReasons!==[])&&array_column($q['reasons'],'code')===$expectedReasons,$label.' '.$surface.' suppression and exact reasons');
+    // MySQL JSON object key order is not semantic; preserve strict values/types after sorting keys.
+    $declared=$q['declared_contexts'];$expectedDeclared=$context===null?[]:['dataset'=>$context];
+    foreach($declared as &$flags)ksort($flags);unset($flags);foreach($expectedDeclared as &$flags)ksort($flags);unset($flags);
+    $check($q['independently_verified']===false&&$declared===$expectedDeclared,$label.' '.$surface.' declarations never become verification');
+    if($expectedAdvice){$e=$r['recommendations'][0]['evidence']['observations'];$check((float)$e['previous']===100.0&&(float)$e['current']===80.0&&(float)$e['change_percent']===-20.0,$label.' '.$surface.' advice evidence retains measured drop');}
+   }
   };
   $validate(Executor::run('decline_detection',$data,$p,'en'),'executor');
   [$status,$reply]=$post($data,false,bin2hex(random_bytes(16)));$check($status===200&&$reply['charged_cents']===0&&$reply['billing_status']==='NOT_BILLABLE',$label.' stateless HTTP');
   // Stateless returns the low-level processor envelope; workbench reports use detail.
   $low=$reply['result']['result'];$check($low['metrics']['alerts']===$expected&&count($low['alerts'])===$expected,$label.' stateless oracle');if($expected){$check((float)$low['alerts'][0]['change_percent']===$percent,$label.' stateless percent');$check((float)$low['alerts'][0]['previous']===(float)$previous&&(float)$low['alerts'][0]['current']===(float)$current,$label.' stateless numeric identity');}
+  if($qualityMode){$q=$low['data_quality'];$check($q['recommendations_suppressed']===($expectedReasons!==[])&&array_column($q['reasons'],'code')===$expectedReasons&&$q['independently_verified']===false,$label.' stateless quality truth table');}
   $key=bin2hex(random_bytes(16));$id=Store::save($db,$f->tenant,$u,$p,'decline_detection',$data,$key,'en')['report_id'];$before=Store::get($db,$f->tenant,$u,$p,$id);$validate($before['result'],'store');
   [$status,$reply]=$post($data,true,$key);$check($status===200&&$reply['replayed']===true&&$reply['report_id']===$id&&$reply['charged_cents']===0,$label.' saved HTTP replay');$validate($reply['saved']['result'],'saved HTTP');
   $job=JobBridge::prepare($db,$f->tenant,$u,$p,$id,$data,'en');$run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);$check($run['status']==='SUCCEEDED'&&$run['stop_confirmed']&&($run['billing']['decision']??null)==='NO_BILLING_LINK',$label.' actual child');
   $result=Results::read($db,$u,$p,$job['job_id']);$validate($result,'worker');$check($result['source']===$origin,$label.' origin retained');$check(Store::get($db,$f->tenant,$u,$p,$id)===$before,$label.' source immutable');$profiles++;
  }
- echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'cases'=>array_column($cases,0),'scope'=>'literal numeric predicates through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins; not full P05, all numeric values, UI/PDF or production'])."\n";
+ echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'cases'=>array_column($cases,0),'quality_controls'=>$qualityMode,'scope'=>($qualityMode?'Literal quality/advice positive and negative controls through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins,EN only; no PDF/UI/full P05 acceptance':'literal numeric predicates through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins; not full P05, all numeric values, UI/PDF or production')])."\n";
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);
  foreach(['offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_jobs','service_runs'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE project_id=? AND user_id=?')->execute([$p,$u]);
