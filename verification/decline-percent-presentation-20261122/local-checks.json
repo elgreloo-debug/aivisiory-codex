@@ -1,0 +1,37 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "4efdcd96635e478b502bb2a2df4916a69ad9b10a",
+  "php_checks": 56,
+  "pdf_text_checks": 16,
+  "pdfs": 8,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "cases": [
+    "subnormal canonical decimal percentage",
+    "large safe integer percentage"
+  ],
+  "surfaces": [
+    "recommendation",
+    "actual PHP HTML",
+    "actual PDF extracted with pdftotext",
+    "immutable render and reanalysis"
+  ],
+  "runtime_changed": false,
+  "ci": "PENDING",
+  "limitations": [
+    "Two specific regression cases; no visual/reading-order/PDF-UA acceptance",
+    "Not entire service/factor or provider/production acceptance",
+    "0/35 services, 0/349 factors, NO_GO unchanged"
+  ],
+  "source_sha256": {
+    "tests/decline_percent_presentation_20261122.php": "6c016c1809b0818768d9f5dff794b8475749e2105c727ef83d671593f68a6f10",
+    "tests/decline_percent_presentation_20261122.py": "2487dc3c438a66698bdbfec11277d73bc062630f6becc13d69b785350e733858",
+    "src/Services/LocalDataProcessors.php": "b4ebef50ccdcb51ea652ee8086859099552af07fcb2b2ad67cbb8437ae1f7cf7",
+    "src/ServiceWorkbench/View.php": "8393a0986f07557a6b33c08bf7803dfc50d82a658f0d14fc726018741e3ed164",
+    "src/ServiceWorkbench/Pdf.php": "9a4a6f6ecbe67aedde58498cd6f5487d17f78b1ba69006339a9a8dc37571426e"
+  }
+}
