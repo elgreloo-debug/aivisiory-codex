@@ -23,9 +23,10 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
 
 
  const context={page_url:'https://example.com/client-cap',metric:'clicks',unit:'count',timezone:'UTC',period:'day',complete:true,source:'USER_DECLARED'};
- const history=n=>Array.from({length:n},(_,i)=>({date:new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),value:100}));
+ const history=n=>Array.from({length:n},(_,i)=>({date:new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),value:i===n-1?80:100}));
  const property='Дані🙂.example';
- const dataFor=(n,content)=>({history:history(n),_source_context:{property,timezone:'UTC',filters:[],complete:true,sampled:false},...(content?{content_context:context}:{})});
+ let genericQuality={complete:true,sampled:true};
+ const dataFor=(n,content)=>({history:history(n),_source_context:{property,timezone:'UTC',filters:[],...(content?{complete:true,sampled:true}:genericQuality)},...(content?{content_context:context}:{})});
  const setData=async data=>evaluate(`document.getElementById('service-data').value=${JSON.stringify(JSON.stringify(data))};document.getElementById('service-data').dispatchEvent(new Event('input',{bubbles:true}))`);
  const ready=()=>until(()=>evaluate("!document.getElementById('service-run').disabled"));
  const putFile=async(n,format,content)=>{
@@ -38,9 +39,12 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
  };
  const state=()=>evaluate("({posts:window.__wire.length,wire:window.__wire,valid:document.getElementById('service-data-file').validity.valid,message:document.getElementById('service-message').textContent,role:document.getElementById('service-message').getAttribute('role'),invalid:(document.getElementById('service-field-history')||document.getElementById('service-data')).getAttribute('aria-invalid')})");
  const clearFile=()=>evaluate("document.getElementById('service-data-file').value='';document.getElementById('service-data-file').dispatchEvent(new Event('change',{bubbles:true}))");
+ // Literal four-way generic truth table; content permits complete=true and tests sampled suppression.
+ const qualityCases={en:{complete:true,sampled:true,suppressed:true,reasons:['DECLARED_SAMPLED']},ru:{complete:false,sampled:false,suppressed:true,reasons:['DECLARED_INCOMPLETE']},uk:{complete:false,sampled:true,suppressed:true,reasons:['DECLARED_INCOMPLETE','DECLARED_SAMPLED']},ua:{complete:true,sampled:false,suppressed:false,reasons:[]}};
  for(const lang of ['en','ru','uk','ua'])for(const content of [false,true]){
+  const quality=content?qualityCases.en:qualityCases[lang];genericQuality={complete:quality.complete,sampled:quality.sampled};
   await send('Page.navigate',{url:base+'/__history-fixture?component=cap&project_id='+ids.project+'&lang='+lang});await until(()=>evaluate("document.readyState==='complete'&&!!document.getElementById('service-input-branch')"));
-  await evaluate(`document.getElementById('service-input-branch').value=${JSON.stringify(content?'1':'0')};document.getElementById('service-input-branch').dispatchEvent(new Event('change',{bubbles:true}));window.__wire=[];window.__realFetch=window.fetch.bind(window);window.fetch=async(url,options)=>{let entry;if(options?.method==='POST'){const body=JSON.parse(options.body);if(url!=='/aivisiory/api/local-reports')throw Error('UNEXPECTED_POST');entry={url,count:body.data?.history?.length,status:null};window.__wire.push(entry);}const response=await window.__realFetch(url,options);if(entry){const reply=await response.clone().json();entry.status=response.status;entry.points=reply.saved?.result?.metrics?.points_checked;entry.source=reply.saved?.result?.source;entry.property=reply.saved?.result?.metric_provenance?.points_checked?.sample_scope?.source_context?.property;}return response;}`);
+  await evaluate(`document.getElementById('service-input-branch').value=${JSON.stringify(content?'1':'0')};document.getElementById('service-input-branch').dispatchEvent(new Event('change',{bubbles:true}));window.__wire=[];window.__realFetch=window.fetch.bind(window);window.fetch=async(url,options)=>{let entry;if(options?.method==='POST'){const body=JSON.parse(options.body);if(url!=='/aivisiory/api/local-reports')throw Error('UNEXPECTED_POST');entry={url,count:body.data?.history?.length,status:null};window.__wire.push(entry);}const response=await window.__realFetch(url,options);if(entry){const reply=await response.clone().json();entry.status=response.status;entry.points=reply.saved?.result?.metrics?.points_checked;entry.source=reply.saved?.result?.source;entry.alerts=reply.saved?.result?.metrics?.alerts;entry.advice=reply.saved?.result?.recommendations?.length;entry.quality=reply.saved?.result?.detail?.data_quality;entry.property=reply.saved?.result?.metric_provenance?.points_checked?.sample_scope?.source_context?.property;}return response;}`);
   await setData(dataFor(365,content));
   for(const format of ['json','csv']){
    const before=await state(),editor=await evaluate("document.getElementById('service-data').value");await putInvalidEncoding(format,content);let s=await state();
@@ -63,7 +67,9 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
    if(content&&format==='csv')await setData(dataFor(365,true));
    await evaluate("document.getElementById('service-form').requestSubmit()");await until(async()=>{const x=await state();return x.posts===before+1&&x.wire.at(-1).status!==null;});await ready();s=await state();
    check(s.wire.at(-1).status===201&&s.wire.at(-1).count===365&&s.wire.at(-1).points===365&&s.wire.at(-1).source==='USER_IMPORTED','365-point '+format+' actual save201 and preserved count '+lang+' '+content);
-   if(format==='json'&&content)check(s.wire.at(-1).property===property,'valid UTF-8 BOM and Unicode source property preserved through real save '+lang+' '+content);
+   check(s.wire.at(-1).alerts===1&&s.wire.at(-1).advice===((format==='json'||content)&&quality.suppressed?0:1),'quality truth table and context-free CSV retain literal advice count '+lang+' '+content+' '+format);
+   if(format==='json')check(s.wire.at(-1).quality?.recommendations_suppressed===quality.suppressed&&s.wire.at(-1).quality?.declared_contexts?.dataset?.sampled===quality.sampled&&s.wire.at(-1).quality?.declared_contexts?.dataset?.complete===quality.complete&&JSON.stringify(s.wire.at(-1).quality?.reasons?.map(r=>r.code))===JSON.stringify(quality.reasons),'imported quality flags and exact reasons retained through actual save '+lang+' '+content);
+   if(format==='json')check(s.wire.at(-1).property===property,'valid UTF-8 BOM and Unicode source property preserved through real save '+lang+' '+content);
   }
   await clearFile();let before=(await state()).posts;await setData(dataFor(366,content));await evaluate("document.getElementById('service-form').requestSubmit()");await ready();let s=await state();
   check(s.posts===before&&s.invalid==='true'&&s.message.includes('365'),'raw JSON366 blocked before POST '+lang+' '+content);
@@ -87,7 +93,7 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   check(await evaluate(`(()=>{const d=JSON.parse(document.getElementById('service-data').value);return document.getElementById('service-data-file').validity.valid&&(d.provider==='google_gsc'?d.response.rows[0].keys[1]:d.rows[0].query)===${JSON.stringify(query)}&&window.__wire.length===0;})()`),'valid non-decline Unicode/BOM '+format+' normalization remains available');
  }
  fixture.stdin.end('finish\n');check(await next()==='CLEAN_CAP_SAVES','sixteen explicit365 reports, old history immutable, no jobs/wallet');check(await fixtureDone===0,'fixture cleanup');
- result={status:'PASS',checks,locales:['en','ru','uk','ua'],branches:2,formats:['json','csv'],scope:'actual Chrome/PHP/HTTP/MySQL365-366 plus strict UTF-8/BOM/Unicode source integrity;16explicit365 saves,8row-cap and1raw-UTF8 server422 controls;controlled stale File.arrayBuffer read;no API response doubles/provider/payment;component fixture not full P05'};
+ result={status:'PASS',checks,locales:['en','ru','uk','ua'],branches:2,formats:['json','csv'],scope:'actual Chrome/PHP/HTTP/MySQL365-366 plus strict UTF-8/BOM/Unicode source and declared-quality integrity;16explicit365 saves,8row-cap and1raw-UTF8 server422 controls;controlled stale File.arrayBuffer read;no API response doubles/provider/payment;component fixture not full P05'};
 
 }finally{
  if(browser&&browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:999999,method:'Browser.close'}));else browser.kill();const timer=setTimeout(()=>browser.kill(),5000);await exited;clearTimeout(timer);}if(ws)ws.close();

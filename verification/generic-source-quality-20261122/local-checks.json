@@ -1,0 +1,43 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "6f1659ac13d7e4e02154ae80af1b2c9e0d428ac0",
+  "defect": "Generic browser submit discarded imported _source_context because only content branch declared it;sampled declaration lost and advice returned",
+  "before": "Actual Chrome/PHP/HTTP/MySQL test FAIL:sampled declarations suppress advice en false json",
+  "fix": "Declare optional _source_context in both FormSchemas branches,retaining generic JSON quality/source metadata through submit;server policies unchanged",
+  "checks": {
+    "actual_browser_encoding_cap_quality": 168,
+    "actual_save_filters": 62,
+    "actual_history": 58,
+    "actual_preparation": 62,
+    "php_js_syntax_and_diff": "PASS"
+  },
+  "literal_controls": {
+    "generic_json": {
+      "en": "complete=true,sampled=true:DECLARED_SAMPLED,advice0",
+      "ru": "complete=false,sampled=false:DECLARED_INCOMPLETE,advice0",
+      "uk": "complete=false,sampled=true:both exact reason codes,advice0",
+      "ua": "complete=true,sampled=false:no suppression,advice1"
+    },
+    "content_json": "sampled=true,complete=true in4locales:advice0",
+    "generic_csv_without_context": "advice1",
+    "all_saves": "16explicit365-point actual saves201;1alert;sourceUSER_IMPORTED;oldhistory immutable;nojobs/wallet"
+  },
+  "limits": [
+    "quality classes distributed across locales,not full cross-product",
+    "actual component fixture,not full workspace",
+    "controlled File.arrayBuffer stale-read Promise;no API response doubles",
+    "historical Python fixtures/schema snapshots not rerun;historical proofs preserved",
+    "no provider authenticity/payment/production acceptance"
+  ],
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/FormSchemas.php": "80a0a7f1eff97e38dfb9528cebfad95ad8c77e86bd91083e42a37034be13c8ca",
+    "tests/browser_decline_history_cap_20261122.cjs": "21b852c237f8a9cd7e7d1842b3bf009fb539bec71d7628f8c9034ff6b2dd31a1"
+  }
+}
