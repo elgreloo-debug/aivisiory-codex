@@ -1,10 +1,8 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: числовой предикат P05 на исполнительных поверхностях
+## Текущий этап: достоверные HTTP CSRF/ACL-отказы
 
-От canonical `65a198b9`: существующий независимый Python Fraction oracle (122 пары) включён в CI; новая адресная MySQL/HTTP/real-child проверка переносит8 literal numeric cases через Executor,stateless HTTP,Store,saved HTTP replay,worker и обе origin-ветви. Локально352 assertions/16profiles PASS: inclusive/above decimal threshold,subnormal→zero/equal,maximum finite→zero,safe integer count below/above threshold,zero→zero;percent/calendar,advice suppression,origin,no billing,immutable source. [Локальный журнал](../verification/decline-numeric-surfaces-20261122/local-checks.json). PHP lint,YAML,diff-check PASS. JSON может представить0.0 как integer0; проверяется точное числовое значение, не обязательный PHP float type. Runtime не изменялся. Новый CI PENDING.
-
-Это выбранные предикаты текущего daily/generic контракта, не все native values/режимы/поверхности и не full P05. Следующее: оставшиеся LOCAL predicate→oracle→surface и смысловая область полного фактора; manual/PDF-UA/реальные источники/restore гейты остаются открытыми. Счётчики0/35,0/349,NO_GO и local8/31 не повышены.
+От `4decd56c`: найден тестовый false positive в decline_protocol_http — буквальные\\r\\n не формировали отдельный Cookie header, а [401,403] принимал потерю сессии за CSRF/ACL-защиту. Воспроизведён FAIL при строгом403 со старыми headers. Исправлены CRLF; anonymous требует401, forged CSRF имеет корректный формат64hex и гарантированно отличается от токена, CSRF/отозванный project требуют403. Та же сессия проходит positive200 и recovery200 после восстановления membership; rejected requests ничего не сохраняют.55 real HTTP/MySQL checks и PHP lint PASS. [Локальный журнал](../verification/authenticated-negative-http-20261122/local-checks.json). Runtime не изменён; новый CI PENDING. Это конкретная проверка двух API, не full security/P05. Следующее: остальные predicate→oracle→surface и смысловая область полного фактора; manual/PDF-UA/реальные источники/restore открыты.0/35,0/349,NO_GO;local8/31 без изменений.
 
 ## Подтверждённые PR канонической ветки
 

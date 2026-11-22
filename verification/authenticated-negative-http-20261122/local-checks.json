@@ -1,0 +1,18 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "4decd56c9a913ec713851771fecda1421fd2c328",
+  "checks": 55,
+  "reproduction": "Strict forged-CSRF403 fails with old literal-backslash header separators; corrected CRLF passes with same session",
+  "coverage": [
+    "anonymous401",
+    "authenticated valid-shape mismatching CSRF403 on both APIs",
+    "revoked project403 on both APIs",
+    "positive and restored-session200",
+    "no rejected persistence",
+    "valid saved report readable and nocharge"
+  ],
+  "runtime_changed": false,
+  "source_sha256": "a538ecdba1b5535f0c40f5b1e9d1433f5242e77a6a7f54abde154c1870a5dcea",
+  "ci": "PENDING",
+  "full_acceptance": "0/35 services, 0/349 factors, NO_GO"
+}
