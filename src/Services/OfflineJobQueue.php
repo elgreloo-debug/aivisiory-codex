@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Services;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/ProjectQueueLimits.php';require_once __DIR__.'/OfflineJobLifecycle.php';
 require_once __DIR__.'/MySqlOfflineJobRepository.php';
 require_once __DIR__.'/ReportJobAccess.php';
@@ -10,7 +11,7 @@ final class OfflineJobQueue {
  public static function encodeInput(array $input):string {
   if(!array_is_list($input) && count($input)>100)throw new \InvalidArgumentException('INPUT_TOO_COMPLEX');
   self::check($input,0);
-  $json=json_encode($input,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+  $json=\AIVisiory\Serialization\Json::encode($input,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
   if(strlen($json)>self::MAX_INPUT_BYTES)throw new \LengthException('INPUT_TOO_LARGE');
   return $json;
  }

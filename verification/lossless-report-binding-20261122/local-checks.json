@@ -1,0 +1,54 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "165085caab8a022ac45e9edd3b7c9fa94a15b291",
+  "reproduction": {
+    "setting": "serialize_precision=3",
+    "input_current_values": [
+      "0.08",
+      "0.08000000000000002"
+    ],
+    "direct_alerts": [
+      1,
+      0
+    ],
+    "different_input_replayed": true,
+    "pre_fix_test_failure": "DISTINCT_INPUT_REPLAYED"
+  },
+  "repair": "Scoped lossless JSON at input hashes, durable inputs/results and local report/analyze API; original ini setting restored on success/failure; normal -1 bytes unchanged",
+  "precision_surface_checks": 506,
+  "precision_profiles": 20,
+  "php_server_and_child_precision": 3,
+  "regressions": {
+    "json_roundtrip_restore_flags_default_bytes": 37,
+    "default_numeric_surfaces": 480,
+    "quality_worker_controls": 468,
+    "method_transition_actual_http_mysql_child": 48,
+    "local_worker_lifecycle": 88
+  },
+  "locales": [
+    "en"
+  ],
+  "origins": [
+    "USER_SUPPLIED_DATA",
+    "USER_IMPORTED"
+  ],
+  "ci": "PENDING",
+  "limitations": [
+    "Does not reconstruct rounded historical reports; original data and fresh analysis required for uncertain history",
+    "No analysis-method/financial-contract changes; no real provider/payments",
+    "Not UI/PDF,full security/P05 or host/deployment acceptance",
+    "Full0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "sha256": {
+    "src/Json.php": "41ad785873b82b7f5ec44164cf0bc83d452c6ed1d8967c6419d9094d11bbf8d9",
+    "src/ServiceWorkbench/Store.php": "a82577dd366c4320d63097f7f71a9cb96bd879390e5a2aecfd6589fb749e216b",
+    "src/ServiceWorkbench/JobBridge.php": "8f452433fc0c812df97e9087708f3ce4aa0f398de3b11476974c496c78e6c405",
+    "src/Services/OfflineJobQueue.php": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+    "src/Services/OfflineJobResultStore.php": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+    "src/Services/OfflineJobRunner.php": "957f9d78d40e81ac61b9387ace95dedd84864d65db78d1cbedc4f02e7d475f65",
+    "public/api/local_analyze.php": "479109aa0a35853496fecf5c33b697c37cb2cb575f5374e3fb8f996a3deddef5",
+    "public/api/local_reports.php": "09296c18a2d623cc0d32bd39526cb176037a0967783a7145ff4babcd0a1e883b",
+    "tests/json_lossless_20261122.php": "cd760ee42dcb227524261b8acf787e2762391aee72605b3aee37874ab0f9839c",
+    "tests/integration/decline_numeric_surfaces_20261122.php": "a8ca93a5944e939b825917fd649700e62dbd60075e2c208a97fe4f5ba993a7fa"
+  }
+}

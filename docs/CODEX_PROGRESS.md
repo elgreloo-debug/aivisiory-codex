@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: P05 quality/advice через настоящий worker
+## Текущий этап: точная JSON-привязка входа и durable данных
 
-От canonical `7b3b7273`: закрывается конкретный пробел проверки — numeric surface test использовал только sampled=true и не отличал корректное подавление от всегда пустых рекомендаций worker. В том же fixture/HTTP/worker harness добавлен отдельный `--quality-controls`: absent/clean/incomplete/incomplete+sampled generic и clean/sampled content, два происхождения. Литеральные ожидания:100→80 даёт один сигнал−20%; clean даёт одну рекомендацию с этими evidence, blocked — ноль с точными reason codes. Declarations остаются непроверенными; сохранённые отчёты неизменны. Runtime/методики/финансы не менялись.
+От canonical `165085ca`: воспроизведён P0 при PHP serialize_precision=3 —0.08 и0.08000000000000002 давали разные alert counts(1/0),но одинаковый input digest и ошибочный replay. Общий scoped JSON encoder использует−1 с finally restore,сохраняя flags/key order. Применён к Store digest/result,JobBridge binding,offline input/result serialization иlocal API JSON. При default−1 байты прежние; алгоритм/версии методик ифинансовая модель не менялись. История не переписывается; уже округлённые исторические значения не восстановлены,при сомнении требуется новый анализ исходных данных.
 
-[Receipt](../verification/p05-quality-worker-controls-20261122/local-checks.json):468 проверок/12 профилей Executor→stateless HTTP→Store→saved HTTP replay→actual child PASS, EN only. Default numeric480, quality truth-table1504 и content-quality52 PASS; syntax/diff-check PASS. Новый CI PENDING. Это не UI/PDF/real-source/fullP05 приёмка;0/35,0/349,NO_GO/local8/31 неизменны.
+[Receipt](../verification/lossless-report-binding-20261122/local-checks.json):доfix DISTINCT_INPUT_REPLAYED FAIL;после506 actual PHP/MySQL/HTTP/child checks сprecision3 PASS:разные входы конфликтуют,wronginput не связывается,тот же вход replay после смены ini,числа/alerts не округляются. JSON37,default numeric480,quality468,method48,worker lifecycle88 PASS;syntax/diff-check PASS. Новый CI PENDING. Scope EN,дваorigin;неUI/PDF/полныйsecurity/P05.0/35,0/349,NO_GO/local8/31 неизменны.
 
-Следующее: недостающие P05 numeric/quality predicate классы и полный security review по риску. Manual/PDF-UA/real source/restore открыты; production/реальные API/платежи выключены.
+Следующее: оставшиеся P05 semantic/security predicates;внешние manual/PDF-UA/real source/restore/host гейты открыты. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR36:`165085ca`,7/7 head+merge:468 quality/advice controls/12EN profiles черезactual HTTP/MySQL/child,positive clean иnegative incomplete/sampled. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45048317700).
 
 - PR35:`7b3b7273`,7/7 head+merge: поздняя отмена A сохраняет B;96Chrome response-double checks (48confirm+48cancel). [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45043860978).
 

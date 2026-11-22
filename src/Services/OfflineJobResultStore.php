@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Services;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/OfflineJobLifecycle.php';
 require_once __DIR__.'/ReportJobAccess.php';
 require_once __DIR__.'/../ServiceWorkbench/ReportBudget.php';
@@ -19,7 +20,7 @@ final class OfflineJobResultStore {
   if($expectedRevision<0)throw new \InvalidArgumentException('INVALID_JOB_REVISION');
   // Reject invalid JSON and the absolute envelope before the transaction.
   // The row-bound service/source/method limit is checked under the job lock.
-  try {$json=json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);}
+  try {$json=\AIVisiory\Serialization\Json::encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);}
   catch(\JsonException $e){throw new \InvalidArgumentException('INVALID_JOB_RESULT',0,$e);}
   if(strlen($json)>self::MAX_LOCAL_REPORT_BYTES||(!str_starts_with($jobId,'report-')&&strlen($json)>self::DEFAULT_BYTES))throw new \LengthException('JOB_RESULT_TOO_LARGE');
   $db->beginTransaction();
