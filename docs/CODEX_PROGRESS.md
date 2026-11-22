@@ -1,5 +1,13 @@
 # Точка продолжения Codex — 17 ноября 2026
 
+## P0: целостность и эксклюзивность CLI миграций
+
+`migrate.php` теперь вызывает MigrationIntegrity перед применением/статусом, отклоняет изменённый SQL и требует `--apply --baseline-integrity` для истории без хешей. Baseline не обходит mismatch. MySQL GET_LOCK с нулевым ожиданием исключает конкурирующий CLI; исходные хеши перепроверяются при применении. До SQL052 частичное применение явно сообщает pending integrity; следующий запуск требует baseline для старой истории. DDL остаётся неатомарным.
+
+Локально: lint двух PHP, migration_cli_v124, 5 source guards, vendor guard, YAML parse и diff-check PASS. Новая реальная CLI/MySQL проверка запускается только в изначально пустой отдельной CI-БД: apply/replay/status/tamper/baseline/межсоединительный lock. До GitHub Actions её результат PENDING. Полные migrations/restore и production не проверены; 0/35, 0/349, NO_GO без изменений.
+
+PR20 подтверждён: canonical `d68fa1cf844175ce6bd4cbf3b56ab1bb6fd16194`, 7/7 CI на head и merge; локальные 16 MySQL assertions PASS. Следующее: подтвердить CLI CI, затем открытые критерии P05.
+
 ## P0: MySQL-атомарность metadata миграций
 
 Новыйtargetedtest `migration_integrity_atomicity_20261122.php` проверяетреальныйSQLнаTEMPORARYтаблицах,неизменяяпостояннуюисторию.16PASS:сбойвторогоINSERT→rollbackвсейпартии,explicitbaseline,hash/origin/replay/drift/orphan/callertransaction. [Локальныйжурнал](../verification/migration-integrity-mysql-20261122/local-checks.json). TestдобавленотдельнымшагомвсуществующийdisposableMySQLCI;runtimeMigrationIntegrityнеизменён. ЭтонеDDL/restore/межсоединительнаяconcurrencyприёмка. CIновогоPRещёPENDING;full0/35,0/349неповышены.
