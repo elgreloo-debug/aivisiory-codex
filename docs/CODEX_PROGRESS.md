@@ -1,5 +1,9 @@
 # Точка продолжения Codex — 17 ноября 2026
 
+## P0: восстановление CI канонической ветки
+
+В PR-ветке от `AIVisiory.com_work_last@4f55b836` исправлен `tests/integration/decline_protocol_http_20261117.php`: удвоенный namespace separator ломал lint; MySQL numeric oracle обращался к лишнему `result`. Теперь читается реальный контракт Store и строго проверяются `NOT_BILLABLE`/0c. [Локальные журналы](../verification/canonical-ci-repair-20261122/local-checks.json):1165PHP lint,53actualHTTP/MySQL,10offlinecontracts,5migrationguards,10backupalert PASS;baseline не повышен. GitHub CI требуется на итоговом SHA PR;до его проверки PENDING. Runtime/схема/ожидание1alert не изменены. Старый незакоммиченный comparison-пакет сохранён в stash,не перенесён автоматически. Старые доказательства,оставшиеся untracked после checkout,сохранены.
+
 ## Дополнение 20 ноября 2026 — локальные исправления без API
 
 В рабочей ветке исправлен fail-closed при ошибке chmod/flock в `src/Operations/BackupAlert.php` (24c3f455), а `src/MigrationIntegrity.php` теперь отклоняет отсутствующие/нечитаемые и дублирующиеся источники миграций (670fa6db). Добавлен автономный регрессионный тест `tests/migration_integrity_source_guards_20261120.php` (79ac5c44): три негативных случая до обращения к PDO. **GitHub CI и интеграционные MySQL/backup-тесты после этих изменений не подтверждены; тест в репозитории требует исполнения.** Не повышать полную приёмку: **0/35 сервисов, 0/349 факторов, NO_GO**.

@@ -1,0 +1,3 @@
+{"status":"PASS","checks":53,"scope":"Real HTTP stateless and saved decline EN\/RU\/UA share size\/depth\/secret rejection and no invalid persistence;valid stateless metrics\/nocharge unchanged"}
+{"status":"PASS","assertions":5}
+{"status":"PASS","assertions":10}

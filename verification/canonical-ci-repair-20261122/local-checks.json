@@ -1,0 +1,17 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base_sha": "4f55b83653e9933b1af9d4b62ebae1b24ea95333",
+  "lint_tracked_php_files": 1165,
+  "HTTP_MySQL_checks": 53,
+  "offline_contracts": 10,
+  "migration_source_guards": 5,
+  "backup_alert_checks": 10,
+  "immutable_baseline": "PASS,14criteria,no promotions",
+  "fixes": [
+    "Single PHP namespace separators",
+    "Store result metrics use one result envelope",
+    "Explicit NOT_BILLABLE and strict zero charge,no missing-field default"
+  ],
+  "scope": "Regression test repair only;application behavior unchanged;ownfixtures,no external API/customer billing",
+  "ci": "Pending real PR workflows;not a full service/factor acceptance"
+}

@@ -1,0 +1,11 @@
+{"status":"PASS","checks":53,"scope":"Real HTTP stateless and saved decline EN\/RU\/UA share size\/depth\/secret rejection and no invalid persistence;valid stateless metrics\/nocharge unchanged"}
+PASS 12 URL reference assertions
+PASS 20 input contract assertions
+PASS 17 JSON security assertions
+PASS 9 native JSON context assertions
+PASS 399 workspace EN/RU/UA assertions
+PASS 18 CSV contract assertions
+PASS 6 safe total assertions
+PASS 10 metric contract assertions
+PASS 9 cannibalization contract assertions
+PASS 10 negative contract assertions
