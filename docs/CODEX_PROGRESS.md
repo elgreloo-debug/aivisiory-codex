@@ -1,12 +1,12 @@
 # Точка продолжения Codex — 17 ноября 2026
 
-## P0: целостность и эксклюзивность CLI миграций
+## P0/P05: выбор локализованных отчётов для сравнения
 
-`migrate.php` теперь вызывает MigrationIntegrity перед применением/статусом, отклоняет изменённый SQL и требует `--apply --baseline-integrity` для истории без хешей. Baseline не обходит mismatch. MySQL GET_LOCK с нулевым ожиданием исключает конкурирующий CLI; исходные хеши перепроверяются при применении. До SQL052 частичное применение явно сообщает pending integrity; следующий запуск требует baseline для старой истории. DDL остаётся неатомарным.
+Найден реальный UI-дефект: comparison JS распознавал технический service ID в видимом заголовке, уже заменённом локализованным названием. Выбор отчёта пропадал. Перенесены только три совместимые правки из сохранённого stash: data-service в PHP rows и Fetch history, binding по стабильному ID. Сам stash и чужие proofs сохранены; старые статусы 10/31 не перенесены.
 
-Локально: lint двух PHP, migration_cli_v124, 5 source guards, vendor guard, YAML parse и diff-check PASS. Новая реальная CLI/MySQL проверка запускается только в изначально пустой отдельной CI-БД: apply/replay/status/tamper/baseline/межсоединительный lock. До GitHub Actions её результат PENDING. Полные migrations/restore и production не проверены; 0/35, 0/349, NO_GO без изменений.
+Новый реальный Chromium regression: прежний JS FAIL, исправленный PASS EN/RU/UK/UA, шесть сервисов/обе стороны, scalar/dataset mode, добавленная строка, unsupported service и отсутствие дубликатов. Это fixture DOM с настоящими View::rows и comparison JS, не полный authenticated HTTP/Fetch или manual/browser/PDF приёмка. PHP lint, JS syntax, базовый comparison contract, YAML и diff-check PASS. Локальный reason-text PDF тест заблокирован отсутствием pdftotext в PHP-контейнере; CI с установленной утилитой PENDING. Browser test включён в CI. Полные gates не повышены.
 
-PR20 подтверждён: canonical `d68fa1cf844175ce6bd4cbf3b56ab1bb6fd16194`, 7/7 CI на head и merge; локальные 16 MySQL assertions PASS. Следующее: подтвердить CLI CI, затем открытые критерии P05.
+Предыдущий CLI этап: PR21 merge `1674cb4976245266b82d4aa600305b1faafd1f56`, 7/7 CI на head и merge; подтверждение в PR21 comment. Проверены хеши, explicit legacy baseline и межсоединительный nonwaiting lock на fixture SQL в отдельной пустой MySQL CI-БД. Не полная DDL/restore приёмка. PR20 merge `d68fa1cf`, 7/7 CI; 16 local MySQL metadata assertions PASS. Следующий P0: predicate→oracle→surface для P05, полный security review; restore требует maintenance-прав. 0/35, 0/349, NO_GO.
 
 ## P0: MySQL-атомарность metadata миграций
 
