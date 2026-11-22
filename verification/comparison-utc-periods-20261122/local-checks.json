@@ -1,0 +1,75 @@
+{
+  "status": "PASS_LOCAL_PARTIAL_PDF_TEXT_PENDING_CI",
+  "base": "f7380470f5a92bce8460dee519be2b7b56a74674",
+  "reproduction": {
+    "date": "2011-12-30",
+    "same_report_comparison_UTC": "COMPARABLE",
+    "same_report_comparison_Pacific_Apia": "INCOMPARABLE",
+    "pre_fix_unit_failure": "skipped-host-day self comparable under Pacific/Apia",
+    "pre_fix_actual_http_failure": "actual Apia-server self comparison"
+  },
+  "repair": "Explicit Gregorian UTC calendar for date-only ranges,including nested COMPARISON_RANGE;source timezone validation unchanged",
+  "comparison_version": "report-comparison-20261122-utc-date-ranges",
+  "source_analysis_versions_changed": false,
+  "unit_checks": 980,
+  "unit_scope": {
+    "server_zones": [
+      "UTC",
+      "Pacific/Apia",
+      "America/New_York",
+      "Europe/Kyiv"
+    ],
+    "locales": [
+      "en",
+      "ru",
+      "uk",
+      "ua"
+    ],
+    "branches": [
+      "generic_history",
+      "content_daily"
+    ],
+    "origins": [
+      "USER_SUPPLIED_DATA",
+      "USER_IMPORTED"
+    ],
+    "literal_cases": [
+      "skipped-host-day",
+      "spring-DST",
+      "leap-day"
+    ],
+    "nested_range_controls": 3,
+    "negative_controls": [
+      "unequal durations",
+      "invalid Gregorian date",
+      "skipped day in declared source calendar"
+    ]
+  },
+  "actual_http_mysql_checks": 116,
+  "actual_profiles": 16,
+  "http_server_timezone": "Pacific/Apia",
+  "access_controls": [
+    "foreign report404",
+    "revoked project403",
+    "restored authorized200"
+  ],
+  "saved_reports_immutable": true,
+  "regressions": {
+    "currency_project_period_provenance": "PASS with assertions enabled",
+    "historical_method_actual_http_mysql_child": 48
+  },
+  "local_pdf_text": "BLOCKED:pdftotext absent in existing PHP container;no binary installation or environment permission change",
+  "ci": "PENDING;explicit targeted existing source-context and semantic comparison PDF-text tests added",
+  "limitations": [
+    "No full P05,35service/349factor or host acceptance",
+    "Synthetic nested scalar fixture is a unit contract control,not post-fix service acceptance",
+    "No real provider/payment activation",
+    "0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "sha256": {
+    "src/ServiceWorkbench/ReportComparison.php": "43ec8050828274796b223ed4f932d08ee7e5712167aa2ae21d2b661895d72e29",
+    "tests/comparison_calendar_20261122.php": "a5f907fd876ca9201c561fa139f33ed95315343ea8ce1200733b4f90ab158a0b",
+    "tests/integration/comparison_calendar_20261122.php": "98a8b183f141fde7d4fff02f096e475c86ff978917e7e6ddf7d0717edc828dd4",
+    "tests/comparison_source_context_20261110.php": "93bbb23bbb779764493c9738ab5300cee0f76b889dad2db42ad2c6bef23d9af2"
+  }
+}

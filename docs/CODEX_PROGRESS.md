@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: пассивное обновление истории после busy
+## Текущий этап: UTC-календарь сравнения периодов
 
-От canonical `7e4e4f69`: если список истории уже загружался,пассивный refresh после committed save пропускался;после старого ответа новый report ID отсутствовал. Для quiet refresh добавлен один pending-флаг:после завершения загрузки выполняется одно свежее чтение с текущими фильтрами. Никакого POST/повторного анализа/смены выбранного результата. Обычная пагинация/ошибки не менялись.
+От canonical `f7380470`: воспроизведён P05-дефект — один сохранённый отчёт с датой2011-12-30 сравним сам с собой при UTC,но INCOMPARABLE при timezone сервера Pacific/Apia. Диапазоны SUPPLIED_DATE_RANGE теперь разбираются в UTC,как Input::date;новая версия политики `report-comparison-20261122-utc-date-ranges`. Числовые анализаторы,source timezone guards,ACL и сохранённая история не менялись. Заявленный content timezone по-прежнему отвергает пропущенный день;неравные/невалидные диапазоны остаются несопоставимыми.
 
-[Receipt](../verification/queued-passive-history-refresh-20261122/local-checks.json):доfix real saved ID не появился после освобождения обоих HTTP responses;после58 actual Chrome/PHP/HTTP/MySQL checks PASS,18 explicit saves,точный новый ID найден в DOM,one old GET+one refresh. Отдельная history regression58 PASS;syntax/diff-check PASS. Initial PR39 CI6/7:existing history Chrome startup timeout до UI assertions;[startup repair](../verification/queued-passive-history-refresh-20261122/ci-startup-repair.json) добавляет45s bounded readiness иstage/HTTP/target/bounded stderr diagnostics без UI retries. Readiness loopback и7Chrome harnesses локально PASS;host root cause неизвестна. Новый CI PENDING. Fixture page,неfullworkspace/manual/PDF-UA/P05;0/35,0/349,NO_GO/local8/31 неизменны.
+[Receipt](../verification/comparison-utc-periods-20261122/local-checks.json):980 literal calendar checks PASS (skipped host day,DST,leap day,nested ranges;4serverzones/4locales/2branches/2origins). Actual HTTP/MySQL116/16profiles на сервере Pacific/Apia PASS:alerts1→0,self/equal/unequal,foreign404/revoked403/recovery200,immutable history. Currency/project/provenance иmethod-transition48 PASS;syntax/diff-check PASS. Local PDF-text regression BLOCKED:PHP container lacks pdftotext;targeted existing4+3PDF tests explicitly in CI. Новый CI PENDING. НеfullP05/manual/PDF-UA/host;0/35,0/349,NO_GO/local8/31 неизменны.
 
-Следующее: оставшиеся P05/security boundaries;manual/PDF-UA/real source/restore/host открыты. Production/API/платежи выключены.
+Следующее: оставшиеся P05 semantic/security predicates;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR39:`f7380470`,7/7 final head+merge:pending passive history refresh,58actual save-race checks/18saves. Initial head6/7 Chrome startup failure;repair adds45s bounded readiness/stage+stderr diagnostics,all7Chrome harnesses PASS,host root cause unknown. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45055973994).
 
 - PR38:`7e4e4f69`,head7/7,canonical7/7 после одного failed-job rerun. Initial offline job:Chrome DevTools startup timeout15s до UI assertions;повтор PASS,root cause не установлен,UI assertions не ослаблены. 55actual save-race checks/17saves. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45054530358).
 
