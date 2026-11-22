@@ -1,0 +1,34 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "c2d0cda2179d6442beb6caf182da1ebf576abf28",
+  "real_http_mysql_checks": 48,
+  "real_chrome_ui_checks": 16,
+  "ui_uses_response_doubles": true,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "reproduction": "Previous production UI shows generic retry guidance for method-change response; new literal localized recovery assertion fails on old script",
+  "coverage": [
+    "authenticated API409 REPORT_METHOD_CHANGED vs unrelated409 JOB_CONFLICT",
+    "localized new-analysis guidance",
+    "no automatic retry, watch or payment dispatch on method conflict",
+    "stale prepare/quote/consent state cleared",
+    "fresh saved-analysis event restores normal preparation"
+  ],
+  "financial_model_changed": false,
+  "ci": "PENDING",
+  "limitations": [
+    "Real HTTP contract and isolated browser UI are separate tests, not one full E2E browser/server chain",
+    "No full security/P05/manual/PDF-UA/provider/production acceptance",
+    "0/35,0/349,NO_GO unchanged"
+  ],
+  "source_sha256": {
+    "public/api/offline-jobs.php": "553a0e03aa164913fa437bebff09c1262d495a7c2bc4472b4a1dd2a8d8e3d6c9",
+    "public/assets/js/offline-billing.js": "0983030c9188bc816d086e3124fdff9fc568bae750d765191b22349b41675d02",
+    "tests/browser_method_changed_message_20261122.cjs": "c4e126a7b54dedb3735dc3297e1636f1de25233cde348ffac74deacf5725b7cb",
+    "tests/integration/decline_method_transition_20261122.php": "7b5e11c6ddaaa91270cc51dfb0caad95108ed58f24488117c77fab5e314fa97c"
+  }
+}
