@@ -9,7 +9,7 @@ const lines=readline.createInterface({input:fixture.stdout}),queue=[],waiting=[]
 let fixtureExited=false;const fixtureDone=new Promise(r=>fixture.once('exit',code=>{fixtureExited=true;r(code);}));
 const next=()=>Promise.race([queue.length?Promise.resolve(queue.shift()):new Promise(r=>waiting.push(r)),new Promise((_,j)=>{const timer=setTimeout(()=>j(Error('Fixture output timeout')),20000);timer.unref();})]);
 const until=async(fn)=>{const end=Date.now()+20000;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,60));}throw Error('Browser wait timeout');};
-let browser,ws;let checks=0;function check(ok,label){assert.ok(ok,label);checks++;}
+let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);checks++;}
 (async()=>{try{
  const ids=JSON.parse(await next());const host=process.env.AIVISIORY_BROWSER_HOST||'127.0.0.1',base='http://'+host+':'+ids.port;
  browser=cp.spawn(process.env.CHROME_BIN||'/usr/bin/chromium',['--no-proxy-server','--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+path.join(temp,'profile'),'about:blank'],{stdio:'ignore'});
@@ -42,9 +42,9 @@ let browser,ws;let checks=0;function check(ok,label){assert.ok(ok,label);checks+
  fixture.stdin.write('revoke\n');check(await next()==='REVOKED','membership revoked');
  check(await evaluate(`(async()=>{const r=await fetch('/aivisiory/api/local-reports?report_kind=service&project_id=${ids.project}');return r.status===403;})()`),'revoked membership denied');
  fixture.stdin.write('finish\n');fixture.stdin.end();check(await next()==='CLEAN_READONLY','stored report JSON unchanged');check(await fixtureDone===0,'fixture cleanup complete');
- console.log(JSON.stringify({status:'PASS',checks,locales:['en','ru','uk','ua'],scope:'authenticated real HTTP/Fetch/MySQL history append, replacement/sort, comparison selection, user isolation and membership revocation; fixture page, not full workspace acceptance'}));
+ result={status:'PASS',checks,locales:['en','ru','uk','ua'],scope:'authenticated real HTTP/Fetch/MySQL history append, replacement/sort, comparison selection, user isolation and membership revocation; fixture page, not full workspace acceptance'};
 }finally{
- if(ws)ws.close();if(browser&&browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));browser.kill();await exited;}
+ if(browser&&browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:999999,method:'Browser.close'}));else browser.kill();const timer=setTimeout(()=>browser.kill(),5000);await exited;clearTimeout(timer);}if(ws)ws.close();
  if(!fixtureExited){fixture.stdin.end('finish\n');await Promise.race([fixtureDone,new Promise(r=>setTimeout(r,5000))]);if(!fixtureExited)fixture.kill();}
- lines.close();fs.rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:100});
-}})().catch(e=>{console.error(e.message);process.exitCode=1;});
+ lines.close();fs.rmSync(temp,{recursive:true,force:true,maxRetries:20,retryDelay:200});
+}if(result)console.log(JSON.stringify(result));})().catch(e=>{console.error(e.message);process.exitCode=1;});
