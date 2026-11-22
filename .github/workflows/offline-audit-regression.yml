@@ -127,6 +127,9 @@ jobs:
           php tests/decline_content_semantics_20261115.php
           php tests/decline_content_comparison_20261115.php
           php tests/decline_result_interpretation_20261117.php
+          php tests/comparison_calendar_20261122.php
+          php tests/comparison_source_context_20261110.php
+          php tests/decline_comparison_semantics_20261117.php
       - name: Registry validator and regression tests
         run: |
           python3 scripts/validate_authorized_local_31.py
@@ -303,6 +306,7 @@ jobs:
           php tests/integration/decline_numeric_surfaces_20261122.php --quality-controls
           php tests/integration/decline_numeric_surfaces_20261122.php --precision-controls
           php tests/integration/decline_method_transition_20261122.php
+          php tests/integration/comparison_calendar_20261122.php
           php tests/integration/report_job_revocation_20261117.php
       - name: Verify migration-integrity SQL batch rollback and hash guards
         env:
