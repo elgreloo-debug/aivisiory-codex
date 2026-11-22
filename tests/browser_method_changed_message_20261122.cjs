@@ -1,5 +1,6 @@
 'use strict';
 // Real Chrome + production UI; response doubles isolate UX. Actual HTTP contract is tested separately.
+const {waitForChromePage}=require('./support/chrome_cdp_ready_20261122.cjs');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),assert=require('node:assert/strict');
 const script=fs.readFileSync(process.env.BILLING_SCRIPT||path.join(__dirname,'../public/assets/js/offline-billing.js'),'utf8');
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'aivisiory-method-message-'));let checks=0;
@@ -8,7 +9,7 @@ const until=async(fn)=>{const end=Date.now()+15000;while(Date.now()<end){if(awai
 (async()=>{try{for(const [lang,[message,prepared]] of Object.entries(cases)){
  const profile=path.join(temp,lang),browser=cp.spawn(process.env.CHROME_BIN||'/usr/bin/chromium',['--headless=new','--no-sandbox','--no-proxy-server','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});let ws;
  try{
-  const portFile=path.join(profile,'DevToolsActivePort');await until(()=>fs.existsSync(portFile));const port=fs.readFileSync(portFile,'utf8').split('\n')[0];const tabs=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+  ws=new WebSocket(await waitForChromePage(profile,browser));await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
   let seq=0;const pending=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
   const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
   const evaluate=async(expression)=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error('UI evaluation failed');return r.result.value;};

@@ -51,6 +51,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Chrome DevTools startup readiness contract
+        run: node tests/chrome_cdp_ready_20261122.cjs
       - name: Localized history comparison in real Chrome (no provider APIs)
         run: |
           php tests/support/comparison_binding_rows_20261122.php > /tmp/comparison-binding-rows.json

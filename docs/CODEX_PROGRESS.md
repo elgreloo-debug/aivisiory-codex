@@ -1,15 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: устаревшие ответы подготовки report-job
+## Текущий этап: восстановить canonical Chrome CI
 
-От canonical `eb465167`: реальный browser/HTTP regression воспроизводит гонку — задержанный409 старого отчёта скрывал подготовку уже выбранного нового. В offline-billing добавлен generation guard только для preparation response;поздний success/error не меняет новый report/manual job/history selection. Смена контекста очищает прежний статус;backend job,который законно подготовлен старым запросом,не отменяется и не удаляется автоматически. Quote/confirm/charging contracts не менялись.
+PR31 head7/7PASS,ноcanonical `c1826e87`6/7:offline-regression упал сfetch failed при начальном DevTools HTTP discovery,доUI assertions. Harness ждал толькоport file. Общий helper теперь ждёт HTTP-ready/page websocket врамках startup deadline,проверяетchild exit;UI assertions/API операции не повторяются. Применён к4активнымChrome harnesses.
 
-[Локальный журнал](../verification/stale-report-preparation-20261122/local-checks.json):62 real Chrome/PHP-session/HTTP/MySQL checks EN/RU/UK/UA;CDP задерживает настоящий серверный ответ без подмены body/status. Legacy409,current200,late error/success,manual/history selection,no retry/financial dispatch,VALIDATED jobs безwallet/billing links,immutable saved JSON иcleanup PASS. Existing history58 иisolated UI16(response doubles) PASS. PHP/JS syntax,YAML,diff-check PASS. Новый CI PENDING. Component fixture page,не full workspace/all billing races/P05/manual/PDF-UA/provider acceptance.
+[Локальный журнал](../verification/chrome-cdp-readiness-20261122/local-checks.json):actual loopback readiness(delayed file→503→empty targets→ready page),child exit/timeout failclosed;real Chrome comparison4locales,method UI16,response-double scope;actual history58 иpreparation races62 PASS. Product runtime не изменён. Новый CI PENDING;не объявлять старый canonical PASS.
 
-Следующее: остальные смысловые предикаты/контрпримеры P05 и scoped security review. Manual/PDF-UA/real source/restore gates открыты.0/35,0/349,NO_GO;local8/31 без изменений.
+Следующее: подтверждённый quote UI race(поздняя цена job-A предлагается при выбранном job-B). Новый failing Chrome test сохранён отдельно untracked;quote runtime ещё не исправлен. Проверка изолирована response doubles,финансовыеAPI не вызываются. Затем оставшиеся P05/security критерии. Manual/PDF-UA/real source/restore открыты.0/35,0/349,NO_GO;local8/31 без изменений.
 
 ## Подтверждённые канонические этапы
 
+- PR31:`c1826e87`,head7/7,canonical6/7FAIL(см.текущийремонт). Generation guard дляpreparation,62 real Chrome/PHP/HTTP/MySQL checks/4locale:stale409/200,manual/history selection,immutable reports,no wallet/billing links;component fixture page,неfull workspace.
 - PR30:`eb465167`,7/7 head+merge.API409 REPORT_METHOD_CHANGED ипонятный EN/RU/UK/UA UI;48 actual HTTP/MySQL+16isolated Chrome checks. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45022710928).
 - PR29:`c2d0cda2`,7/7 head,8/8 merge сcontainer recovery.Новые decline method IDs,legacy read/budgets,prepare/pre-claim denial безизмененияVALIDATED/revision/input/source.46transition+47maximum PASS.ПервыйCI PDF_TOO_LARGE исправлен registry-based content dedup без повышениялимитов. [Receipt](../verification/decline-method-transition-20261122/local-checks.json),[repair](../verification/decline-method-transition-20261122/pdf-version-repair.json).
 - PR27/28:`4efdcd96`/`8e967f84`:точное canonical-decimal percent rounding иadvice/HTML/PDF chain;266 Fraction,480numeric surfaces,56PHP+16PDFtext.7/7 heads,8/8 runtime merge,7/7 presentation merge. [Proof](../verification/decline-exact-percent-20261122/local-checks.json). Методы затемразделены PR29;история не переписана.

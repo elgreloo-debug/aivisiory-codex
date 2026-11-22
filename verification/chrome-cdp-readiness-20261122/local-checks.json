@@ -1,0 +1,33 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "c1826e87e8183ea02a3eb7d3e3fd12720be8db08",
+  "canonical_failure": "45027140462: offline method-message Chrome step fetch failed during initial DevTools discovery before UI assertions;6/7 canonical checks passed",
+  "repair": "Wait for successful local DevTools HTTP response with page websocket target, bounded by startup deadline and child liveness; no UI assertions or API operations retried",
+  "readiness_regression": "Real loopback HTTP delayed port publication,503,empty targets,ready page;exited child and timeout fail closed",
+  "regressions": {
+    "comparison_locales": [
+      "en",
+      "ru",
+      "uk",
+      "ua"
+    ],
+    "method_message_ui_checks": 16,
+    "actual_history_checks": 58,
+    "actual_preparation_race_checks": 62
+  },
+  "product_runtime_changed": false,
+  "ci": "PENDING",
+  "limitations": [
+    "Startup harness readiness, not product/full service acceptance",
+    "Quote race reproduced separately, not fixed by this stage",
+    "0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "source_sha256": {
+    "tests/support/chrome_cdp_ready_20261122.cjs": "1844760acb29175340102b2f925a7e5104119b2ade210c9a3c9c6fa84f4eb00e",
+    "tests/chrome_cdp_ready_20261122.cjs": "b5532ca8378e8ea4aa18baffa636e3a1eb913d45c95a3454c81af8a72e522b6a",
+    "tests/browser_method_changed_message_20261122.cjs": "a115b0d18e0074402f33553d05af460803824b387c603319dc1244a3a57c66f7",
+    "tests/browser_comparison_binding_20261122.cjs": "837e98d6f6ff5010ea8d5960b964cfb3d16d2617deb29b4a2095307aaef373f3",
+    "tests/browser_authenticated_history_20261122.cjs": "d40dcd18316c009257e2da5ae415dbb78e777637e4834f6fb9303127507b6951",
+    "tests/browser_report_preparation_races_20261122.cjs": "2199e8ca6ba54c10a23e161928c031d778ff510d4ed4bae49d3f0d1133b2bb46"
+  }
+}
