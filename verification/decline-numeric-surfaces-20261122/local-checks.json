@@ -1,0 +1,35 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "65a198b931c27468d0e389ba8a4244494b7905fc",
+  "numeric_fraction_cases": 122,
+  "integration_assertions": 352,
+  "integration_profiles": 16,
+  "surfaces": [
+    "Executor",
+    "stateless authenticated HTTP",
+    "Store MySQL",
+    "saved HTTP replay",
+    "actual child worker"
+  ],
+  "origins": [
+    "USER_SUPPLIED_DATA",
+    "USER_IMPORTED"
+  ],
+  "positive_and_negative_predicate_examples": true,
+  "runtime_changed": false,
+  "ci": "PENDING",
+  "limitations": [
+    "Eight literal numeric cases; not exhaustive real-number or all-mode coverage",
+    "No UI/PDF/manual/provider/production acceptance",
+    "Full gates unchanged: 0/35 services, 0/349 factors, NO_GO"
+  ],
+  "source_sha256": {
+    "src/Services/LocalDataProcessors.php": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+    "src/ServiceWorkbench/Executor.php": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+    "src/ServiceWorkbench/Store.php": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+    "src/ServiceWorkbench/JobBridge.php": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+    "src/Services/JobSupervisor.php": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+    "tests/integration/decline_numeric_surfaces_20261122.php": "2f8be2239984d3c089ae9e6276e3542c6d61da7c34ba99858474434723737559",
+    "tests/decline_numeric_oracle_20261117.py": "8d41dbb684bf36a521f92c403cf5bff096d7499e6ff555c87f3fb5537988229e"
+  }
+}

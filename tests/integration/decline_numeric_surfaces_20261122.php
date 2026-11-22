@@ -1,0 +1,56 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../../src/Security.php';
+require_once __DIR__.'/../../src/ServiceWorkbench/JobBridge.php';
+require_once __DIR__.'/../../src/Services/JobSupervisor.php';
+use AIVisiory\ServiceWorkbench\{Executor,Store,JobBridge};
+use AIVisiory\Services\{JobSupervisor,OfflineJobResultStore as Results};
+// Literal independent oracles; never derive expected alert counts from production output.
+$cases=[
+ ['decimal-inclusive',false,0.1,0.08,1,-20.0],
+ ['decimal-above',false,0.1,0.08000000000000002,0,null],
+ ['subnormal-zero',false,5e-324,0.0,1,-100.0],
+ ['subnormal-equal',false,5e-324,5e-324,0,null],
+ ['maximum-zero',false,PHP_FLOAT_MAX,0.0,1,-100.0],
+ ['count-below',true,9007199254740991,7205759403792792,1,-20.0],
+ ['count-above',true,9007199254740991,7205759403792793,0,null],
+ ['count-zero',true,0,0,0,null],
+];
+$f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$u=$f->user;$server=null;$sid=null;$log=tempnam(sys_get_temp_dir(),'numeric-surfaces-');$oldPilot=getenv('AIVISIORY_PILOT_LIMITS');$n=0;$profiles=0;
+$check=static function(bool $ok,string $label)use(&$n):void{if(!$ok)throw new RuntimeException($label);$n++;};
+try{
+ putenv('AIVISIORY_PILOT_LIMITS=YES');
+ session_start(\AIVisiory\Security\Security::sessionOptions(false));$sid=session_id();$csrf=bin2hex(random_bytes(32));$_SESSION=['tenant_id'=>$f->tenant,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>$csrf];session_write_close();
+ $socket=stream_socket_server('tcp://127.0.0.1:0');if(!$socket)throw new RuntimeException('PORT_FAILED');$address=stream_socket_get_name($socket,false);fclose($socket);
+ $server=proc_open([PHP_BINARY,'-S',$address,'-t','public','scripts/dev_router.php'],[0=>['file','/dev/null','r'],1=>['file',$log,'a'],2=>['file',$log,'a']],$pipes,dirname(__DIR__,2));if(!is_resource($server))throw new RuntimeException('SERVER_FAILED');
+ $ready=false;for($i=0;$i<60;$i++){$s=@stream_socket_client('tcp://'.$address,$errno,$error,.1);if($s){fclose($s);$ready=true;break;}usleep(50000);}if(!$ready)throw new RuntimeException('SERVER_NOT_READY');
+ $post=static function(array $data,bool $saved,string $key)use($address,$p,$csrf,$sid):array{
+  $body=['project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','lang'=>'en'];if($saved)$body+=['report_kind'=>'service','data'=>$data,'request_key'=>$key];else $body['input']=$data;
+  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>json_encode($body,JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION),'ignore_errors'=>true,'timeout'=>10]]);
+  $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($saved?'local-reports':'local-analyze'),false,$context);if(!is_string($raw))throw new RuntimeException('HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,64,JSON_THROW_ON_ERROR)];
+ };
+ foreach($cases as [$label,$content,$previous,$current,$expected,$percent])foreach([false,true] as $imported){
+  $data=['history'=>[['date'=>'2026-01-01','value'=>$previous],['date'=>'2026-01-02','value'=>$current]],'_source_context'=>['sampled'=>true]];
+  if($content)$data['content_context']=['page_url'=>'https://example.com/numeric','metric'=>'clicks','unit'=>'count','timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];if($imported)$data['_input_origin']='USER_IMPORTED';$origin=$imported?'USER_IMPORTED':'USER_SUPPLIED_DATA';
+  $validate=static function(array $r,string $surface)use($check,$label,$expected,$percent,$previous,$current):void{
+   $check(($r['metrics']['alerts']??null)===$expected,$label.' '.$surface.' alert oracle');
+   $alerts=$r['detail']['alerts']??[];$check(count($alerts)===$expected,$label.' '.$surface.' detail count');
+   if($expected){$a=$alerts[0];$check((float)$a['previous']===(float)$previous&&(float)$a['current']===(float)$current,$label.' '.$surface.' numeric identity');$check($a['comparison_days']===1&&(float)$a['change_percent']===$percent,$label.' '.$surface.' percent/calendar');}
+   $check(($r['recommendations']??null)===[],$label.' '.$surface.' sampled advice suppressed');
+  };
+  $validate(Executor::run('decline_detection',$data,$p,'en'),'executor');
+  [$status,$reply]=$post($data,false,bin2hex(random_bytes(16)));$check($status===200&&$reply['charged_cents']===0&&$reply['billing_status']==='NOT_BILLABLE',$label.' stateless HTTP');
+  // Stateless returns the low-level processor envelope; workbench reports use detail.
+  $low=$reply['result']['result'];$check($low['metrics']['alerts']===$expected&&count($low['alerts'])===$expected,$label.' stateless oracle');
+  $key=bin2hex(random_bytes(16));$id=Store::save($db,$f->tenant,$u,$p,'decline_detection',$data,$key,'en')['report_id'];$before=Store::get($db,$f->tenant,$u,$p,$id);$validate($before['result'],'store');
+  [$status,$reply]=$post($data,true,$key);$check($status===200&&$reply['replayed']===true&&$reply['report_id']===$id&&$reply['charged_cents']===0,$label.' saved HTTP replay');$validate($reply['saved']['result'],'saved HTTP');
+  $job=JobBridge::prepare($db,$f->tenant,$u,$p,$id,$data,'en');$run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);$check($run['status']==='SUCCEEDED'&&$run['stop_confirmed']&&($run['billing']['decision']??null)==='NO_BILLING_LINK',$label.' actual child');
+  $result=Results::read($db,$u,$p,$job['job_id']);$validate($result,'worker');$check($result['source']===$origin,$label.' origin retained');$check(Store::get($db,$f->tenant,$u,$p,$id)===$before,$label.' source immutable');$profiles++;
+ }
+ echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'cases'=>array_column($cases,0),'scope'=>'literal numeric predicates through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins; not full P05, all numeric values, UI/PDF or production'])."\n";
+}finally{
+ if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);
+ foreach(['offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_jobs','service_runs'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE project_id=? AND user_id=?')->execute([$p,$u]);
+ if($sid){$file=(session_save_path()?:sys_get_temp_dir()).'/sess_'.$sid;if(is_file($file))unlink($file);}$f->cleanup();if($oldPilot===false)putenv('AIVISIORY_PILOT_LIMITS');else putenv('AIVISIORY_PILOT_LIMITS='.$oldPilot);
+}

@@ -62,6 +62,7 @@ jobs:
           php -l src/Services/LocalDataProcessors.php
           php tests/decline_numeric_oracles.php
           php tests/decline_content_daily_oracles.php
+          python3 tests/decline_numeric_oracle_20261117.py
       - name: Existing P05 recommendation and quality chain regressions
         run: |
           php tests/decline_content_quality_20261115.php
@@ -287,6 +288,7 @@ jobs:
           php tests/integration/decline_job_origin_binding_20261117.php
           php tests/integration/local_worker_acceptance_20261117.php
           php tests/integration/decline_protocol_http_20261117.php
+          php tests/integration/decline_numeric_surfaces_20261122.php
           php tests/integration/report_job_revocation_20261117.php
       - name: Verify migration-integrity SQL batch rollback and hash guards
         env:
