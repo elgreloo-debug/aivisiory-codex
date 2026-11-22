@@ -6,7 +6,7 @@ require_once __DIR__.'/../../src/Security.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
 use AIVisiory\ServiceWorkbench\Store;
 ini_set('session.use_cookies','0');session_cache_limiter('');
-$methodMode=($argv[1]??'')==='--method-preparation';$profiles=[];
+$aborted=false;$saveMode=($argv[1]??'')==='--workbench-save';$methodMode=($argv[1]??'')==='--method-preparation';$profiles=[];
 $f=new LargeDatasetFixture();$db=$f->db;$server=null;$sid=null;$log=tempnam(sys_get_temp_dir(),'history-http-');
 try{
  $input=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];$ids=[];
@@ -35,10 +35,16 @@ try{
   return count($rows);
  };
  echo json_encode(['port'=>$port,'sid'=>$sid,'project'=>$f->projects[0],'ids'=>$ids,'foreign'=>$foreign,'profiles'=>$profiles,'input'=>$input],JSON_THROW_ON_ERROR)."\n";flush();
- while(($line=fgets(STDIN))!==false){$command=trim($line);if($command==='revoke'){$db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND user_id=? AND project_id=?')->execute([$f->tenant,$f->user,$f->projects[0]]);echo "REVOKED\n";flush();}elseif($command==='clear-method-jobs'&&$methodMode){echo 'CLEAN_JOBS '.$clearJobs()."\n";flush();}elseif($command==='finish')break;else throw new RuntimeException('UNKNOWN_COMMAND');}
- if($snapshot()!==$before)throw new RuntimeException('READONLY_HISTORY_CHANGED');
+ while(($line=fgets(STDIN))!==false){$command=trim($line);if($command==='revoke'){$db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND user_id=? AND project_id=?')->execute([$f->tenant,$f->user,$f->projects[0]]);echo "REVOKED\n";flush();}elseif($command==='clear-method-jobs'&&$methodMode){echo 'CLEAN_JOBS '.$clearJobs()."\n";flush();}elseif($command==='abort'&&$saveMode){$aborted=true;break;}elseif($command==='finish')break;else throw new RuntimeException('UNKNOWN_COMMAND');}
+ $after=$snapshot();foreach($before as $id=>$json)if(($after[$id]??null)!==$json)throw new RuntimeException('READONLY_HISTORY_CHANGED');
+ if(!$saveMode&&$after!==$before)throw new RuntimeException('READONLY_HISTORY_CHANGED');
+ if($saveMode){
+  $new=array_diff_key($after,$before);if(!$aborted&&count($new)!==17)throw new RuntimeException('EXPECTED_SEVENTEEN_EXPLICIT_SAVES');
+  foreach(array_keys($new) as $id){$q=$db->prepare('SELECT user_id,project_id,service_id FROM service_runs WHERE id=?');$q->execute([$id]);$row=$q->fetch(PDO::FETCH_ASSOC);if((int)$row['user_id']!==$f->user||(int)$row['project_id']!==$f->projects[0]||$row['service_id']!=='decline_detection')throw new RuntimeException('UNEXPECTED_SAVED_SCOPE');}
+  foreach(['offline_analysis_jobs','wallet_accounts'] as $table){$q=$db->prepare('SELECT COUNT(*) FROM '.$table.' WHERE user_id=?');$q->execute([$f->user]);if((int)$q->fetchColumn()!==0)throw new RuntimeException('UNEXPECTED_EXECUTION_OR_WALLET');}
+ }
  if($methodMode)$clearJobs();
- echo "CLEAN_READONLY\n";flush();
+ echo ($saveMode?($aborted?"CLEAN_ABORTED":"CLEAN_EXPLICIT_SAVES"):"CLEAN_READONLY")."\n";flush();
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}
  if($sid!==null){session_start();$_SESSION=[];session_destroy();}

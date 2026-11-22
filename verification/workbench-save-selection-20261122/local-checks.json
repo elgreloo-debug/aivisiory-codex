@@ -1,0 +1,48 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "76e440595e2b30dd23ba8f5f44de579ba3885b12",
+  "reproduction": "OldJS fails late saved report cannot replace edited input/result/links/source en with actual201 response delayed by CDP",
+  "checks": 55,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "real_explicit_saves": 17,
+  "surfaces": [
+    "production JS in Chrome",
+    "authenticated PHP session",
+    "production HTTP save201 and invalid422",
+    "MySQL immutable old reports and own new rows",
+    "actual membership revocation and history403"
+  ],
+  "uses_response_doubles": false,
+  "coverage": [
+    "current success links/URL/source event",
+    "edited data and A-B-A selection generation",
+    "service change while save response pending",
+    "late validation error does not flag current data",
+    "accessible saved/uncertain acknowledgement and passive history",
+    "denied passive history refresh preserves current form",
+    "current validation error remains visible"
+  ],
+  "regressions": {
+    "actual_history_chrome_http_mysql": 58,
+    "actual_preparation_chrome_http_mysql": 62
+  },
+  "financial_dispatch": false,
+  "jobs_or_wallet_created": false,
+  "ci": "PENDING",
+  "limitations": [
+    "Component fixture page,not full workspace/browser/manual or PDF-UA acceptance",
+    "Does not certify every async boundary or all35services/349factors",
+    "Full0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "sha256": {
+    "public/assets/js/service-workbench.js": "4883fd3298dfa05e6ccad47b842d31fafeddaaba9cddc62eb91885ba1c1fbe7b",
+    "tests/browser_workbench_save_races_20261122.cjs": "6ab3db6f3abf9d0d8b0b2c062b46dd4fa20097c0afac9789a86838ef4c3d3a0e",
+    "tests/support/AuthenticatedHistoryFixture20261122.php": "0ef3358863477506f66c1d6e56d5c6f35034ac9214df66836b39a24a26fa16b5",
+    "tests/support/AuthenticatedHistoryRouter20261122.php": "7f518e51cb828b0ed09deaa631e21467a2d27e0e2bcb99ca24fb92e4bf3e8772"
+  }
+}
