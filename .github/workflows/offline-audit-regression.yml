@@ -55,6 +55,8 @@ jobs:
         run: |
           php tests/support/comparison_binding_rows_20261122.php > /tmp/comparison-binding-rows.json
           CHROME_BIN="$(command -v google-chrome)" node tests/browser_comparison_binding_20261122.cjs /tmp/comparison-binding-rows.json
+      - name: Method-change guidance in real Chrome (response doubles)
+        run: CHROME_BIN="$(command -v google-chrome)" node tests/browser_method_changed_message_20261122.cjs
       - name: PHP syntax and independent P05 oracle tests
         run: |
           php -l tests/decline_numeric_oracles.php
