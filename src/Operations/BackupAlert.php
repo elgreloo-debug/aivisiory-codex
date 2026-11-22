@@ -10,7 +10,7 @@ final class BackupAlert {
  public static function record(string $directory,array $entry):array{
   PrivateOperationsPath::directory($directory,true);if(!is_dir($directory)&&!mkdir($directory,0700,true))throw new \RuntimeException('LOCAL_ALERT_WRITE_FAILED');
   foreach(['backup-alert.lock','backup-alert-state.json','backup-alerts.jsonl','backup-alerts.previous.jsonl'] as $name)PrivateOperationsPath::file($directory.'/'.$name);
-  $lock=fopen($directory.'/backup-alert.lock','c');if(!$lock)throw new \RuntimeException('LOCAL_ALERT_WRITE_FAILED');if(!chmod($directory.'/backup-alert.lock',0600)||!flock($lock,LOCK_EX)){fclose($lock);throw new \RuntimeException('LOCAL_ALERT_WRITE_FAILED');}
+  $lock=fopen($directory.'/backup-alert.lock','c');if(!$lock)throw new \RuntimeException('LOCAL_ALERT_WRITE_FAILED');if(!chmod($directory.'/backup-alert.lock',0600)||!flock($lock,LOCK_EX|LOCK_NB)){fclose($lock);throw new \RuntimeException('LOCAL_ALERT_WRITE_FAILED');}
   try{
    $failed=($entry['state']??'FAILED')!=='SUCCEEDED';$unverified=($entry['result']['requires_attention']??false)===true;$signal=['state'=>$failed?'FAILED':($unverified?'UNVERIFIED':'OK'),'code'=>$failed?self::safeCode($entry['error']??'BACKUP_FAILED'):null,'unverified_count'=>$unverified?min(1000,count($entry['result']['unverified_preserved']??[])):0];
    $digest=hash('sha256',json_encode($signal,JSON_THROW_ON_ERROR));$path=$directory.'/backup-alert-state.json';$old=null;if(is_file($path)){if(filesize($path)>4096)throw new \RuntimeException('LOCAL_ALERT_WRITE_FAILED');$old=json_decode(file_get_contents($path),true);}if(($old['digest']??null)===$digest)return ['emitted'=>false,'requires_attention'=>$failed||$unverified];

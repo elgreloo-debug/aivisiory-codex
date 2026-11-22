@@ -1,0 +1,3 @@
+{"status":"PASS","checks":23,"scope":"Failed\/missing\/uncertain enabled tasks,notification failure,stale\/future timestamps;disabled task excluded"}
+PASS 10 snapshot DDL scope checks
+{"status":"PASS","assertions":26}

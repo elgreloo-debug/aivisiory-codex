@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: contended notification must fail without waiting for worker deadline in /var/www/html/tests/backup_alert_contention_20261122.php:13
+Stack trace:
+#0 /var/www/html/tests/backup_alert_contention_20261122.php(20): contentionCheck()
+#1 {main}
+  thrown in /var/www/html/tests/backup_alert_contention_20261122.php on line 13
