@@ -36,3 +36,21 @@ function declinePositiveSurfaceData(array $data,bool $content,int $variant):arra
  }
  return $data;
 }
+
+/** Missing/empty/null are invalid observations, never measured zero or an empty result. */
+function declineShapeSurfaceCases(array $data,bool $content):array {
+ $cases=[];
+ foreach(['null-history'=>null,'empty-history'=>[],'singleton-history'=>[$data['history'][0]],'object-history'=>['first'=>$data['history'][0],'last'=>$data['history'][1]]] as $label=>$history){$bad=$data;$bad['history']=$history;$cases[]=[$label,$bad,'INVALID_HISTORY','INVALID_HISTORY'];}
+ $bad=$data;unset($bad['history']);$cases[]=['missing-history',$bad,'INVALID_HISTORY','INVALID_HISTORY'];
+ foreach(['missing-date','missing-value'] as $label){$bad=$data;unset($bad['history'][1][$label==='missing-date'?'date':'value']);$error=$label==='missing-date'?'INVALID_HISTORY':'INVALID_NUMERIC_METRIC';$cases[]=[$label,$bad,$error,$label==='missing-date'?'INVALID_HISTORY':'INVALID_REQUEST'];}
+ $bad=$data;$bad['history'][1]['value']=null;$cases[]=['null-value',$bad,'INVALID_NUMERIC_METRIC','INVALID_REQUEST'];
+ foreach(['invalid-gregorian'=>'2026-02-30','reverse-date'=>'2025-12-31','whitespace-date'=>' 2026-01-02'] as $label=>$date){$bad=$data;$bad['history'][1]['date']=$date;$cases[]=[$label,$bad,'INVALID_HISTORY','INVALID_HISTORY'];}
+ $bad=$data;$bad['history'][1]=['2026-01-02',80];$cases[]=['list-point',$bad,'INVALID_HISTORY','INVALID_HISTORY'];
+ $bad=$data;$bad['unexpected']=0;$cases[]=['unknown-input-key',$bad,'INVALID_HISTORY','INVALID_HISTORY'];
+ $bad=$data;$bad['_source_context']=['complete'=>null];$cases[]=['null-quality-complete',$bad,'INVALID_SOURCE_CONTEXT','INVALID_SOURCE_CONTEXT'];
+ if($content){
+  $bad=$data;$bad['content_context']['unexpected']=0;$cases[]=['unknown-content-key',$bad,'INVALID_CONTENT_CONTEXT','INVALID_CONTENT_CONTEXT'];
+  $bad=$data;$bad['content_context']['complete']=null;$cases[]=['null-content-complete',$bad,'INVALID_CONTENT_CONTEXT','INVALID_CONTENT_CONTEXT'];
+ }
+ return $cases;
+}
