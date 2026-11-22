@@ -1,25 +1,19 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: понятный method-conflict API/UI
+## Текущий этап: устаревшие ответы подготовки report-job
 
-От canonical `c2d0cda2`: раньше generic JOB_CONFLICT показывал совет повторить несовместимую подготовку. API409 теперь явно REPORT_METHOD_CHANGED для этой причины;остальные domain conflicts остаются JOB_CONFLICT. UI EN/RU/UK/UA предлагает новый анализ,сохраняет historical report,очищает stale prepare/job/quote/consent,скрывает повторную подготовку до fresh workbench-saved;без auto retry/watch/payment dispatch. СтарыйJS воспроизводит FAIL нового localized assertion;исправленный PASS.
+От canonical `eb465167`: реальный browser/HTTP regression воспроизводит гонку — задержанный409 старого отчёта скрывал подготовку уже выбранного нового. В offline-billing добавлен generation guard только для preparation response;поздний success/error не меняет новый report/manual job/history selection. Смена контекста очищает прежний статус;backend job,который законно подготовлен старым запросом,не отменяется и не удаляется автоматически. Quote/confirm/charging contracts не менялись.
 
-[Локальный журнал](../verification/decline-method-conflict-message-20261122/local-checks.json):48 real HTTP/MySQL transition checks +16 real Chrome UI checks сresponse doubles. API contract иisolated UI проверены отдельно,не единый browser/server E2E. PHP lint,JS syntax,YAML,diff-check PASS. Новый CI PENDING. Финансовая модель/контракты списания не менялись;production/API/payment activation отсутствует.
+[Локальный журнал](../verification/stale-report-preparation-20261122/local-checks.json):62 real Chrome/PHP-session/HTTP/MySQL checks EN/RU/UK/UA;CDP задерживает настоящий серверный ответ без подмены body/status. Legacy409,current200,late error/success,manual/history selection,no retry/financial dispatch,VALIDATED jobs безwallet/billing links,immutable saved JSON иcleanup PASS. Existing history58 иisolated UI16(response doubles) PASS. PHP/JS syntax,YAML,diff-check PASS. Новый CI PENDING. Component fixture page,не full workspace/all billing races/P05/manual/PDF-UA/provider acceptance.
 
-Следующее: оставшиеся смысловые контрпримеры/предикаты P05 и scoped security review. Manual/PDF-UA/real source/restore gates открыты.0/35,0/349,NO_GO;local8/31 не повышены.
+Следующее: остальные смысловые предикаты/контрпримеры P05 и scoped security review. Manual/PDF-UA/real source/restore gates открыты.0/35,0/349,NO_GO;local8/31 без изменений.
 
-## Подтверждённые PR канонической ветки
+## Подтверждённые канонические этапы
 
-- PR29:`c2d0cda2179d6442beb6caf182da1ebf576abf28`:7/7 head,8/8 merge(включаяcontainer recovery). Новыеdecline method IDs;legacy prepare/claim отказ доchild,VALIDATED/revision/input иистория сохранены;old/newcompare mismatch,budget/PDF provider isolation.46transition+47maximum PASS. Первый CI PDF_TOO_LARGE:2legacy-only content/dedup predicates исправлены черезобщий registry,лимиты не повышались. [Receipt](../verification/decline-method-transition-20261122/local-checks.json),[repair](../verification/decline-method-transition-20261122/pdf-version-repair.json),[CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45022189493).
-- PR28:`8e967f84`,7/7 CI head+merge.56 PHP+16 PDFtext checks/8PDF/EN-RU-UK-UA:два percent-регресса вadvice/HTML/PDF,reanalysis иimmutable render.Неvisual/PDF-UA. [Подтверждение](https://github.com/elgreloo-debug/aivisiory-codex/pull/28#issuecomment-7078437858).
-- PR27:`4efdcd96635e478b502bb2a2df4916a69ad9b10a`:7/7 CI head,8/8 canonical(дополнительноpath-triggered container-crash-recovery). Исправлен percent binary64-rounding:точные canonical decimal products +≤14 binary-search comparisons;alert threshold/method IDs неизменны,историю не переписывать.266 Fraction cases,480 HTTP/Store/worker checks/20profiles;365-point local processor11.347ms/2MiB,неSLA. [Receipt](../verification/decline-exact-percent-20261122/local-checks.json),[canonical CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45016643312).
-- PR26:`94fd667c`,7/7 CI head+merge. Исправлен false positive HTTP CSRF/ACL:реальные CRLF/Cookie,anonymous401/authenticated403,positive/recovery200,no rejected persistence;55checks. [Подтверждение](https://github.com/elgreloo-debug/aivisiory-codex/pull/26#issuecomment-7077697644).
-- PR25:`4decd56c`,7/7 CI head+merge.122 Fraction oracle cases и352 HTTP/Store/worker checks/16profiles;bounded numeric coverage. Расширение текущего этапа имеет отдельный новый receipt,старые proofs не переписаны.
-- PR24:`65a198b9`,7/7 head+merge.58 authenticated Chrome/HTTP/Fetch/MySQL checks EN/RU/UK/UA:comparison oracle,foreign deny,stale output/export,recovery/revocation,immutable JSON/cleanup;неmanual/PDF-UA.
-- PR23:`b664351f`,7/7 head+merge.33 authenticated Chrome/Fetch/MySQL checks;graceful Browser.close исправил cleanup race.Расширено PR24;bounded fixture page,неfull workspace.
-- PR22:`33a1b6af`,7/7 head+merge. Исправлен выбор сравнения по локализованному заголовку: стабильный data-service в server/Fetch rows. Chrome DOM regression EN/RU/UK/UA и comparison/PDF text PASS. Перенесены лишь три runtime-правки из stash; сам stash/его старые статусы и чужие proofs сохранены.
-- PR21:`1674cb49`,7/7 head+merge. CLI migration hash checks,explicit legacy baseline и nonwaiting MySQL lock; fixture SQL в отдельной пустой CI-БД. Не full DDL/restore.
-- PR20:`d68fa1cf`,7/7 head+merge.16 local MySQL metadata batch/rollback/hash assertions. PR19:`8cf5618c` backup alert LOCK_NB/child contention; PR18:`a6ca74d3` восстановление PHP lint/P05 HTTP CI. У обоих7/7 head+merge; подробности и bounded scope в PR/Git/verification.
+- PR30:`eb465167`,7/7 head+merge.API409 REPORT_METHOD_CHANGED ипонятный EN/RU/UK/UA UI;48 actual HTTP/MySQL+16isolated Chrome checks. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45022710928).
+- PR29:`c2d0cda2`,7/7 head,8/8 merge сcontainer recovery.Новые decline method IDs,legacy read/budgets,prepare/pre-claim denial безизмененияVALIDATED/revision/input/source.46transition+47maximum PASS.ПервыйCI PDF_TOO_LARGE исправлен registry-based content dedup без повышениялимитов. [Receipt](../verification/decline-method-transition-20261122/local-checks.json),[repair](../verification/decline-method-transition-20261122/pdf-version-repair.json).
+- PR27/28:`4efdcd96`/`8e967f84`:точное canonical-decimal percent rounding иadvice/HTML/PDF chain;266 Fraction,480numeric surfaces,56PHP+16PDFtext.7/7 heads,8/8 runtime merge,7/7 presentation merge. [Proof](../verification/decline-exact-percent-20261122/local-checks.json). Методы затемразделены PR29;история не переписана.
+- PR18–26:CI repair,backup LOCK_NB,migration hash/CLI lock,localized history binding/authenticated Fetch иstrict HTTP CSRF/ACL. ИхCI/ограничения вGit,PR иverification;прошлые PASS не равны новой полной приёмке.
 
 ## Порядок и ограничения
 
@@ -37,17 +31,15 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Матрица 14 критериев](../config/decline_acceptance_gates_20261117.json): все OPEN, оставшиеся LOCAL/MANUAL/EXTERNAL действия разделены. Матрица — снимок контракта, новые bounded proofs добавляются через [overlay](../config/local_acceptance_overlay_20261116.json). Не считать завершение документационного пакета полной приёмкой сервиса/P05. [Пилотная матрица](FIRST_PILOT_ACCEPTANCE_RU.md) сохраняет NO_GO.
 
-## Применимые локальные основания
+## Исторические локальные основания
 
-[Localworker](../verification/local-worker-stage-2026-11-17/receipt.json):6/6scope;84checks актуально повторены после новой claim ACL ниже. Native result budget2MiB generic/6MiB content,default/provider1MiB. [Numeric oracle](../verification/decline-numeric-oracle-2026-11-17/receipt.json):122 независимые пары. [Filebrowser](../verification/decline-file-http-2026-11-17/receipt.json),[comparison semantics](../verification/decline-comparison-semantics-2026-11-17/receipt.json),[sourceHTTP](../verification/decline-source-http-2026-11-17/r2/browser.json):исторические scoped proofs,применять после source/scope review. Подробности прежних этапов в Git/receipts.
+Ссылки ниже — исторические scoped proofs,не новый прогон после смены методики. [Localworker](../verification/local-worker-stage-2026-11-17/receipt.json):6/6scope;84checks актуально повторены после новой claim ACL ниже. Native result budget2MiB generic/6MiB content,default/provider1MiB. [Numeric oracle](../verification/decline-numeric-oracle-2026-11-17/receipt.json):122 независимые пары. [Filebrowser](../verification/decline-file-http-2026-11-17/receipt.json),[comparison semantics](../verification/decline-comparison-semantics-2026-11-17/receipt.json),[sourceHTTP](../verification/decline-source-http-2026-11-17/r2/browser.json):исторические scoped proofs,применять после source/scope review. Подробности прежних этапов в Git/receipts.
 
-## Локальная цепочка и общий Gateway
+## Исторические цепочка/Gateway/CLI
 
-[Advice](../verification/decline-advice-local-acceptance-2026-11-17/receipt.json):1560PASS,8критериев текущего declineконтракта;№4 COMPLETE_LOCAL. НеfullP05/provider/manual/deployment. [Общий guard](../verification/local-gateway-common-guard-2026-11-17/receipt.json):закрыт пропускapi_key через action_plan,весьexecuteLocal используетbasic безнормализацииисточника.12nondecline+76decline+247fixture+16Unicode иverified/operational/batchPASS;№5PARTIAL. [25классов](../config/decline_guard_class_inventory_20261117.json):№3COMPLETE_LOCAL текущегоcanonicalконтракта,неallservices/fullP05. [Displaynames](../verification/service-display-names-2026-11-17/receipt.json):8server+4clientPASS,35rootcatalogtitlesEN/RU/UKнепустые,ID/linkнеизменны;№14PARTIAL.
+[Advice](../verification/decline-advice-local-acceptance-2026-11-17/receipt.json):№4 COMPLETE_LOCAL;1560checks,неfullP05. [Gateway guard](../verification/local-gateway-common-guard-2026-11-17/receipt.json):shared input validation,№5PARTIAL. [25классов](../config/decline_guard_class_inventory_20261117.json):№3 COMPLETE_LOCAL текущегоcanonical input,неallservices. Display names/CLI/disk proofs иранниеизмерения вGit/verification,не считатьихсвежимпрогоном.
 
-## Исторические CLI и диск
-
-Ревью применимости CLI №6 COMPLETE_LOCAL, не полная приёмка импортов: [receipt](../verification/native-cli-applicability-final-2026-11-17/receipt.json). Два unresolved source-снимка не использовать. [Диск/backup, 17 ноября](../verification/disk-audit-2026-11-17/receipt.json): данные/ключи/sealed proofs сохранены; прежнее свободное место не считать текущим измерением. Сведения прежних прогонов — в Git и receipts, без повторного запуска тяжёлых нагрузок.
+[CLI applicability](../verification/native-cli-applicability-final-2026-11-17/receipt.json):№6 COMPLETE_LOCAL именноreview,неmillion/customer/hostприёмка;дваunresolvedsourceснимка неиспользовать. [Disk/backup17ноября](../verification/disk-audit-2026-11-17/receipt.json):данные/ключи/proofs сохранены,свободноеместо измерятьпередновойнагрузкой.
 
 ## Проверенные границы доступа
 

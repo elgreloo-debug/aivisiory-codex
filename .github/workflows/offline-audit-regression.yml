@@ -325,4 +325,6 @@ jobs:
           AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
           AIVISIORY_DB_USER: root
           AIVISIORY_DB_PASSWORD: local_only_test
-        run: CHROME_BIN="$(command -v google-chrome)" node tests/browser_authenticated_history_20261122.cjs
+        run: |
+          CHROME_BIN="$(command -v google-chrome)" node tests/browser_authenticated_history_20261122.cjs
+          CHROME_BIN="$(command -v google-chrome)" node tests/browser_report_preparation_races_20261122.cjs

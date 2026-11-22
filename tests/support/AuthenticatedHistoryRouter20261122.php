@@ -7,7 +7,7 @@ use AIVisiory\ServiceWorkbench\{Store,View,Text,Catalog,DatasetComparisonView};
 session_start(\AIVisiory\Security\Security::sessionOptions(false));
 try{\AIVisiory\Security\SessionGuard::touch();$id=\AIVisiory\Security\Security::requireIdentity($_SESSION);$p=(int)($_GET['project_id']??0);$lang=$_GET['lang']??'en';if(!in_array($lang,['en','ru','uk','ua'],true))throw new RuntimeException('LANG');$db=\AIVisiory\Infrastructure\Db::connect();$page=Store::page($db,$id['tenant_id'],$id['user_id'],$p);}
 catch(Throwable $e){http_response_code(403);exit('DENIED');}
-$c=['project'=>$p,'lang'=>$lang,'service_text'=>Text::get($lang),'text'=>['total'=>'Total'],'service_catalog'=>Catalog::all(),'service_errors'=>[]];
+$c=['csrf'=>$_SESSION['csrf'],'mock_enabled'=>false,'project'=>$p,'lang'=>$lang,'service_text'=>Text::get($lang),'text'=>['total'=>'Total'],'service_catalog'=>Catalog::all(),'service_errors'=>[]];
 header('Content-Type: text/html; charset=UTF-8');
 ?>
 <!doctype html><meta charset="utf-8"><title>Disposable authenticated history fixture</title>
@@ -17,3 +17,8 @@ header('Content-Type: text/html; charset=UTF-8');
 <?=DatasetComparisonView::render($lang)?>
 <script id="workspace-config" type="application/json"><?=json_encode($c,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP)?></script>
 <script src="/aivisiory/assets/js/service-workbench.js"></script><script src="/aivisiory/assets/js/dataset-comparison.js"></script>
+
+<?php if(($_GET['component']??null)==='billing'): ?>
+<form id="offline-billing-form"><input id="billing-job-id"><div id="billing-quote-details" hidden><span id="billing-price"></span><input type="checkbox" id="billing-consent"><button id="billing-confirm-button" type="button" disabled>Confirm</button></div><button id="billing-quote-button">Quote</button></form><p id="billing-status" role="status"></p>
+<script src="/aivisiory/assets/js/offline-billing.js"></script>
+<?php endif; ?>
