@@ -1,5 +1,6 @@
 'use strict';
 // Real Chromium DOM against PHP-rendered history and production comparison JS. No provider/DB calls.
+const {waitForChromePage}=require('./support/chrome_cdp_ready_20261122.cjs');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
 const rows=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const script=fs.readFileSync(process.env.COMPARISON_SCRIPT||path.join(__dirname,'../public/assets/js/dataset-comparison.js'),'utf8');
@@ -21,11 +22,8 @@ const chrome=process.env.CHROME_BIN||'/usr/bin/chromium';
   const browser=cp.spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
   let ws;
   try{
-   const portFile=path.join(profile,'DevToolsActivePort');
    const until=async(fn)=>{const end=Date.now()+15000;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,50));}throw Error('Browser timeout '+lang);};
-   await until(()=>fs.existsSync(portFile));
-   const port=fs.readFileSync(portFile,'utf8').split('\n')[0],targets=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();
-   ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+   ws=new WebSocket(await waitForChromePage(profile,browser));await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
    let seq=0;const pending=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
    const send=(method,params)=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
    const tree=await send('Page.getFrameTree',{});await send('Page.setDocumentContent',{frameId:tree.frameTree.frame.id,html:doc});
