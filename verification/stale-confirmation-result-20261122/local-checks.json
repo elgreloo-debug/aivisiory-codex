@@ -1,0 +1,40 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "408f7d274c5e96caaae068493d7e1bc59d518d27",
+  "reproduction": "Old JS fails late confirmation success does not mark or watch new job en",
+  "chrome_ui_checks": 48,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "response_doubles": [
+    "financial API",
+    "history API"
+  ],
+  "real_financial_endpoint_contacted": false,
+  "regressions": {
+    "quote_ui": 40,
+    "method_message_ui": 16,
+    "actual_preparation_browser_http_mysql": 62
+  },
+  "coverage": [
+    "late success/error preserves new job/report/history selection",
+    "accessible neutral old-job outcome notice and passive history refresh",
+    "A-B-A generation guard",
+    "current success/error behavior retained",
+    "only explicit fixture confirmations; no retry/cancel/refund"
+  ],
+  "ci": "PENDING",
+  "limitations": [
+    "Not real financial backend/payment E2E",
+    "Not all billing races",
+    "Full acceptance0/35,0/349,NO_GO;local8/31 unchanged"
+  ],
+  "sha256": {
+    "public/assets/js/offline-billing.js": "5b7c36b00488eb56d26af3c3846b5cff7e8d7a100cea0f0e07a8528bc0c9dbbb",
+    "public/assets/js/job-history.js": "6c0ec77ede025db53bd418243e1ab91062cf25ece2fd2e882aba25bc704090c4",
+    "tests/browser_stale_confirmation_20261122.cjs": "c3999f21088cd51272fc805a0b353991539dcb648653d572fc274e8e9d500a48"
+  }
+}
