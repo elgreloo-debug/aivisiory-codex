@@ -63,6 +63,7 @@ jobs:
           php tests/decline_numeric_oracles.php
           php tests/decline_content_daily_oracles.php
           python3 tests/decline_numeric_oracle_20261117.py
+          python3 tests/decline_percent_presentation_20261122.py
       - name: Existing P05 recommendation and quality chain regressions
         run: |
           php tests/decline_content_quality_20261115.php
