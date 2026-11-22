@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: decline — missing/empty/null и структурные отказы
+## Текущий этап: generic-history сохраняет заявленное качество источника
 
-От canonical `565d0e37`: расширена существующая surface-оснастка режимом `--shape-controls`, добавленным в реальный CI. Проверены14generic/16content классов×2origins,EN: missing/null/empty/singleton/object history;missing date/value,null value;invalid Gregorian/reverse/whitespace date;list point;unknown input key;null quality complete;unknown/null content fields. Эти входы не становятся нулевым измерением или пустым успешным отчётом. Runtime не менялся.
+От canonical `6f1659ac`: воспроизведён дефект реального браузера — generic submit удалял импортированный _source_context как ключ другой ветки,поэтому sampled=true терялся и появлялась рекомендация. Это противоречит каноническому контракту;описанное вPR43 исключение контекста generic не было корректной продуктовой политикой. FormSchemas теперь объявляет optional JSON _source_context в обеих ветках. Серверные проверки,методики,quality policy иподлинность источника не менялись.
 
-[Receipt](../verification/decline-shape-boundaries-20261122/local-checks.json):677 checks PASS черезExecutor/statelessHTTP/savedHTTP/Store/realCLIworker. Store/savedHTTP атомарно отклоняют,statelessHTTP даёт422 INVALID_REQUEST;в worker намеренно повреждены только собственные durable inputs (это не публичный exploit),FAILED/noresult/source immutable;исправленный запрос с тем же ключом201;валидный worker восстанавливается,безwallet/billing link. Исходный surface suite337 и numeric480/20profiles PASS;numeric включает принятый0→0. PHP syntax/diff PASS. CI нового SHA PENDING. EN-only новые shape checks;это не exhaustive predicate inventory/UI/PDF/manual/production приёмка. Decline local7/8(+0),очередь8/31(+0);полная0/35,0/349,NO_GO.
+[Receipt](../verification/generic-source-quality-20261122/local-checks.json):старыйschema actual browser FAIL sampled→advice;новый168 checks PASS/16explicit saves. Generic JSON четыре literal quality-сценария распределены поEN(sampled),RU(incomplete),UK(both),UA(clean);content sampled во4locale. Сохраняются1alert,флаги,точные reason codes иUnicode provenance;плохое качество даёт0advice,clean JSON/context-free generic CSV —1. Rowcap/strictUTF8/stale-file guards остаются. Save/filter62,history58,preparation62 иsyntax/diff PASS. Component fixture,неfullworkspace. Исторические Python fixtures/schema snapshots не переизмерялись,старые receipts не переписаны. CI новогоSHA PENDING. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: сопоставление оставшихся P05 quality/source predicates и заявлений UI с полным смысловым контрактом;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
+Следующее: оставшиеся P05 quality/source predicates,полный смысловой контракт;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR44:`6f1659ac`,7/7 head+merge:missing/null/empty/structural677 поExecutor/statelessHTTP/savedHTTP/Store/actualCLIworker;numeric480 PASS. Runtime unchanged. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45082230889),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/44#issuecomment-7087465756).
 
 - PR43:`565d0e37`,7/7 head+merge:strictUTF8 файлов до normalizing;140actual encoding/cap checks,save62/history58/preparation62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45079470815),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/43#issuecomment-7087081721).
 
