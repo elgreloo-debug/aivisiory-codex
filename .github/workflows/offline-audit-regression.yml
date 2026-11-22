@@ -302,6 +302,7 @@ jobs:
           php tests/integration/decline_job_origin_binding_20261117.php
           php tests/integration/local_worker_acceptance_20261117.php
           php tests/integration/decline_protocol_http_20261117.php
+          php tests/integration/decline_surface_predicates_20261117.php --shape-controls
           php tests/integration/decline_numeric_surfaces_20261122.php
           php tests/integration/decline_numeric_surfaces_20261122.php --quality-controls
           php tests/integration/decline_numeric_surfaces_20261122.php --precision-controls

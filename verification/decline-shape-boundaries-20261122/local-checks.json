@@ -1,0 +1,58 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "565d0e370ac6ca3d23b47fbe5e8818a763bc13bf",
+  "purpose": "P0 invalid/empty boundaries:missing and null observations must not become measured zero or successful empty reports;runtime unchanged",
+  "checks": {
+    "shape_controls": 677,
+    "original_surface_suite": 337,
+    "numeric_positive_controls": 480,
+    "numeric_profiles": 20,
+    "php_syntax": "PASS",
+    "diff": "PASS"
+  },
+  "shape_profiles": {
+    "generic_history": 14,
+    "content_daily": 16,
+    "origins": [
+      "USER_SUPPLIED_DATA",
+      "USER_IMPORTED"
+    ],
+    "locales": [
+      "en"
+    ],
+    "case_instances": 60
+  },
+  "surfaces": [
+    "Executor",
+    "stateless real HTTP422 INVALID_REQUEST",
+    "saved real HTTP422 specific safe error",
+    "Store atomic rejection",
+    "actual CLI child after own durable input corruption"
+  ],
+  "invariants": [
+    "no invalid result",
+    "source report immutable",
+    "rejected key recovers201 with corrected data",
+    "valid worker recovery",
+    "no wallet or billing link"
+  ],
+  "positive_zero_control": "Existing numeric suite count-zero accepts0->0 with zero alerts through Executor/stateless HTTP/Store/saved HTTP/real child;not a missing value",
+  "limits": [
+    "own durable-input corruption is defense-in-depth,not public exploit",
+    "not full predicate inventory",
+    "new cases EN-only",
+    "not UI/PDF/manual/full service or production acceptance"
+  ],
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "tests/integration/decline_surface_predicates_20261117.php": "bfb48464dbabdec3f31d16b04df6ac3160a5fa6c2868a6bdb75edf0ce66a0745",
+    "tests/support/DeclineSurfaceCases.php": "6051877adf0bb52d8606c2732669b26009394060f69cf6a8bb650a68346b9ab5",
+    ".github/workflows/offline-audit-regression.yml": "a9c0232f9f24e687a45b80f0adb11945f954c33b15153d1c2e1ea34a198527a0"
+  }
+}

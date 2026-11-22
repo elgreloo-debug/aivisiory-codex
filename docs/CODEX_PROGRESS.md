@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: строгий UTF-8 файлов до нормализации
+## Текущий этап: decline — missing/empty/null и структурные отказы
 
-От canonical `59064f48`: File.text() заменял повреждённые байты на U+FFFD. Теперь Workbench читает arrayBuffer и декодирует UTF-8 с fatal:true; JSON/CSV с неверной кодировкой получают EN/RU/UK/UA ошибку без изменения редактора и POST. Проверка поколения остаётся до декодирования; поздний старый файл не повреждает новый выбор. BOM и корректный Unicode поддерживаются.
+От canonical `565d0e37`: расширена существующая surface-оснастка режимом `--shape-controls`, добавленным в реальный CI. Проверены14generic/16content классов×2origins,EN: missing/null/empty/singleton/object history;missing date/value,null value;invalid Gregorian/reverse/whitespace date;list point;unknown input key;null quality complete;unknown/null content fields. Эти входы не становятся нулевым измерением или пустым успешным отчётом. Runtime не менялся.
 
-[Receipt](../verification/strict-file-utf8-20261122/local-checks.json):140 actual Chrome/PHP/HTTP/MySQL checks PASS,16 explicit saves,8 server row-cap422 и1 raw malformed UTF-8 server422;4locale×2decline branches×JSON/CSV. Unicode проверен в редакторе обоих режимов и сохранённом content provenance;generic по прежней схеме исключает source context. GSC JSON/CSV — только загрузка. Задержка File.arrayBuffer контролируется тестом; API response doubles отсутствуют. Save/filter62,history58,preparation62 иsyntax PASS. Исторический Python harness адаптирован к arrayBuffer,проверен только AST. CI нового SHA PENDING. Полная приёмка0/35,0/349,NO_GO/local8/31 неизменна.
+[Receipt](../verification/decline-shape-boundaries-20261122/local-checks.json):677 checks PASS черезExecutor/statelessHTTP/savedHTTP/Store/realCLIworker. Store/savedHTTP атомарно отклоняют,statelessHTTP даёт422 INVALID_REQUEST;в worker намеренно повреждены только собственные durable inputs (это не публичный exploit),FAILED/noresult/source immutable;исправленный запрос с тем же ключом201;валидный worker восстанавливается,безwallet/billing link. Исходный surface suite337 и numeric480/20profiles PASS;numeric включает принятый0→0. PHP syntax/diff PASS. CI нового SHA PENDING. EN-only новые shape checks;это не exhaustive predicate inventory/UI/PDF/manual/production приёмка. Decline local7/8(+0),очередь8/31(+0);полная0/35,0/349,NO_GO.
 
-Следующее: оставшиеся P05/security predicates;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
+Следующее: сопоставление оставшихся P05 quality/source predicates и заявлений UI с полным смысловым контрактом;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR43:`565d0e37`,7/7 head+merge:strictUTF8 файлов до normalizing;140actual encoding/cap checks,save62/history58/preparation62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45079470815),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/43#issuecomment-7087081721).
 
 - PR42:`59064f48`,7/7 head+merge:365-point client preflight по схеме,366 noPOST,91 actual checks/16saves;save/filter62,history58,preparation62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45078000615).
 
