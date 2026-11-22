@@ -4,7 +4,7 @@
 
 От canonical `7e4e4f69`: если список истории уже загружался,пассивный refresh после committed save пропускался;после старого ответа новый report ID отсутствовал. Для quiet refresh добавлен один pending-флаг:после завершения загрузки выполняется одно свежее чтение с текущими фильтрами. Никакого POST/повторного анализа/смены выбранного результата. Обычная пагинация/ошибки не менялись.
 
-[Receipt](../verification/queued-passive-history-refresh-20261122/local-checks.json):доfix real saved ID не появился после освобождения обоих HTTP responses;после58 actual Chrome/PHP/HTTP/MySQL checks PASS,18 explicit saves,точный новый ID найден в DOM,one old GET+one refresh. Отдельная history regression58 PASS;syntax/diff-check PASS. Новый CI PENDING. Fixture page,неfullworkspace/manual/PDF-UA/P05;0/35,0/349,NO_GO/local8/31 неизменны.
+[Receipt](../verification/queued-passive-history-refresh-20261122/local-checks.json):доfix real saved ID не появился после освобождения обоих HTTP responses;после58 actual Chrome/PHP/HTTP/MySQL checks PASS,18 explicit saves,точный новый ID найден в DOM,one old GET+one refresh. Отдельная history regression58 PASS;syntax/diff-check PASS. Initial PR39 CI6/7:existing history Chrome startup timeout до UI assertions;[startup repair](../verification/queued-passive-history-refresh-20261122/ci-startup-repair.json) добавляет45s bounded readiness иstage/HTTP/target/bounded stderr diagnostics без UI retries. Readiness loopback и7Chrome harnesses локально PASS;host root cause неизвестна. Новый CI PENDING. Fixture page,неfullworkspace/manual/PDF-UA/P05;0/35,0/349,NO_GO/local8/31 неизменны.
 
 Следующее: оставшиеся P05/security boundaries;manual/PDF-UA/real source/restore/host открыты. Production/API/платежи выключены.
 

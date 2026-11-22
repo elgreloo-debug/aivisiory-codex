@@ -19,7 +19,7 @@ const chrome=process.env.CHROME_BIN||'/usr/bin/chromium';
   const doc='<!doctype html><meta charset="utf-8">'+form+'<ul id="service-report-list">'+html+'</ul>'+['dataset-comparison-result','dataset-comparison-message','dataset-comparison-pages','dataset-comparison-pdf','dataset-metric-filter'].map(id=>`<div id="${id}"></div>`).join('')+'<script id="workspace-config" type="application/json">'+JSON.stringify({project:7,lang})+'</script><script id="dataset-comparison-text" type="application/json">'+JSON.stringify({baseline:'Before',current:'After'})+'</script><pre id="proof">PENDING</pre><script>'+script+'</script><script>'+test+'</script>';
   const file=path.join(dir,lang+'.html');fs.writeFileSync(file,doc);
   const profile=path.join(dir,'profile-'+lang);
-  const browser=cp.spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+  const browser=cp.spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
   let ws;
   try{
    const until=async(fn)=>{const end=Date.now()+15000;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,50));}throw Error('Browser timeout '+lang);};

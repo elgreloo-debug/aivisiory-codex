@@ -1,0 +1,33 @@
+{
+  "status": "PASS_LOCAL",
+  "failed_head": "1cc93ea2",
+  "failed_ci_run": 45055047822,
+  "failure": "P05 existing authenticated history harness timed out waiting for Chrome DevTools before UI assertions;new save-race harness had not run",
+  "previous_similar_failure": "PR38 canonical initial Chrome startup timeout;one failed-job rerun passed",
+  "repair": "Bounded startup window45s rather than15s;stage/elapsed/http/page/host/error and max2000-char stderr diagnostics;local DevTools URLs redacted;all seven harnesses pipe startup stderr then drain it",
+  "root_cause": "Not established;this is bounded startup tolerance and observability,not a claim that underlying host cause is repaired",
+  "readiness_probe": "Real loopback delayed port/503/empty page/valid target;wrong-host page,child exit,finite deadline fail closed;stderr capture/redaction",
+  "local_regressions": {
+    "workbench_save_races_actual_http_mysql": 58,
+    "authenticated_history_actual_http_mysql": 58,
+    "preparation_actual_http_mysql": 62,
+    "localized_comparison_all_four_locales": "PASS",
+    "method_message_response_doubles": 16,
+    "quote_response_doubles": 40,
+    "confirmation_cancel_response_doubles": 96
+  },
+  "ui_assertions_or_product_limits_changed": false,
+  "ci": "PENDING",
+  "full_acceptance": "0/35,0/349,NO_GO/local8/31 unchanged",
+  "sha256": {
+    "tests/support/chrome_cdp_ready_20261122.cjs": "5d9638e802377c0d53c901c2210a3f764a796f3705acc23106df5997851d3e85",
+    "tests/chrome_cdp_ready_20261122.cjs": "73677924d2d98458b2e0eec05910196f3491552c9b2686a5a3568c98f4cdea86",
+    "tests/browser_stale_quote_20261122.cjs": "7eda43d8dd9e06a7f75aca382d169669e779641f3284ab7d42d5f9caea406955",
+    "tests/browser_stale_confirmation_20261122.cjs": "7a722eacdf963c44a072cfe2aca3a3313e937057bcfb9bad77f4db40285fcd1e",
+    "tests/browser_method_changed_message_20261122.cjs": "dd4d5feb17859f5c6f4862122eb9657359cc713bb84bf08d80bbbacac9f1d0ca",
+    "tests/browser_workbench_save_races_20261122.cjs": "50f32c89ced249dbea9c79b534c383662105e92e2096f9d13841ded4118eda03",
+    "tests/browser_authenticated_history_20261122.cjs": "295742a90a610d9bb65c94fab2137c26913960b9b51fbace1881ed515c97c8a9",
+    "tests/browser_comparison_binding_20261122.cjs": "c853d1c410e291f384c76792cf1575ac36e528b08c088184f4fda468ee47c0ca",
+    "tests/browser_report_preparation_races_20261122.cjs": "eb58e5df653b270a7ad1270c7489eeabff75293b4f5d1677d9d585f030bb9d34"
+  }
+}
