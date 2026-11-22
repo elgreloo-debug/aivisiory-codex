@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/Text.php';
+require_once __DIR__.'/DeclineMethods.php';
 require_once __DIR__.'/DeclineContentContext.php';
 require_once __DIR__.'/DeclineRecommendations.php';
 require_once __DIR__.'/PdfText.php';
@@ -9,7 +10,7 @@ require_once __DIR__.'/RecommendationValueText.php';
 /** Presentation only: shared contract once, complete chronological finding/advice pairs. */
 final class DeclinePdfSections {
  public static function supports(array $r):bool {
-  if(($r['service']??null)!=='decline_detection'||!in_array($r['version']??null,['decline-strict-input-20261113','decline-content-daily-20261115'],true)||!in_array($r['source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true))return false;
+  if(($r['service']??null)!=='decline_detection'||!DeclineMethods::supportsPresentation($r['version']??null)||!in_array($r['source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true))return false;
   $alerts=$r['detail']['alerts']??null;$checks=$r['checks']??null;$recs=$r['recommendations']??null;
   if(!is_array($alerts)||!array_is_list($alerts)||!is_array($checks)||!array_is_list($checks)||!is_array($recs)||!array_is_list($recs))return false;
   // Suppressed findings remain in detail, while checks/recommendations may be empty.
@@ -41,8 +42,8 @@ final class DeclinePdfSections {
   return PdfText::evidence($e,$lang);
  }
  public static function lines(array $r,string $lang):array {
-  $contentMode=($r['version']??null)==='decline-content-daily-20261115';
-  if(($r['version']??null)==='decline-content-daily-20261115'&&isset($r['detail']['content_context'])){
+  $contentMode=DeclineMethods::isContent($r['version']??null);
+  if(DeclineMethods::isContent($r['version']??null)&&isset($r['detail']['content_context'])){
    $context=DeclineContentContext::validate($r['detail']['content_context']);$prefix=implode(' · ',DeclineContentContext::lines($context,$lang)).' — ';
    foreach($r['detail']['alerts'] as &$alert)if(($alert['content_context']??null)==$context)unset($alert['content_context']);unset($alert);
    foreach($r['checks'] as &$check)if(($check['evidence']['content_context']??null)==$context)unset($check['evidence']['content_context']);unset($check);

@@ -17,7 +17,9 @@ final class ReportJobAccess {
   $q=$db->prepare('SELECT tenant_id FROM service_runs WHERE id=? AND project_id=? AND user_id=?');$q->execute([(int)$m[1],$project,$user]);$tenant=$q->fetchColumn();
   if($tenant===false)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
   \AIVisiory\Security\Security::lockProjectAccess($db,(int)$tenant,$user,$project);
-  $q=$db->prepare('SELECT tenant_id FROM service_runs WHERE id=? AND project_id=? AND user_id=? FOR UPDATE');$q->execute([(int)$m[1],$project,$user]);
-  if($q->fetchColumn()!=$tenant)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
+  $q=$db->prepare('SELECT tenant_id,service_id,analyzer_version FROM service_runs WHERE id=? AND project_id=? AND user_id=? FOR UPDATE');$q->execute([(int)$m[1],$project,$user]);
+  $report=$q->fetch(\PDO::FETCH_ASSOC);if(!$report||(int)$report['tenant_id']!==(int)$tenant)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');
+  require_once __DIR__.'/../ServiceWorkbench/DeclineMethods.php';
+  if($report['service_id']==='decline_detection'&&\AIVisiory\ServiceWorkbench\DeclineMethods::isLegacy($report['analyzer_version']))throw new \DomainException('REPORT_METHOD_CHANGED');
  }
 }

@@ -25,7 +25,7 @@
         }
       },
       "expected_paths": {
-        "version": "decline-content-daily-20261115",
+        "version": "decline-content-exact-percent-20261122",
         "metrics.alerts": 1,
         "metrics.points_checked": 2,
         "detail.alerts.0.change_percent": -20,
@@ -58,7 +58,7 @@
         }
       },
       "counterexample_expected_paths": {
-        "version": "decline-content-daily-20261115",
+        "version": "decline-content-exact-percent-20261122",
         "metrics.alerts": 0,
         "detail.alerts": [],
         "recommendations": []

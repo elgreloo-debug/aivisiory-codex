@@ -129,7 +129,7 @@ $ids=[];foreach(['en','ru','uk','ua'] as $lang)$ids[$lang]=AIVisiory\\ServiceWor
             (OUT / ('decline-max-' + lang + '.txt')).write_text(text)
             check('PDF nonempty pages ' + lang, len(reader.pages) > 1 and all((x.extract_text() or '').strip() for x in reader.pages))
             check('all 364 PDF dates retained ' + lang, all(d in text for d in expected_dates))
-            check('PDF method retained ' + lang, 'decline-strict-input-20261113' in text)
+            check('PDF method retained ' + lang, 'decline-exact-percent-20261122' in text)
             check('PDF numeric decline retained ' + lang, '-50' in text)
             if readable:
                 normalized = ' '.join(text.split())
