@@ -41,6 +41,26 @@ function check(ok,label){assert.ok(ok,label);checks++;}
   await begin();await select('job-B');await select('job-A');before=await state();await release(false);await until(async()=>{const t=await state();return t.background>before.background;});s=await state();
   check(s.job==='job-A'&&s.message===before.message&&s.watch===before.watch,'selection generation protects A-B-A context change '+lang);
   check(s.calls.length===14&&s.calls.filter(c=>c.action==='confirm').length===7&&s.calls.every(c=>c.url==='/aivisiory/api/job-billing'&&['quote','confirm'].includes(c.action)),'only explicit fixture confirmations, no auto retry/cancel/refund '+lang);
+  const cancelBegin=async()=>{await select('job-A');await evaluate("document.getElementById('billing-cancel').click()");await until(()=>evaluate("window.__pending.length===1"));};
+  const cancelRelease=async failure=>evaluate(failure?"window.__pending.shift().reject(Error('fixture cancellation uncertainty'))":"window.__pending.shift().resolve(new Response(JSON.stringify({job:{job_id:'job-A',status:'REJECTED'}}),{status:200}))");
+  for(const failure of [false,true]){
+   await cancelBegin();await select('job-B');before=await state();await cancelRelease(failure);await until(async()=>{const t=await state();return t.message!==before.message||t.background>before.background;});s=await state();
+   check(s.job==='job-B'&&s.message===before.message&&s.watch===before.watch,'late cancellation preserves new job for success/error '+lang+' '+failure);
+   check(s.notice===({en:'Check the cancellation outcome for job-A in history. Your current selection is unchanged.',ru:'Проверьте результат отмены job-A в истории. Текущий выбор сохранён.',uk:'Перевірте результат скасування job-A в історії. Поточний вибір збережено.',ua:'Перевірте результат скасування job-A в історії. Поточний вибір збережено.'})[lang]&&s.role==='status','neutral cancellation outcome notice '+lang+' '+failure);
+   await until(async()=>{const t=await state();return t.reads>before.reads;});check((await state()).job==='job-B','cancellation refresh does not select old job '+lang+' '+failure);
+  }
+  for(const failure of [false,true]){
+   await cancelBegin();before=await state();await cancelRelease(failure);await until(async()=>{const t=await state();return t.watch>before.watch;});s=await state();
+   check(s.job==='job-A'&&s.message===(failure?genericError:({en:'Cancelled',ru:'Отменено',uk:'Скасовано',ua:'Скасовано'})[lang])&&s.background===before.background,'current cancellation success/error remains visible '+lang+' '+failure);
+  }
+  for(const change of ["document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:99}}))","document.dispatchEvent(new CustomEvent('workbench-job-watch',{detail:{job_id:'job-B'}}))"]){
+   await cancelBegin();await evaluate(change);before=await state();await cancelRelease(false);await until(async()=>{const t=await state();return t.background>before.background;});s=await state();
+   check(s.job===before.job&&s.message===before.message&&s.watch===before.watch&&s.hidden&&!s.consent,'saved report/history choice survives late cancellation '+lang);
+  }
+  await cancelBegin();await select('job-B');await select('job-A');before=await state();await cancelRelease(false);await until(async()=>{const t=await state();return t.background>before.background;});s=await state();
+  check(s.message===before.message&&s.watch===before.watch,'A-B-A cancellation selection generation '+lang);
+  check(s.calls.length===21&&s.calls.slice(14).every(c=>c.url==='/aivisiory/api/offline-jobs'&&c.action==='cancel'&&c.job==='job-A'),'only seven explicit fixture cancellations, no retries or refund requests '+lang);
+
  }finally{if(browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:999999,method:'Browser.close'}));else browser.kill();const timer=setTimeout(()=>browser.kill(),5000);await exited;clearTimeout(timer);}if(ws)ws.close();}
 }}finally{await new Promise(r=>server.close(r));fs.rmSync(temp,{recursive:true,force:true,maxRetries:20,retryDelay:200});}
-console.log(JSON.stringify({status:'PASS',checks,locales:Object.keys(errors),scope:'real Chrome UI/history with financial and history response doubles; stale confirmation awareness, preserved new selection, no real API/charge or automatic retry/refund'}));})().catch(e=>{console.error(e.message);process.exitCode=1;});
+console.log(JSON.stringify({status:'PASS',checks,locales:Object.keys(errors),scope:'real Chrome UI/history with financial and history response doubles; stale confirmation/cancellation awareness, preserved new selection, no real API/charge or automatic retry/refund'}));})().catch(e=>{console.error(e.message);process.exitCode=1;});
