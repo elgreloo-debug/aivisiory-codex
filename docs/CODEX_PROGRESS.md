@@ -1,5 +1,13 @@
 # Точка продолжения Codex — 17 ноября 2026
 
+## P0/P05: авторизованная browser Fetch-пагинация
+
+От canonical `33a1b6af`: новая guarded CLI-fixture создаёт 21 собственный decline-отчёт + отчёт другого пользователя, PHP-сессию и временный HTTP server; затем удаляет только свои данные/сессию. Chromium использует настоящие service-workbench.js/dataset-comparison.js, API local-reports и MySQL: серверная первая страница → Fetch append → выбор baseline/current → replace/oldest sort. EN/RU/UK/UA; anonymous401, чужой report denied, membership revocation403. Snapshot всех fixture report_json после действий совпадает; cleanup проверен. Локально 33 PASS. Причина первого browser timeout — proxy при обращении к private Docker IP; --no-proxy-server ограничивает тест прямым локальным соединением. Runtime продукта не менялся.
+
+Тестовая страница использует реальные View::rows/DatasetComparisonView и минимальную scaffold формы; это не полный analysis_workspace, все режимы, реальные клиенты, визуальная или PDF/UA приёмка. Первый CI: 33 assertions PASS, но cleanup FAIL (Chrome ещё пишет профиль). Исправлено штатное Browser.close перед удалением профиля, PASS печатается только после cleanup. Итог нового CI PENDING; первый сбой не скрыт. Следующий P0: predicate→oracle→surface и полная смысловая область P05; manual/browser/PDF/реальные источники и restore с maintenance-правами остаются открытыми. Полные 0/35,0/349, NO_GO; local queue 8/31 не повышена.
+
+PR22 подтверждён: merge `33a1b6afb8150270850ef2fb7c5e08965f762689`, 7/7 CI на head и merge; реальный Chrome DOM и comparison-language/PDF text regression PASS (журналы/подтверждение в PR22). Предыдущая PENDING запись ниже историческая.
+
 ## P0/P05: выбор локализованных отчётов для сравнения
 
 Найден реальный UI-дефект: comparison JS распознавал технический service ID в видимом заголовке, уже заменённом локализованным названием. Выбор отчёта пропадал. Перенесены только три совместимые правки из сохранённого stash: data-service в PHP rows и Fetch history, binding по стабильному ID. Сам stash и чужие proofs сохранены; старые статусы 10/31 не перенесены.
