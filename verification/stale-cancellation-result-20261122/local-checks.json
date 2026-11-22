@@ -1,0 +1,42 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "ce5ac4d16d43d3060d23d837b1fcb27eafe7c5d0",
+  "reproduction": "Before fix: late cancellation preserves new job for success/error en false FAIL",
+  "chrome_ui_checks": 96,
+  "breakdown": {
+    "confirmation": 48,
+    "cancellation": 48
+  },
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "response_doubles": [
+    "financial API",
+    "cancellation API",
+    "history API"
+  ],
+  "real_financial_endpoint_contacted": false,
+  "coverage": [
+    "late cancellation success/error preserves new selection and status",
+    "neutral localized accessible cancellation notice; passive history refresh",
+    "current success/error controls",
+    "new saved report/history selection and A-B-A generation guard",
+    "seven explicit cancellations per locale; no retry/refund requests"
+  ],
+  "regressions": {
+    "quote_ui": 40,
+    "method_message_ui": 16
+  },
+  "ci": "PENDING",
+  "limitations": [
+    "UI response doubles, not financial backend/payment E2E",
+    "Full0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "sha256": {
+    "public/assets/js/offline-billing.js": "6dfd66f76796ddbf3305c5b982724af2a45a8c43cf6e211d2efe209b3bccaf4f",
+    "tests/browser_stale_confirmation_20261122.cjs": "0ce6c9a03fbfa300e79fd13b20b3b6dcfaaac43f23833c2fa1cec6d4b5ea1bbb"
+  }
+}

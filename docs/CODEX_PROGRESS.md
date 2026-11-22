@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: позднее подтверждение сохраняет текущий выбор
+## Текущий этап: поздняя отмена сохраняет текущий выбор
 
-От canonical `408f7d27`: подтверждение job-A после выбора B больше не сбрасывает B и не показывает под ним «средства зарезервированы». Запрос связан с job/token на момент клика; поздний success/error даёт нейтральное доступное уведомление проверить A в истории и пассивно обновляет историю без переключения выбора. Автоповторов, отмен и возвратов нет; серверные финансовые контракты не менялись.
+От canonical `ce5ac4d1`: воспроизведено — ответ отмены A после выбора B показывал «отменено» под B и переключал наблюдение. Callback теперь связан с исходным job/generation; поздний success/error сохраняет новый выбор, показывает нейтральное уведомление проверить результат отмены A в истории и обновляет историю без выбора A. Актуальные success/error сохранены; серверная отмена/возвраты не менялись, автоповторов нет.
 
-[Локальный журнал](../verification/stale-confirmation-result-20261122/local-checks.json):48 Chrome UI checks EN/RU/UK/UA с подставными финансовыми/history ответами PASS; старый JS воспроизводит FAIL. Quote40,method-message16 и actual preparation Chrome/HTTP/MySQL62 PASS. Это не financial backend/payment E2E. CI PENDING; полная приёмка0/35,0/349,NO_GO/local8/31 неизменна.
+[Локальный журнал](../verification/stale-cancellation-result-20261122/local-checks.json):96 Chrome checks EN/RU/UK/UA (48confirmation+48cancellation) с подставными финансовыми/history ответами PASS; до исправления cancellation assertion FAIL. Quote40 иmethod-message16 PASS; syntax/diff-check PASS. Новый CI PENDING. Не financial backend/payment E2E;0/35,0/349,NO_GO/local8/31 неизменны.
 
-Следующее: оставшиеся P05 semantic/security gates и асинхронные UI-границы по риску. Manual/PDF-UA/real source/restore открыты; production/реальные API/платежи выключены.
+Следующее: P05 semantic/security gates и оставшиеся асинхронные границы по риску. Manual/PDF-UA/real source/restore открыты; production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR34:`ce5ac4d1`,7/7 head+merge: позднее подтверждение A сохраняет выбор B,нейтральное уведомление+пассивная история;48Chrome UI checks сresponse doubles. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45043382618).
 
 - PR33:`408f7d27`,7/7 head+merge: quote связан с исходным job/generation;40 Chrome response-double checks. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45037959780).
 
