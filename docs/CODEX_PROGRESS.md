@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: decline row cap до клиентской отправки
+## Текущий этап: строгий UTF-8 файлов до нормализации
 
-От canonical `e7789e47`: схема обоих decline-режимов и сервер ограничены365точками,но CSV preview допускал1000 и импорт366 не помечался ошибкой. Workbench проверяет maxItems выбранной зарегистрированной схемы при JSON/CSV import и после collectProfileData перед POST. Неизвестный/невалидный limit блокирует dispatch;данные не обрезаются. Серверная365-граница,методики,Store/ACL/финансы не менялись.
+От canonical `59064f48`: File.text() заменял повреждённые байты на U+FFFD. Теперь Workbench читает arrayBuffer и декодирует UTF-8 с fatal:true; JSON/CSV с неверной кодировкой получают EN/RU/UK/UA ошибку без изменения редактора и POST. Проверка поколения остаётся до декодирования; поздний старый файл не повреждает новый выбор. BOM и корректный Unicode поддерживаются.
 
-[Receipt](../verification/decline-history-client-cap-20261122/local-checks.json):старыйJS FAIL366JSON file preflight;новый91actual Chrome/PHP/HTTP/MySQL checks PASS:EN/RU/UK/UA×generic/content×JSON/CSV,16explicit365 saves201,366file/raw/profile inputs noPOST,8directJS-bypass server422,missinglimit failclosed. Fixture использует настоящие FormSchemas;ошибка проверяется на отрисованном history field. Save/filter62,history58,preparation62 иsyntax/diff-check PASS. Новый CI PENDING. Fixture page,неfullworkspace/P05/manual/PDF-UA/real-source приёмка;0/35,0/349,NO_GO/local8/31 неизменны.
+[Receipt](../verification/strict-file-utf8-20261122/local-checks.json):140 actual Chrome/PHP/HTTP/MySQL checks PASS,16 explicit saves,8 server row-cap422 и1 raw malformed UTF-8 server422;4locale×2decline branches×JSON/CSV. Unicode проверен в редакторе обоих режимов и сохранённом content provenance;generic по прежней схеме исключает source context. GSC JSON/CSV — только загрузка. Задержка File.arrayBuffer контролируется тестом; API response doubles отсутствуют. Save/filter62,history58,preparation62 иsyntax PASS. Исторический Python harness адаптирован к arrayBuffer,проверен только AST. CI нового SHA PENDING. Полная приёмка0/35,0/349,NO_GO/local8/31 неизменна.
 
-Следующее: оставшиеся P05/security predicates и независимые клиентские границы;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
+Следующее: оставшиеся P05/security predicates;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR42:`59064f48`,7/7 head+merge:365-point client preflight по схеме,366 noPOST,91 actual checks/16saves;save/filter62,history58,preparation62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45078000615).
 
 - PR41:`e7789e47`,7/7 head+merge:latest submitted history filter queued behind busy,62actual save/filter checks;история58/preparation62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45071227873).
 

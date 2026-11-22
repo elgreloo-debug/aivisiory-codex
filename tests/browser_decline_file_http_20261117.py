@@ -103,8 +103,8 @@ try:
                     stored=context.request.get(base+'/api/local-reports?report_kind=service&project_id='+str(project)+'&report_id='+str(report))
                     check('prior report immutable '+name,stored.status==200 and stored.json()['result']==original)
             prepare(lang,0);upload('json',0)
-            # Reproduce delayed read: old selection must never overwrite a newer file.
-            page.evaluate("()=>{const original=File.prototype.text;File.prototype.text=function(){if(this.name==='slow.json')return new Promise(resolve=>window.finishSlow=()=>resolve(JSON.stringify({history:[{date:'2026-01-01',value:999},{date:'2026-01-02',value:1}]})));return original.call(this)}}")
+            # Reproduce delayed byte read: old selection must never overwrite a newer file.
+            page.evaluate("()=>{const original=File.prototype.arrayBuffer;File.prototype.arrayBuffer=function(){if(this.name==='slow.json')return new Promise(resolve=>window.finishSlow=()=>resolve(new TextEncoder().encode(JSON.stringify({history:[{date:'2026-01-01',value:999},{date:'2026-01-02',value:1}]})).buffer));return original.call(this)}}")
             page.locator('#service-data-file').set_input_files({'name':'slow.json','mimeType':'application/json','buffer':b'{}'})
             page.wait_for_function('()=>typeof window.finishSlow==="function"')
             check('read in progress disables run '+lang,page.locator('#service-run').is_disabled())

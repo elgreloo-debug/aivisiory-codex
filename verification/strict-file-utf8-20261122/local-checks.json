@@ -1,0 +1,25 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "59064f487b75b6c03d0fad59d460db72dafb5256",
+  "defect": "File.text silently replaces malformed UTF-8 bytes; pre-fix actual browser assertion failed",
+  "checks": {
+    "actual_encoding_and_cap": 140,
+    "actual_save_filters": 62,
+    "actual_history": 58,
+    "actual_preparation": 62,
+    "syntax": "JS/PHP/Python AST and diff PASS"
+  },
+  "scope": "4 locales,2decline branches,JSON/CSV,16real saves;valid BOM/Unicode;content provenance;generic schema omits context;GSC load only;8row-cap422+1rawUTF8422;controlled stale File.arrayBuffer Promise;no API response doubles",
+  "limits": [
+    "component fixture,not full workspace",
+    "historical Python harness AST only",
+    "no real API/payments/production",
+    "full acceptance0/35,0/349,NO_GO;local8/31 unchanged"
+  ],
+  "sha256": {
+    "public/assets/js/service-workbench.js": "4ef8ab6e41da73837890ac5fea150c9e5951b662f2596ed141924d8060b1a984",
+    "src/ServiceWorkbench/Text.php": "83567b5e5dcd3dcd2385560b26e3aaf6ce49526084c0b9b3f16c28026d5ce489",
+    "tests/browser_decline_history_cap_20261122.cjs": "5de7f383f1e74cbbd3cfeb56b86b9d710a1f3423d2903f3804d6fff8cfd43b0c",
+    "tests/browser_decline_file_http_20261117.py": "09f14971d50a4550495a9c863b87770874032c5bb46cd29276899c9ca1033c25"
+  }
+}
