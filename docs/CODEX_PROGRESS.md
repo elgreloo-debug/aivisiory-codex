@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: точная JSON-привязка входа и durable данных
+## Текущий этап: позднее сохранение не заменяет новый ввод
 
-От canonical `165085ca`: воспроизведён P0 при PHP serialize_precision=3 —0.08 и0.08000000000000002 давали разные alert counts(1/0),но одинаковый input digest и ошибочный replay. Общий scoped JSON encoder использует−1 с finally restore,сохраняя flags/key order. Применён к Store digest/result,JobBridge binding,offline input/result serialization иlocal API JSON. При default−1 байты прежние; алгоритм/версии методик ифинансовая модель не менялись. История не переписывается; уже округлённые исторические значения не восстановлены,при сомнении требуется новый анализ исходных данных.
+От canonical `76e44059`: реальный задержанный save201 после редактирования заменял результат/PDF/CSV/URL и посылал workbench-saved для старого ввода. Workbench теперь связывает callback с generation формы,услугой и URL; после изменения старый success подтверждается нейтрально через историю без смены текущего результата/источника задания. Старый error не отмечает новый ввод;актуальные success/error прежние. После смены ввода до получения retry-key запрос не отправляется. Никаких автоматических повторов/отмен/платежей;серверные ACL/Store/методики не менялись.
 
-[Receipt](../verification/lossless-report-binding-20261122/local-checks.json):доfix DISTINCT_INPUT_REPLAYED FAIL;после506 actual PHP/MySQL/HTTP/child checks сprecision3 PASS:разные входы конфликтуют,wronginput не связывается,тот же вход replay после смены ini,числа/alerts не округляются. JSON37,default numeric480,quality468,method48,worker lifecycle88 PASS;syntax/diff-check PASS. Новый CI PENDING. Scope EN,дваorigin;неUI/PDF/полныйsecurity/P05.0/35,0/349,NO_GO/local8/31 неизменны.
+[Receipt](../verification/workbench-save-selection-20261122/local-checks.json):55 actual Chrome/PHP-session/HTTP/MySQL checks EN/RU/UK/UA PASS,17 explicit saved reports,real201/422 held at response stage,real history403 afterrevocation. No response doubles. OldJS воспроизводит FAIL;source history неизменна,no jobs/wallet. Existing actual history58 иpreparation62 PASS;syntax/diff-check PASS. Новый CI PENDING. Fixture page,неfullworkspace/manual/PDF-UA/P05;0/35,0/349,NO_GO/local8/31 неизменны.
 
-Следующее: оставшиеся P05 semantic/security predicates;внешние manual/PDF-UA/real source/restore/host гейты открыты. Production/реальные API/платежи выключены.
+Следующее: оставшиеся P05 semantic/security predicates и async boundaries по риску;manual/PDF-UA/real source/restore/host открыты. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR37:`76e44059`,7/7 head,8/8 merge сcontainer recovery:lossless JSON binding/durable/API;precision506/20,JSON37 иquality468 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45048923648). Historical rounding не восстановлено.
 
 - PR36:`165085ca`,7/7 head+merge:468 quality/advice controls/12EN profiles черезactual HTTP/MySQL/child,positive clean иnegative incomplete/sampled. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45048317700).
 
