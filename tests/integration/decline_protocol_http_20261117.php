@@ -77,7 +77,7 @@ try{
  protocolHttpCheck(isset($savedReply['report_id'])&&(int)$savedReply['report_id']>0,'valid HTTP report identifier');
  $count->execute([$f->tenant]);
  protocolHttpCheck((int)$count->fetchColumn()===$beforeValid+1,'valid saved HTTP creates exactly one report');
- protocolHttpCheck(($savedReply['charged_cents']??null)===0&&($savedReply['billing_status']??null)==='NOT_BILLABLE','local saved HTTP does not charge'); 
+ protocolHttpCheck(($savedReply['charged_cents']??null)===0&&($savedReply['billing_status']??null)==='NOT_BILLABLE','local saved HTTP does not charge');
  // Verify the persisted report is actually readable through the ACL-aware store.
  require_once __DIR__.'/../../src/ServiceWorkbench/Store.php';
  $persisted=\AIVisiory\ServiceWorkbench\Store::get($db,$f->tenant,$u,$p,(int)$savedReply['report_id']);
