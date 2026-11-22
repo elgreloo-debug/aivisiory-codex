@@ -1,15 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: восстановить canonical Chrome CI
+## Текущий этап: поздний quote не относится к новому job
 
-PR31 head7/7PASS,ноcanonical `c1826e87`6/7:offline-regression упал сfetch failed при начальном DevTools HTTP discovery,доUI assertions. Harness ждал толькоport file. Общий helper теперь ждёт HTTP-ready/page websocket врамках startup deadline,проверяетchild exit;UI assertions/API операции не повторяются. Применён к4активнымChrome harnesses.
+От canonical `15b4cc6a`: воспроизведён UI-дефект — поздняя цена job-A предлагалась при выбранном job-B,аpending.job брался из поля послеawait. Quote теперь принимается только при совпадении job ID отправки иselection generation;pending связан сзахваченным job. Старые success/error послесмены job/report/history игнорируются;fresh quote требует fresh consent,ошибкаактуальногозапроса сохраняется. Server price/reserve/confirmation contracts не менялись,автоподтверждения/повторы не добавлены.
 
-[Локальный журнал](../verification/chrome-cdp-readiness-20261122/local-checks.json):actual loopback readiness(delayed file→503→empty targets→ready page),child exit/timeout failclosed;real Chrome comparison4locales,method UI16,response-double scope;actual history58 иpreparation races62 PASS. Product runtime не изменён. Новый CI PENDING;не объявлять старый canonical PASS.
+[Локальный журнал](../verification/stale-job-quote-20261122/local-checks.json):40 real Chrome UI checks сdeferred response doubles EN/RU/UK/UA PASS,старыйJS FAIL первогоstale-offer assertion. Quote test не вызывает финансовыеendpoints. Method-message16 иactual preparation Chrome/HTTP/MySQL62 PASS;JS syntax/YAML/diff-check PASS. Новый CI PENDING. Неfinancial backend/payment E2E иневсеbilling races;full0/35,0/349,NO_GO/local8/31 не повышены.
 
-Следующее: подтверждённый quote UI race(поздняя цена job-A предлагается при выбранном job-B). Новый failing Chrome test сохранён отдельно untracked;quote runtime ещё не исправлен. Проверка изолирована response doubles,финансовыеAPI не вызываются. Затем оставшиеся P05/security критерии. Manual/PDF-UA/real source/restore открыты.0/35,0/349,NO_GO;local8/31 без изменений.
+Следующее: оставшиеся P05 semantic/security gates иасинхронные UI-границы по риску. Manual/PDF-UA/real source/restore открыты. Production/реальныеAPI/платежи выключены.
 
 ## Подтверждённые канонические этапы
 
+- PR32:`15b4cc6a`,7/7 head+merge. Общий bounded DevTools HTTP/page readiness helper для4active Chrome harnesses;child-exit/timeout failclosed,UI assertions не повторяются. Readiness loopback regression,comparison locales,UI16,actual history58/preparation62 PASS. [Receipt](../verification/chrome-cdp-readiness-20261122/local-checks.json),[canonical CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45037303447). Исправляет startup failure PR31;старыйSHA всёравно6/7.
 - PR31:`c1826e87`,head7/7,canonical6/7FAIL(см.текущийремонт). Generation guard дляpreparation,62 real Chrome/PHP/HTTP/MySQL checks/4locale:stale409/200,manual/history selection,immutable reports,no wallet/billing links;component fixture page,неfull workspace.
 - PR30:`eb465167`,7/7 head+merge.API409 REPORT_METHOD_CHANGED ипонятный EN/RU/UK/UA UI;48 actual HTTP/MySQL+16isolated Chrome checks. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45022710928).
 - PR29:`c2d0cda2`,7/7 head,8/8 merge сcontainer recovery.Новые decline method IDs,legacy read/budgets,prepare/pre-claim denial безизмененияVALIDATED/revision/input/source.46transition+47maximum PASS.ПервыйCI PDF_TOO_LARGE исправлен registry-based content dedup без повышениялимитов. [Receipt](../verification/decline-method-transition-20261122/local-checks.json),[repair](../verification/decline-method-transition-20261122/pdf-version-repair.json).

@@ -1,0 +1,36 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "15b4cc6a72abffc70b2ad82899e9b898b3999536",
+  "reproduction": "Previous quote callback accepts delayed job-A price while job-B is selected; new stale-offer assertion fails before fix",
+  "real_chrome_ui_checks": 40,
+  "uses_deferred_response_doubles": true,
+  "financial_endpoints_contacted_by_quote_test": false,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "coverage": [
+    "dispatch-time job and selection generation bind quote acceptance",
+    "stale success/error ignored after job/report/history change",
+    "direct job-field replacement also protected",
+    "fresh quote needs fresh consent; current failure remains visible",
+    "only explicit fixture quote requests, no confirmation/funding/retry dispatch"
+  ],
+  "regressions": {
+    "method_message_ui_checks_with_response_doubles": 16,
+    "actual_preparation_browser_http_mysql_checks": 62
+  },
+  "server_price_reservation_confirmation_contracts_changed": false,
+  "ci": "PENDING",
+  "limitations": [
+    "Isolated UI response doubles, not real financial backend or payment E2E",
+    "Does not certify every asynchronous billing action",
+    "0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "source_sha256": {
+    "public/assets/js/offline-billing.js": "33fe3c20e94b5f256247f028ffa32ec4e3bc472659715a409801b7af409ff437",
+    "tests/browser_stale_quote_20261122.cjs": "7ded1ea0a1fef6d44ee4993bcaec8eb3aabf83325de6449df27ba3094032fcc7"
+  }
+}
