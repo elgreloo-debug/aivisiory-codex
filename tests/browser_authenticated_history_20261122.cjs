@@ -1,0 +1,50 @@
+'use strict';
+// Actual PHP session, disposable MySQL reports, production JS and production history API.
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process'),readline=require('node:readline'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'aivisiory-auth-history-'));
+const container=process.env.AIVISIORY_BROWSER_CONTAINER;
+const args=container?['--host=unix:///var/run/docker.sock','exec','-i','-e','AIVISIORY_DISPOSABLE_DB=YES','-e','AIVISIORY_BROWSER_BIND=0.0.0.0',container,'php','tests/support/AuthenticatedHistoryFixture20261122.php']:['tests/support/AuthenticatedHistoryFixture20261122.php'];
+const fixture=cp.spawn(container?'docker':'php',args,{cwd:root,stdio:['pipe','pipe','inherit']});
+const lines=readline.createInterface({input:fixture.stdout}),queue=[],waiting=[];lines.on('line',line=>{if(waiting.length)waiting.shift()(line);else queue.push(line);});
+let fixtureExited=false;const fixtureDone=new Promise(r=>fixture.once('exit',code=>{fixtureExited=true;r(code);}));
+const next=()=>Promise.race([queue.length?Promise.resolve(queue.shift()):new Promise(r=>waiting.push(r)),new Promise((_,j)=>{const timer=setTimeout(()=>j(Error('Fixture output timeout')),20000);timer.unref();})]);
+const until=async(fn)=>{const end=Date.now()+20000;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,60));}throw Error('Browser wait timeout');};
+let browser,ws;let checks=0;function check(ok,label){assert.ok(ok,label);checks++;}
+(async()=>{try{
+ const ids=JSON.parse(await next());const host=process.env.AIVISIORY_BROWSER_HOST||'127.0.0.1',base='http://'+host+':'+ids.port;
+ browser=cp.spawn(process.env.CHROME_BIN||'/usr/bin/chromium',['--no-proxy-server','--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+path.join(temp,'profile'),'about:blank'],{stdio:'ignore'});
+ const portFile=path.join(temp,'profile','DevToolsActivePort');await until(()=>fs.existsSync(portFile));const port=fs.readFileSync(portFile,'utf8').split('\n')[0];const targets=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();
+ ws=new WebSocket(targets.find(x=>x.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+ let seq=0;const pending=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')console.error(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
+ const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
+ const evaluate=async(expression)=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error('Browser evaluation failed');return r.result.value;};
+ await send('Runtime.enable');await send('Network.enable');await send('Network.setCookie',{name:'PHPSESSID',value:ids.sid,url:base,httpOnly:true,sameSite:'Lax'});
+ const api=base+'/aivisiory/api/local-reports?report_kind=service&project_id='+ids.project;
+ check((await fetch(api)).status===401,'anonymous API denied');
+ for(const lang of ['en','ru','uk','ua']){
+  const navigation=await send('Page.navigate',{url:base+'/__history-fixture?project_id='+ids.project+'&lang='+lang});if(navigation.errorText)throw Error('Navigation '+navigation.errorText);
+  await until(()=>evaluate("document.readyState==='complete'&&document.querySelectorAll('#service-report-list [data-row] button').length===40"));
+  check(await evaluate("document.querySelectorAll('#service-report-list [data-row]').length===20"),'server first page '+lang);
+  await evaluate("document.querySelector('#service-pages button[data-append]').click()");
+  await until(()=>evaluate("document.querySelectorAll('#service-report-list [data-row]').length===21"));
+  const state=await evaluate(`(()=>{const rows=[...document.querySelectorAll('#service-report-list [data-row]')];return rows.map(r=>({id:Number(r.dataset.row),service:r.dataset.service,buttons:r.querySelectorAll('button').length}));})()`);
+  check(state.every(r=>r.service==='decline_detection'&&r.buttons===2),'Fetch rows carry ID and bound controls '+lang);
+  check(new Set(state.map(r=>r.id)).size===21&&!state.some(r=>r.id===ids.foreign),'no duplicate or other-user rows '+lang);
+  check(state[state.length-1].id===ids.ids[0],'stable descending page boundary '+lang);
+  await evaluate("(()=>{const r=document.querySelector('#service-report-list [data-row]:last-child');r.querySelector('button').click();r.querySelectorAll('button')[1].click();})()");
+  check(await evaluate(`(()=>{const f=document.getElementById('dataset-comparison-form');return f.elements.namedItem('compare_baseline').value==='${ids.ids[0]}'&&f.elements.namedItem('compare_current').value==='${ids.ids[0]}'&&f.elements.namedItem('group_by').value==='__metrics';})()`),'Fetch row selection '+lang);
+  // Exercise replacement mode and server allowlisted sort, retaining comparison bindings.
+  await evaluate("(()=>{const f=document.getElementById('service-filter');f.elements.namedItem('sort').value='oldest';f.requestSubmit();})()");
+  await until(()=>evaluate(`Number(document.querySelector('#service-report-list [data-row]')?.dataset.row)===${ids.ids[0]}&&document.querySelectorAll('#service-report-list [data-row]').length===20`));
+  check(await evaluate("document.querySelectorAll('#service-report-list [data-row] button').length===40"),'replacement controls '+lang);
+  check(await evaluate(`(async()=>{const r=await fetch('/aivisiory/api/local-reports?report_kind=service&project_id=${ids.project}&report_id=${ids.foreign}');return r.status===404||r.status===403;})()`),'other-user report denied '+lang);
+ }
+ fixture.stdin.write('revoke\n');check(await next()==='REVOKED','membership revoked');
+ check(await evaluate(`(async()=>{const r=await fetch('/aivisiory/api/local-reports?report_kind=service&project_id=${ids.project}');return r.status===403;})()`),'revoked membership denied');
+ fixture.stdin.write('finish\n');fixture.stdin.end();check(await next()==='CLEAN_READONLY','stored report JSON unchanged');check(await fixtureDone===0,'fixture cleanup complete');
+ console.log(JSON.stringify({status:'PASS',checks,locales:['en','ru','uk','ua'],scope:'authenticated real HTTP/Fetch/MySQL history append, replacement/sort, comparison selection, user isolation and membership revocation; fixture page, not full workspace acceptance'}));
+}finally{
+ if(ws)ws.close();if(browser&&browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));browser.kill();await exited;}
+ if(!fixtureExited){fixture.stdin.end('finish\n');await Promise.race([fixtureDone,new Promise(r=>setTimeout(r,5000))]);if(!fixtureExited)fixture.kill();}
+ lines.close();fs.rmSync(temp,{recursive:true,force:true,maxRetries:5,retryDelay:100});
+}})().catch(e=>{console.error(e.message);process.exitCode=1;});

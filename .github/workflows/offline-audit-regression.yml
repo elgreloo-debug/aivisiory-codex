@@ -310,3 +310,13 @@ jobs:
         run: |
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test -e 'CREATE DATABASE aivisiory_migration_cli_ci'
           php tests/integration/migration_cli_integrity_20261122.php
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Authenticated Chrome Fetch history with real disposable MySQL
+        env:
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: CHROME_BIN="$(command -v google-chrome)" node tests/browser_authenticated_history_20261122.cjs
