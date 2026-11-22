@@ -38,6 +38,23 @@ final class LocalDataProcessors {
   $precision=ini_get('serialize_precision');
   try {ini_set('serialize_precision','-1');$left=self::decimalProduct($current,5);$right=self::decimalProduct($previous,4);}
   finally {if($precision!==false)ini_set('serialize_precision',$precision);}
+  return self::decimalLessOrEqual($left,$right);
+ }
+ /** Nearest hundredth of the exact canonical-decimal percentage, ties away from zero.
+  * For magnitude n/100, rounding up requires 20000*current <= (20001-2*n)*previous.
+  * Binary search is bounded to 14 comparisons, without big-number extensions or float division.
+  */
+ private static function declinePercent(float $previous,float $current):float {
+  $precision=ini_get('serialize_precision');
+  try {
+   ini_set('serialize_precision','-1');$left=self::decimalProduct($current,20000);$low=0;$high=10001;
+   while($high-$low>1){$middle=intdiv($low+$high,2);
+    if(self::decimalLessOrEqual($left,self::decimalProduct($previous,20001-2*$middle)))$low=$middle;else $high=$middle;
+   }
+   return -$low/100.0;
+  }finally{if($precision!==false)ini_set('serialize_precision',$precision);}
+ }
+ private static function decimalLessOrEqual(array $left,array $right):bool {
   $power=min($left[1],$right[1]);$a=$left[0].str_repeat('0',$left[1]-$power);$b=$right[0].str_repeat('0',$right[1]-$power);$a=ltrim($a,'0')?:'0';$b=ltrim($b,'0')?:'0';
   return strlen($a)<strlen($b)||(strlen($a)===strlen($b)&&strcmp($a,$b)<=0);
  }
@@ -113,7 +130,7 @@ final class LocalDataProcessors {
     $previous=$history[$i-1]['value'];$current=$history[$i]['value'];
     if($previous>0&&$current<$previous&&self::declineThreshold($previous,$current)){
      $from=new \DateTimeImmutable($history[$i-1]['date'],new \DateTimeZone('UTC'));$to=new \DateTimeImmutable($history[$i]['date'],new \DateTimeZone('UTC'));
-     $alerts[]=['previous_date'=>$history[$i-1]['date'],'comparison_days'=>(int)$from->diff($to)->days,'date'=>$history[$i]['date'],'previous'=>$previous,'current'=>$current,'change_percent'=>round(($current-$previous)/$previous*100,2),'severity'=>'high'];
+     $alerts[]=['previous_date'=>$history[$i-1]['date'],'comparison_days'=>(int)$from->diff($to)->days,'date'=>$history[$i]['date'],'previous'=>$previous,'current'=>$current,'change_percent'=>self::declinePercent($previous,$current),'severity'=>'high'];
     }
    }
    $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'data_quality'=>$quality,'alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20,'metrics'=>['points_checked'=>count($history),'alerts'=>count($alerts)]];

@@ -16,6 +16,8 @@ $cases=[
  ['count-below',true,9007199254740991,7205759403792792,1,-20.0],
  ['count-above',true,9007199254740991,7205759403792793,0,null],
  ['count-zero',true,0,0,0,null],
+ ['subnormal-percent',false,1e-320,8e-321,1,-20.0],
+ ['safe-count-percent',true,9007199254740000,7205309043829264,1,-20.0],
 ];
 $f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$u=$f->user;$server=null;$sid=null;$log=tempnam(sys_get_temp_dir(),'numeric-surfaces-');$oldPilot=getenv('AIVISIORY_PILOT_LIMITS');$n=0;$profiles=0;
 $check=static function(bool $ok,string $label)use(&$n):void{if(!$ok)throw new RuntimeException($label);$n++;};
@@ -42,7 +44,7 @@ try{
   $validate(Executor::run('decline_detection',$data,$p,'en'),'executor');
   [$status,$reply]=$post($data,false,bin2hex(random_bytes(16)));$check($status===200&&$reply['charged_cents']===0&&$reply['billing_status']==='NOT_BILLABLE',$label.' stateless HTTP');
   // Stateless returns the low-level processor envelope; workbench reports use detail.
-  $low=$reply['result']['result'];$check($low['metrics']['alerts']===$expected&&count($low['alerts'])===$expected,$label.' stateless oracle');
+  $low=$reply['result']['result'];$check($low['metrics']['alerts']===$expected&&count($low['alerts'])===$expected,$label.' stateless oracle');if($expected){$check((float)$low['alerts'][0]['change_percent']===$percent,$label.' stateless percent');$check((float)$low['alerts'][0]['previous']===(float)$previous&&(float)$low['alerts'][0]['current']===(float)$current,$label.' stateless numeric identity');}
   $key=bin2hex(random_bytes(16));$id=Store::save($db,$f->tenant,$u,$p,'decline_detection',$data,$key,'en')['report_id'];$before=Store::get($db,$f->tenant,$u,$p,$id);$validate($before['result'],'store');
   [$status,$reply]=$post($data,true,$key);$check($status===200&&$reply['replayed']===true&&$reply['report_id']===$id&&$reply['charged_cents']===0,$label.' saved HTTP replay');$validate($reply['saved']['result'],'saved HTTP');
   $job=JobBridge::prepare($db,$f->tenant,$u,$p,$id,$data,'en');$run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);$check($run['status']==='SUCCEEDED'&&$run['stop_confirmed']&&($run['billing']['decision']??null)==='NO_BILLING_LINK',$label.' actual child');

@@ -1,0 +1,48 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "94fd667c055d69ca5f7fba1c174962b666592cf0",
+  "defect_examples": [
+    {
+      "previous": 9007199254740000,
+      "current": 7205309043829264,
+      "old_percent": -20.01,
+      "expected_percent": -20.0
+    },
+    {
+      "previous": "1e-320",
+      "current": "8e-321",
+      "old_percent": -20.01,
+      "expected_percent": -20.0
+    }
+  ],
+  "independent_fraction_cases": 266,
+  "surface_assertions": 480,
+  "surface_profiles": 20,
+  "regressions": {
+    "numeric": 20,
+    "content_daily": 18,
+    "specific_advice": 106,
+    "content_quality": 52
+  },
+  "processor_maximum_row_measurement": {
+    "points": 365,
+    "alerts": 364,
+    "percent_each": -50,
+    "elapsed_ms": 11.347,
+    "peak_bytes": 2097152,
+    "scope": "local processor, not host/worker SLA"
+  },
+  "historical_reports_rewritten": false,
+  "ci": "PENDING",
+  "limitations": [
+    "Exact canonical-decimal rounding contract, not all service/factor acceptance",
+    "No manual/visual/PDF-UA/provider/production acceptance",
+    "0/35 services, 0/349 factors, NO_GO unchanged"
+  ],
+  "source_sha256": {
+    "src/Services/LocalDataProcessors.php": "b4ebef50ccdcb51ea652ee8086859099552af07fcb2b2ad67cbb8437ae1f7cf7",
+    "tests/decline_numeric_probe_20261117.php": "041b8df5f53847b36b8081e54212eb6a481ca37da444a38e04d62680754550c1",
+    "tests/decline_numeric_oracle_20261117.py": "3f90139b62cbb557e1d467dfda6e34de89d634ff15fa4f5a230c3e1d3a7055a2",
+    "tests/integration/decline_numeric_surfaces_20261122.php": "095bce22294abf79f41d19b24f353d4ba36ed6d1bdbe80694e1acdbbeb4ce790"
+  }
+}
