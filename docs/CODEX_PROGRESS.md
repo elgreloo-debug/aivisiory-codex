@@ -1,41 +1,17 @@
-# Точка продолжения Codex — 17 ноября 2026
+# Точка продолжения Codex — 22 ноября 2026
 
-## P0/P05: авторизованная browser Fetch-пагинация
+## Текущий этап: browser comparison и отказ доступа
 
-От canonical `33a1b6af`: новая guarded CLI-fixture создаёт 21 собственный decline-отчёт + отчёт другого пользователя, PHP-сессию и временный HTTP server; затем удаляет только свои данные/сессию. Chromium использует настоящие service-workbench.js/dataset-comparison.js, API local-reports и MySQL: серверная первая страница → Fetch append → выбор baseline/current → replace/oldest sort. EN/RU/UK/UA; anonymous401, чужой report denied, membership revocation403. Snapshot всех fixture report_json после действий совпадает; cleanup проверен. Локально 33 PASS. Причина первого browser timeout — proxy при обращении к private Docker IP; --no-proxy-server ограничивает тест прямым локальным соединением. Runtime продукта не менялся.
+От canonical `b664351f`: расширен настоящий authenticated HTTP/Fetch/MySQL browser-тест. После пагинации сравниваются два разных сохранённых отчёта; независимый эталон для history100→80 — по одному alert, UI показывает1→1. В EN/RU/UK/UA проверены редактирование→сброс старого результата/PDF-ссылки, foreign comparison API403/404 без comparison payload, отсутствие stale output, восстановление после отказа и отзыв membership→очистка результата/export. Все fixture report_json неизменны, cleanup завершён. Локально58 PASS, Node syntax и diff-check PASS. Новый CI PENDING, до него этап не закрывать.
 
-Тестовая страница использует реальные View::rows/DatasetComparisonView и минимальную scaffold формы; это не полный analysis_workspace, все режимы, реальные клиенты, визуальная или PDF/UA приёмка. Первый CI: 33 assertions PASS, но cleanup FAIL (Chrome ещё пишет профиль). Исправлено штатное Browser.close перед удалением профиля, PASS печатается только после cleanup. Итог нового CI PENDING; первый сбой не скрыт. Следующий P0: predicate→oracle→surface и полная смысловая область P05; manual/browser/PDF/реальные источники и restore с maintenance-правами остаются открытыми. Полные 0/35,0/349, NO_GO; local queue 8/31 не повышена.
+Тест использует реальную PHP-сессию, View::rows, DatasetComparisonView, production JS и API local-reports, disposable MySQL и временный HTTP server. Страница с минимальной scaffold формы, не полный analysis_workspace, manual/visual/PDF-UA или все режимы. Внешние API/платежи/production выключены. Следующее: oracle→surface для P05 и full security review; не повышать full gates по browser regression.
 
-PR22 подтверждён: merge `33a1b6afb8150270850ef2fb7c5e08965f762689`, 7/7 CI на head и merge; реальный Chrome DOM и comparison-language/PDF text regression PASS (журналы/подтверждение в PR22). Предыдущая PENDING запись ниже историческая.
+## Подтверждённые PR канонической ветки
 
-## P0/P05: выбор локализованных отчётов для сравнения
-
-Найден реальный UI-дефект: comparison JS распознавал технический service ID в видимом заголовке, уже заменённом локализованным названием. Выбор отчёта пропадал. Перенесены только три совместимые правки из сохранённого stash: data-service в PHP rows и Fetch history, binding по стабильному ID. Сам stash и чужие proofs сохранены; старые статусы 10/31 не перенесены.
-
-Новый реальный Chromium regression: прежний JS FAIL, исправленный PASS EN/RU/UK/UA, шесть сервисов/обе стороны, scalar/dataset mode, добавленная строка, unsupported service и отсутствие дубликатов. Это fixture DOM с настоящими View::rows и comparison JS, не полный authenticated HTTP/Fetch или manual/browser/PDF приёмка. PHP lint, JS syntax, базовый comparison contract, YAML и diff-check PASS. Локальный reason-text PDF тест заблокирован отсутствием pdftotext в PHP-контейнере; CI с установленной утилитой PENDING. Browser test включён в CI. Полные gates не повышены.
-
-Предыдущий CLI этап: PR21 merge `1674cb4976245266b82d4aa600305b1faafd1f56`, 7/7 CI на head и merge; подтверждение в PR21 comment. Проверены хеши, explicit legacy baseline и межсоединительный nonwaiting lock на fixture SQL в отдельной пустой MySQL CI-БД. Не полная DDL/restore приёмка. PR20 merge `d68fa1cf`, 7/7 CI; 16 local MySQL metadata assertions PASS. Следующий P0: predicate→oracle→surface для P05, полный security review; restore требует maintenance-прав. 0/35, 0/349, NO_GO.
-
-## P0: MySQL-атомарность metadata миграций
-
-Новыйtargetedtest `migration_integrity_atomicity_20261122.php` проверяетреальныйSQLнаTEMPORARYтаблицах,неизменяяпостояннуюисторию.16PASS:сбойвторогоINSERT→rollbackвсейпартии,explicitbaseline,hash/origin/replay/drift/orphan/callertransaction. [Локальныйжурнал](../verification/migration-integrity-mysql-20261122/local-checks.json). TestдобавленотдельнымшагомвсуществующийdisposableMySQLCI;runtimeMigrationIntegrityнеизменён. ЭтонеDDL/restore/межсоединительнаяconcurrencyприёмка. CIновогоPRещёPENDING;full0/35,0/349неповышены.
-
-ПредыдущиеP0этапыподтверждены: [PR18](https://github.com/elgreloo-debug/aivisiory-codex/pull/18) merge`a6ca74d3`, [PR19](https://github.com/elgreloo-debug/aivisiory-codex/pull/19) merge`8cf5618c`,уобоих7/7CIнаPRheadиcanonicalmergeSHA. ИхлокальныеPENDINGreceiptsнижесохраняютсостояниенамоменткоммита,необновлённыйCIстатус.
-
-## P0: ограниченное ожидание backup-уведомления
-
-От canonical`a6ca74d3`:реальнымдочернимPHPпроцессомвоспроизведенозависаниеBackupAlertназахваченномlock. LOCK_NBвозвращаетLOCAL_ALERT_WRITE_FAILEDбезожиданияdeadline,предыдущиесостояние/журналсохраняются;schedulerсохраняетSUCCEEDEDрезультатзадачиипоказываетсбойуведомления. [Локальныепроверки](../verification/backup-alert-contention-20261122/local-checks.json):11new+10existingnotificationchecks иbackup/healthрегрессииPASS. Actualархив/DBнепроверяютсяэтимcallbackтестом. НовыйтестподключёнвautonomousCI;PRhead/mergeSHAтребуютреальногоPASS,покаPENDING. Готовность0/35,0/349неповышена.
-
-## P0: восстановление CI канонической ветки
-
-В PR-ветке от `AIVisiory.com_work_last@4f55b836` исправлен `tests/integration/decline_protocol_http_20261117.php`: удвоенный namespace separator ломал lint; MySQL numeric oracle обращался к лишнему `result`. Теперь читается реальный контракт Store и строго проверяются `NOT_BILLABLE`/0c. [Локальные журналы](../verification/canonical-ci-repair-20261122/local-checks.json):1165PHP lint,53actualHTTP/MySQL,10offlinecontracts,5migrationguards,10backupalert PASS;baseline не повышен. GitHub CI требуется на итоговом SHA PR;до его проверки PENDING. Runtime/схема/ожидание1alert не изменены. Старый незакоммиченный comparison-пакет сохранён в stash,не перенесён автоматически. Старые доказательства,оставшиеся untracked после checkout,сохранены.
-
-## Дополнение 20 ноября 2026 — локальные исправления без API
-
-В рабочей ветке исправлен fail-closed при ошибке chmod/flock в `src/Operations/BackupAlert.php` (24c3f455), а `src/MigrationIntegrity.php` теперь отклоняет отсутствующие/нечитаемые и дублирующиеся источники миграций (670fa6db). Добавлен автономный регрессионный тест `tests/migration_integrity_source_guards_20261120.php` (79ac5c44): три негативных случая до обращения к PDO. **GitHub CI и интеграционные MySQL/backup-тесты после этих изменений не подтверждены; тест в репозитории требует исполнения.** Не повышать полную приёмку: **0/35 сервисов, 0/349 факторов, NO_GO**.
-
-Следующий P0: выполнить lint и целевой тест из текущего checkout; проверить все существующие migration-integrity/backup регрессии и MySQL rollback/concurrency; исправить обнаруженное. Затем продолжить пилот `decline_detection/P05` по открытым критериям. Внешние API/платежи/production не включать.
-
+- PR23: merge `b664351f60216702fa64870036848d2f93ed6169`,7/7 CI head+merge.33 real authenticated browser checks:20→21 Fetch append/replace/oldest sort,baseline/current selection,anonymous401,other-user deny,membership403,immutable JSON/cleanup. Первый CI обнаружил ENOTEMPTY после33PASS: исправлен graceful Browser.close; PASS теперь печатается только после cleanup. Журналы merge:[offline/MySQL](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45007061202),[PHP](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45007061218).
+- PR22:`33a1b6af`,7/7 head+merge. Исправлен выбор сравнения по локализованному заголовку: стабильный data-service в server/Fetch rows. Chrome DOM regression EN/RU/UK/UA и comparison/PDF text PASS. Перенесены лишь три runtime-правки из stash; сам stash/его старые статусы и чужие proofs сохранены.
+- PR21:`1674cb49`,7/7 head+merge. CLI migration hash checks,explicit legacy baseline и nonwaiting MySQL lock; fixture SQL в отдельной пустой CI-БД. Не full DDL/restore.
+- PR20:`d68fa1cf`,7/7 head+merge.16 local MySQL metadata batch/rollback/hash assertions. PR19:`8cf5618c` backup alert LOCK_NB/child contention; PR18:`a6ca74d3` восстановление PHP lint/P05 HTTP CI. У обоих7/7 head+merge; подробности и bounded scope в PR/Git/verification.
 
 ## Порядок и ограничения
 
@@ -61,27 +37,17 @@ Restore-drill заблокирован подходящими maintenance-пра
 
 [Advice](../verification/decline-advice-local-acceptance-2026-11-17/receipt.json):1560PASS,8критериев текущего declineконтракта;№4 COMPLETE_LOCAL. НеfullP05/provider/manual/deployment. [Общий guard](../verification/local-gateway-common-guard-2026-11-17/receipt.json):закрыт пропускapi_key через action_plan,весьexecuteLocal используетbasic безнормализацииисточника.12nondecline+76decline+247fixture+16Unicode иverified/operational/batchPASS;№5PARTIAL. [25классов](../config/decline_guard_class_inventory_20261117.json):№3COMPLETE_LOCAL текущегоcanonicalконтракта,неallservices/fullP05. [Displaynames](../verification/service-display-names-2026-11-17/receipt.json):8server+4clientPASS,35rootcatalogtitlesEN/RU/UKнепустые,ID/linkнеизменны;№14PARTIAL.
 
-## Очистка диска и повтор заблокированных тестов —17 ноября
+## Исторические CLI и диск
 
-[Отчёт](../verification/disk-audit-2026-11-17/REPORT_RU.md),[receipt](../verification/disk-audit-2026-11-17/receipt.json): безопасная очистка выполнена; около380MiB чистого прироста,свободно3.28GiB. 5cache-файлов;3пустыеInnoDBтаблицы уплотнены;78таблиц/205записей сохранены,дигесты совпадают с актуальным encryptedbackup после тестов. Одна свежая backup;binlog32–34 сохранены в одном проверенном архиве47MB,закрытый34штатноpurged,активный35сохранён. Уникальные архивы/sealedproofs/ключи/данные/активныеDockerобразы не удалены. MySQL/scheduler healthy. Ранее disk-blocked canonicalCLI39+fileimport14PASS;малый профиль,неmillionload. Полная приёмка не повышена;актуальное ревью №6 ниже.
-
-## CLI:ревью применимости завершено
-
-[Proof](../verification/native-cli-applicability-final-2026-11-17/receipt.json):свереныcurrentSHAв125targeted/17nativeproofs;freshcanonical39JSONцеликом совпадает с историческимsmallprofile1001rows/32M;file14PASSпослеочистки. Native17954148bytes/7000rows/140chunks,peak6MiB under32M. Дваисторическихsourceснимка unresolved иНЕиспользуются. №6COMPLETE_LOCAL именноreview;неповышатьполныйimports:native-cli/million/host/customerexports. Queue4/31,+1.
+Ревью применимости CLI №6 COMPLETE_LOCAL, не полная приёмка импортов: [receipt](../verification/native-cli-applicability-final-2026-11-17/receipt.json). Два unresolved source-снимка не использовать. [Диск/backup, 17 ноября](../verification/disk-audit-2026-11-17/receipt.json): данные/ключи/sealed proofs сохранены; прежнее свободное место не считать текущим измерением. Сведения прежних прогонов — в Git и receipts, без повторного запуска тяжёлых нагрузок.
 
 ## Проверенные границы доступа
 
 Текущиеfixes/proofs: [linkedreport](../verification/linked-report-revocation-2026-11-17/receipt.json),[SEOclaim](../verification/seo-claim-revocation-2026-11-17/receipt.json),[genericoffline](../verification/generic-job-revocation-2026-11-17/receipt.json),[runningstop](../verification/running-job-access-stop-2026-11-17/receipt.json). Tenant/projectmembership проверяютсяenqueue/claim/commit;watchdogостанавливаетсвойchildприотзыве,резервдержитсядляreview. НеpublicRUNNINGcancel/remoteproviderfencing/fullsecurityacceptance. №5PARTIAL.
 
-## Завершена локальная устойчивость и мониторинг —№16/17
+## Завершённые локальные этапы №16–19
 
-[Отказы](../verification/local-resilience-final-2026-11-17/receipt.json):169PASS,currentactualworker/crash/SIGKILL/timeout,SQLrollback/lockrelease,ownPDOloss/handshake,connectoutage/recovery/auth,noautoretry,DEMOreserve/reconcileonce,accessrevocation. №16COMPLETE_LOCAL. Неwholehost/sharedserver/networkpartition/OOM/SLA/provideracceptance.
-
-[Мониторинг](../verification/local-monitoring-final-2026-11-17/receipt.json):199PASS(finalprofiles,повторынесуммировать). Найден/исправленреальныйпробел:FAILEDhealthприMySQLoutageнепосылалalert. Теперьhealthfailure/NEEDS_REVIEWсоздаютprivateallowlisted/deduplicatedсигнал;recoveryпроверен,uncertainнеперезапускается. Offline/SEO/syntheticGroqstale/backlog/review,readiness/notificationerrors,дисковыеboundary/privatealertsPASS. №17COMPLETE_LOCAL:локальныйspool,неemail/production/hostENOSPC/SLA. Своиfixtures/tempочищены. Очередь6/31,+2;35/349неповышены.
-
-## Lifecycle/retention —№18/19COMPLETE_LOCAL
-
-[Proof](../verification/data-lifecycle-current-2026-11-17/receipt.json):66backend+30actualHTTP+17UIpolicy;86inventory+7preview+17atomicretentionPASS. Толькосвоиfixtures:projectpurge/accountpseudonymization/CSRF/reauth/ACL/replay/schemafailclosed/childorder/holds/activework/financialexceptions/auditrollback. Retention:dryrun/age/limit/holds/idempotency/completedreportexceptions;аудитныйсбойоткатываеточистку. Тестыукреплены:глобальнаяочистканезапускаетсяприпрежнихкандидатах;HTTPoutнеперезаписываетsealedproof. ПервыйretentionFAIL —порядокfixtures,исправленбезruntimeправки. Business/legalсрокинепридуманы,автосcheduleнеактивирован;удалялитькотестовыезаписи. Удалениеаккаунтасохраняетshared/financial/audit,remoteOAuthrevocationнеподтверждён. Очередь8/31,+2;35/349неповышены.
+[Resilience](../verification/local-resilience-final-2026-11-17/receipt.json):169 PASS, №16 COMPLETE_LOCAL; не whole-host/OOM/network/SLA/provider. [Monitoring](../verification/local-monitoring-final-2026-11-17/receipt.json):199 PASS, №17 COMPLETE_LOCAL; private local spool, не production/email/SLA. [Lifecycle/retention](../verification/data-lifecycle-current-2026-11-17/receipt.json):№18/19 COMPLETE_LOCAL; проверены собственные fixtures, ACL/holds/active-work/financial exceptions/audit rollback. Business/legal сроки не определены, schedule не включён, remote OAuth revocation не подтверждён. Исторические числа не складывать с повторными запусками и не выдавать за текущий CI.
 
 ## Следующий шаг и блокеры
 

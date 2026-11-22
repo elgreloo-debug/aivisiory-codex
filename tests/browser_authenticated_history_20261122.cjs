@@ -33,6 +33,19 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   check(state[state.length-1].id===ids.ids[0],'stable descending page boundary '+lang);
   await evaluate("(()=>{const r=document.querySelector('#service-report-list [data-row]:last-child');r.querySelector('button').click();r.querySelectorAll('button')[1].click();})()");
   check(await evaluate(`(()=>{const f=document.getElementById('dataset-comparison-form');return f.elements.namedItem('compare_baseline').value==='${ids.ids[0]}'&&f.elements.namedItem('compare_current').value==='${ids.ids[0]}'&&f.elements.namedItem('group_by').value==='__metrics';})()`),'Fetch row selection '+lang);
+  await evaluate(`(()=>{const f=document.getElementById('dataset-comparison-form');f.elements.namedItem('compare_current').value='${ids.ids[1]}';f.requestSubmit();})()`);
+  await until(()=>evaluate("document.querySelector('#dataset-comparison-result h4')!==null&&!document.getElementById('dataset-comparison-pdf').hidden"));
+  check(await evaluate("[...document.querySelectorAll('#dataset-comparison-result p')].some(p=>p.textContent.includes('[alerts]')&&p.textContent.includes('1 → 1'))"),'independent one-alert comparison oracle '+lang);
+  check(await evaluate(`document.querySelector('#dataset-comparison-result h4').textContent.includes('${ids.ids[0]} → ${ids.ids[1]}')`),'compared selected saved IDs '+lang);
+  await evaluate(`(()=>{const f=document.getElementById('dataset-comparison-form'),field=f.elements.namedItem('compare_current');field.value='${ids.foreign}';field.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  check(await evaluate("document.getElementById('dataset-comparison-pdf').hidden&&document.getElementById('dataset-comparison-result').children.length===0"),'editing invalidates old result/export '+lang);
+  await evaluate("document.getElementById('dataset-comparison-form').requestSubmit()");
+  await until(()=>evaluate("!document.querySelector('#dataset-comparison-form input').disabled&&document.getElementById('dataset-comparison-message').textContent.length>0"));
+  check(await evaluate("document.getElementById('dataset-comparison-pdf').hidden&&document.getElementById('dataset-comparison-result').children.length===0"),'foreign comparison leaves no stale result/export '+lang);
+  check(await evaluate(`(async()=>{const r=await fetch('/aivisiory/api/local-reports?report_kind=service&project_id=${ids.project}&compare_baseline=${ids.ids[0]}&compare_current=${ids.foreign}&group_by=__metrics');const data=await r.json();return [403,404].includes(r.status)&&!Object.hasOwn(data,'comparison');})()`),'foreign comparison API explicitly denies without data '+lang);
+  await evaluate(`(()=>{const f=document.getElementById('dataset-comparison-form');f.elements.namedItem('compare_current').value='${ids.ids[1]}';f.requestSubmit();})()`);
+  await until(()=>evaluate("document.querySelector('#dataset-comparison-result h4')!==null&&!document.getElementById('dataset-comparison-pdf').hidden"));
+  check(await evaluate("[...document.querySelectorAll('#dataset-comparison-result p')].some(p=>p.textContent.includes('[alerts]')&&p.textContent.includes('1 → 1'))"),'comparison recovers after denial '+lang);
   // Exercise replacement mode and server allowlisted sort, retaining comparison bindings.
   await evaluate("(()=>{const f=document.getElementById('service-filter');f.elements.namedItem('sort').value='oldest';f.requestSubmit();})()");
   await until(()=>evaluate(`Number(document.querySelector('#service-report-list [data-row]')?.dataset.row)===${ids.ids[0]}&&document.querySelectorAll('#service-report-list [data-row]').length===20`));
@@ -41,8 +54,11 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
  }
  fixture.stdin.write('revoke\n');check(await next()==='REVOKED','membership revoked');
  check(await evaluate(`(async()=>{const r=await fetch('/aivisiory/api/local-reports?report_kind=service&project_id=${ids.project}');return r.status===403;})()`),'revoked membership denied');
+ await evaluate("document.getElementById('dataset-comparison-form').requestSubmit()");
+ await until(()=>evaluate("!document.querySelector('#dataset-comparison-form input').disabled&&document.getElementById('dataset-comparison-message').textContent.length>0"));
+ check(await evaluate("document.getElementById('dataset-comparison-pdf').hidden&&document.getElementById('dataset-comparison-result').children.length===0"),'revoked comparison clears stale result/export');
  fixture.stdin.write('finish\n');fixture.stdin.end();check(await next()==='CLEAN_READONLY','stored report JSON unchanged');check(await fixtureDone===0,'fixture cleanup complete');
- result={status:'PASS',checks,locales:['en','ru','uk','ua'],scope:'authenticated real HTTP/Fetch/MySQL history append, replacement/sort, comparison selection, user isolation and membership revocation; fixture page, not full workspace acceptance'};
+ result={status:'PASS',checks,locales:['en','ru','uk','ua'],scope:'authenticated real HTTP/Fetch/MySQL history append, replacement/sort, comparison numeric result, denial/recovery, stale result/export invalidation, user isolation and membership revocation; fixture page, not full workspace acceptance'};
 }finally{
  if(browser&&browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:999999,method:'Browser.close'}));else browser.kill();const timer=setTimeout(()=>browser.kill(),5000);await exited;clearTimeout(timer);}if(ws)ws.close();
  if(!fixtureExited){fixture.stdin.end('finish\n');await Promise.race([fixtureDone,new Promise(r=>setTimeout(r,5000))]);if(!fixtureExited)fixture.kill();}
