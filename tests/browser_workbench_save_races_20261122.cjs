@@ -15,7 +15,7 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
  const ids=JSON.parse(await next());const host=process.env.AIVISIORY_BROWSER_HOST||'127.0.0.1',base='http://'+host+':'+ids.port;
  browser=cp.spawn(process.env.CHROME_BIN||'/usr/bin/chromium',['--no-proxy-server','--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+path.join(temp,'profile'),'about:blank'],{stdio:'ignore'});
  ws=new WebSocket(await waitForChromePage(path.join(temp,'profile'),browser));await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
- let seq=0;const pending=new Map(),held=[],historyStatuses=[];ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Fetch.requestPaused'){if(m.params.request.method==='POST')held.push(m.params);else{historyStatuses.push(m.params.responseStatusCode);send('Fetch.continueRequest',{requestId:m.params.requestId});}}if(m.method==='Runtime.exceptionThrown')console.error(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
+ let seq=0;const pending=new Map(),held=[],historyStatuses=[],heldHistory=[];let freezeHistory=false;ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Fetch.requestPaused'){if(m.params.request.method==='POST')held.push(m.params);else{historyStatuses.push(m.params.responseStatusCode);if(freezeHistory)heldHistory.push(m.params);else send('Fetch.continueRequest',{requestId:m.params.requestId});}}if(m.method==='Runtime.exceptionThrown')console.error(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
  const evaluate=async(expression)=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error('Browser evaluation failed');return r.result.value;};
  await send('Runtime.enable');await send('Network.enable');await send('Network.setCookie',{name:'PHPSESSID',value:ids.sid,url:base,httpOnly:true,sameSite:'Lax'});
@@ -48,6 +48,13 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   check(s.message===before.message&&s.invalid===before.invalid&&s.events===before.events&&s.data===before.data,'old failure cannot flag current input '+lang);
   check(s.notice===uncertainNotice[lang],'old error does not falsely claim saved or retry '+lang);
   pause=await submit(invalid);await release(pause);s=await state();check(s.invalid==='true'&&s.message.length>0&&s.events===1,'current validation error remains visible '+lang);
+  if(lang==='en'){
+   const readsBefore=historyStatuses.length;freezeHistory=true;await evaluate("document.getElementById('service-filter').requestSubmit()");await until(()=>heldHistory.length===1);const oldHistory=heldHistory.shift();
+   pause=await submit(data);check(pause.responseStatusCode===201,'save committed while previous history response held');const raw=await send('Fetch.getResponseBody',{requestId:pause.requestId});const saved=JSON.parse(raw.base64Encoded?Buffer.from(raw.body,'base64').toString('utf8'):raw.body);const reportId=saved.report_id;
+   await setData(changed);before=await state();await release(pause);freezeHistory=false;await send('Fetch.continueResponse',{requestId:oldHistory.requestId});
+   await until(()=>evaluate(`!!document.querySelector('#service-report-list [data-row="${reportId}"]')`)).catch(()=>{throw Error('committed report absent after busy history refresh');});s=await state();
+   check(s.data===before.data&&s.content===before.content&&s.events===before.events&&s.url===before.url,'queued history refresh discovers committed report without changing current selection');check(historyStatuses.length===readsBefore+2,'one old read and one coalesced passive refresh only');
+  }
   if(lang==='ua'){
    pause=await submit(data);check(pause.responseStatusCode===201,'old analysis committed before revoke');await setData(changed);before=await state();fixture.stdin.write('revoke\n');check(await next()==='REVOKED','real project revocation');await release(pause);s=await state();
    check(s.message===before.message&&s.events===before.events&&s.pdf===before.pdf&&s.data===before.data,'denied passive history refresh cannot overwrite current form');
@@ -55,7 +62,7 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   }
   await send('Fetch.disable');
  }
- fixture.stdin.end('finish\n');check(await next()==='CLEAN_EXPLICIT_SAVES','seventeen explicit saved reports, old history immutable, no jobs/wallet');check(await fixtureDone===0,'fixture cleanup');
+ fixture.stdin.end('finish\n');check(await next()==='CLEAN_EXPLICIT_SAVES','eighteen explicit saved reports, old history immutable, no jobs/wallet');check(await fixtureDone===0,'fixture cleanup');
  result={status:'PASS',checks,locales:['en','ru','uk','ua'],scope:'actual Chrome/PHP session/HTTP/MySQL save201 and invalid422 held at response stage; edited input, A-B-A and service changes; no response doubles or financial dispatch; fixture page, not full workspace acceptance'};
 
 }finally{
