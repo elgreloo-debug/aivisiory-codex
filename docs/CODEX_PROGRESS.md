@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: поздняя отмена сохраняет текущий выбор
+## Текущий этап: P05 quality/advice через настоящий worker
 
-От canonical `ce5ac4d1`: воспроизведено — ответ отмены A после выбора B показывал «отменено» под B и переключал наблюдение. Callback теперь связан с исходным job/generation; поздний success/error сохраняет новый выбор, показывает нейтральное уведомление проверить результат отмены A в истории и обновляет историю без выбора A. Актуальные success/error сохранены; серверная отмена/возвраты не менялись, автоповторов нет.
+От canonical `7b3b7273`: закрывается конкретный пробел проверки — numeric surface test использовал только sampled=true и не отличал корректное подавление от всегда пустых рекомендаций worker. В том же fixture/HTTP/worker harness добавлен отдельный `--quality-controls`: absent/clean/incomplete/incomplete+sampled generic и clean/sampled content, два происхождения. Литеральные ожидания:100→80 даёт один сигнал−20%; clean даёт одну рекомендацию с этими evidence, blocked — ноль с точными reason codes. Declarations остаются непроверенными; сохранённые отчёты неизменны. Runtime/методики/финансы не менялись.
 
-[Локальный журнал](../verification/stale-cancellation-result-20261122/local-checks.json):96 Chrome checks EN/RU/UK/UA (48confirmation+48cancellation) с подставными финансовыми/history ответами PASS; до исправления cancellation assertion FAIL. Quote40 иmethod-message16 PASS; syntax/diff-check PASS. Новый CI PENDING. Не financial backend/payment E2E;0/35,0/349,NO_GO/local8/31 неизменны.
+[Receipt](../verification/p05-quality-worker-controls-20261122/local-checks.json):468 проверок/12 профилей Executor→stateless HTTP→Store→saved HTTP replay→actual child PASS, EN only. Default numeric480, quality truth-table1504 и content-quality52 PASS; syntax/diff-check PASS. Новый CI PENDING. Это не UI/PDF/real-source/fullP05 приёмка;0/35,0/349,NO_GO/local8/31 неизменны.
 
-Следующее: P05 semantic/security gates и оставшиеся асинхронные границы по риску. Manual/PDF-UA/real source/restore открыты; production/реальные API/платежи выключены.
+Следующее: недостающие P05 numeric/quality predicate классы и полный security review по риску. Manual/PDF-UA/real source/restore открыты; production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR35:`7b3b7273`,7/7 head+merge: поздняя отмена A сохраняет B;96Chrome response-double checks (48confirm+48cancel). [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45043860978).
 
 - PR34:`ce5ac4d1`,7/7 head+merge: позднее подтверждение A сохраняет выбор B,нейтральное уведомление+пассивная история;48Chrome UI checks сresponse doubles. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45043382618).
 
