@@ -15,7 +15,7 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
  const ids=JSON.parse(await next());const host=process.env.AIVISIORY_BROWSER_HOST||'127.0.0.1',base='http://'+host+':'+ids.port;
  browser=cp.spawn(process.env.CHROME_BIN||'/usr/bin/chromium',['--no-proxy-server','--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+path.join(temp,'profile'),'about:blank'],{stdio:['ignore','ignore','pipe']});
  ws=new WebSocket(await waitForChromePage(path.join(temp,'profile'),browser));await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
- let seq=0;const pending=new Map(),held=[],historyStatuses=[],heldHistory=[];let freezeHistory=false;ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Fetch.requestPaused'){if(m.params.request.method==='POST')held.push(m.params);else{historyStatuses.push(m.params.responseStatusCode);if(freezeHistory)heldHistory.push(m.params);else send('Fetch.continueRequest',{requestId:m.params.requestId});}}if(m.method==='Runtime.exceptionThrown')console.error(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
+ let seq=0;const pending=new Map(),held=[],historyStatuses=[],heldHistory=[],historyRequests=[];let freezeHistory=false;ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Fetch.requestPaused'){if(m.params.request.method==='POST')held.push(m.params);else{historyStatuses.push(m.params.responseStatusCode);historyRequests.push(m.params.request.url);if(freezeHistory)heldHistory.push(m.params);else send('Fetch.continueRequest',{requestId:m.params.requestId});}}if(m.method==='Runtime.exceptionThrown')console.error(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
  const evaluate=async(expression)=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error('Browser evaluation failed');return r.result.value;};
  await send('Runtime.enable');await send('Network.enable');await send('Network.setCookie',{name:'PHPSESSID',value:ids.sid,url:base,httpOnly:true,sameSite:'Lax'});
@@ -55,6 +55,19 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
    await until(()=>evaluate(`!!document.querySelector('#service-report-list [data-row="${reportId}"]')`)).catch(()=>{throw Error('committed report absent after busy history refresh');});s=await state();
    check(s.data===before.data&&s.content===before.content&&s.events===before.events&&s.url===before.url,'queued history refresh discovers committed report without changing current selection');check(historyStatuses.length===readsBefore+2,'one old read and one coalesced passive refresh only');
   }
+  if(lang==='en'){
+   const filterReadsBefore=historyStatuses.length;freezeHistory=true;
+   await evaluate("document.querySelector('#service-filter [name=q]').value='missing-history-old-filter';document.getElementById('service-filter').requestSubmit()");await until(()=>heldHistory.length===1);const obsolete=heldHistory.shift();
+   await evaluate("document.querySelector('#service-filter [name=q]').value='missing-history-intermediate';document.getElementById('service-filter').requestSubmit();document.querySelector('#service-filter [name=q]').value='';document.querySelector('#service-filter [name=sort]').value='oldest';document.getElementById('service-filter').requestSubmit();window.__staleHistoryEmpty=false;window.__historyObserver=new MutationObserver(()=>{if(document.querySelector('#service-report-list .empty'))window.__staleHistoryEmpty=true;});window.__historyObserver.observe(document.getElementById('service-report-list'),{childList:true,subtree:true})");
+   before=await state();freezeHistory=false;await send('Fetch.continueResponse',{requestId:obsolete.requestId});
+   await until(()=>evaluate(`document.querySelector('#service-report-list [data-row]')?.dataset.row===${JSON.stringify(String(ids.ids[0]))}`)).catch(()=>{throw Error('latest submitted history filter lost while previous load was busy');});s=await state();
+   check(historyStatuses.length===filterReadsBefore+2,'two queued filter submissions coalesce to one fresh read');
+   const latest=new URL(historyRequests.at(-1));check(latest.searchParams.get('q')===''&&latest.searchParams.get('sort')==='oldest','latest actual HTTP filter/sort wins');
+   check(!await evaluate("window.__staleHistoryEmpty"),'obsolete empty result never replaces latest filter view');await evaluate('window.__historyObserver.disconnect()');
+   check(s.data===before.data&&s.events===before.events&&s.content===before.content&&s.url===before.url,'history filtering does not replace analysis selection');
+   await evaluate("document.querySelector('#service-filter [name=sort]').value='newest';document.getElementById('service-filter').requestSubmit()");
+   await until(()=>evaluate(`document.querySelector('#service-report-list [data-row]')?.dataset.row!==${JSON.stringify(String(ids.ids[0]))}`));
+  }
   if(lang==='ua'){
    pause=await submit(data);check(pause.responseStatusCode===201,'old analysis committed before revoke');await setData(changed);before=await state();fixture.stdin.write('revoke\n');check(await next()==='REVOKED','real project revocation');await release(pause);s=await state();
    check(s.message===before.message&&s.events===before.events&&s.pdf===before.pdf&&s.data===before.data,'denied passive history refresh cannot overwrite current form');
@@ -63,7 +76,7 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   await send('Fetch.disable');
  }
  fixture.stdin.end('finish\n');check(await next()==='CLEAN_EXPLICIT_SAVES','eighteen explicit saved reports, old history immutable, no jobs/wallet');check(await fixtureDone===0,'fixture cleanup');
- result={status:'PASS',checks,locales:['en','ru','uk','ua'],scope:'actual Chrome/PHP session/HTTP/MySQL save201 and invalid422 held at response stage; edited input, A-B-A and service changes; no response doubles or financial dispatch; fixture page, not full workspace acceptance'};
+ result={status:'PASS',checks,locales:['en','ru','uk','ua'],scope:'actual Chrome/PHP session/HTTP/MySQL save201 and invalid422 held at response stage; edited input, A-B-A, service changes and latest submitted history filters; no response doubles or financial dispatch; fixture page, not full workspace acceptance'};
 
 }finally{
  if(browser&&browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:999999,method:'Browser.close'}));else browser.kill();const timer=setTimeout(()=>browser.kill(),5000);await exited;clearTimeout(timer);}if(ws)ws.close();

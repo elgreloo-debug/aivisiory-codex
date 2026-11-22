@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: UTC-календарь сравнения периодов
+## Текущий этап: последний отправленный фильтр истории
 
-От canonical `f7380470`: воспроизведён P05-дефект — один сохранённый отчёт с датой2011-12-30 сравним сам с собой при UTC,но INCOMPARABLE при timezone сервера Pacific/Apia. Диапазоны SUPPLIED_DATE_RANGE теперь разбираются в UTC,как Input::date;новая версия политики `report-comparison-20261122-utc-date-ranges`. Числовые анализаторы,source timezone guards,ACL и сохранённая история не менялись. Заявленный content timezone по-прежнему отвергает пропущенный день;неравные/невалидные диапазоны остаются несопоставимыми.
+От canonical `80f1a3f2`: при busy-загрузке новый отправленный фильтр терялся,а старый empty-response заменял список. Добавлены поколение явно отправленного фильтра и один ожидающий explicit GET;старый success/error не меняет новую выдачу. Последний фильтр/сортировка читаются при отложенном запросе;explicit имеет приоритет перед quiet refresh. Пассивное coalescing сохранено,обычная пагинация вне этого сценария не менялась. Store/ACL/анализаторы/финансы не менялись.
 
-[Receipt](../verification/comparison-utc-periods-20261122/local-checks.json):980 literal calendar checks PASS (skipped host day,DST,leap day,nested ranges;4serverzones/4locales/2branches/2origins). Actual HTTP/MySQL116/16profiles на сервере Pacific/Apia PASS:alerts1→0,self/equal/unequal,foreign404/revoked403/recovery200,immutable history. Currency/project/provenance иmethod-transition48 PASS;syntax/diff-check PASS. Local PDF-text regression BLOCKED:PHP container lacks pdftotext;targeted existing4+3PDF tests explicitly in CI. Новый CI PENDING. НеfullP05/manual/PDF-UA/host;0/35,0/349,NO_GO/local8/31 неизменны.
+[Receipt](../verification/history-filter-latest-request-20261122/local-checks.json):доfix real delayed HTTP filter case FAIL;после62actual Chrome/PHP/HTTP/MySQL checks PASS,включая два queued submit→один latest GET,точный oldest ID,без устаревшего empty DOM и без смены анализа. Existing authenticated history58 PASS;syntax/diff-check PASS. После рестарта среды незавершённые правки сохранены,lock получен заново;потерянный результат теста не засчитан,адресные проверки повторены. Новый CI PENDING. Новая busy-filter ветка проверена EN,основной harness EN/RU/UK/UA;неfullworkspace/P05/manual/PDF-UA.0/35,0/349,NO_GO/local8/31 неизменны.
 
-Следующее: оставшиеся P05 semantic/security predicates;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
+Следующее: оставшиеся P05/security predicates и независимые UI-границы по риску;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR40:`80f1a3f2`,7/7 head+merge:UTC date-only comparison policy,calendar980/HTTP116 PASS. CI source-context193/semantics78 с7targeted PDF-text exports PASS (локальный PHP container безpdftotext). Canonical job logs получены черезGitHub connector после CLI redirect403;сетевая policy не менялась. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45059995488).
 
 - PR39:`f7380470`,7/7 final head+merge:pending passive history refresh,58actual save-race checks/18saves. Initial head6/7 Chrome startup failure;repair adds45s bounded readiness/stage+stderr diagnostics,all7Chrome harnesses PASS,host root cause unknown. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45055973994).
 

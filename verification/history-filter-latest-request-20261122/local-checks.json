@@ -1,0 +1,37 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "80f1a3f2adb49cfb63d37d7eb18042c3d6b9a445",
+  "reproduction": "Old delayed empty-history response,then two newer explicit filter submissions:last oldest filter is never loaded;real HTTP test fails latest submitted history filter lost while previous load was busy",
+  "repair": "Separate filter generation plus coalesced explicit pending read;discard superseded success/error;explicit pending filters outrank passive refresh",
+  "checks": 62,
+  "harness_locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "new_overlap_locale": "en",
+  "uses_response_doubles": false,
+  "new_observations": [
+    "two queued filter submits produce one final GET",
+    "actual latest HTTP q and sort parameters verified",
+    "exact expected oldest report ID displayed",
+    "obsolete empty-result DOM never applied",
+    "input/result/source event/URL unchanged"
+  ],
+  "regressions": {
+    "authenticated_history_actual_chrome_http_mysql": 58
+  },
+  "explicit_saves_unchanged": 18,
+  "environment_restart": "Branch/worktree edits preserved,new exclusive lock;lost running test result not counted,targeted tests rerun",
+  "ci": "PENDING",
+  "limitations": [
+    "Does not change ordinary explicit pagination busy behavior",
+    "Component fixture,not full workspace/manual/PDF-UA/P05 acceptance",
+    "No real API/provider/payment;0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "sha256": {
+    "public/assets/js/service-workbench.js": "a4b5c641a5639aeb8d4e41ea6f97030845e6d5279f0f73c895e7c0ec09b0012f",
+    "tests/browser_workbench_save_races_20261122.cjs": "a73bde5f1c9214d57785f396e1740fc125e1a3e27422d2649deaad8ee35fd79f"
+  }
+}
