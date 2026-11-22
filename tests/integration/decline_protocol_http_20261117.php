@@ -25,23 +25,27 @@ try{
  foreach(['local-analyze','local-reports'] as $endpoint){
   $body=['project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','lang'=>'en','input'=>['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]]];
   if($endpoint==='local-reports'){$body['report_kind']='service';$body['data']=$body['input'];unset($body['input']);$body['request_key']=bin2hex(random_bytes(16));}
-  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\\r\\nConnection: close\\r\\n",'content'=>json_encode($body,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
+  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nConnection: close\r\n",'content'=>json_encode($body,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
   $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.$endpoint,false,$context);
   protocolHttpCheck(is_string($raw),'anonymous HTTP response');
   preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$match);
   protocolHttpCheck((int)($match[1]??0)===401,'anonymous '.$endpoint.' rejected');
  }
+ // Positive control: the same cookie, project and payload can reach the real processor.
+ $control=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
+ [$controlStatus,$controlReply]=$post($control,false,'en');
+ protocolHttpCheck($controlStatus===200&&($controlReply['result']['result']['metrics']['alerts']??null)===1,'authenticated positive control before CSRF/ACL negatives');
  // Authenticated session with an invalid CSRF token must also fail closed.
  foreach(['local-analyze','local-reports'] as $endpoint){
-  $payload=['project_id'=>$p,'csrf'=>'invalid-csrf','service'=>'decline_detection','lang'=>'en'];
+  $payload=['project_id'=>$p,'csrf'=>str_repeat($csrf[0]==='0'?'1':'0',64),'service'=>'decline_detection','lang'=>'en'];
   $sample=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
   if($endpoint==='local-reports'){$payload+=['report_kind'=>'service','data'=>$sample,'request_key'=>bin2hex(random_bytes(16))];}
   else $payload['input']=$sample;
-  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\\r\\nCookie: PHPSESSID=".$sid."\\r\\nConnection: close\\r\\n",'content'=>json_encode($payload,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
+  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>json_encode($payload,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
   $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.$endpoint,false,$context);
   protocolHttpCheck(is_string($raw),'invalid CSRF HTTP response');
   preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$match);
-  protocolHttpCheck(in_array((int)($match[1]??0),[401,403],true),'invalid CSRF '.$endpoint.' denied');
+  protocolHttpCheck((int)($match[1]??0)===403,'invalid CSRF '.$endpoint.' denied');
  }
  // A forged CSRF must never create a report, even if the session is valid.
  $forgedCount=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=? AND project_id=?');
@@ -55,15 +59,17 @@ try{
    $payload=['project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','lang'=>'en'];
    if($endpoint==='local-reports')$payload+=['report_kind'=>'service','data'=>$sample,'request_key'=>bin2hex(random_bytes(16))];
    else $payload['input']=$sample;
-   $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\\r\\nCookie: PHPSESSID=".$sid."\\r\\nConnection: close\\r\\n",'content'=>json_encode($payload,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
+   $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>json_encode($payload,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
    $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.$endpoint,false,$context);
    protocolHttpCheck(is_string($raw),'revoked project HTTP response');
    preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$match);
-   protocolHttpCheck(in_array((int)($match[1]??0),[401,403],true),'revoked project '.$endpoint.' denied; status='.($match[1]??'none').' body='.substr((string)$raw,0,300));
+   protocolHttpCheck((int)($match[1]??0)===403,'revoked project '.$endpoint.' denied; status='.($match[1]??'none').' body='.substr((string)$raw,0,300));
   }
  }finally{$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);}
  $forgedCount->execute([$f->tenant,$p]);
  protocolHttpCheck((int)$forgedCount->fetchColumn()===0,'revoked membership HTTP requests create no reports');
+ [$controlStatus,$controlReply]=$post($control,false,'en');
+ protocolHttpCheck($controlStatus===200&&($controlReply['result']['result']['metrics']['alerts']??null)===1,'same session recovers after membership restoration');
  $base=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];$cases=[];$bad=$base;$bad['_source_context']=['filters'=>['api_key'=>'not-a-real-key']];$cases[]=$bad;$bad=$base;$deep=['value'=>1];for($i=0;$i<17;$i++)$deep=['nested'=>$deep];$bad['_source_context']=['filters'=>$deep];$cases[]=$bad;$bad=$base;$bad['_source_context']=['property'=>str_repeat('x',1048577)];$cases[]=$bad;
  $count=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');
  foreach(['en','ru','ua'] as $lang){
@@ -84,7 +90,7 @@ try{
  protocolHttpCheck(($persisted['result']['service']??null)==='decline_detection','HTTP saved report is readable from MySQL');
  protocolHttpCheck(($persisted['result']['metrics']['alerts']??null)===1,'HTTP saved result has expected numeric oracle');
 
- echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real HTTP stateless and saved decline EN/RU/UA share size/depth/secret rejection and no invalid persistence;valid stateless metrics/nocharge unchanged']).PHP_EOL;
+ echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged']).PHP_EOL;
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);$db->prepare('DELETE FROM service_runs WHERE project_id=?')->execute([$p]);if($sid){$file=(session_save_path()?:sys_get_temp_dir()).'/sess_'.$sid;if(is_file($file))unlink($file);}$f->cleanup();if($oldPilot===false)putenv('AIVISIORY_PILOT_LIMITS');else putenv('AIVISIORY_PILOT_LIMITS='.$oldPilot);
 }
