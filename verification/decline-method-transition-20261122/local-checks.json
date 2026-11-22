@@ -1,0 +1,59 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "8e967f847d14a79edb129edb0dd7a3e3aec0f7d5",
+  "reproduction": "Legacy method snapshot was accepted by JobBridge under the corrected percentage implementation (LEGACY_METHOD_JOB_ACCEPTED)",
+  "transition_checks": 44,
+  "current_methods": [
+    "decline-exact-percent-20261122",
+    "decline-content-exact-percent-20261122"
+  ],
+  "legacy_methods_preserved": [
+    "decline-strict-input-20261113",
+    "decline-content-daily-20261115"
+  ],
+  "coverage": [
+    "authenticated HTTP409 legacy/200 current",
+    "prepare and pre-claim rejection",
+    "queued legacy VALIDATED revision and durable input unchanged, no child result",
+    "old-key conflict/new-key analysis",
+    "cross-method comparison rejected, historical self comparison retained",
+    "legacy/current storage and PDF support, provider budget isolation",
+    "actual new-method child, immutable old/new source reports"
+  ],
+  "regressions": {
+    "fraction_cases": 266,
+    "numeric_surface_checks": 480,
+    "branch_origin_checks": 505,
+    "quality_unit": 282,
+    "specific_advice": 106,
+    "content_context": 30,
+    "integer_precision_unit": 80,
+    "report_budget": 13,
+    "pdf_budget": 15,
+    "content_budget": 14,
+    "revocation": 16,
+    "pilot_security": 22,
+    "calendar_mysql": 40,
+    "integer_precision_mysql": 32,
+    "quality_mysql": 42,
+    "presentation_php": 56,
+    "pdf_text": 16
+  },
+  "syntax": "17 PHP files; changed Python AST and JSON/YAML parsed",
+  "ci": "PENDING",
+  "limitations": [
+    "Historical snapshot is fixture-owned, not a rewrite of user data",
+    "No new full services/factors, manual/PDF-UA/provider/production acceptance",
+    "0/35, 0/349, NO_GO and local8/31 unchanged"
+  ],
+  "source_sha256": {
+    "src/ServiceWorkbench/DeclineMethods.php": "871c5802dbad87d4c80d45e2be14c39d4a74863e0c5fc1051040f80664f0767d",
+    "src/ServiceWorkbench/Executor.php": "e85e568b0822b674c36460a4df2e3d7cb43f4702b52b352cc532a3813681550d",
+    "src/ServiceWorkbench/ReportBudget.php": "cf82e826c8616b2dbb764f298a2c269cfed9a857249db6ae2c70ff76b496b8e0",
+    "src/ServiceWorkbench/ReportComparison.php": "4da3f9701586964014e716ac509b4982ddc4330634d80d42fab206d87d356764",
+    "src/ServiceWorkbench/DeclinePdfSections.php": "6afec3723012221b9c9b744bab05d98721a046745e23cf3a5862673eb70be2d9",
+    "src/Services/ReportJobAccess.php": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+    "src/Services/LocalDataProcessors.php": "75a481b4eb9cd45547ffe0da0c8d878241ef117f19859e02f786613cb791df0a",
+    "tests/integration/decline_method_transition_20261122.php": "21e14d51920eeaa4bf973b13208fea16371577a549b82b969578c0b54ea1c6c8"
+  }
+}

@@ -6,7 +6,8 @@
     {
       "id": "generic_history",
       "discriminator": "No content_context;nonempty validated history",
-      "method": "decline-strict-input-20261113",
+      "method": "decline-exact-percent-20261122",
+      "previous_method": "decline-strict-input-20261113",
       "origins": [
         "USER_SUPPLIED_DATA",
         "USER_IMPORTED"
@@ -17,7 +18,8 @@
     {
       "id": "content_daily",
       "discriminator": "content_context key present;full validation mandatory",
-      "method": "decline-content-daily-20261115",
+      "method": "decline-content-exact-percent-20261122",
+      "previous_method": "decline-content-daily-20261115",
       "origins": [
         "USER_SUPPLIED_DATA",
         "USER_IMPORTED"

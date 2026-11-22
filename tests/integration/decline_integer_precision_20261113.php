@@ -9,7 +9,7 @@ function dipCheck(bool $ok,string $name):void{global $n;if(!$ok)throw new Runtim
 try{
  foreach(['en','ru','uk','ua'] as $lang){
   $data=['history'=>[['date'=>'2026-10-01','value'=>100],['date'=>'2026-10-02','value'=>80]]];$key=bin2hex(random_bytes(16));$args=[$db,$f->tenant,$f->user,$f->projects[0],'decline_detection',$data,$key,$lang];$saved=Store::save(...$args);$id=$saved['report_id'];$get=static fn()=>Store::get($db,$f->tenant,$f->user,$f->projects[0],$id);$r=$get();
-  dipCheck($r['result']['version']==='decline-strict-input-20261113'&&$r['result']['metrics']['alerts']===1,'new method saved '.$lang);dipCheck(Store::save(...$args)['replayed']&&$get()===$r,'immutable same-method replay '.$lang);
+  dipCheck($r['result']['version']==='decline-exact-percent-20261122'&&$r['result']['metrics']['alerts']===1,'new method saved '.$lang);dipCheck(Store::save(...$args)['replayed']&&$get()===$r,'immutable same-method replay '.$lang);
   $q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');$q->execute([$f->tenant]);$count=(int)$q->fetchColumn();$bad=$data;$bad['history'][0]['value']=9007199254740993;$bad['history'][1]['value']=7205759403792794;
   try{Store::save($db,$f->tenant,$f->user,$f->projects[0],'decline_detection',$bad,bin2hex(random_bytes(16)),$lang);throw new LogicException('bad data saved');}catch(InvalidArgumentException $e){dipCheck($e->getMessage()==='INVALID_NUMERIC_METRIC','unsafe input rejected '.$lang);}$q->execute([$f->tenant]);dipCheck((int)$q->fetchColumn()===$count&&!$db->inTransaction(),'atomic invalid save '.$lang);
   // Explicitly synthetic old-version record, never a migration of user reports.

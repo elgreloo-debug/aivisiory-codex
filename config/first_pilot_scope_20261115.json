@@ -27,7 +27,7 @@
         "Manual screen-reader/Safari/PDF-UA acceptance",
         "Final full criteria review including operational limits and source authenticity claims"
       ],
-      "local_method": "decline-content-daily-20261115",
+      "local_method": "decline-content-exact-percent-20261122",
       "calendar_policy": "Gregorian dates must exist in declared IANA timezone;23/25-hour DST days allowed;skipped dates rejected;historical comparisons revalidate full2..365-day period"
     }
   ],

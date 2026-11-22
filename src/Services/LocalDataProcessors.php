@@ -2,12 +2,13 @@
 declare(strict_types=1);
 namespace AIVisiory\Services;
 require_once __DIR__.'/../ServiceWorkbench/Input.php';
+require_once __DIR__.'/../ServiceWorkbench/DeclineMethods.php';
 require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclaredQuality.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclineContentContext.php';
 /** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
 final class LocalDataProcessors {
- public const DECLINE_VERSION='decline-strict-input-20261113';
+ public const DECLINE_VERSION=\AIVisiory\ServiceWorkbench\DeclineMethods::GENERIC;
  public const VERSION='local-data-series-20261104';
  public const SUPPORTED=['action_plan','decline_detection','post_fix_impact','ctr_opportunities','ranking_opportunities','growth_opportunities'];
  private static function numeric($value):float {

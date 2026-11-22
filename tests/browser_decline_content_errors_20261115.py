@@ -134,7 +134,7 @@ try:
             result=response.json();report_id=result['report_id']
             page.wait_for_function('(x)=>document.getElementById("service-message").textContent===x',arg=labels['saved'])
             check('form body preserved '+lang,post_bodies[-1]['data']['content_context']==content)
-            check('result method '+lang,result['saved']['result']['version']=='decline-content-daily-20261115')
+            check('result method '+lang,result['saved']['result']['version']=='decline-content-exact-percent-20261122')
             check('visible identity '+lang,'https://example.com/article' in page.locator('#service-content').inner_text())
             permalink=page.locator('#service-permalink').get_attribute('href')
             page.goto('http://'+address+':'+port+permalink)

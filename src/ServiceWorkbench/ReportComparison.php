@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/DeclineMethods.php';
 require_once __DIR__.'/DeclineContentContext.php';
 
 /** Conservative comparison for immutable workbench reports. */
@@ -14,7 +15,7 @@ final class ReportComparison {
   if(!is_int($a['project_id'])||$a['project_id']<1||!is_int($b['project_id'])||$b['project_id']<1)return ['status'=>'INCOMPARABLE','reason'=>'MISSING_PROJECT_SCOPE','mismatched_fields'=>['project_id'],'changes'=>[],'not_measured'=>[]];
   if($a['service']==='decline_detection'&&$b['service']==='decline_detection'){
    $contexts=[];foreach([$baseline,$current] as $report){$context=$report['detail']['content_context']??null;try{$validated=$context===null?null:DeclineContentContext::validate($context);if($validated!==null)DeclineContentContext::validatePeriod($report['detail']['period']??null,$validated['timezone']);$contexts[]=$validated;}catch(\InvalidArgumentException $e){return ['status'=>'INCOMPARABLE','reason'=>'INVALID_SOURCE_CONTEXT','mismatched_fields'=>['content_context'],'changes'=>[],'not_measured'=>[]];}}
-   if(($a['version']==='decline-content-daily-20261115'&&$contexts[0]===null)||($b['version']==='decline-content-daily-20261115'&&$contexts[1]===null))return ['status'=>'INCOMPARABLE','reason'=>'INVALID_SOURCE_CONTEXT','mismatched_fields'=>['content_context'],'changes'=>[],'not_measured'=>[]];
+   if((DeclineMethods::isContent($a['version'])&&$contexts[0]===null)||(DeclineMethods::isContent($b['version'])&&$contexts[1]===null))return ['status'=>'INCOMPARABLE','reason'=>'INVALID_SOURCE_CONTEXT','mismatched_fields'=>['content_context'],'changes'=>[],'not_measured'=>[]];
    if($contexts[0]!=$contexts[1])$mismatches[]='content_context';
   }
   if($mismatches!==[])return ['status'=>'INCOMPARABLE','reason'=>'IDENTITY_MISMATCH','mismatched_fields'=>$mismatches,'changes'=>[],'not_measured'=>[]];

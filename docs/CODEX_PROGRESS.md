@@ -1,13 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: процент в recommendation→HTML→PDF→reanalysis
+## Текущий этап: явная граница методик decline и legacy jobs
 
-От canonical `4efdcd96`: два воспроизведённых rounding-регресса(subnormal иlarge safe count) проверяются через actual Executor/recommendation,View HTML,PDF render иpdftotext. EN/RU/UK/UA,8PDF:56PHP+16PDFtext checks PASS;literal значения и−20% сохранены,−20.01 отсутствует,render не меняетreport,reanalysis detail стабилен. [Локальный журнал](../verification/decline-percent-presentation-20261122/local-checks.json). Никакой массовой PDF-регрессии;неvisual/reading-order/PDF-UA/full workspace приёмка. PHP lint,YAML,diff-check PASS. Новый CI PENDING;runtime в этом этапе не изменён.
+От canonical `8e967f84`: воспроизведён дефект привязки:legacy report-job принимался под прежним ID после исправления percent runtime. Новые generic/content IDs: `decline-exact-percent-20261122` / `decline-content-exact-percent-20261122`. Предыдущие ID использовались до и после PR27,поэтому не доказывают вариант округления. Исторические отчёты не переписываются;старые storage/PDF бюджеты и чтение сохранены. Prepare и pre-claim отклоняют legacy;queued job сохраняет VALIDATED/revision/input,без child result. Старый request_key даёт conflict;новый анализ требует нового ключа. Cross-method comparison явно INCOMPARABLE,legacy self comparison при допустимом source/context сохранён. Provider budgets не расширены.
 
-Следующее: оставшиеся смысловые контрпримеры/предикаты P05 и scoped security review. Manual/PDF-UA/real source/restore gates открыты.0/35,0/349,NO_GO;local8/31 не повышены.
+[Локальный журнал](../verification/decline-method-transition-20261122/local-checks.json):44 actual HTTP/MySQL transition checks;480 numeric surfaces,505 branch/origin,266 Fraction,revocation16,security22;unit/budget/precision/calendar/quality и56PHP+16PDFtext PASS.17PHP lint,Python AST,JSON/YAML,diff-check PASS. Обновлены текущие method labels в manifest/fixtures/active expectations;legacy budget cases иsealed proofs сохранены. В старом quality-test исправлен устаревший limits count и проверяется конкретный localized suppression warning. Новый CI PENDING.
+
+Не full P05/security/UI/manual/PDF-UA/provider/production приёмка. Следующее: остальные смысловые контрпримеры/предикаты P05 и scoped security review. Manual/PDF-UA/real source/restore gates открыты.0/35,0/349,NO_GO;local8/31 без изменений.
 
 ## Подтверждённые PR канонической ветки
 
+- PR28:`8e967f84`,7/7 CI head+merge.56 PHP+16 PDFtext checks/8PDF/EN-RU-UK-UA:два percent-регресса вadvice/HTML/PDF,reanalysis иimmutable render.Неvisual/PDF-UA. [Подтверждение](https://github.com/elgreloo-debug/aivisiory-codex/pull/28#issuecomment-7078437858).
 - PR27:`4efdcd96635e478b502bb2a2df4916a69ad9b10a`:7/7 CI head,8/8 canonical(дополнительноpath-triggered container-crash-recovery). Исправлен percent binary64-rounding:точные canonical decimal products +≤14 binary-search comparisons;alert threshold/method IDs неизменны,историю не переписывать.266 Fraction cases,480 HTTP/Store/worker checks/20profiles;365-point local processor11.347ms/2MiB,неSLA. [Receipt](../verification/decline-exact-percent-20261122/local-checks.json),[canonical CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45016643312).
 - PR26:`94fd667c`,7/7 CI head+merge. Исправлен false positive HTTP CSRF/ACL:реальные CRLF/Cookie,anonymous401/authenticated403,positive/recovery200,no rejected persistence;55checks. [Подтверждение](https://github.com/elgreloo-debug/aivisiory-codex/pull/26#issuecomment-7077697644).
 - PR25:`4decd56c`,7/7 CI head+merge.122 Fraction oracle cases и352 HTTP/Store/worker checks/16profiles;bounded numeric coverage. Расширение текущего этапа имеет отдельный новый receipt,старые proofs не переписаны.
