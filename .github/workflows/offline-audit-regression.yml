@@ -293,3 +293,13 @@ jobs:
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "CREATE TABLE IF NOT EXISTS schema_migrations(filename VARCHAR(190) PRIMARY KEY) ENGINE=InnoDB"
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/052_migration_integrity.sql
           php tests/integration/migration_integrity_atomicity_20261122.php
+      - name: Verify real migration CLI integrity and cross-connection exclusion
+        env:
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_MIGRATION_CLI_ISOLATED: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_migration_cli_ci;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test -e 'CREATE DATABASE aivisiory_migration_cli_ci'
+          php tests/integration/migration_cli_integrity_20261122.php
