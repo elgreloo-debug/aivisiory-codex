@@ -1,0 +1,39 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "eb4651673bbd852508b4d5f348b2c909bc0f475b",
+  "reproduction": "Real legacy409 response held at Chrome response stage; selecting a new report then releasing the old response hides the newer preparation on previous JS",
+  "actual_browser_http_mysql_checks": 62,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "response_doubles_used": false,
+  "regressions": {
+    "isolated_ui_checks_with_response_doubles": 16,
+    "actual_history_browser_checks": 58
+  },
+  "coverage": [
+    "actual session/CSRF and method409 guidance/current200 preparation",
+    "real server response paused/resumed with CDP; body/status unmodified",
+    "old409 cannot invalidate newer report",
+    "old200 cannot bind its job to newer selection",
+    "manual job input/history selection protected",
+    "no automatic retry or financial API dispatch",
+    "server-side legitimate current jobs retained; fixture validates only current VALIDATED jobs, no wallet/billing links",
+    "all saved report JSON unchanged; own fixtures cleaned"
+  ],
+  "ci": "PENDING",
+  "limitations": [
+    "Component fixture page, not full analysis_workspace or every asynchronous billing action",
+    "No full P05/security/manual/PDF-UA/provider/production acceptance",
+    "0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "source_sha256": {
+    "public/assets/js/offline-billing.js": "76b956c22aa44c3b62397ce2aa3279bacfd7f60b6e473004eb23547ae3b0605e",
+    "tests/support/AuthenticatedHistoryFixture20261122.php": "6a3df98ac15463605f50fce248a21a566a9e5051c7db9d28b2155f7556758834",
+    "tests/support/AuthenticatedHistoryRouter20261122.php": "89cb470eda5ad5ef23f07b9b0e818f1d319ec9c93c57f373f306982c253bc213",
+    "tests/browser_report_preparation_races_20261122.cjs": "bc83464b6c8be7876312f3be9c8c95f9f2b052430e55675695b8f3fd71da9b17"
+  }
+}
