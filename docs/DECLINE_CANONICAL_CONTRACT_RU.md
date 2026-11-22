@@ -44,7 +44,7 @@
 
 Сравниваются соседние переданные точки. Alert возникает только при previous>0, current<previous и точном десятичном условии `5*current <= 4*previous` для канонических JSON-чисел. Порог включителен: 100→80 даёт alert, 100→81 — нет; 0→0 не даёт alert. Падение за весь период само по себе не является условием: 100→85→72→61 не даёт соседних alerts, хотя суммарное изменение −39%.
 
-Деталь результата содержит period.start/end/kind=SUPPLIED_DATE_RANGE, data_quality, alerts, points_checked, threshold_percent=-20 и metrics(points_checked, alerts). Alert содержит previous_date, comparison_days, date, previous, current, change_percent с округлением до двух знаков, severity=high. Для content контекст присутствует в детали и каждом alert. Generic допускает разрывы между датами: comparison_days раскрывает расстояние, это не обещание полного дневного ряда.
+Деталь результата содержит period.start/end/kind=SUPPLIED_DATE_RANGE, data_quality, alerts, points_checked, threshold_percent=-20 и metrics(points_checked, alerts). Alert содержит previous_date, comparison_days, date, previous, current, change_percent для канонических JSON-десятичных значений с точным округлением до двух знаков (половина округляется от нуля), severity=high. Для content контекст присутствует в детали и каждом alert. Generic допускает разрывы между датами: comparison_days раскрывает расстояние, это не обещание полного дневного ряда.
 
 Executor формирует checks и рекомендации поверх детали. При подавлении по качеству рекомендации не генерируются из alerts. Сохранение отчёта, HTTP-конверт, CSRF/ACL, replay и транзакции — отдельные слои, не часть примера dataset. Stateless local_analyze не означает сохранённый отчёт; local_reports сохраняет; JobBridge готовит авторизованный вход для worker.
 
