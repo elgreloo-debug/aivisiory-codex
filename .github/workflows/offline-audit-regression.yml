@@ -48,6 +48,13 @@ jobs:
             echo 'Unexpected PHP lint output'
             exit 1
           fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Localized history comparison in real Chrome (no provider APIs)
+        run: |
+          php tests/support/comparison_binding_rows_20261122.php > /tmp/comparison-binding-rows.json
+          CHROME_BIN="$(command -v google-chrome)" node tests/browser_comparison_binding_20261122.cjs /tmp/comparison-binding-rows.json
       - name: PHP syntax and independent P05 oracle tests
         run: |
           php -l tests/decline_numeric_oracles.php
