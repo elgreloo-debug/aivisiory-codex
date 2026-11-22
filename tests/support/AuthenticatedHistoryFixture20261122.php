@@ -39,7 +39,7 @@ try{
  $after=$snapshot();foreach($before as $id=>$json)if(($after[$id]??null)!==$json)throw new RuntimeException('READONLY_HISTORY_CHANGED');
  if(!$saveMode&&$after!==$before)throw new RuntimeException('READONLY_HISTORY_CHANGED');
  if($saveMode){
-  $new=array_diff_key($after,$before);if(!$aborted&&count($new)!==17)throw new RuntimeException('EXPECTED_SEVENTEEN_EXPLICIT_SAVES');
+  $new=array_diff_key($after,$before);if(!$aborted&&count($new)!==18)throw new RuntimeException('EXPECTED_EIGHTEEN_EXPLICIT_SAVES');
   foreach(array_keys($new) as $id){$q=$db->prepare('SELECT user_id,project_id,service_id FROM service_runs WHERE id=?');$q->execute([$id]);$row=$q->fetch(PDO::FETCH_ASSOC);if((int)$row['user_id']!==$f->user||(int)$row['project_id']!==$f->projects[0]||$row['service_id']!=='decline_detection')throw new RuntimeException('UNEXPECTED_SAVED_SCOPE');}
   foreach(['offline_analysis_jobs','wallet_accounts'] as $table){$q=$db->prepare('SELECT COUNT(*) FROM '.$table.' WHERE user_id=?');$q->execute([$f->user]);if((int)$q->fetchColumn()!==0)throw new RuntimeException('UNEXPECTED_EXECUTION_OR_WALLET');}
  }

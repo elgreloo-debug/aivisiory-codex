@@ -1,0 +1,36 @@
+{
+  "status": "PASS_LOCAL",
+  "base": "7e4e4f696039389a18f144a4374272a38edbc0ef",
+  "reproduction": "Hold real old history GET response,commit real save201,change input,release save then history:committed report ID remains absent until bounded test timeout",
+  "checks": 58,
+  "real_explicit_saves": 18,
+  "locales": [
+    "en",
+    "ru",
+    "uk",
+    "ua"
+  ],
+  "new_race_locale": "en",
+  "uses_response_doubles": false,
+  "repair": "Coalesce quiet history refresh while busy and run one GET after current load completes",
+  "new_assertions": [
+    "newly committed report ID appears in actual DOM history",
+    "one old GET plus exactly one deferred refresh",
+    "current input/result/URL/source event unchanged"
+  ],
+  "regressions": {
+    "authenticated_history_chrome_http_mysql": 58
+  },
+  "ci": "PENDING",
+  "base_ci_note": "PR38 head7/7;canonical initial6/7 Chrome DevTools startup timeout before UI assertions;one failed-job rerun PASS,now7/7. Root cause not established;no timeout or assertions changed.",
+  "limitations": [
+    "Does not change ordinary explicit pagination busy handling",
+    "Component fixture,not fullworkspace or manual/PDF-UA/full P05",
+    "No real provider/payment;full0/35,0/349,NO_GO/local8/31 unchanged"
+  ],
+  "sha256": {
+    "public/assets/js/service-workbench.js": "21423e0984855e65812fde3893c18c6fcb341f54fd8cccc4854cb8b318f45ba6",
+    "tests/browser_workbench_save_races_20261122.cjs": "d63436c1bac11b7b00f68ad4ce1ad1d60cf3e4045bcebeee54c927b537e53cb8",
+    "tests/support/AuthenticatedHistoryFixture20261122.php": "7e8c9ad834ce67975ebdd0bba48cebc3026fe1005ffb1799fd725abe7e4d825f"
+  }
+}
