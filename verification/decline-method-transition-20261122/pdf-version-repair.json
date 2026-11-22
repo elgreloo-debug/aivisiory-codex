@@ -1,0 +1,21 @@
+{
+  "status": "PASS_LOCAL",
+  "initial_ci": "45021656040: P05 failed PDF_TOO_LARGE on maximum content report",
+  "cause": "Two content-mode/dedup predicates still matched only the legacy method ID",
+  "repair": "Use DeclineMethods::isContent for both new and legacy; no PDF budget increase",
+  "transition_checks": 46,
+  "maximum_content_checks": 47,
+  "maximum_scope": "365 points/358 alerts/2047-byte URL, four locale aliases, full saved report/PDF/replay/ACL and366-point rejection",
+  "maximum_report_bytes": {
+    "en": 4455714,
+    "ru": 4838583,
+    "uk": 4827820,
+    "ua": 4827820
+  },
+  "maximum_peak_bytes": 53231616,
+  "presentation_php_checks": 56,
+  "presentation_pdf_text_checks": 16,
+  "source_sha256": "7495bb9353e5198abfc93c1048d2f05e60da5250fc6cb312f3dc4b49a5ce21bc",
+  "ci": "PENDING_NEW_SHA",
+  "limitations": "Bounded runtime/presentation regression, not visual/PDF-UA/full service acceptance"
+}

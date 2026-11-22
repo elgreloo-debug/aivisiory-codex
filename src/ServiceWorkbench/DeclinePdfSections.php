@@ -42,8 +42,8 @@ final class DeclinePdfSections {
   return PdfText::evidence($e,$lang);
  }
  public static function lines(array $r,string $lang):array {
-  $contentMode=($r['version']??null)==='decline-content-daily-20261115';
-  if(($r['version']??null)==='decline-content-daily-20261115'&&isset($r['detail']['content_context'])){
+  $contentMode=DeclineMethods::isContent($r['version']??null);
+  if(DeclineMethods::isContent($r['version']??null)&&isset($r['detail']['content_context'])){
    $context=DeclineContentContext::validate($r['detail']['content_context']);$prefix=implode(' · ',DeclineContentContext::lines($context,$lang)).' — ';
    foreach($r['detail']['alerts'] as &$alert)if(($alert['content_context']??null)==$context)unset($alert['content_context']);unset($alert);
    foreach($r['checks'] as &$check)if(($check['evidence']['content_context']??null)==$context)unset($check['evidence']['content_context']);unset($check);
