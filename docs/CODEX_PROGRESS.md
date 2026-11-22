@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 22 ноября 2026
 
-## Текущий этап: поздний quote не относится к новому job
+## Текущий этап: позднее подтверждение сохраняет текущий выбор
 
-От canonical `15b4cc6a`: воспроизведён UI-дефект — поздняя цена job-A предлагалась при выбранном job-B,аpending.job брался из поля послеawait. Quote теперь принимается только при совпадении job ID отправки иselection generation;pending связан сзахваченным job. Старые success/error послесмены job/report/history игнорируются;fresh quote требует fresh consent,ошибкаактуальногозапроса сохраняется. Server price/reserve/confirmation contracts не менялись,автоподтверждения/повторы не добавлены.
+От canonical `408f7d27`: подтверждение job-A после выбора B больше не сбрасывает B и не показывает под ним «средства зарезервированы». Запрос связан с job/token на момент клика; поздний success/error даёт нейтральное доступное уведомление проверить A в истории и пассивно обновляет историю без переключения выбора. Автоповторов, отмен и возвратов нет; серверные финансовые контракты не менялись.
 
-[Локальный журнал](../verification/stale-job-quote-20261122/local-checks.json):40 real Chrome UI checks сdeferred response doubles EN/RU/UK/UA PASS,старыйJS FAIL первогоstale-offer assertion. Quote test не вызывает финансовыеendpoints. Method-message16 иactual preparation Chrome/HTTP/MySQL62 PASS;JS syntax/YAML/diff-check PASS. Новый CI PENDING. Неfinancial backend/payment E2E иневсеbilling races;full0/35,0/349,NO_GO/local8/31 не повышены.
+[Локальный журнал](../verification/stale-confirmation-result-20261122/local-checks.json):48 Chrome UI checks EN/RU/UK/UA с подставными финансовыми/history ответами PASS; старый JS воспроизводит FAIL. Quote40,method-message16 и actual preparation Chrome/HTTP/MySQL62 PASS. Это не financial backend/payment E2E. CI PENDING; полная приёмка0/35,0/349,NO_GO/local8/31 неизменна.
 
-Следующее: оставшиеся P05 semantic/security gates иасинхронные UI-границы по риску. Manual/PDF-UA/real source/restore открыты. Production/реальныеAPI/платежи выключены.
+Следующее: оставшиеся P05 semantic/security gates и асинхронные UI-границы по риску. Manual/PDF-UA/real source/restore открыты; production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR33:`408f7d27`,7/7 head+merge: quote связан с исходным job/generation;40 Chrome response-double checks. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45037959780).
 
 - PR32:`15b4cc6a`,7/7 head+merge. Общий bounded DevTools HTTP/page readiness helper для4active Chrome harnesses;child-exit/timeout failclosed,UI assertions не повторяются. Readiness loopback regression,comparison locales,UI16,actual history58/preparation62 PASS. [Receipt](../verification/chrome-cdp-readiness-20261122/local-checks.json),[canonical CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45037303447). Исправляет startup failure PR31;старыйSHA всёравно6/7.
 - PR31:`c1826e87`,head7/7,canonical6/7FAIL(см.текущийремонт). Generation guard дляpreparation,62 real Chrome/PHP/HTTP/MySQL checks/4locale:stale409/200,manual/history selection,immutable reports,no wallet/billing links;component fixture page,неfull workspace.
