@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../../src/Json.php';
 require_once __DIR__.'/../../src/Http/HttpWallDeadline.php';\AIVisiory\Http\HttpWallDeadline::beginForRequest();
 require_once __DIR__.'/../../src/Security.php';
 require_once __DIR__.'/../../src/SessionGuard.php';
@@ -15,8 +16,8 @@ use AIVisiory\Security\SessionGuard;
 use AIVisiory\Infrastructure\Db;
 use AIVisiory\Services\OfflineServiceGateway;
 Security::headers();header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');
-if(($_SERVER['REQUEST_METHOD']??'')!=='POST'){http_response_code(405);echo json_encode(['error'=>'METHOD_NOT_ALLOWED']);exit;}
-if((int)($_SERVER['CONTENT_LENGTH']??0)>1100000){http_response_code(413);echo json_encode(['error'=>'REQUEST_TOO_LARGE']);exit;}
+if(($_SERVER['REQUEST_METHOD']??'')!=='POST'){http_response_code(405);echo \AIVisiory\Serialization\Json::encode(['error'=>'METHOD_NOT_ALLOWED']);exit;}
+if((int)($_SERVER['CONTENT_LENGTH']??0)>1100000){http_response_code(413);echo \AIVisiory\Serialization\Json::encode(['error'=>'REQUEST_TOO_LARGE']);exit;}
 if($_SERVER['REQUEST_METHOD']==='POST'){require_once __DIR__.'/../../src/Http/TemporaryStorageGate.php';\AIVisiory\Http\TemporaryStorageGate::check($_GET['lang']??'en');}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 $syncAdmission=null;$db=null;
@@ -45,11 +46,11 @@ try {
   $input['project_id']=$project;$input['lang']=\AIVisiory\LocalAnalysis\WorkspaceText::locale($input['lang']??'en');$input['diagnostic_version']='v272';
  }
  $result=$service==='page_bundle' ? \AIVisiory\Services\LocalPageBundle::run($input) : $gateway->executeVerified($service,$input);
- echo json_encode(['billing_status'=>'NOT_BILLABLE','charged_cents'=>0,'result'=>$result],JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
-} catch(InvalidArgumentException|JsonException $e){$media=$e->getMessage()==='UNSUPPORTED_CONTENT_TYPE';http_response_code($media?415:422);echo json_encode(['error'=>$media?'UNSUPPORTED_MEDIA_TYPE':'INVALID_REQUEST']);}
+ echo \AIVisiory\Serialization\Json::encode(['billing_status'=>'NOT_BILLABLE','charged_cents'=>0,'result'=>$result],JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
+} catch(InvalidArgumentException|JsonException $e){$media=$e->getMessage()==='UNSUPPORTED_CONTENT_TYPE';http_response_code($media?415:422);echo \AIVisiory\Serialization\Json::encode(['error'=>$media?'UNSUPPORTED_MEDIA_TYPE':'INVALID_REQUEST']);}
 catch(Throwable $e){
  $busy=$e->getMessage()==='SYNCHRONOUS_ANALYSIS_BUSY';$status=$busy?429:Security::errorCode($e);if($busy)header('Retry-After: 1');http_response_code($status===500?503:$status);
  $body=['error'=>match($status){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',429=>'SYNCHRONOUS_ANALYSIS_BUSY',500=>'LOCAL_ANALYSIS_UNAVAILABLE',default=>'REQUEST_FAILED'}];
  if($busy)$body['message']=\AIVisiory\ServiceWorkbench\Text::errors(\AIVisiory\LocalAnalysis\WorkspaceText::locale(is_string($request['lang']??null)?$request['lang']:'en'))['analysis_busy'];
- echo json_encode($body);
+ echo \AIVisiory\Serialization\Json::encode($body);
 }finally{if($syncAdmission!==null&&$db instanceof PDO)try{\AIVisiory\LocalAnalysis\SynchronousAnalysisGate::release($db,$syncAdmission);}catch(Throwable $cleanup){error_log('LOCAL_ANALYSIS_SLOT_RELEASE_FAILED');}}

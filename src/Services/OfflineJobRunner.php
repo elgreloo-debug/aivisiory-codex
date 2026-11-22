@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Services;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/OfflineJobLifecycle.php';
 require_once __DIR__.'/OfflineServiceGateway.php';
 require_once __DIR__.'/MySqlOfflineJobRepository.php';
@@ -16,7 +17,7 @@ final class OfflineJobRunner {
   try {
    $result=$gateway->executeVerified($record['service'],$input);
    // Validate before persistence: no resources, non-finite numbers, or oversized payloads.
-   $json=json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+   $json=\AIVisiory\Serialization\Json::encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
    if(strlen($json)>1048576)throw new \LengthException('JOB_RESULT_TOO_LARGE');
    return ['status'=>'SUCCEEDED','result'=>$result,'error'=>null];
   }catch(\Throwable $e){

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/NativeImport.php';
 require_once __DIR__.'/Store.php';
 require_once __DIR__.'/../Services/OfflineJobQueue.php';
@@ -23,7 +24,7 @@ final class JobBridge {
    if($source['analyzer_version']!==$method)throw new \DomainException('REPORT_METHOD_CHANGED');
    $urlId=$source['url_id']===null?null:(int)$source['url_id'];$context=[];
    if($urlId!==null){$q=$db->prepare('SELECT url FROM project_urls WHERE id=? AND tenant_id=? AND project_id=? FOR UPDATE');$q->execute([$urlId,$tenant,$project]);$context['url']=$q->fetchColumn();if(!is_string($context['url']))throw new \RuntimeException('FORBIDDEN');}
-   $digest=hash('sha256',json_encode([$service,$urlId,$context['url']??null,$data,$lang,$method],JSON_THROW_ON_ERROR),true);
+   $digest=hash('sha256',\AIVisiory\Serialization\Json::encode([$service,$urlId,$context['url']??null,$data,$lang,$method],JSON_THROW_ON_ERROR),true);
    if(!hash_equals($source['input_sha256'],$digest))throw new \DomainException('REPORT_INPUT_MISMATCH');
    $jobId='report-'.$reportId;
    $q=$db->prepare('SELECT snapshot_json FROM offline_analysis_jobs WHERE user_id=? AND project_id=? AND job_id=? FOR UPDATE');$q->execute([$user,$project,$jobId]);$old=$q->fetchColumn();
