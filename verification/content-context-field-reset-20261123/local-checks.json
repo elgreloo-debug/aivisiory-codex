@@ -1,0 +1,38 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "95824257a033e8d3ea2650dbb99b05ec2c674e2e",
+  "defect": "Empty context carrier retained stale visible controls;null carrier caused property access on null",
+  "before": "Actual browser FAIL:removed or null imported context clears visible controls en null",
+  "fix": "Synchronize controls from a validated object or empty object;always apply disabled/value state;manual carrier retained on history-only edits",
+  "checks": {
+    "actual_browser": 209,
+    "actual_save": 62,
+    "actual_history": 58,
+    "actual_preparation": 62,
+    "js_syntax_diff": "PASS"
+  },
+  "scope": [
+    "4locales null/missing imported context reset4visible controls",
+    "no POST with stale/missing context",
+    "explicit manual context survives history-only edits",
+    "new valid context restores controls",
+    "no uncaught Runtime.exceptionThrown",
+    "existing16real saves andbranch/quality/Unicode/UTF8/rowcap/stale-read controls retained"
+  ],
+  "limits": [
+    "actual component fixture,not full workspace",
+    "controlled stale File.arrayBuffer Promise,no API response doubles",
+    "not manual/PDF/fullP05/provider/production acceptance"
+  ],
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "public/assets/js/service-workbench.js": "506ec9287b1acd67ee54bf5cd2e012ee815fc47fe5b5593f7e48c6808b576406",
+    "tests/browser_decline_history_cap_20261122.cjs": "1da1b99aa21d17427cbde855bf8ade5395770d0024f948e73d4199d2381e61ff"
+  }
+}
