@@ -37,6 +37,17 @@ try{
  // Operator/test action only AFTER the host attested this exact container stopped.
  Repo::advance($db,$user,$p,$meta['job'],2,'FAILED','CONTAINER_STOP_CONFIRMED');$r=OfflineJobRecovery::reconcile($db,$user,$p,$meta['job']);wr($r['state']==='CANCELLED');
  $r=OfflineJobRecovery::reconcile($db,$user,$p,$meta['job']);wr($r['decision']==='ALREADY_RELEASED');
+ // Repeated recovery must be financially inert, including after a confirmed
+ // worker crash: no second release, charge, or balance movement.
+ $before=$db->query("SELECT available_cents,reserved_cents FROM wallet_accounts WHERE id=$wallet")->fetch(PDO::FETCH_ASSOC);
+ $ledgerCount=(int)$db->query("SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id=$wallet")->fetchColumn();
+ for($replay=0;$replay<3;$replay++){
+  $again=OfflineJobRecovery::reconcile($db,$user,$p,$meta['job']);
+  wr($again['decision']==='ALREADY_RELEASED'&&$again['replayed']===true);
+ }
+ $after=$db->query("SELECT available_cents,reserved_cents FROM wallet_accounts WHERE id=$wallet")->fetch(PDO::FETCH_ASSOC);
+ wr($before===$after&&$ledgerCount===(int)$db->query("SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id=$wallet")->fetchColumn());
+ wr((int)$db->query("SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id=$wallet AND event_type='CHARGE'")->fetchColumn()===0);
  $audit=WalletIntegrityAudit::inspect($db,$wallet);wr($audit['ok']&&$audit['available_cents']===5000);wr((int)$db->query("SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id=$wallet AND event_type='RELEASE'")->fetchColumn()===1);
  file_put_contents($dir.'/recovery.json',json_encode(['status'=>'PASS','checks'=>$checks,'mode'=>$meta['mode'],'transaction_rolled_back'=>true,'unknown_running_requires_review'=>true,'confirmed_stop_operator_release_once'=>true,'real_funds'=>false],JSON_PRETTY_PRINT));echo "PASS $checks {$meta['mode']} worker recovery checks\n";
 }finally{
