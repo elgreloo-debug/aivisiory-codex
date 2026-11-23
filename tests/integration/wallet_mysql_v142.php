@@ -33,6 +33,15 @@ try {
  $ledger=$db->query('SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id='.$wid)->fetchColumn();check142((int)$ledger===2,'exactly one reserve and settle ledger event');
  $key2='v142:'.bin2hex(random_bytes(16));$r=Wallet::reserve($db,$uid,'seo_audit',$key2,1000,$snap);Wallet::cancel($db,$uid,$r['operation_id']);$again=Wallet::cancel($db,$uid,$r['operation_id']);check142($again['replayed'],'cancel replay');
  $row=$db->query('SELECT available_cents,reserved_cents FROM wallet_accounts WHERE id='.$wid)->fetch(PDO::FETCH_ASSOC);check142((int)$row['available_cents']===4400&&(int)$row['reserved_cents']===0,'cancel balance invariant');
+ // A cancelled reservation cannot be dispatched or charged, even after repeated requests.
+ try {Wallet::start($db,$uid,$r['operation_id']);throw new RuntimeException('cancelled operation dispatched');}
+ catch(DomainException $e){check142($e->getMessage()==='OPERATION_NOT_DISPATCHABLE','cancelled dispatch error');}
+ try {Wallet::settle($db,$uid,$r['operation_id'],1);throw new RuntimeException('cancelled operation charged');}
+ catch(DomainException $e){check142($e->getMessage()==='OPERATION_NOT_RUNNING','cancelled settlement error');}
+ $cancelled=$db->query('SELECT state,reserved_cents,charged_cents FROM billable_operations WHERE id='.(int)$r['operation_id'])->fetch(PDO::FETCH_ASSOC);
+ check142($cancelled['state']==='CANCELLED'&&(int)$cancelled['reserved_cents']===0&&(int)$cancelled['charged_cents']===0,'cancelled operation remains uncharged');
+ check142((int)$db->query('SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id='.$wid)->fetchColumn()===4,'rejected cancelled operation adds no ledger events');
+
  echo "PASS: MySQL wallet reserve, replay, conflicts, dispatch claim, settle, overcharge, ledger, cancel\n";
 }finally{
  if($wid!==null){
