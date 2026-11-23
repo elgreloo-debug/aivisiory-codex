@@ -38,6 +38,11 @@ try {
  catch(DomainException $e){check142($e->getMessage()==='OPERATION_NOT_DISPATCHABLE','cancelled dispatch error');}
  try {Wallet::settle($db,$uid,$r['operation_id'],1);throw new RuntimeException('cancelled operation charged');}
  catch(DomainException $e){check142($e->getMessage()==='OPERATION_NOT_RUNNING','cancelled settlement error');}
+ // Cancelled reservation is immutable: its key cannot be reused for another quote.
+ try {Wallet::reserve($db,$uid,'seo_audit',$key2,999,array_replace($snap,['client_price_cents'=>999]));throw new RuntimeException('cancelled key reused for changed quote');}
+ catch(DomainException $e){check142($e->getMessage()==='IDEMPOTENCY_CONFLICT','cancelled quote conflict');}
+ $cancelReplay=Wallet::reserve($db,$uid,'seo_audit',$key2,1000,$snap);
+ check142($cancelReplay['replayed']&&$cancelReplay['operation_id']===$r['operation_id']&&$cancelReplay['state']==='CANCELLED','cancelled reservation replay cannot recreate reservation');
  $cancelled=$db->query('SELECT state,reserved_cents,charged_cents FROM billable_operations WHERE id='.(int)$r['operation_id'])->fetch(PDO::FETCH_ASSOC);
  check142($cancelled['state']==='CANCELLED'&&(int)$cancelled['reserved_cents']===0&&(int)$cancelled['charged_cents']===0,'cancelled operation remains uncharged');
  check142((int)$db->query('SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id='.$wid)->fetchColumn()===4,'rejected cancelled operation adds no ledger events');
