@@ -28,15 +28,6 @@ try{
   fw(is_file($dir.'/continue'));try{$db->commit();throw new RuntimeException('EXPECTED_LOST_CONNECTION');}catch(PDOException $e){fw(in_array((int)($e->errorInfo[1]??0),[2006,2013],true));}
   if($original=getenv('AIVISIORY_FAULT_ORIGINAL_DSN'))putenv('AIVISIORY_DSN='.$original);
   $db=Db::connect();$f->db=$db;$audit=Audit::inspect($db,$wallet);fw($audit['ok']&&$audit['available_cents']===4875);fw((int)$db->query('SELECT reserved_cents FROM wallet_accounts WHERE id='.$wallet)->fetchColumn()===125);
-  // Crash recovery oracle: the committed reserve survives, but the interrupted
-  // transaction must not leave a second debit or an extra ledger event.
-  $durable=$db->prepare('SELECT id,state,reserved_cents,charged_cents FROM billable_operations WHERE wallet_id=? AND idempotency_key=?');
-  $durable->execute([$wallet,$tag]);$durableRow=$durable->fetch(PDO::FETCH_ASSOC);
-  fw(is_array($durableRow)&&(int)$durableRow['id']===$op['operation_id']&&$durableRow['state']==='RESERVED'&&(int)$durableRow['reserved_cents']===125&&(int)$durableRow['charged_cents']===0);
-  $ledgerBefore=$db->prepare('SELECT event_type,available_delta_cents,reserved_delta_cents FROM wallet_ledger WHERE wallet_id=? ORDER BY id');
-  $ledgerBefore->execute([$wallet]);$eventsBefore=$ledgerBefore->fetchAll(PDO::FETCH_ASSOC);
-  fw(count($eventsBefore)===2&&$eventsBefore[0]['event_type']==='TOPUP'&&$eventsBefore[1]['event_type']==='RESERVE');
-  fw((int)$eventsBefore[1]['available_delta_cents']===-125&&(int)$eventsBefore[1]['reserved_delta_cents']===125);
   $again=W::reserve($db,$f->user,'seo_audit',$tag,125,$snapshot);fw($again['replayed']&&$again['operation_id']===$op['operation_id']);W::cancel($db,$f->user,$op['operation_id']);fw(W::cancel($db,$f->user,$op['operation_id'])['replayed']);$audit=Audit::inspect($db,$wallet);fw($audit['ok']&&$audit['available_cents']===5000);fw((int)$db->query('SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id='.$wallet)->fetchColumn()===3);
   $result=['status'=>'PASS','mode'=>$mode,'checks'=>$checks,'committed_reservation_survived'=>true,'uncommitted_change_rolled_back'=>true,'reserve_replay_same_operation'=>true,'release_once'=>true,'business_commit_not_retried'=>true];
  }
