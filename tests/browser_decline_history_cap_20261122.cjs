@@ -10,12 +10,12 @@ const lines=readline.createInterface({input:fixture.stdout}),queue=[],waiting=[]
 let fixtureExited=false;const fixtureDone=new Promise(r=>fixture.once('exit',code=>{fixtureExited=true;r(code);}));
 const next=()=>Promise.race([queue.length?Promise.resolve(queue.shift()):new Promise(r=>waiting.push(r)),new Promise((_,j)=>{const timer=setTimeout(()=>j(Error('Fixture output timeout')),20000);timer.unref();})]);
 const until=async(fn)=>{const end=Date.now()+20000;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,60));}throw Error('Browser wait timeout');};
-let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);checks++;}
+let browser,ws,result;const browserErrors=[];let checks=0;function check(ok,label){assert.ok(ok,label);checks++;}
 (async()=>{try{
  const ids=JSON.parse(await next());const host=process.env.AIVISIORY_BROWSER_HOST||'127.0.0.1',base='http://'+host+':'+ids.port;
  browser=cp.spawn(process.env.CHROME_BIN||'/usr/bin/chromium',['--no-proxy-server','--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--no-first-run','--remote-debugging-port=0','--user-data-dir='+path.join(temp,'profile'),'about:blank'],{stdio:['ignore','ignore','pipe']});
  ws=new WebSocket(await waitForChromePage(path.join(temp,'profile'),browser));await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
- let seq=0;const pending=new Map(),held=[],historyStatuses=[],heldHistory=[],historyRequests=[];let freezeHistory=false;ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Fetch.requestPaused'){if(m.params.request.method==='POST')held.push(m.params);else{historyStatuses.push(m.params.responseStatusCode);historyRequests.push(m.params.request.url);if(freezeHistory)heldHistory.push(m.params);else send('Fetch.continueRequest',{requestId:m.params.requestId});}}if(m.method==='Runtime.exceptionThrown')console.error(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
+ let seq=0;const pending=new Map(),held=[],historyStatuses=[],heldHistory=[],historyRequests=[];let freezeHistory=false;ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Fetch.requestPaused'){if(m.params.request.method==='POST')held.push(m.params);else{historyStatuses.push(m.params.responseStatusCode);historyRequests.push(m.params.request.url);if(freezeHistory)heldHistory.push(m.params);else send('Fetch.continueRequest',{requestId:m.params.requestId});}}if(m.method==='Runtime.exceptionThrown'){const error=m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text;browserErrors.push(error);console.error(error);}if(m.id&&pending.has(m.id)){const h=pending.get(m.id);pending.delete(m.id);m.error?h.reject(Error(m.error.message)):h.resolve(m.result);}};
  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
  const evaluate=async(expression)=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error('Browser evaluation failed');return r.result.value;};
  await send('Runtime.enable');await send('Network.enable');await send('Network.setCookie',{name:'PHPSESSID',value:ids.sid,url:base,httpOnly:true,sameSite:'Lax'});
@@ -55,6 +55,17 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
    await evaluate("document.getElementById('service-input-branch').value='1';document.getElementById('service-input-branch').dispatchEvent(new Event('change',{bubbles:true}))");await putFile(365,'json',true);
    check(await evaluate("document.getElementById('service-data-file').validity.valid&&JSON.parse(document.getElementById('service-data').value).content_context.page_url==='https://example.com/client-cap'")&&(await state()).posts===before,'explicit content selection accepts intact context without auto analysis '+lang);
    await evaluate("document.getElementById('service-input-branch').value='0';document.getElementById('service-input-branch').dispatchEvent(new Event('change',{bubbles:true}))");await clearFile();
+  }
+  if(content){
+   for(const kind of ['null','missing']){
+    await setData(dataFor(365,true));const changed=dataFor(365,true);if(kind==='null')changed.content_context=null;else delete changed.content_context;
+    const before=(await state()).posts;await setData(changed);
+    check(await evaluate("document.getElementById('service-content-page_url').value===''&&document.getElementById('service-content-metric').value===''&&document.getElementById('service-content-timezone').value===''&&!document.getElementById('service-content-complete').checked"),'removed or null imported context clears visible controls '+lang+' '+kind);
+    await evaluate("document.getElementById('service-form').requestSubmit()");await ready();check((await state()).posts===before,'missing context cannot submit stale visible values '+lang+' '+kind);
+   }
+   await setData(dataFor(365,true));await evaluate("document.getElementById('service-content-page_url').value='https://example.com/manual-context';document.getElementById('service-content-page_url').dispatchEvent(new Event('input',{bubbles:true}))");const edited=dataFor(365,true);delete edited.content_context;await setData(edited);
+   check(await evaluate("document.getElementById('service-content-page_url').value==='https://example.com/manual-context'&&JSON.parse(document.getElementById('service-field-content_context').value).page_url==='https://example.com/manual-context'"),'explicit manual context survives history-only edits '+lang);
+   await setData(dataFor(365,true));check(await evaluate("document.getElementById('service-content-page_url').value==='https://example.com/client-cap'&&document.getElementById('service-content-complete').checked"),'new valid context restores controls '+lang);
   }
   await setData(dataFor(365,content));
   for(const format of ['json','csv']){
@@ -103,8 +114,9 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   await evaluate(`(()=>{const t=new DataTransfer();t.items.add(new File([${JSON.stringify('\uFEFF')}+${JSON.stringify(source)}],'gsc.${format}'));const f=document.getElementById('service-data-file');f.files=t.files;f.dispatchEvent(new Event('change',{bubbles:true}));})()`);await ready();
   check(await evaluate(`(()=>{const d=JSON.parse(document.getElementById('service-data').value);return document.getElementById('service-data-file').validity.valid&&(d.provider==='google_gsc'?d.response.rows[0].keys[1]:d.rows[0].query)===${JSON.stringify(query)}&&window.__wire.length===0;})()`),'valid non-decline Unicode/BOM '+format+' normalization remains available');
  }
+ check(browserErrors.length===0,'no uncaught browser errors including null context replacement');
  fixture.stdin.end('finish\n');check(await next()==='CLEAN_CAP_SAVES','sixteen explicit365 reports, old history immutable, no jobs/wallet');check(await fixtureDone===0,'fixture cleanup');
- result={status:'PASS',checks,locales:['en','ru','uk','ua'],branches:2,formats:['json','csv'],scope:'actual Chrome/PHP/HTTP/MySQL365-366 plus strict UTF-8/BOM/Unicode source and declared-quality integrity;16explicit365 saves,8row-cap and1raw-UTF8 server422 controls;controlled stale File.arrayBuffer read;no API response doubles/provider/payment;component fixture not full P05'};
+ result={status:'PASS',checks,locales:['en','ru','uk','ua'],branches:2,formats:['json','csv'],scope:'actual Chrome/PHP/HTTP/MySQL365-366 plus strict UTF-8/BOM/Unicode source and declared-quality integrity;content context reset/manual retention;16explicit365 saves,8row-cap and1raw-UTF8 server422 controls;controlled stale File.arrayBuffer read;no API response doubles/provider/payment;component fixture not full P05'};
 
 }finally{
  if(browser&&browser.exitCode===null){const exited=new Promise(r=>browser.once('exit',r));if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({id:999999,method:'Browser.close'}));else browser.kill();const timer=setTimeout(()=>browser.kill(),5000);await exited;clearTimeout(timer);}if(ws)ws.close();

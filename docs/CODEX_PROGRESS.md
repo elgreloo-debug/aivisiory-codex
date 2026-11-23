@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 23 ноября 2026
 
-## Текущий этап: content JSON не превращается молча в generic
+## Текущий этап: видимый content-контекст соответствует заменённым данным
 
-От canonical `ae1fe208`: воспроизведён дефект — content JSON принимался при выбранной generic-ветке,после чего submit удалял content_context и менял смысл анализа. Новый guard до записи редактора при file import и до удаления branch keys при submit блокирует несовпадение с понятной EN/RU/UK/UA подсказкой. Пользователь явно выбирает content-режим либо удаляет контекст. Автоматической смены режима/серверного контракта/методики нет.
+От canonical `95824257`: syncContentFields оставлял старые видимые значения при пустом carrier и обращался ксвойствамnull. После замены импортированного context на null/отсутствующийконтекст пользователь видел прежнюю страницу/метрику/подтверждениеполноты. Теперь недопустимый/пустой carrier синхронизирует пустые контролы,не вызывает TypeError;новый validcontext восстанавливает поля. Ручной context,непомеченный как импортированный,сохраняется приhistory-only правке (CSV/manual flow).
 
-[Receipt](../verification/decline-context-branch-20261123/local-checks.json):старый actual browser FAIL;новый184actual Chrome/PHP/HTTP/MySQL checks PASS:4locale,mismatched file/rawJSON noPOST/editor preserved;explicit content choice loads intact context. Сохранены16explicit saves,quality/Unicode/strictUTF8/rowcap/stale-file guards. Save62/history58/preparation62,PHP/JS syntax/diff PASS. Component fixture,неfullworkspace/UI/PDF/manual. CI новогоSHA PENDING. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
+[Receipt](../verification/content-context-field-reset-20261123/local-checks.json):старыйactual browserFAIL null reset;новый209actual Chrome/PHP/HTTP/MySQL checks PASS/16saves. EN/RU/UK/UA:null/missing imported context clearsall4controls,noPOST;manualcontext survives;validcontext recovery;no uncaught runtime errors. Существующие branch/quality/Unicode/strictUTF8/rowcap/stale-file guards сохранены. Save62/history58/preparation62,JS syntax/diff PASS. Component fixture,неfullworkspace/manual/PDF/P05. CI новогоSHA PENDING. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: согласованность полей контекста при замене входа,оставшиеся P05/source predicates иполный смысловой контракт. Production/реальные API/платежи выключены.
+Следующее: оставшиеся P05/source predicates иполный смысловой контракт;реальные выгрузки/ручные браузеры/PDF-UA/restore/host открыты. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR46:`95824257`,7/7 head+merge:content JSON не теряетконтекст молча вgeneric;184actual browser checks/62/58/62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45087441720),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/46#issuecomment-7088201209).
 
 - PR45:`ae1fe208`,7/7 head+merge:generic submit сохраняет _source_context иподавление советов поquality;168actual browser checks,62/58/62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45082854520),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/45#issuecomment-7087552589).
 - PR44:`6f1659ac`,7/7 head+merge:missing/null/empty/structural677 черезExecutor/statelessHTTP/savedHTTP/Store/actualCLIworker;numeric480 PASS. Runtime unchanged. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45082230889).
