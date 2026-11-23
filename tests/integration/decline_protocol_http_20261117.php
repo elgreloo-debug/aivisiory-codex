@@ -92,7 +92,7 @@ try{
  // Real HTTP GET must enforce the same report owner boundary as the persistence layer.
  $reportUrl='http://'.$address.'/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$p,'report_kind'=>'service','report_id'=>(int)$savedReply['report_id']]);
  $readHttp=function(?string $cookie)use($reportUrl):array{
-  $headers="Connection: close\\r\\n".($cookie!==null?"Cookie: PHPSESSID=".$cookie."\\r\\n":'');
+  $headers=["Connection: close"];if($cookie!==null)$headers[]="Cookie: PHPSESSID=".$cookie;
   $ctx=stream_context_create(['http'=>['method'=>'GET','header'=>$headers,'ignore_errors'=>true,'timeout'=>10]]);
   $raw=file_get_contents($reportUrl,false,$ctx);
   if(!is_string($raw))throw new RuntimeException('REPORT_HTTP_GET_FAILED');
