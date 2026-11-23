@@ -1,13 +1,6 @@
 name: Disposable container worker recovery (no external APIs)
 on:
   workflow_dispatch:
-  push:
-    branches: [AIVisiory.com_work_last]
-    paths:
-      - 'src/Finance/**'
-      - 'src/Services/**'
-      - 'tests/integration/container_worker_recovery_20261115.php'
-      - '.github/workflows/container-worker-recovery.yml'
 permissions:
   contents: read
 jobs:
