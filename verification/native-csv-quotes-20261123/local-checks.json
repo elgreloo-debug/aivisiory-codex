@@ -1,0 +1,45 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "57252312f10bdd1a32efc259911209ca2c1f387b",
+  "defect": "fgetcsv accepted unterminated enclosure,producing PARTIAL GSC metrics from malformed CSV;other stray quote forms also normalized away",
+  "before": "Actual Executor gsc accepted final position \"2 without closing quote;formal unit LogicException Malformed quoted CSV accepted",
+  "fix": "Bounded quote grammar preflight before native fgetcsv;INVALID_CSV_QUOTE;no numeric/currency/date/row-limit changes",
+  "checks": {
+    "quote_parser": 217,
+    "actual_HTTP_Store_child": 241,
+    "integration_profiles": 8,
+    "existing_csv_contract": 18,
+    "csv_formats": "PASS1000/1001,dates,duplicates,JPY/USD/KWD,context",
+    "native_import": "PASSGSC/GA4 weighted results,minor units,timezone/quality",
+    "native_batch": 26,
+    "php_syntax_diff": "PASS"
+  },
+  "scope": [
+    "unit4services:gsc/gsc_queries/cannibalization/ga4",
+    "comma/semicolon/tab,LF/CRLF,BOM",
+    "unclosed/inside-unquoted/trailing/junk-after-close rejection",
+    "valid doubled quotes,quoted delimiters/newlines,ASCII padding,empty quoted EOF preserved",
+    "real saved-report API GSC+GA4 in4locales,24invalid attempts422/no writes",
+    "same rejected keys recover201,source report immutable,no wallet/billing",
+    "actual child receives valid normalized canonical data,not raw malformed CSV"
+  ],
+  "limits": [
+    "not stateless provider endpoint or raw malformed worker injection",
+    "unit parsing covers4services;new relational path onlyGSC/GA4",
+    "not actual customer export compatibility or full35-service/349-factor acceptance",
+    "no paid/provider API,payment,production,manual/PDF/host measurement"
+  ],
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/CsvDataset.php": "af19fb3d330c09f4d8b90efe0123ff24f724a5bf786e568f4fa6382d102e8a4d",
+    "tests/native_csv_quotes_20261123.php": "3228de73e874096e44cc73df3dbb75d85a61e9820c882e44186c37ff89690a45",
+    "tests/integration/native_csv_quotes_20261123.php": "7b925674d024f1ba4dec119bbf393bc8e44d588e922792f6fe2cc5a7481f5e8a",
+    ".github/workflows/offline-audit-regression.yml": "900a1be93b16e3baaa90638fd755257c3186e2474eecb4ce2d6dbb8170a2603c"
+  }
+}
