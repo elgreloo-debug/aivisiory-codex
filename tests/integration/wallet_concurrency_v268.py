@@ -34,6 +34,26 @@ try:
  check('overspend race: only insufficient balance errors',all(x.get('ok') or x.get('error')=='INSUFFICIENT_FUNDS' for x in distinct))
  state=php(f'echo json_encode($db->query("SELECT available_cents,reserved_cents,(SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id={wid}) AS ledger_events FROM wallet_accounts WHERE id={wid}")->fetch());')
  check('exact balances and ledger after races',int(state['available_cents'])==200 and int(state['reserved_cents'])==800 and int(state['ledger_events'])==4)
+ # Independent database oracle: a race must produce exactly two live reservations,
+ # no duplicate idempotency keys, and precisely matching ledger movements.
+ audit=php(f'''$q=$db->query("SELECT COUNT(*) AS total,
+ SUM(state='RESERVED') AS live,
+ COUNT(DISTINCT idempotency_key) AS distinct_keys,
+ COALESCE(SUM(CASE WHEN state='RESERVED' THEN reserved_cents ELSE 0 END),0) AS live_cents
+ FROM billable_operations WHERE wallet_id={wid}");
+ $a=$q->fetch(PDO::FETCH_ASSOC);
+ $l=$db->query("SELECT event_type,COUNT(*) AS n,
+ COALESCE(SUM(available_delta_cents),0) AS available_delta,
+ COALESCE(SUM(reserved_delta_cents),0) AS reserved_delta
+ FROM wallet_ledger WHERE wallet_id={wid} GROUP BY event_type")->fetchAll(PDO::FETCH_ASSOC);
+ echo json_encode(['operations'=>$a,'ledger'=>$l]);''')
+ ops=audit['operations']
+ check('race: three total operations, two live, all unique keys',int(ops['total'])==3 and int(ops['live'])==2 and int(ops['distinct_keys'])==3,ops)
+ check('race: live reservation total matches locked wallet',int(ops['live_cents'])==int(state['reserved_cents'])==800)
+ events={x['event_type']:x for x in audit['ledger']}
+ check('race: reserve ledger has exactly three debits',int(events.get('RESERVE',{}).get('n',0))==3 and int(events['RESERVE']['available_delta'])==-1200 and int(events['RESERVE']['reserved_delta'])==1200)
+ check('race: cancel ledger releases exactly one reservation',int(events.get('RELEASE',{}).get('n',0))==1 and int(events['RELEASE']['available_delta'])==400 and int(events['RELEASE']['reserved_delta'])==-400)
+
 finally:
  php(f'$db->beginTransaction();$db->prepare("DELETE FROM wallet_ledger WHERE wallet_id=?")->execute([{wid}]);$db->prepare("DELETE FROM billable_operations WHERE wallet_id=?")->execute([{wid}]);$db->prepare("DELETE FROM wallet_accounts WHERE id=?")->execute([{wid}]);$db->prepare("DELETE FROM users WHERE id=?")->execute([{uid}]);$db->commit();echo "null";')
 p=ROOT/os.getenv('AIVISIORY_AUDIT_DIR','audit/v268');p.mkdir(parents=True,exist_ok=True);(p/'wallet_concurrency.json').write_text(json.dumps({'cases':rows},indent=2)+'\n');print(json.dumps(rows));raise SystemExit(any(x['status']=='FAIL' for x in rows))
