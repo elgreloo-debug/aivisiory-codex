@@ -67,6 +67,7 @@ jobs:
         run: |
           php tests/json_lossless_20261122.php
           php tests/service_csv_precision_20261123.php
+          php tests/native_manifest_precision_20261123.php
           php -d zend.assertions=1 -d assert.exception=1 tests/test_service_csv_export_v339.php
           php tests/decline_recommendation_identity_20261123.php
           php tests/decline_recommendation_scope_20261123.php
@@ -242,13 +243,18 @@ jobs:
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/028_service_runs.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/048_batch_imports.sql
           mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci -e "CREATE TABLE data_lifecycle_mutex(id TINYINT UNSIGNED PRIMARY KEY); INSERT INTO data_lifecycle_mutex VALUES(1); CREATE TABLE data_legal_holds(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,scope VARCHAR(16) NOT NULL,subject_id BIGINT UNSIGNED NOT NULL,tenant_id BIGINT UNSIGNED NULL,released_at DATETIME NULL);"
+          # Minimal lifecycle compatibility tables are fixture-only, not lifecycle acceptance.
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci -e "CREATE TABLE data_deletion_events(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,tenant_id BIGINT UNSIGNED NULL,action VARCHAR(64) NOT NULL); ALTER TABLE users ADD COLUMN credentials_version BIGINT UNSIGNED NOT NULL DEFAULT 1, ADD COLUMN deleted_at DATETIME NULL;"
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_import_ci < sql/054_large_datasets.sql
       - name: Import persistence, replay, atomic rollback and membership revocation
         env:
           AIV_TEST_MYSQL_DSN: mysql:host=127.0.0.1;port=3306;dbname=aivisiory_import_ci;charset=utf8mb4
           AIV_TEST_MYSQL_USER: root
           AIV_TEST_MYSQL_PASSWORD: local_only_test
           AIV_TEST_ISOLATED_SCHEMA: 'YES'
-        run: php tests/integration/batch_import_mysql_ci.php
+        run: |
+          php tests/integration/batch_import_mysql_ci.php
+          php tests/integration/import_json_precision_20261123.php
 
   p05-disposable-mysql:
     runs-on: ubuntu-24.04

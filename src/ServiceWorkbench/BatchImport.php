@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/AttributedCount.php';require_once __DIR__.'/../DataLifecycle/LegalHold.php';
 require_once __DIR__.'/ImportedMetricEvidence.php';require_once __DIR__.'/NativeBatchImport.php';require_once __DIR__.'/Store.php';require_once __DIR__.'/CsvDataset.php';require_once __DIR__.'/Analytics.php';
 use AIVisiory\Security\Security;
 /** Incremental summaries of supplied data. No full raw input retention or provider claims. */
 final class BatchImport {
  public const VERSION='batch-import-v520';public const MAX_ROWS=50000;public const MAX_BYTES=33554432;public const CHUNK_BYTES=524288;
- private static function json(mixed $v):string{return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION);}
+ private static function json(mixed $v):string{return \AIVisiory\Serialization\Json::encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION);}
  public static function metadata(string $service,array $data,string $lang='en'):array {
   PilotLimits::enabled();
   if(!in_array($service,['gsc','ga4'],true)||array_diff(array_keys($data),['start','end','currency','_source_context','native']))throw new \InvalidArgumentException('INVALID_IMPORT_METADATA');Input::clean($data);$native=null;if(isset($data['native'])){if(!is_array($data['native'])||array_diff(array_keys($data['native']),['header','rows'])||!is_array($data['native']['header']??null)||!is_int($data['native']['rows']??null))throw new \InvalidArgumentException('INVALID_NATIVE_MANIFEST');$native=NativeBatchImport::describe($service,$data['native']['header'],$data['native']['rows']);foreach(['start','end','currency'] as $field)if(($data[$field]??null)!==($native[$field]??null))throw new \InvalidArgumentException('IMPORT_METADATA_MISMATCH');if(isset($data['_source_context'])&&(!is_array($data['_source_context'])||NativeImport::context($data['_source_context'])!==$native['_source_context']))throw new \InvalidArgumentException('IMPORT_METADATA_MISMATCH');$data['_source_context']=$native['_source_context'];}$period=Input::period($data);$m=['start'=>$period['start'],'end'=>$period['end'],'lang'=>\AIVisiory\LocalAnalysis\WorkspaceText::locale($lang)];

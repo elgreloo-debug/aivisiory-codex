@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/NativeImport.php';
 require_once __DIR__.'/PilotLimits.php';
 /** Supplied Google envelopes only. Global pagination claims are evaluated against the full file, never one chunk. */
@@ -8,9 +9,9 @@ final class NativeBatchImport {
  public const VERSION='native-batch-v520';
  private static function canonical(array $v):array {foreach($v as &$item)if(is_array($item))$item=self::canonical($item);unset($item);if(!array_is_list($v))ksort($v,SORT_STRING);return $v;}
  private static function same(mixed $a,mixed $b):bool {return is_array($a)&&is_array($b)?self::canonical($a)===self::canonical($b):$a===$b;}
- private static function hash(array $header):string{return hash('sha256',json_encode(self::canonical($header),JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION|JSON_UNESCAPED_UNICODE));}
+ private static function hash(array $header):string{return hash('sha256',\AIVisiory\Serialization\Json::encode(self::canonical($header),JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION|JSON_UNESCAPED_UNICODE));}
  private static function prepare(string $service,array $header,int $fileRows):array {
-  Input::integer($fileRows,1,50000);PilotLimits::rows($fileRows);Input::clean($header);if(!in_array($service,['gsc','ga4'],true)||array_diff(array_keys($header),['provider','period','request_context','response'])||strlen(json_encode($header,JSON_THROW_ON_ERROR))>65536)throw new \InvalidArgumentException('INVALID_NATIVE_MANIFEST');
+  Input::integer($fileRows,1,50000);PilotLimits::rows($fileRows);Input::clean($header);if(!in_array($service,['gsc','ga4'],true)||array_diff(array_keys($header),['provider','period','request_context','response'])||strlen(\AIVisiory\Serialization\Json::encode($header,JSON_THROW_ON_ERROR))>65536)throw new \InvalidArgumentException('INVALID_NATIVE_MANIFEST');
   if(($header['provider']??null)!==($service==='gsc'?'google_gsc':'google_ga4')||!is_array($header['response']??null)||!is_array($header['request_context']??null)||!is_array($header['period']??null)||($header['response']['rows']??[])!==[])throw new \InvalidArgumentException('INVALID_NATIVE_MANIFEST');
   $safe=$header;$safe['response']['rows']=[];
   if(isset($safe['response']['metadata'])){if(!is_array($safe['response']['metadata']))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');foreach(['subjectToThresholding','dataLossFromOtherRow'] as $flag)if(array_key_exists($flag,$safe['response']['metadata'])&&!is_bool($safe['response']['metadata'][$flag]))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');if(array_key_exists('samplingMetadatas',$safe['response']['metadata'])&&(!is_array($safe['response']['metadata']['samplingMetadatas'])||!array_is_list($safe['response']['metadata']['samplingMetadatas'])))throw new \InvalidArgumentException('INVALID_NATIVE_METADATA');}

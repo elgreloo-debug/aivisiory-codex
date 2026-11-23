@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 23 ноября 2026
 
-## Текущий этап: CSV сохраняет точные числа отчёта
+## Текущий этап: lossless durable JSON импортов
 
-От canonical `bb7705a3`: общий Csv::render приводилfloat кstring черезPHPprecision,теряя точность:0.07999999999999999 становилось0.08 даже приобычномprecision14. Теперь существующий lossless Json::encode применяется кfloatcells иJSONbyte-budget check. Boolean/null/int/string/Unicode/formulaguard остаются прежними;CSV1MiB/complexity limits не повышены. Это read-only export,неизменение расчёта/валют/хранимыхданных;ранее округлённые данные не восстанавливаются.
+От canonical `92551ef8`: BatchImport/LargeDataset сохранялиагрегаты/строки иhashes черезокругляющийJSON;приserialize_precision3 изменённаястрока1.23456→1.23457 принималаськакreplay. Native manifest hash зависел отнастройки. Теперь существующий Json::encode используется вdurablehelpers/nativehash+sizecheck иsuccessful batch/large/raw-source HTTPответах. Flags/-1bytes сохранены;методы,лимиты,sourceguard ивалютнаямодель прежние. Старыеокруглённыесостояния/report не переписываются иавтоматическиневосстанавливаются. [Контракт](RAW_SOURCE_IMPORT_RU.md).
 
-[Receipt](../verification/service-csv-precision-20261123/local-checks.json):старыйunit FAIL literal decimals;новый45checks PASS приprecision14/3/17,serialize_precision-1/3 (roundtrip,numeric distinctions,negative safety,Unicode/settings/limits). Actual precision3 PHP/HTTP/Store/CSV/child355checks/8ENprofiles:2declinebranches×2origins,точныеCSV наблюдения/evidence,immutable source;wrongproject404/revocation403/recovery200. Source400/advice304/precision506/quality468/numeric480/JSON37 иlegacyCSVv338/v339,syntax/diff PASS. ВCI добавлены45unit+CSV355mode+legacyCSVguard. CI новогоSHA PENDING. Неfull35/export/UI/PDF/manual/customer/host acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
+[Receipt](../verification/import-json-precision-20261123/local-checks.json):старыеunitmanifestFAIL иactualMySQL DISTINCT_IMPORT_REPLAYED. Новый54manifest checks PASS(-1/3/17);actualMySQL/HTTP172checks/8profiles,2rows/profile:GSC/GA4×batch/retained-row×3/-1. TrustedCLIchunks +measuredraw-sourceHTTPwrite/replay/reads:числа/metadata/preview/aggregates/hash стабильны,изменённыеchunk/metadata conflict;RAW_SOURCE_REQUIREDнеобойдён. Nativebatch26/nativeJSON/metadata/CSV217/JSON37/header11,syntax/diff PASS. CI importjob получаетactual054schema+fixture-onlylifecycle/authcompatibility,неполнуюlifecycle/migrationприёмку. Большиеимпорты/PDF/нагрузка не повторялись. CI новогоSHA PENDING. EN HTTPfixtures,неcustomer/provider/host/fullservice acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: остальные P0-границы локальных импортов/экспорта;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальныеAPI/платежи выключены.
+Следующее: остальные P0-границы импортов/экспорта;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальныеAPI/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR51:`92551ef8`,7/7 head+merge:CSVfloatcells lossless,формулозащита/1MiB прежние;unit45 иactualCSV355 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45111137556),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/51#issuecomment-7091524147).
 
 - PR50:`bb7705a3`,7/7 head+merge:strictserverCSVquotes;217parser4services и241actual GSC/GA4 HTTP/Store/child PASS,valid currency/numeric contracts сохранены. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45105256197),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/50#issuecomment-7090685541).
 

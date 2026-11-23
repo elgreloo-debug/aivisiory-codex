@@ -26,7 +26,7 @@ try{
  elseif($method==='POST'&&$action==='finish'){if(!is_int($r['expected_rows']??null)||!is_int($r['expected_sequence']??null))throw new InvalidArgumentException('INVALID_COMPLETION');$result=B::finish($db,$t,$u,$project,$id,$r['expected_rows'],$r['expected_sequence']);}
  elseif($method==='POST'&&$action==='cancel')$result=B::cancel($db,$t,$u,$project,$id);
  elseif($method==='POST'&&$action==='delete_completed')$result=B::deleteCompleted($db,$t,$u,$project,$id);
- else throw new InvalidArgumentException('INVALID_ACTION');echo json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+ else throw new InvalidArgumentException('INVALID_ACTION');echo \AIVisiory\Serialization\Json::encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
 }catch(LengthException $e){$send('REQUEST_TOO_LARGE',413);}
 catch(InvalidArgumentException|JsonException $e){$code=$e instanceof JsonException?'INVALID_JSON':(preg_match('/^[A-Z][A-Z0-9_]{2,79}$/D',$e->getMessage())?$e->getMessage():'INVALID_DATA');$send($code,$code==='UNSUPPORTED_CONTENT_TYPE'?415:422);}
 catch(DomainException $e){$code=preg_match('/^[A-Z][A-Z0-9_]{2,79}$/D',$e->getMessage())?$e->getMessage():'OPERATION_CONFLICT';$send($code,409);}
