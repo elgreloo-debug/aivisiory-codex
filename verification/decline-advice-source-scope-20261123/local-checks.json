@@ -1,0 +1,58 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "1ec4b5a0526b952d09a564388190adaa417304bd",
+  "defect": "Declared source context existed in metric provenance but was absent from advice observation evidence and its signal digest",
+  "before": "Formal unit FAIL advice binds exact declared scope hash",
+  "fix": "One normalized lossless context digest,declared_source_context_sha256,in each decline check/advice observation;reference existing metric provenance;no full metadata duplication",
+  "checks": {
+    "scope_unit_fixed_clock_and_maximum": 728,
+    "actual_scope_HTTP_Store_child": 400,
+    "integration_profiles": 8,
+    "identity_unit": 432,
+    "numeric": 480,
+    "quality": 468,
+    "precision_binding": 506,
+    "actual_advice": 304,
+    "actual_browser": 209,
+    "syntax_diff": "PASS"
+  },
+  "literal_hash_oracle": "Python stdlib json sort_keys/separators and hashlib;ASCII fixtures resource-a/resource-b,countryUA/US;static expected digests in tests",
+  "maximum_scope_report_bytes": {
+    "generic-en": 1304311,
+    "generic-ru": 1592308,
+    "generic-uk": 1597297,
+    "generic-ua": 1597297,
+    "content-en": 4480180,
+    "content-ru": 4863047,
+    "content-uk": 4852284,
+    "content-ua": 4852284
+  },
+  "invariants": [
+    "distinct resource/filter identities with same values/time",
+    "object key order invariant",
+    "exact metric source context resolves digest",
+    "declaration never becomes verification",
+    "actual HTTP replay advice ID retained,source immutable,no billing link",
+    "365points/358alerts and15k filter note fit unchanged2/6MiB budgets"
+  ],
+  "limits": [
+    "fixed clock only unit;real integration clocks",
+    "maximum scope8reports CLI-only,no PDF/load/host measurement",
+    "integration new cases EN-only",
+    "no historical rewrite or scientific method change",
+    "not full P05/35services/349factors/manual/provider/production acceptance"
+  ],
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/Executor.php": "c80da6fab6c2beb02f7ea174a3ad5e7e3217f5924279f954c66e9073f4f67529",
+    "tests/decline_recommendation_scope_20261123.php": "80038f641469933117d8e9511c33563f93c9406da14743ed16552900ff62ee74",
+    "tests/integration/decline_numeric_surfaces_20261122.php": "280b570ebbad19b7d3f1db9079a9135e077a8212540f83399c687f3e8ed8117b",
+    ".github/workflows/offline-audit-regression.yml": "ba51433deedaf00217fda802907b40678ea8d787d83537157d7ecbe8113773d1"
+  }
+}

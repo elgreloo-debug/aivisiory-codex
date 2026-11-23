@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 23 ноября 2026
 
-## Текущий этап: lossless identity рекомендаций
+## Текущий этап: decline advice связан с заявленным source scope
 
-От canonical `13ae7b6c`: приserialize_precision=3 два decline evidence сcurrent79.981/79.982 получали один recommendation_id,хотячисла/текст различались. Shared Executor hash сигнала теперь использует существующий Json::encode сround-trip точностью иfinally-restoration. Приобычном -1 байты остаются прежними. Это исправление генерации ID,неизменение аналитической методики;исторические IDs/отчёты не переписаны. Время observed_at по-прежнему входит всигнал:ID не обещан постоянным между разными анализами.
+От canonical `1ec4b5a0`: source metadata был вmetric provenance,ноотсутствовал вrecommendation evidence/identity. Теперь нормализованный _source_context связан сchecks/advice черезdeclared_source_context_sha256;данные остаются всуществующемmetric provenance,безкопирования15KiB вкаждыйalert. Разныеproperty/filters различаютID,порядокключейобъектов не влияет. Декларация нестановитсяподтверждениемисточника. Absentcontext не добавляетполе;старыеreports/IDs неизменны,аналитическиеметоды прежние. [Контракт](DECLINE_CANONICAL_CONTRACT_RU.md).
 
-[Receipt](../verification/lossless-recommendation-identity-20261123/local-checks.json):старыйunit FAIL identity invariance;новый432 PASS(фиксированы только unit-часы,2ветки×2origins×4locale×точность-1/3/17). Разные literal наблюдения различаются,одинаковыйсигнал/время сохраняетID. Actual PHPserver/HTTP/Store/real child приprecision3:304checks/8ENprofiles,точныеadvice observations,HTTP replay сохраняетdurableID,source immutable/no billing link. Numeric480,quality468,precision506,JSON37,value text174,recommendations17,syntax/diff PASS. ВCI добавленыunit иintegrationmode. Runtime Executor mode0644 исправлен адресно(Gitнехранит0600/0644). CI новогоSHA PENDING. Неfull35service/UI/PDF/manual/host acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
+[Receipt](../verification/decline-advice-source-scope-20261123/local-checks.json):старыйunit FAIL scope binding;новый728 PASS(фиксированunitclock,4locale,2branches/origins,-1/3,independentPython hash literals). Реальнаяprecision3 HTTP/Store/child цепочка400checks/8ENprofiles:literal digest,exact referenced scope,unverified,replayID/source immutable. Large-scope365/358контроль безPDF:generic1.30–1.60MB/content4.48–4.87MB впрежних2/6MiB;8locale/branchreports CLI-only. Numeric480/quality468/precision506/advice304/identity432/browser209,syntax/diff PASS. CI новогоSHA PENDING. Component/fixtureproof,неfullP05/UI/PDF/manual/provider/host. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: оставшиеся P05/source predicates иполный смысловой контракт. РеальныеAPI/платежи/production выключены;manual browsers/PDF-UA,real exports,restore/host открыты.
+Следующее: остальные P05/source predicates иfull semantic acceptance;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальныеAPI/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR48:`1ec4b5a0`,7/7 head+merge:lossless signal/advice identity;unit432 иactual precision3 advice304/8profiles PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45093610516),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/48#issuecomment-7089047000).
 
 - PR47:`13ae7b6c`,7/7 head+merge:content controls reset/null safe/manual retention;209actual browser checks/62/58/62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45088083998),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/47#issuecomment-7088291926).
 
