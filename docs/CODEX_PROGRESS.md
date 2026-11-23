@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 23 ноября 2026
 
-## Текущий этап: строгие кавычки серверного CSV
+## Текущий этап: CSV сохраняет точные числа отчёта
 
-От canonical `57252312`: подтверждён дефект CsvDataset — PHPfgetcsv принимал незакрытую кавычку ипревращал строку вуспешныйGSCотчёт. Новый bounded preflight кавычек передfgetcsv отклоняетнезакрытые/внутриполя/лишние/символыпослезакрытия черезINVALID_CSV_QUOTE. Сохраняются double quotes,quoted delimiters/newlines,BOM,ASCII padding,comma/semicolon/tab,LF/CRLF. Расчёты/валютныеединицы/лимиты не менялись.
+От canonical `bb7705a3`: общий Csv::render приводилfloat кstring черезPHPprecision,теряя точность:0.07999999999999999 становилось0.08 даже приобычномprecision14. Теперь существующий lossless Json::encode применяется кfloatcells иJSONbyte-budget check. Boolean/null/int/string/Unicode/formulaguard остаются прежними;CSV1MiB/complexity limits не повышены. Это read-only export,неизменение расчёта/валют/хранимыхданных;ранее округлённые данные не восстанавливаются.
 
-[Receipt](../verification/native-csv-quotes-20261123/local-checks.json):старыйExecutor GSC PARTIAL наmalformedCSV;formal unit FAIL. Новый217parser checks дляGSC/GSCqueries/cannibalization/GA4 PASS. Actual PHP/HTTP/MySQL/Store/real child241checks/8profiles:GSC+GA4×EN/RU/UK/UA,422/no writes,corrected-key201,valid Unicode/replay/metrics,currency/source immutable,no billing link/wallet. Workerполучаетнормализованныйcanonicalinput,неraw malformedCSV. CSVcontract18,formats1000/1001+JPY/USD/KWD,nativeJSONиbatch26,syntax/diff PASS. ВCI добавленыновые2набора+CSVformatregression. CI новогоSHA PENDING. Component/fixtureproof,неcustomerCSV/fullservice/PDF/manual/host acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
+[Receipt](../verification/service-csv-precision-20261123/local-checks.json):старыйunit FAIL literal decimals;новый45checks PASS приprecision14/3/17,serialize_precision-1/3 (roundtrip,numeric distinctions,negative safety,Unicode/settings/limits). Actual precision3 PHP/HTTP/Store/CSV/child355checks/8ENprofiles:2declinebranches×2origins,точныеCSV наблюдения/evidence,immutable source;wrongproject404/revocation403/recovery200. Source400/advice304/precision506/quality468/numeric480/JSON37 иlegacyCSVv338/v339,syntax/diff PASS. ВCI добавлены45unit+CSV355mode+legacyCSVguard. CI новогоSHA PENDING. Неfull35/export/UI/PDF/manual/customer/host acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: остальные P0-границы локальных импортов;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальныеAPI/платежи выключены.
+Следующее: остальные P0-границы локальных импортов/экспорта;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальныеAPI/платежи выключены.
 
 ## Подтверждённые канонические этапы
+
+- PR50:`bb7705a3`,7/7 head+merge:strictserverCSVquotes;217parser4services и241actual GSC/GA4 HTTP/Store/child PASS,valid currency/numeric contracts сохранены. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45105256197),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/50#issuecomment-7090685541).
 
 - PR49:`57252312`,7/7 head+merge:scope digest связываетdecline advice сmetric provenance;728unit/maximum+400actual HTTP/Store/child PASS,source остаётсяunverified. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45099767400),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/49#issuecomment-7089914963).
 - PR48:`1ec4b5a0`,7/7 head+merge:lossless signal/advice identity;unit432 иactual precision3 advice304 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45093610516).

@@ -21,8 +21,9 @@ $cases=[
 ];
 // Reuse transport/fixture boundaries for an independent quality truth table, not more numeric cases.
 $qualityMode=($argv[1]??'')==='--quality-controls';
+$csvMode=($argv[1]??'')==='--csv-controls';
 $scopeMode=($argv[1]??'')==='--source-scope-controls';
-$recommendationMode=($argv[1]??'')==='--recommendation-controls'||$scopeMode;
+$recommendationMode=($argv[1]??'')==='--recommendation-controls'||$scopeMode||$csvMode;
 $precisionMode=($argv[1]??'')==='--precision-controls'||$recommendationMode;
 if(isset($argv[1])&&!$qualityMode&&!$precisionMode)throw new InvalidArgumentException('UNKNOWN_TEST_MODE');
 if($qualityMode)$cases=[
@@ -39,6 +40,7 @@ if($scopeMode){
  $hashA='c0dab593c29abd5edfc4d87c6daf4892ec611159e2c086907c5dc75b44427c48';$hashB='3375cd82b42b5490777db9b467d6a89374985986adfb4c8a72c3b14987ca7aa4';$hashC='51aef1b61fbc0d530d74f45bb68f602877bd3c9bc9ce8fc08b848ddaed814f28';
  $cases=[['scope-generic-a',false,100,80,1,-20.0,$scopeA,$hashA],['scope-generic-b',false,100,80,1,-20.0,$scopeB,$hashB],['scope-content-a',true,100,80,1,-20.0,$scopeA,$hashA],['scope-content-c',true,100,80,1,-20.0,$scopeC,$hashC]];
 }
+if($csvMode)$cases=[['csv-decimal-below',false,0.1,0.07999999999999999,1,-20.0,'0.07999999999999999','0.1'],['csv-decimal-large',false,100,79.981,1,-20.02,'79.981','100'],['csv-count-a',true,9007199254740991,7000000000000001,1,-22.28,'7000000000000001','9007199254740991'],['csv-count-b',true,9007199254740991,7000000000000002,1,-22.28,'7000000000000002','9007199254740991']];
 $oldPrecision=ini_get('serialize_precision');if($precisionMode)ini_set('serialize_precision','3');
 $f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$u=$f->user;$server=null;$sid=null;$log=tempnam(sys_get_temp_dir(),'numeric-surfaces-');$oldPilot=getenv('AIVISIORY_PILOT_LIMITS');$n=0;$profiles=0;
 $check=static function(bool $ok,string $label)use(&$n):void{if(!$ok)throw new RuntimeException($label);$n++;};
@@ -54,6 +56,9 @@ try{
   $setting=ini_get('serialize_precision');try{ini_set('serialize_precision','-1');$encoded=json_encode($body,JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION);}finally{ini_set('serialize_precision',$setting);}
   $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>$encoded,'ignore_errors'=>true,'timeout'=>10]]);
   $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($saved?'local-reports':'local-analyze'),false,$context);if(!is_string($raw))throw new RuntimeException('HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,64,JSON_THROW_ON_ERROR)];
+ };
+ $export=static function(int $id,int $project)use($address,$sid):array{
+  $ctx=stream_context_create(['http'=>['method'=>'GET','header'=>"Cookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'ignore_errors'=>true,'timeout'=>10]]);$raw=file_get_contents('http://'.$address.'/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$project,'report_kind'=>'service','report_id'=>$id,'format'=>'csv']),false,$ctx);if(!is_string($raw))throw new RuntimeException('CSV_HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],implode("\n",$http_response_header),$raw];
  };
  foreach($cases as $case)foreach([false,true] as $imported){
   [$label,$content,$previous,$current,$expected,$percent]=$case;
@@ -90,7 +95,14 @@ try{
    try{JobBridge::prepare($db,$f->tenant,$u,$p,$id,$different,'en');throw new LogicException('DISTINCT_INPUT_BOUND');}catch(DomainException $e){$check($e->getMessage()==='REPORT_INPUT_MISMATCH','distinct input cannot bind under low precision');}
    ini_set('serialize_precision','-1');try{$check(Store::save($db,$f->tenant,$u,$p,'decline_detection',$data,$key,'en')['replayed']===true,'same input replay independent of precision setting');}finally{ini_set('serialize_precision','3');}
   }
-  [$status,$reply]=$post($data,true,$key);$check($status===200&&$reply['replayed']===true&&$reply['report_id']===$id&&$reply['charged_cents']===0,$label.' saved HTTP replay');$validate($reply['saved']['result'],'saved HTTP');if($recommendationMode)$check($reply['saved']['result']['recommendations'][0]['recommendation_id']===$before['result']['recommendations'][0]['recommendation_id'],'saved HTTP replay retains exact durable advice identity');
+  [$status,$reply]=$post($data,true,$key);$check($status===200&&$reply['replayed']===true&&$reply['report_id']===$id&&$reply['charged_cents']===0,$label.' saved HTTP replay');$validate($reply['saved']['result'],'saved HTTP');
+  if($csvMode){
+   [$csvStatus,$headers,$raw]=$export($id,$p);$check($csvStatus===200&&str_contains(strtolower($headers),'text/csv'),'authorized CSV HTTP');$stream=fopen('php://temp','w+');fwrite($stream,$raw);rewind($stream);$check(fgetcsv($stream,0,',','"','')===['field','value'],'actual CSV header');$cells=[];while(($row=fgetcsv($stream,0,',','"',''))!==false)$cells[$row[0]]=$row[1];fclose($stream);
+   $check(($cells['result.detail.alerts.0.current']??null)===$case[6]&&($cells['result.detail.alerts.0.previous']??null)===$case[7],'actual CSV exact literal observations');
+   $check(($cells['result.recommendations.0.evidence.observations.current']??null)===$case[6],'actual CSV exact advice evidence');$check(($cells['result.metrics.points_checked']??null)==='2','CSV metric preserved');$check(Store::get($db,$f->tenant,$u,$p,$id)===$before,'CSV read leaves stored report immutable');
+   if($label==='csv-decimal-below'&&!$imported){[$denied,,$body]=$export($id,$f->projects[1]);$check($denied===404&&!str_starts_with($body,'field,value'),'CSV wrong project denied');$db->prepare('DELETE FROM project_memberships WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);try{[$denied,,$body]=$export($id,$p);$check($denied===403&&!str_starts_with($body,'field,value'),'CSV revoked membership denied');}finally{$db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$f->tenant,$p,$u]);}[$restored]=$export($id,$p);$check($restored===200,'CSV membership recovery');}
+  }
+if($recommendationMode)$check($reply['saved']['result']['recommendations'][0]['recommendation_id']===$before['result']['recommendations'][0]['recommendation_id'],'saved HTTP replay retains exact durable advice identity');
   $job=JobBridge::prepare($db,$f->tenant,$u,$p,$id,$data,'en');
   if($precisionMode){
    // Same trusted production child/watchdog, explicitly configured with the problematic setting.
@@ -99,7 +111,7 @@ try{
   }else $run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);$check($run['status']==='SUCCEEDED'&&$run['stop_confirmed']&&($run['billing']['decision']??null)==='NO_BILLING_LINK',$label.' actual child');
   $result=Results::read($db,$u,$p,$job['job_id']);$validate($result,'worker');$check($result['source']===$origin,$label.' origin retained');$check(Store::get($db,$f->tenant,$u,$p,$id)===$before,$label.' source immutable');$profiles++;if($precisionMode)$check(ini_get('serialize_precision')==='3','all boundaries restore caller precision');
  }
- echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'cases'=>array_column($cases,0),'quality_controls'=>$qualityMode,'precision_controls'=>$precisionMode,'recommendation_controls'=>$recommendationMode,'source_scope_controls'=>$scopeMode,'scope'=>($scopeMode?'Actual precision3 HTTP/Store/real child;8EN profiles,both branches/origins;literal declared-scope digest and exact report provenance,no source verification;not full acceptance':($recommendationMode?'Actual low-precision PHP HTTP/Store/real child advice evidence and identity fields;8profiles both branches/origins,EN;independent identity invariance tested separately;not full P05':($precisionMode?'Actual PHP/MySQL/HTTP low serialize_precision3 round-trip, idempotency and report binding controls plus real child worker; both origins; not full P05 or deployment acceptance':($qualityMode?'Literal quality/advice positive and negative controls through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins,EN only; no PDF/UI/full P05 acceptance':'literal numeric predicates through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins; not full P05, all numeric values, UI/PDF or production'))))])."\n";
+ echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'cases'=>array_column($cases,0),'quality_controls'=>$qualityMode,'precision_controls'=>$precisionMode,'recommendation_controls'=>$recommendationMode,'source_scope_controls'=>$scopeMode,'csv_controls'=>$csvMode,'scope'=>match(true){$csvMode=>'Actual precision3 server/HTTP/Store/CSV exports/real child;8EN profiles,both branches/origins;literal CSV values,immutable source,wrong-project and revocation/recovery;not full export acceptance',$scopeMode=>'Actual precision3 HTTP/Store/real child;8EN profiles,both branches/origins;literal declared-scope digest and exact report provenance,no source verification;not full acceptance',$recommendationMode=>'Actual low-precision PHP HTTP/Store/real child advice evidence and identity fields;8profiles both branches/origins,EN;independent identity invariance tested separately;not full P05',$precisionMode=>'Actual PHP/MySQL/HTTP low serialize_precision3 round-trip,idempotency and report binding controls plus real child worker;both origins;not full P05/deployment',$qualityMode=>'Literal quality/advice controls through executor/statelessHTTP/Store/savedHTTP/real child;both origins,EN;not full P05',default=>'Literal numeric predicates through executor/statelessHTTP/Store/savedHTTP/real child;both origins;not full P05/all numbers/UI/PDF/production'}])."\n";
 }finally{
  if($oldPrecision!==false)ini_set('serialize_precision',$oldPrecision);
  if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);

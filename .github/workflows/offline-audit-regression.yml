@@ -66,6 +66,8 @@ jobs:
       - name: Lossless JSON and precision restoration
         run: |
           php tests/json_lossless_20261122.php
+          php tests/service_csv_precision_20261123.php
+          php -d zend.assertions=1 -d assert.exception=1 tests/test_service_csv_export_v339.php
           php tests/decline_recommendation_identity_20261123.php
           php tests/decline_recommendation_scope_20261123.php
       - name: PHP syntax and independent P05 oracle tests
@@ -313,6 +315,7 @@ jobs:
           php tests/integration/decline_numeric_surfaces_20261122.php --precision-controls
           php tests/integration/decline_numeric_surfaces_20261122.php --recommendation-controls
           php tests/integration/decline_numeric_surfaces_20261122.php --source-scope-controls
+          php tests/integration/decline_numeric_surfaces_20261122.php --csv-controls
           php tests/integration/native_csv_quotes_20261123.php
           php tests/integration/decline_method_transition_20261122.php
           php tests/integration/comparison_calendar_20261122.php
