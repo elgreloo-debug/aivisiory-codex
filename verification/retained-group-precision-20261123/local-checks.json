@@ -1,0 +1,28 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "8607e484340f05a69901dc80882978abb4df56d5",
+  "before": "Actual MySQL rare positive grouped CTR rounded to zero; GSC position cast at six decimals",
+  "after": {
+    "group_mysql_http_checks": 70,
+    "profiles": 2,
+    "rows_per_profile": 3,
+    "existing_import_checks": 172,
+    "syntax_diff": "PASS"
+  },
+  "scope": "GSC dimensions query/url/device/country at div_precision_increment0/4/12; actual authenticated HTTP under serialize_precision3, literal independent CTR and weighted position oracles, zero-impression nulls, cursor,invalid dimension,revoked membership/recovery,immutable rows; GA4 signed minor-unit and attributed counts/nulls regression",
+  "limitations": [
+    "Ratios are finite decimal approximations with scale30",
+    "No load/provider/customer/full service acceptance",
+    "Historical rows and summary are not rewritten"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "status": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/LargeDataset.php": "e11f057f65af0462d4ab9862d8c67b67af3e4c65a0fa5a7b72ad093a77b42dae",
+    "tests/integration/import_json_precision_20261123.php": "3281a1e935ddafdbc7edd393db90cbbc069038802a12310b781422eb139db993",
+    ".github/workflows/offline-audit-regression.yml": "f0a18b150c755fd908494115fb018d752ed3abb8de110d526c74601a6add81a6"
+  }
+}

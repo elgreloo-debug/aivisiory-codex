@@ -97,7 +97,8 @@ final class LargeDataset {
   $key=$field($dimension).' COLLATE utf8mb4_bin';
   if($service==='gsc'){
    $i='SUM('.$integer('impressions').')';$clicks='SUM('.$integer('clicks').')';
-   $columns=$clicks.' AS clicks,'.$i.' AS impressions,'.$clicks.'/NULLIF('.$i.',0) AS ctr,SUM(CAST('.$field('position').' AS DECIMAL(24,6))*'.$integer('impressions').')/NULLIF('.$i.',0) AS position';
+   // Fixed scale keeps small ratios and accepted position decimals independent of div_precision_increment.
+   $columns=$clicks.' AS clicks,'.$i.' AS impressions,CAST('.$clicks.' AS DECIMAL(50,30))/NULLIF('.$i.',0) AS ctr,SUM(CAST('.$field('position').' AS DECIMAL(38,30))*'.$integer('impressions').')/NULLIF('.$i.',0) AS position';
   }else{
    $converted="CASE WHEN SUM(JSON_TYPE(JSON_EXTRACT(row_json,'$.converted_sessions'))='NULL')=0 THEN SUM(".$integer('converted_sessions').') ELSE NULL END';
    $columns='SUM('.$integer('sessions').') AS sessions,'.$converted.' AS converted_sessions,SUM(CAST('.$field('conversions').' AS DECIMAL(30,6))) AS conversions,SUM('.$integer('revenue_cents').') AS revenue_cents';

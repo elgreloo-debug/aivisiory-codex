@@ -257,6 +257,7 @@ jobs:
           php tests/integration/batch_import_mysql_ci.php
           php tests/integration/import_json_precision_20261123.php
           php tests/integration/import_json_precision_20261123.php --chunk-controls
+          php tests/integration/import_json_precision_20261123.php --group-controls
 
   p05-disposable-mysql:
     runs-on: ubuntu-24.04

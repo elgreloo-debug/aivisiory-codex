@@ -25,3 +25,7 @@
 ### 23 ноября: границы повторных чанков
 
 LargeImportFile и NativeLargeImportFile считают JSON byte budget с round-trip точностью независимо от serialize_precision. Лимиты и исходные bytes/SHA прежние; один файл получает одинаковую partition и при возобновлении после изменения настройки PHP. Проверено на250 строках: array199/51 иcanonical/native envelope64/64/64/58; реальный частичный batch/retained-row возобновлён через raw-source HTTP приprecision3. Это не нагрузочная/клиентская приёмка. Ранее записанные частичные импорты с округлённой partition не переписываются автоматически.
+
+### 23 ноября: GSC-группировки retained rows
+
+Групповой CTR и взвешенная позиция считаются SQL DECIMAL с30fraction digits: редкие ненулевые CTR не обнуляются обычным integer division,position не округляется заранее до6знаков. Это decimal approximation дробей,не обещание бесконечной точности. Integer counts/money остаются decimal strings,GA4 minor-unit иsix-decimal attribution контракты прежние. Нулевой знаменатель остаётсяnull. Проверены3строки GSC и3GA4 черезреальные MySQL/HTTP;не нагрузочная/клиентская приёмка. Сохранённые строки/summary не изменяются.
