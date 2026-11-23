@@ -64,7 +64,9 @@ jobs:
       - name: Confirmation selection race in real Chrome (response doubles)
         run: CHROME_BIN="$(command -v google-chrome)" node tests/browser_stale_confirmation_20261122.cjs
       - name: Lossless JSON and precision restoration
-        run: php tests/json_lossless_20261122.php
+        run: |
+          php tests/json_lossless_20261122.php
+          php tests/decline_recommendation_identity_20261123.php
       - name: PHP syntax and independent P05 oracle tests
         run: |
           php -l tests/decline_numeric_oracles.php
@@ -306,6 +308,7 @@ jobs:
           php tests/integration/decline_numeric_surfaces_20261122.php
           php tests/integration/decline_numeric_surfaces_20261122.php --quality-controls
           php tests/integration/decline_numeric_surfaces_20261122.php --precision-controls
+          php tests/integration/decline_numeric_surfaces_20261122.php --recommendation-controls
           php tests/integration/decline_method_transition_20261122.php
           php tests/integration/comparison_calendar_20261122.php
           php tests/integration/report_job_revocation_20261117.php
