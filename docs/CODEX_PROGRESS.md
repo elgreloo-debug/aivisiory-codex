@@ -1,45 +1,20 @@
-# Точка продолжения Codex — 22 ноября 2026
+# Точка продолжения Codex — 23 ноября 2026
 
-## Текущий этап: generic-history сохраняет заявленное качество источника
+## Текущий этап: content JSON не превращается молча в generic
 
-От canonical `6f1659ac`: воспроизведён дефект реального браузера — generic submit удалял импортированный _source_context как ключ другой ветки,поэтому sampled=true терялся и появлялась рекомендация. Это противоречит каноническому контракту;описанное вPR43 исключение контекста generic не было корректной продуктовой политикой. FormSchemas теперь объявляет optional JSON _source_context в обеих ветках. Серверные проверки,методики,quality policy иподлинность источника не менялись.
+От canonical `ae1fe208`: воспроизведён дефект — content JSON принимался при выбранной generic-ветке,после чего submit удалял content_context и менял смысл анализа. Новый guard до записи редактора при file import и до удаления branch keys при submit блокирует несовпадение с понятной EN/RU/UK/UA подсказкой. Пользователь явно выбирает content-режим либо удаляет контекст. Автоматической смены режима/серверного контракта/методики нет.
 
-[Receipt](../verification/generic-source-quality-20261122/local-checks.json):старыйschema actual browser FAIL sampled→advice;новый168 checks PASS/16explicit saves. Generic JSON четыре literal quality-сценария распределены поEN(sampled),RU(incomplete),UK(both),UA(clean);content sampled во4locale. Сохраняются1alert,флаги,точные reason codes иUnicode provenance;плохое качество даёт0advice,clean JSON/context-free generic CSV —1. Rowcap/strictUTF8/stale-file guards остаются. Save/filter62,history58,preparation62 иsyntax/diff PASS. Component fixture,неfullworkspace. Исторические Python fixtures/schema snapshots не переизмерялись,старые receipts не переписаны. CI новогоSHA PENDING. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
+[Receipt](../verification/decline-context-branch-20261123/local-checks.json):старый actual browser FAIL;новый184actual Chrome/PHP/HTTP/MySQL checks PASS:4locale,mismatched file/rawJSON noPOST/editor preserved;explicit content choice loads intact context. Сохранены16explicit saves,quality/Unicode/strictUTF8/rowcap/stale-file guards. Save62/history58/preparation62,PHP/JS syntax/diff PASS. Component fixture,неfullworkspace/UI/PDF/manual. CI новогоSHA PENDING. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: оставшиеся P05 quality/source predicates,полный смысловой контракт;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальные API/платежи выключены.
+Следующее: согласованность полей контекста при замене входа,оставшиеся P05/source predicates иполный смысловой контракт. Production/реальные API/платежи выключены.
 
 ## Подтверждённые канонические этапы
 
-- PR44:`6f1659ac`,7/7 head+merge:missing/null/empty/structural677 поExecutor/statelessHTTP/savedHTTP/Store/actualCLIworker;numeric480 PASS. Runtime unchanged. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45082230889),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/44#issuecomment-7087465756).
+- PR45:`ae1fe208`,7/7 head+merge:generic submit сохраняет _source_context иподавление советов поquality;168actual browser checks,62/58/62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45082854520),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/45#issuecomment-7087552589).
+- PR44:`6f1659ac`,7/7 head+merge:missing/null/empty/structural677 черезExecutor/statelessHTTP/savedHTTP/Store/actualCLIworker;numeric480 PASS. Runtime unchanged. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45082230889).
+- PR43:`565d0e37`,7/7 head+merge:strictUTF8 файлов,140actual checks. Его generic metadata omission оказалось дефектом,исправленоPR45;исторический proof не переписан.
 
-- PR43:`565d0e37`,7/7 head+merge:strictUTF8 файлов до normalizing;140actual encoding/cap checks,save62/history58/preparation62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45079470815),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/43#issuecomment-7087081721).
-
-- PR42:`59064f48`,7/7 head+merge:365-point client preflight по схеме,366 noPOST,91 actual checks/16saves;save/filter62,history58,preparation62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45078000615).
-
-- PR41:`e7789e47`,7/7 head+merge:latest submitted history filter queued behind busy,62actual save/filter checks;история58/preparation62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45071227873).
-
-- PR40:`80f1a3f2`,7/7 head+merge:UTC date-only comparison policy,calendar980/HTTP116 PASS. CI source-context193/semantics78 с7targeted PDF-text exports PASS (локальный PHP container безpdftotext). Canonical job logs получены черезGitHub connector после CLI redirect403;сетевая policy не менялась. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45059995488).
-
-- PR39:`f7380470`,7/7 final head+merge:pending passive history refresh,58actual save-race checks/18saves. Initial head6/7 Chrome startup failure;repair adds45s bounded readiness/stage+stderr diagnostics,all7Chrome harnesses PASS,host root cause unknown. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45055973994).
-
-- PR38:`7e4e4f69`,head7/7,canonical7/7 после одного failed-job rerun. Initial offline job:Chrome DevTools startup timeout15s до UI assertions;повтор PASS,root cause не установлен,UI assertions не ослаблены. 55actual save-race checks/17saves. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45054530358).
-
-- PR37:`76e44059`,7/7 head,8/8 merge сcontainer recovery:lossless JSON binding/durable/API;precision506/20,JSON37 иquality468 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45048923648). Historical rounding не восстановлено.
-
-- PR36:`165085ca`,7/7 head+merge:468 quality/advice controls/12EN profiles черезactual HTTP/MySQL/child,positive clean иnegative incomplete/sampled. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45048317700).
-
-- PR35:`7b3b7273`,7/7 head+merge: поздняя отмена A сохраняет B;96Chrome response-double checks (48confirm+48cancel). [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45043860978).
-
-- PR34:`ce5ac4d1`,7/7 head+merge: позднее подтверждение A сохраняет выбор B,нейтральное уведомление+пассивная история;48Chrome UI checks сresponse doubles. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45043382618).
-
-- PR33:`408f7d27`,7/7 head+merge: quote связан с исходным job/generation;40 Chrome response-double checks. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45037959780).
-
-- PR32:`15b4cc6a`,7/7 head+merge. Общий bounded DevTools HTTP/page readiness helper для4active Chrome harnesses;child-exit/timeout failclosed,UI assertions не повторяются. Readiness loopback regression,comparison locales,UI16,actual history58/preparation62 PASS. [Receipt](../verification/chrome-cdp-readiness-20261122/local-checks.json),[canonical CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45037303447). Исправляет startup failure PR31;старыйSHA всёравно6/7.
-- PR31:`c1826e87`,head7/7,canonical6/7FAIL(см.текущийремонт). Generation guard дляpreparation,62 real Chrome/PHP/HTTP/MySQL checks/4locale:stale409/200,manual/history selection,immutable reports,no wallet/billing links;component fixture page,неfull workspace.
-- PR30:`eb465167`,7/7 head+merge.API409 REPORT_METHOD_CHANGED ипонятный EN/RU/UK/UA UI;48 actual HTTP/MySQL+16isolated Chrome checks. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45022710928).
-- PR29:`c2d0cda2`,7/7 head,8/8 merge сcontainer recovery.Новые decline method IDs,legacy read/budgets,prepare/pre-claim denial безизмененияVALIDATED/revision/input/source.46transition+47maximum PASS.ПервыйCI PDF_TOO_LARGE исправлен registry-based content dedup без повышениялимитов. [Receipt](../verification/decline-method-transition-20261122/local-checks.json),[repair](../verification/decline-method-transition-20261122/pdf-version-repair.json).
-- PR27/28:`4efdcd96`/`8e967f84`:точное canonical-decimal percent rounding иadvice/HTML/PDF chain;266 Fraction,480numeric surfaces,56PHP+16PDFtext.7/7 heads,8/8 runtime merge,7/7 presentation merge. [Proof](../verification/decline-exact-percent-20261122/local-checks.json). Методы затемразделены PR29;история не переписана.
-- PR18–26:CI repair,backup LOCK_NB,migration hash/CLI lock,localized history binding/authenticated Fetch иstrict HTTP CSRF/ACL. ИхCI/ограничения вGit,PR иverification;прошлые PASS не равны новой полной приёмке.
+Ранее подтверждённые этапы иточные охваты сохранены вGit/PR/verification:PR42client rowcap;41latest history filter;40UTC date-only comparison(policy report-comparison-20261122-utc-date-ranges);38/39save races/queued refresh/45sChrome startup diagnostics;37lossless JSON;36worker quality;29–35method budgets/transition иquote/confirm/cancel guards. Исторический CI не выдавать за новый full acceptance. Актуальные decline method IDs:decline-exact-percent-20261122/decline-content-exact-percent-20261122;legacyread остаётся,prepare/claim старого метода отклоняется.
 
 ## Порядок и ограничения
 
