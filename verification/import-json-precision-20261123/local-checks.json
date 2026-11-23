@@ -1,0 +1,59 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "92551ef85bd34f97ee3c8331aafc38636a142ada",
+  "defect": "Low serialize_precision rounded durable aggregates/rows/metadata and collapsed chunk/manifest identities;distinct normalized rows were accepted as replay",
+  "before": [
+    "native manifest identity invariance FAIL",
+    "actual disposable MySQL LogicException DISTINCT_IMPORT_REPLAYED"
+  ],
+  "fix": "Existing round-trip Json::encode for batch/large/native serialization and successful batch/large/raw-source HTTP responses;flags and normal-1 bytes unchanged",
+  "checks": {
+    "manifest_unit": 54,
+    "actual_MySQL_HTTP": 172,
+    "profiles": 8,
+    "rows_per_profile": 2,
+    "native_batch": 26,
+    "native_JSON": "PASS",
+    "batch_metadata": "PASS",
+    "CSV_quotes": 217,
+    "json_contract": 37,
+    "raw_header": 11,
+    "syntax_diff": "PASS"
+  },
+  "scope": [
+    "batch/retained-row x GSC/GA4 x serialize_precision3/-1",
+    "trusted CLI domain mutation with authenticated HTTP reads",
+    "real measured raw-source HTTP writes/replays at server serialize_precision3",
+    "different chunk and metadata values conflict,same data replays across settings",
+    "literal GSC weighted position3.45678 and GA4events3.58023/signedUSDminor100",
+    "durable and HTTP metadata minimum1.23456 and retained/preview row values stable",
+    "durable chunk digests invariant;manifest object-key-order invariant",
+    "raw-source JSON write restriction retained,not disabled"
+  ],
+  "CI_scaffolding": "Existing import job uses real054 large schema;minimal lifecycle compatibility/audit/auth fields are fixture-only,not lifecycle/retention/production migration acceptance",
+  "limits": [
+    "2rows per fixture,no large/million-row import/PDF/load run",
+    "new integration EN-only",
+    "test-only retained-row feature enabled solely inside isolated fixture and restored",
+    "previously rounded persisted states/reports are not repaired or rewritten",
+    "not provider/source authenticity/customer export/host/fullservice acceptance"
+  ],
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/BatchImport.php": "34c4264ebc61dc1c0af2a8d58d46cdd6eb9df4fcf0b2644da4c2a09aeb287f27",
+    "src/ServiceWorkbench/LargeDataset.php": "5d06ea5fd875213b5ce36599e9f3b46ca39de2f05098de69c708a4e541f89857",
+    "src/ServiceWorkbench/NativeBatchImport.php": "3bea8ae5c2e0eb2161dab686cb5624893dbe88b0ae3333cf63bb684c64e31a2a",
+    "src/Http/RawSourceImportEndpoint.php": "499adb5b38bd84cab4882394aabf1adbf26313c6a9eb49a5f2f8520420dbe922",
+    "public/api/batch_imports.php": "d76aad63fb96c2842127c1b0585fd1e1fb05530ebf6faaea7684e5c13c7f669e",
+    "public/api/large_datasets.php": "07dd4a66ee6ead80dc909796b70834d193426217f79329cc1846149afebfbf52",
+    "tests/native_manifest_precision_20261123.php": "e449baac4a45b45ec5930fa8dfc264fcf47b5d14d7e405efbb6584173feaaeff",
+    "tests/integration/import_json_precision_20261123.php": "c7944cb9f6aa709e73c56ff7f6fe84c89f692ed7b854be4d32c711bee98c90f8",
+    ".github/workflows/offline-audit-regression.yml": "af6972d1f90d501999809851e84fbc270490350eb41bfbb5e65894ce6068deca"
+  }
+}

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/BatchImport.php';
 use AIVisiory\Security\Security;
 use AIVisiory\DataLifecycle\{Policy,LegalHold};
@@ -9,7 +10,7 @@ use AIVisiory\DataLifecycle\{Policy,LegalHold};
 final class LargeDataset {
  public const VERSION='large-dataset-20261105';
  public const MAX_ROWS=1000000,MAX_BYTES=268435456,MAX_CHUNKS=4096,CHUNK_ROWS=500,CHUNK_BYTES=524288;
- private static function json(mixed $v):string{return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION);}
+ private static function json(mixed $v):string{return \AIVisiory\Serialization\Json::encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION);}
  private static function enabled():void{if(getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_LARGE_DATASET_ENABLED')!=='YES')throw new \RuntimeException('LARGE_DATASET_DISABLED');}
  private static function begin(\PDO $db,int $t,int $u,int $p):void{
   self::enabled();if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');$db->beginTransaction();Policy::readLock($db);Security::lockProjectAccess($db,$t,$u,$p);

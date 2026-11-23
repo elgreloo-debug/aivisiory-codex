@@ -43,7 +43,7 @@ try{
   elseif($action==='erase'){if(($r['confirmation']??null)!=='DELETE LARGE DATASET')throw new InvalidArgumentException('CONFIRMATION_REQUIRED');D::erase($db,$t,$u,$project,$id);$result=['deleted'=>true];}
   else throw new InvalidArgumentException('INVALID_WRITE_ACTION');
  }
- echo json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+ echo \AIVisiory\Serialization\Json::encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
 }catch(LengthException $e){$send('REQUEST_TOO_LARGE',413);}
 catch(InvalidArgumentException|JsonException $e){$error=$e instanceof JsonException?'INVALID_JSON':(preg_match('/^[A-Z][A-Z0-9_]{2,79}$/D',$e->getMessage())?$e->getMessage():'INVALID_DATA');$send($error,$error==='UNSUPPORTED_CONTENT_TYPE'?415:422);}
 catch(DomainException $e){$error=preg_match('/^[A-Z][A-Z0-9_]{2,79}$/D',$e->getMessage())?$e->getMessage():'OPERATION_CONFLICT';$send($error,409);}

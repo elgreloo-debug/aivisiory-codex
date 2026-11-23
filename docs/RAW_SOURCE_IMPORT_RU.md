@@ -15,3 +15,9 @@
 Подтверждение: [receipt](../verification/raw-source-import-2026-11-15/receipt.json). MySQL: 46 проверок; заголовок: 11; Chromium/HTTP/MySQL: 64. Дополнительно использованы адресные проверки лимитов и парсеров. Подлинность пользовательского источника, внешние API, долгую нагрузку и полную доступность это не подтверждает.
 
 Дополнение безопасности: staging использует проверку приватных путей дляallocation.lock/attempt cache;существующиеsymlink/неприватныеправа/нефайлы отклоняются безисправлениячужихобъектов. Ошибкиchmod/flock/записиquota/flush останавливаютимпорт.12изолированныхпроверок+46rawchain/11header/29privateoperations PASS. ВсеинъекциивсвоёмTMPDIR,рабочийstagingнетронут.
+
+## Сохранность чисел — 23 ноября 2026
+
+Новые операции batch/retained-row используют round-trip JSON для метаданных, строк, агрегатов и replay/manifest hashes, независимо от PHP serialize_precision. Обычные flags (включая PRESERVE_ZERO_FRACTION в durable-пути) и байты при serialize_precision=-1 сохраняются. Успешные HTTP-ответы этих импортов и raw-source endpoint используют тот же lossless-кодировщик. Разные нормализованные строки под одним sequence дают конфликт; одинаковый chunk повторяется при смене настройки точности.
+
+Проверка ограничена двумя строками на fixture: GSC position и GA4 fractional conversion events, signed currency minor units без изменения модели. Проверены реальные MySQL, raw-source HTTP writes/replay и HTTP reads; RAW_SOURCE_REQUIRED остаётся включённым. Это не миллионный импорт, customer export compatibility или эксплуатационная приёмка. Ранее округлённые persisted состояния и отчёты не переписываются и автоматически не восстанавливаются.
