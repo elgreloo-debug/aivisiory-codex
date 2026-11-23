@@ -3,7 +3,8 @@ declare(strict_types=1);
 require_once __DIR__.'/../../src/ServiceWorkbench/LargeDataset.php';require_once __DIR__.'/../../src/Security.php';
 use AIVisiory\ServiceWorkbench\{BatchImport as B,LargeDataset as L,Store};use AIVisiory\Security\Security;
 require_once __DIR__.'/../../src/ServiceWorkbench/NativeLargeImportFile.php';require_once __DIR__.'/../fixtures/import_chunk_precision_20261123.php';
-$chunkControls=in_array('--chunk-controls',$argv,true);if(array_diff(array_slice($argv,1),['--chunk-controls']))throw new InvalidArgumentException('UNKNOWN_TEST_MODE');
+$groupControls=in_array('--group-controls',$argv,true);
+$chunkControls=in_array('--chunk-controls',$argv,true);if(array_diff(array_slice($argv,1),['--chunk-controls','--group-controls']))throw new InvalidArgumentException('UNKNOWN_TEST_MODE');
 $ci=getenv('AIV_TEST_ISOLATED_SCHEMA')==='YES';$dsn=(string)getenv($ci?'AIV_TEST_MYSQL_DSN':'AIVISIORY_DSN');
 if(!preg_match('/;dbname=(aivisiory_import_ci|aivisiory_integration_test)(?:;|$)/D',$dsn,$match)||(!$ci&&getenv('AIVISIORY_DISPOSABLE_DB')!=='YES')||($ci&&$match[1]!=='aivisiory_import_ci'))throw new RuntimeException('ISOLATED_IMPORT_DATABASE_REQUIRED');
 $user=(string)getenv($ci?'AIV_TEST_MYSQL_USER':'AIVISIORY_DB_USER');$pass=(string)getenv($ci?'AIV_TEST_MYSQL_PASSWORD':'AIVISIORY_DB_PASSWORD');$db=new PDO($dsn,$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
@@ -23,6 +24,32 @@ try{
   $prior=ini_get('serialize_precision');try{ini_set('serialize_precision','-1');$source=$sourceOverride??json_encode($rows,JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION);$header=json_encode(['project_id'=>$p,'csrf'=>$csrf,'service'=>$service,'metadata'=>$metadata,'format'=>'json','request_key'=>$key,'lang'=>'en','sha256'=>hash('sha256',$source)],JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION);}finally{if($prior!==false)ini_set('serialize_precision',$prior);}
   $body=$header."\n".$source;$ctx=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/vnd.aivisiory.source\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>$body,'ignore_errors'=>true,'timeout'=>10]]);$raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($engine==='batch'?'batch-imports':'large-datasets'),false,$ctx);if(!is_string($raw))throw new RuntimeException('RAW_HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,32,JSON_THROW_ON_ERROR)];
  };
+ if($groupControls){
+  $meta=['start'=>'2026-01-01','end'=>'2026-01-02'];$rows=[
+   ['date'=>'2026-01-01','query'=>'a','url'=>'https://example.org/a','device'=>'all','country'=>'all','clicks'=>1,'impressions'=>100000000,'position'=>1.23456789012345],
+   ['date'=>'2026-01-02','query'=>'a','url'=>'https://example.org/a','device'=>'all','country'=>'all','clicks'=>0,'impressions'=>200000000,'position'=>4.56789012345678],
+   ['date'=>'2026-01-01','query'=>'b','url'=>'https://example.org/b','device'=>'all','country'=>'all','clicks'=>0,'impressions'=>0,'position'=>null]];
+  $sha=hash('sha256','isolated grouped numeric fixture');$state=L::create($db,$t,$u,$p,'gsc',$meta,$sha,bin2hex(random_bytes(16)));$id=$state['id'];L::append($db,$t,$u,$p,$id,0,$rows);L::finish($db,$t,$u,$p,$id,3,1,$sha);
+  // Literal independent oracles: 1/300000000 and (p1+2*p2)/3.
+  $ctr=0.000000003333333333333333333333333333;$position=3.45678271234567;
+  foreach([0,4,12] as $increment){$db->exec('SET SESSION div_precision_increment='.$increment);
+   foreach(['query','url','device','country'] as $dimension){$group=L::groups($db,$t,$u,$p,$id,$dimension);$item=$group['items'][0];
+    $check((float)$item['ctr']>0&&abs((float)$item['ctr']-$ctr)<1e-23,'positive rare grouped CTR at division increment '.$increment);
+    $check(abs((float)$item['position']-$position)<1e-14,'full grouped weighted position');$check($item['clicks']==='1'&&$item['impressions']==='300000000','exact integer totals as decimal strings');
+    $check($group['independently_verified']===false,'source remains unverified');
+    if($dimension==='query'||$dimension==='url'){$zero=$group['items'][1];$check($zero['ctr']===null&&$zero['position']===null,'zero-impression group undefined');}
+   }
+  }
+  $db->exec('SET SESSION div_precision_increment=4');
+  [$status,$reply]=$http('large',['action'=>'groups','id'=>$id,'dimension'=>'query','limit'=>1]);$check($status===200&&count($reply['items'])===1&&$reply['has_more']===true,'actual HTTP grouped cursor page');$item=$reply['items'][0];$check(is_string($item['ctr'])&&abs((float)$item['ctr']-$ctr)<1e-23,'HTTP exact decimal CTR survives serialize_precision3');$check(is_string($item['position'])&&abs((float)$item['position']-$position)<1e-14,'HTTP weighted position preserves precision');
+  [$status,$next]=$http('large',['action'=>'groups','id'=>$id,'dimension'=>'query','after'=>$reply['next_cursor'],'limit'=>1]);$check($status===200&&$next['items'][0]['group_key']==='b'&&$next['items'][0]['position']===null&&$next['has_more']===false,'actual HTTP zero group cursor');
+  [$status,$denied]=$http('large',['action'=>'groups','id'=>$id,'dimension'=>'revenue_cents']);$check($status===422,'invalid dimension denied');$db->prepare('DELETE FROM project_memberships WHERE project_id=? AND user_id=?')->execute([$p,$u]);[$status]=$http('large',['action'=>'groups','id'=>$id,'dimension'=>'query']);$check($status===403,'revoked membership denied');$db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$t,$p,$u]);[$status]=$http('large',['action'=>'groups','id'=>$id,'dimension'=>'query']);$check($status===200,'membership restoration recovers read');
+  $q=$db->prepare('SELECT row_json FROM large_dataset_rows WHERE dataset_id=? ORDER BY row_no');$q->execute([$id]);$stored=$q->fetchAll(PDO::FETCH_COLUMN);$check(count($stored)===3&&json_decode($stored[0],true)['position']===1.23456789012345,'group reads never rewrite retained rows');$profiles=1;
+  $db->prepare('DELETE FROM large_datasets WHERE id=? AND tenant_id=? AND user_id=?')->execute([$id,$t,$u]);
+  $gaRows=[['date'=>'2026-01-01','url'=>'https://example.org/a','channel'=>'organic','sessions'=>10,'converted_sessions'=>2,'conversions'=>1.23456,'revenue_cents'=>125],['date'=>'2026-01-02','url'=>'https://example.org/a','channel'=>'organic','sessions'=>20,'converted_sessions'=>4,'conversions'=>2.34567,'revenue_cents'=>-25],['date'=>'2026-01-01','url'=>'https://example.org/b','channel'=>'unknown','sessions'=>0,'converted_sessions'=>null,'conversions'=>0,'revenue_cents'=>0]];
+  $state=L::create($db,$t,$u,$p,'ga4',$meta+['currency'=>'USD'],$sha,bin2hex(random_bytes(16)));$id=$state['id'];L::append($db,$t,$u,$p,$id,0,$gaRows);L::finish($db,$t,$u,$p,$id,3,1,$sha);
+  foreach(['channel','url'] as $dimension){[$status,$reply]=$http('large',['action'=>'groups','id'=>$id,'dimension'=>$dimension]);$check($status===200,'GA4 grouped HTTP read');$item=$reply['items'][0];$check($item['sessions']==='30'&&$item['converted_sessions']==='6'&&$item['revenue_cents']==='100','GA4 integer counts/signed minor units unchanged');$check(rtrim(rtrim($item['conversions'],'0'),'.')==='3.58023','GA4 six-decimal attributed count unchanged');$check($reply['items'][1]['converted_sessions']===null&&$reply['items'][1]['revenue_cents']==='0','GA4 unknown converted sessions remain null');}$profiles++;
+ }
  if($chunkControls){
   ini_set('serialize_precision','-1');$fixture=importChunkPrecisionFixture();$chunkRows=$fixture['rows'];$chunkMeta=$fixture['metadata'];
   foreach(['array','envelope'] as $format)foreach(['batch','large'] as $engine){
@@ -49,7 +76,7 @@ try{
    if($engine==='large')$db->prepare('DELETE FROM large_datasets WHERE id=? AND tenant_id=? AND user_id=?')->execute([$id,$t,$u]);$profiles++;
   }
  }
- foreach($chunkControls?[]:[3,-1] as $setting){ini_set('serialize_precision',(string)$setting);
+ foreach(($chunkControls||$groupControls)?[]:[3,-1] as $setting){ini_set('serialize_precision',(string)$setting);
   foreach(['batch','large'] as $engine)foreach(['gsc','ga4'] as $service){
    $ga=$service==='ga4';$meta=['start'=>'2026-01-01','end'=>'2026-01-02','_source_context'=>['property'=>'resource','timezone'=>'UTC','filters'=>['minimum'=>1.23456],'complete'=>true,'sampled'=>false]];if($ga)$meta['currency']='USD';
    $rows=$ga?[['date'=>'2026-01-01','url'=>'https://example.org/','channel'=>'organic','sessions'=>10,'converted_sessions'=>2,'conversions'=>1.23456,'revenue_cents'=>125],['date'=>'2026-01-02','url'=>'https://example.org/','channel'=>'organic','sessions'=>20,'converted_sessions'=>4,'conversions'=>2.34567,'revenue_cents'=>-25]]:[['date'=>'2026-01-01','query'=>'a','url'=>'https://example.org/','device'=>'all','country'=>'all','clicks'=>1,'impressions'=>10,'position'=>1.23456],['date'=>'2026-01-02','query'=>'b','url'=>'https://example.org/','device'=>'all','country'=>'all','clicks'=>2,'impressions'=>20,'position'=>4.56789]];
@@ -71,7 +98,7 @@ try{
 
   }
  }
- echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'rows_per_profile'=>$chunkControls?250:2,'scope'=>$chunkControls?'Actual MySQL partial first chunk at precision -1 resumes via precision3 authenticated measured raw-source HTTP; batch/retained-row x array/envelope, literal partition/aggregates/exact source SHA, completed replay; not load/provider acceptance':'Actual MySQL batch and retained-row GSC/GA4 at precision3/-1;trusted CLI chunks plus measured raw-source HTTP writes/replay and serialize_precision3 HTTP reads;replay conflicts,metadata/rows/aggregates/digests exact;raw-source HTTP write guard retained;not large-scale/customer/provider/lifecycle acceptance']).PHP_EOL;
+ echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'rows_per_profile'=>$groupControls?3:($chunkControls?250:2),'scope'=>$groupControls?'Actual isolated MySQL grouped GSC rare CTR/full weighted position and GA4 signed minor units/attributed counts/nulls at division increments0/4/12; real authenticated HTTP decimal strings/cursor,zero group,invalid dimension,revocation/recovery and immutable rows;not load/provider/full acceptance':($chunkControls?'Actual MySQL partial first chunk at precision -1 resumes via precision3 authenticated measured raw-source HTTP; batch/retained-row x array/envelope, literal partition/aggregates/exact source SHA, completed replay; not load/provider acceptance':'Actual MySQL batch and retained-row GSC/GA4 at precision3/-1;trusted CLI chunks plus measured raw-source HTTP writes/replay and serialize_precision3 HTTP reads;replay conflicts,metadata/rows/aggregates/digests exact;raw-source HTTP write guard retained;not large-scale/customer/provider/lifecycle acceptance')]).PHP_EOL;
 }finally{
  if($precision!==false)ini_set('serialize_precision',$precision);if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);if($db->inTransaction())$db->rollBack();if($u){$db->prepare('DELETE FROM large_datasets WHERE user_id=?')->execute([$u]);$db->prepare('DELETE FROM service_import_sessions WHERE user_id=?')->execute([$u]);$db->prepare('DELETE FROM service_runs WHERE user_id=?')->execute([$u]);$db->prepare('DELETE FROM project_memberships WHERE user_id=?')->execute([$u]);$db->prepare('DELETE FROM projects WHERE tenant_id=?')->execute([$t]);$db->prepare('DELETE FROM tenant_memberships WHERE user_id=?')->execute([$u]);$db->prepare('DELETE FROM users WHERE id=?')->execute([$u]);}if($t)$db->prepare('DELETE FROM tenants WHERE id=?')->execute([$t]);if($p){$lock='raw-source:'.substr(hash('sha256',(string)$db->query('SELECT DATABASE()')->fetchColumn()),0,12).':'.$p;$rate=sys_get_temp_dir().'/aivisiory-source-imports/attempt-'.hash('sha256',$lock.':'.$t.':'.$u);if(is_file($rate)&&!is_link($rate))unlink($rate);}if($sid){$file=(session_save_path()?:sys_get_temp_dir()).'/sess_'.$sid;if(is_file($file))unlink($file);}foreach($old as $name=>$value)if($value===false)putenv($name);else putenv($name.'='.$value);
 }

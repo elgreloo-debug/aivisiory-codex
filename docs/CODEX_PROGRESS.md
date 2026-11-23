@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 23 ноября 2026
 
-## Текущий этап: стабильные границы source-чанков
+## Текущий этап: точность SQL-группировок retained datasets
 
-От canonical `e1a57f4f` (PR52,7/7 head+merge): durable JSON уже lossless, но LargeImportFile/NativeLargeImportFile считали byte budget округляющим json_encode. При serialize_precision3 тот же файл менял partition: array199→200 строк в первом чанке; envelope64→65. Реальный retry частичного batch через HTTP получал IMPORT_REPLAY_CONFLICT. Теперь byte accounting использует существующий Json::encode с прежними flags; лимиты400000/130000,500rows,source bytes/SHA и методы сохранены. Исторические частичные импорты с другой partition автоматически не мигрируются.
+От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.
 
-[Receipt](../verification/source-chunk-precision-20261123/local-checks.json): unit320 PASS,250 distinct rows, JSON/NDJSON/JSONL/canonical+native envelope × precision-1/3/17, literal chunk counts, exact rows/order/bytes/hash иsetting restore. Actual MySQL/HTTP42 PASS:4 profiles batch/retained-row×array/envelope,250rows/profile; committed first chunk at-1 → authenticated raw-source server3 resumes same id, completes without duplicates; replay and changed-source409 preserve state. Existing precision172/native26/semantic/CSV217/manifest54/JSON37 иsyntax/diff PASS. CI новогоSHA PENDING. Неload/million/customer/provider/native HTTP/whole-host acceptance.
+[Receipt](../verification/retained-group-precision-20261123/local-checks.json): actual isolated MySQL before FAIL rare CTR;after70 PASS,2profiles×3rows. GSC query/url/device/country at division increments0/4/12,independent literal CTR/weighted oracle,zero group null,exact integer strings. Real authenticated HTTP(serverserialize_precision3),cursor/invaliddimension/revocation/recovery/immutable rows;GA4 signed minor units,attributed counts,unknown converted sessions unchanged. Existing import precision172 иsyntax/diff PASS. CI новогоSHA PENDING. Неload/customer/provider/fullservice acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: остальные P0-границы импортов/экспорта;manual browsers/PDF-UA,real exports,restore/host открыты. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO;production/API/payments off.
+Следующее: оставшиеся P0 import/result boundaries;manual browsers/PDF-UA,real exports,restore/host открыты. Production/API/payments off.
 
 ## Подтверждённые канонические этапы
+
+- PR53:`3b77ecdd`,7/7 head+merge:stable source chunk budgets,320reader/42actual resume checks PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45123051702),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/53#issuecomment-7093236208).
 
 - PR52:`e1a57f4f`,7/7 head+merge:lossless durable import/HTTP JSON,metadata/chunk identities;54unit/172actual checks PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45118403826),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/52#issuecomment-7092540187).
 
