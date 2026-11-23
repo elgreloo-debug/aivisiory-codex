@@ -15,9 +15,9 @@ try{
  $socket=stream_socket_server('tcp://127.0.0.1:0');if(!$socket)throw new RuntimeException('PORT_UNAVAILABLE');$address=stream_socket_get_name($socket,false);fclose($socket);
  $server=proc_open([PHP_BINARY,'-S',$address,'-t','public','scripts/dev_router.php'],[0=>['file','/dev/null','r'],1=>['file',$log,'a'],2=>['file',$log,'a']],$pipes,dirname(__DIR__,2));if(!is_resource($server))throw new RuntimeException('SERVER_START_FAILED');
  $ready=false;for($i=0;$i<50;$i++){$s=@stream_socket_client('tcp://'.$address,$errno,$errstr,.1);if($s){fclose($s);$ready=true;break;}usleep(50000);}if(!$ready)throw new RuntimeException('SERVER_NOT_READY');
- $post=function(array $data,bool $saved,string $lang)use($address,$p,$csrf,$sid,$log):array{
+ $post=function(array $data,bool $saved,string $lang,?string $requestKey=null)use($address,$p,$csrf,$sid,$log):array{
   $request=['project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','lang'=>$lang];
-  if($saved)$request+=['report_kind'=>'service','data'=>$data,'request_key'=>bin2hex(random_bytes(16))];else $request['input']=$data;
+  if($saved)$request+=['report_kind'=>'service','data'=>$data,'request_key'=>$requestKey??bin2hex(random_bytes(16))];else $request['input']=$data;
   $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>json_encode($request,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
   $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($saved?'local-reports':'local-analyze'),false,$context);if($raw===false)throw new RuntimeException('HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,64,JSON_THROW_ON_ERROR)];
  };
@@ -138,6 +138,23 @@ try{
  }finally{$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);}
  [$restoredGetStatus]=$readHttp($sid);
  protocolHttpCheck($restoredGetStatus===200,'saved report readable again after membership restoration');
+ // Replaying the same request key must not insert another report or charge the customer.
+ $replayKey=bin2hex(random_bytes(16));
+ $count->execute([$f->tenant]);$beforeReplay=(int)$count->fetchColumn();
+ [$firstStatus,$firstReply]=$post($base,true,'en',$replayKey);
+ protocolHttpCheck($firstStatus===201&&($firstReply['replayed']??null)===false,'first keyed HTTP save creates report');
+ [$replayStatus,$replayReply]=$post($base,true,'en',$replayKey);
+ protocolHttpCheck($replayStatus===200&&($replayReply['replayed']??null)===true,'same keyed HTTP save replays');
+ protocolHttpCheck(($firstReply['report_id']??null)===($replayReply['report_id']??null),'replay returns original report identifier');
+ $count->execute([$f->tenant]);
+ protocolHttpCheck((int)$count->fetchColumn()===$beforeReplay+1,'HTTP replay creates only one MySQL report');
+ protocolHttpCheck(($replayReply['charged_cents']??null)===0&&($replayReply['billing_status']??null)==='NOT_BILLABLE','HTTP replay never charges');
+ $changed=$base;$changed['history'][1]['value']=70;
+ [$conflictStatus,$conflictReply]=$post($changed,true,'en',$replayKey);
+ protocolHttpCheck($conflictStatus===409,'same key with changed input returns HTTP 409');
+ $count->execute([$f->tenant]);
+ protocolHttpCheck((int)$count->fetchColumn()===$beforeReplay+1,'idempotency conflict cannot create another report');
+
 
 
 
