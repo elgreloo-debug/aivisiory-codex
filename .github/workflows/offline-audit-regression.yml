@@ -68,6 +68,7 @@ jobs:
           php tests/json_lossless_20261122.php
           php tests/service_csv_precision_20261123.php
           php tests/native_manifest_precision_20261123.php
+          php tests/import_chunk_precision_20261123.php
           php -d zend.assertions=1 -d assert.exception=1 tests/test_service_csv_export_v339.php
           php tests/decline_recommendation_identity_20261123.php
           php tests/decline_recommendation_scope_20261123.php
@@ -255,6 +256,7 @@ jobs:
         run: |
           php tests/integration/batch_import_mysql_ci.php
           php tests/integration/import_json_precision_20261123.php
+          php tests/integration/import_json_precision_20261123.php --chunk-controls
 
   p05-disposable-mysql:
     runs-on: ubuntu-24.04

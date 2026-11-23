@@ -1,14 +1,16 @@
 # Точка продолжения Codex — 23 ноября 2026
 
-## Текущий этап: lossless durable JSON импортов
+## Текущий этап: стабильные границы source-чанков
 
-От canonical `92551ef8`: BatchImport/LargeDataset сохранялиагрегаты/строки иhashes черезокругляющийJSON;приserialize_precision3 изменённаястрока1.23456→1.23457 принималаськакreplay. Native manifest hash зависел отнастройки. Теперь существующий Json::encode используется вdurablehelpers/nativehash+sizecheck иsuccessful batch/large/raw-source HTTPответах. Flags/-1bytes сохранены;методы,лимиты,sourceguard ивалютнаямодель прежние. Старыеокруглённыесостояния/report не переписываются иавтоматическиневосстанавливаются. [Контракт](RAW_SOURCE_IMPORT_RU.md).
+От canonical `e1a57f4f` (PR52,7/7 head+merge): durable JSON уже lossless, но LargeImportFile/NativeLargeImportFile считали byte budget округляющим json_encode. При serialize_precision3 тот же файл менял partition: array199→200 строк в первом чанке; envelope64→65. Реальный retry частичного batch через HTTP получал IMPORT_REPLAY_CONFLICT. Теперь byte accounting использует существующий Json::encode с прежними flags; лимиты400000/130000,500rows,source bytes/SHA и методы сохранены. Исторические частичные импорты с другой partition автоматически не мигрируются.
 
-[Receipt](../verification/import-json-precision-20261123/local-checks.json):старыеunitmanifestFAIL иactualMySQL DISTINCT_IMPORT_REPLAYED. Новый54manifest checks PASS(-1/3/17);actualMySQL/HTTP172checks/8profiles,2rows/profile:GSC/GA4×batch/retained-row×3/-1. TrustedCLIchunks +measuredraw-sourceHTTPwrite/replay/reads:числа/metadata/preview/aggregates/hash стабильны,изменённыеchunk/metadata conflict;RAW_SOURCE_REQUIREDнеобойдён. Nativebatch26/nativeJSON/metadata/CSV217/JSON37/header11,syntax/diff PASS. CI importjob получаетactual054schema+fixture-onlylifecycle/authcompatibility,неполнуюlifecycle/migrationприёмку. Большиеимпорты/PDF/нагрузка не повторялись. CI новогоSHA PENDING. EN HTTPfixtures,неcustomer/provider/host/fullservice acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
+[Receipt](../verification/source-chunk-precision-20261123/local-checks.json): unit320 PASS,250 distinct rows, JSON/NDJSON/JSONL/canonical+native envelope × precision-1/3/17, literal chunk counts, exact rows/order/bytes/hash иsetting restore. Actual MySQL/HTTP42 PASS:4 profiles batch/retained-row×array/envelope,250rows/profile; committed first chunk at-1 → authenticated raw-source server3 resumes same id, completes without duplicates; replay and changed-source409 preserve state. Existing precision172/native26/semantic/CSV217/manifest54/JSON37 иsyntax/diff PASS. CI новогоSHA PENDING. Неload/million/customer/provider/native HTTP/whole-host acceptance.
 
-Следующее: остальные P0-границы импортов/экспорта;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальныеAPI/платежи выключены.
+Следующее: остальные P0-границы импортов/экспорта;manual browsers/PDF-UA,real exports,restore/host открыты. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO;production/API/payments off.
 
 ## Подтверждённые канонические этапы
+
+- PR52:`e1a57f4f`,7/7 head+merge:lossless durable import/HTTP JSON,metadata/chunk identities;54unit/172actual checks PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45118403826),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/52#issuecomment-7092540187).
 
 - PR51:`92551ef8`,7/7 head+merge:CSVfloatcells lossless,формулозащита/1MiB прежние;unit45 иactualCSV355 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45111137556),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/51#issuecomment-7091524147).
 
