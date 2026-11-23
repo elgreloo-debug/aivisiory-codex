@@ -23,13 +23,25 @@ try{
   if($stored['canonical_factor_report']['factors'][$fid]!=$factor)throw new RuntimeException('FACTOR_ROUNDTRIP_'.$fid);
   $rows[]=['factor_id'=>$fid,'measurement_status'=>$factor['status'],'source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation'=>$factor['recommendation'],'persistence'=>'PASS','full_factor_acceptance'=>'NOT_RUN'];
  }
+ // Full persistence/history/rerun oracle for the same owned URL.
+ $rerun=$report;$rerun['fixture_provenance']='DEMO_RERUN';
+ $secondId=PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$rerun);
+ if($secondId<=$id)throw new RuntimeException('RERUN_ID_NOT_MONOTONIC');
+ $pair=PageCheckHistory::latestPair($db,$tenant,$project,$urlId);
+ if(count($pair)!==2||$pair[0]['id']!==$id||$pair[1]['id']!==$secondId||$pair[0]['report']!=$report||$pair[1]['report']!=$rerun)throw new RuntimeException('RERUN_HISTORY_PAIR_MISMATCH');
+ $snapshots=PageCheckHistory::recentSnapshots($db,$tenant,$project,$urlId,20);
+ if(count($snapshots)!==2||$snapshots[0]['id']!==$id||$snapshots[1]['id']!==$secondId)throw new RuntimeException('RERUN_SNAPSHOT_ORDER_MISMATCH');
+ $recent=PageCheckHistory::recent($db,$tenant,$project,$urlId,10);
+ if(count($recent)!==2||(int)$recent[0]['id']!==$secondId||(int)$recent[1]['id']!==$id)throw new RuntimeException('RERUN_RECENT_ORDER_MISMATCH');
+ if(PageCheckHistory::reportById($db,$tenant,$project,$urlId,$secondId)['report']!=$rerun)throw new RuntimeException('RERUN_REPORT_ROUNDTRIP_MISMATCH');
+ if(PageCheckHistory::reportById($db,$tenant,$project,$urlId,$secondId+1000000)!==null)throw new RuntimeException('UNKNOWN_REPORT_LEAK');
  $wrong=$report;$wrong['url']='https://'.$host.'/wrong';
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$wrong);throw new LogicException('WRONG_URL_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='FORBIDDEN')throw $e;}
  $tooLarge=$report;$tooLarge['demo_padding']=str_repeat('x',PageCheckHistory::MAX_REPORT_BYTES);
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$tooLarge);throw new LogicException('OVERSIZED_REPORT_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='REPORT_TOO_LARGE')throw $e;}
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenant,$project,$user]);
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$report);throw new LogicException('REVOKED_MEMBER_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='FORBIDDEN')throw $e;}
- $output=['scope'=>'DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance','report_bytes'=>strlen(json_encode($report)),'checks'=>['canonical_rows_preserved'=>count($rows)===349,'wrong_url_rejected'=>true,'oversize_rejected'=>true,'revoked_writer_rejected'=>true],'factors'=>$rows];
+ $output=['scope'=>'DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance','report_bytes'=>strlen(json_encode($report)),'checks'=>['canonical_rows_preserved'=>count($rows)===349,'wrong_url_rejected'=>true,'oversize_rejected'=>true,'revoked_writer_rejected'=>true,'rerun_history_pair'=>true,'snapshot_order'=>true,'unknown_report_rejected'=>true],'factors'=>$rows];
  $out=__DIR__.'/../../verification/v513';if(!is_dir($out))mkdir($out,0775,true);file_put_contents($out.'/factor-runtime-roundtrip.json',json_encode($output,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE));echo json_encode(['rows'=>count($rows),'report_bytes'=>$output['report_bytes'],'status'=>'PASS_BOUNDED_PERSISTENCE_NOT_FULL_ACCEPTANCE'])."\n";
 }finally{
  if($project){$db->prepare('DELETE FROM seo_page_checks WHERE project_id=?')->execute([$project]);$db->prepare('DELETE FROM project_urls WHERE project_id=?')->execute([$project]);$db->prepare('DELETE FROM project_memberships WHERE project_id=?')->execute([$project]);$db->prepare('DELETE FROM projects WHERE id=?')->execute([$project]);}
