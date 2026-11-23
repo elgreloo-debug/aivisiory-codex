@@ -1,0 +1,39 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "ae1fe2080152d42ac28eeada85375bf3b52cce4c",
+  "defect": "Generic selection accepted content JSON then silently removed content_context before POST,changing interpretation",
+  "before": "Actual browser FAIL:content JSON cannot silently downgrade to generic en",
+  "fix": "Preflight branch identity before file editor replacement and before submit branch-key cleanup;localized mismatch;user explicitly chooses content branch or removes context",
+  "checks": {
+    "actual_browser": 184,
+    "actual_save": 62,
+    "actual_history": 58,
+    "actual_preparation": 62,
+    "php_js_syntax_diff": "PASS"
+  },
+  "invariants": [
+    "4locales mismatched file rejected with localized error",
+    "editor unchanged and no dispatch",
+    "raw JSON cannot bypass mismatch guard",
+    "explicit content selection loads exact context without auto analysis",
+    "existing16real saves/quality/Unicode/UTF8/365-366/stale-file controls pass"
+  ],
+  "limits": [
+    "actual component fixture,not full workspace",
+    "controlled stale File.arrayBuffer Promise,no API response doubles",
+    "server bypass remains independently validated by existing backend contracts",
+    "not manual/PDF/fullP05/provider/production acceptance"
+  ],
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "public/assets/js/service-workbench.js": "ce350df55673cddb6afc041e90f72ad94a757473276468354eb7a6a1c15c7480",
+    "src/ServiceWorkbench/Text.php": "49940795ee2dbff56c4ade16e7e55d07c46e41bf9f5535157a5cb30a4141e2c6",
+    "tests/browser_decline_history_cap_20261122.cjs": "b24d8507b8c26c49f290e8b606a8101a78a37d37267653a2bd87aad1a717bef2"
+  }
+}
