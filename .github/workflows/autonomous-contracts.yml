@@ -1,8 +1,5 @@
 name: Autonomous PHP contracts
 on:
-  push:
-    branches: [AIVisiory.com_work_last]
-  pull_request:
   workflow_dispatch:
 jobs:
   php-contracts:
