@@ -1,26 +1,20 @@
 # Точка продолжения Codex — 23 ноября 2026
 
-## Текущий этап: decline advice связан с заявленным source scope
+## Текущий этап: строгие кавычки серверного CSV
 
-От canonical `1ec4b5a0`: source metadata был вmetric provenance,ноотсутствовал вrecommendation evidence/identity. Теперь нормализованный _source_context связан сchecks/advice черезdeclared_source_context_sha256;данные остаются всуществующемmetric provenance,безкопирования15KiB вкаждыйalert. Разныеproperty/filters различаютID,порядокключейобъектов не влияет. Декларация нестановитсяподтверждениемисточника. Absentcontext не добавляетполе;старыеreports/IDs неизменны,аналитическиеметоды прежние. [Контракт](DECLINE_CANONICAL_CONTRACT_RU.md).
+От canonical `57252312`: подтверждён дефект CsvDataset — PHPfgetcsv принимал незакрытую кавычку ипревращал строку вуспешныйGSCотчёт. Новый bounded preflight кавычек передfgetcsv отклоняетнезакрытые/внутриполя/лишние/символыпослезакрытия черезINVALID_CSV_QUOTE. Сохраняются double quotes,quoted delimiters/newlines,BOM,ASCII padding,comma/semicolon/tab,LF/CRLF. Расчёты/валютныеединицы/лимиты не менялись.
 
-[Receipt](../verification/decline-advice-source-scope-20261123/local-checks.json):старыйunit FAIL scope binding;новый728 PASS(фиксированunitclock,4locale,2branches/origins,-1/3,independentPython hash literals). Реальнаяprecision3 HTTP/Store/child цепочка400checks/8ENprofiles:literal digest,exact referenced scope,unverified,replayID/source immutable. Large-scope365/358контроль безPDF:generic1.30–1.60MB/content4.48–4.87MB впрежних2/6MiB;8locale/branchreports CLI-only. Numeric480/quality468/precision506/advice304/identity432/browser209,syntax/diff PASS. CI новогоSHA PENDING. Component/fixtureproof,неfullP05/UI/PDF/manual/provider/host. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
+[Receipt](../verification/native-csv-quotes-20261123/local-checks.json):старыйExecutor GSC PARTIAL наmalformedCSV;formal unit FAIL. Новый217parser checks дляGSC/GSCqueries/cannibalization/GA4 PASS. Actual PHP/HTTP/MySQL/Store/real child241checks/8profiles:GSC+GA4×EN/RU/UK/UA,422/no writes,corrected-key201,valid Unicode/replay/metrics,currency/source immutable,no billing link/wallet. Workerполучаетнормализованныйcanonicalinput,неraw malformedCSV. CSVcontract18,formats1000/1001+JPY/USD/KWD,nativeJSONиbatch26,syntax/diff PASS. ВCI добавленыновые2набора+CSVformatregression. CI новогоSHA PENDING. Component/fixtureproof,неcustomerCSV/fullservice/PDF/manual/host acceptance. Decline7/8(+0),очередь8/31(+0),полная0/35,0/349,NO_GO.
 
-Следующее: остальные P05/source predicates иfull semantic acceptance;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальныеAPI/платежи выключены.
+Следующее: остальные P0-границы локальных импортов;manual browsers/PDF-UA,real exports,restore/host открыты. Production/реальныеAPI/платежи выключены.
 
 ## Подтверждённые канонические этапы
 
-- PR48:`1ec4b5a0`,7/7 head+merge:lossless signal/advice identity;unit432 иactual precision3 advice304/8profiles PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45093610516),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/48#issuecomment-7089047000).
+- PR49:`57252312`,7/7 head+merge:scope digest связываетdecline advice сmetric provenance;728unit/maximum+400actual HTTP/Store/child PASS,source остаётсяunverified. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45099767400),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/49#issuecomment-7089914963).
+- PR48:`1ec4b5a0`,7/7 head+merge:lossless signal/advice identity;unit432 иactual precision3 advice304 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45093610516).
+- PR47:`13ae7b6c`,7/7 head+merge:content controls reset/null-safe/manual retention;209actual browser/62/58/62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45088083998).
 
-- PR47:`13ae7b6c`,7/7 head+merge:content controls reset/null safe/manual retention;209actual browser checks/62/58/62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45088083998),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/47#issuecomment-7088291926).
-
-- PR46:`95824257`,7/7 head+merge:content JSON не теряетконтекст молча вgeneric;184actual browser checks/62/58/62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45087441720),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/46#issuecomment-7088201209).
-
-- PR45:`ae1fe208`,7/7 head+merge:generic submit сохраняет _source_context иподавление советов поquality;168actual browser checks,62/58/62 PASS. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45082854520),[журнал](https://github.com/elgreloo-debug/aivisiory-codex/pull/45#issuecomment-7087552589).
-- PR44:`6f1659ac`,7/7 head+merge:missing/null/empty/structural677 черезExecutor/statelessHTTP/savedHTTP/Store/actualCLIworker;numeric480 PASS. Runtime unchanged. [CI](https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/45082230889).
-- PR43:`565d0e37`,7/7 head+merge:strictUTF8 файлов,140actual checks. Его generic metadata omission оказалось дефектом,исправленоPR45;исторический proof не переписан.
-
-Ранее подтверждённые этапы иточные охваты сохранены вGit/PR/verification:PR42client rowcap;41latest history filter;40UTC date-only comparison(policy report-comparison-20261122-utc-date-ranges);38/39save races/queued refresh/45sChrome startup diagnostics;37lossless JSON;36worker quality;29–35method budgets/transition иquote/confirm/cancel guards. Исторический CI не выдавать за новый full acceptance. Актуальные decline method IDs:decline-exact-percent-20261122/decline-content-exact-percent-20261122;legacyread остаётся,prepare/claim старого метода отклоняется.
+Ранниеэтапы вGit/PR/verification:46content↔genericguard;45generic sourcequality;44shape677;43strictfileUTF8;42clientrowcap;41latesthistoryfilter;40UTCcomparison;38/39saveraces/queuedrefresh/45sChrome diagnostic;37losslessJSON;36workerquality;29–35methodbudgets/transition иquote/confirm/cancelguards. Старый CI не равен новому full acceptance. Текущиеметоды:decline-exact-percent-20261122/decline-content-exact-percent-20261122;comparison report-comparison-20261122-utc-date-ranges. Legacyread остаётся,prepare/claim старогометода отклоняется.
 
 ## Порядок и ограничения
 

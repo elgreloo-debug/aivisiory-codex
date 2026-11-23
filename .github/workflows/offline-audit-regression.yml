@@ -118,6 +118,8 @@ jobs:
           php -d zend.assertions=1 -d assert.exception=1 tests/unit/analytics_negative_contract_v522.php
           php -d zend.assertions=1 -d assert.exception=1 tests/unit/analytics_safe_totals_v522.php
           php -d zend.assertions=1 -d assert.exception=1 tests/unit/csv_contract_v523.php
+          php tests/native_csv_quotes_20261123.php
+          php tests/csv_formats_v517.php
           php -d zend.assertions=1 -d assert.exception=1 tests/unit/input_contract_v523.php
           php -d zend.assertions=1 -d assert.exception=1 tests/unit/json_security_contract_v523.php
           php -d zend.assertions=1 -d assert.exception=1 tests/unit/native_context_contract_v523.php
@@ -311,6 +313,7 @@ jobs:
           php tests/integration/decline_numeric_surfaces_20261122.php --precision-controls
           php tests/integration/decline_numeric_surfaces_20261122.php --recommendation-controls
           php tests/integration/decline_numeric_surfaces_20261122.php --source-scope-controls
+          php tests/integration/native_csv_quotes_20261123.php
           php tests/integration/decline_method_transition_20261122.php
           php tests/integration/comparison_calendar_20261122.php
           php tests/integration/report_job_revocation_20261117.php

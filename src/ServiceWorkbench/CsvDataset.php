@@ -5,8 +5,22 @@ require_once __DIR__.'/AttributedCount.php';
 require_once __DIR__.'/Input.php';
 /** Supplied CSV normalization. Missing dimensions/currency are never invented. */
 final class CsvDataset {
+ /** fgetcsv tolerates malformed enclosures; validate before it can normalize them away. */
+ private static function assertQuotes(string $text,string $delimiter):void {
+  $quoted=false;$closed=false;$fieldStart=true;$length=strlen($text);
+  for($i=0;$i<$length;$i++){
+   $ch=$text[$i];
+   if($quoted){if($ch==='"'){if($i+1<$length&&$text[$i+1]==='"')$i++;else{$quoted=false;$closed=true;}}continue;}
+   if($ch===$delimiter||$ch==="\r"||$ch==="\n"){$fieldStart=true;$closed=false;continue;}
+   if($closed){if($ch!==' ')throw new \InvalidArgumentException('INVALID_CSV_QUOTE');continue;}
+   if($ch==='"'){if(!$fieldStart)throw new \InvalidArgumentException('INVALID_CSV_QUOTE');$quoted=true;continue;}
+   if($ch!==' '&&$ch!=="\t")$fieldStart=false;
+  }
+  if($quoted)throw new \InvalidArgumentException('INVALID_CSV_QUOTE');
+ }
  public static function parse(string $service,string $text,array $context=[]):array {
   if(!in_array($service,['gsc','gsc_queries','cannibalization','ga4'],true)||strlen($text)>1048576||str_contains($text,"\0")||!preg_match('//u',$text))throw new \InvalidArgumentException('INVALID_CSV_DATASET');$text=preg_replace('/^\xEF\xBB\xBF/','',$text);$first=strtok($text,"\r\n")?:'';$choices=[",",";","\t"];usort($choices,static fn($a,$b)=>substr_count($first,$b)<=>substr_count($first,$a));$delimiter=$context['delimiter']??$choices[0];if(!in_array($delimiter,$choices,true))throw new \InvalidArgumentException('INVALID_CSV_DELIMITER');
+  self::assertQuotes($text,$delimiter);
   $stream=fopen('php://temp','w+');fwrite($stream,$text);rewind($stream);$raw=fgetcsv($stream,0,$delimiter,'"','');if(!is_array($raw))throw new \InvalidArgumentException('CSV_HEADER_REQUIRED');
   $aliases=['page'=>'url','page location'=>'url','session default channel group'=>'channel','key events'=>'conversions','total revenue'=>'revenue','converted sessions'=>'converted_sessions'];$headers=[];foreach($raw as $h){$h=strtolower(trim((string)$h));$headers[]=$aliases[$h]??$h;}
   if(count(array_unique($headers))!==count($headers)||in_array('',$headers,true))throw new \InvalidArgumentException('DUPLICATE_CSV_HEADER');$rows=[];
