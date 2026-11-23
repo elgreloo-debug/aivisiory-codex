@@ -1,0 +1,33 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "7eb21ff6482b17c637a0a6f1206f62739256484d",
+  "before": "Actual malformed NDJSON: HTTP503 INVALID_SOURCE_HEADER despite valid framing header",
+  "after": {
+    "source_mysql_http_checks": 50,
+    "profiles": 8,
+    "rows_per_corrected_profile": 1,
+    "header_checks": 11,
+    "reader_checks": 320,
+    "native_checks": 26,
+    "csv_checks": 217,
+    "existing_import_checks": 172,
+    "syntax_diff": "PASS"
+  },
+  "scope": "Large JSON/NDJSON/JSONL and batch JSON x malformed syntax/UTF8; actual authenticated raw-source HTTP422, no invalid state, corrected same-key recovery and original SHA/bytes; two malformed-header controls return distinct header422",
+  "limitations": [
+    "No customer/provider/native import/load/full service acceptance",
+    "No change to storage/runtime error mapping or source guard"
+  ],
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "status": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/LargeImportFile.php": "e34e7fec9c4f5bf89763c4d80eb832c7f62296bde6ca7ad29a352ca3ada95df4",
+    "src/ServiceWorkbench/RawSourceImport.php": "2b19c98da7e68b045e3b6675c17e39e04588ab0f4e4e263e630a858a3ca35c5b",
+    "tests/raw_source_header_20261115.php": "71ea15a0d87a5bd014d6f77fd4e290189b2edaeaca2d255b9c40fff413bd872b",
+    "tests/integration/import_json_precision_20261123.php": "be33f5f9f5d718c9302780b334d5a252c6ba6b9f6ba46f376ea62122d48097ae",
+    ".github/workflows/offline-audit-regression.yml": "c40f6013f2d42f2669680e23656c133f1e7c90fc98f68fc11c1eb21afd0884ae"
+  }
+}

@@ -29,3 +29,7 @@ LargeImportFile и NativeLargeImportFile считают JSON byte budget с roun
 ### 23 ноября: GSC-группировки retained rows
 
 Групповой CTR и взвешенная позиция считаются SQL DECIMAL с30fraction digits: редкие ненулевые CTR не обнуляются обычным integer division,position не округляется заранее до6знаков. Это decimal approximation дробей,не обещание бесконечной точности. Integer counts/money остаются decimal strings,GA4 minor-unit иsix-decimal attribution контракты прежние. Нулевой знаменатель остаётсяnull. Проверены3строки GSC и3GA4 черезреальные MySQL/HTTP;не нагрузочная/клиентская приёмка. Сохранённые строки/summary не изменяются.
+
+### 23 ноября: клиентские JSON-ошибки
+
+Некорректные JSON/NDJSON/JSONL bytes (включая invalid UTF8) отклоняются досоздания import state:422 LARGE_JSON_SYNTAX. НекорректныйJSON/UTF8 вframing header отдельно возвращает422 INVALID_SOURCE_HEADER. Ошибки storage/runtime не превращаются вклиентские422. Проверено actual MySQL/HTTP:8bounded profiles,corrected same-key recovery иactual sourceSHA;это неcustomer/provider/load acceptance.
