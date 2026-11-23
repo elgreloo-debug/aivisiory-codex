@@ -127,6 +127,18 @@ try{
  $pdfDenied=file_get_contents($pdfUrl,false,$pdfAnonymous);
  preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$pdfDeniedMatch);
  protocolHttpCheck(is_string($pdfDenied)&&(int)($pdfDeniedMatch[1]??0)===401,'anonymous report PDF export denied');
+ // Existing saved report must become inaccessible immediately after membership revocation.
+ $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);
+ try{
+  [$revokedGetStatus]=$readHttp($sid);
+  protocolHttpCheck(in_array($revokedGetStatus,[401,403],true),'revoked membership denies previously saved report GET');
+  $revokedPdf=file_get_contents($pdfUrl,false,$pdfContext);
+  preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$revokedPdfMatch);
+  protocolHttpCheck(is_string($revokedPdf)&&in_array((int)($revokedPdfMatch[1]??0),[401,403],true),'revoked membership denies previously saved report PDF');
+ }finally{$db->prepare('UPDATE project_memberships SET revoked_at=NULL WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);}
+ [$restoredGetStatus]=$readHttp($sid);
+ protocolHttpCheck($restoredGetStatus===200,'saved report readable again after membership restoration');
+
 
 
 
