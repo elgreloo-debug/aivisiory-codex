@@ -20,6 +20,12 @@ try {
  $op=$a['operation_id'];Wallet::start($db,$uid,$op);
  try {Wallet::start($db,$uid,$op);throw new RuntimeException('duplicate dispatch accepted');}catch(DomainException $e){check142($e->getMessage()==='OPERATION_NOT_DISPATCHABLE','wrong duplicate dispatch error');}
  try {Wallet::settle($db,$uid,$op,1001);throw new RuntimeException('overcharge accepted');}catch(DomainException $e){check142($e->getMessage()==='CHARGE_EXCEEDS_RESERVATION','wrong overcharge error');}
+ // Rejected overcharge must roll back atomically: no ledger event or balance mutation.
+ $beforeRejected=$db->query('SELECT available_cents,reserved_cents FROM wallet_accounts WHERE id='.$wid)->fetch(PDO::FETCH_ASSOC);
+ check142((int)$beforeRejected['available_cents']===4000&&(int)$beforeRejected['reserved_cents']===1000,'overcharge preserves reserved balance');
+ check142((int)$db->query('SELECT COUNT(*) FROM wallet_ledger WHERE wallet_id='.$wid)->fetchColumn()===1,'overcharge creates no ledger event');
+ $beforeState=$db->query('SELECT state,reserved_cents,charged_cents FROM billable_operations WHERE id='.(int)$op)->fetch(PDO::FETCH_ASSOC);
+ check142($beforeState['state']==='RUNNING'&&(int)$beforeState['reserved_cents']===1000&&(int)$beforeState['charged_cents']===0,'overcharge leaves operation running');
  $c=Wallet::settle($db,$uid,$op,600);$d=Wallet::settle($db,$uid,$op,600);check142(!$c['replayed']&&$d['replayed'],'settle replay');
  try {Wallet::settle($db,$uid,$op,700);throw new RuntimeException('different repeat charge accepted');}catch(DomainException $e){check142($e->getMessage()==='SETTLEMENT_REPLAY_CONFLICT','wrong settlement replay error');}
  $row=$db->query('SELECT available_cents,reserved_cents FROM wallet_accounts WHERE id='.$wid)->fetch(PDO::FETCH_ASSOC);
