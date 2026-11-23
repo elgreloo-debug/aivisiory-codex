@@ -89,6 +89,23 @@ try{
  $persisted=\AIVisiory\ServiceWorkbench\Store::get($db,$f->tenant,$u,$p,(int)$savedReply['report_id']);
  protocolHttpCheck(($persisted['result']['service']??null)==='decline_detection','HTTP saved report is readable from MySQL');
  protocolHttpCheck(($persisted['result']['metrics']['alerts']??null)===1,'HTTP saved result has expected numeric oracle');
+ // Real HTTP GET must enforce the same report owner boundary as the persistence layer.
+ $reportUrl='http://'.$address.'/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$p,'report_kind'=>'service','report_id'=>(int)$savedReply['report_id']]);
+ $readHttp=function(?string $cookie)use($reportUrl):array{
+  $headers="Connection: close\\r\\n".($cookie!==null?"Cookie: PHPSESSID=".$cookie."\\r\\n":'');
+  $ctx=stream_context_create(['http'=>['method'=>'GET','header'=>$headers,'ignore_errors'=>true,'timeout'=>10]]);
+  $raw=file_get_contents($reportUrl,false,$ctx);
+  if(!is_string($raw))throw new RuntimeException('REPORT_HTTP_GET_FAILED');
+  preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$m);
+  return [(int)($m[1]??0),$raw];
+ };
+ [$getStatus,$getBody]=$readHttp($sid);
+ protocolHttpCheck($getStatus===200,'saved report GET with owner session');
+ $getRecord=json_decode($getBody,true,64,JSON_THROW_ON_ERROR);
+ protocolHttpCheck(($getRecord['result']['metrics']['alerts']??null)===1,'HTTP GET report retains expected oracle');
+ [$anonymousGetStatus]=$readHttp(null);
+ protocolHttpCheck($anonymousGetStatus===401,'anonymous report GET denied');
+
 
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged']).PHP_EOL;
 }finally{
