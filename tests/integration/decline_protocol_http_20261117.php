@@ -116,6 +116,18 @@ try{
  $csvDenied=file_get_contents($csvUrl,false,$csvAnonymous);
  preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$csvDeniedMatch);
  protocolHttpCheck(is_string($csvDenied)&&(int)($csvDeniedMatch[1]??0)===401,'anonymous report CSV export denied');
+ // PDF export must be a real PDF document and must enforce authentication.
+ $pdfUrl=$reportUrl.'&format=pdf';
+ $pdfContext=stream_context_create(['http'=>['method'=>'GET','header'=>["Connection: close","Cookie: PHPSESSID=".$sid],'ignore_errors'=>true,'timeout'=>15]]);
+ $pdfRaw=file_get_contents($pdfUrl,false,$pdfContext);
+ preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$pdfMatch);
+ protocolHttpCheck(is_string($pdfRaw)&&(int)($pdfMatch[1]??0)===200,'authorized report PDF export');
+ protocolHttpCheck(str_starts_with($pdfRaw,'%PDF-')&&str_contains(substr($pdfRaw,-2048),'%%EOF'),'PDF export has valid document markers');
+ $pdfAnonymous=stream_context_create(['http'=>['method'=>'GET','header'=>["Connection: close"],'ignore_errors'=>true,'timeout'=>10]]);
+ $pdfDenied=file_get_contents($pdfUrl,false,$pdfAnonymous);
+ preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$pdfDeniedMatch);
+ protocolHttpCheck(is_string($pdfDenied)&&(int)($pdfDeniedMatch[1]??0)===401,'anonymous report PDF export denied');
+
 
 
 
