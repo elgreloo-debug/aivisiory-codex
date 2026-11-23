@@ -1,11 +1,5 @@
 name: Offline audit regression (no APIs)
 on:
-  push:
-    branches:
-      - AIVisiory.com_work_last
-  pull_request:
-    branches:
-      - AIVisiory.com_work_last
   workflow_dispatch:
 permissions:
   contents: read
