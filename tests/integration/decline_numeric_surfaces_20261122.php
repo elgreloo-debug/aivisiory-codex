@@ -21,7 +21,8 @@ $cases=[
 ];
 // Reuse transport/fixture boundaries for an independent quality truth table, not more numeric cases.
 $qualityMode=($argv[1]??'')==='--quality-controls';
-$precisionMode=($argv[1]??'')==='--precision-controls';
+$recommendationMode=($argv[1]??'')==='--recommendation-controls';
+$precisionMode=($argv[1]??'')==='--precision-controls'||$recommendationMode;
 if(isset($argv[1])&&!$qualityMode&&!$precisionMode)throw new InvalidArgumentException('UNKNOWN_TEST_MODE');
 if($qualityMode)$cases=[
  ['quality-absent',false,100,80,1,-20.0,null,1,[]],
@@ -31,6 +32,7 @@ if($qualityMode)$cases=[
  ['quality-content-clean',true,100,80,1,-20.0,['complete'=>true,'sampled'=>false],1,[]],
  ['quality-content-sampled',true,100,80,1,-20.0,['complete'=>true,'sampled'=>true],0,['DECLARED_SAMPLED']],
 ];
+if($recommendationMode)$cases=[['advice-decimal-a',false,100,79.981,1,-20.02],['advice-decimal-b',false,100,79.982,1,-20.02],['advice-count-a',true,9007199254740991,7000000000000001,1,-22.28],['advice-count-b',true,9007199254740991,7000000000000002,1,-22.28]];
 $oldPrecision=ini_get('serialize_precision');if($precisionMode)ini_set('serialize_precision','3');
 $f=new LargeDatasetFixture();$db=$f->db;$p=$f->projects[0];$u=$f->user;$server=null;$sid=null;$log=tempnam(sys_get_temp_dir(),'numeric-surfaces-');$oldPilot=getenv('AIVISIORY_PILOT_LIMITS');$n=0;$profiles=0;
 $check=static function(bool $ok,string $label)use(&$n):void{if(!$ok)throw new RuntimeException($label);$n++;};
@@ -49,14 +51,15 @@ try{
  };
  foreach($cases as $case)foreach([false,true] as $imported){
   [$label,$content,$previous,$current,$expected,$percent]=$case;
-  $context=$qualityMode?$case[6]:['sampled'=>true];$expectedAdvice=$qualityMode?$case[7]:0;$expectedReasons=$qualityMode?$case[8]:['DECLARED_SAMPLED'];
+  $context=$qualityMode?$case[6]:($recommendationMode?['complete'=>true,'sampled'=>false]:['sampled'=>true]);$expectedAdvice=$qualityMode?$case[7]:($recommendationMode?1:0);$expectedReasons=$qualityMode?$case[8]:($recommendationMode?[]:['DECLARED_SAMPLED']);
   $data=['history'=>[['date'=>'2026-01-01','value'=>$previous],['date'=>'2026-01-02','value'=>$current]]];if($context!==null)$data['_source_context']=$context;
   if($content)$data['content_context']=['page_url'=>'https://example.com/numeric','metric'=>'clicks','unit'=>'count','timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];if($imported)$data['_input_origin']='USER_IMPORTED';$origin=$imported?'USER_IMPORTED':'USER_SUPPLIED_DATA';
-  $validate=static function(array $r,string $surface)use($check,$label,$expected,$percent,$previous,$current,$qualityMode,$context,$expectedAdvice,$expectedReasons):void{
+  $validate=static function(array $r,string $surface)use($check,$label,$expected,$percent,$previous,$current,$qualityMode,$context,$expectedAdvice,$expectedReasons,$recommendationMode):void{
    $check(($r['metrics']['alerts']??null)===$expected,$label.' '.$surface.' alert oracle');
    $alerts=$r['detail']['alerts']??[];$check(count($alerts)===$expected,$label.' '.$surface.' detail count');
    if($expected){$a=$alerts[0];$check((float)$a['previous']===(float)$previous&&(float)$a['current']===(float)$current,$label.' '.$surface.' numeric identity');$check($a['comparison_days']===1&&(float)$a['change_percent']===$percent,$label.' '.$surface.' percent/calendar');}
    $check(is_array($r['recommendations']??null)&&count($r['recommendations'])===$expectedAdvice,$label.' '.$surface.' literal advice count');
+   if($recommendationMode){$rec=$r['recommendations'][0];$check((float)$rec['evidence']['observations']['current']===(float)$current&&(float)$rec['evidence']['observations']['previous']===(float)$previous,$label.' '.$surface.' exact advice observations');$check(is_string($rec['recommendation_id'])&&preg_match('/^[a-f0-9]{32}$/D',$rec['recommendation_id'])===1,$label.' '.$surface.' advice identity present');}
    if($qualityMode){
     $q=$r['detail']['data_quality'];
     $check($q['recommendations_suppressed']===($expectedReasons!==[])&&array_column($q['reasons'],'code')===$expectedReasons,$label.' '.$surface.' suppression and exact reasons');
@@ -79,7 +82,7 @@ try{
    try{JobBridge::prepare($db,$f->tenant,$u,$p,$id,$different,'en');throw new LogicException('DISTINCT_INPUT_BOUND');}catch(DomainException $e){$check($e->getMessage()==='REPORT_INPUT_MISMATCH','distinct input cannot bind under low precision');}
    ini_set('serialize_precision','-1');try{$check(Store::save($db,$f->tenant,$u,$p,'decline_detection',$data,$key,'en')['replayed']===true,'same input replay independent of precision setting');}finally{ini_set('serialize_precision','3');}
   }
-  [$status,$reply]=$post($data,true,$key);$check($status===200&&$reply['replayed']===true&&$reply['report_id']===$id&&$reply['charged_cents']===0,$label.' saved HTTP replay');$validate($reply['saved']['result'],'saved HTTP');
+  [$status,$reply]=$post($data,true,$key);$check($status===200&&$reply['replayed']===true&&$reply['report_id']===$id&&$reply['charged_cents']===0,$label.' saved HTTP replay');$validate($reply['saved']['result'],'saved HTTP');if($recommendationMode)$check($reply['saved']['result']['recommendations'][0]['recommendation_id']===$before['result']['recommendations'][0]['recommendation_id'],'saved HTTP replay retains exact durable advice identity');
   $job=JobBridge::prepare($db,$f->tenant,$u,$p,$id,$data,'en');
   if($precisionMode){
    // Same trusted production child/watchdog, explicitly configured with the problematic setting.
@@ -88,7 +91,7 @@ try{
   }else $run=JobSupervisor::run($db,$u,$p,$job['job_id'],8);$check($run['status']==='SUCCEEDED'&&$run['stop_confirmed']&&($run['billing']['decision']??null)==='NO_BILLING_LINK',$label.' actual child');
   $result=Results::read($db,$u,$p,$job['job_id']);$validate($result,'worker');$check($result['source']===$origin,$label.' origin retained');$check(Store::get($db,$f->tenant,$u,$p,$id)===$before,$label.' source immutable');$profiles++;if($precisionMode)$check(ini_get('serialize_precision')==='3','all boundaries restore caller precision');
  }
- echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'cases'=>array_column($cases,0),'quality_controls'=>$qualityMode,'precision_controls'=>$precisionMode,'scope'=>($precisionMode?'Actual PHP/MySQL/HTTP low serialize_precision3 round-trip, idempotency and report binding controls plus real child worker; both origins; not full P05 or deployment acceptance':($qualityMode?'Literal quality/advice positive and negative controls through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins,EN only; no PDF/UI/full P05 acceptance':'literal numeric predicates through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins; not full P05, all numeric values, UI/PDF or production'))])."\n";
+ echo json_encode(['status'=>'PASS','checks'=>$n,'profiles'=>$profiles,'cases'=>array_column($cases,0),'quality_controls'=>$qualityMode,'precision_controls'=>$precisionMode,'recommendation_controls'=>$recommendationMode,'scope'=>($recommendationMode?'Actual low-precision PHP HTTP/Store/real child advice evidence and identity fields;8profiles both branches/origins,EN;independent identity invariance tested separately;not full P05':($precisionMode?'Actual PHP/MySQL/HTTP low serialize_precision3 round-trip, idempotency and report binding controls plus real child worker; both origins; not full P05 or deployment acceptance':($qualityMode?'Literal quality/advice positive and negative controls through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins,EN only; no PDF/UI/full P05 acceptance':'literal numeric predicates through executor/stateless HTTP/Store/saved HTTP replay/real child worker; both origins; not full P05, all numeric values, UI/PDF or production')))])."\n";
 }finally{
  if($oldPrecision!==false)ini_set('serialize_precision',$oldPrecision);
  if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);

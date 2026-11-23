@@ -1,0 +1,46 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "13ae7b6c48b281667de5de97d4a3cdadeff47511",
+  "defect": "Rounding JSON in shared signal digest collided for distinct current79.981/79.982 at serialize_precision3;recommendation text/evidence were distinct",
+  "before": "Actual Executor produced same95912a6b9698c7af6bb35633fc6638d8 ID for both;formal unit failed identity invariance",
+  "fix": "Existing lossless Json::encode for shared Executor signal digest;normal -1 bytes unchanged;caller precision restored;no historical rewrite or scientific method change",
+  "checks": {
+    "identity_unit_fixed_clock": 432,
+    "real_HTTP_Store_child_advice": 304,
+    "integration_profiles": 8,
+    "numeric": 480,
+    "quality": 468,
+    "precision_binding": 506,
+    "json_contract": 37,
+    "recommendation_value_text": 174,
+    "recommendations_v39": 17,
+    "syntax_diff": "PASS"
+  },
+  "invariants": [
+    "same signal and observed_at yields same ID at -1,3,17",
+    "distinct nearby observations yield distinct IDs",
+    "4unit locales,2branches,2origins",
+    "real server and child configured serialize_precision3,EN",
+    "exact advice observations,HTTP replay ID,immutable source,no billing link"
+  ],
+  "limits": [
+    "only unit clock fixed;integration uses real clocks",
+    "observed_at remains part of ID;not stable across different analysis times",
+    "shared factory change;full35-service behavior measured only by required CI scoped regressions,not full acceptance",
+    "not UI/PDF/manual/provider/host/production acceptance"
+  ],
+  "permissions": "Executor source corrected0600->0644 only;Git does not persist this distinction",
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/Executor.php": "14ca0c59c8b65aaae415034261ac91ac32a2b0f0fb0a11d5523323567f655981",
+    "tests/decline_recommendation_identity_20261123.php": "325735b0ec2d559d9805c231e64b831f190f0f44e5561da63b448b3cb7da897f",
+    "tests/integration/decline_numeric_surfaces_20261122.php": "557eac57eb2e4c71dea46a8f858fc74f44e5fc0bf3e392e456408d0d555826c8",
+    ".github/workflows/offline-audit-regression.yml": "e677278804a1943d96bd0c72ec9485b8dec333bdb497914ee13ba017d3dffd15"
+  }
+}
