@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/LargeDataset.php';
 
 /** Bounded CSV/NDJSON/canonical JSON-array reader; hashes exactly the consumed bytes. */
@@ -37,14 +38,14 @@ final class LargeImportFile {
      $ch=$raw[$i];if($type==='csv'&&$ch==='"')$quoted=!$quoted;
      if($ch==="\n"&&!$quoted){
       $row=$process(rtrim($record,"\r"));$record='';if($row===null)continue;
-      if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;
+      if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(\AIVisiory\Serialization\Json::encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;
       if(count($batch)>=LargeDataset::CHUNK_ROWS||$budget+$n>400000){yield $batch;$batch=[];$budget=2;}$batch[]=$row;$budget+=$n;
      }else{$record.=$ch;if(strlen($record)>self::RECORD_BYTES)throw new \InvalidArgumentException('LARGE_RECORD_LIMIT');}
     }
    }
    if($quoted)throw new \InvalidArgumentException('LARGE_CSV_QUOTE');
    if($record!==''){
-    $row=$process(rtrim($record,"\r"));if($row!==null){if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;if(count($batch)>=LargeDataset::CHUNK_ROWS||$budget+$n>400000){yield $batch;$batch=[];}$batch[]=$row;}
+    $row=$process(rtrim($record,"\r"));if($row!==null){if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(\AIVisiory\Serialization\Json::encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;if(count($batch)>=LargeDataset::CHUNK_ROWS||$budget+$n>400000){yield $batch;$batch=[];}$batch[]=$row;}
    }
    if($rows===0)throw new \InvalidArgumentException('LARGE_ROWS_REQUIRED');if($batch)yield $batch;
    return ['rows'=>$rows,'bytes'=>$bytes,'sha256'=>hash_final($hash)];
@@ -70,7 +71,7 @@ final class LargeImportFile {
       if($depth===0){
        try{$row=json_decode($record,true,16,JSON_THROW_ON_ERROR|JSON_BIGINT_AS_STRING);}catch(\JsonException $e){throw new \InvalidArgumentException('LARGE_JSON_SYNTAX',0,$e);}
        if(!is_array($row)||array_is_list($row))throw new \InvalidArgumentException('LARGE_JSON_ROW');
-       if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(json_encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;
+       if(++$rows>LargeDataset::MAX_ROWS)throw new \InvalidArgumentException('LARGE_TOTAL_LIMIT');PilotLimits::rows($rows);$n=strlen(\AIVisiory\Serialization\Json::encode($row,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE))+1;
        if(count($batch)>=LargeDataset::CHUNK_ROWS||$budget+$n>400000){yield $batch;$batch=[];$budget=2;}
        $batch[]=$row;$budget+=$n;$record='';$state='AFTER_ROW';
       }

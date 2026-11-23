@@ -1,12 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
+require_once __DIR__.'/../Json.php';
 require_once __DIR__.'/LargeImportFile.php';
 /** Bounded native envelope file reader. No provider requests or whole-file decoding. */
 final class NativeLargeImportFile {
  public const MAX_FILE=67108864,ROW_BUDGET=130000;
  private $stream;private $hash;private string $buffer='';private int $offset=0,$bytes=0,$rows=0;private bool $ended=false;
- private static function json(mixed $v):string{return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);}
+ private static function json(mixed $v):string{return \AIVisiory\Serialization\Json::encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);}
  public static function recognizes(string $path):bool {
   if(strtolower(pathinfo($path,PATHINFO_EXTENSION))!=='json')return false;
   if(is_link($path)||!is_file($path))throw new \InvalidArgumentException('LARGE_FILE_FORMAT');

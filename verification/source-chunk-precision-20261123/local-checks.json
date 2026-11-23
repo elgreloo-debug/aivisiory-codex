@@ -1,0 +1,35 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "e1a57f4f6dba12e43174277dec22dd2405f8d924",
+  "before": [
+    "unit: array.json precision3 changed partition",
+    "actual MySQL/HTTP: IMPORT_REPLAY_CONFLICT on partial retry"
+  ],
+  "after": {
+    "reader_checks": 320,
+    "resume_http_mysql_checks": 42,
+    "profiles": 4,
+    "rows_per_profile": 250,
+    "existing_precision_checks": 172,
+    "native_semantic_checks": 26,
+    "csv_checks": 217,
+    "manifest_checks": 54,
+    "json_checks": 37
+  },
+  "scope": "Bounded same original bytes, partial committed first chunk -1 resumes at HTTP precision3; batch/retained-row x array/envelope; literal partition, exact row fields/types/order and totals, completed replay, changed-source denial; native reader CLI only",
+  "limits_unchanged": true,
+  "historical_partial_state_migrated": false,
+  "full_acceptance": {
+    "services": "0/35",
+    "factors": "0/349",
+    "status": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/LargeImportFile.php": "0f207037db3ff253d1d269f2fa318db71d4a94ec741da4473035aa205d0c9497",
+    "src/ServiceWorkbench/NativeLargeImportFile.php": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
+    "tests/import_chunk_precision_20261123.php": "5c303f440a694ccd1500f0df5922d75a7570846051ff4ec3ac7904495cb88116",
+    "tests/fixtures/import_chunk_precision_20261123.php": "02cc8600ef03cb8920302a5847fa7274818f8407604eede77eb2f6f99117c5aa",
+    "tests/integration/import_json_precision_20261123.php": "bf88b93c9aa4ac22fed582517e6ea8e79e28700db9f0474d53e4e771173e3b68",
+    ".github/workflows/offline-audit-regression.yml": "863155857a36ed5bb9ed9f166b345f38d73d5a31469a7b4d1bd0e5e9924047d3"
+  }
+}
