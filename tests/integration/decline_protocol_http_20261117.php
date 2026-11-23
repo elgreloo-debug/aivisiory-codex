@@ -105,6 +105,18 @@ try{
  protocolHttpCheck(($getRecord['result']['metrics']['alerts']??null)===1,'HTTP GET report retains expected oracle');
  [$anonymousGetStatus]=$readHttp(null);
  protocolHttpCheck($anonymousGetStatus===401,'anonymous report GET denied');
+ // Exported CSV must be authorized and contain the saved analysis, not an error page.
+ $csvUrl=$reportUrl.'&format=csv';
+ $csvContext=stream_context_create(['http'=>['method'=>'GET','header'=>["Connection: close","Cookie: PHPSESSID=".$sid],'ignore_errors'=>true,'timeout'=>10]]);
+ $csvRaw=file_get_contents($csvUrl,false,$csvContext);
+ preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$csvMatch);
+ protocolHttpCheck(is_string($csvRaw)&&(int)($csvMatch[1]??0)===200,'authorized report CSV export');
+ protocolHttpCheck(str_contains($csvRaw,'decline_detection'),'CSV contains the analyzed service');
+ $csvAnonymous=stream_context_create(['http'=>['method'=>'GET','header'=>["Connection: close"],'ignore_errors'=>true,'timeout'=>10]]);
+ $csvDenied=file_get_contents($csvUrl,false,$csvAnonymous);
+ preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$csvDeniedMatch);
+ protocolHttpCheck(is_string($csvDenied)&&(int)($csvDeniedMatch[1]??0)===401,'anonymous report CSV export denied');
+
 
 
  echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged']).PHP_EOL;
