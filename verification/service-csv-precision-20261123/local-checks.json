@@ -1,0 +1,49 @@
+{
+  "status": "LOCAL_PASS_CI_PENDING",
+  "base": "bb7705a3a91ec39f044d6d36616fc98c8fd02555",
+  "defect": "Service CSV float-to-string cast rounded stored observations,including0.07999999999999999->0.08 at ordinary PHPprecision14;precision3 also affected CSV",
+  "before": "Actual Csv::render emitted value,0.08;formal unit failed distinct literal threshold-adjacent values",
+  "fix": "Existing lossless Json::encode for finite float CSV cells and input-byte budget;formula-safe escaping remains after formatting",
+  "checks": {
+    "unit_csv": 45,
+    "actual_CSV_HTTP_Store_child": 355,
+    "integration_profiles": 8,
+    "source_scope": 400,
+    "advice": 304,
+    "precision_binding": 506,
+    "quality": 468,
+    "numeric": 480,
+    "json_contract": 37,
+    "legacy_CSV_v338_v339": "PASS with assertions enabled",
+    "php_syntax_diff": "PASS"
+  },
+  "invariants": [
+    "literal near-threshold fractions retained distinctly",
+    "large/small/negative finite float values round-trip",
+    "negative numeric and formula/field guards retained",
+    "other types/Unicode unchanged,caller settings restored",
+    "actual server CSVs preserve stored observation/advice values",
+    "read-only source immutable,wrong-project404,membership403/recovery200",
+    "real child retains numeric evidence;no billing link"
+  ],
+  "limits": [
+    "shared exporter;new actual CSV coverage only decline8EN profiles",
+    "actual worker numerical path,not a separate worker CSV endpoint",
+    "CSV1MiB/complexity limits unchanged,no large-report export certification",
+    "cannot reconstruct previously rounded stored values",
+    "not full UI/PDF/manual/customer/provider/host/production acceptance"
+  ],
+  "counters": {
+    "decline_local": "7/8 +0",
+    "authorized_queue": "8/31 +0",
+    "services": "0/35",
+    "factors": "0/349",
+    "decision": "NO_GO"
+  },
+  "sha256": {
+    "src/ServiceWorkbench/Csv.php": "d81bbbb10c58704038c132523869705f762fae90cd48ec3afc374a9701d77268",
+    "tests/service_csv_precision_20261123.php": "3328bcf408020e9b363d3043c09b94d4b1ff7d2bbc2dbbfb0a669f4dd0992bfe",
+    "tests/integration/decline_numeric_surfaces_20261122.php": "eb19cfa6c2e46f739cec26cc27b626aa55bc65da3f3829a578c858be9fba6080",
+    ".github/workflows/offline-audit-regression.yml": "b1a11b48f79c04f0ea22978724b6a15452331d65dbf77db67da8882c2e645683"
+  }
+}
