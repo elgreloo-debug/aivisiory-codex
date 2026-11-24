@@ -37,12 +37,7 @@ final class DeclinePdfSections {
   $labels=match($lang){'ru'=>['previous_date'=>'Предыдущая дата','comparison_days'=>'Интервал в календарных днях','date'=>'Текущая дата','previous'=>'Предыдущее значение','current'=>'Текущее значение','change_percent'=>'Изменение','severity'=>'Важность'],'uk','ua'=>['previous_date'=>'Попередня дата','comparison_days'=>'Інтервал у календарних днях','date'=>'Поточна дата','previous'=>'Попереднє значення','current'=>'Поточне значення','change_percent'=>'Зміна','severity'=>'Важливість'],default=>['previous_date'=>'Previous date','comparison_days'=>'Calendar-day interval','date'=>'Current date','previous'=>'Previous value','current'=>'Current value','change_percent'=>'Change','severity'=>'Severity']};
   $out=[];foreach($e as $key=>$value){if(!isset($labels[$key])||is_array($value)){array_push($out,...PdfText::evidence([$key=>$value],$lang));continue;}$text=$key==='severity'?PdfText::state((string)$value,$lang):(is_int($value)||is_float($value)?DeclineRecommendations::number($value):(string)$value);if($key==='change_percent')$text.='%';$out[]=$labels[$key].': '.$text;}return $out;
  }
- private static function genericEvidence(array $e,string $lang):array {
-  foreach(['previous','current','change_percent','comparison_days'] as $key)if(is_int($e[$key]??null)||is_float($e[$key]??null))$e[$key]=DeclineRecommendations::number($e[$key]);
-  return PdfText::evidence($e,$lang);
- }
  public static function lines(array $r,string $lang):array {
-  $contentMode=DeclineMethods::isContent($r['version']??null);
   if(DeclineMethods::isContent($r['version']??null)&&isset($r['detail']['content_context'])){
    $context=DeclineContentContext::validate($r['detail']['content_context']);$prefix=implode(' · ',DeclineContentContext::lines($context,$lang)).' — ';
    foreach($r['detail']['alerts'] as &$alert)if(($alert['content_context']??null)==$context)unset($alert['content_context']);unset($alert);
@@ -56,8 +51,8 @@ final class DeclinePdfSections {
   $out[]='';$out[]=$head[1];$t=Text::get($lang);
   foreach($r['detail']['alerts'] as $i=>$alert){
    $out[]='';$out[]=($i+1).'. '.($alert['previous_date']??'—').' → '.$alert['date'];
-   if(isset($r['checks'][$i])){$check=$r['checks'][$i];$out[]=($contentMode&&($check['code']??'')==='SERVICE_OPPORTUNITY'?match($lang){'ru'=>'Снижение показателя','uk','ua'=>'Зниження показника',default=>'Metric decline'}:($check['code']??'')).' — '.$t['status_label'].': '.($contentMode&&($check['status']??'')==='ISSUE'?match($lang){'ru'=>'Требует проверки','uk','ua'=>'Потребує перевірки',default=>'Needs review'}:PdfText::state($check['status']??'NOT_MEASURED',$lang)).' — '.$t['severity'].': '.PdfText::state($check['severity']??'—',$lang);if(isset($check['source'])||isset($check['observed_at']))$out[]=$t['source'].': '.PdfText::source($check['source']??$r['source'],$lang).' · '.($check['observed_at']??$r['observed_at']??'—');foreach(($contentMode?self::observations($check['evidence']??[],$lang):self::genericEvidence($check['evidence']??[],$lang)) as $line)$out[]=$line;foreach(['recommended_fix','recommendation','limitation'] as $key)if(isset($check[$key]))$out[]=$t[$key==='limitation'?'limitation':'recommendation_label'].': '.$check[$key];}
-   else foreach(($contentMode?self::observations($alert,$lang):self::genericEvidence($alert,$lang)) as $line)$out[]=$line;
+   if(isset($r['checks'][$i])){$check=$r['checks'][$i];$out[]=(($check['code']??'')==='SERVICE_OPPORTUNITY'?match($lang){'ru'=>'Снижение показателя','uk','ua'=>'Зниження показника',default=>'Metric decline'}:($check['code']??'')).' — '.$t['status_label'].': '.(($check['status']??'')==='ISSUE'?match($lang){'ru'=>'Требует проверки','uk','ua'=>'Потребує перевірки',default=>'Needs review'}:PdfText::state($check['status']??'NOT_MEASURED',$lang)).' — '.$t['severity'].': '.PdfText::state($check['severity']??'—',$lang);if(isset($check['source'])||isset($check['observed_at']))$out[]=$t['source'].': '.PdfText::source($check['source']??$r['source'],$lang).' · '.($check['observed_at']??$r['observed_at']??'—');foreach(self::observations($check['evidence']??[],$lang) as $line)$out[]=$line;foreach(['recommended_fix','recommendation','limitation'] as $key)if(isset($check[$key]))$out[]=$t[$key==='limitation'?'limitation':'recommendation_label'].': '.$check[$key];}
+   else foreach(self::observations($alert,$lang) as $line)$out[]=$line;
    if(!isset($recs[$i]))continue;
    $rec=$recs[$i];$out[]=$rec['priority'].' - '.$rec['problem'];$out[]='ID: '.$rec['recommendation_id'];$out[]=$rec['recommended_fix'];
    foreach($contracts[$i] as $key=>$lines)if(!isset($common[$key]))array_push($out,...$lines);
