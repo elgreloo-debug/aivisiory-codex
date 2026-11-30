@@ -24,6 +24,12 @@ final class RouteResolver {
     return $route;
    }
   }
+  // Unprefixed English URLs are aliases only for localized public routes.
+  if(!preg_match('~^/(?:en|ru|ua)(?:/|$)~D',$path)){
+   $localizedPublic=array_filter($routes,static fn(array $route):bool=>
+    ($route['zone']??null)==='public'&&str_starts_with($route['path'],'/{lang}/'));
+   return self::resolve('/en'.$path,$localizedPublic,'/');
+  }
   return null;
  }
  public static function authorize(array $route,bool $authenticated,bool $operator):bool {
