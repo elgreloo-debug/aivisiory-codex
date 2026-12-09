@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v11",
+  "version": "authorized-local-31-20261117-v12",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -54,7 +54,8 @@
         "verification/linked-report-revocation-2026-11-17/receipt.json",
         "verification/seo-claim-revocation-2026-11-17/receipt.json",
         "verification/generic-job-revocation-2026-11-17/receipt.json",
-        "verification/running-job-access-stop-2026-11-17/receipt.json"
+        "verification/running-job-access-stop-2026-11-17/receipt.json",
+        "verification/work-last-20261209/import.json"
       ],
       "remaining": "Текущиеoffline/SEOmembershipграницыпроверены;watchdogостанавливаетсвойchildприотзыве,резервсохраняетсядляreview. Полныйsecurityreview/сетеваяотмена/деревопроцессов/публичнаяRUNNINGcancelполитикаостаются."
     },
@@ -217,7 +218,10 @@
       "title": "Технические проверки PDF",
       "completion_condition": "Текст/числа/полнота/переносы/структура/выбранная визуальная оценка PDF приняты;PDFUA отдельно.",
       "status": "PARTIAL",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "note": "В двух режимах P05 подтверждены локализованные подписи, переносы и структура восьми PDF. Открыты визуальные проверки остальных состояний и полный технический охват.",
+      "evidence": [
+        "verification/work-last-20261209/pdf.json"
+      ]
     },
     {
       "id": 26,
@@ -230,8 +234,11 @@
       "id": 27,
       "title": "Техническое SEO в коде",
       "completion_condition": "Metadata/canonical/hreflang/sitemap/robots/внутренние ссылки согласованы;индексация отдельно.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "PARTIAL",
+      "note": "Подтверждены canonical/hreflang и маршруты публичных страниц EN/RU/UA на Apache, включая английский URL без префикса. Открыта полная сверка sitemap, robots и ссылок для всего опубликованного контента.",
+      "evidence": [
+        "verification/work-last-20261209/routes.json"
+      ]
     },
     {
       "id": 28,

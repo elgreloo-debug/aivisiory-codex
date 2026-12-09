@@ -1,0 +1,30 @@
+{
+  "canonical_base_sha": "34c03ad7ba360a5ee64033613b0d23ab138f8820",
+  "tested_candidate_sha": "db1ddb8b8eb6e220891f8e712f3637b594c5e1b0",
+  "php_lint_on_base": 1188,
+  "mysql_8_4_base": {
+    "applied": 51,
+    "repeat_skipped": 51,
+    "integrity_verified": 2,
+    "report": {
+      "rows": 349,
+      "report_bytes": 538434,
+      "status": "PASS_BOUNDED_PERSISTENCE_NOT_FULL_ACCEPTANCE"
+    }
+  },
+  "offline_candidate": {
+    "service_paths": 80,
+    "offline_gateway": 247,
+    "dataset_factor_observations": 14,
+    "decline_numeric": 20,
+    "decline_content": 18,
+    "blog_seo": 19,
+    "wallet_adversarial": "PASS",
+    "traceability_criteria": 14
+  },
+  "limitations": [
+    "Historical dataset-factors proof was read-only; assertion run passed and the test could not overwrite its historical output file.",
+    "Worker SIGKILL/OOM path was not executed: Docker VFS and OCI startup failed with ENOSPC while preparing the isolated MySQL and PHP containers.",
+    "GitHub Actions had no push, pull_request or workflow_dispatch run for the tested candidate."
+  ]
+}

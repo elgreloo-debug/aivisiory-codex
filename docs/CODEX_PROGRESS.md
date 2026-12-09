@@ -7,6 +7,10 @@
 
 # Точка продолжения Codex — 23 ноября 2026
 
+- [Сводка проверок базы и кандидата](../verification/work-last-20261209/baseline.json). Три пакета имеют локальные доказательства. Счётчик полной приёмки и 8/31 закрытых пунктов очереди сохранены. Для кандидата `db1ddb8b` GitHub не вернул запусков Actions. Workflow настроены на ручной запуск после исчерпания квоты. Требуется успешный CI на точном SHA при подтверждённом бесплатном запуске.
+- Новый сценарий реального SIGKILL/OOM worker заблокирован хранилищем Cloud. Docker VFS и OCI вернули `no space left on device` при одновременной подготовке изолированных MySQL/PHP. Требуется больше свободного места либо раннер, способный одновременно запустить эти контейнеры. Существующие контейнеры и тома проекта сохранены.
+- Дальше по плану остаются локальная приёмка P05 и незакрытые критерии импортов, истории и интерфейса. Обезличенные выгрузки, ручная доступность/Safari/PDF-UA и restore с ограниченными maintenance-правами остаются отдельными зависимостями.
+
 ## Текущий этап: точность SQL-группировок retained datasets
 
 От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.
