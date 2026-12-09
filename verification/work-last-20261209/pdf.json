@@ -1,0 +1,1 @@
+{"status": "PASS", "php_checks": 56, "pdf_text_checks": 64, "pdf_structure_checks": 24, "pdfs": 8, "locales": ["en", "ru", "uk", "ua"], "scope": "two literal percent regressions through advice/HTML/real PDF text, immutable rendering and reanalysis; not visual/PDF-UA/full service acceptance"}
