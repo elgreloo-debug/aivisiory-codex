@@ -15,10 +15,16 @@ final class SavedMetricComparison {
   $c=ReportComparison::compare($a,$b);$rows=[];
   foreach($c['changes'] as $row)$rows[$row['metric']]=['metric'=>$row['metric'],'change'=>$row,'reason'=>null];
   foreach($c['not_measured'] as $row)$rows[$row['metric']]=['metric'=>$row['metric'],'change'=>null,'reason'=>$row['reason']];
-  if(isset($filters['metric']))$rows=isset($rows[$filters['metric']])?[$filters['metric']=>$rows[$filters['metric']]]:[];
+  $status=$c['status'];$reason=$c['reason'];
+  if($metric!==null&&$rows!==[]){
+   $selectedMetric=$rows[$metric]??null;
+   $rows=$selectedMetric===null?[]:[$metric=>$selectedMetric];
+   $status=($selectedMetric['change']??null)===null?'INCOMPARABLE':'COMPARABLE';
+   $reason=$selectedMetric===null?'NO_MATCHING_METRICS':($status==='INCOMPARABLE'?'NO_COMPARABLE_METRICS':null);
+  }
   ksort($rows,SORT_STRING);$total=count($rows);$selected=array_slice(array_values($rows),($page-1)*self::PAGE_SIZE,self::PAGE_SIZE);
   foreach($selected as &$row){$row['baseline_period']=self::period($a['metric_provenance'][$row['metric']]['period']??null);$row['current_period']=self::period($b['metric_provenance'][$row['metric']]['period']??null);}unset($row);
-  return ['version'=>self::VERSION,'comparison_kind'=>'SCALAR_METRICS','status'=>$total===0&&isset($filters['metric'])?'INCOMPARABLE':$c['status'],'reason'=>$total===0&&isset($filters['metric'])&&$c['reason']===null?'NO_MATCHING_METRICS':$c['reason'],'filters'=>$filters,'page'=>$page,'page_size'=>self::PAGE_SIZE,'total_groups'=>$total,'total_pages'=>(int)ceil($total/self::PAGE_SIZE),'groups'=>$selected,'baseline'=>self::metadata($a),'current'=>self::metadata($b),'mismatched_fields'=>$c['mismatched_fields'],'comparison_version'=>$c['comparison_version']];
+  return ['version'=>self::VERSION,'comparison_kind'=>'SCALAR_METRICS','status'=>$status,'reason'=>$reason,'filters'=>$filters,'page'=>$page,'page_size'=>self::PAGE_SIZE,'total_groups'=>$total,'total_pages'=>(int)ceil($total/self::PAGE_SIZE),'groups'=>$selected,'baseline'=>self::metadata($a),'current'=>self::metadata($b),'mismatched_fields'=>$c['mismatched_fields'],'comparison_version'=>$c['comparison_version']];
  }
  private static function metadata(array $r):array{return ['id'=>$r['id']??null,'service'=>$r['service'],'method_version'=>$r['version']??null,'analyzed_at'=>$r['analyzed_at']??null];}
  private static function period(mixed $p,int $depth=0):?array{if(!is_array($p)||$depth>1)return null;$out=[];foreach(['kind','start','end'] as $key)if(is_string($p[$key]??null))$out[$key]=mb_substr($p[$key],0,80);foreach(['baseline','current'] as $key)if(isset($p[$key]))$out[$key]=self::period($p[$key],$depth+1);return $out;}

@@ -1,0 +1,55 @@
+{
+  "base_sha": "3461d1cc65079e9effab265c944989ca3d2fb649",
+  "baseline_failure": "A filtered unmeasured metric inherited PARTIAL_COMPARISON from the whole report.",
+  "runtime": "PHP 8.3.36, disposable MySQL 8.4.13, authenticated loopback HTTP, Chromium",
+  "checks": [
+    {
+      "status": "PASS",
+      "checks": 980,
+      "zones": 4,
+      "cases": 3,
+      "nested_range_controls": 3,
+      "locales": 4,
+      "branches": 2,
+      "origins": 2,
+      "comparison_version": "report-comparison-20261122-utc-date-ranges",
+      "scope": "Literal date-only comparison invariance, DST/leap/skipped-host-day, unequal/invalid periods and declared source-calendar rejection;no full P05/host acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 121,
+      "profiles": 16,
+      "locales": 4,
+      "branches": 2,
+      "origins": 2,
+      "http_server_timezone": "Pacific/Apia",
+      "comparison_version": "report-comparison-20261122-utc-date-ranges",
+      "scope": "Actual MySQL/authenticated HTTP scalar comparison, literal Gregorian durations/alerts, foreign/revoked denial/recovery and immutable saved history;not full P05/UI/PDF or host acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 78,
+      "cases": 5,
+      "locales": 3,
+      "scope": "Literal alert1\u21920,period duration/overlap and metric mismatch;not causal/source/full acceptance",
+      "provider_calls": 0
+    },
+    {
+      "status": "PASS",
+      "checks": 72,
+      "scope": "HTML comparison section and actual PDF localized states/change/limitations,immutable stored codes EN/RU/UK/UA"
+    },
+    {
+      "status": "PASS",
+      "locales": [
+        "en",
+        "ru",
+        "uk",
+        "ua"
+      ],
+      "scope": "PHP-rendered localized history, actual comparison JS, all six services, both sides, appended row, unsupported service and duplicate prevention"
+    }
+  ],
+  "localized_reason_regression": "PASS",
+  "github_ci": "NOT_RUN"
+}
