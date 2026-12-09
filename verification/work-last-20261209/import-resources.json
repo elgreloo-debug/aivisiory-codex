@@ -1,0 +1,233 @@
+{
+  "tested_sha": "7ab4b8c6a3690cef8e8ccff5659892c74fa88c4b",
+  "runtime": "PHP 8.3.36, isolated MySQL 8.4.13 on loopback, Linux",
+  "entrypoint": "scripts/import_large_dataset.php",
+  "measurement": "OS wall clock and per-child wait4 ru_maxrss/CPU; RSS is for the CLI PHP process only.",
+  "input": "Synthetic GSC JSON/NDJSON with 1,500-character path segments and distinct query keys. Positive pilot files padded with valid whitespace to exactly 16 MiB.",
+  "pilot": {
+    "status": "PASS",
+    "memory_limit_mib": 256,
+    "wall_timeout_seconds": 60,
+    "profiles": [
+      {
+        "format": "json",
+        "case": "exact_rows_and_bytes",
+        "repeat": 1,
+        "rows": 10000,
+        "source_bytes": 16777216,
+        "source_sha256": "a31e88040c87f8740a57a085d4d4d06015dd3d6ea1b2332ec4436367abfb760d",
+        "metrics": {
+          "clicks": 10000,
+          "impressions": 20000,
+          "ctr": 0.5,
+          "position": 3
+        },
+        "cleanup": "PASS",
+        "exit": 0,
+        "wall_seconds": 2.9551,
+        "peak_rss_kib": 29212,
+        "user_seconds": 2.4926,
+        "system_seconds": 0.0649
+      },
+      {
+        "format": "json",
+        "case": "exact_rows_and_bytes",
+        "repeat": 2,
+        "rows": 10000,
+        "source_bytes": 16777216,
+        "source_sha256": "a31e88040c87f8740a57a085d4d4d06015dd3d6ea1b2332ec4436367abfb760d",
+        "metrics": {
+          "clicks": 10000,
+          "impressions": 20000,
+          "ctr": 0.5,
+          "position": 3
+        },
+        "cleanup": "PASS",
+        "exit": 0,
+        "wall_seconds": 2.8666,
+        "peak_rss_kib": 29152,
+        "user_seconds": 2.4362,
+        "system_seconds": 0.0943
+      },
+      {
+        "format": "json",
+        "case": "exact_rows_and_bytes",
+        "repeat": 3,
+        "rows": 10000,
+        "source_bytes": 16777216,
+        "source_sha256": "a31e88040c87f8740a57a085d4d4d06015dd3d6ea1b2332ec4436367abfb760d",
+        "metrics": {
+          "clicks": 10000,
+          "impressions": 20000,
+          "ctr": 0.5,
+          "position": 3
+        },
+        "cleanup": "PASS",
+        "exit": 0,
+        "wall_seconds": 2.865,
+        "peak_rss_kib": 29396,
+        "user_seconds": 2.4851,
+        "system_seconds": 0.0781
+      },
+      {
+        "format": "json",
+        "case": "rejection",
+        "rows": 10001,
+        "source_bytes": 16151616,
+        "reason": "PILOT_ROW_LIMIT",
+        "no_state": "PASS",
+        "exit": 1,
+        "wall_seconds": 1.0187,
+        "peak_rss_kib": 27204,
+        "user_seconds": 0.9998,
+        "system_seconds": 0.0122
+      },
+      {
+        "format": "json",
+        "case": "rejection",
+        "rows": 10000,
+        "source_bytes": 16777217,
+        "reason": "PILOT_SOURCE_FILE_LIMIT",
+        "no_state": "PASS",
+        "exit": 1,
+        "wall_seconds": 0.0647,
+        "peak_rss_kib": 25828,
+        "user_seconds": 0.0466,
+        "system_seconds": 0.0168
+      },
+      {
+        "format": "ndjson",
+        "case": "exact_rows_and_bytes",
+        "repeat": 1,
+        "rows": 10000,
+        "source_bytes": 16777216,
+        "source_sha256": "6f90b1041fa66a3af54317c2ed4e7daa81fa1bad53d1bef21ae1c0e4280bbc5b",
+        "metrics": {
+          "clicks": 10000,
+          "impressions": 20000,
+          "ctr": 0.5,
+          "position": 3
+        },
+        "cleanup": "PASS",
+        "exit": 0,
+        "wall_seconds": 2.6764,
+        "peak_rss_kib": 29328,
+        "user_seconds": 2.3164,
+        "system_seconds": 0.0568
+      },
+      {
+        "format": "ndjson",
+        "case": "exact_rows_and_bytes",
+        "repeat": 2,
+        "rows": 10000,
+        "source_bytes": 16777216,
+        "source_sha256": "6f90b1041fa66a3af54317c2ed4e7daa81fa1bad53d1bef21ae1c0e4280bbc5b",
+        "metrics": {
+          "clicks": 10000,
+          "impressions": 20000,
+          "ctr": 0.5,
+          "position": 3
+        },
+        "cleanup": "PASS",
+        "exit": 0,
+        "wall_seconds": 2.6266,
+        "peak_rss_kib": 29432,
+        "user_seconds": 2.2743,
+        "system_seconds": 0.0464
+      },
+      {
+        "format": "ndjson",
+        "case": "exact_rows_and_bytes",
+        "repeat": 3,
+        "rows": 10000,
+        "source_bytes": 16777216,
+        "source_sha256": "6f90b1041fa66a3af54317c2ed4e7daa81fa1bad53d1bef21ae1c0e4280bbc5b",
+        "metrics": {
+          "clicks": 10000,
+          "impressions": 20000,
+          "ctr": 0.5,
+          "position": 3
+        },
+        "cleanup": "PASS",
+        "exit": 0,
+        "wall_seconds": 2.5291,
+        "peak_rss_kib": 29332,
+        "user_seconds": 2.1918,
+        "system_seconds": 0.0547
+      },
+      {
+        "format": "ndjson",
+        "case": "rejection",
+        "rows": 10001,
+        "source_bytes": 16151615,
+        "reason": "PILOT_ROW_LIMIT",
+        "no_state": "PASS",
+        "exit": 1,
+        "wall_seconds": 0.8876,
+        "peak_rss_kib": 27140,
+        "user_seconds": 0.8653,
+        "system_seconds": 0.0118
+      },
+      {
+        "format": "ndjson",
+        "case": "rejection",
+        "rows": 10000,
+        "source_bytes": 16777217,
+        "reason": "PILOT_SOURCE_FILE_LIMIT",
+        "no_state": "PASS",
+        "exit": 1,
+        "wall_seconds": 0.0246,
+        "peak_rss_kib": 25748,
+        "user_seconds": 0.0243,
+        "system_seconds": 0
+      }
+    ]
+  },
+  "pilot_disabled": {
+    "status": "PASS",
+    "memory_limit_mib": 256,
+    "wall_timeout_seconds": 60,
+    "profiles": [
+      {
+        "format": "json",
+        "case": "pilot_disabled",
+        "rows": 50000,
+        "source_bytes": 80750001,
+        "source_sha256": "1a488ef96625a9148b8afadb1ecd16850bcc215f37990fa66109e39b83173a47",
+        "metrics": {
+          "clicks": 50000,
+          "impressions": 100000,
+          "ctr": 0.5,
+          "position": 3
+        },
+        "cleanup": "PASS",
+        "exit": 0,
+        "wall_seconds": 13.7024,
+        "peak_rss_kib": 29304,
+        "user_seconds": 11.5051,
+        "system_seconds": 0.1787
+      },
+      {
+        "format": "ndjson",
+        "case": "pilot_disabled",
+        "rows": 50000,
+        "source_bytes": 80750000,
+        "source_sha256": "daf1afe2f4d5ee200871e3da5cfd9bb9356f733a03cbc0b9d2586788a6bcbf95",
+        "metrics": {
+          "clicks": 50000,
+          "impressions": 100000,
+          "ctr": 0.5,
+          "position": 3
+        },
+        "cleanup": "PASS",
+        "exit": 0,
+        "wall_seconds": 13.0305,
+        "peak_rss_kib": 29148,
+        "user_seconds": 11.3213,
+        "system_seconds": 0.1684
+      }
+    ]
+  },
+  "remaining": "Concurrent load, MySQL memory, HTTP upload resource budget, long soak and technical ceiling of 1 million rows were not measured.",
+  "github_ci": "NOT_RUN"
+}
