@@ -47,6 +47,11 @@ jobs:
           node-version: '22'
       - name: NDJSON and JSONL preflight diagnostics
         run: node tests/large_upload_lines_20261209.cjs
+      - name: Pilot upload row and file boundaries
+        run: |
+          node tests/client_row_preflight_20261115.cjs
+          php tests/server_file_preflight_20261115.php
+          php tests/pilot_row_limits_20261112.php
       - name: Chrome DevTools startup readiness contract
         run: node tests/chrome_cdp_ready_20261122.cjs
       - name: Localized history comparison in real Chrome (no provider APIs)

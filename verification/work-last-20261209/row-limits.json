@@ -1,0 +1,54 @@
+{
+  "base_sha": "ee715b515c2f63f49cc782586af7ac88f376bdd6",
+  "fixture_sha256": "96ecdbc619292f5174d4829bd72d80e0257bcbe9b7712913d52e2bd3d181fcbb",
+  "previous_blocker": "Seven suites referenced a missing GSC/GA4 native fixture. Added synthetic canonical examples for that path.",
+  "checks": [
+    {
+      "status": "PASS",
+      "checks": 31,
+      "scope": "CSV logical records with embedded LF,canonical JSON,NDJSON,GSC+GA4 native10000/10001,iterator cleanup,pause,invalid policy and default larger input"
+    },
+    {
+      "status": "PASS",
+      "checks": 39,
+      "scope": "Measured raw source16MiB boundary, growing source, canonical CSV/NDJSON/JSONL/JSON rows10000/10001, GSC+GA4 native rows, NO compatibility and locales"
+    },
+    {
+      "status": "PASS",
+      "checks": 27,
+      "scope": "Opt-in row ceiling, strict flag, GSC/GA4 native boundaries, localized errors"
+    },
+    {
+      "status": "PASS",
+      "checks": 16,
+      "scope": "Actual CLI+MySQL, four raw source oversize formats and native/canonical overrows create no database state,10000-row valid completion and own cleanup"
+    },
+    {
+      "status": "PASS",
+      "checks": 28,
+      "scope": "Actual disposable MySQL: batch/large 10000 boundary, rollback, replay, finish, legacy >10000 and disabled capacity; own data removed"
+    },
+    {
+      "status": "PASS",
+      "checks": 46,
+      "scope": "Actual source bytes,server parsing/persistence,receipt,replay/conflict,canonical/native,limits,invalid semantics,revoked access and source cleanup"
+    },
+    {
+      "status": "PASS",
+      "checks": 48,
+      "scope": "Chromium on authenticated HTTP batch/large upload pages; over-limit CSV/native no POST and exact 10000 reaches original-byte POST intercepted locally",
+      "locales": [
+        "en",
+        "ru",
+        "uk",
+        "ua"
+      ]
+    }
+  ],
+  "runtime": "PHP 8.3.36, disposable MySQL 8.4.13, authenticated local Chromium",
+  "github_ci": "NOT_RUN",
+  "remaining": [
+    "Sustained memory/time maximums and larger data profiles remain open.",
+    "The legacy browser script also references missing BrowserUploadFixture.php; the 48-check run used the existing AuthenticatedHistoryFixture and an intercepted raw-source POST."
+  ]
+}

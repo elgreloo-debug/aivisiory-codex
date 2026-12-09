@@ -1,0 +1,48 @@
+{
+  "cases": {
+    "gsc/native_envelope": {
+      "input": {
+        "provider": "google_gsc",
+        "period": {"start": "2026-10-01", "end": "2026-10-31"},
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "Europe/Kyiv",
+          "dimensions": ["date", "query", "page"],
+          "filters": [],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rowCount": 1,
+          "rows": [
+            {"keys": ["2026-10-20", "fixture query", "https://example.org/a"], "clicks": 1, "impressions": 2, "position": 3}
+          ]
+        }
+      }
+    },
+    "ga4/native_envelope": {
+      "input": {
+        "provider": "google_ga4",
+        "period": {"start": "2026-10-01", "end": "2026-10-31"},
+        "request_context": {
+          "property": "properties/123",
+          "timezone": "Europe/Kyiv",
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "metadata": {"currencyCode": "KWD"},
+          "dimensionHeaders": [{"name": "date"}, {"name": "pageLocation"}, {"name": "sessionDefaultChannelGroup"}],
+          "metricHeaders": [{"name": "sessions"}, {"name": "keyEvents"}, {"name": "totalRevenue"}],
+          "rowCount": 1,
+          "rows": [
+            {
+              "dimensionValues": [{"value": "20261020"}, {"value": "https://example.org/a"}, {"value": "Organic Search"}],
+              "metricValues": [{"value": "100"}, {"value": "3"}, {"value": "1.234"}]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
