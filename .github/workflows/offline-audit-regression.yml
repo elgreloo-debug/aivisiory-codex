@@ -45,6 +45,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: NDJSON and JSONL preflight diagnostics
+        run: node tests/large_upload_lines_20261209.cjs
       - name: Chrome DevTools startup readiness contract
         run: node tests/chrome_cdp_ready_20261122.cjs
       - name: Localized history comparison in real Chrome (no provider APIs)

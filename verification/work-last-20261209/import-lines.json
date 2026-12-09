@@ -1,0 +1,46 @@
+{
+  "base_sha": "7ac493acd9e5a594ff93bc269e36cb3e928defdf",
+  "baseline_failure": "NDJSON/JSONL format errors omitted the source line in HTTP and browser preflight.",
+  "checks": [
+    {
+      "status": "PASS",
+      "checks": 14,
+      "scope": "NDJSON and JSONL physical lines with LF/CRLF and blank lines; valid row counts"
+    },
+    {
+      "status": "PASS",
+      "checks": 60,
+      "profiles": 8,
+      "rows_per_profile": 1,
+      "scope": "Actual MySQL/authenticated raw-source HTTP malformed JSON/NDJSON/JSONL syntax and UTF8 plus malformed headers; source422 not header error,no invalid state,corrected same-key recovery and actual SHA;not customer/provider/full acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 11,
+      "scope": "Actual bounded framing,32KiB exact/+1,opaque body bytes,malformed/truncated/unknown fields and strict types"
+    },
+    {
+      "status": "PASS",
+      "checks": 42,
+      "profiles": 4,
+      "rows_per_profile": 250,
+      "scope": "Actual MySQL partial first chunk at precision -1 resumes via precision3 authenticated measured raw-source HTTP; batch/retained-row x array/envelope, literal partition/aggregates/exact source SHA, completed replay; not load/provider acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 24,
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scope": "Chromium preflight and mocked HTTP 422 rendering with file focus, no upload for malformed files"
+    }
+  ],
+  "other_reader_regressions": [
+    "batch_import_reader_v519.js PASS",
+    "native_batch_reader_v520.js PASS"
+  ],
+  "github_ci": "NOT_RUN",
+  "limit": "No physical line is reported for JSON arrays or client UTF-8 decoding failure. The older client row-cap suite requires the missing tests/fixtures/p1_input_modes_20261106/extra.json."
+}

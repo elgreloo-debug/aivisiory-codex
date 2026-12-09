@@ -9,13 +9,13 @@
   hex(){const bits=this.size*8,pad=new Uint8Array(this.n<56?64-this.n:128-this.n);pad[0]=128;const v=new DataView(pad.buffer);v.setUint32(pad.length-8,Math.floor(bits/4294967296));v.setUint32(pad.length-4,bits>>>0);this.update(pad);return [...this.h].map(x=>x.toString(16).padStart(8,'0')).join('');}
  }
  const encoder=new TextEncoder(),BUDGET=350000,MAX_FILE=268435456;
- const fail=code=>{throw new Error(code);};
+ const fail=(code,sourceLine)=>{const error=new Error(code);if(sourceLine!==undefined)error.sourceLine=sourceLine;throw error;};
  function format(file){if(!file||file.size<1||file.size>MAX_FILE)fail('size');const ext=file.name.split('.').pop().toLowerCase();if(!['csv','ndjson','jsonl','json'].includes(ext))fail('format');return ext==='csv'?'csv':ext==='json'?'json':'ndjson';}
  async function* records(file,stop=()=>false,onBytes=()=>{}){
-  const csv=format(file)==='csv',decoder=new TextDecoder('utf-8',{fatal:true});let row='',quoted=false,skipLF=false;
+  const csv=format(file)==='csv',decoder=new TextDecoder('utf-8',{fatal:true});let row='',quoted=false,skipLF=false,line=1;
   for(let offset=0;offset<file.size;offset+=65536){if(stop())fail('paused');const bytes=new Uint8Array(await file.slice(offset,offset+65536).arrayBuffer());onBytes(bytes);let text;try{text=decoder.decode(bytes,{stream:offset+bytes.length<file.size});}catch{fail('encoding');}
-   for(const ch of text){if(skipLF){skipLF=false;if(ch==='\n')continue;}if(csv&&ch==='"')quoted=!quoted;if(!quoted&&(ch==='\n'||ch==='\r')){if(row.trim())yield row;row='';skipLF=ch==='\r';}else row+=ch;if(row.length>131072)fail('record');}
-  }if(quoted)fail('format');if(row.trim())yield row;
+   for(const ch of text){if(skipLF){skipLF=false;if(ch==='\n')continue;}if(csv&&ch==='"')quoted=!quoted;if(!quoted&&(ch==='\n'||ch==='\r')){if(row.trim())yield {record:row,line};line++;row='';skipLF=ch==='\r';}else row+=ch;if(row.length>131072)fail('record');}
+  }if(quoted)fail('format');if(row.trim())yield {record:row,line};
  }
  async function* jsonRecords(file,stop=()=>false,onBytes=()=>{}){
   format(file);const record=new Uint8Array(65536),decoder=new TextDecoder('utf-8',{fatal:true});let state='start',length=0,depth=0,quoted=false,escape=false;
@@ -59,9 +59,9 @@
  }
  async function* chunks(file,stop,onBytes,info=null){if(info?.native){yield* nativeChunks(file,info,stop);return;}if(format(file)==='json'){yield* jsonChunks(file,stop,onBytes);return;}const csv=format(file)==='csv';let header=null,rows=[],bytes=2,count=0;
   const part=()=>csv?{csv:header+'\n'+rows.join('\n')+'\n'}:{rows};
-  for await(let record of records(file,stop,onBytes)){
+  for await(let {record,line} of records(file,stop,onBytes)){
    if(header===null){record=record.replace(/^\uFEFF/,'');if(csv){header=record;if(encoder.encode(header).length>8192)fail('record');continue;}header='';}
-   let row=record;if(!csv){try{row=JSON.parse(record);}catch{fail('format');}if(!row||Array.isArray(row)||typeof row!=='object')fail('format');}
+   let row=record;if(!csv){try{row=JSON.parse(record);}catch{fail('format',line);}if(!row||Array.isArray(row)||typeof row!=='object'||Object.keys(row).length===0)fail('format',line);}
    const n=encoder.encode(JSON.stringify(csv?record:row)).length+1;
    if(n+encoder.encode(JSON.stringify(header)).length+2>BUDGET)fail('record');if(++count>1000000)fail('limit');
    if(rows.length&&(rows.length===500||bytes+n>BUDGET)){yield {payload:part(),rows:rows.length};rows=[];bytes=2;}
