@@ -1,0 +1,42 @@
+{
+  "base_sha": "34c03ad7ba360a5ee64033613b0d23ab138f8820",
+  "source_pr": 56,
+  "baseline_failure": "malformed header has distinct422 error",
+  "local_checks": [
+    {
+      "status": "PASS",
+      "checks": 11,
+      "scope": "Actual bounded framing,32KiB exact/+1,opaque body bytes,malformed/truncated/unknown fields and strict types"
+    },
+    {
+      "status": "PASS",
+      "checks": 50,
+      "profiles": 8,
+      "rows_per_profile": 1,
+      "scope": "Actual MySQL/authenticated raw-source HTTP malformed JSON/NDJSON/JSONL syntax and UTF8 plus malformed headers; source422 not header error,no invalid state,corrected same-key recovery and actual SHA;not customer/provider/full acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 42,
+      "profiles": 4,
+      "rows_per_profile": 250,
+      "scope": "Actual MySQL partial first chunk at precision -1 resumes via precision3 authenticated measured raw-source HTTP; batch/retained-row x array/envelope, literal partition/aggregates/exact source SHA, completed replay; not load/provider acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 70,
+      "profiles": 2,
+      "rows_per_profile": 3,
+      "scope": "Actual isolated MySQL grouped GSC rare CTR/full weighted position and GA4 signed minor units/attributed counts/nulls at division increments0/4/12; real authenticated HTTP decimal strings/cursor,zero group,invalid dimension,revocation/recovery and immutable rows;not load/provider/full acceptance"
+    },
+    {
+      "status": "PASS",
+      "checks": 172,
+      "profiles": 8,
+      "rows_per_profile": 2,
+      "scope": "Actual MySQL batch and retained-row GSC/GA4 at precision3/-1;trusted CLI chunks plus measured raw-source HTTP writes/replay and serialize_precision3 HTTP reads;replay conflicts,metadata/rows/aggregates/digests exact;raw-source HTTP write guard retained;not large-scale/customer/provider/lifecycle acceptance"
+    }
+  ],
+  "github_ci": "NOT_RUN",
+  "production": "NO_GO"
+}

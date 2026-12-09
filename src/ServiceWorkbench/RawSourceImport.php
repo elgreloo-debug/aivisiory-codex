@@ -8,7 +8,7 @@ final class RawSourceImport {
  public const VERSION='raw-source-import-20261115',TYPE='application/vnd.aivisiory.source',HEADER_BYTES=32768;
  public static function header($stream):array {
   $line=fgets($stream,self::HEADER_BYTES+2);if(!is_string($line)||strlen($line)>self::HEADER_BYTES||!str_ends_with($line,"\n"))throw new \InvalidArgumentException('INVALID_SOURCE_HEADER');
-  $h=json_decode($line,true,24,JSON_THROW_ON_ERROR);if(!is_array($h)||array_is_list($h)||array_diff(array_keys($h),['csrf','project_id','service','metadata','request_key','format','lang','sha256']))throw new \InvalidArgumentException('INVALID_SOURCE_HEADER');
+  try{$h=json_decode($line,true,24,JSON_THROW_ON_ERROR);}catch(\JsonException $e){throw new \InvalidArgumentException('INVALID_SOURCE_HEADER',0,$e);}if(!is_array($h)||array_is_list($h)||array_diff(array_keys($h),['csrf','project_id','service','metadata','request_key','format','lang','sha256']))throw new \InvalidArgumentException('INVALID_SOURCE_HEADER');
   if(!is_int($h['project_id']??null)||$h['project_id']<1||!in_array($h['service']??null,['gsc','ga4'],true)||!is_array($h['metadata']??null)||array_is_list($h['metadata'])||!is_string($h['request_key']??null)||!preg_match('/^[a-f0-9]{32}$/D',$h['request_key'])||!is_string($h['sha256']??null)||!preg_match('/^[a-f0-9]{64}$/D',$h['sha256'])||!in_array($h['format']??null,['csv','ndjson','jsonl','json'],true))throw new \InvalidArgumentException('INVALID_SOURCE_HEADER');return $h;
  }
  public static function run(\PDO $db,int $tenant,int $user,string $kind,array $h,$stream):array {
