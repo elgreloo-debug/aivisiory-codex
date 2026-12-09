@@ -6,6 +6,8 @@ $registry=json_decode((string)file_get_contents($root.'/config/app_clean_routes_
 $rules=(string)file_get_contents($root.'/public/.htaccess');
 assert(str_contains($rules,'RewriteRule \.php$ - [F,END,NC]'));
 assert(str_contains($rules,'RewriteRule ^ router.php [END,QSA]'));
+assert(str_contains($rules,'RewriteRule ^$ router.php [END]'));
+assert(str_contains((string)file_get_contents($root.'/.htaccess'),'RewriteRule ^$ public/router.php [END]'));
 foreach($registry['routes'] as $r){
  $pattern=preg_quote(ltrim($r['path'],'/'),'~');
  if(str_contains($pattern,'\\{id\\}'))$pattern=str_replace('\\{id\\}','([1-9][0-9]*)',$pattern);

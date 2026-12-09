@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Shared V8.13 chrome and responsive/keyboard smoke for real public routes."""
 import json,pathlib
+from urllib.parse import urlsplit
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
@@ -31,8 +32,8 @@ try:
   menu=d.find_element(By.ID,'hamb');menu.click();menu.send_keys(Keys.ESCAPE)
   check(lang+': Escape closes mobile menu and returns focus',menu.get_attribute('aria-expanded')=='false' and d.switch_to.active_element==menu)
  d.execute_script("const s=document.getElementById('lang');s.value='en';s.dispatchEvent(new Event('change'));")
- WebDriverWait(d,10).until(lambda x:'/en/pricing' in x.current_url)
- check('locale switch preserves interior route','/en/pricing' in d.current_url)
+ WebDriverWait(d,10).until(lambda x:urlsplit(x.current_url).path == '/aivisiory/pricing')
+ check('locale switch preserves interior route',urlsplit(d.current_url).path == '/aivisiory/pricing')
  errors=[x for x in d.get_log('browser') if x['level']=='SEVERE'];(out/'browser-public-errors.json').write_text(json.dumps(errors,indent=2));check('no severe public CSP/resource errors',not errors)
 finally:
  d.quit();(out/'browser-public.json').write_text(json.dumps({'scope':'Shared approved V8.13 chrome; route, responsive, locale and keyboard checks. Not pixel-perfect acceptance of every prototype section.','checks':checks,'passed':sum(x['status']=='PASS' for x in checks),'failed':sum(x['status']=='FAIL' for x in checks)},ensure_ascii=False,indent=2))

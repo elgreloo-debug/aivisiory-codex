@@ -15,6 +15,6 @@ foreach($data['routes'] as $route){
  elseif(str_contains($path,'{dataset}'))$pattern=str_replace('\\{dataset\\}','([a-z0-9_-]+)',$pattern);
  $rules[]='RewriteRule ^'.$pattern.'/?$ '.substr($script,7).' [END,NC]';
 }
-$contents="# Generated from config/app_clean_routes_v119.json. Do not edit route rules by hand.\nOptions -Indexes -MultiViews\nDirectoryIndex router.php\nRewriteEngine On\nRewriteBase /aivisiory/\n# No direct access to PHP handlers; clean URLs internally dispatch to them.\nRewriteRule (^|/)\\. - [F,END]\nRewriteRule \\.(?:env|ini|log|sql|sqlite|db|bak|md|json|ya?ml|lock|csv|txt|zip|phar|phtml|phps)$ - [F,END,NC]\n".implode("\n",$rules)."\nRewriteRule \\.php$ - [F,END,NC]\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_FILENAME} !-d\nRewriteRule ^ router.php [END,QSA]\n";
+$contents="# Generated from config/app_clean_routes_v119.json. Do not edit route rules by hand.\nOptions -Indexes -MultiViews\nDirectoryIndex router.php\nRewriteEngine On\nRewriteBase /aivisiory/\nRewriteRule ^$ router.php [END]\n# No direct access to PHP handlers; clean URLs internally dispatch to them.\nRewriteRule (^|/)\\. - [F,END]\nRewriteRule \\.(?:env|ini|log|sql|sqlite|db|bak|md|json|ya?ml|lock|csv|txt|zip|phar|phtml|phps)$ - [F,END,NC]\n".implode("\n",$rules)."\nRewriteRule \\.php$ - [F,END,NC]\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_FILENAME} !-d\nRewriteRule ^ router.php [END,QSA]\n";
 file_put_contents($root.'/public/.htaccess',$contents);
 echo 'Generated '.count($rules)." public DocumentRoot routes\n";

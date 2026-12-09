@@ -3,7 +3,8 @@
   const lang = document.getElementById('lang');
   lang?.addEventListener('change', () => {
     if (['en', 'ru', 'ua'].includes(lang.value)) {
-      window.location.assign(`${document.body.dataset.base}/${lang.value}/${document.body.dataset.publicPath||''}`);
+      const prefix = lang.value === 'en' ? '' : '/' + lang.value;
+      window.location.assign(`${document.body.dataset.base}${prefix}/${document.body.dataset.publicPath||''}`);
     }
   });
   const menu = document.getElementById('navlinks');

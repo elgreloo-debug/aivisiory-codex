@@ -1,0 +1,21 @@
+{
+  "source_pr": 58,
+  "baseline_failure": "GET /aivisiory/ returned HTTP 403 in Apache",
+  "apache": {
+    "status": "PASS",
+    "server": "isolated Apache / PHP / MySQL",
+    "metadata": 108,
+    "negative": 6
+  },
+  "direct_router_php": 403,
+  "route_registry": 21,
+  "apache_rule_contracts": 8,
+  "generated_route_parity": 100,
+  "chromium": {
+    "status": "PASS",
+    "chromium_page_viewports": 48,
+    "locale_switch": "ua to canonical English pricing",
+    "uncaught_page_errors": 0
+  },
+  "github_ci": "NOT_RUN"
+}

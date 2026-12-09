@@ -4,6 +4,7 @@ Options -Indexes -MultiViews
 DirectoryIndex public/router.php
 RewriteEngine On
 RewriteBase /aivisiory/
+RewriteRule ^$ public/router.php [END]
 
 # Explicit public XML endpoint; all other XML artifacts stay protected.
 RewriteRule ^blog-sitemap\.xml/?$ public/blog_sitemap.php [END,NC]
