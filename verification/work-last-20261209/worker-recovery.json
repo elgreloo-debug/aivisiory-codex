@@ -1,0 +1,55 @@
+{
+  "tested_sha": "5ed6ee64ca11bb2f455162ee2f467de40e4a9bc5",
+  "test_sha256": "d1388bd1fb6c2970668c3d77303eed91ac41f3a791d84c416fe4c15b304b2bb2",
+  "mysql": "8.4.13, disposable loopback instance with data in /tmp, 51 migrations and INTEGRITY_VERIFIED",
+  "php": "8.3.36",
+  "worker_container_memory_mib": 256,
+  "modes": {
+    "kill": {
+      "recovery": {
+        "status": "PASS",
+        "checks": 13,
+        "mode": "kill",
+        "transaction_rolled_back": true,
+        "unknown_running_requires_review": true,
+        "confirmed_stop_operator_release_once": true,
+        "real_funds": false
+      },
+      "docker_state": {
+        "container_id": "27d1d13f29fac3e215d00f04f85cfa1418d2d2c581e2e3014fc7b9ff31ab292c",
+        "container_hostname": "aiv-audit-worker-kill",
+        "exit_code": 137,
+        "running": false,
+        "oom_killed": false
+      },
+      "forged_attestations_rejected": [
+        "container_hostname",
+        "exit_code"
+      ]
+    },
+    "oom": {
+      "recovery": {
+        "status": "PASS",
+        "checks": 13,
+        "mode": "oom",
+        "transaction_rolled_back": true,
+        "unknown_running_requires_review": true,
+        "confirmed_stop_operator_release_once": true,
+        "real_funds": false
+      },
+      "docker_state": {
+        "container_id": "3876d610417eeacbda702d2f578e23edac63c8f82a5ac659ff267e589ab9af43",
+        "container_hostname": "aiv-audit-worker-oom",
+        "exit_code": 137,
+        "running": false,
+        "oom_killed": true
+      },
+      "forged_attestations_rejected": [
+        "container_hostname",
+        "exit_code",
+        "oom_killed"
+      ]
+    }
+  },
+  "ci": "NOT_RUN"
+}

@@ -2,6 +2,8 @@
 
 База `AIVisiory.com_work_last` на момент проверки — `34c03ad7`. Исправления JSON-импорта, PDF P05 и английских маршрутов проверены локально и сохранены в ветке `codex/work-last-verified-20261209`. [Доказательства](../verification/work-last-20261209) и [журнал](CODEX_PROGRESS.md). На GitHub точный CI этой ветки отсутствует, поэтому перенос в каноническую ветку и повышение статусов приёмки остаются открытыми.
 
+Восстановление worker после SIGKILL и OOM проверено с одноразовой MySQL и тестовым кошельком. [Результаты](../verification/work-last-20261209/worker-recovery.json).
+
 Очередь 8/31 закрыта по ранее подтверждённым локальным критериям. Полная приёмка 0/35 сервисов и 0/349 факторов. Статус запуска NO_GO.
 
 Актуализация17ноября: **локальный worker-этап6/6**,84основныхchecks,8regressionscripts и35DEMOfinancialchecksPASS. [Критерии/границы](LOCAL_WORKER_ACCEPTANCE_20261117_RU.md). Исправленscopedresultbudgetдлякрупноголокальногоdecline;default/providerпределнерасширен. Полные0/35 и0/349,NO_GO;production/API/billingoff. Ниже исторические этапы.

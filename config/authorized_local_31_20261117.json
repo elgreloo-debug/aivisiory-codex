@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v12",
+  "version": "authorized-local-31-20261117-v13",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -145,7 +145,8 @@
       "status": "COMPLETE_LOCAL",
       "note": "Исходный локальный критерий принят по текущей матрице;не production/host/внешняя интеграционная приёмка.",
       "evidence": [
-        "verification/local-resilience-final-2026-11-17/receipt.json"
+        "verification/local-resilience-final-2026-11-17/receipt.json",
+        "verification/work-last-20261209/worker-recovery.json"
       ]
     },
     {
