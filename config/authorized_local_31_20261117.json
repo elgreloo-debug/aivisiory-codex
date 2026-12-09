@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v14",
+  "version": "authorized-local-31-20261117-v15",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -124,8 +124,11 @@
       "id": 13,
       "title": "Состояния интерфейса",
       "completion_condition": "Loading/error/empty/offline,retry/mobile состояния приняты.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "PARTIAL",
+      "note": "В истории заданий проверены смена фильтра во время запроса, обработка запоздалого ответа и повтор пагинации после ошибки.",
+      "evidence": [
+        "verification/work-last-20261209/job-history.json"
+      ]
     },
     {
       "id": 14,

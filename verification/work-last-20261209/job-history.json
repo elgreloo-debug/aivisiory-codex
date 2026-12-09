@@ -1,0 +1,30 @@
+{
+  "base_sha": "40c38b97a61ecc5ca87571e14728f1bcd02a3185",
+  "baseline_failure": "A filter change during an outstanding job-history refresh did not issue a request for the new filter.",
+  "checks": [
+    {
+      "status": "PASS",
+      "checks": 120,
+      "locales": [
+        "en",
+        "ru",
+        "uk",
+        "ua"
+      ],
+      "scope": "real Chrome UI/history with financial and history response doubles; stale confirmation/cancellation awareness, preserved new selection, latest job filter and retriable pagination, no real API/charge or automatic retry/refund"
+    },
+    {
+      "status": "PASS",
+      "checks": 58,
+      "locales": [
+        "en",
+        "ru",
+        "uk",
+        "ua"
+      ],
+      "scope": "authenticated real HTTP/Fetch/MySQL history append, replacement/sort, comparison numeric result, denial/recovery, stale result/export invalidation, user isolation and membership revocation; fixture page, not full workspace acceptance"
+    }
+  ],
+  "new_browser_controls": 24,
+  "github_ci": "NOT_RUN"
+}
