@@ -1,0 +1,12 @@
+PASS en positive authenticated cabinet, M01–M03, history, PDF
+PASS en missing authenticated cabinet, M01–M03, history, PDF
+PASS en blank authenticated cabinet, M01–M03, history, PDF
+PASS en absent authenticated cabinet, M01–M03, history, PDF
+PASS ru positive authenticated cabinet, M01–M03, history, PDF
+PASS ru missing authenticated cabinet, M01–M03, history, PDF
+PASS ru blank authenticated cabinet, M01–M03, history, PDF
+PASS ru absent authenticated cabinet, M01–M03, history, PDF
+PASS ua positive authenticated cabinet, M01–M03, history, PDF
+PASS ua missing authenticated cabinet, M01–M03, history, PDF
+PASS ua blank authenticated cabinet, M01–M03, history, PDF
+PASS ua absent authenticated cabinet, M01–M03, history, PDF

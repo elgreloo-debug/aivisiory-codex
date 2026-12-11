@@ -1,0 +1,4 @@
+factor_id,source,positive,measured_zero,missing_entity,recommendation_zero,scope
+M01,HTML_ONLY,one nonblank Product name,missing and blank name NEEDS_REVIEW,NOT_MEASURED,EVIDENCE_BASED_REVIEW,BOUNDED
+M02,HTML_ONLY,one nonblank Product description,missing and blank description NEEDS_REVIEW,NOT_MEASURED,EVIDENCE_BASED_REVIEW,BOUNDED
+M03,HTML_ONLY,SKU and GTIN count as two declarations,missing and blank SKU NOT_MEASURED,NOT_MEASURED,REVIEW_APPLICABILITY,BOUNDED
