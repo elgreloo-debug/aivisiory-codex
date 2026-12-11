@@ -1,0 +1,4 @@
+factor_id,service,provenance,scenarios,advice,mysql,history,idempotent_replay,cabinet,pdf,locales,scope
+B01,page_seo,SUPPLIED_HTML,positive;measured_zero,PASS,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED
+B02,page_seo,SUPPLIED_HTML,positive;measured_zero,PASS,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED
+B03,page_seo,SUPPLIED_HTML,positive_multiple_h1;measured_zero,PASS,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED

@@ -1,0 +1,4 @@
+factor_id,source,required_counts,positive_case,negative_case,no_data_case,measured_zero,boundary,status,log
+B01,HTML_ONLY,title_count;empty_title_count,1/0 OBSERVED,1/1 NEEDS_REVIEW,missing count NOT_MEASURED,0/0 NEEDS_REVIEW,2/0 NEEDS_REVIEW,PASS_BOUNDED,b01-b03.log
+B02,HTML_ONLY,meta_description_count;empty_meta_description_count,1/0 OBSERVED,1/1 NEEDS_REVIEW,missing count NOT_MEASURED,0/0 NEEDS_REVIEW,2/0 NEEDS_REVIEW,PASS_BOUNDED,b01-b03.log
+B03,HTML_ONLY,h1_count;empty_h1_count,1/0 OBSERVED,1/1 NEEDS_REVIEW,missing count NOT_MEASURED,0/0 NEEDS_REVIEW,2/0 OBSERVED,PASS_BOUNDED,b01-b03.log
