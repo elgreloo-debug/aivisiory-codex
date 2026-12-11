@@ -1,0 +1,6 @@
+factor_id,source,signal,positive_or_boundary,counterexample_or_absence,scope
+N04,HTML_ONLY,business address declaration,nonblank LocalBusiness address,blank or missing address NOT_MEASURED,BOUNDED
+N05,HTML_ONLY,business hours declaration,populated opening hours,empty hours NEEDS_REVIEW; no business NOT_MEASURED,BOUNDED
+N06,HTML_ONLY,business category declaration,nonblank additionalType,blank or missing category NOT_MEASURED,BOUNDED
+N12,HTML_ONLY,offer currency declaration,nonblank priceCurrency,blank or missing currency NOT_MEASURED,BOUNDED
+G30,HTML_ONLY,local JSON-LD structure,valid typed declarations,invalid JSON NEEDS_REVIEW; no blocks NOT_MEASURED,BOUNDED

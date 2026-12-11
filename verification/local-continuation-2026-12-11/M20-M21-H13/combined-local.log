@@ -1,0 +1,47 @@
+JOB php-contracts
+0 php-contracts-2 Compile all tracked Python scripts and tests before execution
+0 php-contracts-3 Verify service and factor inventory
+0 php-contracts-4 Check service and factor readiness matrices (integrity, not certification)
+0 php-contracts-5 Run offline contracts
+0 php-contracts-6 Historical retry and memory regression
+0 php-contracts-7 Lint all ten restored historical PHP modules
+0 php-contracts-8 Historical backup and comparison contracts
+JOB immutable-evidence-gate
+0 immutable-evidence-gate-1 Validate immutable pilot baseline and traceability (fail closed)
+JOB offline-regression
+0 offline-regression-2 Install offline PDF text utility
+0 offline-regression-3 Verify PHP environment
+0 offline-regression-4 Lint all tracked PHP source, scripts and tests
+0 offline-regression-6 Chrome DevTools startup readiness contract
+0 offline-regression-7 Localized history comparison in real Chrome (no provider APIs)
+0 offline-regression-8 Method-change guidance in real Chrome (response doubles)
+0 offline-regression-9 Quote selection race in real Chrome (response doubles)
+0 offline-regression-10 Confirmation selection race in real Chrome (response doubles)
+0 offline-regression-11 Lossless JSON and precision restoration
+0 offline-regression-12 PHP syntax and independent P05 oracle tests
+0 offline-regression-13 Existing P05 recommendation and quality chain regressions
+0 offline-regression-14 Offline blog SEO, translations and AI contract regressions
+0 offline-regression-15 Imports, history, operators, routes, blog and analytics offline contracts
+0 offline-regression-16 Import metadata, comparison language, admin locale and hreflang regression
+0 offline-regression-17 Offline 35-service paths and 349-factor dataset regression
+0 offline-regression-18 Verify immutable service/factor inventory counts (not certification)
+0 offline-regression-19 Imported autonomous contract regressions (main branch preserved)
+0 offline-regression-20 Pilot P05 acceptance gates and current bounded numeric oracles
+0 offline-regression-21 Registry validator and regression tests
+JOB wallet-mysql-integration
+0 wallet-mysql-integration-2 Prepare disposable wallet schema
+0 wallet-mysql-integration-3 Run wallet reservation and idempotency MySQL integration
+JOB tenant-scope-mysql
+0 tenant-scope-mysql-2 Prepare isolated tenant/project schema
+0 tenant-scope-mysql-3 Assert tenant/project isolation and membership revocation
+JOB import-mysql-integration
+0 import-mysql-integration-2 Create disposable import schema and lifecycle guards
+0 import-mysql-integration-3 Import persistence, replay, atomic rollback and membership revocation
+JOB p05-disposable-mysql
+0 p05-disposable-mysql-2 Prepare disposable P05 relational schema
+0 p05-disposable-mysql-3 Provision authenticated HTTP session fields for disposable P05 fixture
+0 p05-disposable-mysql-4 Install PDF extraction utility for P05
+0 p05-disposable-mysql-5 P05 content save, evidence, replay, invalid rejection and source quality
+0 p05-disposable-mysql-6 Verify migration-integrity SQL batch rollback and hash guards
+0 p05-disposable-mysql-7 Verify real migration CLI integrity and cross-connection exclusion
+0 p05-disposable-mysql-9 Authenticated Chrome Fetch history with real disposable MySQL

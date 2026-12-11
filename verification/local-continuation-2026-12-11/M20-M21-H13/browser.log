@@ -1,0 +1,15 @@
+PASS en absolute authenticated cabinet, M20/M21/H13, history, PDF
+PASS en navigation authenticated cabinet, M20/M21/H13, history, PDF
+PASS en blank authenticated cabinet, M20/M21/H13, history, PDF
+PASS en unrelated authenticated cabinet, M20/M21/H13, history, PDF
+PASS en absent authenticated cabinet, M20/M21/H13, history, PDF
+PASS ru absolute authenticated cabinet, M20/M21/H13, history, PDF
+PASS ru navigation authenticated cabinet, M20/M21/H13, history, PDF
+PASS ru blank authenticated cabinet, M20/M21/H13, history, PDF
+PASS ru unrelated authenticated cabinet, M20/M21/H13, history, PDF
+PASS ru absent authenticated cabinet, M20/M21/H13, history, PDF
+PASS ua absolute authenticated cabinet, M20/M21/H13, history, PDF
+PASS ua navigation authenticated cabinet, M20/M21/H13, history, PDF
+PASS ua blank authenticated cabinet, M20/M21/H13, history, PDF
+PASS ua unrelated authenticated cabinet, M20/M21/H13, history, PDF
+PASS ua absent authenticated cabinet, M20/M21/H13, history, PDF

@@ -1,0 +1,4 @@
+factor_id,source,signal,positive_or_boundary,counterexample_or_absence,scope
+M20,HTML_ONLY,catalog navigation and Schema.org breadcrumbs,absolute BreadcrumbList and navigation,foreign namespace or no navigation NOT_MEASURED,BOUNDED
+M21,HTML_ONLY,Product and Offer declarations,nested or separate Offer,empty offers NEEDS_REVIEW; no Product NOT_MEASURED,BOUNDED
+H13,HTML_ONLY,Product property declarations,nonblank name observed,blank name NEEDS_REVIEW; no Product NOT_MEASURED,BOUNDED

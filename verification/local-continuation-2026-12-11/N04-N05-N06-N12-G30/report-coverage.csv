@@ -1,0 +1,6 @@
+factor_id,service,scenarios,mysql,replay,history,cabinet,pdf,locales,scope
+N04,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED
+N05,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED
+N06,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED
+N12,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED
+G30,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED
