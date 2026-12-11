@@ -1,0 +1,3 @@
+factor_id,source,positive,counterexample,absence,boundary,scope
+M04,HTML_ONLY,one Offer with nonempty availability,zero availability declarations NEEDS_REVIEW,no Offer or Product NOT_MEASURED,blank availability is counted as zero declarations,BOUNDED
+M05,HTML_ONLY,one Offer with price and currency,price without currency NEEDS_REVIEW,no Offer NOT_MEASURED,numeric zero price counts as a declaration while blank does not,BOUNDED
