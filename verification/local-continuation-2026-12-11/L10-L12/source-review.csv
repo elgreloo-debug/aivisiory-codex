@@ -1,0 +1,4 @@
+factor_id,source,positive,boundary,negative,absence,scope
+L10,HTML_ONLY,Recipe,https://schema.org/Recipe,WebPage alone NOT_MEASURED,zero JSON-LD blocks NOT_MEASURED,BOUNDED
+L11,HTML_ONLY,Event,https://schema.org/Event,WebPage alone NOT_MEASURED,zero JSON-LD blocks NOT_MEASURED,BOUNDED
+L12,HTML_ONLY,JobPosting,https://schema.org/JobPosting,WebPage alone NOT_MEASURED,zero JSON-LD blocks NOT_MEASURED,BOUNDED
