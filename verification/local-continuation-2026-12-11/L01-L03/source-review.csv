@@ -1,0 +1,4 @@
+factor_id,source,positive,boundary,negative,missing,scope
+L01,HTML_ONLY,Organization,absolute schema.org Corporation URL,WebPage alone NOT_MEASURED,0 JSON-LD blocks NOT_MEASURED,BOUNDED
+L02,HTML_ONLY,LocalBusiness,absolute schema.org LocalBusiness URL,WebPage alone NOT_MEASURED,0 JSON-LD blocks NOT_MEASURED,BOUNDED
+L03,HTML_ONLY,Product,absolute schema.org Product URL,WebPage alone NOT_MEASURED,0 JSON-LD blocks NOT_MEASURED,BOUNDED
