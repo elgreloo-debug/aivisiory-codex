@@ -1,0 +1,9 @@
+PASS en keyboard reaches run
+PASS en invalid history has focused field and alert
+PASS en corrected input saves report with expected result and zero charge
+PASS ru keyboard reaches run
+PASS ru invalid history has focused field and alert
+PASS ru corrected input saves report with expected result and zero charge
+PASS ua keyboard reaches run
+PASS ua invalid history has focused field and alert
+PASS ua corrected input saves report with expected result and zero charge
