@@ -1,0 +1,7 @@
+factor_id,source,expected_positive,counterexample_or_zero,scope
+E03,HTML_ONLY,absolute Schema.org type or breadcrumb nav counts one,foreign namespace and absent declaration give NOT_MEASURED,BOUNDED
+E04,HTML_ONLY,nav element counts one,role navigation on div does not count as nav,BOUNDED
+E17,HTML_ONLY,one rel direction counts one and the opposite direction counts zero,missing signal leaves both counts unknown; parsed page with no declarations gives two measured zeros and NOT_MEASURED,BOUNDED
+D07,HTML_ONLY,contact path or nonempty mailto counts one,fragment-only placeholder does not count,BOUNDED
+D08,HTML_ONLY,privacy path or Ukrainian privacy label counts one,fragment-only placeholder does not count,BOUNDED
+D09,HTML_ONLY,terms path or Ukrainian terms label counts one,fragment-only placeholder does not count,BOUNDED

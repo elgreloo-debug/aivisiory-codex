@@ -1,0 +1,15 @@
+PASS en first authenticated cabinet, page_seo navigation and links, history, PDF
+PASS en last authenticated cabinet, page_seo navigation and links, history, PDF
+PASS en middle authenticated cabinet, page_seo navigation and links, history, PDF
+PASS en counterexample authenticated cabinet, page_seo navigation and links, history, PDF
+PASS en absent authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ru first authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ru last authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ru middle authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ru counterexample authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ru absent authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ua first authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ua last authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ua middle authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ua counterexample authenticated cabinet, page_seo navigation and links, history, PDF
+PASS ua absent authenticated cabinet, page_seo navigation and links, history, PDF
