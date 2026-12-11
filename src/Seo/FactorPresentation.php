@@ -40,6 +40,7 @@ final class FactorPresentation {
    $texts=isset($dictionary['html_local']['limitations'][$id])?$dictionary['html_local']:$dictionary['html_schema'];
    if(isset($texts['limitations'][$id],$dictionary['states'][$status])){
     $key=($check['recommendation_type']??null)==='REVIEW_APPLICABILITY'?'REVIEW_APPLICABILITY':$status;
+    if($id==='M06'&&$status==='NEEDS_REVIEW'&&($check['recommendation_type']??null)==='EVIDENCE_BASED_REVIEW')$key='M06_MISSING_IMAGE';
     $check['limitation']=$texts['limitations'][$id];$check['recommendation']=$texts['recommendations'][$key];$check['display_status']=$dictionary['states'][$status];
    }
    return $check;

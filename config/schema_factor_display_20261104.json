@@ -39,6 +39,7 @@
     "recommendations": {
       "OBSERVED": "Review these declarations against the visible page and the confirmed source; an observation does not establish quality or eligibility.",
       "NEEDS_REVIEW": "Review the observed missing or inconsistent declarations. Correct confirmed issues only, then reanalyze the same page.",
+      "M06_MISSING_IMAGE": "Add representative image declarations to relevant Product entities and verify that the referenced images are accessible.",
       "NOT_MEASURED": "Collect the applicable declaration and verify its source before repeating the analysis.",
       "REVIEW_APPLICABILITY": "Confirm whether this optional property applies. Add it only when supported by verified data; absence alone is not an error."
     }
@@ -83,6 +84,7 @@
     "recommendations": {
       "OBSERVED": "Сопоставьте декларации с видимой страницей и подтверждённым источником; наблюдение не доказывает качество или допуск к поисковым функциям.",
       "NEEDS_REVIEW": "Проверьте отсутствующие или противоречивые декларации. Исправьте подтверждённые проблемы и повторите анализ той же страницы.",
+      "M06_MISSING_IMAGE": "Добавьте подходящие изображения в декларации Product и проверьте доступность файлов.",
       "NOT_MEASURED": "Соберите применимую декларацию и проверьте её источник перед повторным анализом.",
       "REVIEW_APPLICABILITY": "Уточните применимость необязательного свойства. Добавляйте его только при наличии подтверждённых данных; само отсутствие не является ошибкой."
     }
@@ -127,6 +129,7 @@
     "recommendations": {
       "OBSERVED": "Зіставте декларації з видимою сторінкою та підтвердженим джерелом; спостереження не доводить якість або допуск до пошукових функцій.",
       "NEEDS_REVIEW": "Перевірте відсутні або суперечливі декларації. Виправте підтверджені проблеми та повторіть аналіз тієї самої сторінки.",
+      "M06_MISSING_IMAGE": "Додайте відповідні зображення до декларацій Product і перевірте доступність файлів.",
       "NOT_MEASURED": "Зберіть застосовну декларацію та перевірте її джерело перед повторним аналізом.",
       "REVIEW_APPLICABILITY": "Уточніть застосовність необов’язкової властивості. Додавайте її лише за наявності підтверджених даних; сама відсутність не є помилкою."
     }
