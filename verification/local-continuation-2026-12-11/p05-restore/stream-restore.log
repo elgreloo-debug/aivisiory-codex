@@ -1,0 +1,1 @@
+{"status":"PASS","assertions":13,"fixture_rows":1000000,"archive_bytes":338104615,"tables":79,"total_restored_rows":1000103,"duration_seconds":69.739,"peak_php_bytes":26226688,"scope":"Actual full-schema local export\/isolated restore beyond64MiB, one-million binary\/generated\/timestamp rows, wrong-key and oversized-row guards. No offsite\/PITR\/failover certification."}

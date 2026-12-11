@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught LengthException: BACKUP_RECORD_LIMIT in /workspace/work/aivisiory-target/src/Operations/StreamSnapshot.php:55
+Stack trace:
+#0 /workspace/work/aivisiory-target/tests/integration/p05_stream_restore.php(60): AIVisiory\Operations\StreamSnapshot::export()
+#1 {main}
+  thrown in /workspace/work/aivisiory-target/src/Operations/StreamSnapshot.php on line 55
