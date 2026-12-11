@@ -15,6 +15,7 @@
 | Сравнение и повторный анализ | BOUNDED: разные page/metric/timezone несовместимы |
 | HTML/PDF EN/RU/UA | Машинные и выборочные визуальные проверки; полная ручная приёмка открыта |
 | Сохранённый P05 PDF через HTTP | PASS 3/3 EN/RU/UA: локализованное падение, источник, язык документа и структурные теги. [Логи](../verification/local-continuation-2026-12-11/p05-pdf-http) |
+| Структура и порядок чтения P05 PDF | PASS 18/18 на EN/RU/UA, 6 профилей и 522 страницы. Ручное PDF/UA открыто. [Логи](../verification/local-continuation-2026-12-11/p05-pdf-reading-order) |
 | Клавиатурный запуск P05 в Chromium | PASS 9/9 на EN/RU/UA: Tab, ошибка с фокусом и успешный повтор. [Логи](../verification/local-continuation-2026-12-11/p05-keyboard) |
 | Клавиатурная история P05 в мобильном Chromium | PASS 9/9 на EN/RU/UA: переход к отчёту и возврат фокуса к видимой форме. [Логи](../verification/local-continuation-2026-12-11/p05-mobile-history) |
 | Полный клавиатурный проход формы P05 в мобильном Chromium | PASS 9/9 на EN/RU/UA: выбор формы, порядок ввода и сохранение ожидаемого результата. [Логи](../verification/local-continuation-2026-12-11/p05-mobile-form) |
