@@ -1,0 +1,15 @@
+PASS en complete authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS en broken-label authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS en aria authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS en counterexample authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS en absent authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ru complete authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ru broken-label authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ru aria authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ru counterexample authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ru absent authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ua complete authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ua broken-label authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ua aria authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ua counterexample authenticated cabinet, page_seo labels search and filters, history, PDF
+PASS ua absent authenticated cabinet, page_seo labels search and filters, history, PDF

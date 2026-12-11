@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary_or_negative,absence,scope
+I06,HTML_ONLY,for and wrapping labels and aria-labelledby resolve,broken for gives one unlabelled control and NEEDS_REVIEW; hidden input excluded,no form gives NOT_MEASURED,BOUNDED
+I07,HTML_ONLY,type search and filter or sort select recognized,plain paragraph keywords or plain text input do not count,no recognized control gives NOT_MEASURED,BOUNDED
