@@ -1,0 +1,2 @@
+factor_id,source,positive,boundary,negative,absence,scope
+L15,HTML_ONLY,WebPage,https://schema.org/WebPage,Organization alone NOT_MEASURED,zero JSON-LD blocks NOT_MEASURED,BOUNDED
