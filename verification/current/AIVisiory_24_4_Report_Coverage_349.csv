@@ -1,0 +1,350 @@
+factor_id,category,factor,evidence_status,service,scenarios,mysql,history,replay,cabinet,pdf,locales,receipt,formal_status
+A01,A Technical SEO,HTTP status codes,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A02,A Technical SEO,Indexability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A03,A Technical SEO,Meta robots,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A04,A Technical SEO,X-Robots-Tag,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A05,A Technical SEO,robots.txt,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A06,A Technical SEO,XML sitemap,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A07,A Technical SEO,Canonical URL,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A08,A Technical SEO,Redirect chains,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A09,A Technical SEO,Redirect loops,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A10,A Technical SEO,HTTP/HTTPS,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A11,A Technical SEO,Mixed content,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A12,A Technical SEO,URL structure,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A13,A Technical SEO,URL parameters,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A14,A Technical SEO,Duplicate URLs,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A15,A Technical SEO,JavaScript rendering,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A16,A Technical SEO,Mobile rendering,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A17,A Technical SEO,Googlebot accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A18,A Technical SEO,Crawl depth,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A19,A Technical SEO,Orphan pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A20,A Technical SEO,Soft 404,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A21,A Technical SEO,Broken links,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A22,A Technical SEO,Hreflang,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A23,A Technical SEO,Pagination,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A24,A Technical SEO,Structured data validation,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A25,A Technical SEO,Server response stability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A26,A Technical SEO,4xx/5xx errors,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A27,A Technical SEO,Internal crawlability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A28,A Technical SEO,Content accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A29,A Technical SEO,Security-related SEO problems,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A30,A Technical SEO,Duplicate and near-duplicate pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A31,A Technical SEO,Incorrect canonicalization,BOUNDED_RECEIPT,page_seo,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A31-A35/report-coverage.csv,NOT_CERTIFIED
+A32,A Technical SEO,Sitemap consistency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A33,A Technical SEO,Index coverage,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A34,A Technical SEO,Rendering differences between raw HTML and rendered DOM,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A35,A Technical SEO,Robots directives conflicts,BOUNDED_RECEIPT,page_seo,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A31-A35/report-coverage.csv,NOT_CERTIFIED
+B01,B On-Page SEO,Title Tag,BOUNDED_RECEIPT,page_seo,positive;measured_zero,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/report-coverage-B01-B03.csv,NOT_CERTIFIED
+B02,B On-Page SEO,Meta Description,BOUNDED_RECEIPT,page_seo,positive;measured_zero,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/report-coverage-B01-B03.csv,NOT_CERTIFIED
+B03,B On-Page SEO,H1,BOUNDED_RECEIPT,page_seo,positive_multiple_h1;measured_zero,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/report-coverage-B01-B03.csv,NOT_CERTIFIED
+B04,B On-Page SEO,H2–H6,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/B04/report-coverage.csv,NOT_CERTIFIED
+B05,B On-Page SEO,Primary Keyword,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B06,B On-Page SEO,Secondary Keywords,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B07,B On-Page SEO,Search Intent,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B08,B On-Page SEO,Semantic Coverage,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B09,B On-Page SEO,Content Originality,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B10,B On-Page SEO,Content Depth,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B11,B On-Page SEO,Content Freshness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B12,B On-Page SEO,Keyword Placement,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B13,B On-Page SEO,Keyword Stuffing,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B14,B On-Page SEO,Image Alt,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B15,B On-Page SEO,Image Filename,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B16,B On-Page SEO,Internal Anchor Text,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B17,B On-Page SEO,External References,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B18,B On-Page SEO,Content Formatting,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B19,B On-Page SEO,FAQ Content,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B20,B On-Page SEO,Duplicate Content,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B21,B On-Page SEO,Topical Relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B22,B On-Page SEO,Content Readability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B23,B On-Page SEO,Content Accuracy,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B24,B On-Page SEO,Search Intent Alignment,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B25,B On-Page SEO,Missing Important Sections,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B26,B On-Page SEO,Keyword Cannibalization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B27,B On-Page SEO,Content Gap,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B28,B On-Page SEO,Topical Clusters,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B29,B On-Page SEO,Entity Coverage,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B30,B On-Page SEO,Information Gain,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B31,B On-Page SEO,Helpful Content,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B32,B On-Page SEO,Content-to-Query Relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C01,C Core Web Vitals и производительность,Largest Contentful Paint (LCP),UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C02,C Core Web Vitals и производительность,Interaction to Next Paint (INP),UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C03,C Core Web Vitals и производительность,Cumulative Layout Shift (CLS),UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C04,C Core Web Vitals и производительность,Time to First Byte (TTFB),UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C05,C Core Web Vitals и производительность,First Contentful Paint (FCP),UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C06,C Core Web Vitals и производительность,Lighthouse Performance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C07,C Core Web Vitals и производительность,Render-blocking resources,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C08,C Core Web Vitals и производительность,CSS optimization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C09,C Core Web Vitals и производительность,JavaScript optimization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C10,C Core Web Vitals и производительность,Image compression,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C11,C Core Web Vitals и производительность,WebP/AVIF,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C12,C Core Web Vitals и производительность,Lazy Loading,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C13,C Core Web Vitals и производительность,Browser caching,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C14,C Core Web Vitals и производительность,CDN,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C15,C Core Web Vitals и производительность,Font optimization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C16,C Core Web Vitals и производительность,HTML/CSS/JS payload,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C17,C Core Web Vitals и производительность,Mobile performance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C18,C Core Web Vitals и производительность,Desktop performance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C19,C Core Web Vitals и производительность,Third-party scripts,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C20,C Core Web Vitals и производительность,Network requests,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C21,C Core Web Vitals и производительность,Main-thread blocking,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+C22,C Core Web Vitals и производительность,Server response time,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D01,"D E-E-A-T, качество и доверие",Experience,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D02,"D E-E-A-T, качество и доверие",Expertise,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D03,"D E-E-A-T, качество и доверие",Authoritativeness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D04,"D E-E-A-T, качество и доверие",Trustworthiness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D05,"D E-E-A-T, качество и доверие",Author information,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D06,"D E-E-A-T, качество и доверие",Company information,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D07,"D E-E-A-T, качество и доверие",Contact information,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
+D08,"D E-E-A-T, качество и доверие",Privacy Policy,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
+D09,"D E-E-A-T, качество и доверие",Terms of Service,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
+D10,"D E-E-A-T, качество и доверие",Source credibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D11,"D E-E-A-T, качество и доверие",Factual accuracy,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D12,"D E-E-A-T, качество и доверие",Evidence and references,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D13,"D E-E-A-T, качество и доверие",Real case studies,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D14,"D E-E-A-T, качество и доверие",Testimonials,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D15,"D E-E-A-T, качество и доверие",Reviews,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D16,"D E-E-A-T, качество и доверие",Content ownership,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D17,"D E-E-A-T, качество и доверие",Editorial transparency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D18,"D E-E-A-T, качество и доверие",Update dates,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D19,"D E-E-A-T, качество и доверие",Reputation signals,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D20,"D E-E-A-T, качество и доверие",Commercial trust,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D21,"D E-E-A-T, качество и доверие",Potentially misleading claims,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E01,E Internal Linking и архитектура сайта,Internal linking,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E02,E Internal Linking и архитектура сайта,Topic clusters,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E03,E Internal Linking и архитектура сайта,Breadcrumbs,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
+E04,E Internal Linking и архитектура сайта,Navigation hierarchy,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
+E05,E Internal Linking и архитектура сайта,Hub pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E06,E Internal Linking и архитектура сайта,Orphan pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E07,E Internal Linking и архитектура сайта,Crawl depth,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E08,E Internal Linking и архитектура сайта,Broken internal links,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E09,E Internal Linking и архитектура сайта,Anchor relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E10,E Internal Linking и архитектура сайта,Internal link distribution,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E11,E Internal Linking и архитектура сайта,Important landing pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E12,E Internal Linking и архитектура сайта,Cannibalization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E13,E Internal Linking и архитектура сайта,Category hierarchy,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E14,E Internal Linking и архитектура сайта,Contextual links,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E15,E Internal Linking и архитектура сайта,Link opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E16,E Internal Linking и архитектура сайта,Excessive internal links,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E17,E Internal Linking и архитектура сайта,Pagination links,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
+F01,F Off-Page SEO,Backlink profile,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F02,F Off-Page SEO,Referring domains,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F03,F Off-Page SEO,Link relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F04,F Off-Page SEO,Link quality,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F05,F Off-Page SEO,Anchor diversity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F06,F Off-Page SEO,Lost backlinks,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F07,F Off-Page SEO,New backlinks,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F08,F Off-Page SEO,Link velocity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F09,F Off-Page SEO,Toxic or suspicious patterns,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F10,F Off-Page SEO,Brand mentions,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F11,F Off-Page SEO,Digital PR,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F12,F Off-Page SEO,Competitor backlinks,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F13,F Off-Page SEO,Link opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F14,F Off-Page SEO,Authority signals,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+F15,F Off-Page SEO,Unnatural link patterns,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G01,G AI Visibility / GEO / AEO,AI crawler accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G02,G AI Visibility / GEO / AEO,AI Search eligibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G03,G AI Visibility / GEO / AEO,Google AI Overviews visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G04,G AI Visibility / GEO / AEO,Google AI Mode visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G05,G AI Visibility / GEO / AEO,ChatGPT visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G06,G AI Visibility / GEO / AEO,Perplexity visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G07,G AI Visibility / GEO / AEO,Microsoft Copilot visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G08,G AI Visibility / GEO / AEO,AI Answer Relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G09,G AI Visibility / GEO / AEO,Entity Clarity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G10,G AI Visibility / GEO / AEO,Factual Accuracy,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G11,G AI Visibility / GEO / AEO,Source Credibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G12,G AI Visibility / GEO / AEO,Unique Information,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G13,G AI Visibility / GEO / AEO,Answer Completeness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G14,G AI Visibility / GEO / AEO,Content Structure,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G15,G AI Visibility / GEO / AEO,Brand Consistency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G16,G AI Visibility / GEO / AEO,Citation Potential,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G17,G AI Visibility / GEO / AEO,Topical Authority,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G18,G AI Visibility / GEO / AEO,Information Freshness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G19,G AI Visibility / GEO / AEO,AI Referral Traffic,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G20,G AI Visibility / GEO / AEO,AI Mentions,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G21,G AI Visibility / GEO / AEO,AI Citations,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G22,G AI Visibility / GEO / AEO,Prompt Coverage,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G23,G AI Visibility / GEO / AEO,Competitor AI Share,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G24,G AI Visibility / GEO / AEO,AI Brand Visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G25,G AI Visibility / GEO / AEO,AI Recommendation Presence,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G26,G AI Visibility / GEO / AEO,AI Source Attribution,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G27,G AI Visibility / GEO / AEO,AI Content Accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G28,G AI Visibility / GEO / AEO,AI Answer Coverage,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G29,G AI Visibility / GEO / AEO,Brand Entity Consistency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G30,G AI Visibility / GEO / AEO,Structured Information Quality,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/N04-N05-N06-N12-G30/report-coverage.csv,NOT_CERTIFIED
+H01,H Conversion Rate Optimization,Value Proposition,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H02,H Conversion Rate Optimization,CTA Visibility,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-forms/report-coverage.csv,NOT_CERTIFIED
+H03,H Conversion Rate Optimization,CTA Clarity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H04,H Conversion Rate Optimization,Above-the-Fold Content,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H05,H Conversion Rate Optimization,Form Friction,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-forms/report-coverage.csv,NOT_CERTIFIED
+H06,H Conversion Rate Optimization,Trust Signals,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H07,H Conversion Rate Optimization,Pricing Clarity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H08,H Conversion Rate Optimization,Mobile Conversion,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H09,H Conversion Rate Optimization,Checkout UX,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H10,H Conversion Rate Optimization,Contact Accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H11,H Conversion Rate Optimization,Navigation Clarity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H12,H Conversion Rate Optimization,Error Handling,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H13,H Conversion Rate Optimization,Product Information,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M20-M21-H13/report-coverage.csv,NOT_CERTIFIED
+H14,H Conversion Rate Optimization,Social Proof,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H15,H Conversion Rate Optimization,Objection Handling,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H16,H Conversion Rate Optimization,Accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H17,H Conversion Rate Optimization,A/B Testing Opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H18,H Conversion Rate Optimization,Lead Generation,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-forms/report-coverage.csv,NOT_CERTIFIED
+H19,H Conversion Rate Optimization,Conversion Funnel,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H20,H Conversion Rate Optimization,Landing Page Effectiveness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H21,H Conversion Rate Optimization,User Journey,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H22,H Conversion Rate Optimization,Form Abandonment,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H23,H Conversion Rate Optimization,Purchase Friction,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H24,H Conversion Rate Optimization,Conversion Tracking,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H25,H Conversion Rate Optimization,Conversion Rate,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H26,H Conversion Rate Optimization,Lead Conversion Rate,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H27,H Conversion Rate Optimization,Revenue per Session,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H28,H Conversion Rate Optimization,Average Order Value,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H29,H Conversion Rate Optimization,Funnel Drop-off,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H30,H Conversion Rate Optimization,Qualified Lead Rate,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H31,H Conversion Rate Optimization,Revenue,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H32,H Conversion Rate Optimization,"Profit, если данные доступны",UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I01,I UX/UI и пользовательское поведение,Mobile responsiveness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I02,I UX/UI и пользовательское поведение,Readability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I03,I UX/UI и пользовательское поведение,Visual hierarchy,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I04,I UX/UI и пользовательское поведение,Navigation usability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I05,I UX/UI и пользовательское поведение,Accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I06,I UX/UI и пользовательское поведение,Form usability,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-labels-search/report-coverage.csv,NOT_CERTIFIED
+I07,I UX/UI и пользовательское поведение,Search and filters,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-labels-search/report-coverage.csv,NOT_CERTIFIED
+I08,I UX/UI и пользовательское поведение,Pop-ups,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I09,I UX/UI и пользовательское поведение,Layout stability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I10,I UX/UI и пользовательское поведение,Error messages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I11,I UX/UI и пользовательское поведение,User engagement,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I12,I UX/UI и пользовательское поведение,Scroll depth,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I13,I UX/UI и пользовательское поведение,CTA interactions,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I14,I UX/UI и пользовательское поведение,Repeat visits,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I15,I UX/UI и пользовательское поведение,Navigation paths,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I16,I UX/UI и пользовательское поведение,Mobile usability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I17,I UX/UI и пользовательское поведение,User friction,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I18,I UX/UI и пользовательское поведение,Interface clarity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J01,J Search Intent и конкурентный анализ,Informational intent,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J02,J Search Intent и конкурентный анализ,Commercial intent,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J03,J Search Intent и конкурентный анализ,Transactional intent,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J04,J Search Intent и конкурентный анализ,Navigational intent,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J05,J Search Intent и конкурентный анализ,Local intent,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J06,J Search Intent и конкурентный анализ,SERP competitors,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J07,J Search Intent и конкурентный анализ,Content gaps,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J08,J Search Intent и конкурентный анализ,Keyword gaps,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J09,J Search Intent и конкурентный анализ,Topic gaps,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J10,J Search Intent и конкурентный анализ,Competitor ranking,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J11,J Search Intent и конкурентный анализ,Competitor content quality,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J12,J Search Intent и конкурентный анализ,Competitor page structure,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J13,J Search Intent и конкурентный анализ,Competitor backlinks,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J14,J Search Intent и конкурентный анализ,SERP features,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J15,J Search Intent и конкурентный анализ,Search demand,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J16,J Search Intent и конкурентный анализ,Seasonal demand,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J17,J Search Intent и конкурентный анализ,Commercial relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J18,J Search Intent и конкурентный анализ,"Keyword difficulty, если есть подходящий источник",UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+J19,J Search Intent и конкурентный анализ,Ranking opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K01,K SERP Optimization и CTR,Search impressions,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K02,K SERP Optimization и CTR,Organic clicks,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K03,K SERP Optimization и CTR,CTR,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K04,K SERP Optimization и CTR,Average position,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K05,K SERP Optimization и CTR,Query-level performance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K06,K SERP Optimization и CTR,Page-level performance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K07,K SERP Optimization и CTR,Device-level performance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K08,K SERP Optimization и CTR,Country-level performance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K09,K SERP Optimization и CTR,Title effectiveness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K10,K SERP Optimization и CTR,Description effectiveness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K11,K SERP Optimization и CTR,Rich results,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K12,K SERP Optimization и CTR,SERP features,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K13,K SERP Optimization и CTR,Search appearance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K14,K SERP Optimization и CTR,"AI Overviews presence, если можно подтвердить",UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K15,K SERP Optimization и CTR,CTR decline,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K16,K SERP Optimization и CTR,Ranking decline,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K17,K SERP Optimization и CTR,Search demand changes,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+K18,K SERP Optimization и CTR,Snippet optimization opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+L01,L Structured Data,Organization,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L01-L03/report-coverage.csv,NOT_CERTIFIED
+L02,L Structured Data,LocalBusiness,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L01-L03/report-coverage.csv,NOT_CERTIFIED
+L03,L Structured Data,Product,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L01-L03/report-coverage.csv,NOT_CERTIFIED
+L04,L Structured Data,Offer,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L04-L06/report-coverage.csv,NOT_CERTIFIED
+L05,L Structured Data,AggregateRating,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L04-L06/report-coverage.csv,NOT_CERTIFIED
+L06,L Structured Data,BreadcrumbList,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L04-L06/report-coverage.csv,NOT_CERTIFIED
+L07,L Structured Data,Article,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L07-L09/report-coverage.csv,NOT_CERTIFIED
+L08,L Structured Data,BlogPosting,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L07-L09/report-coverage.csv,NOT_CERTIFIED
+L09,L Structured Data,VideoObject,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L07-L09/report-coverage.csv,NOT_CERTIFIED
+L10,L Structured Data,Recipe,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L10-L12/report-coverage.csv,NOT_CERTIFIED
+L11,L Structured Data,Event,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L10-L12/report-coverage.csv,NOT_CERTIFIED
+L12,L Structured Data,JobPosting,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L10-L12/report-coverage.csv,NOT_CERTIFIED
+L13,L Structured Data,SoftwareApplication,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L13-L14/report-coverage.csv,NOT_CERTIFIED
+L14,L Structured Data,"FAQPage, где применимо",BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L13-L14/report-coverage.csv,NOT_CERTIFIED
+L15,L Structured Data,Другие подходящие типы Schema.org,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/L15/report-coverage.csv,NOT_CERTIFIED
+M01,M E-commerce и B2B SEO,Product SEO,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M01-M03/report-coverage.csv,NOT_CERTIFIED
+M02,M E-commerce и B2B SEO,Product descriptions,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M01-M03/report-coverage.csv,NOT_CERTIFIED
+M03,M E-commerce и B2B SEO,Product specifications,BOUNDED_RECEIPT,schema,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M01-M03/report-coverage.csv,NOT_CERTIFIED
+M04,M E-commerce и B2B SEO,Availability,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M04-M05/report-coverage.csv,NOT_CERTIFIED
+M05,M E-commerce и B2B SEO,Pricing,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M04-M05/report-coverage.csv,NOT_CERTIFIED
+M06,M E-commerce и B2B SEO,Product images,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M06-M07/report-coverage.csv,NOT_CERTIFIED
+M07,M E-commerce и B2B SEO,Reviews,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M06-M07/report-coverage.csv,NOT_CERTIFIED
+M08,M E-commerce и B2B SEO,Category SEO,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+M09,M E-commerce и B2B SEO,Faceted navigation,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+M10,M E-commerce и B2B SEO,Product variants,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M10-M16/report-coverage.csv,NOT_CERTIFIED
+M11,M E-commerce и B2B SEO,Merchant Center data,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+M12,M E-commerce и B2B SEO,B2B registration,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+M13,M E-commerce и B2B SEO,Request a Quote,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+M14,M E-commerce и B2B SEO,Lead forms,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+M15,M E-commerce и B2B SEO,Delivery information,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+M16,M E-commerce и B2B SEO,Returns and guarantees,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M10-M16/report-coverage.csv,NOT_CERTIFIED
+M17,M E-commerce и B2B SEO,Commercial trust,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+M18,M E-commerce и B2B SEO,Stock information,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M18-M19/report-coverage.csv,NOT_CERTIFIED
+M19,M E-commerce и B2B SEO,Product compatibility,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M18-M19/report-coverage.csv,NOT_CERTIFIED
+M20,M E-commerce и B2B SEO,Catalog navigation,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M20-M21-H13/report-coverage.csv,NOT_CERTIFIED
+M21,M E-commerce и B2B SEO,Transactional intent,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M20-M21-H13/report-coverage.csv,NOT_CERTIFIED
+M22,M E-commerce и B2B SEO,Purchase funnel,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N01,N Local и International SEO,Google Business Profile,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N02,N Local и International SEO,Local relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N03,N Local и International SEO,Business information consistency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N04,N Local и International SEO,Address,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/N04-N05-N06-N12-G30/report-coverage.csv,NOT_CERTIFIED
+N05,N Local и International SEO,Opening hours,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/N04-N05-N06-N12-G30/report-coverage.csv,NOT_CERTIFIED
+N06,N Local и International SEO,Business categories,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/N04-N05-N06-N12-G30/report-coverage.csv,NOT_CERTIFIED
+N07,N Local и International SEO,Local reviews,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N08,N Local и International SEO,Local landing pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N09,N Local и International SEO,Regional search intent,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N10,N Local и International SEO,Hreflang,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N11,N Local и International SEO,Language localization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N12,N Local и International SEO,Currency localization,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/N04-N05-N06-N12-G30/report-coverage.csv,NOT_CERTIFIED
+N13,N Local и International SEO,Regional content,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N14,N Local и International SEO,Translation quality,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N15,N Local и International SEO,International canonicalization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O01,O Analytics и Attribution,Google Search Console,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O02,O Analytics и Attribution,Google Analytics 4,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O03,O Analytics и Attribution,PageSpeed Insights,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O04,O Analytics и Attribution,DataForSEO,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O05,O Analytics и Attribution,Backlink data,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O06,O Analytics и Attribution,AI Monitoring,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O07,O Analytics и Attribution,CRM attribution,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O08,O Analytics и Attribution,Revenue attribution,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O09,O Analytics и Attribution,Conversion tracking,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O10,O Analytics и Attribution,Traffic source classification,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O11,O Analytics и Attribution,Landing page performance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O12,O Analytics и Attribution,Event tracking,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O13,O Analytics и Attribution,Revenue reporting,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O14,O Analytics и Attribution,Historical comparisons,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O15,O Analytics и Attribution,Data freshness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O16,O Analytics и Attribution,Data reliability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O17,O Analytics и Attribution,API data availability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+O18,O Analytics и Attribution,Missing data handling,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P01,P Growth Opportunities,High Impressions / Low CTR,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P02,P Growth Opportunities,Keywords ranking 4–20,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P03,P Growth Opportunities,High Traffic / Low Conversion,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P04,P Growth Opportunities,Low Keyword Coverage,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P05,P Growth Opportunities,Declining Content,BOUNDED_PILOT_SEPARATE,,,,,,,,,docs/FIRST_PILOT_ACCEPTANCE_RU.md,NOT_CERTIFIED
+P06,P Growth Opportunities,Competitor Content Gaps,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P07,P Growth Opportunities,Keyword Cannibalization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P08,P Growth Opportunities,Weak Internal Linking,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P09,P Growth Opportunities,Low Commercial Intent Traffic,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P10,P Growth Opportunities,AI Citation Opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P11,P Growth Opportunities,Indexation Blockers,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P12,P Growth Opportunities,High Revenue / CRO Opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P13,P Growth Opportunities,Missing Topic Clusters,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P14,P Growth Opportunities,Underperforming Landing Pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P15,P Growth Opportunities,High-Value Keyword Opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P16,P Growth Opportunities,Content Refresh Opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P17,P Growth Opportunities,SERP Feature Opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P18,P Growth Opportunities,Mobile UX Improvements,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P19,P Growth Opportunities,Conversion Funnel Improvements,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+P20,P Growth Opportunities,Competitor Weakness Opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED

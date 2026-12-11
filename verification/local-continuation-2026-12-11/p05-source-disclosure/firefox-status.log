@@ -1,0 +1,1 @@
+BLOCKED Firefox Playwright build 1538 downloaded locally. Browser process started in headless mode, but did not finish launch. Diagnostics: Sandbox: writing /proc/self/uid_map: EROFS; RenderCompositorSWGL failed mapping default framebuffer; BrowserType.launch timeout. No Firefox checks counted.
