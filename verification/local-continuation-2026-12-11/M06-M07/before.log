@@ -1,0 +1,6 @@
+en complete saved, evidence/advice checked, replayed, PDF extracted
+en rating saved, evidence/advice checked, replayed, PDF extracted
+PHP Fatal error:  Uncaught RuntimeException: en page-image M06 advice MANUAL_REVIEW in /workspace/work/aivisiory-checks/M06-M07/schema-workbench.php:48
+Stack trace:
+#0 {main}
+  thrown in /workspace/work/aivisiory-checks/M06-M07/schema-workbench.php on line 48

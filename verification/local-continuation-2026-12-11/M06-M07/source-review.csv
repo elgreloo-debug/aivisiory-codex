@@ -1,0 +1,3 @@
+factor_id,source,positive,counterexample,absence,boundary,scope
+M06,HTML_ONLY,Product image property counted once,page image alone or blank property requires review,no Product NOT_MEASURED,two image URLs in one Product property count as one declaration,BOUNDED
+M07,HTML_ONLY,Product review property counts as one declaration,blank review contributes zero and asks to review applicability,no Product and no review signals NOT_MEASURED,aggregate rating property and typed entity count as two declaration signals,BOUNDED
