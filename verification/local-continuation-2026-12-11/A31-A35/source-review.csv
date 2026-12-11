@@ -1,0 +1,3 @@
+factor_id,source,positive,negative,absence,boundary,scope
+A31,HTML_ONLY,one syntactically resolved canonical with zero conflicts,two distinct targets with one conflict,zero declarations NOT_MEASURED,two equivalent addresses count as one target and one duplicate,BOUNDED
+A35,HTML_ONLY,supported directives with zero oppositions,index and noindex in overlapping robots and googlebot scopes count as one opposition,zero declarations NOT_MEASURED,same noindex in both scopes yields zero oppositions,BOUNDED
