@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,missing_property,missing_entity,scope
+M18,HTML_ONLY,InStock counts one availability declaration,OutOfStock likewise counts one declaration,missing or blank availability NEEDS_REVIEW when Offer exists,no Offer gives NOT_MEASURED,BOUNDED
+M19,HTML_ONLY,one accessory property counts one declaration,two populated compatibility fields count two declarations regardless of array length,missing blank or empty compatibility fields give NOT_MEASURED and REVIEW_APPLICABILITY when Product exists,no Product gives NOT_MEASURED and COLLECT_EVIDENCE,BOUNDED

@@ -1,0 +1,15 @@
+PASS en in-stock authenticated cabinet, M18–M19, history, PDF
+PASS en out-of-stock authenticated cabinet, M18–M19, history, PDF
+PASS en missing authenticated cabinet, M18–M19, history, PDF
+PASS en blank authenticated cabinet, M18–M19, history, PDF
+PASS en absent authenticated cabinet, M18–M19, history, PDF
+PASS ru in-stock authenticated cabinet, M18–M19, history, PDF
+PASS ru out-of-stock authenticated cabinet, M18–M19, history, PDF
+PASS ru missing authenticated cabinet, M18–M19, history, PDF
+PASS ru blank authenticated cabinet, M18–M19, history, PDF
+PASS ru absent authenticated cabinet, M18–M19, history, PDF
+PASS ua in-stock authenticated cabinet, M18–M19, history, PDF
+PASS ua out-of-stock authenticated cabinet, M18–M19, history, PDF
+PASS ua missing authenticated cabinet, M18–M19, history, PDF
+PASS ua blank authenticated cabinet, M18–M19, history, PDF
+PASS ua absent authenticated cabinet, M18–M19, history, PDF
