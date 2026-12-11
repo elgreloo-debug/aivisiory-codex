@@ -178,7 +178,7 @@ final class MarkupFactorEvidence {
    ['offer_entities'=>$entityCounts['Offer']??0,'price_declarations'=>$priceCount,'currency_declarations'=>$currencyCount],
    'Offer price/currency declarations only; visible price agreement, currency conversion, taxes and checkout totals were not checked.');
   $add('M06',!$product?'NOT_MEASURED':($productImages>0?'OBSERVED':'NEEDS_REVIEW'),
-   ['product_image_property_declarations'=>$productImages,'page_images'=>$imageTotal],
+   ['product_entities'=>$entityCounts['Product']??0,'product_image_property_declarations'=>$productImages,'page_images'=>$imageTotal],
    'Product image declaration and page image counts only; image quality, relevance, accessibility and fetching were not assessed.');
   $reviewDeclarations=$propertyCount('Product','aggregateRating')+$propertyCount('Product','review')+
    ($entityCounts['AggregateRating']??0);
