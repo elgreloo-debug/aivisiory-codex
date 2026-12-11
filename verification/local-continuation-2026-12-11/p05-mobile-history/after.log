@@ -1,0 +1,9 @@
+PASS en Tab reaches saved report
+PASS en Enter opens saved report and focuses heading
+PASS en keyboard returns focus to visible form
+PASS ru Tab reaches saved report
+PASS ru Enter opens saved report and focuses heading
+PASS ru keyboard returns focus to visible form
+PASS ua Tab reaches saved report
+PASS ua Enter opens saved report and focuses heading
+PASS ua keyboard returns focus to visible form

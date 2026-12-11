@@ -1,0 +1,9 @@
+PASS en Tab reaches saved report
+FAIL criterion en saved report heading does not receive focus
+FAIL criterion en no keyboard return-to-form control
+PASS ru Tab reaches saved report
+FAIL criterion ru saved report heading does not receive focus
+FAIL criterion ru no keyboard return-to-form control
+PASS ua Tab reaches saved report
+FAIL criterion ua saved report heading does not receive focus
+FAIL criterion ua no keyboard return-to-form control
