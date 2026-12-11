@@ -1,0 +1,15 @@
+PASS en complete authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS en cta-only authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS en form-only authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS en counterexample authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS en absent authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ru complete authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ru cta-only authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ru form-only authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ru counterexample authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ru absent authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ua complete authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ua cta-only authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ua form-only authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ua counterexample authenticated cabinet, page_seo forms and CTA, history, PDF
+PASS ua absent authenticated cabinet, page_seo forms and CTA, history, PDF

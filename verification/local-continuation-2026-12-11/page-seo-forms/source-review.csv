@@ -1,0 +1,4 @@
+factor_id,source,positive,boundary,counterexample,scope
+H02,HTML_ONLY,CTA in button text or aria-label and link text,CTA without form is OBSERVED,keywords in a paragraph or no CTA label give zero and NOT_MEASURED,BOUNDED
+H05,HTML_ONLY,one form and two input fields including required and aria-required,hidden reset and submit inputs do not count as fields; form with zero eligible fields is OBSERVED,no form gives NOT_MEASURED,BOUNDED
+H18,HTML_ONLY,one form in supplied HTML,form with no eligible fields still counts,CTA without a form or no form gives NOT_MEASURED,BOUNDED
