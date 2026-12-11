@@ -52,4 +52,12 @@ foreach(['BreadcrumbList','https://schema.org/BreadcrumbList','http://schema.org
   $assert($factor['evidence']['breadcrumb_markup_candidates']===$expected&&$factor['status']===($expected?'OBSERVED':'NOT_MEASURED'),$id.' breadcrumb type '.$type);
  }
 }
-echo "PASS markup factor evidence v472 (21 assertions)\n";
+foreach(['prev','next'] as $direction){
+ $html='<html><head><link rel="'.$direction.'" href="/catalog?page=2"></head><body>Fixture</body></html>';
+ $pagination=MarkupFactorEvidence::fromSignals(HtmlSignals::inspect($html,'https://example.test/catalog'))['E17'];
+ $expected=['rel_prev_count'=>$direction==='prev'?1:0,'rel_next_count'=>$direction==='next'?1:0];
+ $assert($pagination['status']==='OBSERVED'&&$pagination['evidence']===$expected,'one_direction_pagination_'.$direction);
+}
+$missingPagination=MarkupFactorEvidence::fromSignals(['source'=>'HTML_ONLY'])['E17'];
+$assert($missingPagination['status']==='NOT_MEASURED'&&$missingPagination['evidence']===['rel_prev_count'=>null,'rel_next_count'=>null],'absent_pagination_signal_has_unknown_counts');
+echo "PASS markup factor evidence v472 (24 assertions)\n";

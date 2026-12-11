@@ -15,7 +15,7 @@ final class MarkupFactorEvidence {
   $markup=self::object($signals,'markup_observations');
   $images=self::object($signals,'images');
   $links=self::object($signals,'links');
-  $pagination=self::object($signals,'pagination_links');
+  $pagination=is_array($signals['pagination_links']??null)?$signals['pagination_links']:null;
   $schema=self::object($signals,'structured_data');
   $diagnostics=self::object($signals,'structured_data_diagnostics');
   $propertyPresence=is_array($diagnostics['property_presence_by_type']??null)?$diagnostics['property_presence_by_type']:[];
@@ -102,7 +102,8 @@ final class MarkupFactorEvidence {
   $nav=$markupAvailable?$n($markup,'navigation_count'):null;
   $add('E04',$nav===null||$nav===0?'NOT_MEASURED':'OBSERVED',['navigation_elements'=>$nav],
    'Navigation element count only; hierarchy clarity, keyboard use and destination coverage were not assessed.');
-  $prev=$pagination['prev']??null;$next=$pagination['next']??null;
+  $prev=is_array($pagination)&&!array_key_exists('prev',$pagination)?[]:($pagination['prev']??null);
+  $next=is_array($pagination)&&!array_key_exists('next',$pagination)?[]:($pagination['next']??null);
   $prevCount=is_array($prev)?count($prev):null;$nextCount=is_array($next)?count($next):null;
   $add('E17',$prevCount===null||$nextCount===null?'NOT_MEASURED':(($prevCount+$nextCount)>0?'OBSERVED':'NOT_MEASURED'),
    ['rel_prev_count'=>$prevCount,'rel_next_count'=>$nextCount],
