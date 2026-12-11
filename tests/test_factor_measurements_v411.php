@@ -26,4 +26,33 @@ $invalid=$base;unset($invalid['content_evidence']['average_sentence_words']);
 check(FactorEvidence::fromSignals($invalid)['factors']['B22']['status']==='NOT_MEASURED','missing sentence average');
 $invalid=$base;$invalid['content_evidence']['average_sentence_words']=INF;
 check(FactorEvidence::fromSignals($invalid)['factors']['B22']['status']==='NOT_MEASURED','infinite average');
-echo "PASS factor measurement evidence v411\n";
+// Missing fields differ from a measured zero. H1 allows multiple nonempty headings.
+$fields=[
+    'B01'=>['title_count','empty_title_count','title_count','empty_title_count','NEEDS_REVIEW'],
+    'B02'=>['meta_description_count','empty_meta_description_count','description_count','empty_description_count','NEEDS_REVIEW'],
+    'B03'=>['h1_count','empty_h1_count','h1_count','empty_h1_count','OBSERVED'],
+];
+foreach($fields as $id=>[$totalField,$emptyField,$totalEvidence,$emptyEvidence,$multipleStatus]){
+    $cases=[
+        'one nonempty'=>[1,0,'OBSERVED'],
+        'two nonempty'=>[2,0,$multipleStatus],
+        'one empty'=>[1,1,'NEEDS_REVIEW'],
+        'measured zero'=>[0,0,'NEEDS_REVIEW'],
+        'missing total'=>[null,0,'NOT_MEASURED'],
+        'missing empty count'=>[1,null,'NOT_MEASURED'],
+        'inconsistent counts'=>[1,2,'NOT_MEASURED'],
+    ];
+    foreach($cases as $case=>[$total,$empty,$status]){
+        $signals=$base;
+        $signals['on_page']=array_filter([$totalField=>$total,$emptyField=>$empty],static fn($value)=>$value!==null);
+        $factor=FactorEvidence::fromSignals($signals)['factors'][$id];
+        check($factor['status']===$status&&$factor['source']==='HTML_ONLY',"$id $case status/source");
+        check($factor['evidence']===[$totalEvidence=>$total,$emptyEvidence=>$empty],"$id $case exact evidence");
+        check($factor['limitation']!=='',"$id $case limitation");
+        $canonical=FactorReportAssembler::build(['source'=>'HTML_ONLY','factors'=>[$id=>$factor]])['factors'][$id];
+        if($status==='NEEDS_REVIEW'){
+            check($canonical['recommendation']['type']==='EVIDENCE_BASED_REVIEW',"$id $case recommendation");
+        }
+    }
+}
+echo "PASS factor measurement evidence v411 including B01/B02/B03 boundaries (21 cases)\n";
