@@ -1,0 +1,9 @@
+PASS en keyboard opens form and selects P05
+PASS en required inputs and history hint reached in order
+PASS en keyboard saves exact P05 result with no charge
+PASS ru keyboard opens form and selects P05
+PASS ru required inputs and history hint reached in order
+PASS ru keyboard saves exact P05 result with no charge
+PASS ua keyboard opens form and selects P05
+PASS ua required inputs and history hint reached in order
+PASS ua keyboard saves exact P05 result with no charge
