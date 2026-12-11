@@ -169,7 +169,7 @@ final class HtmlSignals {
   }
   foreach($xp->query('//iframe[@src]|//video[@src]|//audio[@src]|//source[@src]') as $node)if(trim($node->getAttribute('src'))!=='')$markup['resource_reference_count']++;
   $markup['breadcrumb_markup_count']=$xp->query('//nav[contains(translate(@aria-label,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"breadcrumb")] | //*[@typeof and contains(translate(@typeof,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"),"breadcrumblist")]')->length;
-  $markup['breadcrumb_markup_count']+=count(array_filter($schema['types'],static fn(string $type):bool=>strcasecmp($type,'BreadcrumbList')===0));
+  $markup['breadcrumb_markup_count']+=count(array_filter($schema['types'],static fn(string $type):bool=>preg_match('~^(?:https?://schema\.org/)?BreadcrumbList$~iD',trim($type))===1));
   foreach($xp->query('//a[@href]') as $node){
    $href=strtolower(trim($node->getAttribute('href')));$label=function_exists('mb_strtolower')?mb_strtolower(trim($node->textContent),'UTF-8'):strtolower(trim($node->textContent));
    if($href===''||$href==='#'||strlen($href)>2048||preg_match('/[\x00-\x20\x7f]/',$href)||str_contains($href,'\\'))continue;

@@ -43,4 +43,13 @@ $productImage=$productReport['canonical_factor_report']['factors']['M06'];
 $assert($productImage['evidence']===['product_entities'=>1,'product_image_property_declarations'=>0,'page_images'=>1],'page_image_does_not_replace_product_image_property');
 $assert($productImage['status']==='NEEDS_REVIEW'&&$productImage['recommendation']['type']==='EVIDENCE_BASED_REVIEW','missing_product_image_gets_specific_recommendation');
 $assert($productImage['recommendation']['trigger']===['field'=>'product_image_property_declarations','count'=>0],'product_image_recommendation_preserves_evidence');
-echo "PASS markup factor evidence v472 (13 assertions)\n";
+foreach(['BreadcrumbList','https://schema.org/BreadcrumbList','http://schema.org/BreadcrumbList','https://example.test/BreadcrumbList'] as $type){
+ $html='<html><head><script type="application/ld+json">'.json_encode(['@context'=>'https://schema.org','@type'=>$type],JSON_THROW_ON_ERROR).'</script></head><body><p>Fixture</p></body></html>';
+ $report=\AIVisiory\Seo\PageReportPipeline::analyze($html,'https://example.test/item');
+ $expected=str_starts_with($type,'https://example.test/')?0:1;
+ foreach(['E03','M20'] as $id){
+  $factor=$report['canonical_factor_report']['factors'][$id];
+  $assert($factor['evidence']['breadcrumb_markup_candidates']===$expected&&$factor['status']===($expected?'OBSERVED':'NOT_MEASURED'),$id.' breadcrumb type '.$type);
+ }
+}
+echo "PASS markup factor evidence v472 (21 assertions)\n";
