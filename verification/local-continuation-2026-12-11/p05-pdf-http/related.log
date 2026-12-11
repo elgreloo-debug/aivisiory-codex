@@ -1,0 +1,4 @@
+{"status":"PASS","checks":32,"scope":"Actual PDF Unicode evidence labels,percentage and review status EN\/RU\/UK\/UA"}
+{"status":"PASS","checks":40,"scope":"Content identity in observations,recommendation,HTML,PDF generation and repeat;no visual\/manual PDF acceptance"}
+{"status":"PASS","checks":126,"profiles":6,"targeted_pdf_exports":6,"scope":"Exact common-step grouping at same index only;every individual ID\/fix\/step and input immutability retained;not full visual\/PDFUA acceptance"}
+{"status":"PASS","checks":64,"pdf_bytes":{"en":477610,"ru":484860,"uk":483226,"ua":483226},"scope":"Shared content printed once,all finding IDs and endpoints retained,no mutation;not visual\/manual acceptance"}

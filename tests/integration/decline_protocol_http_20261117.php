@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
+require_once __DIR__.'/../support/PdfUnicodeText.php';
 require_once __DIR__.'/../../src/Security.php';
 use AIVisiory\Security\Security;
 function protocolHttpCheck(bool $ok,string $why):void{global $n;if(!$ok)throw new RuntimeException($why);$n++;}
@@ -127,6 +128,28 @@ try{
  $pdfDenied=file_get_contents($pdfUrl,false,$pdfAnonymous);
  preg_match('~HTTP/\\S+ (\\d+)~',$http_response_header[0]??'',$pdfDeniedMatch);
  protocolHttpCheck(is_string($pdfDenied)&&(int)($pdfDeniedMatch[1]??0)===401,'anonymous report PDF export denied');
+ // Use the authenticated export route for the content-specific P05 report.
+ $pageUrl='https://example.test/p05-pdf';
+ $content=$base+['content_context'=>['page_url'=>$pageUrl,'metric'=>'clicks','unit'=>'count','timezone'=>'Europe/Kyiv','period'=>'day','complete'=>true,'source'=>'USER_DECLARED']];
+ [$p05Status,$p05Reply]=$post($content,true,'en');
+ protocolHttpCheck($p05Status===201&&($p05Reply['report_id']??0)>0,'P05 PDF fixture saved through HTTP');
+ $p05PdfUrl='http://'.$address.'/aivisiory/api/local-reports?'.http_build_query(['project_id'=>$p,'report_kind'=>'service','report_id'=>$p05Reply['report_id'],'format'=>'pdf']);
+ $pdfExpectations=[
+  'en'=>['en','Change: -20%','authenticity is unverified'],
+  'ru'=>['ru','Изменение: -20%','подлинность не проверена'],
+  'ua'=>['uk','Зміна: -20%','справжність не перевірено'],
+ ];
+ foreach($pdfExpectations as $locale=>[$documentLanguage,$change,$disclaimer]){
+  $export=file_get_contents($p05PdfUrl.'&lang='.$locale,false,$pdfContext);
+  $headers=implode("\n",$http_response_header??[]);
+  protocolHttpCheck(is_string($export)&&preg_match('~^HTTP/\\S+ 200\\b~',$headers)===1&&stripos($headers,'Content-Type: application/pdf')!==false,'P05 PDF HTTP response '.$locale);
+  protocolHttpCheck(str_contains($export,'/Lang ('.$documentLanguage.')')&&str_contains($export,'/StructTreeRoot'),'P05 document language and structure '.$locale);
+  $text=preg_replace('/\\s+/u',' ',PdfUnicodeText::extract($export));
+  foreach([$pageUrl,'2026-01-01','2026-01-02','Europe/Kyiv',$change] as $expected){
+   protocolHttpCheck(str_contains($text,$expected),'P05 PDF missing '.$expected.' for '.$locale);
+  }
+  protocolHttpCheck(str_contains(mb_strtolower($text),$disclaimer),'P05 PDF source limitation '.$locale);
+ }
  // Existing saved report must become inaccessible immediately after membership revocation.
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);
  try{
@@ -160,7 +183,7 @@ try{
 
 
 
- echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged']).PHP_EOL;
+ echo json_encode(['status'=>'PASS','checks'=>$n,'localized_p05_pdf_profiles'=>count($pdfExpectations),'scope'=>'Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged;P05 saved PDF language, structure, content and source limitation EN/RU/UA']).PHP_EOL;
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);$db->prepare('DELETE FROM service_runs WHERE project_id=?')->execute([$p]);if($sid){$file=(session_save_path()?:sys_get_temp_dir()).'/sess_'.$sid;if(is_file($file))unlink($file);}$f->cleanup();if($oldPilot===false)putenv('AIVISIORY_PILOT_LIMITS');else putenv('AIVISIORY_PILOT_LIMITS='.$oldPilot);
 }
