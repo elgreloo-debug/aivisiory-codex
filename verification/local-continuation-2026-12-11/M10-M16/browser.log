@@ -1,0 +1,15 @@
+PASS en complete authenticated cabinet, M10 и M16, history, PDF
+PASS en multiple authenticated cabinet, M10 и M16, history, PDF
+PASS en optional authenticated cabinet, M10 и M16, history, PDF
+PASS en blank authenticated cabinet, M10 и M16, history, PDF
+PASS en absent authenticated cabinet, M10 и M16, history, PDF
+PASS ru complete authenticated cabinet, M10 и M16, history, PDF
+PASS ru multiple authenticated cabinet, M10 и M16, history, PDF
+PASS ru optional authenticated cabinet, M10 и M16, history, PDF
+PASS ru blank authenticated cabinet, M10 и M16, history, PDF
+PASS ru absent authenticated cabinet, M10 и M16, history, PDF
+PASS ua complete authenticated cabinet, M10 и M16, history, PDF
+PASS ua multiple authenticated cabinet, M10 и M16, history, PDF
+PASS ua optional authenticated cabinet, M10 и M16, history, PDF
+PASS ua blank authenticated cabinet, M10 и M16, history, PDF
+PASS ua absent authenticated cabinet, M10 и M16, history, PDF

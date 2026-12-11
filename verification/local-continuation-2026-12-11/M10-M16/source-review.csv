@@ -1,0 +1,3 @@
+factor_id,source,positive,multiple,boundary,absence,scope
+M10,HTML_ONLY,ProductGroup hasVariant counts one declaration,hasVariant variesBy and isVariantOf count three declarations,empty and blank properties count zero with REVIEW_APPLICABILITY when ProductGroup exists,no applicable entity gives NOT_MEASURED and COLLECT_EVIDENCE,BOUNDED
+M16,HTML_ONLY,Offer hasMerchantReturnPolicy counts one declaration,Product and Offer warranty count two declarations,blank and null properties count zero with REVIEW_APPLICABILITY when Offer exists,no applicable entity gives NOT_MEASURED and COLLECT_EVIDENCE,BOUNDED
