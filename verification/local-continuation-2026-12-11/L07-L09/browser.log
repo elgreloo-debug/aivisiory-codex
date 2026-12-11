@@ -1,0 +1,12 @@
+PASS en positive authenticated cabinet, L07-L09, history, PDF
+PASS en absolute authenticated cabinet, L07-L09, history, PDF
+PASS en unrelated authenticated cabinet, L07-L09, history, PDF
+PASS en absent authenticated cabinet, L07-L09, history, PDF
+PASS ru positive authenticated cabinet, L07-L09, history, PDF
+PASS ru absolute authenticated cabinet, L07-L09, history, PDF
+PASS ru unrelated authenticated cabinet, L07-L09, history, PDF
+PASS ru absent authenticated cabinet, L07-L09, history, PDF
+PASS ua positive authenticated cabinet, L07-L09, history, PDF
+PASS ua absolute authenticated cabinet, L07-L09, history, PDF
+PASS ua unrelated authenticated cabinet, L07-L09, history, PDF
+PASS ua absent authenticated cabinet, L07-L09, history, PDF
