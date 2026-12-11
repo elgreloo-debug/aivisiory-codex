@@ -97,6 +97,24 @@ if(['google_gsc','google_ga4'].includes(data.provider)){normalizeProviderJson(se
   try{if(!retry)throw Error('PENDING_STATE_UNAVAILABLE');body.request_key=await retry.keyFor(fingerprint);if(!isCurrent())return;dispatched=true;const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!response.ok){const err=await response.json().catch(()=>({error:'SERVICE_UNAVAILABLE'}));if(response.status===409&&err?.error==='IDEMPOTENCY_CONFLICT')retry.conflict(body.request_key);throw Error(err?.error||'SERVICE_UNAVAILABLE');}const saved=await response.json();if(!saved||!Number.isSafeInteger(saved.report_id)||saved.report_id<1||typeof saved.replayed!=='boolean'||saved.saved?.id!==saved.report_id||!saved.saved.result||typeof saved.saved.result!=='object'||Array.isArray(saved.saved.result))throw Error('SERVICE_UNAVAILABLE');retry.complete(body.request_key);if(!isCurrent()){backgroundStatus.textContent=backgroundText[0];await history(1,false,true);return;}render(saved.saved);document.dispatchEvent(new CustomEvent('workbench-saved',{detail:{report_id:saved.report_id,data,lang:c.lang}}));by('service-permalink').hidden=false;by('service-permalink').href=url(saved.report_id);by('service-pdf').hidden=false;by('service-pdf').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'pdf',lang:c.lang});by('service-csv').hidden=false;by('service-csv').href=api+'?'+new URLSearchParams({project_id:c.project,report_kind:'service',report_id:saved.report_id,format:'csv'});window.history.replaceState(null,'',url(saved.report_id));show(t.saved);await history();}catch(error){if(!isCurrent()){if(dispatched){backgroundStatus.textContent=backgroundText[1];await history(1,false,true);}return;}fail((error instanceof TypeError||error?.message==='Failed to fetch')?'NETWORK':(error?.message||'SERVICE_UNAVAILABLE'));}finally{busy=false;by('service-form').setAttribute('aria-busy','false');by('service-run').disabled=fileLoading;}
  });
  by('service-filter').addEventListener('submit',e=>{e.preventDefault();historyFilterGeneration++;if(historyBusy)historyRefreshPending='explicit';else history();});by('service-pages').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)history(Number(b.dataset.page),!!b.dataset.append);});
+ // A saved decline report opened by its URL starts at the report heading.
+ if(by('service-select').value==='decline_detection'&&new URLSearchParams(location.search).has('service_report_id')){
+  const heading=by('service-content').querySelector('h3');
+  if(heading){
+   const returnLabel={en:'Back to analysis form',ru:'Вернуться к форме анализа',uk:'Повернутися до форми аналізу'};
+   const back=document.createElement('button');
+   back.id='service-return-to-form';back.type='button';back.className='secondary';
+   back.textContent=returnLabel[c.lang==='ua'?'uk':c.lang]||returnLabel.en;
+   heading.after(back);
+   const focusInPanel=element=>{
+    for(let panel=element.closest('details');panel;panel=panel.parentElement?.closest('details'))panel.open=true;
+    element.focus();
+   };
+   back.addEventListener('click',()=>focusInPanel(by('service-select')));
+   heading.tabIndex=-1;
+   if(!location.hash)focusInPanel(heading);
+  }
+ }
  // Reports saved before the server-side localization change still contain stable
  // reason codes. Localize only the rendered comparison paragraph; do not alter
  // the JSON shown in the input details or the persisted report.
