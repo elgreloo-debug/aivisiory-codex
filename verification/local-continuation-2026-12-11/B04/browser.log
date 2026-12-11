@@ -1,0 +1,15 @@
+PASS en positive authenticated cabinet, B04, history, PDF
+PASS en jump authenticated cabinet, B04, history, PDF
+PASS en empty authenticated cabinet, B04, history, PDF
+PASS en no-headings authenticated cabinet, B04, history, PDF
+PASS en single authenticated cabinet, B04, history, PDF
+PASS ru positive authenticated cabinet, B04, history, PDF
+PASS ru jump authenticated cabinet, B04, history, PDF
+PASS ru empty authenticated cabinet, B04, history, PDF
+PASS ru no-headings authenticated cabinet, B04, history, PDF
+PASS ru single authenticated cabinet, B04, history, PDF
+PASS ua positive authenticated cabinet, B04, history, PDF
+PASS ua jump authenticated cabinet, B04, history, PDF
+PASS ua empty authenticated cabinet, B04, history, PDF
+PASS ua no-headings authenticated cabinet, B04, history, PDF
+PASS ua single authenticated cabinet, B04, history, PDF

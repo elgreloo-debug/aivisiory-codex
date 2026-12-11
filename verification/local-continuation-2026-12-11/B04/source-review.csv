@@ -1,0 +1,2 @@
+factor_id,source,positive,counterexamples,absence,boundary,scope
+B04,HTML_ONLY,H1-H2 with 0 jumps and 0 empty secondary headings,H1-H3 counts 1 jump; whitespace H2 counts 1 empty heading,no headings NOT_MEASURED and malformed signals fail closed,single nonempty H2 OBSERVED,BOUNDED
