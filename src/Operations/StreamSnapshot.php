@@ -5,13 +5,14 @@ require_once __DIR__.'/SnapshotDdl.php';
 
 /** Authenticated record stream. Never stages plaintext or restores over an existing schema. */
 final class StreamSnapshot {
- public const MAGIC="AIVSS1\0",MAX_BYTES=1073741824,MAX_RECORD=4194304,MAX_ROWS=10000000,MAX_TABLES=512;
+ public const MAGIC="AIVSS1\0",MAX_BYTES=1073741824,MAX_RECORD=9437184,MAX_ROWS=10000000,MAX_TABLES=512;
  private static function ready(#[\SensitiveParameter] string $key):void{
   if(!function_exists('sodium_crypto_secretstream_xchacha20poly1305_init_push'))throw new \RuntimeException('SODIUM_SECRETSTREAM_REQUIRED');
   if(strlen($key)!==32)throw new \InvalidArgumentException('INVALID_BACKUP_KEY');
  }
  private static function ident(string $name):string{if(!preg_match('/^[a-zA-Z0-9_]{1,64}$/D',$name))throw new \DomainException('INVALID_SQL_IDENTIFIER');return '`'.$name.'`';}
- private static function json(mixed $v):string{return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION);}
+ // Row digests keep the original JSON encoding for existing archives.
+ private static function json(mixed $v,int $flags=0):string{return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|$flags);}
  private static function path(string $path,bool $new):void{
   $parent=realpath(dirname($path));$public=realpath(__DIR__.'/../../public');
   if(!$parent||(fileperms($parent)&0077)!==0||$parent===$public||str_starts_with($parent,$public.DIRECTORY_SEPARATOR)||is_link($path)||($new?file_exists($path):!is_file($path)))throw new \InvalidArgumentException('PRIVATE_BACKUP_PATH_REQUIRED');
@@ -56,7 +57,8 @@ final class StreamSnapshot {
    }
    $file=fopen($path,'xb');if(!$file)throw new \RuntimeException('BACKUP_CREATE_FAILED');$created=true;chmod($path,0600);[$state,$header]=sodium_crypto_secretstream_xchacha20poly1305_init_push($key);self::write($file,self::MAGIC.$header,$bytes);
    $emit=static function(array $record,bool $final=false)use($file,&$state,&$bytes):void{
-    $plain=self::json($record);if(strlen($plain)>self::MAX_RECORD)throw new \LengthException('BACKUP_RECORD_LIMIT');$tag=$final?SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL:SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_MESSAGE;
+    // A 6 MiB report needs 8 MiB after base64, plus metadata and framing.
+    $plain=self::json($record,JSON_UNESCAPED_SLASHES);if(strlen($plain)>self::MAX_RECORD)throw new \LengthException('BACKUP_RECORD_LIMIT');$tag=$final?SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_FINAL:SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_TAG_MESSAGE;
     $cipher=sodium_crypto_secretstream_xchacha20poly1305_push($state,$plain,self::MAGIC,$tag);self::write($file,pack('N',strlen($cipher)).$cipher,$bytes);
    };
    $emit(['kind'=>'manifest','format'=>'aivisiory-stream-v1','created_at'=>gmdate('c'),'tables'=>$tables]);$db->setAttribute(\PDO::MYSQL_ATTR_USE_BUFFERED_QUERY,false);
