@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,negative,absence,scope
+L13,HTML_ONLY,SoftwareApplication,https://schema.org/SoftwareApplication,WebPage alone NOT_MEASURED,zero JSON-LD blocks NOT_MEASURED,BOUNDED
+L14,HTML_ONLY,FAQPage,https://schema.org/FAQPage,WebPage alone NOT_MEASURED,zero JSON-LD blocks NOT_MEASURED,BOUNDED
