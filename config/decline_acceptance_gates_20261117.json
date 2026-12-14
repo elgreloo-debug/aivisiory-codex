@@ -190,7 +190,8 @@
         "verification/local-continuation-2026-12-11/p05-mobile-history/README.md",
         "verification/local-continuation-2026-12-11/p05-quality-reading-order/README.md",
         "verification/local-continuation-2026-12-11/p05-verapdf/README.md",
-        "verification/local-continuation-2026-12-11/p05-form-contrast/README.md"
+        "verification/local-continuation-2026-12-11/p05-form-contrast/README.md",
+        "verification/local-continuation-2026-12-11/p05-error-focus/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Пройти полный клавиатурный маршрут и экранный диктор, проверить контраст и ручные критерии PDF/UA."
