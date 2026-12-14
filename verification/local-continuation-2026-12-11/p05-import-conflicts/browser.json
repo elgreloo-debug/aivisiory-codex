@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "checks": 220,
+  "scope": "Actual isolated production renderer EN/RU/UK/UA, both branches, visible described scope, label/focus/empty initial values; not HTTP/browser-family/manual/PDF or full service acceptance"
+}

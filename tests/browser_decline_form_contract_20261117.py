@@ -48,6 +48,20 @@ with sync_playwright() as p:
                 }''', [preflight, source_context])
                 assert error == (None if is_valid else 'INVALID_SOURCE_CONTEXT'), (lang, branch, source_context)
                 checks += 1
+            for source_context, expected_daily in [
+                ({'complete': False}, 'INVALID_SOURCE_CONTEXT'),
+                ({'timezone': 'Europe/Kyiv'}, 'INVALID_SOURCE_TIMEZONE'),
+                ({'complete': True, 'timezone': ' UTC ', 'sampled': True}, None),
+            ]:
+                error = page.evaluate('''([preflight, sourceContext, daily]) => {
+                    const check = window.eval(preflight + '\\npreflightDeclineSource');
+                    const input = {_source_context: sourceContext};
+                    if (daily) input.content_context = {timezone: 'UTC'};
+                    try { check('decline_detection', input); return null; }
+                    catch (error) { return error.message; }
+                }''', [preflight, source_context, branch == 1])
+                assert error == (expected_daily if branch == 1 else None), (lang, branch, source_context)
+                checks += 1
             history = page.locator('#service-field-history')
             hint = history.get_attribute('aria-describedby')
             assert hint and page.locator('#'+hint).is_visible(); checks += 1

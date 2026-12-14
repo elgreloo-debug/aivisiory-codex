@@ -16,6 +16,10 @@
   for(const key of ['complete','sampled']){
    if(Object.hasOwn(context,key)&&typeof context[key]!=='boolean')throw Error('INVALID_SOURCE_CONTEXT');
   }
+  const daily=data.content_context;
+  if(!daily||typeof daily!=='object'||Array.isArray(daily))return;
+  if(context.complete===false)throw Error('INVALID_SOURCE_CONTEXT');
+  if(typeof context.timezone==='string'&&typeof daily.timezone==='string'&&context.timezone.trim()!==daily.timezone)throw Error('INVALID_SOURCE_TIMEZONE');
  }
  function profileValue(value){return value===null||value===undefined?'':(typeof value==='object'?JSON.stringify(value,null,2):String(value));}
  function syncProfileFields(){let data={};try{data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};}catch(_){return;}if(!data||Array.isArray(data)||typeof data!=='object')return;const html=by('service-html');if(typeof data.html==='string'){html.value=data.html;html.dataset.profileFromJson='1';clearFieldError(html);}else if(html.dataset.profileFromJson==='1'){html.value='';delete html.dataset.profileFromJson;clearFieldError(html);}const nativeGoogle=['google_gsc','google_ga4'].includes(data.provider);if(nativeGoogle){try{data=normalizeProviderJson(by('service-select').value,data);}catch(_){return;}}for(const field of by('service-profile-fields').querySelectorAll('[data-profile-field]')){field.disabled=nativeGoogle;if(Object.hasOwn(data,field.dataset.profileField)){field.value=profileValue(data[field.dataset.profileField]);clearFieldError(field);field.dataset.profileFromJson='1';}else if(field.dataset.profileFromJson==='1'){field.value='';delete field.dataset.profileFromJson;clearFieldError(field);}}syncContentFields();syncSourceBuilder();if(by('service-message').getAttribute('role')==='alert'&&!by('service-form').querySelector('[aria-invalid="true"]'))show('');}
