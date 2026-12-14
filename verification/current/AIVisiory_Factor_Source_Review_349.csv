@@ -105,7 +105,7 @@ D14,"D E-E-A-T, качество и доверие",Testimonials,UNRECONCILED,,,
 D15,"D E-E-A-T, качество и доверие",Reviews,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 D16,"D E-E-A-T, качество и доверие",Content ownership,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 D17,"D E-E-A-T, качество и доверие",Editorial transparency,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-D18,"D E-E-A-T, качество и доверие",Update dates,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+D18,"D E-E-A-T, качество и доверие",Update dates,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/D18-G18/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""Valid modified date yields OBSERVED"", ""boundary"": ""Conflicting dates and invalid Gregorian dates yield NEEDS_REVIEW"", ""counterexample"": ""Publication-only and absent update declaration yield NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 D19,"D E-E-A-T, качество и доверие",Reputation signals,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 D20,"D E-E-A-T, качество и доверие",Commercial trust,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 D21,"D E-E-A-T, качество и доверие",Potentially misleading claims,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
@@ -158,7 +158,7 @@ G14,G AI Visibility / GEO / AEO,Content Structure,BOUNDED_RECEIPT,HTML_ONLY,veri
 G15,G AI Visibility / GEO / AEO,Brand Consistency,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 G16,G AI Visibility / GEO / AEO,Citation Potential,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 G17,G AI Visibility / GEO / AEO,Topical Authority,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-G18,G AI Visibility / GEO / AEO,Information Freshness,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+G18,G AI Visibility / GEO / AEO,Information Freshness,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/D18-G18/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""Publication and modification declarations are counted"", ""boundary"": ""Invalid dates still count as declarations"", ""counterexample"": ""No declarations yields NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 G19,G AI Visibility / GEO / AEO,AI Referral Traffic,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 G20,G AI Visibility / GEO / AEO,AI Mentions,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 G21,G AI Visibility / GEO / AEO,AI Citations,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED

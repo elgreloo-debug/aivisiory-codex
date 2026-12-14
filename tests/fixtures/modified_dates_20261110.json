@@ -1,0 +1,40 @@
+{
+  "url": "https://large.example/article",
+  "cases": [
+    {
+      "name": "date_only",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-02-01\">",
+      "body": "",
+      "status": "OBSERVED",
+      "expected": {"declarations": 1, "valid_declarations": 1, "invalid_declarations": 0, "unique_normalized_values": ["2026-02-01"], "mixed_precision": false, "conflicting_values": false}
+    },
+    {
+      "name": "conflicting",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-02-01\"><meta name=\"lastmod\" content=\"2026-02-02\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {"declarations": 2, "valid_declarations": 2, "invalid_declarations": 0, "unique_normalized_values": ["2026-02-01", "2026-02-02"], "mixed_precision": false, "conflicting_values": true}
+    },
+    {
+      "name": "missing",
+      "head": "<meta property=\"article:published_time\" content=\"2026-02-01\">",
+      "body": "<time datetime=\"2026-02-05\">February</time>",
+      "status": "NOT_MEASURED",
+      "expected": {"declarations": 0, "valid_declarations": 0, "invalid_declarations": 0, "unique_normalized_values": [], "mixed_precision": false, "conflicting_values": false}
+    },
+    {
+      "name": "same_instant",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-02-01T12:00:00Z\">",
+      "body": "<time itemprop=\"dateModified\" datetime=\"2026-02-01T14:00:00+02:00\">Updated</time>",
+      "status": "OBSERVED",
+      "expected": {"declarations": 2, "valid_declarations": 2, "invalid_declarations": 0, "unique_normalized_values": ["2026-02-01T12:00:00.000000Z"], "mixed_precision": false, "conflicting_values": false}
+    },
+    {
+      "name": "invalid_date",
+      "head": "<meta property=\"article:modified_time\" content=\"2026-02-30\">",
+      "body": "",
+      "status": "NEEDS_REVIEW",
+      "expected": {"declarations": 1, "valid_declarations": 0, "invalid_declarations": 1, "unique_normalized_values": [], "mixed_precision": false, "conflicting_values": false}
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,counterexample,scope
+D18,HTML_ONLY,Valid modified date yields OBSERVED,Conflicting dates and invalid Gregorian dates yield NEEDS_REVIEW,Publication-only and absent update declaration yield NOT_MEASURED,BOUNDED
+G18,HTML_ONLY,Publication and modification declarations are counted,Invalid dates still count as declarations,No declarations yields NOT_MEASURED,BOUNDED

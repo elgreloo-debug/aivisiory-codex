@@ -105,7 +105,7 @@ D14,"D E-E-A-T, качество и доверие",Testimonials,UNRECONCILED,,,
 D15,"D E-E-A-T, качество и доверие",Reviews,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D16,"D E-E-A-T, качество и доверие",Content ownership,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D17,"D E-E-A-T, качество и доверие",Editorial transparency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-D18,"D E-E-A-T, качество и доверие",Update dates,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D18,"D E-E-A-T, качество и доверие",Update dates,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/D18-G18/report-coverage.csv,NOT_CERTIFIED
 D19,"D E-E-A-T, качество и доверие",Reputation signals,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D20,"D E-E-A-T, качество и доверие",Commercial trust,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D21,"D E-E-A-T, качество и доверие",Potentially misleading claims,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
@@ -158,7 +158,7 @@ G14,G AI Visibility / GEO / AEO,Content Structure,BOUNDED_RECEIPT,page_seo,4,PAS
 G15,G AI Visibility / GEO / AEO,Brand Consistency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G16,G AI Visibility / GEO / AEO,Citation Potential,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G17,G AI Visibility / GEO / AEO,Topical Authority,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-G18,G AI Visibility / GEO / AEO,Information Freshness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G18,G AI Visibility / GEO / AEO,Information Freshness,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/D18-G18/report-coverage.csv,NOT_CERTIFIED
 G19,G AI Visibility / GEO / AEO,AI Referral Traffic,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G20,G AI Visibility / GEO / AEO,AI Mentions,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G21,G AI Visibility / GEO / AEO,AI Citations,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED

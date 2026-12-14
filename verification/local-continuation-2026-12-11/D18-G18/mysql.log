@@ -1,0 +1,16 @@
+en valid saved, evidence/advice checked, replayed, PDF extracted
+en conflicting saved, evidence/advice checked, replayed, PDF extracted
+en invalid saved, evidence/advice checked, replayed, PDF extracted
+en publication-only saved, evidence/advice checked, replayed, PDF extracted
+en absent saved, evidence/advice checked, replayed, PDF extracted
+ru valid saved, evidence/advice checked, replayed, PDF extracted
+ru conflicting saved, evidence/advice checked, replayed, PDF extracted
+ru invalid saved, evidence/advice checked, replayed, PDF extracted
+ru publication-only saved, evidence/advice checked, replayed, PDF extracted
+ru absent saved, evidence/advice checked, replayed, PDF extracted
+ua valid saved, evidence/advice checked, replayed, PDF extracted
+ua conflicting saved, evidence/advice checked, replayed, PDF extracted
+ua invalid saved, evidence/advice checked, replayed, PDF extracted
+ua publication-only saved, evidence/advice checked, replayed, PDF extracted
+ua absent saved, evidence/advice checked, replayed, PDF extracted
+PASS 15 persisted reports and 15 replays without duplicates
