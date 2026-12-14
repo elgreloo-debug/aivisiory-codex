@@ -111,7 +111,8 @@
         "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
         "verification/decline-boundaries-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md",
-        "verification/local-continuation-2026-12-11/p05-form-row-boundary/README.md"
+        "verification/local-continuation-2026-12-11/p05-form-row-boundary/README.md",
+        "verification/local-continuation-2026-12-11/p05-server-routes/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить предикаты контракта со всеми исполнительными поверхностями; сохранить различие пустого/невалидного/нулевого."
