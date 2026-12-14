@@ -1,0 +1,2 @@
+{"status":"PASS","checks":116,"scope":"URI syntax and exact identity; no reachability or source authenticity claim"}
+{"status":"PASS","checks":92,"scope":"Literal DST\/leap\/skipped-day examples;Gregorian generic path preserved;no provider authentication"}

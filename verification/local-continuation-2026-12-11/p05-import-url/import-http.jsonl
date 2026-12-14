@@ -1,0 +1,3 @@
+{"locale": "en", "http_rejections": 2, "exact_url_and_timezone": "PASS", "alerts": 1}
+{"locale": "ru", "http_rejections": 2, "exact_url_and_timezone": "PASS", "alerts": 1}
+{"locale": "ua", "http_rejections": 2, "exact_url_and_timezone": "PASS", "alerts": 1}

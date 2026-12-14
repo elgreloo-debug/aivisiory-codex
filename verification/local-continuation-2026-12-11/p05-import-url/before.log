@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/work/aivisiory-target/tests/browser_decline_form_contract_20261117.py", line 118, in <module>
+    assert address.evaluate('e=>e.checkValidity()') == valid, (lang, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('en', 'HTTPS://Example.test/Article%2fPath?x=1')

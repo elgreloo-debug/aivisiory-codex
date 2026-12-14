@@ -110,6 +110,13 @@ with sync_playwright() as p:
         option = page.locator('#service-input-branch option[value="1"]')
         assert option.inner_text() == schema['branches'][1]['label'][locale]; checks += 1
         assert page.locator('#service-content-page_url').count() == 1; checks += 1
+        address = page.locator('#service-content-page_url')
+        for value, valid in [('HTTPS://Example.test/Article%2fPath?x=1', True),
+                             ('hTtP://example.test/article', True),
+                             ('ftp://example.test/article', False)]:
+            address.fill(value)
+            assert address.evaluate('e=>e.checkValidity()') == valid, (lang, value)
+            checks += 1
         assert not page_errors, page_errors; checks += 1
         page.close()
     browser.close()
