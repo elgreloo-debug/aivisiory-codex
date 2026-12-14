@@ -34,6 +34,11 @@ final class DeclineRecommendations {
    ]
   };
   if(isset($e['content_context'])){
+   $verify=match($lang){
+    'ru'=>"Повторите анализ проверенной выгрузки за $a и $b для той же страницы и метрики, с теми же единицами, фильтрами и часовым поясом. Подтверждение снижения показывает, что оно воспроизводится в данных. Причина требует отдельной проверки. Отсутствие новых данных оставляет результат проверки неизвестным.",
+    'uk'=>"Повторіть аналіз перевіреного вивантаження за $a та $b для тієї самої сторінки й метрики, з тими самими одиницями, фільтрами й часовим поясом. Підтвердження зниження показує, що воно відтворюється в даних. Причина потребує окремої перевірки. За відсутності нових даних результат перевірки залишається невідомим.",
+    default=>"Repeat the analysis of a checked export for $a and $b for the same page and metric, using the same units, filters and timezone. A confirmed decline shows that it is reproducible in the data. Investigate the cause separately. The result remains unknown when new data is missing."
+   };
    $problem=implode(' · ',DeclineContentContext::lines($e['content_context'],$lang)).' — '.$problem;
    $steps[1]=match($lang){
     'ru'=>'Контентный ряд должен содержать последовательные полные календарные дни в заявленном часовом поясе. День перехода на летнее или зимнее время длительностью 23 или 25 часов остаётся одним днём; пропущенные и несуществующие локальные даты отклоняются.',

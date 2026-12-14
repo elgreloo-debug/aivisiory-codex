@@ -21,6 +21,10 @@ foreach($f['cases'] as $c){if(!in_array($c['id'],['safe_integer_below_threshold'
    }
    $disclaimer=match($lang){'ru'=>'подлинность не проверена','ua'=>'справжність не перевірено',default=>'authenticity is unverified'};
    presentation(str_contains($output,$disclaimer),$label.'/unverified-source');
+   if($r['recommendations']){
+    $scope=match($lang){'ru'=>'для той же страницы и метрики','ua'=>'для тієї самої сторінки й метрики',default=>'for the same page and metric'};
+    presentation(str_contains(preg_replace('/\s+/u',' ',$output),$scope),$label.'/recheck-binding');
+   }
   }
   presentation($saved['result']===$r,$c['id'].'/'.$lang.'/render-does-not-mutate');
   $profiles[]=['case'=>$c['id'],'locale'=>$lang,'html_bytes'=>strlen($html),'pdf_bytes'=>strlen($pdf),'pdf_sha256'=>hash('sha256',$pdf)];

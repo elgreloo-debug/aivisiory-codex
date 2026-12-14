@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: zeros_recovery/en/0/recheck-binding in /workspace/work/aivisiory-target/tests/decline_semantic_presentation_20261116.php:9
+Stack trace:
+#0 /workspace/work/aivisiory-target/tests/decline_semantic_presentation_20261116.php(26): presentation(false, 'zeros_recovery/...')
+#1 {main}
+  thrown in /workspace/work/aivisiory-target/tests/decline_semantic_presentation_20261116.php on line 9
