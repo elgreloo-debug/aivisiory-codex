@@ -1,0 +1,23 @@
+{
+    "scope": "115 isolated read-model operations and115 audit rows; no real money",
+    "checks": [
+        "operation page 1",
+        "operation page 2",
+        "operation page 3",
+        "operation page 4",
+        "operation page 5",
+        "operation page 6",
+        "all115 operations reachable once in stable order",
+        "out of range clamps last page",
+        "charged state count58",
+        "cancelled state count57",
+        "SQL metacharacters literal",
+        "all115 audit entries reachable once",
+        "reason filtering",
+        "audit isolated to selected operation",
+        "operator can read",
+        "owner can read",
+        "auditor can read",
+        "disabled admin denied"
+    ]
+}
