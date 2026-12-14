@@ -92,6 +92,10 @@ try:
         'security': {'owner', 'auditor'},
         'audit': {'owner', 'auditor'},
         'reports': {'owner', 'operator', 'auditor'},
+        'pricing': {'owner'},
+        'providers': {'owner'},
+        'paypal': {'owner', 'auditor'},
+        'groq-review': {'owner', 'operator'},
     }
 
     def change_role(role, enabled=True):
@@ -108,6 +112,9 @@ try:
             for section in ('support', 'data-holds'):
                 check(f'{section} rejects previous session after role change to {role}',
                       request('/aivisiory/admin/'+section)[0]==403)
+            for section, expected in {'pricing': 403, 'providers': 403, 'paypal': 303, 'groq-review': 403}.items():
+                status, _, _ = request('/aivisiory/admin/'+section, strict_redirect=True)
+                check(f'{section} rejects previous session after role change to {role}', status==expected)
             jar.clear()
             status, login, _ = request('/aivisiory/admin/login')
             login_csrf = re.search(r'name="csrf" value="([a-f0-9]+)"', login)
