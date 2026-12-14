@@ -27,13 +27,29 @@ foreach(['USER_SUPPLIED_DATA','USER_IMPORTED'] as $origin)foreach(['en','ru','uk
    $record=C::record($c,$f->projects[0],$lang);$immutable=serialize($record);$html=View::render($record,$lang);$flat=$record['result']['detail']['metric_comparison'];
    if($case['expected_reason']!==null){$text=R::reasonText($case['expected_reason'],$lang);dcc($text!==$case['expected_reason'],'localized reason exists');dcc(str_contains(html_entity_decode(strip_tags($html),ENT_QUOTES,'UTF-8'),$text),'HTML explains reason');}
    else dcc(str_contains(html_entity_decode(strip_tags($html),ENT_QUOTES,'UTF-8'),T::get($lang)['scalar_scope']),'HTML discloses scalar scope');
-   $pdf=Pdf::render($record,$lang);$extracted=PdfUnicodeText::extract($pdf);$pdfChecks++;dcc(str_starts_with($pdf,'%PDF-'),'actual comparison PDF');dcc(str_contains($extracted,$case['expected_reason']!==null?$text:T::get($lang)['scalar_scope']),'PDF reason or scalar limitation');dcc(serialize($record)===$immutable,'presentation immutable');
+   $pdf=Pdf::render($record,$lang);$extracted=PdfUnicodeText::extract($pdf);$pdfChecks++;dcc(str_starts_with($pdf,'%PDF-'),'actual comparison PDF');dcc(str_contains(preg_replace('/\s+/u',' ',$extracted),$case['expected_reason']!==null?$text:T::get($lang)['scalar_scope']),$case['id'].' '.$lang.' PDF reason or scalar limitation');dcc(serialize($record)===$immutable,'presentation immutable');
    // Re-analysis requires a fresh key; it must not alter either historical snapshot.
    $key=bin2hex(random_bytes(16));$again=Store::save($db,$f->tenant,$f->user,$f->projects[0],'decline_detection',$inputs['current'],$key,$lang);dcc(!in_array($again['report_id'],$saved,true),'fresh analysis distinct ID');dcc(Store::save($db,$f->tenant,$f->user,$f->projects[0],'decline_detection',$inputs['current'],$key,$lang)['replayed'],'fresh analysis replay');
    foreach($saved as $side=>$id)dcc(Store::get($db,$f->tenant,$f->user,$f->projects[0],$id)===$before[$side],'original history immutable');
    dcc($record['result']['recommendations']===[],'comparison does not cause automatic fix/advice');
   }
   $q=$db->prepare('SELECT COUNT(*) FROM service_runs WHERE tenant_id=?');$q->execute([$f->tenant]);dcc((int)$q->fetchColumn()===30,'comparison/PDF no writes beyond explicit analyses');
+  if($origin==='USER_SUPPLIED_DATA'&&$lang==='en'){
+   $project=$f->projects[0];
+   $empty=Store::save($db,$f->tenant,$f->user,$project,'decline_detection',[],bin2hex(random_bytes(16)),$lang);
+   $input=['history'=>[['date'=>'2026-01-01','value'=>0],['date'=>'2026-01-02','value'=>0]],
+    'content_context'=>['page_url'=>'https://example.com/zero','metric'=>'clicks','unit'=>'count','timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'],
+    '_source_context'=>['property'=>'example.com','timezone'=>'UTC','filters'=>[],'complete'=>true,'sampled'=>false]];
+   $zero=Store::save($db,$f->tenant,$f->user,$project,'decline_detection',$input,bin2hex(random_bytes(16)),$lang);
+   $a=$empty['report_id'];$b=$zero['report_id'];
+   foreach([[$a,$b],[$b,$a]] as [$baseline,$current]){
+    $comparison=C::get($db,$f->tenant,$f->user,$project,$baseline,$current,['metric'=>'alerts']);
+    dcc($comparison['status']==='INCOMPARABLE'&&$comparison['reason']==='NO_COMPARABLE_METRICS'&&$comparison['groups']===[],'empty stored report does not produce a delta');
+   }
+   $comparison=C::get($db,$f->tenant,$f->user,$project,$b,$b,['metric'=>'alerts']);
+   $change=$comparison['groups'][0]['change']??null;
+   dcc($comparison['status']==='COMPARABLE'&&($change['before']??null)===0&&($change['after']??null)===0,'measured zero survives MySQL and comparison');
+  }
  }finally{$db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);$f->cleanup();$cleaned++;}
 }
 echo json_encode(['status'=>'PASS','checks'=>$n,'pdf_text_checks'=>$pdfChecks,'fixtures_cleaned'=>$cleaned,'scope'=>'Actual disposable MySQL reanalysis and scalar comparisons both origins/four locale aliases; legacy snapshots are in-memory; actual HTML/PDF text, not browser/visual/PDF-UA']).PHP_EOL;

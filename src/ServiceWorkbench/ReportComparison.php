@@ -14,6 +14,13 @@ final class ReportComparison {
   foreach(['service','url','scope','source','version','project_id'] as $field)if($a[$field]!==$b[$field])$mismatches[]=$field;
   if(!is_int($a['project_id'])||$a['project_id']<1||!is_int($b['project_id'])||$b['project_id']<1)return ['status'=>'INCOMPARABLE','reason'=>'MISSING_PROJECT_SCOPE','mismatched_fields'=>['project_id'],'changes'=>[],'not_measured'=>[]];
   if($a['service']==='decline_detection'&&$b['service']==='decline_detection'){
+   if($a['project_id']===$b['project_id']){
+    foreach([$baseline,$current] as $report){
+     if(($report['status']??null)==='NEEDS_DATA'&&($report['metrics']??null)===[]){
+      return ['status'=>'INCOMPARABLE','reason'=>'NO_COMPARABLE_METRICS','mismatched_fields'=>[],'changes'=>[],'not_measured'=>[]];
+     }
+    }
+   }
    $contexts=[];foreach([$baseline,$current] as $report){$context=$report['detail']['content_context']??null;try{$validated=$context===null?null:DeclineContentContext::validate($context);if($validated!==null)DeclineContentContext::validatePeriod($report['detail']['period']??null,$validated['timezone']);$contexts[]=$validated;}catch(\InvalidArgumentException $e){return ['status'=>'INCOMPARABLE','reason'=>'INVALID_SOURCE_CONTEXT','mismatched_fields'=>['content_context'],'changes'=>[],'not_measured'=>[]];}}
    if((DeclineMethods::isContent($a['version'])&&$contexts[0]===null)||(DeclineMethods::isContent($b['version'])&&$contexts[1]===null))return ['status'=>'INCOMPARABLE','reason'=>'INVALID_SOURCE_CONTEXT','mismatched_fields'=>['content_context'],'changes'=>[],'not_measured'=>[]];
    if($contexts[0]!=$contexts[1])$mismatches[]='content_context';

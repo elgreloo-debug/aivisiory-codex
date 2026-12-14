@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: missing observations explain unavailable comparison in /workspace/work/aivisiory-target/tests/decline_comparison_semantics_20261117.php:10
+Stack trace:
+#0 /workspace/work/aivisiory-target/tests/decline_comparison_semantics_20261117.php(26): semanticComparison(false, 'missing observa...')
+#1 {main}
+  thrown in /workspace/work/aivisiory-target/tests/decline_comparison_semantics_20261117.php on line 10
