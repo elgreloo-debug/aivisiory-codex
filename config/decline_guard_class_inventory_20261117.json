@@ -59,7 +59,7 @@
     {
       "id": "history-shape-size",
       "contract_class": "List,2..365 vs empty/single/366/non-history",
-      "test_source": "tests/decline_boundaries_20261110.php",
+      "test_source": "tests/integration/decline_boundaries_20261117.php",
       "review": "COVERED_CLASS_REVIEW"
     },
     {
@@ -89,7 +89,7 @@
     {
       "id": "threshold",
       "contract_class": "previous>0,drop and exact4/5 boundary;not total-window trend",
-      "test_source": "tests/decline_boundaries_20261110.php",
+      "test_source": "tests/integration/decline_numeric_surfaces_20261122.php",
       "review": "COVERED_CLASS_REVIEW"
     },
     {

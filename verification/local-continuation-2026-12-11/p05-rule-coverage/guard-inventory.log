@@ -1,0 +1,20 @@
+tests/decline_content_calendar_20261115.php
+{"status":"PASS","checks":92,"scope":"Literal DST\/leap\/skipped-day examples;Gregorian generic path preserved;no provider authentication"}
+tests/decline_content_context_20261115.php
+{"status":"PASS","checks":30}
+tests/decline_content_numeric_20261115.php
+{"status":"PASS","checks":16,"scope":"Content count safe-integer maximum includes float\/exponent forms;legacy descriptive floats unchanged"}
+tests/decline_content_quality_20261115.php
+{"status":"PASS","checks":52,"scope":"Conflicting completeness\/timezone rejected,sampled advice suppressed,absence not provider verification"}
+tests/decline_content_url_20261115.php
+{"status":"PASS","checks":116,"scope":"URI syntax and exact identity; no reachability or source authenticity claim"}
+tests/decline_gateway_validation_20261117.php
+{"status":"PASS","checks":76,"scope":"Shared size\/depth\/secret guards on workbench and stateless decline;literal valid generic\/content metrics retained;no API\/provider\/financial calls"}
+tests/decline_input_calendar_20261113.php
+{"status":"PASS","checks":46,"scope":"Host timezone independent Gregorian dates,DST,strict root\/point keys,origin types,quality;no mutation"}
+tests/decline_integer_precision_20261113.php
+{"status":"PASS","checks":80,"scope":"Unsafe supplied integers rejected; exact safe-integer\/decimal\/float boundaries preserved EN\/RU\/UA"}
+tests/decline_quality_truth_table_20261113.php
+{"status":"PASS","checks":1504,"valid_cases":12,"invalid_cases":22,"scope":"Independent declared-quality truth table both local origins EN\/RU\/UA;observations,reason codes,unverified provenance,UI and malformed types"}
+tests/decline_source_scope_20261116.php
+{"status":"PASS","checks":72,"profiles":[{"locale":"en","base_identity":"USER_DECLARED","verified_source":false},{"locale":"ru","base_identity":"USER_DECLARED","verified_source":false},{"locale":"ua","base_identity":"USER_DECLARED","verified_source":false}],"scope":"Supplied source\/filter metadata;not provider authentication or full factor acceptance","database_writes":0,"provider_calls":0}

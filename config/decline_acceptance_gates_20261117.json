@@ -93,7 +93,8 @@
         "verification/decline-semantic-gap-review-2026-11-16/receipt.json",
         "verification/decline-registered-mode-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
-        "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log"
+        "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log",
+        "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить каждый числовой/quality-предикат с независимым oracle и явно выявить непокрытые классы."
@@ -108,7 +109,8 @@
         "verification/decline-content-contract-2026-11-15/receipt.json",
         "verification/decline-content-quality-2026-11-15/receipt.json",
         "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
-        "verification/decline-boundaries-2026-11-17/receipt.json"
+        "verification/decline-boundaries-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить предикаты контракта со всеми исполнительными поверхностями; сохранить различие пустого/невалидного/нулевого."
@@ -227,7 +229,8 @@
         "verification/decline-comparison-semantics-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "verification/decline-boundaries-2026-11-17/receipt.json",
-        "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log"
+        "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log",
+        "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Согласовать полную факторную область P05 и независимые контрпримеры; daily threshold не заменяет фактор."
