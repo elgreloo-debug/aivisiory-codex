@@ -20,7 +20,7 @@ A18,A Technical SEO,Crawl depth,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A19,A Technical SEO,Orphan pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A20,A Technical SEO,Soft 404,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A21,A Technical SEO,Broken links,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-A22,A Technical SEO,Hreflang,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A22,A Technical SEO,Hreflang,BOUNDED_RECEIPT,page_seo,3,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A22-N10/report-coverage.csv,NOT_CERTIFIED
 A23,A Technical SEO,Pagination,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A24,A Technical SEO,Structured data validation,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A25,A Technical SEO,Server response stability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
@@ -304,7 +304,7 @@ N06,N Local и International SEO,Business categories,BOUNDED_RECEIPT,schema,5,PA
 N07,N Local и International SEO,Local reviews,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 N08,N Local и International SEO,Local landing pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 N09,N Local и International SEO,Regional search intent,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-N10,N Local и International SEO,Hreflang,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+N10,N Local и International SEO,Hreflang,BOUNDED_RECEIPT,page_seo,3,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A22-N10/report-coverage.csv,NOT_CERTIFIED
 N11,N Local и International SEO,Language localization,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 N12,N Local и International SEO,Currency localization,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/N04-N05-N06-N12-G30/report-coverage.csv,NOT_CERTIFIED
 N13,N Local и International SEO,Regional content,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED

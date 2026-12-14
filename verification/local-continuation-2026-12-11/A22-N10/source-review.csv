@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,counterexample,scope
+A22,HTML_ONLY,Two valid distinct language declarations are observed,Duplicate en yields NEEDS_REVIEW with a duplicate language issue,No declaration records zero entries and NOT_MEASURED,BOUNDED
+N10,HTML_ONLY,Two valid distinct language declarations give zero local issues,Duplicate en yields one local issue and evidence-based review,No declaration records zero entries and NOT_MEASURED,BOUNDED
