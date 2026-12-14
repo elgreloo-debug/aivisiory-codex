@@ -92,7 +92,7 @@ D01,"D E-E-A-T, качество и доверие",Experience,UNRECONCILED,,,,,
 D02,"D E-E-A-T, качество и доверие",Expertise,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D03,"D E-E-A-T, качество и доверие",Authoritativeness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D04,"D E-E-A-T, качество и доверие",Trustworthiness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-D05,"D E-E-A-T, качество и доверие",Author information,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D05,"D E-E-A-T, качество и доверие",Author information,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/D05-G16/report-coverage.csv,NOT_CERTIFIED
 D06,"D E-E-A-T, качество и доверие",Company information,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/G09-D06/report-coverage.csv,NOT_CERTIFIED
 D07,"D E-E-A-T, качество и доверие",Contact information,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
 D08,"D E-E-A-T, качество и доверие",Privacy Policy,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
@@ -156,7 +156,7 @@ G12,G AI Visibility / GEO / AEO,Unique Information,UNRECONCILED,,,,,,,,,,NOT_CER
 G13,G AI Visibility / GEO / AEO,Answer Completeness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G14,G AI Visibility / GEO / AEO,Content Structure,BOUNDED_RECEIPT,page_seo,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/B19-G14/report-coverage.csv,NOT_CERTIFIED
 G15,G AI Visibility / GEO / AEO,Brand Consistency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-G16,G AI Visibility / GEO / AEO,Citation Potential,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G16,G AI Visibility / GEO / AEO,Citation Potential,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/D05-G16/report-coverage.csv,NOT_CERTIFIED
 G17,G AI Visibility / GEO / AEO,Topical Authority,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G18,G AI Visibility / GEO / AEO,Information Freshness,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/D18-G18/report-coverage.csv,NOT_CERTIFIED
 G19,G AI Visibility / GEO / AEO,AI Referral Traffic,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED

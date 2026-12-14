@@ -1,0 +1,3 @@
+{"status":"PASS","checks":58,"locales":["en","ru","uk","ua"],"scope":"authenticated real HTTP/Fetch/MySQL history append, replacement/sort, comparison numeric result, denial/recovery, stale result/export invalidation, user isolation and membership revocation; fixture page, not full workspace acceptance"}
+{"status":"PASS","checks":62,"locales":["en","ru","uk","ua"],"scope":"real Chrome/PHP-session/HTTP/MySQL method guidance and delayed real-response selection races; no response doubles, no financial dispatch, fixture page rather than full workspace"}
+Browser wait timeout

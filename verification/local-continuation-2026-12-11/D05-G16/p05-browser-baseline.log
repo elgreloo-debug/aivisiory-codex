@@ -1,0 +1,4 @@
+Error: Browser wait timeout
+    at until (tests/browser_workbench_save_races_20261122.cjs:12:141)
+    at async submit (tests/browser_workbench_save_races_20261122.cjs:28:200)
+    at async tests/browser_workbench_save_races_20261122.cjs:47:65

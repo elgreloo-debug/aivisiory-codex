@@ -1,0 +1,1107 @@
+{
+  "scope": "Versioned draft corpus plus read-only current local MySQL snapshot; no production DB access claimed",
+  "draft_count": 18,
+  "groups": {
+    "seo-page-audit": {
+      "locales": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "missing_locale_files": []
+    },
+    "search-console-ctr": {
+      "locales": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "missing_locale_files": []
+    },
+    "content-search-intent": {
+      "locales": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "missing_locale_files": []
+    },
+    "keyword-optimization": {
+      "locales": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "missing_locale_files": []
+    },
+    "technical-seo-errors": {
+      "locales": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "missing_locale_files": []
+    },
+    "measure-seo-impact": {
+      "locales": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "missing_locale_files": []
+    }
+  },
+  "database_rows": 0,
+  "database_statuses": {},
+  "database_note": "Current DB contains no articles; versioned drafts are not imported or published",
+  "topics": [
+    {
+      "topic_id": 1,
+      "topic": "How to Check Your Website SEO: Complete Guide",
+      "candidate_groups": [
+        "seo-page-audit"
+      ],
+      "coverage": "PARTIAL_RELATED_DRAFT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "Related text is not proof of full topic coverage. Expand/review existing draft before creating a duplicate."
+    },
+    {
+      "topic_id": 2,
+      "topic": "Technical SEO Audit: Step-by-Step Guide",
+      "candidate_groups": [
+        "technical-seo-errors"
+      ],
+      "coverage": "PARTIAL_RELATED_DRAFT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "Related text is not proof of full topic coverage. Expand/review existing draft before creating a duplicate."
+    },
+    {
+      "topic_id": 3,
+      "topic": "Why Is My Website Not Ranking on Google?",
+      "candidate_groups": [
+        "content-search-intent",
+        "technical-seo-errors"
+      ],
+      "coverage": "PARTIAL_RELATED_DRAFT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "Related text is not proof of full topic coverage. Expand/review existing draft before creating a duplicate."
+    },
+    {
+      "topic_id": 4,
+      "topic": "SEO Audit Checklist: 50 Things to Check",
+      "candidate_groups": [
+        "seo-page-audit"
+      ],
+      "coverage": "PARTIAL_RELATED_DRAFT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "Related text is not proof of full topic coverage. Expand/review existing draft before creating a duplicate."
+    },
+    {
+      "topic_id": 5,
+      "topic": "Best SEO Audit Tools: Features and Pricing Compared",
+      "candidate_groups": [],
+      "coverage": "ABSENT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "No matching full topic in the versioned corpus or current DB snapshot."
+    },
+    {
+      "topic_id": 6,
+      "topic": "How to Improve Google Rankings: Practical Guide",
+      "candidate_groups": [
+        "keyword-optimization",
+        "search-console-ctr"
+      ],
+      "coverage": "PARTIAL_RELATED_DRAFT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "Related text is not proof of full topic coverage. Expand/review existing draft before creating a duplicate."
+    },
+    {
+      "topic_id": 7,
+      "topic": "Content Gap Analysis: Find Missing Keywords",
+      "candidate_groups": [],
+      "coverage": "ABSENT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "No matching full topic in the versioned corpus or current DB snapshot."
+    },
+    {
+      "topic_id": 8,
+      "topic": "Keyword Cannibalization: How to Find and Fix It",
+      "candidate_groups": [],
+      "coverage": "ABSENT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "No matching full topic in the versioned corpus or current DB snapshot."
+    },
+    {
+      "topic_id": 9,
+      "topic": "Internal Linking Strategy: Complete SEO Guide",
+      "candidate_groups": [
+        "technical-seo-errors"
+      ],
+      "coverage": "PARTIAL_RELATED_DRAFT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "Related text is not proof of full topic coverage. Expand/review existing draft before creating a duplicate."
+    },
+    {
+      "topic_id": 10,
+      "topic": "AI SEO Tools: What They Can and Cannot Do",
+      "candidate_groups": [],
+      "coverage": "ABSENT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "No matching full topic in the versioned corpus or current DB snapshot."
+    },
+    {
+      "topic_id": 11,
+      "topic": "Google Search Console vs Google Analytics 4",
+      "candidate_groups": [
+        "search-console-ctr"
+      ],
+      "coverage": "PARTIAL_RELATED_DRAFT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "Related text is not proof of full topic coverage. Expand/review existing draft before creating a duplicate."
+    },
+    {
+      "topic_id": 12,
+      "topic": "How to Measure SEO ROI and Organic Conversions",
+      "candidate_groups": [
+        "measure-seo-impact"
+      ],
+      "coverage": "PARTIAL_RELATED_DRAFT",
+      "missing_full_localizations": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "note": "Related text is not proof of full topic coverage. Expand/review existing draft before creating a duplicate."
+    }
+  ],
+  "articles": [
+    {
+      "group": "seo-page-audit",
+      "locale": "ru",
+      "slug": "seo-page-audit",
+      "title": "SEO-аудит страницы: что проверить перед оптимизацией",
+      "visible_nonspace_chars": 11101,
+      "body_sha256": "dc09251ebae45287683416d3c1e3fe3b506cc1c1e5cabee3ae8742fa6f3995c1",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "seo-page-audit",
+      "locale": "uk",
+      "slug": "seo-page-audit",
+      "title": "SEO-аудит сторінки: що перевірити перед оптимізацією",
+      "visible_nonspace_chars": 13967,
+      "body_sha256": "a4e077a9fec8a7fe38901371043de25ec66306a48969812229a5f99341a6ce93",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "seo-page-audit",
+      "locale": "en",
+      "slug": "seo-page-audit",
+      "title": "SEO Page Audit: What to Check Before Optimizing",
+      "visible_nonspace_chars": 10472,
+      "body_sha256": "6ceeafb58e26ba86ae7b15f9f848f9abc8d099a408fe57b446923968900d6ae6",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "search-console-ctr",
+      "locale": "ru",
+      "slug": "search-console-ctr",
+      "title": "Как повысить CTR страниц по данным Google Search Console",
+      "visible_nonspace_chars": 10860,
+      "body_sha256": "ee9587501b7018cf9efea27e946825d6fd0fb36e93defc1d1e73cb484f7ef725",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "search-console-ctr",
+      "locale": "uk",
+      "slug": "search-console-ctr",
+      "title": "Як підвищити CTR сторінок за даними Google Search Console",
+      "visible_nonspace_chars": 13688,
+      "body_sha256": "4047b24504f443045c658958f18a7a709d88c6a6714c58d032c9ea5ea067287f",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "search-console-ctr",
+      "locale": "en",
+      "slug": "search-console-ctr",
+      "title": "How to Improve Page CTR Using Google Search Console",
+      "visible_nonspace_chars": 14049,
+      "body_sha256": "24b0e97898a1a05df00324ff3c260796d7706bcb9ca5ad33b559f6aaa6fb71c7",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "content-search-intent",
+      "locale": "ru",
+      "slug": "content-search-intent",
+      "title": "Контент и поисковое намерение: как сделать страницу полезнее",
+      "visible_nonspace_chars": 10658,
+      "body_sha256": "af52e48029c7018716851dec1e8f096d1c3fee7e3095c218e91975656f6d75ca",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "content-search-intent",
+      "locale": "uk",
+      "slug": "content-search-intent",
+      "title": "Контент і пошуковий намір: як зробити сторінку кориснішою",
+      "visible_nonspace_chars": 13475,
+      "body_sha256": "0a2507af405839fb3e2f9acd492c758791af3598694e67c1933a2269e56e9c20",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "content-search-intent",
+      "locale": "en",
+      "slug": "content-search-intent",
+      "title": "Content and Search Intent: Make Every Page More Useful",
+      "visible_nonspace_chars": 13873,
+      "body_sha256": "2f98c22fe672cc2829d124215915df4012bccff4e749850a3712c55cb7da8fe5",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "keyword-optimization",
+      "locale": "ru",
+      "slug": "keyword-optimization",
+      "title": "Ключевые слова: как подобрать и распределить по странице",
+      "visible_nonspace_chars": 10544,
+      "body_sha256": "a6f313733ba4b653d9f6176fcf9c3f0ac7c4fad94765db110ed1e44710c4e50a",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "keyword-optimization",
+      "locale": "uk",
+      "slug": "keyword-optimization",
+      "title": "Ключові слова: як підібрати й розподілити на сторінці",
+      "visible_nonspace_chars": 13469,
+      "body_sha256": "4ea10603aef5449ea032f88d022cfca256e57e350fb04b3df5662faa784c10f1",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "keyword-optimization",
+      "locale": "en",
+      "slug": "keyword-optimization",
+      "title": "Keyword Optimization: Choosing and Placing Search Terms",
+      "visible_nonspace_chars": 13609,
+      "body_sha256": "cd7978c2c3c7562096220dcb5a62b40fba39e3ae35c8b6667776ef40a7a61fb5",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "technical-seo-errors",
+      "locale": "ru",
+      "slug": "technical-seo-errors",
+      "title": "Технические SEO-ошибки: индексирование, canonical и ссылки",
+      "visible_nonspace_chars": 10511,
+      "body_sha256": "d9e6db46aa6884322d6c0e8d9a6f33f1bd04cc24c7609d87e2d8141b630533ad",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "technical-seo-errors",
+      "locale": "uk",
+      "slug": "technical-seo-errors",
+      "title": "Технічні SEO-помилки: індексація, canonical і посилання",
+      "visible_nonspace_chars": 13546,
+      "body_sha256": "d3801f4b456cd77202f08798d1c181506f54c54cdb9f2d4c8a5d0111a85e2fa3",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "technical-seo-errors",
+      "locale": "en",
+      "slug": "technical-seo-errors",
+      "title": "Technical SEO Errors: Indexing, Canonicals and Links",
+      "visible_nonspace_chars": 13643,
+      "body_sha256": "7751a79b35b58117e8e74f4f0cd894cae94991ae0a3df102a670bfcd59d861cf",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "measure-seo-impact",
+      "locale": "ru",
+      "slug": "measure-seo-impact",
+      "title": "Как измерять результат SEO-исправлений без ложных выводов",
+      "visible_nonspace_chars": 14728,
+      "body_sha256": "7d543bb00cabd64ed9cd7ed93ede2027c8813559d359c7ef0f0b410c70b88537",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "measure-seo-impact",
+      "locale": "uk",
+      "slug": "measure-seo-impact",
+      "title": "Як вимірювати результат SEO-виправлень без хибних висновків",
+      "visible_nonspace_chars": 13325,
+      "body_sha256": "57701c0e21cbefc415fee2faac496afd96356df2a6e2f95e1be6bf95570b555f",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    },
+    {
+      "group": "measure-seo-impact",
+      "locale": "en",
+      "slug": "measure-seo-impact",
+      "title": "Measuring SEO Improvements Without Misleading Conclusions",
+      "visible_nonspace_chars": 13590,
+      "body_sha256": "40d09ae8378a97c25081367fcbcaaeafd0a7c5ede2e41d93a5a4e6328f642128",
+      "duplicate_ids": [],
+      "within_article_duplicate_paragraphs": 0,
+      "has_cta": true,
+      "status": "draft"
+    }
+  ],
+  "below_10000": [],
+  "duplicate_locale_slug_keys": [],
+  "duplicate_locale_titles": [],
+  "cross_article_reused_long_paragraphs": [
+    {
+      "sha256": "8a830ee9170fae9ae368d17fadc9a1e505522f593765e5091c7903bc9aad611e",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "0e60c8364bfb4fa2f48551a9f86e9a721d0fa185999558852c54a728663db7b8",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "fca40f7abd1686747459add6b187dd5d17a02b360847cb622678ffe0804a41f7",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "d9100e36555fe92fe62874b1154e26c4ba9475db26a67131660dd8614a0d53e9",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "d315dbdc5049f2dacd641aff5c738219b03ef00ca45d5be31e8baf893c5391da",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "16ccd4c92c2191ca08b51cd634d53d378f1b0c69ce21430f41bf3b71c5bf4df1",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "3bbe4a3acc4db1f69fa5a9cb3b2959385d7ab4fcc3a392cb5f609c8c97635264",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "595e30c83a6f810e03dcaafe37ac27df14103dd4c054a1e973118a51909ecb73",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "2875604544ab4c4038fe55a7c664bbdc6cf091bf1e70a080f2b7c9f807d35548",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "242077b10b5270406a5645654c50a2b8dcb4df8912056949065f03440688b693",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "4a74e45ae795838f3b6e0940b633744f30d45dbe7d7e978a8e17e31c6ec25310",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "16c5927102002fb2aa3833eb17edb360691b89447aee5d328d75d0a8c9c741f8",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "fee55e3aef53ddc50264f99fb5f9f91d4ccdb5cd049e167d7946637a7751b3d0",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "aafa82bbd34f47c88798f4b77401195c89fbe3acce7144558bec85c67ed34c8a",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "a8ee80a62eb6a7c90e290923b9815b419630ece8dbe3940565888cfc19568435",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "c05a49a3a48b8ff0cd4dc69099651fb3df6618e2a205abbc5ba0ee8b6662f9aa",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "d46afc4db9799a09bc98cf45a5793bada7be4ec67c23d02b16bbb90e51decbc5",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "155758efa349b2c2550b4702dbc172288301bb561482ec809b0f06115ca0dfd1",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "1df8442b1dab85e7099d161491942ff28f9b1844ae1540f9f8947a456930b284",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "0fb753ed20cc70b62cdd95686d31e4ea2fce20657e8fc9956b54d9e2574398d5",
+      "articles": [
+        "content-search-intent/ru",
+        "keyword-optimization/ru",
+        "measure-seo-impact/ru",
+        "search-console-ctr/ru",
+        "seo-page-audit/ru",
+        "technical-seo-errors/ru"
+      ]
+    },
+    {
+      "sha256": "1bdd9d3d0ebc749a006c01e07ed0d5924329412ab4e04bd0679d2884f52ea77c",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "79b221aa1735619889d0e6d48919ac61b906e96034f2009b066f99460d6c69c9",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "7e113fadab614ae87565036388ee17f5569351fb70fd0d062d005ba27d591802",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "f34771b68e676b0c968a6ad091789289dbe2f025556e88c582effa19c4543ad4",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "aaed1c3dea6e71b89e2264a1f34bc78dfce74442727f63fed01dab65e77058f7",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "738bc588cea99bce2ace811d03659e49463f5ac37951716e018158b74135f1e5",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "0bebbebdee633afe2a85e841fc0b368665b0e5279c14a170962085cbe4f1291a",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "3bfdfeac7f5a4dea03d001a52a4a05bacde4f2b30c6cf1b65ad9e933f991c2bc",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "07d46fd5d6f3ccc8ef66a9e3822869a6df922aa11385121c1317acf3f7c4d99c",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "808fc466dbc6e9b32a14e64de2ab2e56371a022390506a6a978ddd01c653be83",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "e1b6563e58f9f6a552535f70ab53c25806595765d041ea69e4455eb7ae475e74",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "ad563d408fb7fbe13f75aaef5910decd7832e5f8db60b7895a55dfb3d7f20385",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "d0fcb30a14a246d498cb91b9560eb5b9be8c08ef9b66dece4dd63661fdbf61f8",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "e8f0740f119dfd9aa07d5a9d552edfb6ab3bde2bc70ea9055375992401c324c4",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "2409336e78fbde8461bb8637fcb811e8738238ff193d58a35d81cdc35fa4a604",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "30f81714dbfe8e4a2594fecacc6f25d192179d3e605f5e9e41c6bbe5af49f823",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "4f40a74ac2e7f93931c3a4e349305290d428d1645d0dd042f00ef44425c41840",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "53c40b12e83083fd107a03bf7d4bdd89688cfb44247930eaf6f68c5fdde8b884",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "a03180657706f3553dc7f58ca0a5c02ad6efc04f8007927a7142c5603566c4bc",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "c05fa79209abc1c6f578b609e5934afac3e31b0376711fea8325eea07feb54bb",
+      "articles": [
+        "content-search-intent/uk",
+        "keyword-optimization/uk",
+        "measure-seo-impact/uk",
+        "search-console-ctr/uk",
+        "seo-page-audit/uk",
+        "technical-seo-errors/uk"
+      ]
+    },
+    {
+      "sha256": "e2d4bb4455630c066f77e41167208972eb92d0d5ea90714c57143c7c9b778d24",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "2e9af9dbdf545af8edbcdc81c250b8e613f0488a8e547f0e6b938dadabc08918",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "cce81e443edeb939897938ceefa769dc9e0ee0da82f40d180c3c8453d4ec741a",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "7532ebb16c20445406dc7f3568e698d2e320dec113e8aa325df2c37ae3fde938",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "788fb3728ce9ace900a1990e71dc34e937377963aec54840576de93d6dda3473",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "369c1cac6881e5a726b9cd72bbb6323ac14545ccea14182acba31eb695413160",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "80fefc3eb69bf838303b666ba80e59fc57dfdd12ece3dfb08c81f9e01ec9ecd7",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "e5bb444b7da0bcbecf733e3671d8141284ee09eaffc681280d126fcf4b713b9a",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "081914f2109ecbd0ef5ccfd5ec6e7863bd5cec8cc157f09d8830c6f4c9aa109c",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "6ae06e274ac98768e8683e89dbbd220cb0d23d20285f6a179f0a91b6d906ad09",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "cbab86858d933354c2dfd0eeb22473fcb5e0f039fc8768d9719d8ca65f17a19b",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "f9d63d836ee9f418be82241f6aa794eec780d93a7dd934f221a5bd9c6c7bf390",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "a217c10968af01ba0fb3f8b11a6abea3e7c1a26bf1831af8b66014647a7ca300",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "ff834b5eb3be924ad9257944864c552b96f2db559fee83904aa1ae4122ec404c",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "d3e21cc55badd46eff3c3ced4faf8c5115f0af5952698948c41183d8645ff763",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "af59564ecdf3b93bc08710ff8490c4ee708546a896119f0d1555f2366be44737",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "8e01bbabd4bc8e35189451260fe4a1c316d1c0a6fcae0610dcbeba7cbb64113b",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "e6d81ee6713c1f7307fc92b93976473e09ea4d1ae007e1e58106c3def3a0cbc5",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "3760e28dfe9075724dafb69af4817676fd760179e61d035154933453a106093e",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    },
+    {
+      "sha256": "1e46137b96fad3440f2fb2e7c3711ffa1b546b5185799a7d96d4515eeb5cb62e",
+      "articles": [
+        "content-search-intent/en",
+        "keyword-optimization/en",
+        "measure-seo-impact/en",
+        "search-console-ctr/en",
+        "seo-page-audit/en",
+        "technical-seo-errors/en"
+      ]
+    }
+  ],
+  "broken_fragments": [],
+  "publication_ready": false,
+  "publication_note": "No automatic editorial approval; length and machine checks do not prove usefulness."
+}

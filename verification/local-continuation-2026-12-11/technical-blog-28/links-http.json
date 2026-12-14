@@ -1,0 +1,227 @@
+[
+  {
+    "path": "/en/about",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/competitor-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/content-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/google-analytics",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/google-search-console",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/internal-linking",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/keyword-rank-tracking",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/keyword-research",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/meta-tags",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/pagespeed",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/seo-monitoring",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/seo-page-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/seo-reports",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/en/features/technical-seo",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/about",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/competitor-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/content-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/google-analytics",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/google-search-console",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/internal-linking",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/keyword-rank-tracking",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/keyword-research",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/meta-tags",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/pagespeed",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/seo-monitoring",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/seo-page-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/seo-reports",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ru/features/technical-seo",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/about",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/competitor-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/content-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/google-analytics",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/google-search-console",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/internal-linking",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/keyword-rank-tracking",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/keyword-research",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/meta-tags",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/pagespeed",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/seo-monitoring",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/seo-page-analysis",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/seo-reports",
+    "status": 200,
+    "heading": true
+  },
+  {
+    "path": "/ua/features/technical-seo",
+    "status": 200,
+    "heading": true
+  }
+]

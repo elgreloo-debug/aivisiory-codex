@@ -1,0 +1,7 @@
+No syntax errors detected in src/Seo/FactorEvidence.php
+PASS provenance evidence v370
+PASS provenance factor mapping
+PASS factor-report provenance adversarial cases=8
+PASS factor evidence boundary v418
+PASS factor consistency v413
+PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)

@@ -1,0 +1,3 @@
+{"status":"PASS","checks":106,"scope":"Blog locale completeness, public URLs, input allowlists"}
+{"status":"PASS","checks":19,"scope":"Independent sitemap\/header\/pagination and draft validation contracts; no writes\/API"}
+{"status":"PASS","checks":18,"scope":"Related article empty\/mixed candidates, six-card bound, links and semantics EN\/RU\/UA"}

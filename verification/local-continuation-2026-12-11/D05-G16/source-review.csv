@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,counterexample,scope
+D05,HTML_ONLY,A declared author yields OBSERVED,Duplicate names count once and the 200 byte limit includes 200 but excludes 201,Plain text and missing declarations give measured zero NEEDS_REVIEW; missing source evidence gives NOT_MEASURED,BOUNDED
+G16,HTML_ONLY,A cite element and an explicitly marked link yield one count each and OBSERVED,A blockquote cite attribute counts with zero marked links,Plain links and absent declarations give zero counts and NOT_MEASURED; missing source evidence gives NOT_MEASURED,BOUNDED
