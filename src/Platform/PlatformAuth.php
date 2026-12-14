@@ -41,6 +41,13 @@ final class PlatformAuth {
    throw new \RuntimeException('PLATFORM_UNAUTHENTICATED');
   return ['id'=>$session['platform_admin_id'],'role'=>$session['platform_role']];
  }
+ public static function lockOwner(\PDO $db,int $id):void {
+  if(!$db->inTransaction())throw new \LogicException('TRANSACTION_REQUIRED');
+  $q=$db->prepare('SELECT role,enabled FROM platform_administrators WHERE id=? FOR UPDATE');
+  $q->execute([$id]);
+  $admin=$q->fetch(\PDO::FETCH_ASSOC);
+  if(!$admin||!(bool)$admin['enabled']||$admin['role']!=='owner')throw new \RuntimeException('FORBIDDEN');
+ }
  public static function login(\PDO $db,string $email,string $password,string $code):array {
   $email=strtolower(trim($email));if(strlen($email)>254||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($password)>1024)throw new \RuntimeException('INVALID_CREDENTIALS');
   $db->beginTransaction();try {

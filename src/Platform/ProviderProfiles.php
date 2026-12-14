@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Platform;
+require_once __DIR__.'/PlatformAuth.php';
 /** Owner-managed provider configuration. All fields encrypted at rest, including non-secret identifiers. */
 final class ProviderProfiles {
  public const FIELDS=[
@@ -69,6 +70,7 @@ final class ProviderProfiles {
  public static function save(\PDO $db,string $provider,array $input,int $actor):void {
   if($actor<1)throw new \InvalidArgumentException('INVALID_ACTOR');
   $db->beginTransaction();try{
+   PlatformAuth::lockOwner($db,$actor);
    // Lock the current profile to prevent concurrent key rotations from overwriting one another.
    $q=$db->prepare('SELECT config_ciphertext FROM platform_provider_profiles WHERE provider=? FOR UPDATE');$q->execute([$provider]);$old=$q->fetchColumn();
    $previous=is_string($old)?self::unseal($provider,$old):[];
@@ -84,6 +86,7 @@ final class ProviderProfiles {
  public static function remove(\PDO $db,string $provider,int $actor):void {
   self::fields($provider);if($actor<1)throw new \InvalidArgumentException('INVALID_ACTOR');
   $db->beginTransaction();try{
+   PlatformAuth::lockOwner($db,$actor);
    $q=$db->prepare('DELETE FROM platform_provider_profiles WHERE provider=?');$q->execute([$provider]);
    $q=$db->prepare('INSERT INTO platform_provider_profile_audit(provider,admin_id,action) VALUES(?,?,?)');$q->execute([$provider,$actor,'REMOVE']);
    $q=$db->prepare('DELETE FROM platform_provider_diagnostics WHERE provider=?');$q->execute([$provider]);$db->commit();

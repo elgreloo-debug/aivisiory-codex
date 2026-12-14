@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Platform;
+require_once __DIR__.'/PlatformAuth.php';
 /** Offline administrative price drafts. No payment, quote or provider execution path. */
 final class PriceDrafts {
  public const MIN_TARGET_MARGIN_BPS=7000;
@@ -33,7 +34,8 @@ final class PriceDrafts {
   if(!is_string($serviceId)||!preg_match('/^[a-z][a-z0-9_]{1,63}$/D',$serviceId)||!is_int($cost)||!is_int($price)||!is_int($margin))throw new \InvalidArgumentException('INVALID_PRICE_DRAFT');
   $calculatedMargin=self::marginBps($cost,$price);
   if($calculatedMargin<self::MIN_TARGET_MARGIN_BPS||$margin!==$calculatedMargin)throw new \InvalidArgumentException('TARGET_MARGIN_NOT_MET');
-  $db->beginTransaction();try {
+  $db->beginTransaction();try{
+   PlatformAuth::lockOwner($db,$actorId);
    $q=$db->prepare('SELECT revision FROM platform_service_price_drafts WHERE service_id=? FOR UPDATE');$q->execute([$serviceId]);$old=$q->fetchColumn();$revision=$old===false?0:(int)$old;
    if($revision!==$expectedRevision)throw new \RuntimeException('STALE_PRICE_DRAFT');
    if($revision===0){$q=$db->prepare('INSERT INTO platform_service_price_drafts (service_id,cost_micro_usd,price_micro_usd,target_margin_bps,revision,updated_by) VALUES (?,?,?,?,1,?)');$q->execute([$serviceId,$cost,$price,$margin,$actorId]);}
