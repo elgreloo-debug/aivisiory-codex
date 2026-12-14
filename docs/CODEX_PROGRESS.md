@@ -40,6 +40,8 @@
 
 14 декабря [импорт P05 с конфликтом полноты и пояса](../verification/local-continuation-2026-12-11/p05-import-conflicts/README.md) отклоняется до замены черновика. Chromium 220/220, PHP 1556/1556 и 9 сквозных сценариев. Следующее открытое покрытие №6 — несовпадения полей содержимого файла с дневным контрактом. Приёмка 0/14, NO_GO.
 
+14 декабря [проверка дневного контекста при импорте](../verification/local-continuation-2026-12-11/p05-import-content/README.md) добавлена до замены черновика. Chromium 308/308, PHP 198/198, HTTP 15 сценариев. Следующий локальный шаг — сквозная проверка точных правил URL и часового пояса с исходным файлом. Приёмка 0/14, NO_GO.
+
 ## Текущий этап: точность SQL-группировок retained datasets
 
 От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.

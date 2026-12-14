@@ -62,6 +62,28 @@ with sync_playwright() as p:
                 }''', [preflight, source_context, branch == 1])
                 assert error == (expected_daily if branch == 1 else None), (lang, branch, source_context)
                 checks += 1
+            valid_context = dict(page_url='https://example.com/article', metric='clicks', unit='count',
+                                 timezone='UTC', period='day', complete=True, source='USER_DECLARED')
+            for context, expected in [
+                (None, 'INVALID_CONTENT_CONTEXT'),
+                ({**valid_context, 'metric': 'revenue'}, 'INVALID_CONTENT_CONTEXT'),
+                ({**valid_context, 'page_url': 123}, 'INVALID_CONTENT_CONTEXT'),
+                ({**valid_context, 'unit': 'ratio'}, 'INVALID_CONTENT_CONTEXT'),
+                ({**valid_context, 'timezone': False}, 'INVALID_SOURCE_TIMEZONE'),
+                ({**valid_context, 'period': 'week'}, 'INVALID_CONTENT_CONTEXT'),
+                ({**valid_context, 'complete': False}, 'INVALID_CONTENT_CONTEXT'),
+                ({**valid_context, 'source': 'PROVIDER_VERIFIED'}, 'INVALID_CONTENT_CONTEXT'),
+                ({**valid_context, 'extra': True}, 'INVALID_CONTENT_CONTEXT'),
+                ({key: value for key, value in valid_context.items() if key != 'metric'}, 'INVALID_CONTENT_CONTEXT'),
+                (valid_context, None),
+            ]:
+                error = page.evaluate('''([preflight, contentContext]) => {
+                    const check = window.eval(preflight + '\\npreflightDeclineContent');
+                    try { check('decline_detection', {content_context: contentContext}); return null; }
+                    catch (error) { return error.message; }
+                }''', [preflight, context])
+                assert error == expected, (lang, branch, context, error)
+                checks += 1
             history = page.locator('#service-field-history')
             hint = history.get_attribute('aria-describedby')
             assert hint and page.locator('#'+hint).is_visible(); checks += 1

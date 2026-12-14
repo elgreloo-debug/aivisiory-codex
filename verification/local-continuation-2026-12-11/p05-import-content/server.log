@@ -1,0 +1,3 @@
+{"status":"PASS","checks":76,"scope":"Shared size\/depth\/secret guards on workbench and stateless decline;literal valid generic\/content metrics retained;no API\/provider\/financial calls"}
+{"status":"PASS","checks":30}
+{"status":"PASS","checks":92,"scope":"Literal DST\/leap\/skipped-day examples;Gregorian generic path preserved;no provider authentication"}
