@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,counterexample,scope
+B19,HTML_ONLY,One question heading followed by a paragraph yields one nearby answer candidate and OBSERVED,Question followed immediately by another heading yields one missing candidate and NEEDS_REVIEW,A question in plain paragraph text has zero question headings and NOT_MEASURED,BOUNDED
+G14,HTML_ONLY,Distinct nonempty headings yield zero duplicates and OBSERVED,Repeated Details heading yields one duplicate and NEEDS_REVIEW,No headings yields NOT_MEASURED,BOUNDED

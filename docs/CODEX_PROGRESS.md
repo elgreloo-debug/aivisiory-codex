@@ -60,6 +60,8 @@
 
 14 декабря №24 пополнен [A22 и N10](../verification/local-continuation-2026-12-11/A22-N10). Пары ограниченных квитанций 51/349 → 53/349, без формальной приёмки. Порядок продолжения — следующий общий источник по отсутствующим локальным ID.
 
+14 декабря №24 пополнен [B19 и G14](../verification/local-continuation-2026-12-11/B19-G14). Ограниченные локальные квитанции 53/349 → 55/349. Следующий пакет — G09/D06 по декларациям сущностей в JSON-LD.
+
 ## Текущий этап: точность SQL-группировок retained datasets
 
 От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.

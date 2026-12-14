@@ -52,7 +52,7 @@ B15,B On-Page SEO,Image Filename,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B16,B On-Page SEO,Internal Anchor Text,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B17,B On-Page SEO,External References,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B18,B On-Page SEO,Content Formatting,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-B19,B On-Page SEO,FAQ Content,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+B19,B On-Page SEO,FAQ Content,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/B19-G14/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""One question heading followed by a paragraph yields one nearby answer candidate and OBSERVED"", ""boundary"": ""Question followed immediately by another heading yields one missing candidate and NEEDS_REVIEW"", ""counterexample"": ""A question in plain paragraph text has zero question headings and NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 B20,B On-Page SEO,Duplicate Content,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B21,B On-Page SEO,Topical Relevance,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B22,B On-Page SEO,Content Readability,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
@@ -154,7 +154,7 @@ G10,G AI Visibility / GEO / AEO,Factual Accuracy,UNRECONCILED,,,,NOT_ESTABLISHED
 G11,G AI Visibility / GEO / AEO,Source Credibility,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 G12,G AI Visibility / GEO / AEO,Unique Information,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 G13,G AI Visibility / GEO / AEO,Answer Completeness,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-G14,G AI Visibility / GEO / AEO,Content Structure,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+G14,G AI Visibility / GEO / AEO,Content Structure,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/B19-G14/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""Distinct nonempty headings yield zero duplicates and OBSERVED"", ""boundary"": ""Repeated Details heading yields one duplicate and NEEDS_REVIEW"", ""counterexample"": ""No headings yields NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 G15,G AI Visibility / GEO / AEO,Brand Consistency,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 G16,G AI Visibility / GEO / AEO,Citation Potential,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 G17,G AI Visibility / GEO / AEO,Topical Authority,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
