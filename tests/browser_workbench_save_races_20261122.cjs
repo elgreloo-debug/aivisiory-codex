@@ -44,7 +44,8 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   pause=await submit(data);await evaluate("document.getElementById('service-select').value='action_plan';document.getElementById('service-select').dispatchEvent(new Event('change',{bubbles:true}))");before=await state();await release(pause);s=await state();
   check(s.service==='action_plan'&&s.content===before.content&&s.pdf===before.pdf&&s.url===before.url&&s.events===before.events,'service change survives earlier response '+lang);
   await evaluate("document.getElementById('service-select').value='decline_detection';document.getElementById('service-select').dispatchEvent(new Event('change',{bubbles:true}))");
-  const invalid={history:[{date:'2026-01-01',value:100}]};pause=await submit(invalid);check(pause.responseStatusCode===422,'real invalid history422 '+lang);await setData(changed);before=await state();await release(pause);s=await state();
+  // Two rows pass the browser length check; the server rejects their duplicate date.
+  const invalid={history:[{date:'2026-01-01',value:100},{date:'2026-01-01',value:80}]};pause=await submit(invalid);check(pause.responseStatusCode===422,'real invalid history422 '+lang);await setData(changed);before=await state();await release(pause);s=await state();
   check(s.message===before.message&&s.invalid===before.invalid&&s.events===before.events&&s.data===before.data,'old failure cannot flag current input '+lang);
   check(s.notice===uncertainNotice[lang],'old error does not falsely claim saved or retry '+lang);
   pause=await submit(invalid);await release(pause);s=await state();check(s.invalid==='true'&&s.message.length>0&&s.events===1,'current validation error remains visible '+lang);

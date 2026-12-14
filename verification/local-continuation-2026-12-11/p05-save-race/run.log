@@ -1,0 +1,4 @@
+JOB p05-disposable-mysql
+0 p05-disposable-mysql-2 Prepare disposable P05 relational schema
+0 p05-disposable-mysql-3 Provision authenticated HTTP session fields for disposable P05 fixture
+0 p05-disposable-mysql-9 Authenticated Chrome Fetch history with real disposable MySQL
