@@ -99,7 +99,8 @@
         "verification/local-continuation-2026-12-11/p05-oracle-coverage/README.md",
         "verification/local-continuation-2026-12-11/p05-oracles-input-paths/README.md",
         "verification/local-continuation-2026-12-11/p05-daily-field-types/README.md",
-        "verification/local-continuation-2026-12-11/p05-import-counts/README.md"
+        "verification/local-continuation-2026-12-11/p05-import-counts/README.md",
+        "verification/local-continuation-2026-12-11/p05-zoned-calendar/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить каждый числовой/quality-предикат с независимым oracle и явно выявить непокрытые классы."
@@ -126,7 +127,8 @@
         "verification/local-continuation-2026-12-11/p05-import-content/README.md",
         "verification/local-continuation-2026-12-11/p05-import-url/README.md",
         "verification/local-continuation-2026-12-11/p05-import-counts/README.md",
-        "verification/local-continuation-2026-12-11/p05-import-dates/README.md"
+        "verification/local-continuation-2026-12-11/p05-import-dates/README.md",
+        "verification/local-continuation-2026-12-11/p05-zoned-calendar/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить предикаты контракта со всеми исполнительными поверхностями; сохранить различие пустого/невалидного/нулевого."

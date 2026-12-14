@@ -1,0 +1,1 @@
+{"status":"PASS","checks":20,"scope":"Own disposable fixtures only;reject\/rollback,no poisoned key,DST roundtrip, replay and real unlinked CLI worker"}
