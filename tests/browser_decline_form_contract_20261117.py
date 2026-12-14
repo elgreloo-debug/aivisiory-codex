@@ -45,6 +45,13 @@ with sync_playwright() as p:
             daily_days = {'en': 'consecutive calendar days', 'ru': 'календарных дней подряд', 'uk': 'календарних днів поспіль'}
             daily_values = {'en': 'non-negative integers', 'ru': 'неотрицательные целые числа', 'uk': 'невід’ємні цілі числа'}
             visible_hint = page.locator('#'+hint).inner_text()
+            cumulative_limit = {
+                'en': 'absence of alerts does not rule out an overall decline',
+                'ru': 'отсутствие сигналов не исключает общего снижения',
+                'uk': 'відсутність сигналів не виключає загального зниження',
+            }
+            assert cumulative_limit[locale] in visible_hint.lower(), (locale, branch)
+            checks += 1
             for phrase in (daily_days[locale], daily_values[locale], '9 007 199 254 740 991'):
                 assert (phrase in visible_hint) == (branch == 1), (locale, branch, phrase)
                 checks += 1

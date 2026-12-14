@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/work/aivisiory-target/tests/browser_decline_form_contract_20261117.py", line 53, in <module>
+    assert cumulative_limit[locale] in visible_hint.lower(), (locale, branch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('en', 0)

@@ -77,7 +77,8 @@
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
         "config/decline_acceptance_gates_20261117.json",
-        "verification/local-continuation-2026-12-11/p05-daily-form-contract/README.md"
+        "verification/local-continuation-2026-12-11/p05-daily-form-contract/README.md",
+        "verification/local-continuation-2026-12-11/p05-no-alert-disclosure/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Проверить соответствие обещаний UI и полного P05 данному контракту; определить достаточность спецификации для полного gate."
@@ -210,7 +211,8 @@
         "verification/decline-registered-mode-2026-11-17/receipt.json",
         "verification/decline-chain-reconcile-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-11/p05-daily-form-contract/README.md",
-        "verification/local-continuation-2026-12-11/p05-oracle-coverage/README.md"
+        "verification/local-continuation-2026-12-11/p05-oracle-coverage/README.md",
+        "verification/local-continuation-2026-12-11/p05-no-alert-disclosure/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сверить полный P05 с ограниченным daily-контрактом, не обещать причинность/качество/тренд."
