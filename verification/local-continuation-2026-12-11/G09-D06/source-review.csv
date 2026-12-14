@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,counterexample,scope
+G09,HTML_ONLY,Named typed Organization and Person each give one named entity and OBSERVED,Typed Organization without a name gives one unnamed entity and NEEDS_REVIEW,Malformed JSON and prose without declarations yield NOT_MEASURED,BOUNDED
+D06,HTML_ONLY,Organization type declaration gives OBSERVED,Organization without a name remains an observed type declaration only,Named Person and prose without Organization or malformed JSON yield NOT_MEASURED,BOUNDED

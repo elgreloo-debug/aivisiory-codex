@@ -1,0 +1,16 @@
+en named-organization saved, evidence/advice checked, replayed, PDF extracted
+en unnamed-organization saved, evidence/advice checked, replayed, PDF extracted
+en named-person saved, evidence/advice checked, replayed, PDF extracted
+en invalid-json saved, evidence/advice checked, replayed, PDF extracted
+en no-declarations saved, evidence/advice checked, replayed, PDF extracted
+ru named-organization saved, evidence/advice checked, replayed, PDF extracted
+ru unnamed-organization saved, evidence/advice checked, replayed, PDF extracted
+ru named-person saved, evidence/advice checked, replayed, PDF extracted
+ru invalid-json saved, evidence/advice checked, replayed, PDF extracted
+ru no-declarations saved, evidence/advice checked, replayed, PDF extracted
+ua named-organization saved, evidence/advice checked, replayed, PDF extracted
+ua unnamed-organization saved, evidence/advice checked, replayed, PDF extracted
+ua named-person saved, evidence/advice checked, replayed, PDF extracted
+ua invalid-json saved, evidence/advice checked, replayed, PDF extracted
+ua no-declarations saved, evidence/advice checked, replayed, PDF extracted
+PASS 15 persisted reports and 15 replays without duplicates

@@ -93,7 +93,7 @@ D02,"D E-E-A-T, качество и доверие",Expertise,UNRECONCILED,,,,,,
 D03,"D E-E-A-T, качество и доверие",Authoritativeness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D04,"D E-E-A-T, качество и доверие",Trustworthiness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D05,"D E-E-A-T, качество и доверие",Author information,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-D06,"D E-E-A-T, качество и доверие",Company information,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+D06,"D E-E-A-T, качество и доверие",Company information,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/G09-D06/report-coverage.csv,NOT_CERTIFIED
 D07,"D E-E-A-T, качество и доверие",Contact information,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
 D08,"D E-E-A-T, качество и доверие",Privacy Policy,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
 D09,"D E-E-A-T, качество и доверие",Terms of Service,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
@@ -149,7 +149,7 @@ G05,G AI Visibility / GEO / AEO,ChatGPT visibility,UNRECONCILED,,,,,,,,,,NOT_CER
 G06,G AI Visibility / GEO / AEO,Perplexity visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G07,G AI Visibility / GEO / AEO,Microsoft Copilot visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G08,G AI Visibility / GEO / AEO,AI Answer Relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-G09,G AI Visibility / GEO / AEO,Entity Clarity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G09,G AI Visibility / GEO / AEO,Entity Clarity,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/G09-D06/report-coverage.csv,NOT_CERTIFIED
 G10,G AI Visibility / GEO / AEO,Factual Accuracy,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G11,G AI Visibility / GEO / AEO,Source Credibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G12,G AI Visibility / GEO / AEO,Unique Information,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
