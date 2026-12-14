@@ -131,7 +131,8 @@
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "verification/decline-imported-chain-2026-11-17/receipt.json",
         "verification/decline-file-http-2026-11-17/receipt.json",
-        "verification/local-worker-stage-2026-11-17/receipt.json"
+        "verification/local-worker-stage-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-quality-presentation/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Провести смысловое ревью evidence→advice для полного заявленного объёма, включая подавление по качеству.",
@@ -252,7 +253,8 @@
         "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
         "verification/decline-imported-chain-2026-11-17/receipt.json",
         "verification/decline-file-http-2026-11-17/receipt.json",
-        "verification/local-worker-stage-2026-11-17/receipt.json"
+        "verification/local-worker-stage-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-quality-presentation/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Ручная смысловая и PDF/UA приёмка полного факторного результата."

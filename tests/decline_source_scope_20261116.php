@@ -21,6 +21,20 @@ foreach(['en','ru','ua'] as $lang){
  scopeCheck(ReportComparison::compare($base,Executor::run('decline_detection',$reordered,7,$lang))['status']==='COMPARABLE','normalized object/dimension order');
  $sampled=$data;$sampled['_source_context']['sampled']=true;$report=Executor::run('decline_detection',$sampled,7,$lang);
  scopeCheck(count($report['detail']['alerts'])===1&&$report['recommendations']===[],'sampled observation not advice');
+ $observationHeading=match($lang){'ru'=>'Наблюдения по датам','ua'=>'Спостереження за датами',default=>'Observations by date'};
+ $combinedHeading=match($lang){'ru'=>'Наблюдения и рекомендации по датам','ua'=>'Спостереження та рекомендації за датами',default=>'Observations and recommendations by date'};
+ foreach([$sampled, ['history'=>$data['history'],'_source_context'=>['complete'=>false]]] as $limited){
+  $suppressed=Executor::run('decline_detection',$limited,7,$lang);
+  scopeCheck($suppressed['detail']['data_quality']['recommendations_suppressed']&&$suppressed['recommendations']===[],'quality suppresses recommendations');
+  $savedLimited=['id'=>1,'created_at'=>'2026-11-16 00:00:00','result'=>$suppressed];
+  $htmlLimited=html_entity_decode(strip_tags(View::render($savedLimited,$lang)),ENT_QUOTES,'UTF-8');
+  $pdfLimited=preg_replace('/\s+/u',' ',PdfUnicodeText::extract(Pdf::render($savedLimited,$lang)));
+  scopeCheck(str_contains($pdfLimited,$observationHeading)&&!str_contains($pdfLimited,$combinedHeading),'PDF heading describes observations only');
+  foreach([$htmlLimited,$pdfLimited] as $output){
+   scopeCheck(str_contains($output,$suppressed['detail']['alerts'][0]['date']),'observation survives suppression');
+   scopeCheck(str_contains($output,$suppressed['limits'][array_key_last($suppressed['limits'])]),'quality explanation shown');
+  }
+ }
  $cmp=ReportComparison::compare($base,$report);scopeCheck($cmp['status']==='INCOMPARABLE'&&$cmp['changes']===[],'sampled no comparison');
  scopeCheck(array_unique(array_column($cmp['not_measured'],'reason'))===['SOURCE_CONTEXT_INCOMPLETE_OR_SAMPLED'],'sampled reason');
  foreach(['property','timezone','filters'] as $key){$bad=$base;foreach($bad['metric_provenance'] as &$p)unset($p['sample_scope']['source_context'][$key]);unset($p);$cmp=ReportComparison::compare($bad,$bad);scopeCheck($cmp['status']==='INCOMPARABLE'&&$cmp['changes']===[],'matching malformed '.$key);}

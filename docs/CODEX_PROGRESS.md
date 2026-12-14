@@ -16,6 +16,8 @@
 
 14 декабря проверены [лимиты при постановке P05 в очередь](../verification/local-continuation-2026-12-11/p05-queue-limits/README.md), 20/20 целевых и 677/677 регрессионных проверок. Следующий локальный пакет — сверка смысла доказательств и рекомендаций при подавлении по качеству. Приёмка P05 0/14, NO_GO.
 
+14 декабря исправлен [PDF P05 при подавлении рекомендаций](../verification/local-continuation-2026-12-11/p05-quality-presentation/README.md). Следующий локальный пакет — сверка числового представления в компактном PDF. Сбой старого теста воспроизведён на базе. Приёмка 0/14, NO_GO.
+
 ## Текущий этап: точность SQL-группировок retained datasets
 
 От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.

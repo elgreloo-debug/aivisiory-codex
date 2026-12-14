@@ -1,0 +1,3 @@
+No syntax errors detected in src/ServiceWorkbench/DeclinePdfSections.php
+No syntax errors detected in src/ServiceWorkbench/Pdf.php
+{"status":"PASS","checks":108,"profiles":[{"locale":"en","base_identity":"USER_DECLARED","verified_source":false},{"locale":"ru","base_identity":"USER_DECLARED","verified_source":false},{"locale":"ua","base_identity":"USER_DECLARED","verified_source":false}],"scope":"Supplied source\/filter metadata;not provider authentication or full factor acceptance","database_writes":0,"provider_calls":0}

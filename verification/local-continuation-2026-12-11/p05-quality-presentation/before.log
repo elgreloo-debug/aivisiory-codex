@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: PDF heading describes observations only in /workspace/work/aivisiory-target/tests/decline_source_scope_20261116.php:9
+Stack trace:
+#0 /workspace/work/aivisiory-target/tests/decline_source_scope_20261116.php(32): scopeCheck(false, 'PDF heading des...')
+#1 {main}
+  thrown in /workspace/work/aivisiory-target/tests/decline_source_scope_20261116.php on line 9

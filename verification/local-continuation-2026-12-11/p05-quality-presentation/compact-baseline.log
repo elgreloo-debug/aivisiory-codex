@@ -1,0 +1,5 @@
+PHP Fatal error:  Uncaught RuntimeException: all original finding evidence in /workspace/work/aivisiory-target/tests/decline_compact_pdf_20261113.php:5
+Stack trace:
+#0 /workspace/work/aivisiory-target/tests/decline_compact_pdf_20261113.php(21): dpc(false, 'all original fi...')
+#1 {main}
+  thrown in /workspace/work/aivisiory-target/tests/decline_compact_pdf_20261113.php on line 5

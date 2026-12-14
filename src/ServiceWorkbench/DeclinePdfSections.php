@@ -25,6 +25,11 @@ final class DeclinePdfSections {
   'ru'=>['Общие условия рекомендаций','Наблюдения и рекомендации по датам','Общие условия ниже применяются ко всем рекомендациям этого отчёта. Индивидуальные значения указаны у соответствующей даты.'],
   'uk','ua'=>['Спільні умови рекомендацій','Спостереження та рекомендації за датами','Спільні умови нижче застосовуються до всіх рекомендацій цього звіту. Індивідуальні значення наведено біля відповідної дати.'],
   default=>['Shared recommendation terms','Observations and recommendations by date','The shared terms below apply to every recommendation in this report. Individual values appear with their date.']};}
+ public static function observationsHeading(string $lang):string {return match($lang){
+  'ru'=>'Наблюдения по датам',
+  'uk','ua'=>'Спостереження за датами',
+  default=>'Observations by date',
+ };}
  private static function contract(array $rec,string $lang):array {
   $labels=Text::recommendationLabels($lang);$out=[];
   foreach(['business_impact'=>'impact','estimated_effort'=>'effort','confidence'=>'confidence','verification_method'=>'verification','current_status'=>'status','created_at'=>'created','updated_at'=>'updated','analysis_version'=>'version','data_source'=>'source'] as $field=>$label)if(isset($rec[$field]))$out[$field]=[$labels[$label].': '.RecommendationValueText::value($rec,$label,$rec[$field],$lang)];
@@ -53,7 +58,7 @@ final class DeclinePdfSections {
   $common=$contracts[0]??[];foreach($contracts as $contract)foreach($common as $field=>$lines)if(($contract[$field]??null)!==$lines)unset($common[$field]);
   $out=[];
   if($common){$out[]='';$out[]=$head[0];$out[]=$head[2];foreach($common as $lines)array_push($out,...$lines);}
-  $out[]='';$out[]=$head[1];$t=Text::get($lang);
+  if($r['detail']['alerts']){$out[]='';$out[]=$recs?$head[1]:self::observationsHeading($lang);}$t=Text::get($lang);
   foreach($r['detail']['alerts'] as $i=>$alert){
    $out[]='';$out[]=($i+1).'. '.($alert['previous_date']??'—').' → '.$alert['date'];
    if(isset($r['checks'][$i])){$check=$r['checks'][$i];$out[]=($contentMode&&($check['code']??'')==='SERVICE_OPPORTUNITY'?match($lang){'ru'=>'Снижение показателя','uk','ua'=>'Зниження показника',default=>'Metric decline'}:($check['code']??'')).' — '.$t['status_label'].': '.($contentMode&&($check['status']??'')==='ISSUE'?match($lang){'ru'=>'Требует проверки','uk','ua'=>'Потребує перевірки',default=>'Needs review'}:PdfText::state($check['status']??'NOT_MEASURED',$lang)).' — '.$t['severity'].': '.PdfText::state($check['severity']??'—',$lang);if(isset($check['source'])||isset($check['observed_at']))$out[]=$t['source'].': '.PdfText::source($check['source']??$r['source'],$lang).' · '.($check['observed_at']??$r['observed_at']??'—');foreach(($contentMode?self::observations($check['evidence']??[],$lang):self::genericEvidence($check['evidence']??[],$lang)) as $line)$out[]=$line;foreach(['recommended_fix','recommendation','limitation'] as $key)if(isset($check[$key]))$out[]=$t[$key==='limitation'?'limitation':'recommendation_label'].': '.$check[$key];}
