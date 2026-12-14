@@ -1,0 +1,3 @@
+No syntax errors detected in tests/integration/operator_query_v518.php
+PASS bounded query parsing and10 malformed search/page filters
+PASS 64 query integration checks
