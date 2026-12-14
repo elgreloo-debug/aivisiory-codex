@@ -119,7 +119,8 @@
         "verification/local-continuation-2026-12-11/p05-server-routes/README.md",
         "verification/local-continuation-2026-12-11/p05-queue-limits/README.md",
         "verification/local-continuation-2026-12-11/p05-oracles-input-paths/README.md",
-        "verification/local-continuation-2026-12-11/p05-daily-field-types/README.md"
+        "verification/local-continuation-2026-12-11/p05-daily-field-types/README.md",
+        "verification/local-continuation-2026-12-11/p05-import-quality/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить предикаты контракта со всеми исполнительными поверхностями; сохранить различие пустого/невалидного/нулевого."
@@ -232,7 +233,8 @@
         "verification/decline-missing-scope-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
-        "verification/local-continuation-2026-12-11/p05-source-disclosure/README.md"
+        "verification/local-continuation-2026-12-11/p05-source-disclosure/README.md",
+        "verification/local-continuation-2026-12-11/p05-import-quality/README.md"
       ],
       "remaining_actions": {
         "EXTERNAL": "Подтвердить происхождение/владение/полноту/актуальность реальной выгрузки там, где они обещаются."

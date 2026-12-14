@@ -38,6 +38,16 @@ with sync_playwright() as p:
                 }''', [preflight, size])
                 assert error == expected, (lang, branch, size, error)
                 checks += 1
+            for source_context, is_valid in [(None, False), (['sampled'], False),
+                                             ({'sampled': 'false'}, False), ({'complete': None}, False),
+                                             ({'sampled': True}, True), ({}, True), ([], True)]:
+                error = page.evaluate('''([preflight, sourceContext]) => {
+                    const check = window.eval(preflight + '\\npreflightDeclineSource');
+                    try { check('decline_detection', {_source_context: sourceContext}); return null; }
+                    catch (error) { return error.message; }
+                }''', [preflight, source_context])
+                assert error == (None if is_valid else 'INVALID_SOURCE_CONTEXT'), (lang, branch, source_context)
+                checks += 1
             history = page.locator('#service-field-history')
             hint = history.get_attribute('aria-describedby')
             assert hint and page.locator('#'+hint).is_visible(); checks += 1
