@@ -1,0 +1,122 @@
+[
+  {
+    "name": "guest preview denied",
+    "status": "PASS"
+  },
+  {
+    "name": "owner authenticates",
+    "status": "PASS"
+  },
+  {
+    "name": "member authenticates",
+    "status": "PASS"
+  },
+  {
+    "name": "member cannot preview project purge",
+    "status": "PASS"
+  },
+  {
+    "name": "active project has no removal form",
+    "status": "PASS"
+  },
+  {
+    "name": "owner archives",
+    "status": "PASS"
+  },
+  {
+    "name": "localized deletion preview en",
+    "status": "PASS"
+  },
+  {
+    "name": "localized deletion preview ru",
+    "status": "PASS"
+  },
+  {
+    "name": "localized deletion preview uk",
+    "status": "PASS"
+  },
+  {
+    "name": "purge CSRF required",
+    "status": "PASS"
+  },
+  {
+    "name": "typed hostname required",
+    "status": "PASS"
+  },
+  {
+    "name": "checkbox required",
+    "status": "PASS"
+  },
+  {
+    "name": "operator TOTP authenticates",
+    "status": "PASS"
+  },
+  {
+    "name": "auditor TOTP authenticates",
+    "status": "PASS"
+  },
+  {
+    "name": "operator sets hold",
+    "status": "PASS"
+  },
+  {
+    "name": "held project no destructive form",
+    "status": "PASS"
+  },
+  {
+    "name": "stale unheld plan cannot purge",
+    "status": "PASS"
+  },
+  {
+    "name": "auditor cannot mutate holds",
+    "status": "PASS"
+  },
+  {
+    "name": "operator releases hold",
+    "status": "PASS"
+  },
+  {
+    "name": "confirmed project purge",
+    "status": "PASS"
+  },
+  {
+    "name": "purge repeat idempotent",
+    "status": "PASS"
+  },
+  {
+    "name": "localized account preview en",
+    "status": "PASS"
+  },
+  {
+    "name": "localized account preview ru",
+    "status": "PASS"
+  },
+  {
+    "name": "localized account preview uk",
+    "status": "PASS"
+  },
+  {
+    "name": "account CSRF required",
+    "status": "PASS"
+  },
+  {
+    "name": "account password required",
+    "status": "PASS"
+  },
+  {
+    "name": "account closure completes with disclosure",
+    "status": "PASS"
+  },
+  {
+    "name": "closed session cannot reenter dashboard",
+    "status": "PASS"
+  },
+  {
+    "name": "closed identifier anonymized",
+    "status": "PASS"
+  },
+  {
+    "name": "member still accesses dashboard",
+    "status": "PASS"
+  }
+]

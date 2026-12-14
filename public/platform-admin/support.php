@@ -9,7 +9,7 @@ $lang=AdminLocale::resolve($_GET['lang']??$_POST['lang']??'ru');$t=AdminLocale::
 session_name('AIVISIORY_PLATFORM');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 try{
  $identity=PlatformAuth::requireSession($_SESSION);$db=Db::connect();$q=$db->prepare('SELECT role,enabled FROM platform_administrators WHERE id=?');$q->execute([$identity['id']]);$admin=$q->fetch(PDO::FETCH_ASSOC);
- if(!$admin||!(bool)$admin['enabled']||$admin['role']!==$identity['role'])throw new RuntimeException('ACCESS_REVOKED');
+ if(!$admin||!(bool)$admin['enabled']||$admin['role']!==$identity['role'])throw new RuntimeException('FORBIDDEN');
  if(!in_array($identity['role'],['owner','operator','auditor'],true)){http_response_code(403);exit($t['denied']);}
  $canManage=in_array($identity['role'],['owner','operator'],true);
  if($_SERVER['REQUEST_METHOD']==='POST'){

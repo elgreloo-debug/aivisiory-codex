@@ -15,6 +15,10 @@ try{
  foreach(['operator','auditor'] as $role){$db->prepare('INSERT INTO platform_administrators(email,password_hash,totp_secret_ciphertext,role) VALUES(?,?,?,?)')->execute([$role.'-'.$tag.'@example.invalid','test','not-used-by-service-fixture',$role]);$admins[$role]=(int)$db->lastInsertId();}
  $operator=['platform_admin_id'=>$admins['operator'],'platform_role'=>'operator','platform_2fa'=>true,'platform_authenticated_at'=>time()];$auditor=['platform_admin_id'=>$admins['auditor'],'platform_role'=>'auditor','platform_2fa'=>true,'platform_authenticated_at'=>time()];
  rejectData(fn()=>P::preview($db,$t,$member,$p),'FORBIDDEN','member cannot preview erasure');rejectData(fn()=>P::preview($db,$t,$u,$p2),'FORBIDDEN','cross tenant preview denied');rejectData(fn()=>H::set($db,$auditor,'PROJECT',$p,'DISPUTE'),'FORBIDDEN','auditor cannot set legal hold');
+ $setRole=$db->prepare('UPDATE platform_administrators SET role=? WHERE id=?');
+ $setRole->execute(['auditor',$admins['operator']]);
+ rejectData(fn()=>H::list($db,$operator,'PROJECT',$p),'FORBIDDEN','role change revokes existing legal hold session');
+ $setRole->execute(['operator',$admins['operator']]);
  $plan=P::preview($db,$t,$u,$p);checkData(in_array('ARCHIVE_REQUIRED',$plan['blocked'],true),'active project cannot be purged');ProjectLifecycle::archive($db,$t,$u,$p);$plan=P::preview($db,$t,$u,$p);checkData($plan['blocked']===[],'empty archived project reviewed');
  $input=json_decode(file_get_contents(__DIR__.'/../fixtures/service_inputs_v276.json'),true)['inputs']['keyword_research'];$r=Store::save($db,$t,$u,$p,'keyword_research',$input,bin2hex(random_bytes(16)),'en');Store::save($db,$tb,$other,$p2,'keyword_research',$input,bin2hex(random_bytes(16)),'en');
  rejectData(fn()=>P::purge($db,$t,$u,$p,'example.org',$plan['sha256'],bin2hex(random_bytes(16))),'DELETION_PLAN_CHANGED','new report invalidates reviewed counts');$plan=P::preview($db,$t,$u,$p);rejectData(fn()=>P::purge($db,$t,$u,$p,'wrong.example',$plan['sha256'],bin2hex(random_bytes(16))),'CONFIRMATION_MISMATCH','typed hostname required');

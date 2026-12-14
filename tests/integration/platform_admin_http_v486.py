@@ -105,6 +105,9 @@ try:
         if role != 'owner':
             change_role(role)
             check('access revoked after role change to '+role, request('/aivisiory/admin/projects')[0]==403)
+            for section in ('support', 'data-holds'):
+                check(f'{section} rejects previous session after role change to {role}',
+                      request('/aivisiory/admin/'+section)[0]==403)
             jar.clear()
             status, login, _ = request('/aivisiory/admin/login')
             login_csrf = re.search(r'name="csrf" value="([a-f0-9]+)"', login)
@@ -113,6 +116,9 @@ try:
                 'csrf': login_csrf.group(1), 'email': email, 'password': password, 'totp': code,
             }, True)
             check(role+' can authenticate', status==303)
+        for section in ('support', 'data-holds'):
+            check(f'{role} can read {section} after authentication',
+                  request('/aivisiory/admin/'+section)[0]==200)
         for section, allowed in sections.items():
             expected = 200 if role in allowed else 403
             status, _, _ = request('/aivisiory/admin/'+section)

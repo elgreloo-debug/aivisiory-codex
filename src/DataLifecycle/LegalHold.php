@@ -10,8 +10,8 @@ final class LegalHold {
  }
  public static function assertUnheld(\PDO $db,int $tenant,int $project):void {if(self::activeForProject($db,$tenant,$project))throw new \DomainException('LEGAL_HOLD');}
  private static function admin(\PDO $db,array $session,bool $write):int {
-  $id=PlatformAuth::requireSession($session)['id'];$q=$db->prepare('SELECT enabled,role FROM platform_administrators WHERE id=?'.($write?' FOR UPDATE':''));$q->execute([$id]);$row=$q->fetch(\PDO::FETCH_ASSOC);
-  if(!$row||!(bool)$row['enabled']||!in_array($row['role'],$write?['owner','operator']:['owner','operator','auditor'],true))throw new \RuntimeException('FORBIDDEN');return $id;
+  $identity=PlatformAuth::requireSession($session);$id=$identity['id'];$q=$db->prepare('SELECT enabled,role FROM platform_administrators WHERE id=?'.($write?' FOR UPDATE':''));$q->execute([$id]);$row=$q->fetch(\PDO::FETCH_ASSOC);
+  if(!$row||!(bool)$row['enabled']||$row['role']!==$identity['role']||!in_array($row['role'],$write?['owner','operator']:['owner','operator','auditor'],true))throw new \RuntimeException('FORBIDDEN');return $id;
  }
  public static function activeForProject(\PDO $db,int $tenant,int $project):array {
   $q=$db->prepare("SELECT id,scope,subject_id FROM data_legal_holds WHERE released_at IS NULL AND ((scope='PROJECT' AND subject_id=? AND tenant_id=?) OR (scope='ACCOUNT' AND subject_id IN (SELECT user_id FROM tenant_memberships WHERE tenant_id=?))) ORDER BY id");$q->execute([$project,$tenant,$tenant]);return $q->fetchAll(\PDO::FETCH_ASSOC);
