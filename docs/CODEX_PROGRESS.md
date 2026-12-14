@@ -10,6 +10,8 @@
 
 14 декабря обновлены ссылки реестра 25 классов ввода P05. [Прогон](../verification/local-continuation-2026-12-11/p05-rule-coverage/README.md) — 4481 интеграционная и 2084 целевые проверки. Формальная приёмка 0/14. Следующий пакет — сопоставление правил с путями выполнения для выявления пробелов и приёмка доступности на подходящем стенде.
 
+14 декабря исправлена [предварительная проверка размера ряда P05](../verification/local-continuation-2026-12-11/p05-form-row-boundary/README.md). Chromium 132/132. Сверены 25 классов входа. Следующий пробел — сопоставление общих ограничений с каждым применимым серверным путём. Приёмка P05 0/14, NO_GO.
+
 ## Текущий этап: точность SQL-группировок retained datasets
 
 От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.

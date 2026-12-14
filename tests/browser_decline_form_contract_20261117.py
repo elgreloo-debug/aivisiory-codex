@@ -15,6 +15,7 @@ if (out / 'browser.json').exists():
 schema = json.loads((out / 'schema.json').read_text())
 source = (root / 'public/assets/js/service-workbench.js').read_text()
 functions = source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
+preflight = source[source.index(' function preflightHistory('):source.index(' function profileValue(')]
 checks = 0
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
@@ -27,6 +28,16 @@ with sync_playwright() as p:
         page.evaluate('''([schema,lang,functions])=>{window.c={lang};window.by=id=>document.getElementById(id);window.branchSelections={};window.profileSchema=()=>{const i=branchSelections.decline_detection||0;return {...schema.branches[i],branches:schema.branches,branchIndex:i}};window.syncQueryField=()=>{};window.syncProfileFields=()=>{};window.clearFieldError=()=>{};window.invalidateFileRead=()=>{};window.eval(functions);renderServiceProfile();}''', [schema, lang, functions])
         for branch in [0, 1]:
             page.select_option('#service-input-branch', str(branch))
+            for size, expected in [(None, None), (0, 'INVALID_HISTORY'), (1, 'INVALID_HISTORY'),
+                                   (2, None), (365, None), (366, 'INVALID_HISTORY')]:
+                error = page.evaluate('''([preflight, size]) => {
+                    const check = window.eval(preflight + '\\npreflightHistory');
+                    const input = size === null ? {} : {history: Array(size)};
+                    try { check('decline_detection', input); return null; }
+                    catch (error) { return error.message; }
+                }''', [preflight, size])
+                assert error == expected, (lang, branch, size, error)
+                checks += 1
             history = page.locator('#service-field-history')
             hint = history.get_attribute('aria-describedby')
             assert hint and page.locator('#'+hint).is_visible(); checks += 1
