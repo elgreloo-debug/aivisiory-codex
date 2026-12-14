@@ -169,7 +169,8 @@
         "verification/decline-chain-reconcile-2026-11-17/receipt.json",
         "verification/decline-boundaries-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-11/p05-pdf-reading-order/README.md",
-        "verification/local-continuation-2026-12-11/p05-compact-numeric/README.md"
+        "verification/local-continuation-2026-12-11/p05-compact-numeric/README.md",
+        "verification/local-continuation-2026-12-11/p05-quality-reading-order/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Визуальные переносы и порядок чтения полного набора заявленных PDF."
@@ -186,7 +187,8 @@
         "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-11/p05-keyboard/README.md",
         "verification/local-continuation-2026-12-11/p05-mobile-form/README.md",
-        "verification/local-continuation-2026-12-11/p05-mobile-history/README.md"
+        "verification/local-continuation-2026-12-11/p05-mobile-history/README.md",
+        "verification/local-continuation-2026-12-11/p05-quality-reading-order/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Фактический screen-reader, клавиатура, контраст и PDF/UA."

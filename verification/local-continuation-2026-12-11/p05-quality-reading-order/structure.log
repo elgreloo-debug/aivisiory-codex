@@ -1,0 +1,27 @@
+PASS en-advice language and marked flag
+PASS en-advice ordered marked content matches parent tree
+PASS en-advice expected section and reading order
+PASS en-observations language and marked flag
+PASS en-observations ordered marked content matches parent tree
+PASS en-observations expected section and reading order
+PASS en-zero language and marked flag
+PASS en-zero ordered marked content matches parent tree
+PASS en-zero expected section and reading order
+PASS ru-advice language and marked flag
+PASS ru-advice ordered marked content matches parent tree
+PASS ru-advice expected section and reading order
+PASS ru-observations language and marked flag
+PASS ru-observations ordered marked content matches parent tree
+PASS ru-observations expected section and reading order
+PASS ru-zero language and marked flag
+PASS ru-zero ordered marked content matches parent tree
+PASS ru-zero expected section and reading order
+PASS ua-advice language and marked flag
+PASS ua-advice ordered marked content matches parent tree
+PASS ua-advice expected section and reading order
+PASS ua-observations language and marked flag
+PASS ua-observations ordered marked content matches parent tree
+PASS ua-observations expected section and reading order
+PASS ua-zero language and marked flag
+PASS ua-zero ordered marked content matches parent tree
+PASS ua-zero expected section and reading order
