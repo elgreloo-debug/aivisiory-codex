@@ -1,0 +1,105 @@
+{
+  "source_sha": "fbd084d7c12d28676888be45e599564852733d13",
+  "validator": "veraPDF Greenfield 1.28.2",
+  "profile": "PDF/UA-1",
+  "documents_passed": 12,
+  "documents_total": 12,
+  "results": [
+    {
+      "file": "en-advice.pdf",
+      "sha256": "433d10ad5f5905abc9e255563cbfee430cf18a319def02e84a49a39d6fd14ded",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "6671",
+      "failedChecks": "0"
+    },
+    {
+      "file": "en-observations.pdf",
+      "sha256": "eddbd7716cfeda05896d84a65975078065b7efd9fecca115604fca71ac045234",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "3480",
+      "failedChecks": "0"
+    },
+    {
+      "file": "en-zero.pdf",
+      "sha256": "0137450336beb4e320ad12256a542d86a0421811ebf1d392268b4ae2d48712a4",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "2410",
+      "failedChecks": "0"
+    },
+    {
+      "file": "ru-advice.pdf",
+      "sha256": "53857e7defae3550b579c5f005854964d1e95e791c68a53758fe5ae120463395",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "7746",
+      "failedChecks": "0"
+    },
+    {
+      "file": "ru-observations.pdf",
+      "sha256": "751ab0d91d49e8d474e01260b72dcdee90c03631cb4113ea87290648fa9a1f2e",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "3877",
+      "failedChecks": "0"
+    },
+    {
+      "file": "ru-zero.pdf",
+      "sha256": "d5b7ca7f2f767a3a2f4349a8ce13c37dc3f6ed938d29747f4a4fe9b3bce38378",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "2712",
+      "failedChecks": "0"
+    },
+    {
+      "file": "ua-advice.pdf",
+      "sha256": "95b74a812f1f48a42dc28b3777d0ca5f9250a5f4671db9c486e3dcfdc8e6b9a5",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "7710",
+      "failedChecks": "0"
+    },
+    {
+      "file": "ua-observations.pdf",
+      "sha256": "46377c50b916b1d1aa399a7f35b146fae3622897a2f138dfe5ab51b03cbedf3c",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "3912",
+      "failedChecks": "0"
+    },
+    {
+      "file": "ua-zero.pdf",
+      "sha256": "8feaded4e32585fcb0c573947bb29bd7b7ff5b370a54b6ed782f156c1fc0d232",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "2742",
+      "failedChecks": "0"
+    },
+    {
+      "file": "maximum-en.pdf",
+      "sha256": "1458b8b54c999f4d0946c20bf75a94525c6726fae4ea52173ddc42305b83c263",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "807299",
+      "failedChecks": "0"
+    },
+    {
+      "file": "maximum-ru.pdf",
+      "sha256": "8db194dc247b9914b8299c904d11956d08ffc5012ede0f7784d8bc44ab34f52a",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "898222",
+      "failedChecks": "0"
+    },
+    {
+      "file": "maximum-ua.pdf",
+      "sha256": "56e432cc8a71f4352c22379e3712c14800778ef1b5800c9c9a64043b0861daba",
+      "passedRules": "106",
+      "failedRules": "0",
+      "passedChecks": "889464",
+      "failedChecks": "0"
+    }
+  ]
+}

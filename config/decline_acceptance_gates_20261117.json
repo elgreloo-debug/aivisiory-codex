@@ -188,10 +188,11 @@
         "verification/local-continuation-2026-12-11/p05-keyboard/README.md",
         "verification/local-continuation-2026-12-11/p05-mobile-form/README.md",
         "verification/local-continuation-2026-12-11/p05-mobile-history/README.md",
-        "verification/local-continuation-2026-12-11/p05-quality-reading-order/README.md"
+        "verification/local-continuation-2026-12-11/p05-quality-reading-order/README.md",
+        "verification/local-continuation-2026-12-11/p05-verapdf/README.md"
       ],
       "remaining_actions": {
-        "MANUAL": "Фактический screen-reader, клавиатура, контраст и PDF/UA."
+        "MANUAL": "Пройти полный клавиатурный маршрут и экранный диктор, проверить контраст и ручные критерии PDF/UA."
       },
       "full_gate_remaining": "Осталисьфактическиеscreen-reader/контраст/полнаяклавиатураиPDFUA;машинныйтекстнеравенручнойприёмке."
     },
