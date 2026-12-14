@@ -1,0 +1,3 @@
+{"locale": "en", "rejected_files": 6, "safe_integer_and_threshold": "PASS"}
+{"locale": "ru", "rejected_files": 6, "safe_integer_and_threshold": "PASS"}
+{"locale": "ua", "rejected_files": 6, "safe_integer_and_threshold": "PASS"}

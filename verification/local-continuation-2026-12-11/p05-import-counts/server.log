@@ -1,0 +1,2 @@
+{"status":"PASS","checks":16,"scope":"Content count safe-integer maximum includes float\/exponent forms;legacy descriptive floats unchanged"}
+{"status":"PASS","checks":1376,"cases":40,"locales":4,"scope":"Literal independent semantic oracles;synthetic declared data;not external-source\/full\/manual acceptance"}

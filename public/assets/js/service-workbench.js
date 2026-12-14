@@ -8,7 +8,13 @@
  const syncQueryField=()=>{const active=by('service-select').value==='search_intent'&&Number(branchSelections[by('service-select').value]||0)===0,field=by('service-query-field'),input=by('service-query');field.hidden=!active;input.required=active;if(active&&!input.value.trim()){try{const data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};if(typeof data.query==='string')input.value=data.query;}catch(_){}}};
  function profileSchema(){const schema=(c.service_form_schemas||{})[by('service-select').value]||{branches:[{properties:{},required:[]}]};const branches=schema.branches||[{properties:schema.properties||{},required:schema.required||[]}];const service=by('service-select').value,index=Math.max(0,Math.min(Number(branchSelections[service]||0),branches.length-1));return {...schema,...branches[index],branches,branchIndex:index};}
  function preflightDeclineBranch(service,data){if(service==='decline_detection'&&Object.hasOwn(data,'content_context')&&!Object.hasOwn(profileSchema().properties||{},'content_context'))throw Error('INPUT_BRANCH_MISMATCH');}
- function preflightHistory(service,data){if(service!=='decline_detection'||!Array.isArray(data.history))return;const {minItems,maxItems}=profileSchema().properties?.history||{};if(!Number.isSafeInteger(minItems)||minItems<1||!Number.isSafeInteger(maxItems)||maxItems<minItems)throw Error('SERVICE_UNAVAILABLE');if(data.history.length<minItems||data.history.length>maxItems)throw Error('INVALID_HISTORY');}
+ function preflightHistory(service,data){
+  if(service!=='decline_detection'||!Array.isArray(data.history))return;
+  const {minItems,maxItems,items}=profileSchema().properties?.history||{};
+  if(!Number.isSafeInteger(minItems)||minItems<1||!Number.isSafeInteger(maxItems)||maxItems<minItems)throw Error('SERVICE_UNAVAILABLE');
+  if(data.history.length<minItems||data.history.length>maxItems)throw Error('INVALID_HISTORY');
+  if(items?.properties?.value?.type==='integer'&&data.history.some(point=>!Number.isSafeInteger(point?.value)||point.value<0))throw Error('INVALID_HISTORY');
+ }
  function preflightDeclineSource(service,data){
   if(service!=='decline_detection'||!Object.hasOwn(data,'_source_context'))return;
   const context=data._source_context;

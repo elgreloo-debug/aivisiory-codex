@@ -38,6 +38,15 @@ with sync_playwright() as p:
                 }''', [preflight, size])
                 assert error == expected, (lang, branch, size, error)
                 checks += 1
+            for value, valid_daily in [(9007199254740991, True), (9007199254740992, False),
+                                       (0, True), (-1, False), (80.5, False), ('80', False)]:
+                error = page.evaluate('''([preflight, value]) => {
+                    const check = window.eval(preflight + '\\npreflightHistory');
+                    try { check('decline_detection', {history: [{value: 100}, {value}]}); return null; }
+                    catch (error) { return error.message; }
+                }''', [preflight, value])
+                assert error == ('INVALID_HISTORY' if branch == 1 and not valid_daily else None), (lang, branch, value)
+                checks += 1
             for source_context, is_valid in [(None, False), (['sampled'], False),
                                              ({'sampled': 'false'}, False), ({'complete': None}, False),
                                              ({'sampled': True}, True), ({}, True), ([], True)]:

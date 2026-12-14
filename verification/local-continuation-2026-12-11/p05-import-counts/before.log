@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/work/aivisiory-target/tests/browser_decline_form_contract_20261117.py", line 48, in <module>
+    assert error == ('INVALID_HISTORY' if branch == 1 and not valid_daily else None), (lang, branch, value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('en', 1, 9007199254740992)
