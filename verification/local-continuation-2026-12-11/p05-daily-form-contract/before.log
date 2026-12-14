@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/work/aivisiory-target/tests/browser_decline_form_contract_20261117.py", line 38, in <module>
+    assert (phrase in visible_hint) == (branch == 1), (locale, branch, phrase)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('en', 1, 'consecutive calendar days')

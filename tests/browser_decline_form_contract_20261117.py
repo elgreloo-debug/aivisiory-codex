@@ -31,6 +31,12 @@ with sync_playwright() as p:
             hint = history.get_attribute('aria-describedby')
             assert hint and page.locator('#'+hint).is_visible(); checks += 1
             assert page.locator('#'+hint).inner_text() == schema['branches'][branch]['properties']['history']['description'][locale]; checks += 1
+            daily_days = {'en': 'consecutive calendar days', 'ru': 'календарных дней подряд', 'uk': 'календарних днів поспіль'}
+            daily_values = {'en': 'non-negative integers', 'ru': 'неотрицательные целые числа', 'uk': 'невід’ємні цілі числа'}
+            visible_hint = page.locator('#'+hint).inner_text()
+            for phrase in (daily_days[locale], daily_values[locale], '9 007 199 254 740 991'):
+                assert (phrase in visible_hint) == (branch == 1), (locale, branch, phrase)
+                checks += 1
             assert history.input_value() == ''; checks += 1
             assert history.evaluate('(e)=>e.labels.length') == 1; checks += 1
             history.focus(); assert history.evaluate('(e)=>document.activeElement===e'); checks += 1
