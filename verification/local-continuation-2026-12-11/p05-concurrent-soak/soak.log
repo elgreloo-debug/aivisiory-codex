@@ -1,0 +1,11 @@
+{"elapsed_seconds": 30, "workers_running": 4}
+{"elapsed_seconds": 60, "workers_running": 4}
+{"elapsed_seconds": 90, "workers_running": 4}
+{"elapsed_seconds": 120, "workers_running": 4}
+{"elapsed_seconds": 150, "workers_running": 4}
+{"elapsed_seconds": 180, "workers_running": 4}
+{"elapsed_seconds": 210, "workers_running": 4}
+{"elapsed_seconds": 240, "workers_running": 4}
+{"elapsed_seconds": 270, "workers_running": 4}
+{"elapsed_seconds": 300, "workers_running": 4}
+{"status": "PASS", "cycles": 120, "checks": 848, "elapsed_seconds": 301.091}

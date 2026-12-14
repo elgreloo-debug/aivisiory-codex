@@ -23,7 +23,8 @@
         "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
         "verification/decline-imported-chain-2026-11-17/receipt.json",
         "verification/decline-file-http-2026-11-17/receipt.json",
-        "verification/local-worker-stage-2026-11-17/receipt.json"
+        "verification/local-worker-stage-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-concurrent-soak/results.json"
       ],
       "remaining_actions": {
         "EXTERNAL": "Host/network/deployment и связанные production/provider/finance гейты."
@@ -38,12 +39,14 @@
         "verification/decline-source-http-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "verification/decline-chain-reconcile-2026-11-17/receipt.json",
-        "verification/decline-file-http-2026-11-17/receipt.json"
+        "verification/decline-file-http-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-mobile-form/README.md",
+        "verification/local-continuation-2026-12-11/p05-mobile-history/README.md"
       ],
       "remaining_actions": {
-        "MANUAL": "Safari/Firefox/mobile и ручной пользовательский проход всех заявленных режимов."
+        "MANUAL": "Safari и Firefox, а также ручной пользовательский проход всех заявленных режимов, включая мобильные."
       },
-      "full_gate_remaining": "ActualJSON/CSVdesktopChromium EN/RU/UA/2branches import→save→reopen→reimport/reanalysisPASS;missingmobile/Safari/Firefox/manualallmodeacceptance."
+      "full_gate_remaining": "Импорт JSON/CSV, сохранение, открытие и повтор в настольном Chromium, а также форма и история в мобильном Chromium подтверждены. Нужна ручная приёмка полного набора режимов."
     },
     {
       "id": "service:decline_detection:row_size_time_limits",
@@ -54,7 +57,9 @@
         "verification/http-wall-deadline-2026-11-16/receipt.json",
         "verification/decline-boundaries-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
-        "verification/local-worker-stage-2026-11-17/receipt.json"
+        "verification/local-worker-stage-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-concurrent-soak/results.json",
+        "verification/local-continuation-2026-12-11/p05-maximum-concurrency/README.md"
       ],
       "remaining_actions": {
         "EXTERNAL": "Фактические cgroup/RSS/CPU/network/SLA и deployment."
@@ -86,7 +91,8 @@
         "verification/decline-comparison-semantics-2026-11-17/receipt.json",
         "verification/decline-semantic-gap-review-2026-11-16/receipt.json",
         "verification/decline-registered-mode-2026-11-17/receipt.json",
-        "verification/decline-branch-origins-2026-11-17/receipt.json"
+        "verification/decline-branch-origins-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить каждый числовой/quality-предикат с независимым oracle и явно выявить непокрытые классы."
@@ -137,7 +143,9 @@
         "verification/decline-registered-mode-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "verification/decline-imported-chain-2026-11-17/receipt.json",
-        "verification/local-worker-stage-2026-11-17/receipt.json"
+        "verification/local-worker-stage-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-node-loss/README.md",
+        "verification/local-continuation-2026-12-11/p05-restore/README.md"
       ],
       "remaining_actions": {
         "EXTERNAL": "Эксплуатационная конфигурация, восстановление и связанные финансовые гейты."
@@ -152,7 +160,8 @@
         "verification/pilot-pdf-regression-2026-11-16/receipt.json",
         "verification/decline-comparison-semantics-2026-11-17/receipt.json",
         "verification/decline-chain-reconcile-2026-11-17/receipt.json",
-        "verification/decline-boundaries-2026-11-17/receipt.json"
+        "verification/decline-boundaries-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-pdf-reading-order/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Визуальные переносы и порядок чтения полного набора заявленных PDF."
@@ -166,7 +175,10 @@
       "evidence": [
         "verification/decline-source-http-2026-11-17/receipt.json",
         "verification/decline-chain-reconcile-2026-11-17/receipt.json",
-        "verification/decline-input-quality-matrix-2026-11-17/receipt.json"
+        "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-keyboard/README.md",
+        "verification/local-continuation-2026-12-11/p05-mobile-form/README.md",
+        "verification/local-continuation-2026-12-11/p05-mobile-history/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Фактический screen-reader, клавиатура, контраст и PDF/UA."
@@ -196,7 +208,8 @@
         "verification/decline-source-http-2026-11-17/receipt.json",
         "verification/decline-missing-scope-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
-        "verification/decline-input-quality-matrix-2026-11-17/receipt.json"
+        "verification/decline-input-quality-matrix-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-source-disclosure/README.md"
       ],
       "remaining_actions": {
         "EXTERNAL": "Подтвердить происхождение/владение/полноту/актуальность реальной выгрузки там, где они обещаются."
@@ -211,7 +224,8 @@
         "verification/decline-semantic-gap-review-2026-11-16/receipt.json",
         "verification/decline-comparison-semantics-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
-        "verification/decline-boundaries-2026-11-17/receipt.json"
+        "verification/decline-boundaries-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log"
       ],
       "remaining_actions": {
         "LOCAL": "Согласовать полную факторную область P05 и независимые контрпримеры; daily threshold не заменяет фактор."

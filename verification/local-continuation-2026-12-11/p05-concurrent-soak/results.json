@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "requested_seconds": 300,
+  "elapsed_seconds": 301.091,
+  "workers": [
+    {
+      "status": "PASS",
+      "worker": 0,
+      "seconds": 300.045449067,
+      "cycles": 30,
+      "checks": 212,
+      "report_bytes_written": 169770580,
+      "cycle_ms": {
+        "p95": 772.240331,
+        "max": 879.597417
+      },
+      "warm_rss_bytes": 55148544,
+      "final_rss_bytes": 55394304,
+      "max_sampled_rss_bytes": 57143296,
+      "php_peak_bytes": 45957120,
+      "samples": [
+        {
+          "cycle": 1,
+          "rss_bytes": 51044352,
+          "php_bytes": 25165824
+        },
+        {
+          "cycle": 30,
+          "rss_bytes": 57061376,
+          "php_bytes": 31457280
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "worker": 1,
+      "seconds": 300.032392989,
+      "cycles": 30,
+      "checks": 212,
+      "report_bytes_written": 171496332,
+      "cycle_ms": {
+        "p95": 744.499461,
+        "max": 803.161137
+      },
+      "warm_rss_bytes": 55140352,
+      "final_rss_bytes": 55390208,
+      "max_sampled_rss_bytes": 57065472,
+      "php_peak_bytes": 45981696,
+      "samples": [
+        {
+          "cycle": 1,
+          "rss_bytes": 51027968,
+          "php_bytes": 25165824
+        },
+        {
+          "cycle": 30,
+          "rss_bytes": 56918016,
+          "php_bytes": 31457280
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "worker": 2,
+      "seconds": 300.01992932,
+      "cycles": 30,
+      "checks": 212,
+      "report_bytes_written": 171464045,
+      "cycle_ms": {
+        "p95": 686.895505,
+        "max": 802.460314
+      },
+      "warm_rss_bytes": 55316480,
+      "final_rss_bytes": 55496704,
+      "max_sampled_rss_bytes": 57245696,
+      "php_peak_bytes": 45957120,
+      "samples": [
+        {
+          "cycle": 1,
+          "rss_bytes": 51179520,
+          "php_bytes": 25165824
+        },
+        {
+          "cycle": 30,
+          "rss_bytes": 57163776,
+          "php_bytes": 31457280
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "worker": 3,
+      "seconds": 300.031990483,
+      "cycles": 30,
+      "checks": 212,
+      "report_bytes_written": 169738293,
+      "cycle_ms": {
+        "p95": 680.60952,
+        "max": 792.122968
+      },
+      "warm_rss_bytes": 55357440,
+      "final_rss_bytes": 55533568,
+      "max_sampled_rss_bytes": 57282560,
+      "php_peak_bytes": 45981696,
+      "samples": [
+        {
+          "cycle": 1,
+          "rss_bytes": 51220480,
+          "php_bytes": 25165824
+        },
+        {
+          "cycle": 30,
+          "rss_bytes": 57200640,
+          "php_bytes": 31457280
+        }
+      ]
+    }
+  ],
+  "own_fixture_cleaned": true,
+  "failure": null,
+  "scope": "Four persistent workers, paced one cycle per 10 seconds per worker, 365 points and 358 alerts, alternating origins and locales, write/read/replay/reject/own delete; local application process memory",
+  "provider_calls": 0
+}
