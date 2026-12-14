@@ -53,6 +53,13 @@ try {
         $overhead = strlen(json_encode($tooLarge, JSON_THROW_ON_ERROR));
         $tooLarge['_source_context']['filters']['label'] = str_repeat('x', 1048577 - $overhead);
         $check(strlen(json_encode($tooLarge, JSON_THROW_ON_ERROR)) === 1048577, 'size fixture');
+        $tooManyPoints = $data;
+        $day = new DateTimeImmutable('2024-01-01', new DateTimeZone('UTC'));
+        $tooManyPoints['history'] = [];
+        for ($i = 0; $i < 366; $i++) {
+            $tooManyPoints['history'][] = ['date' => $day->format('Y-m-d'), 'value' => 100];
+            $day = $day->modify('+1 day');
+        }
         $jobs->execute([$user, $project]);
         $before = (int) $jobs->fetchColumn();
         foreach ([[$tooDeep, 'INPUT_DEPTH'], [$tooLarge, 'INPUT_TOO_LARGE']] as [$invalid, $expected]) {
@@ -65,6 +72,15 @@ try {
             $jobs->execute([$user, $project]);
             $check((int) $jobs->fetchColumn() === $before && !$db->inTransaction(), 'Rejection must leave queue unchanged');
         }
+
+        try {
+            $prepare($tooManyPoints);
+            throw new LogicException('Out-of-range history prepared');
+        } catch (DomainException $error) {
+            $check($error->getMessage() === 'REPORT_INPUT_MISMATCH', 'Row overflow cannot reuse a valid report');
+        }
+        $jobs->execute([$user, $project]);
+        $check((int) $jobs->fetchColumn() === $before && !$db->inTransaction(), 'Row overflow leaves queue unchanged');
 
         $job = $prepare($data);
         $repeat = $prepare($data);

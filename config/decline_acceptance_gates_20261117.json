@@ -96,7 +96,8 @@
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log",
         "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md",
-        "verification/local-continuation-2026-12-11/p05-oracle-coverage/README.md"
+        "verification/local-continuation-2026-12-11/p05-oracle-coverage/README.md",
+        "verification/local-continuation-2026-12-11/p05-oracles-input-paths/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить каждый числовой/quality-предикат с независимым oracle и явно выявить непокрытые классы."
@@ -115,7 +116,8 @@
         "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md",
         "verification/local-continuation-2026-12-11/p05-form-row-boundary/README.md",
         "verification/local-continuation-2026-12-11/p05-server-routes/README.md",
-        "verification/local-continuation-2026-12-11/p05-queue-limits/README.md"
+        "verification/local-continuation-2026-12-11/p05-queue-limits/README.md",
+        "verification/local-continuation-2026-12-11/p05-oracles-input-paths/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить предикаты контракта со всеми исполнительными поверхностями; сохранить различие пустого/невалидного/нулевого."

@@ -16,6 +16,10 @@ $cases=[
  ['count-below',true,9007199254740991,7205759403792792,1,-20.0],
  ['count-above',true,9007199254740991,7205759403792793,0,null],
  ['count-zero',true,0,0,0,null],
+ // 100 × (15999 − 20000) / 20000 = −20.005, a half-cent rounding tie.
+ ['daily-rounding-tie',true,20000,15999,1,-20.01],
+ // −19.995 would display as −20.00, but the exact drop misses the threshold.
+ ['daily-just-outside-threshold',true,20000,16001,0,null],
  ['subnormal-percent',false,1e-320,8e-321,1,-20.0],
  ['safe-count-percent',true,9007199254740000,7205309043829264,1,-20.0],
 ];
