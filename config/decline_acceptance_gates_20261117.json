@@ -41,7 +41,8 @@
         "verification/decline-chain-reconcile-2026-11-17/receipt.json",
         "verification/decline-file-http-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-11/p05-mobile-form/README.md",
-        "verification/local-continuation-2026-12-11/p05-mobile-history/README.md"
+        "verification/local-continuation-2026-12-11/p05-mobile-history/README.md",
+        "verification/local-continuation-2026-12-11/p05-comparison-browser/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Safari и Firefox, а также ручной пользовательский проход всех заявленных режимов, включая мобильные."
@@ -131,7 +132,8 @@
         "verification/local-continuation-2026-12-11/p05-zoned-calendar/README.md",
         "verification/local-continuation-2026-12-11/p05-missing-vs-zero/README.md",
         "verification/local-continuation-2026-12-11/p05-zero-queue/README.md",
-        "verification/local-continuation-2026-12-11/p05-zero-comparison/README.md"
+        "verification/local-continuation-2026-12-11/p05-zero-comparison/README.md",
+        "verification/local-continuation-2026-12-11/p05-comparison-browser/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить предикаты контракта со всеми исполнительными поверхностями; сохранить различие пустого/невалидного/нулевого."
