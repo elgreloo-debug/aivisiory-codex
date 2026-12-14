@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../support/DeclineSurfaceCases.php';
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../support/PdfUnicodeText.php';
 require_once __DIR__.'/../../src/Security.php';
@@ -76,6 +77,21 @@ try{
  foreach(['en','ru','ua'] as $lang){
   foreach($cases as $data){$count->execute([$f->tenant]);$before=(int)$count->fetchColumn();foreach([false,true] as $saved){[$status,$reply]=$post($data,$saved,$lang);protocolHttpCheck($status===422,'same HTTP rejection '.($saved?'saved':'stateless').' status='.$status.' response='.substr(json_encode($reply,JSON_UNESCAPED_SLASHES),0,400).' server='.substr((string)file_get_contents($log),-1200));}$count->execute([$f->tenant]);protocolHttpCheck((int)$count->fetchColumn()===$before,'no invalid report');}
   [$status,$reply]=$post($base,false,$lang);protocolHttpCheck($status===200&&$reply['result']['result']['metrics']['alerts']===1,'stateless literal result');protocolHttpCheck($reply['billing_status']==='NOT_BILLABLE'&&$reply['charged_cents']===0,'no charge');
+ }
+ $daily=$base;
+ $daily['content_context']=['page_url'=>'https://example.com/article','metric'=>'clicks','unit'=>'count','timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];
+ foreach(['en','ru','ua'] as $lang){
+  $count->execute([$f->tenant]);$before=(int)$count->fetchColumn();
+  foreach(declineInvalidDailyFields($daily) as $label=>[$invalid,$error]){
+   foreach([false,true] as $saving){
+    [$status,$reply]=$post($invalid,$saving,$lang);
+    protocolHttpCheck($status===422&&($reply['error']??null)===($saving?$error:'INVALID_REQUEST'),'invalid daily field '.$lang.' '.$label.' '.($saving?'saved':'stateless'));
+   }
+  }
+  $count->execute([$f->tenant]);protocolHttpCheck((int)$count->fetchColumn()===$before,'invalid daily fields do not persist');
+  [$status,$reply]=$post($daily,false,$lang);
+  $result=$reply['result']['result']??[];
+  protocolHttpCheck($status===200&&($result['metrics']['alerts']??null)===1&&($result['alerts'][0]['change_percent']??null)==-20,'exact daily threshold after invalid fields');
  }
  // Positive HTTP persistence must create exactly one report and never charge.
  $count->execute([$f->tenant]);$beforeValid=(int)$count->fetchColumn();

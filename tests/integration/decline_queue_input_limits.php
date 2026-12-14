@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/../support/DeclineSurfaceCases.php';
 require_once __DIR__.'/../support/LargeDatasetFixture.php';
 require_once __DIR__.'/../../src/ServiceWorkbench/JobBridge.php';
 require_once __DIR__.'/../../src/Services/JobSupervisor.php';
@@ -81,6 +82,19 @@ try {
         }
         $jobs->execute([$user, $project]);
         $check((int) $jobs->fetchColumn() === $before && !$db->inTransaction(), 'Row overflow leaves queue unchanged');
+
+        if ($daily) {
+            foreach (declineInvalidDailyFields($data) as $label => [$invalid]) {
+                try {
+                    $prepare($invalid);
+                    throw new LogicException('Invalid daily context prepared');
+                } catch (DomainException $error) {
+                    $check($error->getMessage() === 'REPORT_INPUT_MISMATCH', 'Changed daily field '.$label);
+                }
+                $jobs->execute([$user, $project]);
+                $check((int) $jobs->fetchColumn() === $before && !$db->inTransaction(), 'No queued job for '.$label);
+            }
+        }
 
         $job = $prepare($data);
         $repeat = $prepare($data);

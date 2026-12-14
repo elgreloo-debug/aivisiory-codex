@@ -34,6 +34,8 @@
 
 14 декабря [P05 №5 и №6](../verification/local-continuation-2026-12-11/p05-oracles-input-paths/README.md) дополнены двумя независимыми числовыми примерами и проверкой привязки 366 точек к отчёту при постановке в очередь. 1152/1152. Следующая проверка — типы всех полей дневного контекста через HTTP и очередь. Приёмка 0/14, NO_GO.
 
+14 декабря [семь полей дневного контекста P05](../verification/local-continuation-2026-12-11/p05-daily-field-types/README.md) проверены через HTTP и подготовку очереди. 925/925. Открыта проверка неверных деклараций источника в браузерном импорте. Приёмка 0/14, NO_GO.
+
 ## Текущий этап: точность SQL-группировок retained datasets
 
 От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.

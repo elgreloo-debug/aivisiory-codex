@@ -54,3 +54,15 @@ function declineShapeSurfaceCases(array $data,bool $content):array {
  }
  return $cases;
 }
+
+
+/** JSON-representable invalid values for every field of an otherwise valid daily context. */
+function declineInvalidDailyFields(array $data): iterable {
+ foreach ($data['content_context'] as $field => $_) {
+  foreach ([null, false, 0, []] as $index => $value) {
+   $invalid = $data;
+   $invalid['content_context'][$field] = $value;
+   yield $field.'-'.$index => [$invalid, $field === 'timezone' ? 'INVALID_SOURCE_TIMEZONE' : 'INVALID_CONTENT_CONTEXT'];
+  }
+ }
+}
