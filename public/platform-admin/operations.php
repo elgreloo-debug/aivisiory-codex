@@ -38,10 +38,11 @@ try{
  $db=Db::connect();
  $q=$db->prepare('SELECT role,enabled FROM platform_administrators WHERE id=?');
  $q->execute([$identity['id']]);$admin=$q->fetch(PDO::FETCH_ASSOC);
- if(!$admin||!(bool)$admin['enabled']||$admin['role']!==$identity['role'])throw new RuntimeException('ACCESS_REVOKED');
+ if(!$admin||!(bool)$admin['enabled']||$admin['role']!==$identity['role']){http_response_code(403);exit('Access denied');}
  if(!in_array($identity['role'],$access[$view],true)){http_response_code(403);exit('Access denied');}
  $sections=OperationsReadModel::load($db,$view);
 }catch(Throwable $e){
+ if($e instanceof RuntimeException && $e->getMessage()==='PLATFORM_UNAUTHENTICATED'){http_response_code(401);exit('Authentication required');}
  error_log('Platform operations view unavailable: '.get_class($e));
  http_response_code(503);exit('Operations data temporarily unavailable');
 }

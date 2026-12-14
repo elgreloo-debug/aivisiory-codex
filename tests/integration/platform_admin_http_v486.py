@@ -8,7 +8,7 @@ if os.getenv('AIVISIORY_DISPOSABLE_DB')!='YES' or 'dbname=aivisiory_integration_
 secret='GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ'
 password='Platform-owner-'+os.urandom(10).hex()
 tag=os.urandom(8).hex(); email='platform-owner-'+tag+'@example.invalid';customer_email='support-customer-'+tag+'@example.invalid';customer_password='support-test-password'
-env=os.environ.copy();env.update(AIVISIORY_ENV='test',AIVISIORY_PLATFORM_ENCRYPTION_KEY='ab'*32,AIVISIORY_TEST_PLATFORM_PASSWORD=password,AIV_TEST_PLATFORM_EMAIL=email,AIV_TEST_PLATFORM_SECRET=secret,AIV_TEST_SUPPORT_EMAIL=customer_email,AIV_TEST_SUPPORT_PASSWORD=customer_password)
+env=os.environ.copy();env.update(AIVISIORY_ENV='test',AIVISIORY_RATE_SECRET=os.urandom(32).hex(),AIVISIORY_PLATFORM_ENCRYPTION_KEY='ab'*32,AIVISIORY_TEST_PLATFORM_PASSWORD=password,AIV_TEST_PLATFORM_EMAIL=email,AIV_TEST_PLATFORM_SECRET=secret,AIV_TEST_SUPPORT_EMAIL=customer_email,AIV_TEST_SUPPORT_PASSWORD=customer_password)
 seed=r'''<?php
 require 'src/Db.php';require 'src/Platform/PlatformAuth.php';
 $db=\AIVisiory\Infrastructure\Db::connect();
@@ -82,10 +82,51 @@ try:
     customer_csrf=re.search(r'name="csrf" value="([a-f0-9]+)"',customer_notices)
     status,customer_notices,_=customer_request('/aivisiory/dashboard/notifications',{'csrf':customer_csrf.group(1),'action':'read','notification_id':notice_id.group(1),'lang':'en'})
     check('customer can mark support notification as read',status==200 and 'Unread: <strong>0' in customer_notices)
+    sections = {
+        'users': {'owner'},
+        'projects': {'owner', 'operator', 'auditor'},
+        'services': {'owner', 'operator', 'auditor'},
+        'costs': {'owner', 'auditor'},
+        'billing': {'owner', 'auditor'},
+        'jobs': {'owner', 'operator', 'auditor'},
+        'security': {'owner', 'auditor'},
+        'audit': {'owner', 'auditor'},
+        'reports': {'owner', 'operator', 'auditor'},
+    }
+
+    def change_role(role, enabled=True):
+        statement = r'''require 'src/Db.php'; $db=\AIVisiory\Infrastructure\Db::connect();
+        $db->prepare('UPDATE platform_administrators SET role=?, enabled=? WHERE email=?')
+            ->execute([$argv[1], (int)$argv[2], getenv('AIV_TEST_PLATFORM_EMAIL')]);'''
+        subprocess.run(['php', '-r', statement, role, str(int(enabled))],
+                       cwd=ROOT, env=env, check=True, timeout=30)
+
+    for role in ('owner', 'operator', 'auditor'):
+        if role != 'owner':
+            change_role(role)
+            check('access revoked after role change to '+role, request('/aivisiory/admin/projects')[0]==403)
+            jar.clear()
+            status, login, _ = request('/aivisiory/admin/login')
+            login_csrf = re.search(r'name="csrf" value="([a-f0-9]+)"', login)
+            code = subprocess.check_output(['php','-r',r'require "src/Platform/PlatformAuth.php"; echo \AIVisiory\Platform\PlatformAuth::totp($argv[1], intdiv(time(),30));',secret],cwd=ROOT,text=True).strip()
+            status, _, _ = request('/aivisiory/admin/login', {
+                'csrf': login_csrf.group(1), 'email': email, 'password': password, 'totp': code,
+            }, True)
+            check(role+' can authenticate', status==303)
+        for section, allowed in sections.items():
+            expected = 200 if role in allowed else 403
+            status, _, _ = request('/aivisiory/admin/'+section)
+            check(f'{role} {section} returns {expected}, got {status}', status==expected)
+
+    change_role('auditor', enabled=False)
+    check('disabled platform account rejected', request('/aivisiory/admin/projects')[0]==403)
+    jar.clear()
+    check('signed-out platform account rejected', request('/aivisiory/admin/projects')[0]==401)
+
 finally:
     server.terminate();server.wait(timeout=5);serverlog.close()
 out=ROOT/os.getenv('AIVISIORY_AUDIT_DIR','verification/v486');out.mkdir(parents=True,exist_ok=True)
-(out/'platform_admin_http.json').write_text(json.dumps({'scope':'actual local PHP HTTP + isolated MySQL; synthetic owner, TOTP and no external APIs','cases':cases},ensure_ascii=False,indent=2)+'\n')
-cleanup=r'''<?php require 'src/Db.php';$db=\AIVisiory\Infrastructure\Db::connect();$ticket=(int)getenv('AIV_TEST_SUPPORT_TICKET');$tenant=(int)getenv('AIV_TEST_SUPPORT_TENANT');$db->prepare('DELETE FROM support_ticket_messages WHERE ticket_id=?')->execute([$ticket]);$db->prepare('DELETE FROM support_tickets WHERE id=?')->execute([$ticket]);$q=$db->prepare('SELECT id FROM users WHERE email=?');$q->execute([getenv('AIV_TEST_SUPPORT_EMAIL')]);$user=(int)$q->fetchColumn();if($user){$db->prepare('DELETE FROM tenant_memberships WHERE tenant_id=? AND user_id=?')->execute([$tenant,$user]);$db->prepare('DELETE FROM users WHERE id=?')->execute([$user]);}$db->prepare('DELETE FROM tenants WHERE id=?')->execute([$tenant]);$q=$db->prepare('SELECT id FROM platform_administrators WHERE email=?');$q->execute([getenv('AIV_TEST_PLATFORM_EMAIL')]);$id=(int)$q->fetchColumn();if($id){$db->prepare('DELETE FROM platform_admin_audit WHERE admin_id=?')->execute([$id]);$db->prepare('DELETE FROM platform_administrators WHERE id=?')->execute([$id]);}'''
+(out/'platform_admin_http.json').write_text(json.dumps({'scope':'actual local PHP HTTP + isolated MySQL; synthetic platform roles, TOTP and no external APIs','cases':cases},ensure_ascii=False,indent=2)+'\n')
+cleanup=r'''<?php require 'src/Db.php';$db=\AIVisiory\Infrastructure\Db::connect();$ticket=(int)getenv('AIV_TEST_SUPPORT_TICKET');$tenant=(int)getenv('AIV_TEST_SUPPORT_TENANT');$db->prepare('DELETE FROM support_ticket_messages WHERE ticket_id=?')->execute([$ticket]);$db->prepare('DELETE FROM support_tickets WHERE id=?')->execute([$ticket]);$q=$db->prepare('SELECT id FROM users WHERE email=?');$q->execute([getenv('AIV_TEST_SUPPORT_EMAIL')]);$user=(int)$q->fetchColumn();if($user){$db->prepare('DELETE FROM user_notifications WHERE tenant_id=? AND user_id=?')->execute([$tenant,$user]);$db->prepare('DELETE FROM tenant_memberships WHERE tenant_id=? AND user_id=?')->execute([$tenant,$user]);$db->prepare('DELETE FROM users WHERE id=?')->execute([$user]);}$db->prepare('DELETE FROM tenants WHERE id=?')->execute([$tenant]);$q=$db->prepare('SELECT id FROM platform_administrators WHERE email=?');$q->execute([getenv('AIV_TEST_PLATFORM_EMAIL')]);$id=(int)$q->fetchColumn();if($id){$db->prepare('DELETE FROM platform_admin_audit WHERE admin_id=?')->execute([$id]);$db->prepare('DELETE FROM platform_administrators WHERE id=?')->execute([$id]);}'''
 subprocess.run(['php'],input=cleanup,cwd=ROOT,env=env,text=True,capture_output=True,timeout=30,check=True)
 print(json.dumps({'cases':cases},ensure_ascii=False));raise SystemExit(any(x['status']!='PASS' for x in cases))
