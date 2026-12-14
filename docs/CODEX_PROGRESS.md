@@ -197,3 +197,7 @@ D05 включён в HTML-отчёт Page SEO. D05 и G16 подтвержде�
 Локальное покрытие 24.2, 24.4 и ограниченных независимых ожиданий 24.3 выросло с 61/349 до 62/349. На базе ca831f1c прошли 15 MySQL/Chromium сценариев с историей, повтором и PDF. D07 повторно в счётчик не включался. [Логи](../verification/local-continuation-2026-12-11/H10/README.md)
 
 Следующий локальный пакет — G15, сравнение заголовков с явно заданным брендом. Начать с `rg -n 'brand_reference|G15' src/Seo tests/test_brand_*.php`.
+
+
+### G15 Unicode boundary correction (2026-12-14)
+Include Unicode combining marks in literal brand boundaries. PHP 8.4 lint passed for source and new regression test; six isolated module cases passed. No full pipeline or CI acceptance; coverage counts unchanged. Next: G15 pipeline and localized report evidence. No external APIs.

@@ -29,6 +29,6 @@ final class BrandConsistencyEvidence {
  private static function containsBrandLabel(string $title,string $brand):bool {
   if(!preg_match('//u',$title)||!preg_match('//u',$brand))return false;
   $quoted=preg_quote($brand,'~');
-  return preg_match('~(?<![\p{L}\p{N}])'.$quoted.'(?![\p{L}\p{N}])~iu',$title)===1;
+  return preg_match('~(?<![\p{L}\p{N}\p{M}])'.$quoted.'(?![\p{L}\p{N}\p{M}])~iu',$title)===1;
  }
 }
