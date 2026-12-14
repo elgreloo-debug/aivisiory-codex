@@ -18,7 +18,33 @@ foreach(['USER_SUPPLIED_DATA','USER_IMPORTED'] as $origin)foreach(['en','ru','uk
  $pdf=Pdf::render($saved,$lang);$text=$norm(PdfUnicodeText::extract(preg_replace('~/Artifact BMC.*?EMC~s','',$pdf)));$pages=preg_match_all('~/Type /Page\s~',$pdf);
  $legacy=$saved;$legacy['result']['version']='decline-evidence-advice-20261113';dpc(!D::supports($legacy['result']),'legacy uses unchanged generic layout');$old=Pdf::render($legacy,$lang);$oldPages=preg_match_all('~/Type /Page\s~',$old);dpc($pages<$oldPages,'compact has fewer pages than generic same-payload legacy control');
  $head=D::headings($lang);dpc(str_contains($text,$head[0])&&str_contains($text,$head[1]),'localized section headings');$last=-1;
- foreach($r['detail']['alerts'] as $i=>$alert){$needle=($i+1).'. '.$alert['previous_date'].' → '.$alert['date'];$position=strpos($text,$needle);dpc($position!==false&&$position>$last,'all chronological observation headings');$last=$position;$rec=$r['recommendations'][$i];dpc(str_contains($text,$rec['recommendation_id']),'each recommendation ID retained');dpc(str_contains($text,$norm($rec['problem'])),'all individual problems');dpc(str_contains($text,$norm($rec['recommended_fix'])),'all individual fixes');foreach($rec['implementation_steps'] as $step)dpc(str_contains($text,$norm($step)),'all implementation steps');foreach(PdfText::evidence($r['checks'][$i]['evidence'],$lang) as $line)dpc(str_contains($text,$norm($line)),'all original finding evidence');}
+ foreach($r['detail']['alerts'] as $i=>$alert){
+  $needle=($i+1).'. '.$alert['previous_date'].' → '.$alert['date'];
+  $position=strpos($text,$needle);
+  dpc($position!==false&&$position>$last,'all chronological observation headings');
+  $last=$position;
+  $next=$r['detail']['alerts'][$i+1]??null;
+  $end=$next===null?strlen($text):strpos($text,($i+2).'. '.$next['previous_date'].' → '.$next['date'],$position+strlen($needle));
+  dpc($end!==false,'next observation heading found');
+  $finding=substr($text,$position,$end-$position);
+  $rec=$r['recommendations'][$i];
+  dpc(str_contains($text,$rec['recommendation_id']),'each recommendation ID retained');
+  dpc(str_contains($text,$norm($rec['problem'])),'all individual problems');
+  dpc(str_contains($text,$norm($rec['recommended_fix'])),'all individual fixes');
+  foreach($rec['implementation_steps'] as $step)dpc(str_contains($text,$norm($step)),'all implementation steps');
+
+  // Compare the exported evidence to its original numbers, independently of the
+  // production formatter and PHP's precision for casting floats to strings.
+  $evidence=$r['checks'][$i]['evidence'];
+  foreach(['previous','current','change_percent','comparison_days'] as $field){
+   [$label]=PdfText::evidence([$field=>''],$lang);
+   $pattern='~(?:^| )'.preg_quote(rtrim($label),'~').' (-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)(?= |$)~';
+   $matched=preg_match($pattern,$finding,$matches);
+   dpc($matched===1&&(float)json_decode($matches[1],true,512,JSON_THROW_ON_ERROR)===(float)$evidence[$field],'exact finding number '.$field);
+   unset($evidence[$field]);
+  }
+  foreach(PdfText::evidence($evidence,$lang) as $line)dpc(str_contains($finding,$norm($line)),'all nonnumeric finding evidence');
+ }
  dpc(serialize($saved)===$before,'export leaves report immutable');dpc(str_contains($pdf,'/StructTreeRoot')&&str_contains($pdf,'/ParentTree'),'tagged structure retained, not PDF-UA certification');
  $cost=RecommendationValueText::value($r['recommendations'][0],'cost',($r['recommendations'][0]['priority_inputs']['estimated_cost']??$r['recommendations'][0]['cost_basis']),$lang);dpc(substr_count($text,$cost)===1,'shared unknown cost disclosed exactly once');
  $file='compact-'.($origin==='USER_IMPORTED'?'imported':'supplied').'-'.$lang.'.pdf';if($directory!==null){$path=$directory.'/'.$file;if(file_exists($path))throw new RuntimeException('NEW_PROOF_REQUIRED');file_put_contents($path,$pdf);}$profiles[]=['origin'=>$origin,'lang'=>$lang,'pages'=>$pages,'generic_control_pages'=>$oldPages,'pdf_bytes'=>strlen($pdf),'file'=>$file];unset($pdf,$old,$text);

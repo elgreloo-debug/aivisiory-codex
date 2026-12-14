@@ -168,7 +168,8 @@
         "verification/decline-comparison-semantics-2026-11-17/receipt.json",
         "verification/decline-chain-reconcile-2026-11-17/receipt.json",
         "verification/decline-boundaries-2026-11-17/receipt.json",
-        "verification/local-continuation-2026-12-11/p05-pdf-reading-order/README.md"
+        "verification/local-continuation-2026-12-11/p05-pdf-reading-order/README.md",
+        "verification/local-continuation-2026-12-11/p05-compact-numeric/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Визуальные переносы и порядок чтения полного набора заявленных PDF."
@@ -254,7 +255,8 @@
         "verification/decline-imported-chain-2026-11-17/receipt.json",
         "verification/decline-file-http-2026-11-17/receipt.json",
         "verification/local-worker-stage-2026-11-17/receipt.json",
-        "verification/local-continuation-2026-12-11/p05-quality-presentation/README.md"
+        "verification/local-continuation-2026-12-11/p05-quality-presentation/README.md",
+        "verification/local-continuation-2026-12-11/p05-compact-numeric/README.md"
       ],
       "remaining_actions": {
         "MANUAL": "Ручная смысловая и PDF/UA приёмка полного факторного результата."
