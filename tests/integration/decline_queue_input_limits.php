@@ -24,6 +24,21 @@ $check = static function (bool $condition, string $reason) use (&$checks): void 
 $jobs = $db->prepare('SELECT COUNT(*) FROM offline_analysis_jobs WHERE user_id=? AND project_id=?');
 
 try {
+    $empty = Store::save($db, $tenant, $user, $project, 'decline_detection', [], bin2hex(random_bytes(16)), 'en');
+    $unmeasured = Store::get($db, $tenant, $user, $project, $empty['report_id']);
+    $check($unmeasured['result']['status'] === 'NEEDS_DATA' && $unmeasured['result']['metrics'] === [], 'Empty report has no measurements');
+    $jobs->execute([$user, $project]);
+    $before = (int) $jobs->fetchColumn();
+    try {
+        JobBridge::prepare($db, $tenant, $user, $project, $empty['report_id'], [], 'en');
+        throw new LogicException('Unmeasured report prepared');
+    } catch (DomainException $error) {
+        $check($error->getMessage() === 'REPORT_HAS_NO_ANALYSIS', 'Empty report cannot be prepared');
+    }
+    $jobs->execute([$user, $project]);
+    $check((int) $jobs->fetchColumn() === $before && !$db->inTransaction(), 'Empty report created no job');
+    $check(OfflineJobResultStore::read($db, $user, $project, 'report-'.$empty['report_id']) === null, 'Empty report has no worker result');
+
     foreach ([false, true] as $daily) {
         $data = ['history' => [
             ['date' => '2026-01-01', 'value' => 100],
@@ -106,6 +121,21 @@ try {
         $result = OfflineJobResultStore::read($db, $user, $project, $job['job_id']);
         $check($result['metrics']['alerts'] === 1 && $result['detail']['alerts'][0]['change_percent'] == -20, 'Expected report');
         $check(Store::get($db, $tenant, $user, $project, $saved['report_id']) === $source, 'Source report unchanged');
+
+        $zero = $data;
+        $zero['history'][0]['value'] = 0;
+        $zero['history'][1]['value'] = 0;
+        $zero['_input_origin'] = 'USER_IMPORTED';
+        $zeroSaved = Store::save($db, $tenant, $user, $project, 'decline_detection', $zero, bin2hex(random_bytes(16)), 'en');
+        $zeroJob = JobBridge::prepare($db, $tenant, $user, $project, $zeroSaved['report_id'], $zero, 'en');
+        $check(JobBridge::prepare($db, $tenant, $user, $project, $zeroSaved['report_id'], $zero, 'en') === $zeroJob, 'Zero input replay returns the same job');
+        $run = JobSupervisor::run($db, $user, $project, $zeroJob['job_id'], 8);
+        $check($run['status'] === 'SUCCEEDED' && $run['stop_confirmed'], 'Worker accepts measured zero');
+        $check(($run['billing']['decision'] ?? null) === 'NO_BILLING_LINK', 'Zero input is unlinked');
+        $zeroResult = OfflineJobResultStore::read($db, $user, $project, $zeroJob['job_id']);
+        $check(($zeroResult['metrics']['points_checked'] ?? null) === 2 && ($zeroResult['metrics']['alerts'] ?? null) === 0, 'Measured zero result is durable');
+        $check($zeroResult['source'] === 'USER_IMPORTED' && $zeroResult['recommendations'] === [], 'Zero result preserves source and no advice');
+
     }
     echo json_encode(['status' => 'PASS', 'checks' => $checks, 'profiles' => 2], JSON_THROW_ON_ERROR).PHP_EOL;
 } finally {
