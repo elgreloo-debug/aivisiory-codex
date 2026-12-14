@@ -1,0 +1,11 @@
+{
+  "workers": 8,
+  "fresh": 1,
+  "replays": 7,
+  "verification": [
+    {
+      "test": "one credit after concurrent captures",
+      "status": "PASS"
+    }
+  ]
+}

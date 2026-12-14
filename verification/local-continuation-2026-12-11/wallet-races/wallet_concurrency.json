@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "test": "8 connections: one reservation and 7 replays",
+      "status": "PASS"
+    },
+    {
+      "test": "overspend race: exactly 2 successful reservations",
+      "status": "PASS"
+    },
+    {
+      "test": "overspend race: only insufficient balance errors",
+      "status": "PASS"
+    },
+    {
+      "test": "exact balances and ledger after races",
+      "status": "PASS"
+    },
+    {
+      "test": "race: three total operations, two live, all unique keys",
+      "status": "PASS",
+      "details": {
+        "total": 3,
+        "live": "2",
+        "distinct_keys": 3,
+        "live_cents": "800"
+      }
+    },
+    {
+      "test": "race: live reservation total matches locked wallet",
+      "status": "PASS"
+    },
+    {
+      "test": "race: reserve ledger has exactly three debits",
+      "status": "PASS"
+    },
+    {
+      "test": "race: cancel ledger releases exactly one reservation",
+      "status": "PASS"
+    }
+  ]
+}
