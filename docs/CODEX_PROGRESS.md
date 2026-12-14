@@ -46,6 +46,8 @@
 
 14 декабря [форма дневного P05 проверяет предел счётчика](../verification/local-continuation-2026-12-11/p05-import-counts/README.md). Chromium 368/368, PHP 1392/1392 и 21 сквозной сценарий. Следующий доступный пакет — календарные пропуски и ошибки дат при импорте. Приёмка 0/14, NO_GO.
 
+14 декабря [проверен календарь импорта P05](../verification/local-continuation-2026-12-11/p05-import-dates/README.md). Chromium 424/424, PHP 138/138, 15 сквозных сценариев. Следующий пробел — связать локальные проверки календаря с полным критерием №6. Приёмка 0/14, NO_GO.
+
 ## Текущий этап: точность SQL-группировок retained datasets
 
 От canonical `8607e484`: сохранены новые owner/anonymous HTTP GET/CSV проверки владельца. В LargeDataset::groups GSC CTR делился как integer DECIMAL (малые ненулевые значения округлялись до0),position сначала CAST DECIMAL(24,6). Теперь CTR numerator DECIMAL(50,30),position input DECIMAL(38,30): исходная binary64 точность position сохраняется,ratio выводится decimal string до30fraction digits независимо от div_precision_increment. Integer totals/GA4 currency and six-decimal attribution SQL прежние; summary/retained data не переписываются. Это конечная decimal approximation ratios,не математически точная запись бесконечной дроби.

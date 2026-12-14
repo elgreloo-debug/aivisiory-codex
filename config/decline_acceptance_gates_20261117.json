@@ -125,7 +125,8 @@
         "verification/local-continuation-2026-12-11/p05-import-conflicts/README.md",
         "verification/local-continuation-2026-12-11/p05-import-content/README.md",
         "verification/local-continuation-2026-12-11/p05-import-url/README.md",
-        "verification/local-continuation-2026-12-11/p05-import-counts/README.md"
+        "verification/local-continuation-2026-12-11/p05-import-counts/README.md",
+        "verification/local-continuation-2026-12-11/p05-import-dates/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить предикаты контракта со всеми исполнительными поверхностями; сохранить различие пустого/невалидного/нулевого."

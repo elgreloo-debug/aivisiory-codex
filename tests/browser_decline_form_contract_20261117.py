@@ -47,6 +47,22 @@ with sync_playwright() as p:
                 }''', [preflight, value])
                 assert error == ('INVALID_HISTORY' if branch == 1 and not valid_daily else None), (lang, branch, value)
                 checks += 1
+            for dates, expected, daily_only in [
+                (['2024-02-28', '2024-02-29', '2024-03-01'], None, False),
+                (['2026-03-29', '2026-03-30'], None, False),
+                (['2024-02-28', '2024-03-01'], 'INVALID_HISTORY', True),
+                (['2025-02-28', '2025-02-29'], 'INVALID_HISTORY', False),
+                (['2026-01-01', '2026-01-01'], 'INVALID_HISTORY', False),
+                (['2026-01-02', '2026-01-01'], 'INVALID_HISTORY', False),
+                (['2026-01-01', '2026-1-02'], 'INVALID_HISTORY', False),
+            ]:
+                error = page.evaluate('''([preflight, dates]) => {
+                    const check = window.eval(preflight + '\\npreflightDeclineImportDates');
+                    try { check('decline_detection', {history: dates.map(date=>({date,value:100}))}); return null; }
+                    catch (error) { return error.message; }
+                }''', [preflight, dates])
+                assert error == (None if daily_only and branch == 0 else expected), (lang, branch, dates, error)
+                checks += 1
             for source_context, is_valid in [(None, False), (['sampled'], False),
                                              ({'sampled': 'false'}, False), ({'complete': None}, False),
                                              ({'sampled': True}, True), ({}, True), ([], True)]:
