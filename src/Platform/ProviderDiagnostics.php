@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Platform;
+require_once __DIR__.'/PlatformAuth.php';
 /** Fail-closed diagnostics. No paid requests and no false claims of connectivity. */
 final class ProviderDiagnostics {
  public static function inspect(string $provider, array $profile, bool $decryptable=true):array {
@@ -20,8 +21,12 @@ final class ProviderDiagnostics {
   $status=$result['status']??'';
   if($actor<1 || !in_array($status, ['error','incomplete','not_tested','connected'],true))throw new \InvalidArgumentException('INVALID_DIAGNOSTIC');
   if($status==='connected' && (($result['connection_tested']??false)!==true || ($result['authenticated']??false)!==true))throw new \InvalidArgumentException('CONNECTION_NOT_AUTHENTICATED');
-  $q=$db->prepare('INSERT INTO platform_provider_diagnostics (provider,status,error_code,detail,checked_by) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE status=VALUES(status),error_code=VALUES(error_code),detail=VALUES(detail),checked_by=VALUES(checked_by),checked_at=CURRENT_TIMESTAMP');
-  $q->execute([$provider,$result['status'],$result['code'],substr((string)$result['message'],0,700),$actor]);
+  $db->beginTransaction();try{
+   PlatformAuth::lockOwner($db,$actor);
+   $q=$db->prepare('INSERT INTO platform_provider_diagnostics (provider,status,error_code,detail,checked_by) VALUES (?,?,?,?,?) ON DUPLICATE KEY UPDATE status=VALUES(status),error_code=VALUES(error_code),detail=VALUES(detail),checked_by=VALUES(checked_by),checked_at=CURRENT_TIMESTAMP');
+   $q->execute([$provider,$result['status'],$result['code'],substr((string)$result['message'],0,700),$actor]);
+   $db->commit();
+  }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }
  public static function latest(\PDO $db):array {
   $rows=$db->query('SELECT provider,status,error_code,detail,checked_at FROM platform_provider_diagnostics')->fetchAll(\PDO::FETCH_ASSOC);

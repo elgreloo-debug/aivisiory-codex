@@ -189,12 +189,13 @@
       "title": "Роли операторов",
       "completion_condition": "Минимальные права/scope/запреты/аудит операторов проверены.",
       "status": "PARTIAL",
-      "note": "Проверены возвраты и разбор, аудит, девять операционных разделов и отказ при смене роли. Подтверждены смена роли, запрет записи и аудит тарифов и профилей. Осталась итоговая сверка действий и аудита во всех применимых обработчиках.",
+      "note": "Проверены возвраты и разбор, аудит, девять операционных разделов и отказ при смене роли. Подтверждены смена роли, запрет записи и аудит тарифов и профилей. Запись диагностики проверена локально. Остались итоговая сверка действий и аудита по всему критерию и CI.",
       "evidence": [
         "verification/local-continuation-2026-12-11/operator-21/README.md",
         "verification/local-continuation-2026-12-11/operator-routes/README.md",
         "verification/local-continuation-2026-12-11/operator-config/README.md",
         "verification/local-continuation-2026-12-11/operator-writes/README.md",
+        "verification/local-continuation-2026-12-11/operator-diagnostics/README.md",
         "verification/local-continuation-2026-12-11/operator-holds/README.md"
       ]
     },
