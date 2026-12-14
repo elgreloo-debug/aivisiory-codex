@@ -94,7 +94,8 @@
         "verification/decline-registered-mode-2026-11-17/receipt.json",
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log",
-        "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md"
+        "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md",
+        "verification/local-continuation-2026-12-11/p05-oracle-coverage/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сопоставить каждый числовой/quality-предикат с независимым oracle и явно выявить непокрытые классы."
@@ -208,7 +209,8 @@
         "verification/decline-comparison-semantics-2026-11-17/receipt.json",
         "verification/decline-registered-mode-2026-11-17/receipt.json",
         "verification/decline-chain-reconcile-2026-11-17/receipt.json",
-        "verification/local-continuation-2026-12-11/p05-daily-form-contract/README.md"
+        "verification/local-continuation-2026-12-11/p05-daily-form-contract/README.md",
+        "verification/local-continuation-2026-12-11/p05-oracle-coverage/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Сверить полный P05 с ограниченным daily-контрактом, не обещать причинность/качество/тренд."
@@ -241,7 +243,8 @@
         "verification/decline-branch-origins-2026-11-17/receipt.json",
         "verification/decline-boundaries-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-11/p05-concurrent-soak/targeted.log",
-        "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md"
+        "verification/local-continuation-2026-12-11/p05-rule-coverage/README.md",
+        "verification/local-continuation-2026-12-11/p05-oracle-coverage/README.md"
       ],
       "remaining_actions": {
         "LOCAL": "Согласовать полную факторную область P05 и независимые контрпримеры; daily threshold не заменяет фактор."
