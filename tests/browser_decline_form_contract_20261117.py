@@ -47,6 +47,19 @@ with sync_playwright() as p:
                 }''', [preflight, value])
                 assert error == ('INVALID_HISTORY' if branch == 1 and not valid_daily else None), (lang, branch, value)
                 checks += 1
+            for payload, expected in [
+                ({}, 'INVALID_HISTORY'), ({'history': None}, 'INVALID_HISTORY'),
+                ({'history': {'date': '2026-01-01', 'value': 0}}, 'INVALID_HISTORY'),
+                ({'history': [{'date': '2026-01-01', 'value': 0},
+                              {'date': '2026-01-02', 'value': 0}]}, None),
+            ]:
+                error = page.evaluate('''([preflight, data]) => {
+                    const check = window.eval(preflight + '\\npreflightDeclineImportDates');
+                    try { check('decline_detection', data); return null; }
+                    catch (error) { return error.message; }
+                }''', [preflight, payload])
+                assert error == expected, (lang, branch, payload, error)
+                checks += 1
             for dates, expected, daily_only in [
                 (['2024-02-28', '2024-02-29', '2024-03-01'], None, False),
                 (['2026-03-29', '2026-03-30'], None, False),

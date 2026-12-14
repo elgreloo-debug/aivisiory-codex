@@ -17,7 +17,8 @@
  }
  const calendarDateOk=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
  function preflightDeclineImportDates(service,data){
-  if(service!=='decline_detection'||!Array.isArray(data.history))return;
+  if(service!=='decline_detection')return;
+  if(!Array.isArray(data.history))throw Error('INVALID_HISTORY');
   const daily=Object.hasOwn(profileSchema().properties||{},'content_context');
   let previous=null;
   for(const point of data.history){

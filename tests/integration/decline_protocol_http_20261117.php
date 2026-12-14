@@ -93,6 +93,20 @@ try{
   $result=$reply['result']['result']??[];
   protocolHttpCheck($status===200&&($result['metrics']['alerts']??null)===1&&($result['alerts'][0]['change_percent']??null)==-20,'exact daily threshold after invalid fields');
  }
+ // A report without analysis is distinct from a measured zero alert count.
+ [$status,$reply]=$post([],false,'en');
+ protocolHttpCheck($status===422&&($reply['error']??null)==='INVALID_REQUEST','stateless empty input rejected');
+ [$status,$reply]=$post([],true,'en');
+ $unmeasured=$reply['saved']['result']??[];
+ protocolHttpCheck($status===201&&($unmeasured['status']??null)==='NEEDS_DATA','saved empty input requires data');
+ protocolHttpCheck(($unmeasured['metrics']??null)===[]&&($unmeasured['recommendations']??null)===[],'saved empty input has no measurements');
+ $zero=$daily;$zero['history'][0]['value']=0;$zero['history'][1]['value']=0;
+ foreach([false,true] as $saving){
+  [$status,$reply]=$post($zero,$saving,'en');
+  $measured=$saving?($reply['saved']['result']??[]):($reply['result']['result']??[]);
+  protocolHttpCheck($status===($saving?201:200),'zero observations accepted');
+  protocolHttpCheck(($measured['metrics']['points_checked']??null)===2&&($measured['metrics']['alerts']??null)===0,'zero observed alerts are measured '.json_encode($measured['metrics']??null));
+ }
  // Positive HTTP persistence must create exactly one report and never charge.
  $count->execute([$f->tenant]);$beforeValid=(int)$count->fetchColumn();
  [$savedStatus,$savedReply]=$post($base,true,'en');

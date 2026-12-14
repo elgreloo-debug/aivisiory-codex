@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/work/aivisiory-target/tests/browser_decline_form_contract_20261117.py", line 61, in <module>
+    assert error == expected, (lang, branch, payload, error)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: ('en', 0, {}, None)
