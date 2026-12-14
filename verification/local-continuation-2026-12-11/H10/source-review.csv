@@ -1,0 +1,2 @@
+factor_id,source,expected_positive,counterexample_or_zero,scope
+H10,HTML_ONLY,One contact-page link counts one and separate nonempty mailto and tel count two,Empty destinations and unlinked wording produce zero candidates and NOT_MEASURED; missing source evidence gives null count and NOT_MEASURED,BOUNDED

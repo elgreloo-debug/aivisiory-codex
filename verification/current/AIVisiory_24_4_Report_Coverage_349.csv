@@ -180,7 +180,7 @@ H06,H Conversion Rate Optimization,Trust Signals,UNRECONCILED,,,,,,,,,,NOT_CERTI
 H07,H Conversion Rate Optimization,Pricing Clarity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 H08,H Conversion Rate Optimization,Mobile Conversion,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 H09,H Conversion Rate Optimization,Checkout UX,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-H10,H Conversion Rate Optimization,Contact Accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H10,H Conversion Rate Optimization,Contact Accessibility,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/H10/report-coverage.csv,NOT_CERTIFIED
 H11,H Conversion Rate Optimization,Navigation Clarity,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 H12,H Conversion Rate Optimization,Error Handling,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 H13,H Conversion Rate Optimization,Product Information,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M20-M21-H13/report-coverage.csv,NOT_CERTIFIED

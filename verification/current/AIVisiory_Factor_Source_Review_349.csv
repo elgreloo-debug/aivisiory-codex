@@ -180,7 +180,7 @@ H06,H Conversion Rate Optimization,Trust Signals,UNRECONCILED,,,,NOT_ESTABLISHED
 H07,H Conversion Rate Optimization,Pricing Clarity,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 H08,H Conversion Rate Optimization,Mobile Conversion,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 H09,H Conversion Rate Optimization,Checkout UX,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-H10,H Conversion Rate Optimization,Contact Accessibility,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+H10,H Conversion Rate Optimization,Contact Accessibility,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/H10/source-review.csv,"{""source"": ""HTML_ONLY"", ""expected_positive"": ""One contact-page link counts one and separate nonempty mailto and tel count two"", ""counterexample_or_zero"": ""Empty destinations and unlinked wording produce zero candidates and NOT_MEASURED; missing source evidence gives null count and NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 H11,H Conversion Rate Optimization,Navigation Clarity,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 H12,H Conversion Rate Optimization,Error Handling,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 H13,H Conversion Rate Optimization,Product Information,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/M20-M21-H13/source-review.csv,"{""source"": ""HTML_ONLY"", ""signal"": ""Product property declarations"", ""positive_or_boundary"": ""nonblank name observed"", ""counterexample_or_absence"": ""blank name NEEDS_REVIEW; no Product NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
