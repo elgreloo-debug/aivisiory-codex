@@ -1,0 +1,1 @@
+{"status":"PASS","checks":280,"localized_p05_pdf_profiles":3,"scope":"Real HTTP stateless and saved decline EN\/RU\/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive\/recovery controls;size\/depth\/secret rejection and no invalid persistence;numeric\/nocharge unchanged;P05 saved PDF language, structure, content and source limitation EN\/RU\/UA"}
