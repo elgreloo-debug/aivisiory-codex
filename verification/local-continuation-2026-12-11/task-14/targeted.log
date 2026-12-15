@@ -1,0 +1,4 @@
+No syntax errors detected in src/ServiceWorkbench/PdfText.php
+PASS PDF group limit message at 25 and 26 groups across EN/RU/UA/UK
+PASS 399 workspace EN/RU/UA assertions
+{"status":"PASS","checks":13,"scope":"New error messages EN\/RU\/UK\/UA nonempty,UA alias"}

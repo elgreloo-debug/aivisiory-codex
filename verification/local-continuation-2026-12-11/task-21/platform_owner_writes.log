@@ -1,0 +1,18 @@
+PASS fresh provider fixture
+PASS owner diagnostic records actor and offline status
+PASS operator/1 price denied
+PASS operator/1 provider update denied
+PASS operator/1 provider removal denied
+PASS operator/1 diagnostic write denied
+PASS auditor/1 price denied
+PASS auditor/1 provider update denied
+PASS auditor/1 provider removal denied
+PASS auditor/1 diagnostic write denied
+PASS owner/0 price denied
+PASS owner/0 provider update denied
+PASS owner/0 provider removal denied
+PASS owner/0 diagnostic write denied
+PASS profile preserved after denied writes
+PASS profile removal invalidates diagnostic
+PASS only owner price write audited
+PASS only owner provider changes audited

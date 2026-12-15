@@ -1,0 +1,26 @@
+{
+    "scope": "Isolated read-model fixtures; no real money",
+    "operation_rows": 115,
+    "audit_rows": 115,
+    "checks": [
+        "operation page 1",
+        "operation page 2",
+        "operation page 3",
+        "operation page 4",
+        "operation page 5",
+        "operation page 6",
+        "all operations reachable once in stable order",
+        "out of range clamps last page",
+        "charged state count",
+        "cancelled state count",
+        "SQL metacharacters literal",
+        "all audit entries reachable once in stable order",
+        "audit index supports operation scope and id order",
+        "reason filtering",
+        "audit isolated to selected operation",
+        "operator can read",
+        "owner can read",
+        "auditor can read",
+        "disabled admin denied"
+    ]
+}
