@@ -1,0 +1,12 @@
+No syntax errors detected in src/Dashboard/RecentReports.php
+No syntax errors detected in src/ServiceWorkbench/Text.php
+PASS dashboard pagination/date filters
+PASS dashboard localization v206
+
+PASS API tables v488 security/route contracts
+
+{"status":"PASS","checks":13,"scope":"New error messages EN\/RU\/UK\/UA nonempty,UA alias"}
+
+{"status":"PASS","checks":27,"scope":"Opt-in row ceiling, strict flag, GSC\/GA4 native boundaries, localized errors"}
+
+{"status":"PASS","checks":39,"scope":"Measured raw source16MiB boundary, growing source, canonical CSV\/NDJSON\/JSONL\/JSON rows10000\/10001, GSC+GA4 native rows, NO compatibility and locales"}
