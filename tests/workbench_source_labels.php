@@ -39,3 +39,26 @@ foreach (['en' => 'Imported data', 'ru' => 'Импортированные да�
     }
     echo "PASS $lang: report, metrics and evidence source labels; saved evidence unchanged\n";
 }
+
+$expectations = [
+    'en' => ['Supplied data not independently verified', 'Saved record subject to original source limitations', 'Source period not supplied', 'Not measured'],
+    'ru' => ['Предоставленные данные не проверены независимо', 'Сохранённая запись с ограничениями исходного источника', 'Период источника не предоставлен', 'Не измерено'],
+    'ua' => ['Надані дані не перевірено незалежно', 'Збережений запис з обмеженнями початкового джерела', 'Період джерела не надано', 'Не виміряно'],
+];
+$codes = ['USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED', 'SERVER_RECORD_WITH_ORIGINAL_SOURCE_LIMITS', 'SOURCE_PERIOD_NOT_PROVIDED', 'NOT_MEASURED'];
+foreach ($expectations as $lang => $labels) {
+    foreach ($codes as $index => $code) {
+        $candidate = $saved;
+        $candidate['result']['metric_provenance']['clicks']['reliability'] = $code;
+        if ($code === 'NOT_MEASURED') {
+            $candidate['result']['metric_provenance']['clicks']['value'] = null;
+        }
+        $doc = new DOMDocument();
+        $doc->loadHTML('<?xml encoding="UTF-8"><main>'.View::render($candidate, $lang).'</main>', LIBXML_NOERROR | LIBXML_NOWARNING);
+        $metric = (new DOMXPath($doc))->query('//main//dd/small')->item(0)?->textContent ?? '';
+        if (!str_ends_with($metric, $labels[$index]) || str_contains($metric, $code)) {
+            throw new RuntimeException("Wrong reliability label for $code in $lang");
+        }
+    }
+    echo "PASS $lang: all four canonical metric reliability labels\n";
+}

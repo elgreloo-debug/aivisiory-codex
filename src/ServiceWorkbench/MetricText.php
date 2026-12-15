@@ -24,5 +24,22 @@ final class MetricText {
  }
  public static function name(string $key,array $t):string {return implode(' · ',array_map(static fn($p)=>$t[$p]??$p,explode('.',$key)));}
  public static function value(array $m,array $t):string {$v=$m['value'];if(is_float($v)&&($m['unit']??null)==='count')$v=rtrim(rtrim(number_format($v,6,'.',''),'0'),'.');return ($v===null?$t['missing']:(is_bool($v)?$t[$v?'true':'false']:(is_array($v)?json_encode($v,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR):(string)$v))).' '.($t[$m['unit']]??$m['unit']).(!empty($m['currency'])?' '.$m['currency']:'');}
+ public static function reliability(string $value,array $labels,string $lang):string {
+  return match($value){
+   'NOT_MEASURED'=>$labels['missing'],
+   'SOURCE_PERIOD_NOT_PROVIDED'=>$labels['period_missing'],
+   'USER_SUPPLIED_NOT_INDEPENDENTLY_VERIFIED'=>match($lang){
+    'ru'=>'Предоставленные данные не проверены независимо',
+    'uk','ua'=>'Надані дані не перевірено незалежно',
+    default=>'Supplied data not independently verified',
+   },
+   'SERVER_RECORD_WITH_ORIGINAL_SOURCE_LIMITS'=>match($lang){
+    'ru'=>'Сохранённая запись с ограничениями исходного источника',
+    'uk','ua'=>'Збережений запис з обмеженнями початкового джерела',
+    default=>'Saved record subject to original source limitations',
+   },
+   default=>$value,
+  };
+ }
  public static function period(array $m,array $t):string {return ($m['period']['kind']??null)==='ANALYSIS_SNAPSHOT_NOT_SOURCE_PERIOD'?$t['period_missing']:$m['period']['start'].' - '.$m['period']['end'];}
 }
