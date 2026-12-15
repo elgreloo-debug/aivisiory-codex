@@ -1,0 +1,3 @@
+factor_id,service,scenarios,mysql,replay,history,cabinet,pdf,locales,scope
+A11,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED
+A13,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,BOUNDED

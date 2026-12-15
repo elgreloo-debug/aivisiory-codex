@@ -1,0 +1,16 @@
+en mixed saved, evidence/advice checked, replayed, PDF extracted
+en secure saved, evidence/advice checked, replayed, PDF extracted
+en relative saved, evidence/advice checked, replayed, PDF extracted
+en cleartext saved, evidence/advice checked, replayed, PDF extracted
+en empty-query saved, evidence/advice checked, replayed, PDF extracted
+ru mixed saved, evidence/advice checked, replayed, PDF extracted
+ru secure saved, evidence/advice checked, replayed, PDF extracted
+ru relative saved, evidence/advice checked, replayed, PDF extracted
+ru cleartext saved, evidence/advice checked, replayed, PDF extracted
+ru empty-query saved, evidence/advice checked, replayed, PDF extracted
+ua mixed saved, evidence/advice checked, replayed, PDF extracted
+ua secure saved, evidence/advice checked, replayed, PDF extracted
+ua relative saved, evidence/advice checked, replayed, PDF extracted
+ua cleartext saved, evidence/advice checked, replayed, PDF extracted
+ua empty-query saved, evidence/advice checked, replayed, PDF extracted
+PASS 15 persisted reports and 15 replays without duplicates

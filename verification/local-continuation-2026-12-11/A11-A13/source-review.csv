@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,counterexample,scope
+A11,HTML_ONLY,Two literal HTTP image targets in supplied HTTPS page HTML require review,Relative and HTTPS references give measured zero HTTP candidates,HTTP page has zero HTTP-on-HTTPS candidates and missing evidence gives NOT_MEASURED,BOUNDED
+A13,HTML_ONLY,Nonempty saved URL query reports presence and raw byte length,An encoded query retains its encoded length,Missing or empty query gives measured zero and missing URL gives NOT_MEASURED,BOUNDED

@@ -1,0 +1,5 @@
+PASS factor evidence v311
+PASS factor measurement evidence v411 including B01/B02/B03 boundaries (21 cases)
+PASS factor recommendations v318
+PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)
+PASS missing source for A11/A13
