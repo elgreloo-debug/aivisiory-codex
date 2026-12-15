@@ -25,7 +25,7 @@ final class DashboardView {
    $seenProjectIds[$id]=true;$hostname=$p['hostname'];$validProjects[]=$p;
    $options.='<option value="'.$id.'">'.$e($hostname).'</option>';
    $href='/aivisiory/seo-reports?'.$e(http_build_query(['project_id'=>$id,'lang'=>$locale]));
-   $archive=in_array($role,['owner','admin'],true)?'<form method="post" action="/aivisiory/project-archive" class="inline-project-action" onsubmit="return confirm('.json_encode($archiveConfirm,JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).');"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="project_id" value="'.$id.'"><button type="submit">'.$e($archiveLabel).'</button></form>':'';
+   $archive=in_array($role,['owner','admin'],true)?'<form method="post" action="/aivisiory/project-archive" class="inline-project-action" onsubmit="return confirm('.json_encode($archiveConfirm,JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE).');"><input type="hidden" name="lang" value="'.$e($locale).'"><input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="project_id" value="'.$id.'"><button type="submit">'.$e($archiveLabel).'</button></form>':'';
    $items.='<tr><td>'.$e($hostname).'</td><td>'.$e((string)($p['created_at']??'—')).'</td><td><span class="status">'.$e($d['no_analysis']).'</span> <a href="'.$href.'">'.$e($d['open']).'</a>'.$archive.'</td></tr>';
   }
   if($items==='')$items='<tr><td colspan="3">'.$e($d['no_projects']).'</td></tr>';
