@@ -62,3 +62,23 @@ foreach ($expectations as $lang => $labels) {
     }
     echo "PASS $lang: all four canonical metric reliability labels\n";
 }
+
+$billingExpectations = [
+    'en' => ['A verified fixed price exists', 'Paid dispatch is disabled', 'Paid dispatch is disabled'],
+    'ru' => ['Есть подтверждённая фиксированная цена', 'нет подтверждённой цены', 'Платный запуск отключён'],
+    'ua' => ['Є підтверджена фіксована ціна', 'немає підтвердженої ціни', 'Платний запуск вимкнено'],
+];
+$billingStates = ['QUOTE_REQUIRED', 'DISABLED_UNPRICED', 'BILLING_CONFIGURATION_BLOCKED'];
+foreach ($billingExpectations as $lang => $labels) {
+    foreach ($billingStates as $index => $state) {
+        $candidate = $saved;
+        $candidate['result']['billing']['state'] = $state;
+        $doc = new DOMDocument();
+        $doc->loadHTML('<?xml encoding="UTF-8"><main>'.View::render($candidate, $lang).'</main>', LIBXML_NOERROR | LIBXML_NOWARNING);
+        $message = (new DOMXPath($doc))->query('//p[@class="billing-state" and @role="status"]')->item(0)?->textContent ?? '';
+        if (!str_contains($message, $labels[$index]) || str_contains($message, $state)) {
+            throw new RuntimeException("Wrong billing explanation for $state in $lang");
+        }
+    }
+    echo "PASS $lang: explanations for all three local billing states\n";
+}

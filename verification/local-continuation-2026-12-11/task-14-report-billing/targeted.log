@@ -1,0 +1,21 @@
++ php -l src/ServiceWorkbench/View.php
+No syntax errors detected in src/ServiceWorkbench/View.php
++ php tests/workbench_source_labels.php
+PASS en: report, metrics and evidence source labels; saved evidence unchanged
+PASS ru: report, metrics and evidence source labels; saved evidence unchanged
+PASS ua: report, metrics and evidence source labels; saved evidence unchanged
+PASS en: all four canonical metric reliability labels
+PASS ru: all four canonical metric reliability labels
+PASS ua: all four canonical metric reliability labels
+PASS en: explanations for all three local billing states
+PASS ru: explanations for all three local billing states
+PASS ua: explanations for all three local billing states
++ php tests/groq_execution_pdf_20261112.php
+{"status":"PASS","html_checks":3,"generated_locale_fixtures":3,"real_provider_calls":0}
+++ find verification/groq-empty-pdf-runs -name '*.pdf' -size +0c
+++ wc -l
++ test 3 -eq 3
++ php tests/unit/workspace_localization_contract_v523.php
+PASS 399 workspace EN/RU/UA assertions
++ php tests/workbench_error_dictionary_20261116.php
+{"status":"PASS","checks":118,"keys_per_locale":38,"scope":"Complete ServiceWorkbench client error dictionary EN\/RU\/UA anduk alias;not all site translations"}
