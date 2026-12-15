@@ -1,0 +1,7 @@
+PASS 5 URL and topic security checks
+PASS: 32 autonomous CSRF/session/status checks (no DB)
+PASS: 10 session/status assertions
+PASS security regression v383
+PASS link ACL static and HTTP route contract
+platform auth v117 OK
+platform session expiry v384 OK

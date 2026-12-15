@@ -1,0 +1,1 @@
+{"status":"PASS","checks":37,"scope":"Real disposable MySQL P05 report owner isolation, cross-project isolation, revoked project access, history, rollback; not all ACL roles"}
