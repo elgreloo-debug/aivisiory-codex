@@ -1,0 +1,2 @@
+factor_id,source,positive,boundary,counterexample,scope
+A23,HTML_ONLY,One prev and one next yield OBSERVED,A first page with only next or HTML with no declarations yields observed counts,Duplicate next or empty href requires review; absent input signal yields NOT_MEASURED,BOUNDED

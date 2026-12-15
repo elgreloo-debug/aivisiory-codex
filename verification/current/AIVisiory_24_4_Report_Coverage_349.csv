@@ -21,7 +21,7 @@ A19,A Technical SEO,Orphan pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A20,A Technical SEO,Soft 404,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A21,A Technical SEO,Broken links,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A22,A Technical SEO,Hreflang,BOUNDED_RECEIPT,page_seo,3,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A22-N10/report-coverage.csv,NOT_CERTIFIED
-A23,A Technical SEO,Pagination,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A23,A Technical SEO,Pagination,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A23/report-coverage.csv,NOT_CERTIFIED
 A24,A Technical SEO,Structured data validation,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A25,A Technical SEO,Server response stability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A26,A Technical SEO,4xx/5xx errors,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
