@@ -7,7 +7,7 @@ require_once __DIR__.'/ModifiedDateEvidence.php';require_once __DIR__.'/Declarat
  */
 final class FactorEvidence {
  public const VERSION='factor-evidence-20261110-dates';
- public const WORKBENCH_PAGE_FACTORS=['D18','A22','B19','D05','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','B18','I01','I06','I07','N10','A03','A07','A10','A12','A11','A13','A23','N15'];
+ public const WORKBENCH_PAGE_FACTORS=['D18','A22','B19','D05','D06','G09','G14','G15','G16','G18','D07','H10','D08','D09','E03','E04','E17','H02','H05','H18','B18','I01','I06','I07','N10','A03','A07','A10','A12','A11','A13','A23','N15','N11'];
  public static function fromSignals(array $signals):array {
   if(($signals['source']??null)!=='HTML_ONLY')throw new \InvalidArgumentException('HTML_EVIDENCE_REQUIRED');
   $on=self::obj($signals,'on_page');$head=self::obj($signals,'headings');

@@ -1,0 +1,2 @@
+factor_id,source,positive,boundary,counterexample,scope
+N11,HTML_ONLY,Declared en or uk-UA is observed,Alternate count is observed separately from the document tag,Missing blank or syntactically invalid tags require review and absent markup yields NOT_MEASURED,BOUNDED
