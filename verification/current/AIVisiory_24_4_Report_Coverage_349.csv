@@ -26,7 +26,7 @@ A24,A Technical SEO,Structured data validation,BOUNDED_RECEIPT,page_seo,5,PASS,P
 A25,A Technical SEO,Server response stability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A26,A Technical SEO,4xx/5xx errors,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A27,A Technical SEO,Internal crawlability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-A28,A Technical SEO,Content accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A28,A Technical SEO,Content accessibility,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A28-G27-H16-I05/report-coverage.csv,NOT_CERTIFIED
 A29,A Technical SEO,Security-related SEO problems,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A30,A Technical SEO,Duplicate and near-duplicate pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A31,A Technical SEO,Incorrect canonicalization,BOUNDED_RECEIPT,page_seo,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A31-A35/report-coverage.csv,NOT_CERTIFIED
@@ -167,7 +167,7 @@ G23,G AI Visibility / GEO / AEO,Competitor AI Share,UNRECONCILED,,,,,,,,,,NOT_CE
 G24,G AI Visibility / GEO / AEO,AI Brand Visibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G25,G AI Visibility / GEO / AEO,AI Recommendation Presence,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G26,G AI Visibility / GEO / AEO,AI Source Attribution,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-G27,G AI Visibility / GEO / AEO,AI Content Accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+G27,G AI Visibility / GEO / AEO,AI Content Accessibility,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A28-G27-H16-I05/report-coverage.csv,NOT_CERTIFIED
 G28,G AI Visibility / GEO / AEO,AI Answer Coverage,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G29,G AI Visibility / GEO / AEO,Brand Entity Consistency,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 G30,G AI Visibility / GEO / AEO,Structured Information Quality,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/N04-N05-N06-N12-G30/report-coverage.csv,NOT_CERTIFIED
@@ -186,7 +186,7 @@ H12,H Conversion Rate Optimization,Error Handling,UNRECONCILED,,,,,,,,,,NOT_CERT
 H13,H Conversion Rate Optimization,Product Information,BOUNDED_RECEIPT,schema,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/M20-M21-H13/report-coverage.csv,NOT_CERTIFIED
 H14,H Conversion Rate Optimization,Social Proof,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 H15,H Conversion Rate Optimization,Objection Handling,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-H16,H Conversion Rate Optimization,Accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+H16,H Conversion Rate Optimization,Accessibility,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A28-G27-H16-I05/report-coverage.csv,NOT_CERTIFIED
 H17,H Conversion Rate Optimization,A/B Testing Opportunities,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 H18,H Conversion Rate Optimization,Lead Generation,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-forms/report-coverage.csv,NOT_CERTIFIED
 H19,H Conversion Rate Optimization,Conversion Funnel,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
@@ -207,7 +207,7 @@ I01,I UX/UI и пользовательское поведение,Mobile respon
 I02,I UX/UI и пользовательское поведение,Readability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 I03,I UX/UI и пользовательское поведение,Visual hierarchy,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 I04,I UX/UI и пользовательское поведение,Navigation usability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-I05,I UX/UI и пользовательское поведение,Accessibility,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I05,I UX/UI и пользовательское поведение,Accessibility,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A28-G27-H16-I05/report-coverage.csv,NOT_CERTIFIED
 I06,I UX/UI и пользовательское поведение,Form usability,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-labels-search/report-coverage.csv,NOT_CERTIFIED
 I07,I UX/UI и пользовательское поведение,Search and filters,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-labels-search/report-coverage.csv,NOT_CERTIFIED
 I08,I UX/UI и пользовательское поведение,Pop-ups,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED

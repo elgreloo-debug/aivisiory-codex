@@ -1,0 +1,5 @@
+factor_id,source,positive,boundary,counterexample,scope
+A28,HTML_ONLY,Explicit labels and alt yield zero findings,Decorative empty alt and hidden input are excluded,Missing names and broken ARIA references require review; missing input signals give NOT_MEASURED,BOUNDED
+G27,HTML_ONLY,Explicit labels and alt yield zero findings,Decorative empty alt and hidden input are excluded,Missing names and broken ARIA references require review; missing input signals give NOT_MEASURED,BOUNDED
+H16,HTML_ONLY,Explicit labels and alt yield zero findings,Decorative empty alt and hidden input are excluded,Missing names and broken ARIA references require review; missing input signals give NOT_MEASURED,BOUNDED
+I05,HTML_ONLY,Explicit labels and alt yield zero findings,Decorative empty alt and hidden input are excluded,Missing names and broken ARIA references require review; missing input signals give NOT_MEASURED,BOUNDED
