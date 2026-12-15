@@ -1,0 +1,5 @@
+PASS brand consistency explicit-reference measurement, factor and recommendation
+PASS brand input contract, mismatch, recommendations, unverified fallback
+PASS unicode brand boundaries v381
+PASS brand Unicode marks (6 cases)
+PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)

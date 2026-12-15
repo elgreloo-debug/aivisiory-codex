@@ -201,3 +201,9 @@ D05 включён в HTML-отчёт Page SEO. D05 и G16 подтвержде�
 
 ### G15 Unicode boundary correction (2026-12-14)
 Include Unicode combining marks in literal brand boundaries. PHP 8.4 lint passed for source and new regression test; six isolated module cases passed. No full pipeline or CI acceptance; coverage counts unchanged. Next: G15 pipeline and localized report evidence. No external APIs.
+
+## №24. Сквозная проверка G15
+
+На базе 7b234aed повторены шесть Unicode-сценариев и связанные тесты. G15 прошёл 15 сценариев PageReportPipeline, MySQL, кабинета и PDF на EN/RU/UA. Покрытие выросло с 62/349 до 63/349. Технические имена полей доказательств в PDF остаются английскими. [Протокол](../verification/local-continuation-2026-12-11/G15/README.md)
+
+Следующая группа — I01 и B18, признаки viewport и форматирования в HTML.

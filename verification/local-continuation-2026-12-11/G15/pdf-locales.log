@@ -1,0 +1,15 @@
+en unicode-match PASS Status: Observed
+en combining-mark PASS Status: Needs review
+en substring PASS Status: Needs review
+en brand-absent PASS Status: Not measured
+en titles-absent PASS Status: Not measured
+ru unicode-match PASS Состояние: Наблюдение
+ru combining-mark PASS Состояние: Требует проверки
+ru substring PASS Состояние: Требует проверки
+ru brand-absent PASS Состояние: Не измерено
+ru titles-absent PASS Состояние: Не измерено
+ua unicode-match PASS Стан: Спостереження
+ua combining-mark PASS Стан: Потребує перевірки
+ua substring PASS Стан: Потребує перевірки
+ua brand-absent PASS Стан: Не виміряно
+ua titles-absent PASS Стан: Не виміряно

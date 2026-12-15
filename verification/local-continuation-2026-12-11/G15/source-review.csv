@@ -1,0 +1,2 @@
+factor_id,source,positive,boundary,counterexample,scope
+G15,HTML_ONLY,Three Cyrillic title declarations match the explicit brand,Combining marks adjacent to a label prevent a partial match,CANDY does not match AND and missing brand or title yields NOT_MEASURED,BOUNDED
