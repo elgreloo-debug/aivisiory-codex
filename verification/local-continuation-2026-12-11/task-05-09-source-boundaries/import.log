@@ -1,0 +1,2 @@
+{"status":"PASS","checks":16,"scope":"Actual CLI+MySQL, four raw source oversize formats and native\/canonical overrows create no database state,10000-row valid completion and own cleanup"}
+{"status":"PASS","checks":28,"scope":"Actual disposable MySQL: batch\/large 10000 boundary, rollback, replay, finish, legacy >10000 and disabled capacity; own data removed"}

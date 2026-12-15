@@ -1,0 +1,10 @@
+PASS security regression v383
+
+PASS link ACL static and HTTP route contract
+
+{
+    "status": "PASS",
+    "passed": 65,
+    "failed": [],
+    "dom_runtime_available": true
+}

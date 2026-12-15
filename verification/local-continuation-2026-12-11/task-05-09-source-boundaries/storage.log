@@ -1,0 +1,1 @@
+{"status":"PASS","checks":12,"scope":"Isolated staging symlink,permissions,non-file rate cache,hash cleanup,lock release;no data modified"}
