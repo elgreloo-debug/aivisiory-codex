@@ -1,0 +1,2 @@
+factor_id,source,positive,boundary,counterexample,scope
+E01,HTML_ONLY,Two references to /help normalize to one target after dot-segment and fragment handling,External and fragment-only references are excluded; no links yields measured zero,Generic empty and nofollow references each trigger their own review; missing and inconsistent signals yield NOT_MEASURED,BOUNDED

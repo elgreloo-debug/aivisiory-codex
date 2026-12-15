@@ -109,7 +109,7 @@ D18,"D E-E-A-T, качество и доверие",Update dates,BOUNDED_RECEIPT
 D19,"D E-E-A-T, качество и доверие",Reputation signals,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D20,"D E-E-A-T, качество и доверие",Commercial trust,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 D21,"D E-E-A-T, качество и доверие",Potentially misleading claims,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-E01,E Internal Linking и архитектура сайта,Internal linking,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+E01,E Internal Linking и архитектура сайта,Internal linking,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/E01/report-coverage.csv,NOT_CERTIFIED
 E02,E Internal Linking и архитектура сайта,Topic clusters,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 E03,E Internal Linking и архитектура сайта,Breadcrumbs,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED
 E04,E Internal Linking и архитектура сайта,Navigation hierarchy,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/page-seo-navigation/report-coverage.csv,NOT_CERTIFIED

@@ -1,0 +1,6 @@
+PASS factor integrity v414
+PASS factor count consistency v432 (8 cases)
+PASS v400 integrated graph, intent and content gap report
+PASS 38 local factors with independent counts,20 negative and38 missing evidence cases
+PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)
+PASS missing link counts for E01
