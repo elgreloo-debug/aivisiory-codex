@@ -309,7 +309,7 @@ N11,N Local и International SEO,Language localization,UNRECONCILED,,,,NOT_ESTAB
 N12,N Local и International SEO,Currency localization,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/N04-N05-N06-N12-G30/source-review.csv,"{""source"": ""HTML_ONLY"", ""signal"": ""offer currency declaration"", ""positive_or_boundary"": ""nonblank priceCurrency"", ""counterexample_or_absence"": ""blank or missing currency NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 N13,N Local и International SEO,Regional content,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 N14,N Local и International SEO,Translation quality,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-N15,N Local и International SEO,International canonicalization,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+N15,N Local и International SEO,International canonicalization,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/N15/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""One canonical and two valid hreflang declarations are observed"", ""boundary"": ""Missing canonical with hreflang requires review"", ""counterexample"": ""Duplicate language and invalid target require review; no declarations or missing source yields NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 O01,O Analytics и Attribution,Google Search Console,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 O02,O Analytics и Attribution,Google Analytics 4,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 O03,O Analytics и Attribution,PageSpeed Insights,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED

@@ -1,0 +1,2 @@
+factor_id,source,positive,boundary,counterexample,scope
+N15,HTML_ONLY,One canonical and two valid hreflang declarations are observed,Missing canonical with hreflang requires review,Duplicate language and invalid target require review; no declarations or missing source yields NOT_MEASURED,BOUNDED

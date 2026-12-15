@@ -1,0 +1,16 @@
+en valid saved, evidence/advice checked, replayed, PDF extracted
+en duplicate saved, evidence/advice checked, replayed, PDF extracted
+en canonical-missing saved, evidence/advice checked, replayed, PDF extracted
+en bad-target saved, evidence/advice checked, replayed, PDF extracted
+en absent saved, evidence/advice checked, replayed, PDF extracted
+ru valid saved, evidence/advice checked, replayed, PDF extracted
+ru duplicate saved, evidence/advice checked, replayed, PDF extracted
+ru canonical-missing saved, evidence/advice checked, replayed, PDF extracted
+ru bad-target saved, evidence/advice checked, replayed, PDF extracted
+ru absent saved, evidence/advice checked, replayed, PDF extracted
+ua valid saved, evidence/advice checked, replayed, PDF extracted
+ua duplicate saved, evidence/advice checked, replayed, PDF extracted
+ua canonical-missing saved, evidence/advice checked, replayed, PDF extracted
+ua bad-target saved, evidence/advice checked, replayed, PDF extracted
+ua absent saved, evidence/advice checked, replayed, PDF extracted
+PASS 15 persisted reports and 15 replays without duplicates
