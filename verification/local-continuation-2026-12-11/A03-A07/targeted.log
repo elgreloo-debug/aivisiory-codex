@@ -1,0 +1,5 @@
+PASS 11 robots meta policy and report integration checks
+PASS robots consistency DOM integration
+{"status":"PASS","assertions":737,"independent_cases":20,"locales":["en","ru","uk","ua"],"scope":"Canonical syntax and representative UI\/PDF chain; no target fetch or full-service acceptance"}
+PASS factor consistency v413
+PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)

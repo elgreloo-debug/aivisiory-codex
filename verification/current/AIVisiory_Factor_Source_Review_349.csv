@@ -1,11 +1,11 @@
 factor_id,category,factor,evidence_status,source,receipt,receipt_details_json,full_oracle_status,formal_status
 A01,A Technical SEO,HTTP status codes,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A02,A Technical SEO,Indexability,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-A03,A Technical SEO,Meta robots,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+A03,A Technical SEO,Meta robots,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/A03-A07/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""Explicit index and follow retains a false meta noindex flag"", ""boundary"": ""No metadata measures absence of noindex without proving indexability"", ""counterexample"": ""Googlebot noindex requires review and absent source yields NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 A04,A Technical SEO,X-Robots-Tag,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A05,A Technical SEO,robots.txt,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A06,A Technical SEO,XML sitemap,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-A07,A Technical SEO,Canonical URL,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+A07,A Technical SEO,Canonical URL,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/A03-A07/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""A single valid canonical target is observed"", ""boundary"": ""Duplicate canonical declarations or measured zero require review"", ""counterexample"": ""A mailto canonical or absent source yields NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 A08,A Technical SEO,Redirect chains,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A09,A Technical SEO,Redirect loops,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A10,A Technical SEO,HTTP/HTTPS,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED

@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,counterexample,scope
+A03,HTML_ONLY,Explicit index and follow retains a false meta noindex flag,No metadata measures absence of noindex without proving indexability,Googlebot noindex requires review and absent source yields NOT_MEASURED,BOUNDED
+A07,HTML_ONLY,A single valid canonical target is observed,Duplicate canonical declarations or measured zero require review,A mailto canonical or absent source yields NOT_MEASURED,BOUNDED

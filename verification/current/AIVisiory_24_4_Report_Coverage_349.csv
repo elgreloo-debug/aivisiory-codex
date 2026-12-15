@@ -1,11 +1,11 @@
 factor_id,category,factor,evidence_status,service,scenarios,mysql,history,replay,cabinet,pdf,locales,receipt,formal_status
 A01,A Technical SEO,HTTP status codes,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A02,A Technical SEO,Indexability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-A03,A Technical SEO,Meta robots,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A03,A Technical SEO,Meta robots,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A03-A07/report-coverage.csv,NOT_CERTIFIED
 A04,A Technical SEO,X-Robots-Tag,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A05,A Technical SEO,robots.txt,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A06,A Technical SEO,XML sitemap,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-A07,A Technical SEO,Canonical URL,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A07,A Technical SEO,Canonical URL,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A03-A07/report-coverage.csv,NOT_CERTIFIED
 A08,A Technical SEO,Redirect chains,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A09,A Technical SEO,Redirect loops,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A10,A Technical SEO,HTTP/HTTPS,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
