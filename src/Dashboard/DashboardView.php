@@ -7,7 +7,7 @@ use AIVisiory\Navigation\Breadcrumbs;
 final class DashboardView {
  public static function render(array $projects,string $email,string $role,string $csrf,string $locale='ru',int $requestedProjectId=0,array $recentReports=[],string $reportUrl="",string $reportStatus="all",int $reportTotal=0,int $reportPage=1,int $reportPages=1,string $reportFrom="",string $reportTo="",string $reportSort="newest"):string {
   $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
-  if(!in_array($locale,['ru','uk','en'],true))$locale='ru';
+  $locale=DashboardLocalization::locale($locale);
   $dictionary=[
    'ru'=>['no_analysis'=>'Нет подтверждённого анализа','no_projects'=>'Проектов пока нет.','projects'=>'Проекты','added'=>'Добавлен','status'=>'Состояние','open'=>'Открыть отчёты','site'=>'Сайт','add_site'=>'Добавить сайт','domain'=>'Домен сайта','create'=>'Создать проект','projects_count'=>'Проекты','on_page'=>'На этой странице','analyses'=>'SEO-анализы','no_data'=>'Нет подтверждённых данных','after_analysis'=>'После анализа URL','google'=>'Подключения Google','select_project'=>'Выберите проект','logout'=>'Выйти'],
    'uk'=>['no_analysis'=>'Немає підтвердженого аналізу','no_projects'=>'Проєктів поки немає.','projects'=>'Проєкти','added'=>'Додано','status'=>'Стан','open'=>'Відкрити звіти','site'=>'Сайт','add_site'=>'Додати сайт','domain'=>'Домен сайту','create'=>'Створити проєкт','projects_count'=>'Проєкти','on_page'=>'На цій сторінці','analyses'=>'SEO-аналізи','no_data'=>'Немає підтверджених даних','after_analysis'=>'Після аналізу URL','google'=>'Підключення Google','select_project'=>'Виберіть проєкт','logout'=>'Вийти'],
@@ -40,12 +40,12 @@ final class DashboardView {
   $options='<option value="" disabled'.($selectedId===0?' selected':'').'>'.$e($d['select_project']).'</option>'.$options;
   $disabled=$validProjects===[]?' disabled':'';
   $firstId=$selectedId;
-  $googleLabel=$locale==='en'?'Google settings':($locale==='uk'?'Налаштування Google':'Настройки Google');$googleSettingsLink=$firstId>0?'<a href="/aivisiory/google-resources?project_id='.$firstId.'">'.$e($googleLabel).'</a>':$e($googleLabel);
+  $googleLabel=$locale==='en'?'Google settings':($locale==='uk'?'Налаштування Google':'Настройки Google');$googleSettingsLink=$firstId>0?'<a href="/aivisiory/google-resources?'.$e(http_build_query(['project_id'=>$firstId,'lang'=>$locale])).'">'.$e($googleLabel).'</a>':$e($googleLabel);
   $walletLink='<a href="/aivisiory/dashboard/wallet?lang='.$locale.'">'.(['en'=>'Balance & billing','ru'=>'Баланс и платежи','uk'=>'Баланс і платежі'][$locale]).'</a>';
   $settingsLink='<a href="/aivisiory/dashboard/settings?lang='.$locale.'">'.(['en'=>'Settings','ru'=>'Настройки','uk'=>'Налаштування'][$locale]).'</a>';
   $supportLink='<a href="/aivisiory/dashboard/support?lang='.$locale.'">'.(['en'=>'Support','ru'=>'Поддержка','uk'=>'Підтримка'][$locale]).'</a>';
   $notificationsLink='<a href="/aivisiory/dashboard/notifications?lang='.$locale.'">'.(['en'=>'Notifications','ru'=>'Уведомления','uk'=>'Сповіщення'][$locale]).'</a>';
-  $admin=in_array($role,['owner','admin'],true)?'<a href="/aivisiory/account/admin">'.($locale==='en'?'Operations':'Управление').'</a>':'';
+  $admin=in_array($role,['owner','admin'],true)?'<a href="/aivisiory/account/admin?lang='.$e($locale).'">'.$e(['en'=>'Operations','ru'=>'Управление','uk'=>'Керування'][$locale]).'</a>':'';
   $title=$locale==='en'?'Your projects':($locale==='uk'?'Ваші проєкти':'Ваши проекты');$desc=$locale==='en'?'Projects you are authorized to access. Analysis metrics appear only after real jobs complete.':($locale==='uk'?'Тут показані лише доступні вам проєкти. Показники з’являться після реального аналізу.':'Здесь показаны только доступные вам проекты. Метрики появятся после реального выполнения анализа.');
   $crumbs=Breadcrumbs::render([Breadcrumbs::home($locale),['label'=>$locale==='en'?'Dashboard':($locale==='uk'?'Панель':'Личный кабинет')]],$locale);
   $switcher='<form method="get" action="/aivisiory/dashboard" class="project-switcher"><input type="hidden" name="lang" value="'.$e($locale).'"><label for="active-project">'.$e($d['select_project']).'</label><select id="active-project" name="project_id"'.$disabled.'>'.$options.'</select><button type="submit"'.$disabled.'>'.$e($locale==='en'?'Select':($locale==='uk'?'Обрати':'Выбрать')).'</button></form>';

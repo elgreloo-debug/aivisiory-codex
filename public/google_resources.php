@@ -23,6 +23,7 @@ $copy = [
     'uk'=>['home'=>'Головна','dashboard'=>'Кабінет','title'=>'Google Search Console та Analytics','intro'=>'Зовнішнє підключення Google призупинено до окремого погодження. Ця сторінка не надсилає OAuth- або API-запитів.','paused'=>'Синхронізація даних Google недоступна. Можна переглянути збережені локальні прив’язки або видалити збережене підключення.','empty'=>'Підключених облікових записів Google немає.','connection'=>'Обліковий запис Google','disconnect'=>'Видалити збережене підключення','confirm'=>'Видалити збережене підключення з AIVisiory?','language'=>'Мова','access'=>'Після ввімкнення доступ до Search Console та Analytics буде лише для читання.'],
 ];
 $lang = $_GET['lang'] ?? $_SESSION['locale'] ?? 'en';
+if ($lang === 'ua') $lang = 'uk';
 if (!is_string($lang) || !isset($copy[$lang])) $lang = 'en';
 $t = $copy[$lang];
 $e = static fn(mixed $value): string => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -64,7 +65,7 @@ try {
     http_response_code(403);
     exit($lang === 'en' ? 'Access denied or project unavailable' : ($lang === 'uk' ? 'Немає доступу до проєкту' : 'Нет доступа к проекту'));
 }
-$crumbs = Breadcrumbs::render([['label'=>$t['home'],'url'=>'/aivisiory/'.$lang.'/'],['label'=>$t['dashboard'],'url'=>'/aivisiory/dashboard?lang='.$lang],['label'=>$t['title']]]);
+$crumbs = Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$t['dashboard'],'url'=>'/aivisiory/dashboard?lang='.$lang],['label'=>$t['title']]], $lang);
 ?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AIVisiory — <?=$e($t['title'])?></title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head><body><main class="shell">
 <?=$crumbs?><nav class="locale-switch" aria-label="<?=$e($t['language'])?>"><a href="?project_id=<?=$project?>&lang=en" lang="en">EN</a> · <a href="?project_id=<?=$project?>&lang=ru" lang="ru">RU</a> · <a href="?project_id=<?=$project?>&lang=uk" lang="uk">UA</a></nav>
 <p><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>">← <?=$e($t['dashboard'])?></a></p><h1><?=$e($t['title'])?></h1><p><?=$e($t['intro'])?></p><p class="notice" role="status"><?=$e($t['paused'])?></p><p><?=$e($t['access'])?></p>

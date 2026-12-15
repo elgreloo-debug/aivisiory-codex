@@ -1,0 +1,11 @@
+PASS localized breadcrumb query allowlist and unsafe URL rejection
+
+v120 public DocumentRoot route parity OK: 100 routes
+
+v119 clean app route contract OK: 100 routes
+
+OK: 78 localized page renders; locale and page rejection passed
+
+{"status":"PASS","checks":19,"scope":"Independent sitemap\/header\/pagination and draft validation contracts; no writes\/API"}
+
+{"status":"PASS","checks":106,"scope":"Blog locale completeness, public URLs, input allowlists"}

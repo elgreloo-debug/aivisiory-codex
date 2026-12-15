@@ -2,6 +2,9 @@
 declare(strict_types=1);
 namespace AIVisiory\Dashboard;
 final class DashboardLocalization {
+ public static function locale(mixed $value):string {
+  return $value==='ua'?'uk':(is_string($value)&&in_array($value,['en','ru','uk'],true)?$value:'ru');
+ }
  public static function translate(string $html,string $locale):string {
   if($locale==='ru')return $html;
   $map=[
