@@ -8,9 +8,9 @@ A06,A Technical SEO,XML sitemap,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A07,A Technical SEO,Canonical URL,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/A03-A07/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""A single valid canonical target is observed"", ""boundary"": ""Duplicate canonical declarations or measured zero require review"", ""counterexample"": ""A mailto canonical or absent source yields NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 A08,A Technical SEO,Redirect chains,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A09,A Technical SEO,Redirect loops,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-A10,A Technical SEO,HTTP/HTTPS,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+A10,A Technical SEO,HTTP/HTTPS,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/A10-A12/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""Saved HTTPS URL records https"", ""boundary"": ""Scheme is derived from the saved URL without network access"", ""counterexample"": ""HTTP needs review and missing or unsupported URL gives NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 A11,A Technical SEO,Mixed content,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-A12,A Technical SEO,URL structure,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+A12,A Technical SEO,URL structure,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/A10-A12/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""Saved URL records the path and its byte length"", ""boundary"": ""Empty path maps to slash and percent encoding is preserved"", ""counterexample"": ""Query is excluded from the path and missing or unsupported URL gives NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 A13,A Technical SEO,URL parameters,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A14,A Technical SEO,Duplicate URLs,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 A15,A Technical SEO,JavaScript rendering,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED

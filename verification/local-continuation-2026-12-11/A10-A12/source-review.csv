@@ -1,0 +1,3 @@
+factor_id,source,positive,boundary,counterexample,scope
+A10,HTML_ONLY,Saved HTTPS URL records https,Scheme is derived from the saved URL without network access,HTTP needs review and missing or unsupported URL gives NOT_MEASURED,BOUNDED
+A12,HTML_ONLY,Saved URL records the path and its byte length,Empty path maps to slash and percent encoding is preserved,Query is excluded from the path and missing or unsupported URL gives NOT_MEASURED,BOUNDED
