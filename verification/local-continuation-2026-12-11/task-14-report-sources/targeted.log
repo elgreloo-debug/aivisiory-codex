@@ -1,0 +1,16 @@
++ php -l src/ServiceWorkbench/Text.php
+No syntax errors detected in src/ServiceWorkbench/Text.php
++ php -l src/ServiceWorkbench/View.php
+No syntax errors detected in src/ServiceWorkbench/View.php
++ php -l tests/workbench_source_labels.php
+No syntax errors detected in tests/workbench_source_labels.php
++ php tests/workbench_source_labels.php
+PASS en: report, metrics and evidence source labels; saved evidence unchanged
+PASS ru: report, metrics and evidence source labels; saved evidence unchanged
+PASS ua: report, metrics and evidence source labels; saved evidence unchanged
++ php tests/comparison_source_context_20261110.php
+{"status":"PASS","assertions":193,"scope":"Invalid\/missing source context on either side;no manufactured changes;HTML\/PDF locale andimmutable evidence"}
++ php tests/service_workbench_v276.php
+PASS service workbench v276: 201 assertions,39 bounded operations; no provider calls or full-service certificate
++ php tests/decline_origin_parity_20261113.php
+{"status":"PASS","checks":169,"scope":"Both declared local origins:bounded budgets,provenance,numeric parity,unverified data,readable immutable HTML EN\/RU\/UA;other scopes unchanged"}
