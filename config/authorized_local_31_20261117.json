@@ -126,8 +126,11 @@
       "id": 13,
       "title": "Состояния интерфейса",
       "completion_condition": "Loading/error/empty/offline,retry/mobile состояния приняты.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "COMPLETE_LOCAL",
+      "note": "Подтверждены пустое состояние, загрузка, ошибка сессии, офлайн, повтор и мобильный кабинет EN/RU/UA.",
+      "evidence": [
+        "verification/local-continuation-2026-12-11/task-13/README.md"
+      ]
     },
     {
       "id": 14,
@@ -287,7 +290,7 @@
       "note": "Существующая частичная реализация не равна полной приёмке пункта."
     }
   ],
-  "completed": 12,
+  "completed": 13,
   "total": 31,
   "count_policy": "Считать только весь completion_condition,не проверки или scoped подпакеты. Не является процентом проекта.",
   "full_services": "0/35",
