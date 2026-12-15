@@ -8,6 +8,14 @@ final class SupplementalEvidence {
  public const MAX_CITATIONS=10;
  public static function sections(string $service,array $detail,string $lang):array {
   $t=MetricText::labels($lang);$sections=[];$execution=GroqExecutionPresentation::section($detail,$lang);if($execution!==null)$sections[]=$execution;
+  if(in_array($service,['gsc','ga4'],true)&&is_array($detail['imported_metric_evidence']??null)){
+   foreach($detail['imported_metric_evidence'] as $observation){
+    if(!is_array($observation)||($observation['status']??null)!=='OBSERVATION_ONLY'||($observation['certified_factor']??null)!==false)continue;
+    $expectedCode=$service==='gsc'?'IMPORTED_GSC_CTR':'IMPORTED_GA4_CONVERSION_RATE';
+    if(($observation['code']??null)!==$expectedCode||!is_string($observation['finding']??null)||!is_string($observation['recommended_next_step']??null))continue;
+    $sections[]=['title'=>$service==='gsc'?'CTR':$t['conversion_rate'],'lines'=>[$observation['finding'],$observation['recommended_next_step']]];
+   }
+  }
   if($service==='ai_mentions'&&!empty($detail['observations'])&&is_array($detail['observations'])){
    $lines=[$t['entity'].': '.($detail['entity']??$t['missing'])];$omitted=count($detail['observations'])>self::MAX_OBSERVATIONS;
    foreach(array_slice($detail['observations'],0,self::MAX_OBSERVATIONS) as $i=>$row){

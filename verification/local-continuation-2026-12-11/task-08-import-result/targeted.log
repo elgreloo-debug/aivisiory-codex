@@ -1,0 +1,6 @@
+PASS analytics evidence v293
+PASS native GSC/GA4 weighted results, minor units, timezone, sampling/completeness safeguards
+PASS 10 metric contract assertions
+PASS 10 negative contract assertions
+PASS 6 safe total assertions
+{"status":"PASS","checks":72,"scope":"HTML comparison section and actual PDF localized states\/change\/limitations,immutable stored codes EN\/RU\/UK\/UA"}
