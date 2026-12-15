@@ -51,7 +51,7 @@ B14,B On-Page SEO,Image Alt,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B15,B On-Page SEO,Image Filename,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B16,B On-Page SEO,Internal Anchor Text,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B17,B On-Page SEO,External References,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-B18,B On-Page SEO,Content Formatting,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+B18,B On-Page SEO,Content Formatting,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/B18-I01/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""Rich markup counts 1 paragraph 1 list 2 items 1 table 1 emphasis and 1 quote"", ""boundary"": ""Empty formatting gives measured zero counts"", ""counterexample"": ""Orphan list item and missing formatting evidence give NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 B19,B On-Page SEO,FAQ Content,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/B19-G14/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""One question heading followed by a paragraph yields one nearby answer candidate and OBSERVED"", ""boundary"": ""Question followed immediately by another heading yields one missing candidate and NEEDS_REVIEW"", ""counterexample"": ""A question in plain paragraph text has zero question headings and NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 B20,B On-Page SEO,Duplicate Content,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 B21,B On-Page SEO,Topical Relevance,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
@@ -203,7 +203,7 @@ H29,H Conversion Rate Optimization,Funnel Drop-off,UNRECONCILED,,,,NOT_ESTABLISH
 H30,H Conversion Rate Optimization,Qualified Lead Rate,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 H31,H Conversion Rate Optimization,Revenue,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 H32,H Conversion Rate Optimization,"Profit, если данные доступны",UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
-I01,I UX/UI и пользовательское поведение,Mobile responsiveness,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
+I01,I UX/UI и пользовательское поведение,Mobile responsiveness,BOUNDED_RECEIPT,HTML_ONLY,verification/local-continuation-2026-12-11/B18-I01/source-review.csv,"{""source"": ""HTML_ONLY"", ""positive"": ""A viewport declaration yields one observed declaration"", ""boundary"": ""Two viewport declarations are counted but do not establish a responsive layout"", ""counterexample"": ""HTML without viewport gives a measured zero and NEEDS_REVIEW; missing signal gives NOT_MEASURED"", ""scope"": ""BOUNDED""}",NOT_ESTABLISHED,NOT_CERTIFIED
 I02,I UX/UI и пользовательское поведение,Readability,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 I03,I UX/UI и пользовательское поведение,Visual hierarchy,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED
 I04,I UX/UI и пользовательское поведение,Navigation usability,UNRECONCILED,,,,NOT_ESTABLISHED,NOT_CERTIFIED

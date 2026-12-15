@@ -1,0 +1,15 @@
+en rich PASS Status: Observed Status: Observed
+en multiple-viewport PASS Status: Observed Status: Observed
+en no-viewport PASS Status: Observed Status: Needs review
+en empty-formatting PASS Status: Observed Status: Observed
+en orphan-list-item PASS Status: Not measured Status: Needs review
+ru rich PASS Состояние: Наблюдение Состояние: Наблюдение
+ru multiple-viewport PASS Состояние: Наблюдение Состояние: Наблюдение
+ru no-viewport PASS Состояние: Наблюдение Состояние: Требует проверки
+ru empty-formatting PASS Состояние: Наблюдение Состояние: Наблюдение
+ru orphan-list-item PASS Состояние: Не измерено Состояние: Требует проверки
+ua rich PASS Стан: Спостереження Стан: Спостереження
+ua multiple-viewport PASS Стан: Спостереження Стан: Спостереження
+ua no-viewport PASS Стан: Спостереження Стан: Потребує перевірки
+ua empty-formatting PASS Стан: Спостереження Стан: Спостереження
+ua orphan-list-item PASS Стан: Не виміряно Стан: Потребує перевірки

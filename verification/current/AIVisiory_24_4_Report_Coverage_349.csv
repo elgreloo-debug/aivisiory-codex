@@ -51,7 +51,7 @@ B14,B On-Page SEO,Image Alt,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 B15,B On-Page SEO,Image Filename,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 B16,B On-Page SEO,Internal Anchor Text,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 B17,B On-Page SEO,External References,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-B18,B On-Page SEO,Content Formatting,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+B18,B On-Page SEO,Content Formatting,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/B18-I01/report-coverage.csv,NOT_CERTIFIED
 B19,B On-Page SEO,FAQ Content,BOUNDED_RECEIPT,page_seo,4,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/B19-G14/report-coverage.csv,NOT_CERTIFIED
 B20,B On-Page SEO,Duplicate Content,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 B21,B On-Page SEO,Topical Relevance,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
@@ -203,7 +203,7 @@ H29,H Conversion Rate Optimization,Funnel Drop-off,UNRECONCILED,,,,,,,,,,NOT_CER
 H30,H Conversion Rate Optimization,Qualified Lead Rate,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 H31,H Conversion Rate Optimization,Revenue,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 H32,H Conversion Rate Optimization,"Profit, если данные доступны",UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-I01,I UX/UI и пользовательское поведение,Mobile responsiveness,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+I01,I UX/UI и пользовательское поведение,Mobile responsiveness,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/B18-I01/report-coverage.csv,NOT_CERTIFIED
 I02,I UX/UI и пользовательское поведение,Readability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 I03,I UX/UI и пользовательское поведение,Visual hierarchy,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 I04,I UX/UI и пользовательское поведение,Navigation usability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED

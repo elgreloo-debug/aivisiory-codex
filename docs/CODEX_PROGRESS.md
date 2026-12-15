@@ -207,3 +207,9 @@ Include Unicode combining marks in literal brand boundaries. PHP 8.4 lint passed
 На базе 7b234aed повторены шесть Unicode-сценариев и связанные тесты. G15 прошёл 15 сценариев PageReportPipeline, MySQL, кабинета и PDF на EN/RU/UA. Покрытие выросло с 62/349 до 63/349. Технические имена полей доказательств в PDF остаются английскими. [Протокол](../verification/local-continuation-2026-12-11/G15/README.md)
 
 Следующая группа — I01 и B18, признаки viewport и форматирования в HTML.
+
+## №24. Форматирование и viewport
+
+B18 и I01 добавлены в сохраняемые наблюдения Page SEO. На базе bf0ac724 с этим изменением прошли 15 сквозных сценариев на EN/RU/UA и 40/40 шагов объединённой локальной регрессии. 24.2, 24.4 и ограниченные ожидания 24.3 выросли до 65/349. [Протокол](../verification/local-continuation-2026-12-11/B18-I01/README.md)
+
+Следующий пакет — A03 и A07, meta robots и canonical в Page SEO. Первая команда: `rg -n "A03|A07|WORKBENCH_PAGE_FACTORS" src/Seo/FactorEvidence.php`. Требуются только декларации HTML, фактическая индексируемость и выбор canonical внешней системой проверяются отдельно.
