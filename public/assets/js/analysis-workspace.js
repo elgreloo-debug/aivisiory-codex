@@ -6,7 +6,15 @@
  const add=(parent,tag,text,className='')=>{const node=document.createElement(tag);node.textContent=String(text);if(className)node.className=className;parent.append(node);return node;};
  let plan=c.initialPlan||'',pending=null,previewReady=false,intakeBusy=false;
  const states={urls:{...c.urls,busy:false,sequence:0},reports:{...c.reports,busy:false,sequence:0}};
- const show=(text,error=false)=>{message.textContent=text;message.className=error?'error':'';};
+ const show=(text,error=false,origin=null)=>{
+  message.setAttribute('role',error?'alert':'status');
+  message.setAttribute('aria-live',error?'assertive':'polite');
+  message.textContent=text;
+  message.className=error?'error':'';
+  if(error&&origin&&(document.activeElement===origin||document.activeElement===document.body)){
+   message.tabIndex=-1;message.focus();
+  }
+ };
  const query=kind=>new URLSearchParams(new FormData(byId(kind==='urls'?'url-filter':'report-filter')));
  const reportUrl=id=>'/aivisiory/analysis-workspace?'+new URLSearchParams({project_id:String(c.project),lang:c.lang,report_id:String(id)});
  const filters=kind=>{const p=query(kind);p.set('project_id',String(c.project));return p;};
@@ -92,14 +100,14 @@
   const link=byId('report-permalink');link.href=reportUrl(saved.id);link.hidden=false;history.replaceState(null,'',link.href);
  }
  byId('saved-analysis-form').addEventListener('submit',async event=>{
-  event.preventDefault();const button=byId('analyze-save');if(button.disabled)return;button.disabled=true;show(t.loading);
+  event.preventDefault();const button=byId('analyze-save');if(button.disabled)return;const origin=document.activeElement;button.disabled=true;show(t.loading);
   const urlId=Number(byId('selected-url-id').value),html=byId('analysis-html').value,httpRaw=byId('http-evidence')?.value||'',crawlRaw=byId('crawl-evidence')?.value||'';
   if(!pending||pending.urlId!==urlId||pending.html!==html||pending.httpRaw!==httpRaw||pending.crawlRaw!==crawlRaw){pending={urlId,html,httpRaw,crawlRaw,key:[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('')};}
   try{const response=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf:c.csrf,project_id:c.project,url_id:urlId,html,lang:c.lang,http_evidence:httpRaw.trim()?JSON.parse(httpRaw):[],crawl_evidence:crawlRaw.trim()?JSON.parse(crawlRaw):[],request_key:pending.key})});const data=await response.json();
-   if(!response.ok){if(response.status===409)throw Error('CONFLICT');if(response.status===429)throw Error('RATE_LIMIT');throw Error('REQUEST_FAILED');}
+   if(!response.ok){if(response.status===401)throw Error('SESSION_EXPIRED');if(response.status===403)throw Error('FORBIDDEN');if(response.status===409)throw Error('CONFLICT');if(response.status===429)throw Error('RATE_LIMIT');throw Error('REQUEST_FAILED');}
    if(!data.saved||data.billing_status!=='NOT_BILLABLE'||data.charged_cents!==0||data.saved.result.source!=='USER_SUPPLIED_HTML')throw Error('REQUEST_FAILED');
    renderReport(data.saved);pending=null;show(t.saved);await load('reports');
-  }catch(error){show(error.message==='CONFLICT'?t.conflict:(error.message==='RATE_LIMIT'?t.rate:t.save_failed),true);}finally{button.disabled=false;}
+  }catch(error){const failure={CONFLICT:t.conflict,RATE_LIMIT:t.rate,SESSION_EXPIRED:c.report_errors?.unauthenticated,FORBIDDEN:c.report_errors?.denied}[error.message];show(failure||t.save_failed,true,origin);}finally{button.disabled=false;}
  });
  byId('copy-saved-plan').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plan);show(t.copied);}catch(_){show(t.copy_error,true);}});
 })();
