@@ -1,0 +1,4 @@
+PASS markup factor evidence v472 (24 assertions)
+PASS 38 local factors with independent counts,20 negative and38 missing evidence cases
+PASS offline signals -> 349 factors -> recommendations -> action plan -> contract (2 scenarios)
+PASS missing link counts for A27

@@ -25,7 +25,7 @@ A23,A Technical SEO,Pagination,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PA
 A24,A Technical SEO,Structured data validation,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A24/report-coverage.csv,NOT_CERTIFIED
 A25,A Technical SEO,Server response stability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A26,A Technical SEO,4xx/5xx errors,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
-A27,A Technical SEO,Internal crawlability,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
+A27,A Technical SEO,Internal crawlability,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A27/report-coverage.csv,NOT_CERTIFIED
 A28,A Technical SEO,Content accessibility,BOUNDED_RECEIPT,page_seo,5,PASS,PASS,PASS,PASS,PASS,en;ru;ua,verification/local-continuation-2026-12-11/A28-G27-H16-I05/report-coverage.csv,NOT_CERTIFIED
 A29,A Technical SEO,Security-related SEO problems,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED
 A30,A Technical SEO,Duplicate and near-duplicate pages,UNRECONCILED,,,,,,,,,,NOT_CERTIFIED

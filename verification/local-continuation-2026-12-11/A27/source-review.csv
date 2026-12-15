@@ -1,0 +1,2 @@
+factor_id,source,positive,boundary,counterexample,scope
+A27,HTML_ONLY,Relative and same-host absolute links count as internal,External host subdomain fragment and mailto are excluded,Blank and hostless targets count as invalid; no links yields measured zero and missing signals yield NOT_MEASURED,BOUNDED
