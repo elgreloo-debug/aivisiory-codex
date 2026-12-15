@@ -12,17 +12,24 @@ Security::headers();
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store');
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'));
+$localeText = [
+    'en'=>['title'=>'Account settings','intro'=>'Choose the language used by your account.','language'=>'Interface language','save'=>'Save settings','saved'=>'Settings saved.','back'=>'Back to dashboard','csrf'=>'This request could not be completed.'],
+    'ru'=>['title'=>'Настройки аккаунта','intro'=>'Выберите язык интерфейса аккаунта.','language'=>'Язык интерфейса','save'=>'Сохранить настройки','saved'=>'Настройки сохранены.','back'=>'В личный кабинет','csrf'=>'Не удалось выполнить запрос.'],
+    'uk'=>['title'=>'Налаштування облікового запису','intro'=>'Виберіть мову інтерфейсу облікового запису.','language'=>'Мова інтерфейсу','save'=>'Зберегти налаштування','saved'=>'Налаштування збережено.','back'=>'До кабінету','csrf'=>'Не вдалося виконати запит.'],
+];
+$requested = $_POST['locale'] ?? $_GET['lang'] ?? $_SESSION['locale'] ?? 'en';
+if ($requested === 'ua') $requested = 'uk';
+$errorLocale = is_string($requested) && isset($localeText[$requested]) ? $requested : ($_SESSION['locale'] ?? 'en');
+$errors = match ($errorLocale) {
+    'ru' => ['Недопустимый язык.', 'Войдите, чтобы открыть настройки.', 'Запрос отклонён.', 'Настройки временно недоступны.'],
+    'uk', 'ua' => ['Неприпустима мова.', 'Увійдіть, щоб відкрити налаштування.', 'Запит відхилено.', 'Налаштування тимчасово недоступні.'],
+    default => ['Invalid language.', 'Sign in required.', 'Request rejected.', 'Settings unavailable.'],
+};
 try {
     SessionGuard::touch();
     $identity = Security::requireIdentity($_SESSION);
     $db = Db::connect();
-    $localeText = [
-        'en'=>['title'=>'Account settings','intro'=>'Choose the language used by your account.','language'=>'Interface language','save'=>'Save settings','saved'=>'Settings saved.','back'=>'Back to dashboard','csrf'=>'This request could not be completed.'],
-        'ru'=>['title'=>'Настройки аккаунта','intro'=>'Выберите язык интерфейса аккаунта.','language'=>'Язык интерфейса','save'=>'Сохранить настройки','saved'=>'Настройки сохранены.','back'=>'В личный кабинет','csrf'=>'Не удалось выполнить запрос.'],
-        'uk'=>['title'=>'Налаштування облікового запису','intro'=>'Виберіть мову інтерфейсу облікового запису.','language'=>'Мова інтерфейсу','save'=>'Зберегти налаштування','saved'=>'Налаштування збережено.','back'=>'До кабінету','csrf'=>'Не вдалося виконати запит.'],
-    ];
-    $requested = $_POST['locale'] ?? $_GET['lang'] ?? $_SESSION['locale'] ?? 'en';
-    if (!is_string($requested) || !in_array($requested, ['en','ru','uk'], true)) throw new InvalidArgumentException('INVALID_LOCALE');
+    if (!is_string($requested) || !isset($localeText[$requested])) throw new InvalidArgumentException('INVALID_LOCALE');
     $message = '';
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         Security::requireCsrf($_POST['csrf'] ?? null);
@@ -40,11 +47,11 @@ try {
         if (is_string($stored) && isset($localeText[$stored])) $requested = $stored;
     }
 } catch (InvalidArgumentException $e) {
-    http_response_code(422); exit('Invalid language');
+    http_response_code(422); exit($errors[0]);
 } catch (Throwable $e) {
     $code = Security::errorCode($e);
     http_response_code($code === 500 ? 503 : $code);
-    exit($code === 401 ? 'Sign in required' : ($code === 403 ? 'Request rejected' : 'Settings unavailable'));
+    exit($errors[match ($code) {401=>1, 403=>2, default=>3}]);
 }
 $t = $localeText[$requested];
 $e = static fn(mixed $v): string => htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
