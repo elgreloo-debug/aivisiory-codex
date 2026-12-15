@@ -1,0 +1,8 @@
+tests/comparison_display_labels_20261115.php
+{"status":"PASS","checks":72,"scope":"HTML comparison section and actual PDF localized states\/change\/limitations,immutable stored codes EN\/RU\/UK\/UA"}
+tests/report_comparison_reason_text_v522.php
+PASS localized comparison reasons
+tests/operator_query_filters_v518.php
+PASS bounded query parsing and10 malformed search/page filters
+tests/test_site_internal_link_graph_v396.php
+PASS site internal link graph

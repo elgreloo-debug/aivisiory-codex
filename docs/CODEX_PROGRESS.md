@@ -291,3 +291,7 @@ E01 подключён к Page SEO. На базе a32cb031 с этой прав�
 ## №21, №13 и №14. Права операторов, состояния и переводы
 
 №21: 18 проверок записи и 19 проверок чтения прошли на одноразовой MySQL. №13: браузерная фикстура остановилась с errno 28 при записи MySQL. №14: исправлено сообщение о лимите групп PDF на EN/RU/UA, пройдены проверки границ, паритета кабинета и PDF-регрессия. Итоговые критерии №21, №13 и №14 остаются открытыми. [Роли](../verification/local-continuation-2026-12-11/task-21/README.md) · [Состояния](../verification/local-continuation-2026-12-11/task-13/README.md) · [Локали](../verification/local-continuation-2026-12-11/task-14/README.md)
+
+## №7–8, №10–11, №26–27. Адресные проверки без MySQL
+
+Проверены нативный импорт, точность JSON/NDJSON/JSONL, сравнение, вывод HTML/PDF, фильтры и локальный граф ссылок. [Протокол](../verification/local-continuation-2026-12-11/import-comparison-followup/README.md). Новых итоговых закрытий нет. Следующее действие для приоритетных №5, №21, №13 — проверить `df -h /workspace`; после восстановления 3 GiB повторить `node tests/browser_workbench_save_races_20261122.cjs` с мигрированной одноразовой MySQL и AIVISIORY_BROWSER_CONTAINER. Для №21 нужен оставшийся mock_operator_v517 на той же типовой среде с AIVISIORY_ENV=test, включённым мок-режимом и локальным случайным AIVISIORY_RATE_SECRET.

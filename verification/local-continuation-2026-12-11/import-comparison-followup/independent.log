@@ -1,0 +1,7 @@
+tests/import_comparison_v515.php
+PASS missing source fail-closed; synthetic explicit source sample scope, unknown period, methods, invalid calendar date
+tests/dataset_comparison_20261105.php
+PASS 177 dataset comparison assertions
+tests/comparison_calendar_20261122.php
+{"status":"PASS","checks":980,"zones":4,"cases":3,"nested_range_controls":3,"locales":4,"branches":2,"origins":2,"comparison_version":"report-comparison-20261122-utc-date-ranges","scope":"Literal date-only comparison invariance, DST\/leap\/skipped-host-day, unequal\/invalid periods and declared source-calendar rejection;no full P05\/host acceptance"}
+tests/comparison_display_labels_20261115.php

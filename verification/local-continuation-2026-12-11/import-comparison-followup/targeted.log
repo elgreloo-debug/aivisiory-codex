@@ -1,0 +1,4 @@
+PASS native GSC/GA4 weighted results, minor units, timezone, sampling/completeness safeguards
+PASS strict import service/period/currency/metadata contract
+{"status":"PASS","checks":81,"scope":"Import error messages and locale parity, unknown-code fallback"}
+{"status":"PASS","checks":320,"rows":250,"scope":"JSON\/NDJSON\/JSONL and canonical\/native envelope literal chunk boundaries at serialize_precision -1\/3\/17; exact rows, original bytes\/SHA and replay identities; not load\/provider acceptance"}
