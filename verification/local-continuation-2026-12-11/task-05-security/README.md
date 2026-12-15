@@ -5,3 +5,5 @@
 Команды: PHP 8.3 с zend.assertions=1 для tests/local_security_v242.php, tests/autonomous_csrf_session_v264.php, tests/session_expiry_http_status_v262.php, tests/test_security_regression_v383.php, tests/test_project_link_security_v397.php, tests/platform_auth_v117.php и tests/test_platform_session_expiry_v384.php. MySQL-профили: tests/integration/decline_acl_mysql_20261120.php и tests/integration/pilot_security_review_20261116.php на мигрированной одноразовой схеме.
 
 №5 остаётся открытым. Проверенный набор относится к P05 и указанным общим контрактам. Для полного локального критерия нужно закончить инвентаризацию привилегированных обработчиков, границ загрузок и секретов, затем сверить политику прерывания выполняющихся заданий.
+
+После освобождения места прошли 94 проверки отзыва членства для отчётных, связанных и общих заданий. Восстановлена отсутствовавшая синтетическая фикстура tests/fixtures/p1_input_modes_20261106/extra.json. Серверные проверки пределов байтов и строк и браузерный preflight снова воспроизводятся. Полный критерий остаётся открыт до ревью привилегированных операций, секретов и политики остановки RUNNING.

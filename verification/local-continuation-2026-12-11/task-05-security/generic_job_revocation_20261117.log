@@ -1,0 +1,1 @@
+{"status":"PASS","checks":32,"scope":"Generic durable enqueue\/claim\/result commit;both tenant\/project revocation,rollback,no input\/result side effects,explicit restoration;no billing\/provider"}

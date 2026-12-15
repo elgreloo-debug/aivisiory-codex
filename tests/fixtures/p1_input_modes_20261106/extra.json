@@ -1,0 +1,107 @@
+{
+  "cases": {
+    "gsc/native_envelope": {
+      "input": {
+        "provider": "google_gsc",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "sc-domain:example.org",
+          "timezone": "America/Los_Angeles",
+          "dimensions": [
+            "query",
+            "page",
+            "date"
+          ],
+          "filters": [],
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "rows": [
+            {
+              "keys": [
+                "parts",
+                "https://example.org/a",
+                "2026-10-20"
+              ],
+              "clicks": 2,
+              "impressions": 100,
+              "position": 4
+            }
+          ]
+        }
+      }
+    },
+    "ga4/native_envelope": {
+      "input": {
+        "provider": "google_ga4",
+        "period": {
+          "start": "2026-10-01",
+          "end": "2026-10-31"
+        },
+        "request_context": {
+          "property": "properties/123",
+          "timezone": "Europe/Kyiv",
+          "sampled": false,
+          "complete": true
+        },
+        "response": {
+          "metadata": {
+            "currencyCode": "KWD"
+          },
+          "dimensionHeaders": [
+            {
+              "name": "date"
+            },
+            {
+              "name": "pageLocation"
+            },
+            {
+              "name": "sessionDefaultChannelGroup"
+            }
+          ],
+          "metricHeaders": [
+            {
+              "name": "sessions"
+            },
+            {
+              "name": "keyEvents"
+            },
+            {
+              "name": "totalRevenue"
+            }
+          ],
+          "rows": [
+            {
+              "dimensionValues": [
+                {
+                  "value": "20261020"
+                },
+                {
+                  "value": "https://example.org/a"
+                },
+                {
+                  "value": "Organic Search"
+                }
+              ],
+              "metricValues": [
+                {
+                  "value": "100"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "1.234"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

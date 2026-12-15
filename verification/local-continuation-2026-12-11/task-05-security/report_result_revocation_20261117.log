@@ -1,0 +1,1 @@
+{"status":"PASS","checks":18,"profiles":["project_memberships","tenant_memberships"],"scope":"Report job membership revocation between claim and commit;no result\/unchanged RUNNING state;explicit retry after restoration;not cancellation or linked finance acceptance"}

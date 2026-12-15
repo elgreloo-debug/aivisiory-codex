@@ -1,0 +1,1 @@
+{"status":"PASS","checks":16,"profiles":["project_memberships","tenant_memberships"],"scope":"Unlinked report job revocation before claim,unchanged state\/no child result,real CLI after restoring access;not running cancellation or linked finance acceptance"}

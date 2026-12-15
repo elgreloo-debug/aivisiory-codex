@@ -1,0 +1,3 @@
+{"status":"PASS","checks":39,"scope":"Measured raw source16MiB boundary, growing source, canonical CSV\/NDJSON\/JSONL\/JSON rows10000\/10001, GSC+GA4 native rows, NO compatibility and locales"}
+{"status":"PASS","checks":27,"scope":"Opt-in row ceiling, strict flag, GSC\/GA4 native boundaries, localized errors"}
+PASS normal child, real deadline, confirmed stop, bounded input streaming

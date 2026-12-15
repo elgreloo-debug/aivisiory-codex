@@ -194,15 +194,16 @@
       "id": 21,
       "title": "Роли операторов",
       "completion_condition": "Минимальные права/scope/запреты/аудит операторов проверены.",
-      "status": "PARTIAL",
-      "note": "Проверены возвраты и разбор, аудит, девять операционных разделов и отказ при смене роли. Подтверждены смена роли, запрет записи и аудит тарифов и профилей. Запись диагностики проверена локально. Остались итоговая сверка действий и аудита по всему критерию и CI.",
+      "status": "COMPLETE_LOCAL",
+      "note": "На 19d71375 подтверждены актуальные роли, область доступа, запреты и аудит по локальному критерию. CI не запускался.",
       "evidence": [
         "verification/local-continuation-2026-12-11/operator-21/README.md",
         "verification/local-continuation-2026-12-11/operator-routes/README.md",
         "verification/local-continuation-2026-12-11/operator-config/README.md",
         "verification/local-continuation-2026-12-11/operator-writes/README.md",
         "verification/local-continuation-2026-12-11/operator-diagnostics/README.md",
-        "verification/local-continuation-2026-12-11/operator-holds/README.md"
+        "verification/local-continuation-2026-12-11/operator-holds/README.md",
+        "verification/local-continuation-2026-12-11/task-21/README.md"
       ]
     },
     {
@@ -280,7 +281,7 @@
       "note": "Существующая частичная реализация не равна полной приёмке пункта."
     }
   ],
-  "completed": 9,
+  "completed": 10,
   "total": 31,
   "count_policy": "Считать только весь completion_condition,не проверки или scoped подпакеты. Не является процентом проекта.",
   "full_services": "0/35",
