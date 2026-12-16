@@ -256,10 +256,11 @@
       "title": "Локальная часть остальных сервисов",
       "completion_condition": "Локальные условия расчётов/ошибок/хранения/ACL/UI остальных35сервисов приняты в пределах поддержанных источников.",
       "status": "PARTIAL",
-      "note": "Исправлены импорт CSV и шаблон PageSpeed в режимах lab и field_samples. Проверено 63 сценария Node.",
+      "note": "Исправлены импорт CSV и шаблон PageSpeed в режимах lab и field_samples. Проверено 63 сценария Node. Разделены поля группировки rank_tracking и ключи дублей, пройдены 17 сценариев CSV.",
       "remaining": "Исполнение и сквозная проверка всех режимов 35 сервисов с сохранением, ACL и интерфейсом.",
       "evidence": [
-        "verification/local-continuation-2026-12-16/pagespeed-csv/README.md"
+        "verification/local-continuation-2026-12-16/pagespeed-csv/README.md",
+        "verification/local-continuation-2026-12-16/rank-csv/README.md"
       ]
     },
     {
