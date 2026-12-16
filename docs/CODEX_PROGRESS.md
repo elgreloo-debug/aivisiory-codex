@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+- 16.12.2026: [№27 — регенерация Apache sitemap route](../verification/local-continuation-2026-12-16/sitemap-route-generator/README.md). Исправлено отклонение зарегистрированного blog-sitemap.xml; 100/100 статических правил, 4 теста PASS, 2 actual PHP SKIP. №27 PARTIAL, 18/31 (+0), 11 PARTIAL/2 OPEN, 0/35 и 0/349. Следующий P0 — полноценный native/Compose runtime, затем P05, security и проверки импортов; корневой SEO и реальные HTTP остаются.
+
 - 16.12.2026: [№30 — native runtime gate и runbook](../verification/local-continuation-2026-12-16/native-runtime-gate/README.md). 14/14 Python unit tests PASS, реальный probe exit 2: PHP/MySQL/Apache/Chromium и loopback DB недоступны, диск достаточен. №30 OPEN → PARTIAL, 18/31 (+0), 11 PARTIAL/2 OPEN, полная приёмка 0/35 и 0/349, NO_GO. Следующий P0 — предоставить изолированный runtime; без него не выдавать статические доказательства за интеграцию.
 
 - 16.12.2026: [№9 — исправление паузы импорта](../verification/local-continuation-2026-12-16/import-pause/README.md). На базе 8/13 отказов, кандидат 13/13 Node профилей, 36+31 прежних проверок и batch reader PASS, 4 JS syntax PASS. Без реального браузера/PHP/MySQL и максимального профиля статус PARTIAL, 18/31 (+0), 0/35 и 0/349, NO_GO. Следующий P0 — диагностика и восстановление изолированного стенда; не повторять бессмысленные установки.
