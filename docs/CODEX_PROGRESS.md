@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+- 16.12.2026: [№15 — доступность Growth и динамических таблиц](../verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md). Исправлены accessible names, scope, фокус после смены строки, race выбора статуса и сохранение кнопки повтора; 3 JS syntax PASS, 15/15 Node DOM-double профилей. №15 OPEN → PARTIAL; реальный браузер и PHP/MySQL отсутствуют. Реестр 18/31 (+0), 10 PARTIAL/3 OPEN, полная приёмка 0/35 и 0/349, NO_GO. Следующий P0 — восстановить PHP/MySQL/Chromium стенд и перепроверить устаревшие source bindings.
+
 - 16.12.2026: точная runtime-копия базы `56efdd5a` восстановлена 720/720 Git blob SHA; архив v512 использован только при совпадении хеша. [№31: строгая проверка реестра](../verification/local-continuation-2026-12-16/runtime-registry/README.md): 26/26 Python tests PASS, 31/31 статусов, 36 исходных доказательств, 35+349 ID, 1779 gate inventory; по историческим receipts 55 drift/8 unavailable связей. [№14: Growth и Google Dashboard](../verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md): 3 исправленных JS, 3 syntax PASS, 15/15 локальных DOM-double профилей. PHP/MySQL/Apache и реальный Chromium в этой среде недоступны. Реестр 18/31 (+0), полная приёмка 0/35, 0/349, NO_GO. Следующий P0 — стенд PHP/MySQL, проверка актуальности native CLI и P05/факторов по изменившимся bindings.
 
 - Оптимизация инструкций Codex. Для старта читать этот раздел и применимые правила AGENTS.md. Ниже сохранена история. Старые счётчики и предложения следующего шага сверять с [реестром задач](../config/authorized_local_31_20261117.json).

@@ -157,8 +157,12 @@
       "id": 15,
       "title": "Программная доступность",
       "completion_condition": "Labels,keyboard,focus,error announcement и семантика таблиц приняты доступными средствами;manual отдельно.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "PARTIAL",
+      "note": "У Growth/Google Dashboard исправлены имена динамических контролов, заголовки, восстановление фокуса, гонка выбора статуса и повтор проверки результата; 15/15 DOM-double профилей.",
+      "evidence": [
+        "verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md"
+      ],
+      "remaining": "Реальный браузерный keyboard/focus/contrast и accessibility tree всех применимых состояний EN/RU/UA; ручная приёмка screen reader отдельно."
     },
     {
       "id": 16,
