@@ -1,0 +1,9 @@
+PASS Chromium: SEO preview, login history, keyboard, offline demo EN/RU/UA
+seo_batch_ui_v79 OK (static contract only)
+PASS: report UI wiring and scoped retrieval static checks
+SEO preview contract OK
+seo_history_v72 OK (static contract; MySQL integration not tested)
+navigation_contract_v125 OK
+ru 95 labels
+en 95 labels
+uk 95 labels

@@ -21,10 +21,16 @@ try {
     session_write_close();
     $f->db->prepare("INSERT INTO login_events(tenant_id,user_id,method,event_type) VALUES(?,?,'password','login')")
         ->execute([$f->tenant,$f->user]);
+    $add=$f->db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)');
+    for($i=1;$i<=21;$i++){
+        $url="https://example.invalid/page-".$i;
+        $add->execute([$f->tenant,$f->projects[0],$url,hash('sha256',$url,true)]);
+    }
     echo session_id().PHP_EOL;
     fgets(STDIN);
 } finally {
     $f->db->prepare('DELETE FROM login_events WHERE tenant_id=?')->execute([$f->tenant]);
+    $f->db->prepare('DELETE FROM project_urls WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();
 }
 """
@@ -54,6 +60,32 @@ with tempfile.TemporaryDirectory() as work:
                         page.get_by_role('navigation').get_by_role('link').last.focus()
                         page.keyboard.press('Tab')
                         expect(page.get_by_role('region',name=title)).to_be_focused()
+                        page.goto(base+'/aivisiory/seo-preview?lang='+lang)
+                        expected={'en':'SEO preview','ru':'Предварительная SEO-проверка','ua':'Попередня SEO-перевірка'}
+                        expect(page.locator('h1')).to_have_text(expected[lang])
+                        project=page.locator('#project_id')
+                        if not page.locator('.batch-url').count():
+                            project.select_option(index=1)
+                            page.locator('.picker button').click()
+                        expect(page.locator('.batch-url')).to_have_count(20)
+                        if page.evaluate('document.documentElement.scrollWidth > innerWidth'):
+                            raise AssertionError('page overflows viewport')
+                        page.locator('#batch-start').click()
+                        messages={'en':'Select 1 to 10 URLs.','ru':'Выберите от 1 до 10 URL.','ua':'Виберіть від 1 до 10 URL.'}
+                        expect(page.locator('#batch-result')).to_have_text(messages[lang])
+                        page.locator('#select-visible').click()
+                        expect(page.locator('.batch-url:checked')).to_have_count(10)
+                        page.locator('.batch-url').nth(10).click()
+                        expect(page.locator('.batch-url:checked')).to_have_count(10)
+                        expect(page.locator('#batch-result')).to_have_text(messages[lang])
+                        page.locator('#select-visible').click()
+                        expect(page.locator('.batch-url:checked')).to_have_count(0)
+                        page.locator('.history').first.click()
+                        empty={'en':'No checks yet.','ru':'Проверок пока нет.','ua':'Перевірок ще немає.'}
+                        expect(page.locator('#result')).to_contain_text(empty[lang])
+                        page.locator('.pages a').last.click()
+                        expect(page.locator('.batch-url')).to_have_count(1)
+                        expect(page.locator('h1')).to_have_text(expected[lang])
                         page.goto(base+'/aivisiory/ai-demo?lang='+lang)
                         expect(page.locator('#language')).to_have_value('uk' if lang=='ua' else lang)
                         page.locator('#observation').fill('я'*751)
@@ -75,4 +107,4 @@ with tempfile.TemporaryDirectory() as work:
             seed.stdin.close()
             if seed.wait(timeout=10):
                 raise RuntimeError('fixture failed')
-print("PASS Chromium: login history, keyboard, offline demo EN/RU/UA")
+print("PASS Chromium: SEO preview, login history, keyboard, offline demo EN/RU/UA")
