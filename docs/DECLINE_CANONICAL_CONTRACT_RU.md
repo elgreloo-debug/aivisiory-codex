@@ -6,7 +6,7 @@
 
 Данные анализа имеют ключи `history`, опциональные `_source_context`, `_input_origin`, `content_context`. Неизвестные ключи отклоняются. Отсутствующий `_input_origin` означает USER_SUPPLIED_DATA; допустимое явное значение — только USER_IMPORTED. Оно указывает способ поступления, не подлинность источника.
 
-Без `content_context` выбирается generic_history с методикой `decline-strict-input-20261113`. Наличие ключа выбирает обязательную валидацию content_daily с методикой `decline-content-daily-20261115`; null/невалидный контекст не возвращает запрос к generic. Пустой объект в Executor — NEEDS_DATA, а не измеренный ноль.
+Без `content_context` выбирается generic_history с методикой `decline-exact-percent-20261122`. Наличие ключа выбирает обязательную валидацию content_daily с методикой `decline-content-exact-percent-20261122`; null/невалидный контекст не возвращает запрос к generic. Пустой объект в Executor — NEEDS_DATA, а не измеренный ноль.
 
 Минимальный пример данных generic (не HTTP-конверт авторизации):
 

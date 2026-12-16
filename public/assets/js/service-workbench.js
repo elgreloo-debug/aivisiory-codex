@@ -13,7 +13,12 @@
   const {minItems,maxItems,items}=profileSchema().properties?.history||{};
   if(!Number.isSafeInteger(minItems)||minItems<1||!Number.isSafeInteger(maxItems)||maxItems<minItems)throw Error('SERVICE_UNAVAILABLE');
   if(data.history.length<minItems||data.history.length>maxItems)throw Error('INVALID_HISTORY');
-  if(items?.properties?.value?.type==='integer'&&data.history.some(point=>!Number.isSafeInteger(point?.value)||point.value<0))throw Error('INVALID_HISTORY');
+  const counts=items?.properties?.value?.type==='integer';
+  for(const point of data.history){
+   if(!point||typeof point!=='object'||Array.isArray(point)||Object.keys(point).length!==2||!Object.hasOwn(point,'date')||!Object.hasOwn(point,'value'))throw Error('INVALID_HISTORY');
+   const value=point.value;
+   if(!Number.isFinite(value)||value<0||(Number.isInteger(value)&&!Number.isSafeInteger(value))||(counts&&!Number.isInteger(value)))throw Error('INVALID_HISTORY');
+  }
  }
  const calendarDateOk=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
  function preflightDeclineImportDates(service,data){
@@ -39,7 +44,7 @@
   const daily=data.content_context;
   if(!daily||typeof daily!=='object'||Array.isArray(daily))return;
   if(context.complete===false)throw Error('INVALID_SOURCE_CONTEXT');
-  if(typeof context.timezone==='string'&&typeof daily.timezone==='string'&&context.timezone.trim()!==daily.timezone)throw Error('INVALID_SOURCE_TIMEZONE');
+  if(Object.hasOwn(context,'timezone')&&context.timezone!==daily.timezone)throw Error('INVALID_SOURCE_TIMEZONE');
  }
  function preflightDeclineContent(service,data){
   if(service!=='decline_detection'||!Object.hasOwn(data,'content_context'))return;
@@ -47,7 +52,10 @@
   if(!context||typeof context!=='object'||Array.isArray(context)||Object.keys(context).length!==keys.length||!keys.every(key=>Object.hasOwn(context,key)))throw Error('INVALID_CONTENT_CONTEXT');
   const {page_url,metric,unit,timezone,period,complete,source}=context;
   if(typeof page_url!=='string'||!page_url.trim()||!['clicks','impressions','sessions','page_views'].includes(metric)||unit!=='count'||period!=='day'||complete!==true||source!=='USER_DECLARED')throw Error('INVALID_CONTENT_CONTEXT');
-  if(typeof timezone!=='string'||!timezone.trim())throw Error('INVALID_SOURCE_TIMEZONE');
+  // Keep the submitted identifier exact. URL parsing alone normalizes invalid input.
+  if(page_url.length>2048||!/^https?:\/\/[^/?#]+/i.test(page_url)||/[^\x21-\x7e]|[\\<>"{}|^`#]|%(?![a-f0-9]{2})/i.test(page_url)||page_url.split(/[/?#]/)[2].includes('@'))throw Error('INVALID_CONTENT_CONTEXT');
+  try{new URL(page_url);}catch{throw Error('INVALID_CONTENT_CONTEXT');}
+  if(typeof timezone!=='string'||!timezone.trim()||timezone.trim()!==timezone)throw Error('INVALID_SOURCE_TIMEZONE');
  }
  function profileValue(value){return value===null||value===undefined?'':(typeof value==='object'?JSON.stringify(value,null,2):String(value));}
  function syncProfileFields(){let data={};try{data=by('service-data').value.trim()?JSON.parse(by('service-data').value):{};}catch(_){return;}if(!data||Array.isArray(data)||typeof data!=='object')return;const html=by('service-html');if(typeof data.html==='string'){html.value=data.html;html.dataset.profileFromJson='1';clearFieldError(html);}else if(html.dataset.profileFromJson==='1'){html.value='';delete html.dataset.profileFromJson;clearFieldError(html);}const nativeGoogle=['google_gsc','google_ga4'].includes(data.provider);if(nativeGoogle){try{data=normalizeProviderJson(by('service-select').value,data);}catch(_){return;}}for(const field of by('service-profile-fields').querySelectorAll('[data-profile-field]')){field.disabled=nativeGoogle;if(Object.hasOwn(data,field.dataset.profileField)){field.value=profileValue(data[field.dataset.profileField]);clearFieldError(field);field.dataset.profileFromJson='1';}else if(field.dataset.profileFromJson==='1'){field.value='';delete field.dataset.profileFromJson;clearFieldError(field);}}syncContentFields();syncSourceBuilder();if(by('service-message').getAttribute('role')==='alert'&&!by('service-form').querySelector('[aria-invalid="true"]'))show('');}
