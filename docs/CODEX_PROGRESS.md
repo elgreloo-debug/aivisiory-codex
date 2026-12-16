@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+- 16.12.2026: [№30 — native runtime gate и runbook](../verification/local-continuation-2026-12-16/native-runtime-gate/README.md). 14/14 Python unit tests PASS, реальный probe exit 2: PHP/MySQL/Apache/Chromium и loopback DB недоступны, диск достаточен. №30 OPEN → PARTIAL, 18/31 (+0), 11 PARTIAL/2 OPEN, полная приёмка 0/35 и 0/349, NO_GO. Следующий P0 — предоставить изолированный runtime; без него не выдавать статические доказательства за интеграцию.
+
 - 16.12.2026: [№9 — исправление паузы импорта](../verification/local-continuation-2026-12-16/import-pause/README.md). На базе 8/13 отказов, кандидат 13/13 Node профилей, 36+31 прежних проверок и batch reader PASS, 4 JS syntax PASS. Без реального браузера/PHP/MySQL и максимального профиля статус PARTIAL, 18/31 (+0), 0/35 и 0/349, NO_GO. Следующий P0 — диагностика и восстановление изолированного стенда; не повторять бессмысленные установки.
 
 - 16.12.2026: [№15 — доступность Growth и динамических таблиц](../verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md). Исправлены accessible names, scope, фокус после смены строки, race выбора статуса и сохранение кнопки повтора; 3 JS syntax PASS, 15/15 Node DOM-double профилей. №15 OPEN → PARTIAL; реальный браузер и PHP/MySQL отсутствуют. Реестр 18/31 (+0), 10 PARTIAL/3 OPEN, полная приёмка 0/35 и 0/349, NO_GO. Следующий P0 — восстановить PHP/MySQL/Chromium стенд и перепроверить устаревшие source bindings.

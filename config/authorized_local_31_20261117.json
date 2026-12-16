@@ -310,8 +310,13 @@
       "id": 30,
       "title": "Эксплуатационные инструкции",
       "completion_condition": "Deploy/rollback/diagnostics/recovery/incident runbooks актуальны и имеют проверяемые условия.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "PARTIAL",
+      "note": "Исправлен native runtime preflight: 14/14 Python tests, реальная среда BLOCKED exit 2. Runbook содержит условия и безопасную диагностику.",
+      "evidence": [
+        "verification/local-continuation-2026-12-16/native-runtime-gate/README.md",
+        "docs/LOCAL_DEPLOY_ROLLBACK_20261116_RU.md"
+      ],
+      "remaining": "Интеграционная отработка deploy/rollback, recovery и incident на изолированном PHP/MySQL/Apache стенде, отдельная restore-схема и права."
     },
     {
       "id": 31,

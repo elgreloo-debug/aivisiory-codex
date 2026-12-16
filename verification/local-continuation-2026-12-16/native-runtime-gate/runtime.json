@@ -1,0 +1,50 @@
+{
+  "version": "v454-native-gate-20261216",
+  "probe_mode": "READ_ONLY",
+  "production_ready": false,
+  "runtime": {
+    "python": "3.12.16",
+    "php": {
+      "status": "BLOCKED",
+      "reason": "PHP_NOT_IN_PATH",
+      "extensions": {
+        "dom": false,
+        "mbstring": false,
+        "curl": false,
+        "pdo_mysql": false,
+        "openssl": false,
+        "json": false,
+        "libxml": false
+      }
+    },
+    "mysql_client": {
+      "status": "BLOCKED",
+      "reason": "EXECUTABLE_NOT_FOUND"
+    },
+    "apache": {
+      "status": "BLOCKED",
+      "reason": "EXECUTABLE_NOT_FOUND"
+    },
+    "chrome": {
+      "status": "BLOCKED",
+      "reason": "EXECUTABLE_NOT_FOUND"
+    },
+    "chromium": {
+      "status": "FAIL",
+      "exit_code": 127
+    },
+    "database_loopback_3306_accepting": false,
+    "free_bytes": 19865944064,
+    "minimum_free_bytes": 3221225472,
+    "blockers": [
+      "php8_extensions",
+      "mysql_client",
+      "apache",
+      "chromium_or_chrome",
+      "mysql_loopback_port"
+    ],
+    "decision": "NATIVE_PREREQUISITES_BLOCKED"
+  },
+  "scope_limit": "Native host only; TCP does not authenticate or identify a database. No migrations, DB login, browser UI, or acceptance tests.",
+  "static_check": "SKIPPED_RUNTIME_ONLY"
+}
