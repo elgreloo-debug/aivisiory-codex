@@ -255,15 +255,23 @@
       "id": 23,
       "title": "Локальная часть остальных сервисов",
       "completion_condition": "Локальные условия расчётов/ошибок/хранения/ACL/UI остальных35сервисов приняты в пределах поддержанных источников.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "PARTIAL",
+      "note": "Исправлены импорт CSV и шаблон PageSpeed в режимах lab и field_samples. Проверено 63 сценария Node.",
+      "remaining": "Исполнение и сквозная проверка всех режимов 35 сервисов с сохранением, ACL и интерфейсом.",
+      "evidence": [
+        "verification/local-continuation-2026-12-16/pagespeed-csv/README.md"
+      ]
     },
     {
       "id": 24,
       "title": "Локальная часть остальных факторов",
       "completion_condition": "Независимые ожидания/контрпримеры/evidence→advice→UI/PDF для остальных349факторов приняты локально.",
-      "status": "OPEN",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "PARTIAL",
+      "note": "Проверены входы CSV для C01–C06. Нулевой Lighthouse сохраняется, доступны TTFB и FCP.",
+      "remaining": "PHP evidence для C01–C06, полная цепочка расчётов, рекомендаций, кабинета и PDF для 349 факторов.",
+      "evidence": [
+        "verification/local-continuation-2026-12-16/pagespeed-csv/README.md"
+      ]
     },
     {
       "id": 25,
