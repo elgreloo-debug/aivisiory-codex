@@ -51,7 +51,7 @@
       "title": "Локальное ревью безопасности",
       "completion_condition": "Авторизация,изоляция,CSRF,импорты,экранирование,секреты и опасные операции проверены;дефекты исправлены.",
       "status": "PARTIAL",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта.",
+      "note": "Исключён ложный PASS при пустом списке исходников. Пройдены четыре теста инвентаризации и прежний набор проверок прав.",
       "evidence": [
         "verification/report-job-revocation-2026-11-17/receipt.json",
         "verification/local-gateway-common-guard-2026-11-17/receipt.json",
@@ -59,7 +59,8 @@
         "verification/linked-report-revocation-2026-11-17/receipt.json",
         "verification/seo-claim-revocation-2026-11-17/receipt.json",
         "verification/generic-job-revocation-2026-11-17/receipt.json",
-        "verification/running-job-access-stop-2026-11-17/receipt.json"
+        "verification/running-job-access-stop-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/runtime-permissions/README.md"
       ],
       "remaining": "Текущиеoffline/SEOmembershipграницыпроверены;watchdogостанавливаетсвойchildприотзыве,резервсохраняетсядляreview. Полныйsecurityreview/сетеваяотмена/деревопроцессов/публичнаяRUNNINGcancelполитикаостаются."
     },

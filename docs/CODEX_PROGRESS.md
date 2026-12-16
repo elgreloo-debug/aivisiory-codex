@@ -2,6 +2,8 @@
 
 ## Актуальная точка продолжения
 
+- 16.12.2026. [№5, проверка прав](../verification/local-continuation-2026-12-16/runtime-permissions/README.md) теперь отклоняет пустую инвентаризацию. Четыре новых теста и прежняя регрессия прошли. В частичной копии нет Git-индекса. Для проверки реальных прав нужен полный checkout на стенде. 18/31 (+0), 11 PARTIAL, 2 OPEN, NO_GO.
+
 - 16.12.2026. [№2, импорт P05](../verification/local-continuation-2026-12-16/p05-import-identity/README.md) прошёл 37/37 сценариев Node после 20 отказов на базе. Исправлены проверки URL, часового пояса и значений ряда, сверены текущие версии методик. Статус PARTIAL, 18/31 (+0), NO_GO. Нужны PHP/MySQL, браузер и согласование области длительного спада.
 
 - 16.12.2026: [№27 — регенерация Apache sitemap route](../verification/local-continuation-2026-12-16/sitemap-route-generator/README.md). Исправлено отклонение зарегистрированного blog-sitemap.xml; 100/100 статических правил, 4 теста PASS, 2 actual PHP SKIP. №27 PARTIAL, 18/31 (+0), 11 PARTIAL/2 OPEN, 0/35 и 0/349. Следующий P0 — полноценный native/Compose runtime, затем P05, security и проверки импортов; корневой SEO и реальные HTTP остаются.
