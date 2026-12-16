@@ -1,9 +1,10 @@
 """Offline contract tests for the 31-task registry validator; no external API."""
 import json
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.validate_authorized_local_31 import validate, validate_backlog
+from scripts.validate_authorized_local_31 import FACTOR_GATES, SERVICE_GATES, review_evidence_bindings, validate, validate_backlog, validate_matrix
 
 
 def sample():
@@ -56,6 +57,56 @@ class RegistryContractTests(unittest.TestCase):
         data = sample(); del data['tasks'][0]['evidence']
         self.check(data, 'COMPLETE_WITHOUT_EVIDENCE')
 
+    def test_evidence_must_be_a_list_of_canonical_relative_paths(self):
+        for invalid in ('verification/receipt.json', [''], ['/tmp/fake.json'],
+                        ['../escape.json'], ['a/../b'], ['a//b'], ['a/./b'],
+                        ['C:\\fake.json'], [1]):
+            with self.subTest(invalid=invalid):
+                data = sample(); data['tasks'][0]['evidence'] = invalid
+                self.check(data, 'INVALID_EVIDENCE_')
+
+    def test_duplicate_evidence_rejected(self):
+        data = sample(); data['tasks'][0]['evidence'] *= 2
+        self.check(data, 'DUPLICATE_EVIDENCE:1')
+
+    def test_bool_is_not_task_id(self):
+        data = sample(); data['tasks'][0]['id'] = True
+        self.check(data, 'TASK_IDS_MUST_BE_1_TO_31_IN_ORDER')
+
+    def test_checked_evidence_must_exist_be_nonempty_and_remain_inside_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory); root = base / 'project'; root.mkdir()
+            registry = root / 'registry.json'; registry.write_text(json.dumps(sample()))
+            proof = root / 'verification/example/receipt.json'; proof.parent.mkdir(parents=True)
+            for condition in ('missing', 'empty', 'symlink'):
+                with self.subTest(condition=condition):
+                    if condition == 'empty': proof.touch()
+                    if condition == 'symlink':
+                        proof.unlink(); outside = base / 'outside.json'; outside.write_text('{}')
+                        proof.symlink_to(outside)
+                    with self.assertRaisesRegex(ValueError, 'EVIDENCE_UNAVAILABLE'):
+                        validate(registry, root)
+            proof.unlink(); proof.write_text('{}')
+            result = validate(registry, root)
+            self.assertEqual(result['existing_evidence_references'], 1)
+            self.assertEqual(result['evidence_scope'], 'EXISTENCE_ONLY_NOT_CURRENT_RUNTIME_ACCEPTANCE')
+
+    def test_historical_source_bindings_classified_without_promotion(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); data = sample()
+            data['tasks'][0]['evidence'] += ['verification/legacy.md', 'verification/unchanged.json']
+            registry = root / 'registry.json'; registry.write_text(json.dumps(data))
+            proof = root / 'verification/example/receipt.json'; proof.parent.mkdir(parents=True)
+            (root / 'verification/legacy.md').write_text('historical note')
+            (root / 'same.php').write_text('same'); (root / 'changed.php').write_text('new')
+            digest = hashlib.sha256(b'same').hexdigest()
+            proof.write_text(json.dumps({'source_sha256': {'same.php': digest, 'changed.php': digest, 'absent.php': digest}}))
+            (root / 'verification/unchanged.json').write_text(json.dumps({'current_source_sha256': {'same.php': digest}}))
+            result = review_evidence_bindings(registry, root)
+            self.assertEqual(result['receipt_counts'], {'REVIEW_REQUIRED': 1, 'UNBOUND': 1, 'BOUND_HASHES_MATCH': 1})
+            self.assertEqual(result['binding_counts'], {'MATCH': 2, 'DRIFT': 1, 'UNAVAILABLE': 1})
+            self.assertEqual(validate(registry, root)['completed'], 1)
+
     def test_no_full_gate_promotion(self):
         data = sample(); data['full_services'] = '1/35'
         self.check(data, 'FULL_ACCEPTANCE_REQUIRES_SEPARATE_REVIEW')
@@ -96,6 +147,61 @@ class BacklogContractTests(unittest.TestCase):
 
     def test_missing_section_marker(self):
         self.check(self.rows(), 'BACKLOG_PROGRESS_SECTION_MISSING', marker=False)
+
+
+class MatrixContractTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.services = [{'id': f'service_{i}'} for i in range(35)]
+        self.factors = [{'ID': f'factor_{i}'} for i in range(349)]
+        self.rows = ([{'id': f"service:{row['id']}:{gate}", 'status': 'OPEN'} for row in self.services for gate in sorted(SERVICE_GATES)] +
+                     [{'id': f"factor:{row['ID']}:{gate}", 'status': 'OPEN'} for row in self.factors for gate in sorted(FACTOR_GATES)] +
+                     [{'id': f'cross:{i}', 'status': 'OPEN'} for i in range(33)])
+        self.overrides = {'cross:1': {'status': 'PARTIAL'}}
+
+    def save(self, path, data):
+        file = self.root / path; file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(json.dumps(data), encoding='utf-8'); return file
+
+    def prepare(self):
+        self.save('config/services.json', self.services)
+        self.save('config/factors.json', self.factors)
+        baseline = self.save('verification/matrix.json', {'criteria': self.rows})
+        self.save('config/local_acceptance_overlay_20261116.json', {
+            'baseline': 'verification/matrix.json', 'baseline_sha256': hashlib.sha256(baseline.read_bytes()).hexdigest(),
+            'overrides': self.overrides})
+        return baseline
+
+    def test_exact_inventory(self):
+        self.prepare(); result = validate_matrix(self.root)
+        self.assertEqual((result['services'], result['factors'], result['service_gates'], result['factor_gates'], result['cross_cutting_gates']), (35, 349, 350, 1396, 33))
+        self.assertEqual(result['matrix_scope'], 'INVENTORY_ONLY_NOT_ACCEPTANCE')
+
+    def test_pinned_baseline_rejects_change(self):
+        baseline = self.prepare(); baseline.write_bytes(baseline.read_bytes() + b' ')
+        with self.assertRaisesRegex(ValueError, 'MATRIX_BASELINE_SHA256_MISMATCH'):
+            validate_matrix(self.root)
+
+    def test_duplicate_matrix_criterion_rejected(self):
+        self.rows[1] = self.rows[0].copy(); self.prepare()
+        with self.assertRaisesRegex(ValueError, 'MATRIX_CRITERIA_MUST_BE_1779_UNIQUE'):
+            validate_matrix(self.root)
+
+    def test_correct_count_with_wrong_factor_gate_rejected(self):
+        self.rows[350]['id'] = 'factor:foreign:specification'; self.prepare()
+        with self.assertRaisesRegex(ValueError, 'FACTOR_GATE_INVENTORY_MISMATCH'):
+            validate_matrix(self.root)
+
+    def test_unknown_overlay_id_rejected(self):
+        self.overrides['unknown:1'] = {'status': 'OPEN'}; self.prepare()
+        with self.assertRaisesRegex(ValueError, 'MATRIX_UNKNOWN_OVERLAY_ID'):
+            validate_matrix(self.root)
+
+    def test_overlay_cannot_silently_promote_full_gate(self):
+        self.overrides[self.rows[0]['id']] = {'status': 'COMPLETE_LOCAL'}; self.prepare()
+        with self.assertRaisesRegex(ValueError, 'FULL_GATE_REQUIRES_SEPARATE_REVIEW'):
+            validate_matrix(self.root)
 
 
 if __name__ == '__main__':

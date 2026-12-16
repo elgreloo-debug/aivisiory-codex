@@ -1,0 +1,1259 @@
+{
+  "total": 31,
+  "completed": 18,
+  "partial": 9,
+  "open": 4,
+  "registry_only": true,
+  "existing_evidence_references": 36,
+  "evidence_scope": "EXISTENCE_ONLY_NOT_CURRENT_RUNTIME_ACCEPTANCE",
+  "backlog_statuses_match": 31,
+  "matrix": {
+    "services": 35,
+    "factors": 349,
+    "service_gates": 350,
+    "factor_gates": 1396,
+    "cross_cutting_gates": 33,
+    "overlay_ids": 21,
+    "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
+    "matrix_scope": "INVENTORY_ONLY_NOT_ACCEPTANCE"
+  },
+  "source_binding_review": {
+    "scope": "SOURCE_HASH_REVIEW_ONLY_NO_RUNTIME_ACCEPTANCE",
+    "receipt_counts": {
+      "REVIEW_REQUIRED": 16,
+      "UNBOUND": 18,
+      "BOUND_HASHES_MATCH": 2
+    },
+    "binding_counts": {
+      "MATCH": 84,
+      "DRIFT": 55,
+      "UNAVAILABLE": 8
+    },
+    "receipts": [
+      {
+        "path": "config/decline_guard_class_inventory_20261117.json",
+        "sha256": "338ed8869f73779eacc1cc675a54118fa55c25b82a510af6b768ffdf8628fddf",
+        "task_ids": [
+          3
+        ],
+        "bindings": [
+          {
+            "path": "src/ServiceWorkbench/DeclaredQuality.php",
+            "expected_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "current_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclineContentContext.php",
+            "expected_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "current_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/Input.php",
+            "expected_sha256": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+            "current_sha256": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/MetricContract.php",
+            "expected_sha256": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+            "current_sha256": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/ServiceInputProtocol.php",
+            "expected_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "current_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/LocalDataProcessors.php",
+            "expected_sha256": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+            "current_sha256": "75a481b4eb9cd45547ffe0da0c8d878241ef117f19859e02f786613cb791df0a",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineServiceGateway.php",
+            "expected_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "current_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "config/decline_local_claim_review_20261117.json",
+        "sha256": "eceb20487c1e7844308ddd2a16fa970931a90e3e1f5024f463df1880daeb9a65",
+        "task_ids": [
+          1
+        ],
+        "bindings": [
+          {
+            "path": "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+            "expected_sha256": "d538ffcdba99ea59a63a448080a29353545802fec6a8db5db7139b8599bb6ed0",
+            "current_sha256": "4f3db9cbf0b9c107080155655a26ff7a6c88c121082996283eb2f2c662a59f14",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclaredQuality.php",
+            "expected_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "current_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclineContentContext.php",
+            "expected_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "current_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclineObservations.php",
+            "expected_sha256": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+            "current_sha256": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclinePdfSections.php",
+            "expected_sha256": "9cc38fce169e4eeb7bb29d991da5cace6848e87f9292abbeb9e2d60d44cbb1e1",
+            "current_sha256": "aea7826ed261e66b08cdef82f7f8ab0ff50f91163104dd9fe0da9e044283ea06",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/Executor.php",
+            "expected_sha256": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+            "current_sha256": "c80da6fab6c2beb02f7ea174a3ad5e7e3217f5924279f954c66e9073f4f67529",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/JobBridge.php",
+            "expected_sha256": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+            "current_sha256": "8f452433fc0c812df97e9087708f3ce4aa0f398de3b11476974c496c78e6c405",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/LocalDataProcessors.php",
+            "expected_sha256": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+            "current_sha256": "75a481b4eb9cd45547ffe0da0c8d878241ef117f19859e02f786613cb791df0a",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineJobQueue.php",
+            "expected_sha256": "6b11668c7911c6ce1098e2af0156c9f5b4f114f8290b9a3676adda6d1691d864",
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "status": "DRIFT"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+        "sha256": "4f3db9cbf0b9c107080155655a26ff7a6c88c121082996283eb2f2c662a59f14",
+        "task_ids": [
+          1
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/data-lifecycle-current-2026-11-17/receipt.json",
+        "sha256": "f7f9ea5ec03146f1ad0419773a5bb2d008afb4051e5c6a9d069143e0ed538161",
+        "task_ids": [
+          18,
+          19
+        ],
+        "bindings": [
+          {
+            "path": "config/data_lifecycle_policy.json",
+            "expected_sha256": "ff7bbb65300a9423b470b8cbd89ff134c89c516c644a0d3da68c78b6428a85d0",
+            "current_sha256": "ff7bbb65300a9423b470b8cbd89ff134c89c516c644a0d3da68c78b6428a85d0",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/DataLifecycle/AccountErasure.php",
+            "expected_sha256": "3504c951862c059c6c05bb9dbef490ce22019e4f8d482efb12ca8a40ac161cbc",
+            "current_sha256": "3504c951862c059c6c05bb9dbef490ce22019e4f8d482efb12ca8a40ac161cbc",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/DataLifecycle/LegalHold.php",
+            "expected_sha256": "da8ce8ae9b7247bcd0c5ff53c1a24f93d24cae4e39166f5b5735dad2d6afa6a7",
+            "current_sha256": "0367a2baa83869fa712bab6ad88c070f15d59b9a9a3aed45d97d98de56d17395",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/DataLifecycle/Policy.php",
+            "expected_sha256": "6411570635f5a8616d47ca72003f3fb89ff0f1c9ae1dd594e415b0288b18161b",
+            "current_sha256": "6411570635f5a8616d47ca72003f3fb89ff0f1c9ae1dd594e415b0288b18161b",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/DataLifecycle/ProjectErasure.php",
+            "expected_sha256": "2ed643b5ad9b275218e1e207c59fcf5187ff9e20a27f89fc8a8d6645959384c6",
+            "current_sha256": "2ed643b5ad9b275218e1e207c59fcf5187ff9e20a27f89fc8a8d6645959384c6",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/DataLifecycle/RetentionInventory.php",
+            "expected_sha256": "2aacd1757728142bf97c2457e3487c8d44fa7935ef90d13a96a104dc6c3ec2d7",
+            "current_sha256": "2aacd1757728142bf97c2457e3487c8d44fa7935ef90d13a96a104dc6c3ec2d7",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/BatchImport.php",
+            "expected_sha256": "f210506a0d6ca26e77e96bb9c9f0fc4349cc42caa4ad5e092bb8e8e138d89830",
+            "current_sha256": "34c4264ebc61dc1c0af2a8d58d46cdd6eb9df4fcf0b2644da4c2a09aeb287f27",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/data_lifecycle_ui.php",
+            "expected_sha256": "2d1fc6e635831070489c7435fc7a8392a838376414cde7c0d26c4757ed05d037",
+            "current_sha256": "2d1fc6e635831070489c7435fc7a8392a838376414cde7c0d26c4757ed05d037",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/data_lifecycle.php",
+            "expected_sha256": "d2d4a84bcca86288d7e36eac12c7f59787e5f51aa11776b0b4522ca964e790c2",
+            "current_sha256": "9d1745b552d71f077457bda88da1761f375c558b82bad1c605d99d283bde3200",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/data_lifecycle_http.py",
+            "expected_sha256": "0095b73c967ae354be7ce764b8d089e6cbe56d7a465ce92f5cb3c213765d1bef",
+            "current_sha256": "0095b73c967ae354be7ce764b8d089e6cbe56d7a465ce92f5cb3c213765d1bef",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/retention_atomicity_20261117.php",
+            "expected_sha256": "907a7a9dcf7f0e540804d82aca88c4ffa1fd472e8634dc3e518324a55da0e542",
+            "current_sha256": "907a7a9dcf7f0e540804d82aca88c4ffa1fd472e8634dc3e518324a55da0e542",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/retention_preview_scope_20261116.php",
+            "expected_sha256": "777174691386163d5a87ce5ea5c93990cdc8c575b5c10d6ebd8c25e88c88228d",
+            "current_sha256": "777174691386163d5a87ce5ea5c93990cdc8c575b5c10d6ebd8c25e88c88228d",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/retention_inventory_20261109.php",
+            "expected_sha256": "81307745d98af45631ab94a693aa70f30f8d175a08ce121fa12e423757c0ac8d",
+            "current_sha256": "81307745d98af45631ab94a693aa70f30f8d175a08ce121fa12e423757c0ac8d",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/decline-advice-local-acceptance-2026-11-17/receipt.json",
+        "sha256": "8050bad2960eddd64e4594af8fc0fe4a76e1f9951cdc640f9bca3e27786e3aba",
+        "task_ids": [
+          4
+        ],
+        "bindings": [
+          {
+            "path": "public/assets/js/service-workbench.js",
+            "expected_sha256": "96710e8921b3d13603f2049335da304553f0b5b3d65196e12e5da660528daf22",
+            "current_sha256": "2fea8bdb3a752af8cc045bda823fcb4a06478b82b88ae0d34417c9d0f99e9b93",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/Catalog.php",
+            "expected_sha256": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+            "current_sha256": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclaredQuality.php",
+            "expected_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "current_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclineContentContext.php",
+            "expected_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "current_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclineObservations.php",
+            "expected_sha256": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+            "current_sha256": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclinePdfSections.php",
+            "expected_sha256": "9cc38fce169e4eeb7bb29d991da5cace6848e87f9292abbeb9e2d60d44cbb1e1",
+            "current_sha256": "aea7826ed261e66b08cdef82f7f8ab0ff50f91163104dd9fe0da9e044283ea06",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclineRecommendations.php",
+            "expected_sha256": "e91f618012e664930c6a52845317eeac3d6a7332b5e9d01b76ba18b621f4d983",
+            "current_sha256": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/Executor.php",
+            "expected_sha256": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+            "current_sha256": "c80da6fab6c2beb02f7ea174a3ad5e7e3217f5924279f954c66e9073f4f67529",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/JobBridge.php",
+            "expected_sha256": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+            "current_sha256": "8f452433fc0c812df97e9087708f3ce4aa0f398de3b11476974c496c78e6c405",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/Pdf.php",
+            "expected_sha256": "9a4a6f6ecbe67aedde58498cd6f5487d17f78b1ba69006339a9a8dc37571426e",
+            "current_sha256": "f03875fd7ae8f85a7de2953cf339c8bf299741220dc1ce6128b6135581ddd60f",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/SavedMetricComparison.php",
+            "expected_sha256": "8db3b97cd5e61de5d969f5f7d95ec6a2d96bf1c6bbb783383ab0cdb8a27f1545",
+            "current_sha256": "8db3b97cd5e61de5d969f5f7d95ec6a2d96bf1c6bbb783383ab0cdb8a27f1545",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/ServiceInputProtocol.php",
+            "expected_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "current_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/Store.php",
+            "expected_sha256": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+            "current_sha256": "a82577dd366c4320d63097f7f71a9cb96bd879390e5a2aecfd6589fb749e216b",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/View.php",
+            "expected_sha256": "54fdbc01e9e11a5783b16ded4d26b20dac2277712458da9f1a072d02310d502d",
+            "current_sha256": "11d404aaa4f7f00c6d8d5d4b322a89fe193532d71e87a3a5bdd1f8b5511541c5",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineServiceGateway.php",
+            "expected_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "current_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/decline_comparison_semantics_20261117.php",
+            "expected_sha256": "a6ec8c7dd33861e8f3a5b128a7b104d0706f7e5ae29c40c14f93796181a9a732",
+            "current_sha256": "6f1e2c984e21342136a1b145c550d16593bf424710d05c428c0e62db81c82d7f",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/decline_content_semantics_20261115.php",
+            "expected_sha256": "6806bee66a412922f5ee97d62f2b0b39bb45677b4c0bc9a6263f0885ec12251e",
+            "current_sha256": "6806bee66a412922f5ee97d62f2b0b39bb45677b4c0bc9a6263f0885ec12251e",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/decline_specific_advice_20261113.php",
+            "expected_sha256": "5102eaf83d8cc40e0507cc115c4068221ef87ba4e942810db9e0c8c13dfa5f97",
+            "current_sha256": "81143ed3a3454a6d8b29b309d0d2db6d0a72ee2939cdc5fa99d04ac3560cf276",
+            "status": "DRIFT"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/decline-gateway-validation-2026-11-17/receipt.json",
+        "sha256": "ae960a765d6592fa3712510723f60d928b52746bd8766e206a957062b2159046",
+        "task_ids": [
+          3
+        ],
+        "bindings": [
+          {
+            "path": "src/ServiceWorkbench/DeclaredQuality.php",
+            "expected_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "current_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/DeclineContentContext.php",
+            "expected_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "current_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/Input.php",
+            "expected_sha256": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+            "current_sha256": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/MetricContract.php",
+            "expected_sha256": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+            "current_sha256": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/ServiceInputProtocol.php",
+            "expected_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "current_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/LocalDataProcessors.php",
+            "expected_sha256": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+            "current_sha256": "75a481b4eb9cd45547ffe0da0c8d878241ef117f19859e02f786613cb791df0a",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineServiceGateway.php",
+            "expected_sha256": "ad7500ba42c40df32629b91eaf7940665dc7fae4a7c103fc541395c3b885b13b",
+            "current_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/decline_gateway_validation_20261117.php",
+            "expected_sha256": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+            "current_sha256": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/decline_protocol_http_20261117.php",
+            "expected_sha256": "3c913abf13786b5948223a2d23c517df027315370738555dbe68e6d5fb2c682c",
+            "current_sha256": "a1542b4d7d1aa9cee097b94781f319595c0363177f81589d64150fac3407df67",
+            "status": "DRIFT"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/generic-job-revocation-2026-11-17/receipt.json",
+        "sha256": "b8f2cb8826f0db739c94998f16ef81dab96cf800524995b666f9bb8972a2f82d",
+        "task_ids": [
+          5
+        ],
+        "bindings": [
+          {
+            "path": "src/Finance/OfflineJobStart.php",
+            "expected_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "current_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Security.php",
+            "expected_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "current_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/OfflineJobQueue.php",
+            "expected_sha256": "9897a635ca48c3268c90be78989e0f3fc04bb22e07466ef9b48347f6b7aebc18",
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineJobResultStore.php",
+            "expected_sha256": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+            "current_sha256": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/ReportJobAccess.php",
+            "expected_sha256": "49331f881cf863a25deaace6caaac88d9719ddf74fcfd429b55d2f957de96468",
+            "current_sha256": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/generic_job_revocation_20261117.php",
+            "expected_sha256": "066087c600e8997f51fe49b681c78b463532411a31ef8c0ebc92f005fab29374",
+            "current_sha256": "066087c600e8997f51fe49b681c78b463532411a31ef8c0ebc92f005fab29374",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/linked-report-revocation-2026-11-17/receipt.json",
+        "sha256": "2fbcb047eab38d4f3b1af5b5d643f939e6ef647ddda81c22d0350734c1ed5228",
+        "task_ids": [
+          5
+        ],
+        "bindings": [
+          {
+            "path": "src/Finance/OfflineJobSettlement.php",
+            "expected_sha256": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+            "current_sha256": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Finance/OfflineJobStart.php",
+            "expected_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "current_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/OfflineJobResultStore.php",
+            "expected_sha256": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+            "current_sha256": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/ReportJobAccess.php",
+            "expected_sha256": "01e15ab209d8ba4ffeddc30f423c0d70f867f30adb28a82678069c3044609488",
+            "current_sha256": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/linked_report_revocation_20261117.php",
+            "expected_sha256": "ebabb723b23fb4ad697c4334ca2cf60d52c8079b3eef522209bb443afda233f2",
+            "current_sha256": "ebabb723b23fb4ad697c4334ca2cf60d52c8079b3eef522209bb443afda233f2",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/paid_workflow_v516.php",
+            "expected_sha256": "84e2d51cda75d283e13d55294aff59ef80449415e243f100bab6fd358e8d94f0",
+            "current_sha256": "84e2d51cda75d283e13d55294aff59ef80449415e243f100bab6fd358e8d94f0",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/admin-archive/README.md",
+        "sha256": "4426c216d984c38c8e49618c8cc33c2152be459f9aaa5a549e7c574826bb2cbd",
+        "task_ids": [
+          20
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/import-comparison-followup/README.md",
+        "sha256": "822f8db2b67b9461b2e77b408713d0b93092dccb3c02104540759ab65d2baf88",
+        "task_ids": [
+          7,
+          10,
+          11
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/operator-21/README.md",
+        "sha256": "fc70cdb3f0265e02939ed2d848b04359108ef97d7f2edb85f788136c00f84887",
+        "task_ids": [
+          21
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/operator-config/README.md",
+        "sha256": "c5c2a8d3ce3c5240666a5d55193efcd6210d8ef18b3e88267e2a9c8c23dea68e",
+        "task_ids": [
+          21
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/operator-diagnostics/README.md",
+        "sha256": "72030e40a2a346d212e7ca2184cf7ca7b3d3931acdb88b4f6f8243f526c213ea",
+        "task_ids": [
+          21
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/operator-holds/README.md",
+        "sha256": "997e37880c2e7686f50d0c5910048453e3854d6d6ab7526b66c943ba6884e683",
+        "task_ids": [
+          21
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/operator-routes/README.md",
+        "sha256": "4b7841401c2b593b492efb85ec2deba4a0360ee1db66ccd43bc49ddcbcc55bb2",
+        "task_ids": [
+          21
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/operator-writes/README.md",
+        "sha256": "6e124e15f6425c91ebf1f32f98a7a05cdb55857163d91c4bbb9ee7159133a3b5",
+        "task_ids": [
+          21
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/task-08-import-result/README.md",
+        "sha256": "5c41ed182e248f7c126d56a388f450056cfefb7ff66cbd6ae9250b8c80fab261",
+        "task_ids": [
+          8
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/task-12-p05/README.md",
+        "sha256": "c7754f2d82fb441420abe754857c4b28323a8abca2ecb1492574eeb4b91bc2c6",
+        "task_ids": [
+          12
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/task-13/README.md",
+        "sha256": "5fcaee301cef1609d848eb22e07e6522659df529bbadd6a62b9d64027793ff37",
+        "task_ids": [
+          13
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/task-14-26-other-history/README.md",
+        "sha256": "dc94ff45123d64ad9da9690a4c58f5ae2b534b4adedb944b4a903230b4af14df",
+        "task_ids": [
+          26
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/task-21/README.md",
+        "sha256": "74748ac7aba520d418336530f9bdd01811b6bdd9601a7e87dfa6555f1fc1ca98",
+        "task_ids": [
+          21
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/task-29-analytics/README.md",
+        "sha256": "13cdd0d19a25a889b25ddc8f9a76a0f9168af79f482cafcd27cd149fdcdb0b3c",
+        "task_ids": [
+          29
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/wallet-22/README.md",
+        "sha256": "7d3ddd553e363295446e084956c527ec21aa5031340ea3fc0dcf9cd1ea10b512",
+        "task_ids": [
+          22
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-continuation-2026-12-11/wallet-races/README.md",
+        "sha256": "846561ca8e2acda9de5f9617833ac1a60d68d1a1299dc8a7963b8606499c125f",
+        "task_ids": [
+          22
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-five/README.md",
+        "sha256": "9d5b2b9afea86187e120df7b082f84fa73e4ecbb1504f68d82113ca01164b48a",
+        "task_ids": [
+          9,
+          20,
+          22,
+          27,
+          28
+        ],
+        "classification": "UNBOUND"
+      },
+      {
+        "path": "verification/local-gateway-common-guard-2026-11-17/receipt.json",
+        "sha256": "11878b6b8c625c5de3147215ae882848a736144dfe8101d0d8a341b8cad7a5fa",
+        "task_ids": [
+          5
+        ],
+        "bindings": [
+          {
+            "path": "src/ServiceWorkbench/Input.php",
+            "expected_sha256": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+            "current_sha256": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/ServiceInputProtocol.php",
+            "expected_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "current_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/OfflineServiceGateway.php",
+            "expected_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "current_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/decline_gateway_validation_20261117.php",
+            "expected_sha256": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+            "current_sha256": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/local_gateway_common_guard_20261117.php",
+            "expected_sha256": "a7d86be7b348a6ea27e2ad881d08c2b9cd98f460309df58c5f9605147e7202ef",
+            "current_sha256": "a7d86be7b348a6ea27e2ad881d08c2b9cd98f460309df58c5f9605147e7202ef",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/local-monitoring-final-2026-11-17/receipt.json",
+        "sha256": "3a7c0a4ce869c423af68c9d034f54e367ffb76c0b7d1228ea1943963c7bc59c3",
+        "task_ids": [
+          17
+        ],
+        "bindings": [
+          {
+            "path": "scripts/operations_schedule.php",
+            "expected_sha256": "02ce6584a1e457743de07762ff4ca84ba6e9e1eed5337bd725bb1a0a58a381bc",
+            "current_sha256": "02ce6584a1e457743de07762ff4ca84ba6e9e1eed5337bd725bb1a0a58a381bc",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Operations/AlertSpool.php",
+            "expected_sha256": "ffbc76c0944a1f822d2c4f2de89a76f40df1b0683084b9469d35bab65b779f0a",
+            "current_sha256": "ffbc76c0944a1f822d2c4f2de89a76f40df1b0683084b9469d35bab65b779f0a",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Operations/DiskHealth.php",
+            "expected_sha256": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5",
+            "current_sha256": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Operations/LocalSchedule.php",
+            "expected_sha256": "c6a4d874ebb2fad0cfba02d1a65e146ef950d060bc9262a720d3a1a497bf6c2a",
+            "current_sha256": "c6a4d874ebb2fad0cfba02d1a65e146ef950d060bc9262a720d3a1a497bf6c2a",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Operations/ScheduleHealth.php",
+            "expected_sha256": "d2ed46754d3164dac386711c9ed855065b22a9763feb20ad906d7ff910bb7abe",
+            "current_sha256": "d2ed46754d3164dac386711c9ed855065b22a9763feb20ad906d7ff910bb7abe",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Operations/StorageAlert.php",
+            "expected_sha256": "e7bf4ab9c1eabd01819d4790ed1e50e6b52f7c52d75f52a9d9fc012c53416732",
+            "current_sha256": "e7bf4ab9c1eabd01819d4790ed1e50e6b52f7c52d75f52a9d9fc012c53416732",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/QueueHealth.php",
+            "expected_sha256": "60f660de3c5e9db68374acaebb678337d546e4e834b3f349be05069177d8ae69",
+            "current_sha256": "60f660de3c5e9db68374acaebb678337d546e4e834b3f349be05069177d8ae69",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/health_failure_notification_20261117.php",
+            "expected_sha256": "da9a10cf9fb30544cf1384580ae0bc3f22831007aeeab2493098aabb32c99e17",
+            "current_sha256": "da9a10cf9fb30544cf1384580ae0bc3f22831007aeeab2493098aabb32c99e17",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/local_monitoring_signals_20261117.php",
+            "expected_sha256": "210b5b6062418aef31559b677481c3935b248509b3edb6628622443ed09ab053",
+            "current_sha256": "210b5b6062418aef31559b677481c3935b248509b3edb6628622443ed09ab053",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "BOUND_HASHES_MATCH"
+      },
+      {
+        "path": "verification/local-resilience-final-2026-11-17/receipt.json",
+        "sha256": "ba5a6aaf5f5d79f616b0afefc31c461d2cfb1240b2c825973f7d210eb876047c",
+        "task_ids": [
+          16
+        ],
+        "bindings": [
+          {
+            "path": "scripts/probe_mysql_connection.php",
+            "expected_sha256": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+            "current_sha256": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ConnectionRetry.php",
+            "expected_sha256": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+            "current_sha256": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Db.php",
+            "expected_sha256": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
+            "current_sha256": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Finance/OfflineJobRecovery.php",
+            "expected_sha256": "ef69f8763407015b52981a35f51cb34e654ffcb2882c61411dd97c07df4a2cfd",
+            "current_sha256": "ef69f8763407015b52981a35f51cb34e654ffcb2882c61411dd97c07df4a2cfd",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Finance/OfflineJobSettlement.php",
+            "expected_sha256": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+            "current_sha256": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Finance/OfflineJobStart.php",
+            "expected_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "current_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/JobSupervisor.php",
+            "expected_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "current_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/OfflineJobQueue.php",
+            "expected_sha256": "9897a635ca48c3268c90be78989e0f3fc04bb22e07466ef9b48347f6b7aebc18",
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineJobResultStore.php",
+            "expected_sha256": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+            "current_sha256": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineJobRunner.php",
+            "expected_sha256": "51e3367c76ef47b4aa4327f6c496bccd7dec8ba8f62312625674e713bc1d7abb",
+            "current_sha256": "957f9d78d40e81ac61b9387ace95dedd84864d65db78d1cbedc4f02e7d475f65",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/ProcessDeadline.php",
+            "expected_sha256": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+            "current_sha256": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/ReportJobAccess.php",
+            "expected_sha256": "49331f881cf863a25deaace6caaac88d9719ddf74fcfd429b55d2f957de96468",
+            "current_sha256": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/db_recovery_20261115.php",
+            "expected_sha256": "5986bda1fffbd7df49491d010898c546c0015de5d8e3e16941689f63161d8d0a",
+            "current_sha256": "5986bda1fffbd7df49491d010898c546c0015de5d8e3e16941689f63161d8d0a",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/local_worker_acceptance_20261117.php",
+            "expected_sha256": "2917199633e373a2655a8aee809693831bc196d1bb7d8f4e6388d87dae1039ef",
+            "current_sha256": "61bb08f76086db180108bed74339619e016ab8266f2fce1e61146588fcd28cdb",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/offline_db_loss_20261115.php",
+            "expected_sha256": "6f458b3eadb3176e0cd3c93378d8bf758916f62d17cfe3f4b75ccca0e8eaaa5d",
+            "current_sha256": "6f458b3eadb3176e0cd3c93378d8bf758916f62d17cfe3f4b75ccca0e8eaaa5d",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/own_worker_loss_20261116.php",
+            "expected_sha256": "1d75ab2dc26a6fde97464497ed79ae2f30d038eb3175beb93b7102381192fb10",
+            "current_sha256": "1d75ab2dc26a6fde97464497ed79ae2f30d038eb3175beb93b7102381192fb10",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/running_job_access_stop_20261117.php",
+            "expected_sha256": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+            "current_sha256": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/process_deadline_health_20261115.php",
+            "expected_sha256": "22d27b74c2ba6f9eca9a5a5255b60028e4a782e391981ffbf7342764389187c1",
+            "current_sha256": "22d27b74c2ba6f9eca9a5a5255b60028e4a782e391981ffbf7342764389187c1",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/native-cli-applicability-final-2026-11-17/receipt.json",
+        "sha256": "4c060430c2e56adffc575df16be834eeec5933b1e3d5cbc1aa814ec59d4b4aff",
+        "task_ids": [
+          6
+        ],
+        "bindings": [
+          {
+            "path": "scripts/import_large_dataset.php",
+            "expected_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "current_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/LargeDataset.php",
+            "expected_sha256": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+            "current_sha256": "e11f057f65af0462d4ab9862d8c67b67af3e4c65a0fa5a7b72ad093a77b42dae",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/NativeBatchImport.php",
+            "expected_sha256": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+            "current_sha256": "3bea8ae5c2e0eb2161dab686cb5624893dbe88b0ae3333cf63bb684c64e31a2a",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/NativeLargeImportFile.php",
+            "expected_sha256": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+            "current_sha256": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/SourceFileReceipt.php",
+            "expected_sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "current_sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/native_event_atomicity_20261110.php",
+            "expected_sha256": "915c405c7d5da9bed0244b6f50cc9fbef430f3e298e5eb9ac4f2c0ed5f256e76",
+            "current_sha256": null,
+            "status": "UNAVAILABLE"
+          },
+          {
+            "path": "tests/integration/native_large_cli_20261110.php",
+            "expected_sha256": "0aa72b63f75bde912bd4d898528f373f9854ac4a9eb042e90e9f993a725d6ad6",
+            "current_sha256": null,
+            "status": "UNAVAILABLE"
+          },
+          {
+            "path": "tests/native_event_metrics_20261110.php",
+            "expected_sha256": "3f20d49fafa113402ea85fc9b40cddb9c8796153ed14a1c3b5decc4ac5ca3446",
+            "current_sha256": null,
+            "status": "UNAVAILABLE"
+          },
+          {
+            "path": "tests/native_large_file_20261110.php",
+            "expected_sha256": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
+            "current_sha256": null,
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/native-cli-current-acceptance-2026-11-17/receipt.json",
+        "sha256": "d0db48641717bcbfe4f4e24d54d9065efea356d8e0b83e11f364f4d3ea6a0a09",
+        "task_ids": [
+          6
+        ],
+        "bindings": [
+          {
+            "path": "scripts/import_large_dataset.php",
+            "expected_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "current_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/LargeDataset.php",
+            "expected_sha256": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+            "current_sha256": "e11f057f65af0462d4ab9862d8c67b67af3e4c65a0fa5a7b72ad093a77b42dae",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/NativeBatchImport.php",
+            "expected_sha256": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+            "current_sha256": "3bea8ae5c2e0eb2161dab686cb5624893dbe88b0ae3333cf63bb684c64e31a2a",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/NativeLargeImportFile.php",
+            "expected_sha256": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+            "current_sha256": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/SourceFileReceipt.php",
+            "expected_sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "current_sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/native_large_cli_20261110.php",
+            "expected_sha256": "0aa72b63f75bde912bd4d898528f373f9854ac4a9eb042e90e9f993a725d6ad6",
+            "current_sha256": null,
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/native-cli-current-review-2026-11-17/receipt.json",
+        "sha256": "fdcd0646ab060f7cad8777c9334156fabc4ccefe5893ae52c7624bb2ace97ffb",
+        "task_ids": [
+          6
+        ],
+        "bindings": [
+          {
+            "path": "scripts/import_large_dataset.php",
+            "expected_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "current_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/LargeDataset.php",
+            "expected_sha256": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+            "current_sha256": "e11f057f65af0462d4ab9862d8c67b67af3e4c65a0fa5a7b72ad093a77b42dae",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/NativeBatchImport.php",
+            "expected_sha256": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+            "current_sha256": "3bea8ae5c2e0eb2161dab686cb5624893dbe88b0ae3333cf63bb684c64e31a2a",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/NativeLargeImportFile.php",
+            "expected_sha256": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+            "current_sha256": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/native_event_atomicity_20261110.php",
+            "expected_sha256": "915c405c7d5da9bed0244b6f50cc9fbef430f3e298e5eb9ac4f2c0ed5f256e76",
+            "current_sha256": null,
+            "status": "UNAVAILABLE"
+          },
+          {
+            "path": "tests/native_event_metrics_20261110.php",
+            "expected_sha256": "3f20d49fafa113402ea85fc9b40cddb9c8796153ed14a1c3b5decc4ac5ca3446",
+            "current_sha256": null,
+            "status": "UNAVAILABLE"
+          },
+          {
+            "path": "tests/native_large_file_20261110.php",
+            "expected_sha256": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
+            "current_sha256": null,
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/report-job-revocation-2026-11-17/receipt.json",
+        "sha256": "ea08345fe92a40f387a5a9a47aa72e64a4ce8551322a0f9872e2b6baae42af7b",
+        "task_ids": [
+          5
+        ],
+        "bindings": [
+          {
+            "path": "src/Security.php",
+            "expected_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "current_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/JobBridge.php",
+            "expected_sha256": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+            "current_sha256": "8f452433fc0c812df97e9087708f3ce4aa0f398de3b11476974c496c78e6c405",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/JobSupervisor.php",
+            "expected_sha256": "d6690309f9a56e71c09d7a18dbf4cb34fcee8aa1aeaf652e343ce40e8b62a3b2",
+            "current_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineJobQueue.php",
+            "expected_sha256": "6b11668c7911c6ce1098e2af0156c9f5b4f114f8290b9a3676adda6d1691d864",
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/local_worker_acceptance_20261117.php",
+            "expected_sha256": "2917199633e373a2655a8aee809693831bc196d1bb7d8f4e6388d87dae1039ef",
+            "current_sha256": "61bb08f76086db180108bed74339619e016ab8266f2fce1e61146588fcd28cdb",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/report_job_revocation_20261117.php",
+            "expected_sha256": "af5720cae245fc0042a4cd7530b5d525bb52671e0cc5edbaaa53840a28b9b0b0",
+            "current_sha256": "af5720cae245fc0042a4cd7530b5d525bb52671e0cc5edbaaa53840a28b9b0b0",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/report-result-revocation-2026-11-17/receipt.json",
+        "sha256": "928761cf261b14a4201d5eebab287e6eb2e1116edce4562cb394a6aa9568305e",
+        "task_ids": [
+          5
+        ],
+        "bindings": [
+          {
+            "path": "src/Security.php",
+            "expected_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "current_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/OfflineJobQueue.php",
+            "expected_sha256": "a41fe14b7e47839a746cdaf7fd2108728588263a99e38f838d720b8e20d194b6",
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/OfflineJobResultStore.php",
+            "expected_sha256": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+            "current_sha256": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Services/ReportJobAccess.php",
+            "expected_sha256": "01e15ab209d8ba4ffeddc30f423c0d70f867f30adb28a82678069c3044609488",
+            "current_sha256": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+            "status": "DRIFT"
+          },
+          {
+            "path": "tests/integration/report_result_revocation_20261117.php",
+            "expected_sha256": "dace984873447e3de425ff81b58208985eb87ab63d6080d35fb52638d1951cf5",
+            "current_sha256": "dace984873447e3de425ff81b58208985eb87ab63d6080d35fb52638d1951cf5",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/running-job-access-stop-2026-11-17/receipt.json",
+        "sha256": "ba171be9fc7bb977b933786906850b7a5b9e6da0cb63ec6ca388afb6a8cc6961",
+        "task_ids": [
+          5
+        ],
+        "bindings": [
+          {
+            "path": "scripts/probe_mysql_connection.php",
+            "expected_sha256": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+            "current_sha256": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Security.php",
+            "expected_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "current_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/JobSupervisor.php",
+            "expected_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "current_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/ProcessDeadline.php",
+            "expected_sha256": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+            "current_sha256": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/running_job_access_stop_20261117.php",
+            "expected_sha256": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+            "current_sha256": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "BOUND_HASHES_MATCH"
+      },
+      {
+        "path": "verification/seo-claim-revocation-2026-11-17/receipt.json",
+        "sha256": "8bed8c0508e9c79e2e198da6f8cae001b46e2682cba9cc08efd4a49d0d7aeee8",
+        "task_ids": [
+          5
+        ],
+        "bindings": [
+          {
+            "path": "public/api/offline-jobs.php",
+            "expected_sha256": "c3fb89ca69dee21c7f8a03824b52e425d8343d5010b1078f9e93532a10b1c52e",
+            "current_sha256": "553a0e03aa164913fa437bebff09c1262d495a7c2bc4472b4a1dd2a8d8e3d6c9",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/Seo/SeoJobQueue.php",
+            "expected_sha256": "3bb9f4ee3657e35b5e420da51e9261fa49eb5eb8fc0a733c89710b7f6730ee64",
+            "current_sha256": "3bb9f4ee3657e35b5e420da51e9261fa49eb5eb8fc0a733c89710b7f6730ee64",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/OfflineJobCancellation.php",
+            "expected_sha256": "0d4ccc20e2b6b345d96ee67d09626aae08e1aef469595c5949355a6646a3eb5b",
+            "current_sha256": "0d4ccc20e2b6b345d96ee67d09626aae08e1aef469595c5949355a6646a3eb5b",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/Services/ProjectQueueLimits.php",
+            "expected_sha256": "6e96c28106b4c30c689cf0e6e74a407add5c2db3b1d2b6288be9f50e6507b220",
+            "current_sha256": "6e96c28106b4c30c689cf0e6e74a407add5c2db3b1d2b6288be9f50e6507b220",
+            "status": "MATCH"
+          },
+          {
+            "path": "tests/integration/seo_claim_revocation_20261117.php",
+            "expected_sha256": "b8aaf1e4fa0906d14dc65084cf2a7888c62850a21517c1fe4ac3006b9969395d",
+            "current_sha256": "b8aaf1e4fa0906d14dc65084cf2a7888c62850a21517c1fe4ac3006b9969395d",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      },
+      {
+        "path": "verification/service-display-names-2026-11-17/receipt.json",
+        "sha256": "7b17c5d1bf7a4873470b81ce2799324cae6fafdfd6a76d2b240609a7abc159e1",
+        "task_ids": [
+          14
+        ],
+        "bindings": [
+          {
+            "path": "config/services.json",
+            "expected_sha256": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
+            "current_sha256": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
+            "status": "MATCH"
+          },
+          {
+            "path": "public/assets/js/service-workbench.js",
+            "expected_sha256": "96710e8921b3d13603f2049335da304553f0b5b3d65196e12e5da660528daf22",
+            "current_sha256": "2fea8bdb3a752af8cc045bda823fcb4a06478b82b88ae0d34417c9d0f99e9b93",
+            "status": "DRIFT"
+          },
+          {
+            "path": "src/ServiceWorkbench/Catalog.php",
+            "expected_sha256": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+            "current_sha256": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+            "status": "MATCH"
+          },
+          {
+            "path": "src/ServiceWorkbench/View.php",
+            "expected_sha256": "54fdbc01e9e11a5783b16ded4d26b20dac2277712458da9f1a072d02310d502d",
+            "current_sha256": "11d404aaa4f7f00c6d8d5d4b322a89fe193532d71e87a3a5bdd1f8b5511541c5",
+            "status": "DRIFT"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED"
+      }
+    ]
+  },
+  "base_commit": "56efdd5af717bc507d85eefb5f98b7e530dc0e2d",
+  "runtime_tree_verified_before_changes": {
+    "files": 720,
+    "missing": 0,
+    "sources": "pin-matching files from v512 and fetched current Git blobs; runtime only, not full repo history/docs/tests",
+    "archive_sha256": "93a4000b1ae3e37919f175c21576a8f119462d4c5929f60ce675b46009851bd1"
+  },
+  "runtime_not_run": [
+    "PHP/MySQL/Apache unavailable; apt update failed (no package lists, permissions)",
+    "Chromium wrapper present but executable absent; no browser integration"
+  ]
+}
