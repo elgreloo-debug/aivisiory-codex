@@ -2,6 +2,7 @@
 """Validate the 31-item local task registry; does not execute project tests."""
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -34,11 +35,43 @@ def validate(path: Path) -> dict:
     return {'total': len(tasks), 'completed': counts['COMPLETE_LOCAL'], 'partial': counts['PARTIAL'], 'open': counts['OPEN'], 'registry_only': True}
 
 
+def validate_backlog(registry: Path, backlog: Path) -> dict:
+    """Cross-check the human-readable task table, not historical or external subtables."""
+    summary = validate(registry)
+    tasks = json.loads(registry.read_text(encoding='utf-8'))['tasks']
+    document = backlog.read_text(encoding='utf-8')
+    current, marker, _ = document.partition('## Прогресс текущей сверки')
+    if not marker:
+        raise ValueError('BACKLOG_PROGRESS_SECTION_MISSING')
+    expected = {'COMPLETE_LOCAL': '100%', 'PARTIAL': '0%, частично', 'OPEN': '0%, открыт'}
+    rows = {}
+    for line in current.splitlines():
+        match = re.match(r'^\|\s*(\d+)\s*\|', line)
+        if not match:
+            continue
+        task_id = int(match.group(1))
+        if task_id in rows:
+            raise ValueError(f'BACKLOG_DUPLICATE_TASK:{task_id}')
+        cells = line.strip().strip('|').split('|')
+        if len(cells) != 4:
+            raise ValueError(f'BACKLOG_INVALID_ROW:{task_id}')
+        rows[task_id] = cells[-1].strip()
+    if set(rows) != set(range(1, 32)):
+        raise ValueError('BACKLOG_TASK_IDS_MUST_BE_1_TO_31')
+    for task in tasks:
+        if rows[task['id']] != expected[task['status']]:
+            raise ValueError(f"BACKLOG_STATUS_MISMATCH:{task['id']}")
+    summary['backlog_statuses_match'] = len(rows)
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--file', type=Path, default=DEFAULT)
+    parser.add_argument('--backlog', type=Path, help='Also verify the human-readable current task table.')
     args = parser.parse_args()
-    print(json.dumps(validate(args.file), ensure_ascii=False, indent=2))
+    result = validate_backlog(args.file, args.backlog) if args.backlog else validate(args.file)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

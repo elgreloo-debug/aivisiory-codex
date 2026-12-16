@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.validate_authorized_local_31 import validate
+from scripts.validate_authorized_local_31 import validate, validate_backlog
 
 
 def sample():
@@ -59,6 +59,43 @@ class RegistryContractTests(unittest.TestCase):
     def test_no_full_gate_promotion(self):
         data = sample(); data['full_services'] = '1/35'
         self.check(data, 'FULL_ACCEPTANCE_REQUIRES_SEPARATE_REVIEW')
+
+
+class BacklogContractTests(unittest.TestCase):
+    def check(self, rows, expected=None, marker=True):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            registry, backlog = root / 'registry.json', root / 'backlog.md'
+            registry.write_text(json.dumps(sample()), encoding='utf-8')
+            backlog.write_text('\n'.join(rows) + ('\n## Прогресс текущей сверки\n| 1 | history | ignored | ignored |' if marker else ''), encoding='utf-8')
+            if expected:
+                with self.assertRaisesRegex(ValueError, expected):
+                    validate_backlog(registry, backlog)
+            else:
+                return validate_backlog(registry, backlog)
+
+    def rows(self):
+        return [f'| {n} | Task | Contract | {"100%" if n == 1 else "0%, частично" if n == 2 else "0%, открыт"} |' for n in range(1, 32)]
+
+    def test_matches_and_ignores_history(self):
+        self.assertEqual(self.check(self.rows())['backlog_statuses_match'], 31)
+
+    def test_stale_status(self):
+        rows = self.rows(); rows[0] = rows[0].replace('100%', '0%, частично')
+        self.check(rows, 'BACKLOG_STATUS_MISMATCH:1')
+
+    def test_missing_row(self):
+        self.check(self.rows()[:-1], 'BACKLOG_TASK_IDS_MUST_BE_1_TO_31')
+
+    def test_duplicate_row(self):
+        rows = self.rows(); self.check(rows + rows[:1], 'BACKLOG_DUPLICATE_TASK:1')
+
+    def test_malformed_status(self):
+        rows = self.rows(); rows[2] = rows[2].replace('0%, открыт', 'unknown')
+        self.check(rows, 'BACKLOG_STATUS_MISMATCH:3')
+
+    def test_missing_section_marker(self):
+        self.check(self.rows(), 'BACKLOG_PROGRESS_SECTION_MISSING', marker=False)
 
 
 if __name__ == '__main__':

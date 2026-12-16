@@ -19,6 +19,17 @@ const assert=require('node:assert/strict'),{webcrypto}=require('node:crypto'),{c
  await assert.rejects(()=>manager({storage:()=>({...store,setItem:()=>{throw Error('quota');}}),confirmReset:()=>true}).keyFor(body),/PENDING_STATE_UNAVAILABLE/);n++;
  let touched=false;const fallback=create({name,crypto:{getRandomValues:a=>webcrypto.getRandomValues(a)},storage:()=>{touched=true;throw Error('unused');},confirmReset:()=>false});assert(!fallback.persistent);n++;
  assert.equal(await fallback.keyFor(body),await fallback.keyFor(body));n++;assert(!touched);n++;
+ // A fallback browser must also respect an explicitly reported idempotency conflict.
+ let fallbackConfirms=0,allowFallbackReset=false;
+ const recovery=create({name,crypto:{getRandomValues:a=>webcrypto.getRandomValues(a)},storage:()=>{throw Error('unused');},confirmReset:()=>{fallbackConfirms++;return allowFallbackReset;}});
+ const initial=await recovery.keyFor(body);
+ recovery.conflict('f'.repeat(32));assert.equal(await recovery.keyFor(body),initial);n++;
+ recovery.conflict(initial);await assert.rejects(()=>recovery.keyFor(body),/PENDING_STATE_INVALID/);n++;
+ await assert.rejects(()=>recovery.keyFor(body+' changed'),/PENDING_STATE_INVALID/);n++;
+ assert.equal(fallbackConfirms,2);n++;
+ allowFallbackReset=true;const renewed=await recovery.keyFor(body);assert.notEqual(renewed,initial);n++;
+ assert.equal(fallbackConfirms,3);n++;recovery.conflict(initial);assert.equal(await recovery.keyFor(body),renewed);n++;
+ recovery.complete(renewed);assert.notEqual(await recovery.keyFor(body),renewed);n++;
  const cleanup=manager({confirmReset:()=>true});key=await cleanup.keyFor(body);cleanup.complete(key);cleanup.complete(key);assert(!map.has(name));n++;
  const other=manager({name:'other-project'});key=await other.keyFor(body);const original=manager();const own=await original.keyFor(body);assert.notEqual(key,own);n++;original.complete(own);assert.equal(JSON.parse(map.get('other-project')).key,key);n++;
  const account=manager();const accountKey=await account.keyFor(body);assert.notEqual(await manager().keyFor(body.replace('private-csrf-do-not-store','different-session')),accountKey);n++;
@@ -26,5 +37,5 @@ const assert=require('node:assert/strict'),{webcrypto}=require('node:crypto'),{c
  const refusedCleanup=manager({storage:()=>({...store,removeItem:()=>{throw Error('blocked');}})});key=await refusedCleanup.keyFor(body);refusedCleanup.complete(key);assert.equal(await manager().keyFor(body),key);n++;
  const conflicted=manager();key=await conflicted.keyFor(body);conflicted.conflict(key);assert.equal(JSON.parse(map.get(name)).version,0);n++;await assert.rejects(()=>conflicted.keyFor(body),/PENDING_STATE_INVALID/);n++;
  const afterConflict=await manager({confirmReset:()=>true}).keyFor(body);assert.notEqual(afterConflict,key);n++;conflicted.conflict(key);assert.equal(JSON.parse(map.get(name)).key,afterConflict);n++;
- console.log(JSON.stringify({status:'PASS',checks:n,scope:'Tab-local pending key,digest privacy,reload reuse,edited input,concurrency,corruption consent,storage failure,fallback and matched cleanup'}));
+ console.log(JSON.stringify({status:'PASS',checks:n,scope:'Tab-local pending key,digest privacy,reload reuse,edited input,concurrency,corruption consent,storage failure,fallback, conflict consent and matched cleanup'}));
 })().catch(e=>{console.error(e);process.exitCode=1;});
