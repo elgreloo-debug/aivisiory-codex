@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace AIVisiory\Dashboard;
+require_once __DIR__.'/../Seo/ReportListText.php';
 final class RecentReports {
  public static function listForProject(\PDO $db,int $tenant,int $user,int $project,int $limit=8,string $urlFilter="",string $status="all"):array {
   if(min($tenant,$user,$project)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
@@ -60,7 +61,7 @@ final class RecentReports {
   else {$html.='<div class="table-scroll"><table><thead><tr><th>URL</th><th>'.$e($d['checked']).'</th><th>'.$e($d['issues']).'</th><th>'.$e($d['passed']).'</th><th>'.$e($d['progress']).'</th><th>'.$e($d['done']).'</th><th></th></tr></thead><tbody>';
    foreach($reports as $r){$url=$r['url']??'';$urlId=filter_var($r['url_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);$checkId=filter_var($r['check_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$urlId||!$checkId||!is_string($url))continue;
     $href='/aivisiory/seo-action-workspace?'.http_build_query(['project_id'=>$project,'url_id'=>$urlId,'check_id'=>$checkId,'lang'=>$lang]);
-    $html.='<tr><td>'.$e($url).'</td><td>'.$e($r['checked_at']??'—').'</td><td>'.max(0,(int)($r['issues']??0)).'</td><td>'.max(0,(int)($r['passed']??0)).'</td><td>'.max(0,(int)($r['in_progress']??0)).'</td><td>'.max(0,(int)($r['marked_done']??0)).'</td><td><a href="'.$e($href).'">'.$e($d['open']).'</a></td></tr>';
+    $html.='<tr><td>'.$e($url).'</td><td>'.$e($r['checked_at']??'—').'</td><td>'.max(0,(int)($r['issues']??0)).'</td><td>'.max(0,(int)($r['passed']??0)).'</td><td>'.max(0,(int)($r['in_progress']??0)).'</td><td>'.max(0,(int)($r['marked_done']??0)).'</td><td>'.\AIVisiory\Seo\ReportListText::savedLink($project,$urlId,$checkId,$lang).' · <a href="'.$e($href).'">'.$e($d['open']).'</a></td></tr>';
    }$html.='</tbody></table></div>';
   }
   if($pages>1){$html.='<nav aria-label="'.$e($d['pagination']).'">';foreach([[$page-1,'previous'],[$page+1,'next']] as [$target,$key]){if($target<1||$target>$pages)continue;$qs=http_build_query(['project_id'=>$project,'lang'=>$lang,'report_url'=>$urlFilter,'report_status'=>$status,'report_from'=>$from,'report_to'=>$to,'report_sort'=>$sort,'report_page'=>$target]);$html.='<a href="/aivisiory/dashboard?'.$e($qs).'">'.$e($d[$key]).'</a> ';}$html.='<span>'.$page.' / '.$pages.'</span></nav>';}

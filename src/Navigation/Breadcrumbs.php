@@ -18,7 +18,7 @@ final class Breadcrumbs {
    if($last){$html.='<span aria-current="page">'.$e($item['label']).'</span>';}
    else {
     $url=$item['url']??null;
-    if(!is_string($url)||!preg_match('~^/aivisiory/(?:[a-z0-9][a-z0-9/_-]*)?/?(?:\?lang=(?:en|ru|uk|ua))?$~D',$url)||str_contains($url,'//')||str_contains($url,'..'))throw new \InvalidArgumentException('BREADCRUMB_URL');
+    if(!is_string($url)||(!preg_match('~^/aivisiory/dashboard\?lang=(?:en|ru|uk|ua)&project_id=[1-9][0-9]*$~D',$url)&&!preg_match('~^/aivisiory/(?:[a-z0-9][a-z0-9/_-]*)?/?(?:\?lang=(?:en|ru|uk|ua))?$~D',$url))||str_contains($url,'//')||str_contains($url,'..'))throw new \InvalidArgumentException('BREADCRUMB_URL');
     $html.='<a href="'.$e($url).'">'.$e($item['label']).'</a>';
    }
    $html.='</li>';
