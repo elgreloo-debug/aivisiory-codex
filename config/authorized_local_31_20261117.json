@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v12",
+  "version": "authorized-local-31-20261117-v13",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -331,14 +331,14 @@
       "id": 30,
       "title": "Эксплуатационные инструкции",
       "completion_condition": "Deploy/rollback/diagnostics/recovery/incident runbooks актуальны и имеют проверяемые условия.",
-      "status": "PARTIAL",
-      "note": "Исправлен native runtime preflight: 14/14 Python tests, реальная среда BLOCKED exit 2. Runbook содержит условия и безопасную диагностику. Уточнены восстановление stream-v1, диагностика и условия отката. Проверены тестовое расписание и зашифрованная выгрузка.",
+      "status": "COMPLETE_LOCAL",
+      "note": "Исправлен native runtime preflight: 14/14 Python tests, реальная среда BLOCKED exit 2. Runbook содержит условия и безопасную диагностику. Уточнены восстановление stream-v1, диагностика и условия отката. Проверены тестовое расписание и зашифрованная выгрузка. На Apache/PHP/MySQL проверены выпуск, отказ диагностики, откат и повторный выпуск. В отдельной схеме сверены 78 таблиц и 103 строки.",
       "evidence": [
         "verification/local-continuation-2026-12-16/native-runtime-gate/README.md",
         "docs/LOCAL_DEPLOY_ROLLBACK_20261116_RU.md",
-        "verification/local-continuation-2026-12-16/import-history/README.md"
-      ],
-      "remaining": "Интеграционная отработка deploy/rollback, recovery и incident на изолированном PHP/MySQL/Apache стенде, отдельная restore-схема и права."
+        "verification/local-continuation-2026-12-16/import-history/README.md",
+        "verification/local-continuation-2026-12-16/operations/README.md"
+      ]
     },
     {
       "id": 31,
@@ -352,7 +352,7 @@
       "remaining": "Адресно подтвердить устаревшие source bindings и соответствующие runtime-критерии; не повышать полные статусы по одному inventory."
     }
   ],
-  "completed": 18,
+  "completed": 19,
   "total": 31,
   "count_policy": "Считать только весь completion_condition,не проверки или scoped подпакеты. Не является процентом проекта.",
   "full_services": "0/35",
