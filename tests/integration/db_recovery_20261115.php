@@ -16,7 +16,11 @@ try{
  drCheck((int)Db::connect()->query('SELECT 1')->fetchColumn()===1,'fresh connection recovers');
  $config=['version'=>1,'state_file'=>$dir.'/state.json','alert_directory'=>$dir.'/alerts','tasks'=>[['id'=>'health','interval_seconds'=>60,'enabled'=>true]]];
  $file=$dir.'/config.json';file_put_contents($file,json_encode($config));chmod($file,0600);putenv('AIVISIORY_OPERATIONS_SCHEDULE_ENABLED=YES');
- putenv('AIVISIORY_DSN='.preg_replace('/port=\d+/','port=1',$dsn));$start=microtime(true);[$code,$text]=drCli($file);drCheck($code===1&&microtime(true)-$start<12,'bounded outage');
+ // An explicit Unix socket ignores the TCP port. Use a missing socket in this fixture.
+ $offline=preg_replace('/unix_socket=[^;]+/','unix_socket='.$dir.'/missing.sock',$dsn);
+ if($offline===$dsn)$offline=preg_replace('/port=\d+/','port=1',$dsn);
+ drCheck($offline!==$dsn,'outage target differs');
+ putenv('AIVISIORY_DSN='.$offline);$start=microtime(true);[$code,$text]=drCli($file);drCheck($code===1&&microtime(true)-$start<12,'bounded outage');
  $state=json_decode(file_get_contents($dir.'/state.json'),true);drCheck($state['tasks']['health']['state']==='FAILED'&&$state['tasks']['health']['error']==='BACKUP_CONNECTION_FAILED','safe durable failure');
  drCheck(!str_contains($text,(string)getenv('AIVISIORY_DB_PASSWORD')),'no password output');
  // Advance only our own scheduler fixture; production task intervals are untouched.

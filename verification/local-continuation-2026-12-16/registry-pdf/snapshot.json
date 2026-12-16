@@ -1,0 +1,1925 @@
+{
+  "historical": {
+    "prior_summary": {
+      "criteria": 1779,
+      "criteria_without_evidence": 812,
+      "full_factors": "0/349",
+      "full_services": "0/35",
+      "local_six_tasks": {
+        "completed": 5,
+        "percent": 83.3,
+        "total": 6
+      },
+      "overall_launch_percentage": null,
+      "release": "NO_GO",
+      "scope": "Indexed baseline plus explicit updates;1779 criteria overlap and are not weighted project progress.",
+      "status_counts": {
+        "DEFERRED_EXTERNAL": 5,
+        "NEEDS_DECISION": 2,
+        "NEEDS_MANUAL": 3,
+        "NEEDS_REAL_DATA": 1,
+        "OPEN": 1765,
+        "PARTIAL": 2,
+        "REVIEW_REQUIRED": 1
+      }
+    },
+    "reference_change": -4,
+    "reference_coverage": {
+      "all_present": 41,
+      "no_reference": 808,
+      "none_present": 912,
+      "some_present": 18
+    },
+    "scope": "HISTORICAL_ONLY_NULL_MEANS_UNAVAILABLE",
+    "sha256": {
+      "config/decline_acceptance_gates_20261117.json": "8ec3bbf78e7edea16997ed6d7f5d2c8f0d14c6ab43c0a73bb4a9acee895b5614",
+      "config/decline_guard_class_inventory_20261117.json": "338ed8869f73779eacc1cc675a54118fa55c25b82a510af6b768ffdf8628fddf",
+      "config/local_launch_decisions_20261110.json": null,
+      "docs/COMPARISON_CONTEXT_2026_11_10_RU.md": null,
+      "docs/COMPARISON_PERIODS_NESTED_2026_11_10_RU.md": null,
+      "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "bcbf3847215522902c166e6158f13ebe800066e843cd583bea593af09add89bc",
+      "docs/EXECUTION_QUEUE_RU.md": "fe58d305f52dfef04fbe21045b43f40a747aa44cd6d078cdf1653679e59abd3d",
+      "docs/MODIFIED_DATES_2026_11_10_RU.md": null,
+      "docs/NATIVE_EVENT_METRICS_2026_11_10_RU.md": null,
+      "docs/PILOT_BASELINE_RU.md": "d53a648a2e9324da90d20d7950b75e79e83fbf55860033797c7ede6bbbbdc773",
+      "docs/SAVED_METRIC_COMPARISON_2026_11_10_RU.md": null,
+      "tests/backlinks_acceptance_matrix.php": null,
+      "tests/browser_metadata_acceptance.py": null,
+      "tests/browser_service_boundaries.py": null,
+      "tests/check_declaration_pdfs_20261106.py": null,
+      "tests/check_metadata_pdfs.py": null,
+      "tests/check_service_boundary_pdfs.py": null,
+      "tests/check_url_inventory_pdfs_20261106.py": null,
+      "tests/commerce_factor_chain_20261104.php": null,
+      "tests/commerce_factor_oracles_20261104.php": null,
+      "tests/crawl_factor_contracts.php": null,
+      "tests/declaration_factor_chain_20261106.php": null,
+      "tests/declaration_factor_oracles_20261106.php": null,
+      "tests/factor_oracles_20261103.php": null,
+      "tests/fixtures/declarations_20261106/cases.json": null,
+      "tests/fixtures/link_response_factors_20261109.json": null,
+      "tests/fixtures/modified_dates_20261110.json": "7b78a7fbb97e96a194def45417898ac476c9ce1d21845e507f29cb94263cf8f6",
+      "tests/fixtures/url_inventory_20261106/case.json": null,
+      "tests/html_factor_chain_20261105.php": null,
+      "tests/html_factor_oracles_20261105.php": null,
+      "tests/imported_factor_measurements.php": null,
+      "tests/integration/crawl_factor_persistence.php": null,
+      "tests/integration/declaration_factor_persistence_20261106.php": null,
+      "tests/integration/large_dataset_20261105.php": null,
+      "tests/integration/metadata_persistence.php": null,
+      "tests/integration/service_boundaries_persistence.php": null,
+      "tests/integration/url_inventory_persistence_20261106.php": null,
+      "tests/link_response_factors_20261109.php": null,
+      "tests/metadata_acceptance_matrix.php": null,
+      "tests/metadata_version_contracts.php": null,
+      "tests/service_p2_store_20261109.php": "998a6ab74d2773f6c0556ca33d6a0b8e05c5e441450e41fb96113247ea2214ae",
+      "tests/site_graph_chain_20261105.php": null,
+      "tests/site_graph_oracles_20261105.php": null,
+      "tests/url_inventory_chain_20261106.php": "5d3276f797cd6e5ce483f99159cc9e2926a6b77e947415bb66b0449856b3009d",
+      "tests/url_inventory_oracles_20261106.php": null,
+      "verification/acceptance-refresh-2026-11-05/receipt.json": null,
+      "verification/accessibility-forms-2026-11-04/receipt.json": null,
+      "verification/analytics-acceptance-2026-11-04/receipt.json": null,
+      "verification/analytics-browser-2026-11-04/receipt.json": null,
+      "verification/analytics-imports-2026-11-04/receipt.json": null,
+      "verification/attribution-mentions-2026-11-04/receipt.json": null,
+      "verification/audit-fixes-2026-11-05/receipt.json": null,
+      "verification/browser-pending-recovery-2026-11-16/receipt.json": "5832373c7888536089bea7878d7cf3d674a73805e2867eb3a96120cde5b67e8c",
+      "verification/commerce-factors-2026-11-04/receipt.json": null,
+      "verification/comparison-periods-2026-11-10/receipt.json": null,
+      "verification/conversion-boundaries-2026-11-04/receipt.json": null,
+      "verification/conversion-quality-2026-11-04/receipt.json": null,
+      "verification/dataset-comparison-2026-11-05/receipt.json": null,
+      "verification/decline-advice-local-acceptance-2026-11-17/receipt.json": "8050bad2960eddd64e4594af8fc0fe4a76e1f9951cdc640f9bca3e27786e3aba",
+      "verification/decline-boundaries-2026-11-17/receipt.json": "65894181a0d8c4e0a75790275646ab48a72664eaeb84bc7e68d792e366d3fc33",
+      "verification/decline-branch-origins-2026-11-17/receipt.json": "322b066a5bba969e824f7d0c5ea100f08d9a33d8bf5981f23f691708f2e40b27",
+      "verification/decline-chain-reconcile-2026-11-17/receipt.json": "2dda856e61918540b6501aee20708200746ea793a4f0029329a6cbe5d6e39625",
+      "verification/decline-comparison-semantics-2026-11-17/receipt.json": "ceea059715485a4d9e440092ce2026680999cdc13dfa220bc240637d67a1898f",
+      "verification/decline-concurrency-2026-11-13/receipt.json": "67d7418d06cbce1569213b5c9fad50269f1c071d4fc641662f808897c8da6bd0",
+      "verification/decline-content-chain-2026-11-15/receipt.json": "125270fa4ad2634dbc1e7fa865fbd09021b20c418e461ace4648a08a8cd82772",
+      "verification/decline-content-contract-2026-11-15/receipt.json": "2250a2fa00ceacbe471ed1bee9018718d12f37c3718932ac0fafbdd09f48c82c",
+      "verification/decline-content-quality-2026-11-15/receipt.json": "9e3e90c1fd4bb66b5c8debaea42addf0ffaad4c8b91ea7ad0214b0f2b4405de3",
+      "verification/decline-file-http-2026-11-17/receipt.json": "35864dbb26a1b9d5b9804a6cf96792ced6b2eac2149dd9bd8b26913a0a79203c",
+      "verification/decline-form-contract-2026-11-17/receipt.json": "fff27aebd5b83eb0891a9a008ba08e3ee74f1ce7b633688e9b863df6adfd8e37",
+      "verification/decline-gateway-validation-2026-11-17/receipt.json": "ae960a765d6592fa3712510723f60d928b52746bd8766e206a957062b2159046",
+      "verification/decline-imported-chain-2026-11-17/receipt.json": "fd8900a0517efaf93dacaac8ce3f0d2f675e3b22dcc53cabeb574a132f146fea",
+      "verification/decline-input-quality-matrix-2026-11-17/receipt.json": "0e5ce7266ab7515d23b3724f1e3d73a4710edd35dc81228a05797628bb759d65",
+      "verification/decline-missing-scope-2026-11-17/receipt.json": "fb9156f6946492401613b6f1698e783990b7e6ca53ffbb710458513fb5b575bc",
+      "verification/decline-pdf-final-2026-11-17/receipt.json": "941f2cd2650b7cda13f2aafedc0622b71cad8d761eb4f9a2d6e833f46dfab1b9",
+      "verification/decline-registered-mode-2026-11-17/receipt.json": "cac2554d1aae19f9968099a995e8fb2dca9634d555865b388893e024f9fcdfc6",
+      "verification/decline-result-interpretation-2026-11-17/receipt.json": "808ba25d7c7fa7ac0b2678338aebdab2a2507684171bf51694dbaa45ffe3d34e",
+      "verification/decline-semantic-gap-review-2026-11-16/receipt.json": "f2905a162c864159e3455554423c72536d10593e8ca35cc9899524ac58b10508",
+      "verification/decline-source-http-2026-11-17/receipt.json": "13b3a5849a201722270ed1e305a2b6f23cbede281614c5816d20f2018f7cf457",
+      "verification/decline-surface-extended-2026-11-17/r2/receipt.json": "978ec99d74440c2d1df9b712e93abc9feedcb0134de8c28a0a2d8da5db7b7264",
+      "verification/decline-surface-extended-2026-11-17/receipt.json": "12229019473f71cc954314f702c3ad0dfe677e06b7e62378c3883170f20c977c",
+      "verification/decline-surface-positive-2026-11-17/r2/receipt.json": "46ec0ca98065123aeda8750ce806a6429a0313756357bb0b388c861082d18c68",
+      "verification/decline-surface-predicates-2026-11-17/receipt.json": "1752482577f6377841f83a965123544ac51c317604e6fdd3ee7220e1a94c88d8",
+      "verification/decline-visible-observations-2026-11-17/receipt.json": "7b000c859bcbb30afe54d4ecdbeb8673d91f41cf59d1fd5668987a7765214b77",
+      "verification/disk-cleanup-2026-11-05/receipt.json": null,
+      "verification/health-session-cleanup-2026-11-16/receipt.json": "5151b766927616e6a732dc59f3deaf6cf99a78e7360352928d47d3387906b4d5",
+      "verification/html-factors-2026-11-05/receipt.json": null,
+      "verification/http-before-write-disconnect-2026-11-16/receipt.json": "2497366f22d09702b74dddd892499fd9a960692cc16d3ec66ea0e4340a5cfcf3",
+      "verification/http-commit-ack-loss-2026-11-16/receipt.json": "0f86f0e5a9441738a62998f7f7f88bbabe2c515abb950e959a8af2028aeff33d",
+      "verification/http-precommit-disconnect-2026-11-16/receipt.json": "82c7c891f7638671fcf47681124dbe75cb008ca55fdbfd019b0e7c95c7e5ba91",
+      "verification/http-wall-deadline-2026-11-16/receipt.json": "6679b0f19b3214edc548619d5b1bedf77c5cce2e2cd53c68fd8776b78dc4c164",
+      "verification/keyword-gap-acceptance-2026-11-04/receipt.json": null,
+      "verification/large-datasets-2026-11-05/receipt.json": null,
+      "verification/local-storage-alerts-2026-11-16/receipt.json": "9fd429d86cbf165c8488c247ee00b318a2d3c857ad44527da645716c6e5de5da",
+      "verification/local-worker-stage-2026-11-17/receipt.json": "787577d3f9acb486e4a60655b2a0aba9ea74eee2e61a3b0fc1b31f60aab51c8b",
+      "verification/modified-date-factor-2026-11-10/receipt.json": null,
+      "verification/monitoring-acceptance-2026-11-04/receipt.json": null,
+      "verification/native-cli-current-acceptance-2026-11-17/receipt.json": "d0db48641717bcbfe4f4e24d54d9065efea356d8e0b83e11f364f4d3ea6a0a09",
+      "verification/native-cli-current-review-2026-11-17/receipt.json": "fdcd0646ab060f7cad8777c9334156fabc4ccefe5893ae52c7624bb2ace97ffb",
+      "verification/native-event-metrics-2026-11-10/receipt.json": null,
+      "verification/opportunity-periods-2026-11-04/receipt.json": null,
+      "verification/opportunity-quality-2026-11-04/receipt.json": null,
+      "verification/pilot-apache-sustained-2026-11-16/receipt.json": "fb836959455311713e0d4d561a5189bc013fd154436d08ce07edc8f5722027ee",
+      "verification/pilot-fresh-maximum-2026-11-16/receipt.json": "7edff91d28028b52a2f38498c70217c45cf2536142531e6f53f7640d33a69629",
+      "verification/pilot-pdf-regression-2026-11-16/receipt.json": "f0b78c30e4d3c74d6ff0fdd7fb5c22ba6e50c2072940207e27881e12e3950fdf",
+      "verification/pilot-security-review-2026-11-16/receipt.json": "bbcb478bfb630c7fc8ff022d2d256fe1dd005433cf68ab3b5a614c82a68dcb67",
+      "verification/report-detail-acceptance-2026-11-04/receipt.json": null,
+      "verification/report-job-revocation-2026-11-17/receipt.json": "ea08345fe92a40f387a5a9a47aa72e64a4ce8551322a0f9872e2b6baae42af7b",
+      "verification/series-acceptance-2026-11-04/receipt.json": null,
+      "verification/site-graph-2026-11-05/receipt.json": null,
+      "verification/stream-backup-2026-11-06/receipt.json": null,
+      "verification/unicode-pdf-2026-11-05/receipt.json": null
+    },
+    "status_counts": {
+      "DEFERRED_EXTERNAL": 5,
+      "NEEDS_DECISION": 2,
+      "NEEDS_MANUAL": 3,
+      "NEEDS_REAL_DATA": 1,
+      "OPEN": 1765,
+      "PARTIAL": 2,
+      "REVIEW_REQUIRED": 1
+    }
+  },
+  "inputs": {
+    "config/authorized_local_31_20261117.json": "742514504fff458fb282532de6b4923f98a3c14ad20c48699f868ab4b6b7e017",
+    "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
+    "config/local_acceptance_overlay_20261116.json": "c2d7ae92a0be57a17aa71b9e9d2fa96878b4412d7fe8cb0306e5bdd5212c3ad6",
+    "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
+    "docs/LAUNCH_PRIORITY_PLAN_RU.md": "c3795fa731841e49ebfe26cfa09871cd5620353e9c3f9b588ea128264d3e1110",
+    "docs/OFFLINE_DEVELOPMENT_BACKLOG_RU.md": "5480c3780c62c730e5e86e8ec4596099f6add0df40a49c5c033866deda7f54c3",
+    "scripts/local_acceptance_status_20261116.py": "5a2e1bf0c84e7afd90a1d2b587ccf12481153ff14cf7fe59074d4aa8db4798f2",
+    "scripts/local_evidence_snapshot.py": "489d44216193ca259a3948d849d4ba8c869a88c555c7df3199771e6554745bbf",
+    "scripts/validate_authorized_local_31.py": "0b7e9f5247041a8cb69963717b30f06671c8b7dfe5fc6e0026a3dba24ac17a58",
+    "verification/local-completion-matrix-2026-11-16/summary.json": "0f800e1876aee1b1261564fcbd8467b99f50a54b4adb01a444b936c8b300163f",
+    "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff"
+  },
+  "inventory": {
+    "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
+    "cross_cutting_gates": 33,
+    "factor_gates": 1396,
+    "factors": 349,
+    "matrix_scope": "INVENTORY_ONLY_NOT_ACCEPTANCE",
+    "overlay_ids": 21,
+    "service_gates": 350,
+    "services": 35
+  },
+  "launch_percent": null,
+  "receipts": {
+    "binding_counts": {
+      "DRIFT": 56,
+      "MATCH": 83,
+      "UNAVAILABLE": 8
+    },
+    "receipt_counts": {
+      "BOUND_HASHES_MATCH": 2,
+      "REVIEW_REQUIRED": 16,
+      "UNBOUND": 35
+    },
+    "receipts": [
+      {
+        "bindings": [
+          {
+            "current_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "expected_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "path": "src/ServiceWorkbench/DeclaredQuality.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "expected_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "path": "src/ServiceWorkbench/DeclineContentContext.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+            "expected_sha256": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+            "path": "src/ServiceWorkbench/Input.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+            "expected_sha256": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+            "path": "src/ServiceWorkbench/MetricContract.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "expected_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "path": "src/ServiceWorkbench/ServiceInputProtocol.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "75a481b4eb9cd45547ffe0da0c8d878241ef117f19859e02f786613cb791df0a",
+            "expected_sha256": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+            "path": "src/Services/LocalDataProcessors.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "expected_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "path": "src/Services/OfflineServiceGateway.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "config/decline_guard_class_inventory_20261117.json",
+        "sha256": "338ed8869f73779eacc1cc675a54118fa55c25b82a510af6b768ffdf8628fddf",
+        "task_ids": [
+          3
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "bcbf3847215522902c166e6158f13ebe800066e843cd583bea593af09add89bc",
+            "expected_sha256": "d538ffcdba99ea59a63a448080a29353545802fec6a8db5db7139b8599bb6ed0",
+            "path": "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "expected_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "path": "src/ServiceWorkbench/DeclaredQuality.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "expected_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "path": "src/ServiceWorkbench/DeclineContentContext.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+            "expected_sha256": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+            "path": "src/ServiceWorkbench/DeclineObservations.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "aea7826ed261e66b08cdef82f7f8ab0ff50f91163104dd9fe0da9e044283ea06",
+            "expected_sha256": "9cc38fce169e4eeb7bb29d991da5cace6848e87f9292abbeb9e2d60d44cbb1e1",
+            "path": "src/ServiceWorkbench/DeclinePdfSections.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "c80da6fab6c2beb02f7ea174a3ad5e7e3217f5924279f954c66e9073f4f67529",
+            "expected_sha256": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+            "path": "src/ServiceWorkbench/Executor.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "8f452433fc0c812df97e9087708f3ce4aa0f398de3b11476974c496c78e6c405",
+            "expected_sha256": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+            "path": "src/ServiceWorkbench/JobBridge.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "75a481b4eb9cd45547ffe0da0c8d878241ef117f19859e02f786613cb791df0a",
+            "expected_sha256": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+            "path": "src/Services/LocalDataProcessors.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "expected_sha256": "6b11668c7911c6ce1098e2af0156c9f5b4f114f8290b9a3676adda6d1691d864",
+            "path": "src/Services/OfflineJobQueue.php",
+            "status": "DRIFT"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "config/decline_local_claim_review_20261117.json",
+        "sha256": "eceb20487c1e7844308ddd2a16fa970931a90e3e1f5024f463df1880daeb9a65",
+        "task_ids": [
+          1
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+        "sha256": "bcbf3847215522902c166e6158f13ebe800066e843cd583bea593af09add89bc",
+        "task_ids": [
+          1,
+          2
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "docs/LOCAL_DEPLOY_ROLLBACK_20261116_RU.md",
+        "sha256": "529d29679ec841eecc28b34336633c0b63f06d36737b3591b4607eabc2a362d9",
+        "task_ids": [
+          30
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "ff7bbb65300a9423b470b8cbd89ff134c89c516c644a0d3da68c78b6428a85d0",
+            "expected_sha256": "ff7bbb65300a9423b470b8cbd89ff134c89c516c644a0d3da68c78b6428a85d0",
+            "path": "config/data_lifecycle_policy.json",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "3504c951862c059c6c05bb9dbef490ce22019e4f8d482efb12ca8a40ac161cbc",
+            "expected_sha256": "3504c951862c059c6c05bb9dbef490ce22019e4f8d482efb12ca8a40ac161cbc",
+            "path": "src/DataLifecycle/AccountErasure.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "0367a2baa83869fa712bab6ad88c070f15d59b9a9a3aed45d97d98de56d17395",
+            "expected_sha256": "da8ce8ae9b7247bcd0c5ff53c1a24f93d24cae4e39166f5b5735dad2d6afa6a7",
+            "path": "src/DataLifecycle/LegalHold.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "6411570635f5a8616d47ca72003f3fb89ff0f1c9ae1dd594e415b0288b18161b",
+            "expected_sha256": "6411570635f5a8616d47ca72003f3fb89ff0f1c9ae1dd594e415b0288b18161b",
+            "path": "src/DataLifecycle/Policy.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "2ed643b5ad9b275218e1e207c59fcf5187ff9e20a27f89fc8a8d6645959384c6",
+            "expected_sha256": "2ed643b5ad9b275218e1e207c59fcf5187ff9e20a27f89fc8a8d6645959384c6",
+            "path": "src/DataLifecycle/ProjectErasure.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "2aacd1757728142bf97c2457e3487c8d44fa7935ef90d13a96a104dc6c3ec2d7",
+            "expected_sha256": "2aacd1757728142bf97c2457e3487c8d44fa7935ef90d13a96a104dc6c3ec2d7",
+            "path": "src/DataLifecycle/RetentionInventory.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "34c4264ebc61dc1c0af2a8d58d46cdd6eb9df4fcf0b2644da4c2a09aeb287f27",
+            "expected_sha256": "f210506a0d6ca26e77e96bb9c9f0fc4349cc42caa4ad5e092bb8e8e138d89830",
+            "path": "src/ServiceWorkbench/BatchImport.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "2d1fc6e635831070489c7435fc7a8392a838376414cde7c0d26c4757ed05d037",
+            "expected_sha256": "2d1fc6e635831070489c7435fc7a8392a838376414cde7c0d26c4757ed05d037",
+            "path": "tests/data_lifecycle_ui.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "9d1745b552d71f077457bda88da1761f375c558b82bad1c605d99d283bde3200",
+            "expected_sha256": "d2d4a84bcca86288d7e36eac12c7f59787e5f51aa11776b0b4522ca964e790c2",
+            "path": "tests/integration/data_lifecycle.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "0095b73c967ae354be7ce764b8d089e6cbe56d7a465ce92f5cb3c213765d1bef",
+            "expected_sha256": "0095b73c967ae354be7ce764b8d089e6cbe56d7a465ce92f5cb3c213765d1bef",
+            "path": "tests/integration/data_lifecycle_http.py",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "907a7a9dcf7f0e540804d82aca88c4ffa1fd472e8634dc3e518324a55da0e542",
+            "expected_sha256": "907a7a9dcf7f0e540804d82aca88c4ffa1fd472e8634dc3e518324a55da0e542",
+            "path": "tests/integration/retention_atomicity_20261117.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "777174691386163d5a87ce5ea5c93990cdc8c575b5c10d6ebd8c25e88c88228d",
+            "expected_sha256": "777174691386163d5a87ce5ea5c93990cdc8c575b5c10d6ebd8c25e88c88228d",
+            "path": "tests/integration/retention_preview_scope_20261116.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "81307745d98af45631ab94a693aa70f30f8d175a08ce121fa12e423757c0ac8d",
+            "expected_sha256": "81307745d98af45631ab94a693aa70f30f8d175a08ce121fa12e423757c0ac8d",
+            "path": "tests/retention_inventory_20261109.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/data-lifecycle-current-2026-11-17/receipt.json",
+        "sha256": "f7f9ea5ec03146f1ad0419773a5bb2d008afb4051e5c6a9d069143e0ed538161",
+        "task_ids": [
+          18,
+          19
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "f5b076440dd38c3f391672c649ec0f45aa8a05811aa7d99cef964fd361a9bf73",
+            "expected_sha256": "96710e8921b3d13603f2049335da304553f0b5b3d65196e12e5da660528daf22",
+            "path": "public/assets/js/service-workbench.js",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+            "expected_sha256": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+            "path": "src/ServiceWorkbench/Catalog.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "expected_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "path": "src/ServiceWorkbench/DeclaredQuality.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "expected_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "path": "src/ServiceWorkbench/DeclineContentContext.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+            "expected_sha256": "ad8f0bec2adc9e9c31be1533f97e9242af48317c5167e93b904d71b9ec042779",
+            "path": "src/ServiceWorkbench/DeclineObservations.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "aea7826ed261e66b08cdef82f7f8ab0ff50f91163104dd9fe0da9e044283ea06",
+            "expected_sha256": "9cc38fce169e4eeb7bb29d991da5cace6848e87f9292abbeb9e2d60d44cbb1e1",
+            "path": "src/ServiceWorkbench/DeclinePdfSections.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "ba63953398f0a75e761c62acbaa809c721432e57bb1d001b4b75754274dfe614",
+            "expected_sha256": "e91f618012e664930c6a52845317eeac3d6a7332b5e9d01b76ba18b621f4d983",
+            "path": "src/ServiceWorkbench/DeclineRecommendations.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "c80da6fab6c2beb02f7ea174a3ad5e7e3217f5924279f954c66e9073f4f67529",
+            "expected_sha256": "d65a84bf04aa740e266cdf18c11f6dc085356af6b71405ce4a1beca24b180d42",
+            "path": "src/ServiceWorkbench/Executor.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "8f452433fc0c812df97e9087708f3ce4aa0f398de3b11476974c496c78e6c405",
+            "expected_sha256": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+            "path": "src/ServiceWorkbench/JobBridge.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "5376805f1280bc85dec5585d04abbacb70a976c4a7d07ed0ff864abea42a732e",
+            "expected_sha256": "9a4a6f6ecbe67aedde58498cd6f5487d17f78b1ba69006339a9a8dc37571426e",
+            "path": "src/ServiceWorkbench/Pdf.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "8db3b97cd5e61de5d969f5f7d95ec6a2d96bf1c6bbb783383ab0cdb8a27f1545",
+            "expected_sha256": "8db3b97cd5e61de5d969f5f7d95ec6a2d96bf1c6bbb783383ab0cdb8a27f1545",
+            "path": "src/ServiceWorkbench/SavedMetricComparison.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "expected_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "path": "src/ServiceWorkbench/ServiceInputProtocol.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "a82577dd366c4320d63097f7f71a9cb96bd879390e5a2aecfd6589fb749e216b",
+            "expected_sha256": "7b57538c1e05b4e3e93af2ce744197b60a4dbca952430f5c395d0deb90288c11",
+            "path": "src/ServiceWorkbench/Store.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "11d404aaa4f7f00c6d8d5d4b322a89fe193532d71e87a3a5bdd1f8b5511541c5",
+            "expected_sha256": "54fdbc01e9e11a5783b16ded4d26b20dac2277712458da9f1a072d02310d502d",
+            "path": "src/ServiceWorkbench/View.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "expected_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "path": "src/Services/OfflineServiceGateway.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "6f1e2c984e21342136a1b145c550d16593bf424710d05c428c0e62db81c82d7f",
+            "expected_sha256": "a6ec8c7dd33861e8f3a5b128a7b104d0706f7e5ae29c40c14f93796181a9a732",
+            "path": "tests/decline_comparison_semantics_20261117.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "6806bee66a412922f5ee97d62f2b0b39bb45677b4c0bc9a6263f0885ec12251e",
+            "expected_sha256": "6806bee66a412922f5ee97d62f2b0b39bb45677b4c0bc9a6263f0885ec12251e",
+            "path": "tests/decline_content_semantics_20261115.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "81143ed3a3454a6d8b29b309d0d2db6d0a72ee2939cdc5fa99d04ac3560cf276",
+            "expected_sha256": "5102eaf83d8cc40e0507cc115c4068221ef87ba4e942810db9e0c8c13dfa5f97",
+            "path": "tests/decline_specific_advice_20261113.php",
+            "status": "DRIFT"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/decline-advice-local-acceptance-2026-11-17/receipt.json",
+        "sha256": "8050bad2960eddd64e4594af8fc0fe4a76e1f9951cdc640f9bca3e27786e3aba",
+        "task_ids": [
+          4
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "expected_sha256": "a0fcff22ee65fc783bc50ec0c33d547b5ee9e4d76a5ea6c78dfccb850b61aab8",
+            "path": "src/ServiceWorkbench/DeclaredQuality.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "expected_sha256": "a0c5d078f339bfb0842a289fe8caa348fc52d6a3c0fee4d3890724818c2c44f2",
+            "path": "src/ServiceWorkbench/DeclineContentContext.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+            "expected_sha256": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+            "path": "src/ServiceWorkbench/Input.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+            "expected_sha256": "40be57afda5b10825249a67bbf9e4a46eff398d3a40ceb420afedcf8d5391c34",
+            "path": "src/ServiceWorkbench/MetricContract.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "expected_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "path": "src/ServiceWorkbench/ServiceInputProtocol.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "75a481b4eb9cd45547ffe0da0c8d878241ef117f19859e02f786613cb791df0a",
+            "expected_sha256": "dd8b268b13f5c4440f75bd43c16f4dc202c26d00fbf040e11fafe752628a82aa",
+            "path": "src/Services/LocalDataProcessors.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "expected_sha256": "ad7500ba42c40df32629b91eaf7940665dc7fae4a7c103fc541395c3b885b13b",
+            "path": "src/Services/OfflineServiceGateway.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+            "expected_sha256": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+            "path": "tests/decline_gateway_validation_20261117.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "a1542b4d7d1aa9cee097b94781f319595c0363177f81589d64150fac3407df67",
+            "expected_sha256": "3c913abf13786b5948223a2d23c517df027315370738555dbe68e6d5fb2c682c",
+            "path": "tests/integration/decline_protocol_http_20261117.php",
+            "status": "DRIFT"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/decline-gateway-validation-2026-11-17/receipt.json",
+        "sha256": "ae960a765d6592fa3712510723f60d928b52746bd8766e206a957062b2159046",
+        "task_ids": [
+          3
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "expected_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "path": "src/Finance/OfflineJobStart.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "expected_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "path": "src/Security.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "expected_sha256": "9897a635ca48c3268c90be78989e0f3fc04bb22e07466ef9b48347f6b7aebc18",
+            "path": "src/Services/OfflineJobQueue.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+            "expected_sha256": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+            "path": "src/Services/OfflineJobResultStore.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+            "expected_sha256": "49331f881cf863a25deaace6caaac88d9719ddf74fcfd429b55d2f957de96468",
+            "path": "src/Services/ReportJobAccess.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "066087c600e8997f51fe49b681c78b463532411a31ef8c0ebc92f005fab29374",
+            "expected_sha256": "066087c600e8997f51fe49b681c78b463532411a31ef8c0ebc92f005fab29374",
+            "path": "tests/integration/generic_job_revocation_20261117.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/generic-job-revocation-2026-11-17/receipt.json",
+        "sha256": "b8f2cb8826f0db739c94998f16ef81dab96cf800524995b666f9bb8972a2f82d",
+        "task_ids": [
+          5
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+            "expected_sha256": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+            "path": "src/Finance/OfflineJobSettlement.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "expected_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "path": "src/Finance/OfflineJobStart.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+            "expected_sha256": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+            "path": "src/Services/OfflineJobResultStore.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+            "expected_sha256": "01e15ab209d8ba4ffeddc30f423c0d70f867f30adb28a82678069c3044609488",
+            "path": "src/Services/ReportJobAccess.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "ebabb723b23fb4ad697c4334ca2cf60d52c8079b3eef522209bb443afda233f2",
+            "expected_sha256": "ebabb723b23fb4ad697c4334ca2cf60d52c8079b3eef522209bb443afda233f2",
+            "path": "tests/integration/linked_report_revocation_20261117.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "84e2d51cda75d283e13d55294aff59ef80449415e243f100bab6fd358e8d94f0",
+            "expected_sha256": "84e2d51cda75d283e13d55294aff59ef80449415e243f100bab6fd358e8d94f0",
+            "path": "tests/integration/paid_workflow_v516.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/linked-report-revocation-2026-11-17/receipt.json",
+        "sha256": "2fbcb047eab38d4f3b1af5b5d643f939e6ef647ddda81c22d0350734c1ed5228",
+        "task_ids": [
+          5
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/admin-archive/README.md",
+        "sha256": "4426c216d984c38c8e49618c8cc33c2152be459f9aaa5a549e7c574826bb2cbd",
+        "task_ids": [
+          20
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/import-comparison-followup/README.md",
+        "sha256": "822f8db2b67b9461b2e77b408713d0b93092dccb3c02104540759ab65d2baf88",
+        "task_ids": [
+          7,
+          10,
+          11
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/operator-21/README.md",
+        "sha256": "fc70cdb3f0265e02939ed2d848b04359108ef97d7f2edb85f788136c00f84887",
+        "task_ids": [
+          21
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/operator-config/README.md",
+        "sha256": "c5c2a8d3ce3c5240666a5d55193efcd6210d8ef18b3e88267e2a9c8c23dea68e",
+        "task_ids": [
+          21
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/operator-diagnostics/README.md",
+        "sha256": "72030e40a2a346d212e7ca2184cf7ca7b3d3931acdb88b4f6f8243f526c213ea",
+        "task_ids": [
+          21
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/operator-holds/README.md",
+        "sha256": "997e37880c2e7686f50d0c5910048453e3854d6d6ab7526b66c943ba6884e683",
+        "task_ids": [
+          21
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/operator-routes/README.md",
+        "sha256": "4b7841401c2b593b492efb85ec2deba4a0360ee1db66ccd43bc49ddcbcc55bb2",
+        "task_ids": [
+          21
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/operator-writes/README.md",
+        "sha256": "6e124e15f6425c91ebf1f32f98a7a05cdb55857163d91c4bbb9ee7159133a3b5",
+        "task_ids": [
+          21
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/p05-pdf-reading-order/README.md",
+        "sha256": "84cdf8a9c1295a11476cdb4521e4f1f1039e21483500ea441d33a05c3f2703aa",
+        "task_ids": [
+          25
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/task-08-import-result/README.md",
+        "sha256": "5c41ed182e248f7c126d56a388f450056cfefb7ff66cbd6ae9250b8c80fab261",
+        "task_ids": [
+          8
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/task-12-p05/README.md",
+        "sha256": "c7754f2d82fb441420abe754857c4b28323a8abca2ecb1492574eeb4b91bc2c6",
+        "task_ids": [
+          12
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/task-13/README.md",
+        "sha256": "5fcaee301cef1609d848eb22e07e6522659df529bbadd6a62b9d64027793ff37",
+        "task_ids": [
+          13
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/task-14-26-other-history/README.md",
+        "sha256": "dc94ff45123d64ad9da9690a4c58f5ae2b534b4adedb944b4a903230b4af14df",
+        "task_ids": [
+          26
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/task-21/README.md",
+        "sha256": "74748ac7aba520d418336530f9bdd01811b6bdd9601a7e87dfa6555f1fc1ca98",
+        "task_ids": [
+          21
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/task-29-analytics/README.md",
+        "sha256": "13cdd0d19a25a889b25ddc8f9a76a0f9168af79f482cafcd27cd149fdcdb0b3c",
+        "task_ids": [
+          29
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/technical-blog-28/README.md",
+        "sha256": "9a5e840685c84ce940bd4fdc2ca08f7a8854aa6de48a375804ef0e7f7d88ac44",
+        "task_ids": [
+          28
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/wallet-22/README.md",
+        "sha256": "7d3ddd553e363295446e084956c527ec21aa5031340ea3fc0dcf9cd1ea10b512",
+        "task_ids": [
+          22
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-11/wallet-races/README.md",
+        "sha256": "846561ca8e2acda9de5f9617833ac1a60d68d1a1299dc8a7963b8606499c125f",
+        "task_ids": [
+          22
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md",
+        "sha256": "91d05107e14d3b73263c18d5e3da77f227afdec07e6964c0bcc1c4ee8ddbb935",
+        "task_ids": [
+          15
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md",
+        "sha256": "712254e6ac64740b052070ad8198dafae0ac50c6ff14dd652f856dc41dbde8f2",
+        "task_ids": [
+          14
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/import-history/README.md",
+        "sha256": "246d8700ad54cc62a0688339ad62e7633b6fcbf5959fa4fae119cbb1b56002c8",
+        "task_ids": [
+          9,
+          14,
+          15,
+          20,
+          30
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/import-pause/README.md",
+        "sha256": "5bf060d1608a0707cf4f465c99a50bf2b7b1b1cbf4669f6396979c026102a5ae",
+        "task_ids": [
+          9
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/multi-project/README.md",
+        "sha256": "cd498590df04236cea0019e00b00282253814dcae06cdb8b638f21c12aa31141",
+        "task_ids": [
+          14,
+          15,
+          23
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/native-runtime-gate/README.md",
+        "sha256": "b5d15f1959ea62241926e1097447fcc05d4e86160150afca45d0ccd6b6bbe5af",
+        "task_ids": [
+          30
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/operations/README.md",
+        "sha256": "91945eef0b6e4324ee1ba7686ff5cfc5e7e4903748b65c14df97938755283fc2",
+        "task_ids": [
+          30
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/p05-import-identity/README.md",
+        "sha256": "4501f2bb96e4d17597e3fb584b3a2b0e17f8dd2a29cc3d4df607254e024945e6",
+        "task_ids": [
+          2
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/pagespeed-csv/README.md",
+        "sha256": "ed9648a0e717cc957d987466b30b507a50431c0e29f7b7b001822398ec0a51b7",
+        "task_ids": [
+          23,
+          24
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/rank-csv/README.md",
+        "sha256": "1c3277838c37ff93f38f2358644656c3afd27c359a7f9af114977cc3fc060ec0",
+        "task_ids": [
+          23
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "sha256": "a484549f7b04cd174cb3a794cf6b8dea157df60602546fc8026a920065d6a2c9",
+        "task_ids": [
+          2,
+          5,
+          6,
+          14,
+          16,
+          18,
+          19,
+          23,
+          24,
+          25,
+          31
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/runtime-permissions/README.md",
+        "sha256": "1039b7f033cb7c865eda458dd13b8e00bbc0b9408142b0a59e28016e0c378842",
+        "task_ids": [
+          5
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/runtime-registry/README.md",
+        "sha256": "d046c54c541776f6c5ca74b973f7c54b21634743d58dc584a9fb37a02f22134d",
+        "task_ids": [
+          31
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-continuation-2026-12-16/sitemap-route-generator/README.md",
+        "sha256": "005aba4e3091d5342c664e546a628a8741da56684c1363b6d7ad6a5658af27ed",
+        "task_ids": [
+          27
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "classification": "UNBOUND",
+        "path": "verification/local-five/README.md",
+        "sha256": "9d5b2b9afea86187e120df7b082f84fa73e4ecbb1504f68d82113ca01164b48a",
+        "task_ids": [
+          9,
+          20,
+          22,
+          27,
+          28
+        ],
+        "use": "DOCUMENT_ONLY_NO_SOURCE_BINDING"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
+            "expected_sha256": "4c1aaaad96347edbbcdf4ac470ea69cce07adc080b7d4d75ba9c0e0bd9d36374",
+            "path": "src/ServiceWorkbench/Input.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "expected_sha256": "25bf268615298d5f59b42425b8ea9c82dd72130f44662d1fbefcaecc95d29653",
+            "path": "src/ServiceWorkbench/ServiceInputProtocol.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "expected_sha256": "0e9981088188cec1c50d7d916ccf2dae4dd7fbba9cc4cb2b4c7ac2edff33e66d",
+            "path": "src/Services/OfflineServiceGateway.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+            "expected_sha256": "25e7d06c320999141490209703db0f046cbd47b281029f79832f426fc7210e84",
+            "path": "tests/decline_gateway_validation_20261117.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "a7d86be7b348a6ea27e2ad881d08c2b9cd98f460309df58c5f9605147e7202ef",
+            "expected_sha256": "a7d86be7b348a6ea27e2ad881d08c2b9cd98f460309df58c5f9605147e7202ef",
+            "path": "tests/local_gateway_common_guard_20261117.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/local-gateway-common-guard-2026-11-17/receipt.json",
+        "sha256": "11878b6b8c625c5de3147215ae882848a736144dfe8101d0d8a341b8cad7a5fa",
+        "task_ids": [
+          5
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "02ce6584a1e457743de07762ff4ca84ba6e9e1eed5337bd725bb1a0a58a381bc",
+            "expected_sha256": "02ce6584a1e457743de07762ff4ca84ba6e9e1eed5337bd725bb1a0a58a381bc",
+            "path": "scripts/operations_schedule.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "ffbc76c0944a1f822d2c4f2de89a76f40df1b0683084b9469d35bab65b779f0a",
+            "expected_sha256": "ffbc76c0944a1f822d2c4f2de89a76f40df1b0683084b9469d35bab65b779f0a",
+            "path": "src/Operations/AlertSpool.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5",
+            "expected_sha256": "5e6b4925672f349f88dcf51441770fed2a217dedfa3f8f364929c18154dd2fc5",
+            "path": "src/Operations/DiskHealth.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "c6a4d874ebb2fad0cfba02d1a65e146ef950d060bc9262a720d3a1a497bf6c2a",
+            "expected_sha256": "c6a4d874ebb2fad0cfba02d1a65e146ef950d060bc9262a720d3a1a497bf6c2a",
+            "path": "src/Operations/LocalSchedule.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "d2ed46754d3164dac386711c9ed855065b22a9763feb20ad906d7ff910bb7abe",
+            "expected_sha256": "d2ed46754d3164dac386711c9ed855065b22a9763feb20ad906d7ff910bb7abe",
+            "path": "src/Operations/ScheduleHealth.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "e7bf4ab9c1eabd01819d4790ed1e50e6b52f7c52d75f52a9d9fc012c53416732",
+            "expected_sha256": "e7bf4ab9c1eabd01819d4790ed1e50e6b52f7c52d75f52a9d9fc012c53416732",
+            "path": "src/Operations/StorageAlert.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "60f660de3c5e9db68374acaebb678337d546e4e834b3f349be05069177d8ae69",
+            "expected_sha256": "60f660de3c5e9db68374acaebb678337d546e4e834b3f349be05069177d8ae69",
+            "path": "src/Services/QueueHealth.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "da9a10cf9fb30544cf1384580ae0bc3f22831007aeeab2493098aabb32c99e17",
+            "expected_sha256": "da9a10cf9fb30544cf1384580ae0bc3f22831007aeeab2493098aabb32c99e17",
+            "path": "tests/integration/health_failure_notification_20261117.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "210b5b6062418aef31559b677481c3935b248509b3edb6628622443ed09ab053",
+            "expected_sha256": "210b5b6062418aef31559b677481c3935b248509b3edb6628622443ed09ab053",
+            "path": "tests/integration/local_monitoring_signals_20261117.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "BOUND_HASHES_MATCH",
+        "path": "verification/local-monitoring-final-2026-11-17/receipt.json",
+        "sha256": "3a7c0a4ce869c423af68c9d034f54e367ffb76c0b7d1228ea1943963c7bc59c3",
+        "task_ids": [
+          17
+        ],
+        "use": "HASH_MATCH_ONLY"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+            "expected_sha256": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+            "path": "scripts/probe_mysql_connection.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+            "expected_sha256": "ed42f4960a9c58d72246a7859c6df412c7a215da62c31885ef3e127cdc452d7c",
+            "path": "src/ConnectionRetry.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
+            "expected_sha256": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
+            "path": "src/Db.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "ef69f8763407015b52981a35f51cb34e654ffcb2882c61411dd97c07df4a2cfd",
+            "expected_sha256": "ef69f8763407015b52981a35f51cb34e654ffcb2882c61411dd97c07df4a2cfd",
+            "path": "src/Finance/OfflineJobRecovery.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+            "expected_sha256": "c2c06e63f492fc611b579f1c99c50aec2f9049606f42baa8ec4aaae635c1ff86",
+            "path": "src/Finance/OfflineJobSettlement.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "expected_sha256": "bc090d57021ba1af4b060118fc2dc818d9a4fc230c7a5269097792097ecc8305",
+            "path": "src/Finance/OfflineJobStart.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "expected_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "path": "src/Services/JobSupervisor.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "expected_sha256": "9897a635ca48c3268c90be78989e0f3fc04bb22e07466ef9b48347f6b7aebc18",
+            "path": "src/Services/OfflineJobQueue.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+            "expected_sha256": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+            "path": "src/Services/OfflineJobResultStore.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "957f9d78d40e81ac61b9387ace95dedd84864d65db78d1cbedc4f02e7d475f65",
+            "expected_sha256": "51e3367c76ef47b4aa4327f6c496bccd7dec8ba8f62312625674e713bc1d7abb",
+            "path": "src/Services/OfflineJobRunner.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+            "expected_sha256": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+            "path": "src/Services/ProcessDeadline.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+            "expected_sha256": "49331f881cf863a25deaace6caaac88d9719ddf74fcfd429b55d2f957de96468",
+            "path": "src/Services/ReportJobAccess.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "c1e211ca82fdeb88d8badcd80b30a044c5825b11d0787d1f66700139d8170dfa",
+            "expected_sha256": "5986bda1fffbd7df49491d010898c546c0015de5d8e3e16941689f63161d8d0a",
+            "path": "tests/integration/db_recovery_20261115.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "61bb08f76086db180108bed74339619e016ab8266f2fce1e61146588fcd28cdb",
+            "expected_sha256": "2917199633e373a2655a8aee809693831bc196d1bb7d8f4e6388d87dae1039ef",
+            "path": "tests/integration/local_worker_acceptance_20261117.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "6f458b3eadb3176e0cd3c93378d8bf758916f62d17cfe3f4b75ccca0e8eaaa5d",
+            "expected_sha256": "6f458b3eadb3176e0cd3c93378d8bf758916f62d17cfe3f4b75ccca0e8eaaa5d",
+            "path": "tests/integration/offline_db_loss_20261115.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "1d75ab2dc26a6fde97464497ed79ae2f30d038eb3175beb93b7102381192fb10",
+            "expected_sha256": "1d75ab2dc26a6fde97464497ed79ae2f30d038eb3175beb93b7102381192fb10",
+            "path": "tests/integration/own_worker_loss_20261116.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+            "expected_sha256": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+            "path": "tests/integration/running_job_access_stop_20261117.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "22d27b74c2ba6f9eca9a5a5255b60028e4a782e391981ffbf7342764389187c1",
+            "expected_sha256": "22d27b74c2ba6f9eca9a5a5255b60028e4a782e391981ffbf7342764389187c1",
+            "path": "tests/process_deadline_health_20261115.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/local-resilience-final-2026-11-17/receipt.json",
+        "sha256": "ba5a6aaf5f5d79f616b0afefc31c461d2cfb1240b2c825973f7d210eb876047c",
+        "task_ids": [
+          16
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "expected_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "path": "scripts/import_large_dataset.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "e4baba0f431eeebff03595ff35387fca61152aa8c73cdf1179965b1b7b5127fe",
+            "expected_sha256": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+            "path": "src/ServiceWorkbench/LargeDataset.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "3bea8ae5c2e0eb2161dab686cb5624893dbe88b0ae3333cf63bb684c64e31a2a",
+            "expected_sha256": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+            "path": "src/ServiceWorkbench/NativeBatchImport.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
+            "expected_sha256": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+            "path": "src/ServiceWorkbench/NativeLargeImportFile.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "expected_sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "path": "src/ServiceWorkbench/SourceFileReceipt.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": null,
+            "expected_sha256": "915c405c7d5da9bed0244b6f50cc9fbef430f3e298e5eb9ac4f2c0ed5f256e76",
+            "path": "tests/integration/native_event_atomicity_20261110.php",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "current_sha256": null,
+            "expected_sha256": "0aa72b63f75bde912bd4d898528f373f9854ac4a9eb042e90e9f993a725d6ad6",
+            "path": "tests/integration/native_large_cli_20261110.php",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "current_sha256": null,
+            "expected_sha256": "3f20d49fafa113402ea85fc9b40cddb9c8796153ed14a1c3b5decc4ac5ca3446",
+            "path": "tests/native_event_metrics_20261110.php",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "current_sha256": null,
+            "expected_sha256": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
+            "path": "tests/native_large_file_20261110.php",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/native-cli-applicability-final-2026-11-17/receipt.json",
+        "sha256": "4c060430c2e56adffc575df16be834eeec5933b1e3d5cbc1aa814ec59d4b4aff",
+        "task_ids": [
+          6
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "expected_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "path": "scripts/import_large_dataset.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "e4baba0f431eeebff03595ff35387fca61152aa8c73cdf1179965b1b7b5127fe",
+            "expected_sha256": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+            "path": "src/ServiceWorkbench/LargeDataset.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "3bea8ae5c2e0eb2161dab686cb5624893dbe88b0ae3333cf63bb684c64e31a2a",
+            "expected_sha256": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+            "path": "src/ServiceWorkbench/NativeBatchImport.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
+            "expected_sha256": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+            "path": "src/ServiceWorkbench/NativeLargeImportFile.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "expected_sha256": "a998ce8cbd0c41d403dcc9dacbd62f354b4ffd14d9b75e55bc8754245ca6b434",
+            "path": "src/ServiceWorkbench/SourceFileReceipt.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": null,
+            "expected_sha256": "0aa72b63f75bde912bd4d898528f373f9854ac4a9eb042e90e9f993a725d6ad6",
+            "path": "tests/integration/native_large_cli_20261110.php",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/native-cli-current-acceptance-2026-11-17/receipt.json",
+        "sha256": "d0db48641717bcbfe4f4e24d54d9065efea356d8e0b83e11f364f4d3ea6a0a09",
+        "task_ids": [
+          6
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "expected_sha256": "3244bdab01bc6eb7c1a6d28d683cd7b05f39496e80494ade74b98d006c642f47",
+            "path": "scripts/import_large_dataset.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "e4baba0f431eeebff03595ff35387fca61152aa8c73cdf1179965b1b7b5127fe",
+            "expected_sha256": "ef2552aed7a2e9b8ded1b6665ad88544b5a4b06f92af7baf107c3eec1938860b",
+            "path": "src/ServiceWorkbench/LargeDataset.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "3bea8ae5c2e0eb2161dab686cb5624893dbe88b0ae3333cf63bb684c64e31a2a",
+            "expected_sha256": "f0896961853523ececf065447122205388222a9c6793eba677575640d21c14b2",
+            "path": "src/ServiceWorkbench/NativeBatchImport.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "5c8593d3ee8276e1f45515cbe700537016d92799214a1bd3e1e0189e65821447",
+            "expected_sha256": "198b5a72bbfe9a3728b1ec53353e8fa0523b9b1fadfc8f3c27e9462fc9ebeb0a",
+            "path": "src/ServiceWorkbench/NativeLargeImportFile.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": null,
+            "expected_sha256": "915c405c7d5da9bed0244b6f50cc9fbef430f3e298e5eb9ac4f2c0ed5f256e76",
+            "path": "tests/integration/native_event_atomicity_20261110.php",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "current_sha256": null,
+            "expected_sha256": "3f20d49fafa113402ea85fc9b40cddb9c8796153ed14a1c3b5decc4ac5ca3446",
+            "path": "tests/native_event_metrics_20261110.php",
+            "status": "UNAVAILABLE"
+          },
+          {
+            "current_sha256": null,
+            "expected_sha256": "779a38fb3c1f4b59dedb25f5d6770d0c05483b50dd12b1a7de96547e061a3337",
+            "path": "tests/native_large_file_20261110.php",
+            "status": "UNAVAILABLE"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/native-cli-current-review-2026-11-17/receipt.json",
+        "sha256": "fdcd0646ab060f7cad8777c9334156fabc4ccefe5893ae52c7624bb2ace97ffb",
+        "task_ids": [
+          6
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "expected_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "path": "src/Security.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "8f452433fc0c812df97e9087708f3ce4aa0f398de3b11476974c496c78e6c405",
+            "expected_sha256": "05e341214c87fadf7b101caa5509d9878e45f5e972fa5f3d7433467189568ff6",
+            "path": "src/ServiceWorkbench/JobBridge.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "expected_sha256": "d6690309f9a56e71c09d7a18dbf4cb34fcee8aa1aeaf652e343ce40e8b62a3b2",
+            "path": "src/Services/JobSupervisor.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "expected_sha256": "6b11668c7911c6ce1098e2af0156c9f5b4f114f8290b9a3676adda6d1691d864",
+            "path": "src/Services/OfflineJobQueue.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "61bb08f76086db180108bed74339619e016ab8266f2fce1e61146588fcd28cdb",
+            "expected_sha256": "2917199633e373a2655a8aee809693831bc196d1bb7d8f4e6388d87dae1039ef",
+            "path": "tests/integration/local_worker_acceptance_20261117.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "af5720cae245fc0042a4cd7530b5d525bb52671e0cc5edbaaa53840a28b9b0b0",
+            "expected_sha256": "af5720cae245fc0042a4cd7530b5d525bb52671e0cc5edbaaa53840a28b9b0b0",
+            "path": "tests/integration/report_job_revocation_20261117.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/report-job-revocation-2026-11-17/receipt.json",
+        "sha256": "ea08345fe92a40f387a5a9a47aa72e64a4ce8551322a0f9872e2b6baae42af7b",
+        "task_ids": [
+          5
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "expected_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "path": "src/Security.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "63ae00c722ff3fd454066b584eb3ed82b6b2d60a666ec95634a0dac2d3a35cf5",
+            "expected_sha256": "a41fe14b7e47839a746cdaf7fd2108728588263a99e38f838d720b8e20d194b6",
+            "path": "src/Services/OfflineJobQueue.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "be2b2493ae5f9f2f1ab652fecc6b71938c5c77142c4f343f334bae7173a82f65",
+            "expected_sha256": "1f36c4f41c8d51ce798c70d4340d0dac2b8c22ccedef5fbf3836c1017ac34f69",
+            "path": "src/Services/OfflineJobResultStore.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "5d4f35162bb5fe08902caa033bbd3daaca49080d27474aeb62de23cf9982843e",
+            "expected_sha256": "01e15ab209d8ba4ffeddc30f423c0d70f867f30adb28a82678069c3044609488",
+            "path": "src/Services/ReportJobAccess.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "dace984873447e3de425ff81b58208985eb87ab63d6080d35fb52638d1951cf5",
+            "expected_sha256": "dace984873447e3de425ff81b58208985eb87ab63d6080d35fb52638d1951cf5",
+            "path": "tests/integration/report_result_revocation_20261117.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/report-result-revocation-2026-11-17/receipt.json",
+        "sha256": "928761cf261b14a4201d5eebab287e6eb2e1116edce4562cb394a6aa9568305e",
+        "task_ids": [
+          5
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+            "expected_sha256": "319c7ba03378bb0488111b7c51a46fb3114bf477eff18c7a54a1b0706ae3f022",
+            "path": "scripts/probe_mysql_connection.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "expected_sha256": "31b722e216c0f79c84716c8bd45ba959e2d8e0a008e9cc408c6831f955d9dcc6",
+            "path": "src/Security.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "expected_sha256": "5a89a203c97d218aeda15fec7bbc5b988c79461689fe763952349bd87330cbd9",
+            "path": "src/Services/JobSupervisor.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+            "expected_sha256": "c6895a16cb3bcd1891ce9029e9bcdfd56f615b5ff9124bba160447994db8f89c",
+            "path": "src/Services/ProcessDeadline.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+            "expected_sha256": "077f071968e59922c491f66260ff6aa3e39f66dab84de5a57f23cb2c6b7514fb",
+            "path": "tests/integration/running_job_access_stop_20261117.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "BOUND_HASHES_MATCH",
+        "path": "verification/running-job-access-stop-2026-11-17/receipt.json",
+        "sha256": "ba171be9fc7bb977b933786906850b7a5b9e6da0cb63ec6ca388afb6a8cc6961",
+        "task_ids": [
+          5
+        ],
+        "use": "HASH_MATCH_ONLY"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "553a0e03aa164913fa437bebff09c1262d495a7c2bc4472b4a1dd2a8d8e3d6c9",
+            "expected_sha256": "c3fb89ca69dee21c7f8a03824b52e425d8343d5010b1078f9e93532a10b1c52e",
+            "path": "public/api/offline-jobs.php",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "3bb9f4ee3657e35b5e420da51e9261fa49eb5eb8fc0a733c89710b7f6730ee64",
+            "expected_sha256": "3bb9f4ee3657e35b5e420da51e9261fa49eb5eb8fc0a733c89710b7f6730ee64",
+            "path": "src/Seo/SeoJobQueue.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "0d4ccc20e2b6b345d96ee67d09626aae08e1aef469595c5949355a6646a3eb5b",
+            "expected_sha256": "0d4ccc20e2b6b345d96ee67d09626aae08e1aef469595c5949355a6646a3eb5b",
+            "path": "src/Services/OfflineJobCancellation.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "6e96c28106b4c30c689cf0e6e74a407add5c2db3b1d2b6288be9f50e6507b220",
+            "expected_sha256": "6e96c28106b4c30c689cf0e6e74a407add5c2db3b1d2b6288be9f50e6507b220",
+            "path": "src/Services/ProjectQueueLimits.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "b8aaf1e4fa0906d14dc65084cf2a7888c62850a21517c1fe4ac3006b9969395d",
+            "expected_sha256": "b8aaf1e4fa0906d14dc65084cf2a7888c62850a21517c1fe4ac3006b9969395d",
+            "path": "tests/integration/seo_claim_revocation_20261117.php",
+            "status": "MATCH"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/seo-claim-revocation-2026-11-17/receipt.json",
+        "sha256": "8bed8c0508e9c79e2e198da6f8cae001b46e2682cba9cc08efd4a49d0d7aeee8",
+        "task_ids": [
+          5
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      },
+      {
+        "bindings": [
+          {
+            "current_sha256": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
+            "expected_sha256": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
+            "path": "config/services.json",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "f5b076440dd38c3f391672c649ec0f45aa8a05811aa7d99cef964fd361a9bf73",
+            "expected_sha256": "96710e8921b3d13603f2049335da304553f0b5b3d65196e12e5da660528daf22",
+            "path": "public/assets/js/service-workbench.js",
+            "status": "DRIFT"
+          },
+          {
+            "current_sha256": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+            "expected_sha256": "7b493f68841c09edcc6e31454b929f6a649c42c422381576fb2afb5017bcbfa6",
+            "path": "src/ServiceWorkbench/Catalog.php",
+            "status": "MATCH"
+          },
+          {
+            "current_sha256": "11d404aaa4f7f00c6d8d5d4b322a89fe193532d71e87a3a5bdd1f8b5511541c5",
+            "expected_sha256": "54fdbc01e9e11a5783b16ded4d26b20dac2277712458da9f1a072d02310d502d",
+            "path": "src/ServiceWorkbench/View.php",
+            "status": "DRIFT"
+          }
+        ],
+        "classification": "REVIEW_REQUIRED",
+        "path": "verification/service-display-names-2026-11-17/receipt.json",
+        "sha256": "7b17c5d1bf7a4873470b81ce2799324cae6fafdfd6a76d2b240609a7abc159e1",
+        "task_ids": [
+          14
+        ],
+        "use": "HISTORICAL_ONLY_SEE_RUNTIME_REVIEW"
+      }
+    ],
+    "scope": "SOURCE_HASH_REVIEW_ONLY_NO_RUNTIME_ACCEPTANCE"
+  },
+  "scope": "LOCAL_REVIEW_ONLY",
+  "tasks": [
+    {
+      "evidence": [
+        "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+        "config/decline_local_claim_review_20261117.json"
+      ],
+      "id": 1,
+      "status": "COMPLETE_LOCAL",
+      "title": "Смысловой контракт первого сервиса"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-16/p05-import-identity/README.md",
+        "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ],
+      "id": 2,
+      "remaining": "Согласовать охват длительного спада. Закрыть полный набор сценариев P05 за пределами проверенных локальных профилей.",
+      "status": "PARTIAL",
+      "title": "Локальная часть приёмки P05"
+    },
+    {
+      "evidence": [
+        "config/decline_guard_class_inventory_20261117.json",
+        "verification/decline-gateway-validation-2026-11-17/receipt.json"
+      ],
+      "id": 3,
+      "status": "COMPLETE_LOCAL",
+      "title": "Полнота проверок входных данных"
+    },
+    {
+      "evidence": [
+        "verification/decline-advice-local-acceptance-2026-11-17/receipt.json"
+      ],
+      "id": 4,
+      "status": "COMPLETE_LOCAL",
+      "title": "Цепочка рекомендаций"
+    },
+    {
+      "evidence": [
+        "verification/report-job-revocation-2026-11-17/receipt.json",
+        "verification/local-gateway-common-guard-2026-11-17/receipt.json",
+        "verification/report-result-revocation-2026-11-17/receipt.json",
+        "verification/linked-report-revocation-2026-11-17/receipt.json",
+        "verification/seo-claim-revocation-2026-11-17/receipt.json",
+        "verification/generic-job-revocation-2026-11-17/receipt.json",
+        "verification/running-job-access-stop-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/runtime-permissions/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ],
+      "id": 5,
+      "remaining": "Проверить отмену сетевых операций, дерево процессов и согласовать публичную отмену RUNNING. Завершить полное ревью безопасности.",
+      "status": "PARTIAL",
+      "title": "Локальное ревью безопасности"
+    },
+    {
+      "evidence": [
+        "verification/native-cli-current-review-2026-11-17/receipt.json",
+        "verification/native-cli-current-acceptance-2026-11-17/receipt.json",
+        "verification/native-cli-applicability-final-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ],
+      "id": 6,
+      "remaining": "Исторические2sourceснимка не используются;million/customerexports/host и полная приёмка не подтверждены. Diskblocker устранён,39+14 PASS.",
+      "status": "COMPLETE_LOCAL",
+      "title": "Актуальность native CLI-импорта"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/import-comparison-followup/README.md"
+      ],
+      "id": 7,
+      "status": "COMPLETE_LOCAL",
+      "title": "Схемы импорта"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/task-08-import-result/README.md"
+      ],
+      "id": 8,
+      "status": "COMPLETE_LOCAL",
+      "title": "Результат после импорта"
+    },
+    {
+      "evidence": [
+        "verification/local-five/README.md",
+        "verification/local-continuation-2026-12-16/import-pause/README.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md"
+      ],
+      "id": 9,
+      "remaining": "Согласовать пределы памяти и времени веб-импорта и подтвердить их на целевом стенде, включая браузер.",
+      "status": "PARTIAL",
+      "title": "Локальные ограничения больших импортов"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/import-comparison-followup/README.md"
+      ],
+      "id": 10,
+      "status": "COMPLETE_LOCAL",
+      "title": "Сравнение истории"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/import-comparison-followup/README.md"
+      ],
+      "id": 11,
+      "status": "COMPLETE_LOCAL",
+      "title": "Представление сравнения"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/task-12-p05/README.md"
+      ],
+      "id": 12,
+      "status": "COMPLETE_LOCAL",
+      "title": "Клиентский сценарий пилота"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/task-13/README.md"
+      ],
+      "id": 13,
+      "status": "COMPLETE_LOCAL",
+      "title": "Состояния интерфейса"
+    },
+    {
+      "evidence": [
+        "verification/service-display-names-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/local-continuation-2026-12-16/multi-project/README.md"
+      ],
+      "id": 14,
+      "remaining": "Полный инвентарь ключей и ошибок EN/RU/UA; браузерные состояния кабинета, интеграция PHP/MySQL.",
+      "status": "PARTIAL",
+      "title": "Комплектность переводов"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md",
+        "verification/local-continuation-2026-12-16/multi-project/README.md"
+      ],
+      "id": 15,
+      "remaining": "Реальный браузерный keyboard/focus/contrast и accessibility tree всех применимых состояний EN/RU/UA; ручная приёмка screen reader отдельно.",
+      "status": "PARTIAL",
+      "title": "Программная доступность"
+    },
+    {
+      "evidence": [
+        "verification/local-resilience-final-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ],
+      "id": 16,
+      "status": "COMPLETE_LOCAL",
+      "title": "Локальные отказы worker/MySQL"
+    },
+    {
+      "evidence": [
+        "verification/local-monitoring-final-2026-11-17/receipt.json"
+      ],
+      "id": 17,
+      "status": "COMPLETE_LOCAL",
+      "title": "Локальный мониторинг"
+    },
+    {
+      "evidence": [
+        "verification/data-lifecycle-current-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ],
+      "id": 18,
+      "status": "COMPLETE_LOCAL",
+      "title": "Удаление проекта и аккаунта"
+    },
+    {
+      "evidence": [
+        "verification/data-lifecycle-current-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ],
+      "id": 19,
+      "status": "COMPLETE_LOCAL",
+      "title": "Механизм retention"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/admin-archive/README.md",
+        "verification/local-five/README.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md"
+      ],
+      "id": 20,
+      "remaining": "Согласовать объём. Проверить планы поиска и индексы остальных архивов.",
+      "status": "PARTIAL",
+      "title": "Архивы админки"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/operator-21/README.md",
+        "verification/local-continuation-2026-12-11/operator-routes/README.md",
+        "verification/local-continuation-2026-12-11/operator-config/README.md",
+        "verification/local-continuation-2026-12-11/operator-writes/README.md",
+        "verification/local-continuation-2026-12-11/operator-diagnostics/README.md",
+        "verification/local-continuation-2026-12-11/operator-holds/README.md",
+        "verification/local-continuation-2026-12-11/task-21/README.md"
+      ],
+      "id": 21,
+      "status": "COMPLETE_LOCAL",
+      "title": "Роли операторов"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/wallet-22/README.md",
+        "verification/local-continuation-2026-12-11/wallet-races/README.md",
+        "verification/local-five/README.md"
+      ],
+      "id": 22,
+      "status": "COMPLETE_LOCAL",
+      "title": "Финансовые сценарии на тестовых данных"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-16/pagespeed-csv/README.md",
+        "verification/local-continuation-2026-12-16/rank-csv/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/local-continuation-2026-12-16/multi-project/README.md"
+      ],
+      "id": 23,
+      "remaining": "Проверить сохранение, права, ошибки и интерфейс каждого режима. Локальное выполнение 39 режимов не закрывает всю цепочку.",
+      "status": "PARTIAL",
+      "title": "Локальная часть остальных сервисов"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-16/pagespeed-csv/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ],
+      "id": 24,
+      "remaining": "PHP evidence для C01–C06, полная цепочка расчётов, рекомендаций, кабинета и PDF для 349 факторов.",
+      "status": "PARTIAL",
+      "title": "Локальная часть остальных факторов"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/local-continuation-2026-12-11/p05-pdf-reading-order/README.md"
+      ],
+      "id": 25,
+      "status": "COMPLETE_LOCAL",
+      "title": "Технические проверки PDF"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/task-14-26-other-history/README.md"
+      ],
+      "id": 26,
+      "status": "COMPLETE_LOCAL",
+      "title": "Остальные страницы и таблицы"
+    },
+    {
+      "evidence": [
+        "verification/local-five/README.md",
+        "verification/local-continuation-2026-12-16/sitemap-route-generator/README.md"
+      ],
+      "id": 27,
+      "remaining": "Проверить HTTP на целевом корне, robots.txt и sitemap.xml, внутренние ссылки и опубликованные URL. Генератор проверен для 100 маршрутов.",
+      "status": "PARTIAL",
+      "title": "Техническое SEO в коде"
+    },
+    {
+      "evidence": [
+        "verification/local-five/README.md",
+        "verification/local-continuation-2026-12-11/technical-blog-28/README.md"
+      ],
+      "id": 28,
+      "remaining": "Подготовить материалы по четырём отсутствующим темам и завершить техническую проверку восьми частично покрытых тем.",
+      "status": "PARTIAL",
+      "title": "Техническая комплектность блога"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-11/task-29-analytics/README.md"
+      ],
+      "id": 29,
+      "status": "COMPLETE_LOCAL",
+      "title": "Подготовка аналитики"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-16/native-runtime-gate/README.md",
+        "docs/LOCAL_DEPLOY_ROLLBACK_20261116_RU.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md",
+        "verification/local-continuation-2026-12-16/operations/README.md"
+      ],
+      "id": 30,
+      "status": "COMPLETE_LOCAL",
+      "title": "Эксплуатационные инструкции"
+    },
+    {
+      "evidence": [
+        "verification/local-continuation-2026-12-16/runtime-registry/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ],
+      "id": 31,
+      "status": "COMPLETE_LOCAL",
+      "title": "Актуальный реестр готовности"
+    }
+  ]
+}

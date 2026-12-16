@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v13",
+  "version": "authorized-local-31-20261117-v14",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -19,10 +19,11 @@
       "completion_condition": "Для каждого утверждения P05 определены источник,расчёт,контрпримеры и ограничения без подмены полного фактора dailythreshold.",
       "status": "PARTIAL",
       "note": "Проверка импорта P05 в Node VM прошла 37/37 сценариев. Уточнены версии методик и границы вывода о снижении.",
-      "remaining": "Согласовать охват длительного спада, пройти серверные и сквозные сценарии P05 на текущей версии.",
+      "remaining": "Согласовать охват длительного спада. Закрыть полный набор сценариев P05 за пределами проверенных локальных профилей.",
       "evidence": [
         "verification/local-continuation-2026-12-16/p05-import-identity/README.md",
-        "docs/DECLINE_CANONICAL_CONTRACT_RU.md"
+        "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
       ]
     },
     {
@@ -60,9 +61,10 @@
         "verification/seo-claim-revocation-2026-11-17/receipt.json",
         "verification/generic-job-revocation-2026-11-17/receipt.json",
         "verification/running-job-access-stop-2026-11-17/receipt.json",
-        "verification/local-continuation-2026-12-16/runtime-permissions/README.md"
+        "verification/local-continuation-2026-12-16/runtime-permissions/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
       ],
-      "remaining": "Текущиеoffline/SEOmembershipграницыпроверены;watchdogостанавливаетсвойchildприотзыве,резервсохраняетсядляreview. Полныйsecurityreview/сетеваяотмена/деревопроцессов/публичнаяRUNNINGcancelполитикаостаются."
+      "remaining": "Проверить отмену сетевых операций, дерево процессов и согласовать публичную отмену RUNNING. Завершить полное ревью безопасности."
     },
     {
       "id": 6,
@@ -73,7 +75,8 @@
       "evidence": [
         "verification/native-cli-current-review-2026-11-17/receipt.json",
         "verification/native-cli-current-acceptance-2026-11-17/receipt.json",
-        "verification/native-cli-applicability-final-2026-11-17/receipt.json"
+        "verification/native-cli-applicability-final-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
       ],
       "remaining": "Исторические2sourceснимка не используются;million/customerexports/host и полная приёмка не подтверждены. Diskblocker устранён,39+14 PASS."
     },
@@ -159,7 +162,9 @@
       "evidence": [
         "verification/service-display-names-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md",
-        "verification/local-continuation-2026-12-16/import-history/README.md"
+        "verification/local-continuation-2026-12-16/import-history/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/local-continuation-2026-12-16/multi-project/README.md"
       ],
       "remaining": "Полный инвентарь ключей и ошибок EN/RU/UA; браузерные состояния кабинета, интеграция PHP/MySQL."
     },
@@ -171,7 +176,8 @@
       "note": "У Growth/Google Dashboard исправлены имена динамических контролов, заголовки, восстановление фокуса, гонка выбора статуса и повтор проверки результата; 15/15 DOM-double профилей. Chromium проверил доступное имя и переход Tab к таблице входов, а также фокус ошибки в демоформе.",
       "evidence": [
         "verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md",
-        "verification/local-continuation-2026-12-16/import-history/README.md"
+        "verification/local-continuation-2026-12-16/import-history/README.md",
+        "verification/local-continuation-2026-12-16/multi-project/README.md"
       ],
       "remaining": "Реальный браузерный keyboard/focus/contrast и accessibility tree всех применимых состояний EN/RU/UA; ручная приёмка screen reader отдельно."
     },
@@ -182,7 +188,8 @@
       "status": "COMPLETE_LOCAL",
       "note": "Исходный локальный критерий принят по текущей матрице;не production/host/внешняя интеграционная приёмка.",
       "evidence": [
-        "verification/local-resilience-final-2026-11-17/receipt.json"
+        "verification/local-resilience-final-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
       ]
     },
     {
@@ -202,7 +209,8 @@
       "status": "COMPLETE_LOCAL",
       "note": "Текущий локальный механизм принят на собственныхfixtures;не разрешение удаления реальных данных/автоматическогоretention/назначенияправовыхсроков.",
       "evidence": [
-        "verification/data-lifecycle-current-2026-11-17/receipt.json"
+        "verification/data-lifecycle-current-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
       ]
     },
     {
@@ -212,7 +220,8 @@
       "status": "COMPLETE_LOCAL",
       "note": "Текущий локальный механизм принят на собственныхfixtures;не разрешение удаления реальных данных/автоматическогоretention/назначенияправовыхсроков.",
       "evidence": [
-        "verification/data-lifecycle-current-2026-11-17/receipt.json"
+        "verification/data-lifecycle-current-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
       ]
     },
     {
@@ -225,7 +234,8 @@
         "verification/local-continuation-2026-12-11/admin-archive/README.md",
         "verification/local-five/README.md",
         "verification/local-continuation-2026-12-16/import-history/README.md"
-      ]
+      ],
+      "remaining": "Согласовать объём. Проверить планы поиска и индексы остальных архивов."
     },
     {
       "id": 21,
@@ -261,10 +271,12 @@
       "completion_condition": "Локальные условия расчётов/ошибок/хранения/ACL/UI остальных35сервисов приняты в пределах поддержанных источников.",
       "status": "PARTIAL",
       "note": "Исправлены импорт CSV и шаблон PageSpeed в режимах lab и field_samples. Проверено 63 сценария Node. Разделены поля группировки rank_tracking и ключи дублей, пройдены 17 сценариев CSV.",
-      "remaining": "Исполнение и сквозная проверка всех режимов 35 сервисов с сохранением, ACL и интерфейсом.",
+      "remaining": "Проверить сохранение, права, ошибки и интерфейс каждого режима. Локальное выполнение 39 режимов не закрывает всю цепочку.",
       "evidence": [
         "verification/local-continuation-2026-12-16/pagespeed-csv/README.md",
-        "verification/local-continuation-2026-12-16/rank-csv/README.md"
+        "verification/local-continuation-2026-12-16/rank-csv/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/local-continuation-2026-12-16/multi-project/README.md"
       ]
     },
     {
@@ -275,15 +287,20 @@
       "note": "Проверены входы CSV для C01–C06. Нулевой Lighthouse сохраняется, доступны TTFB и FCP.",
       "remaining": "PHP evidence для C01–C06, полная цепочка расчётов, рекомендаций, кабинета и PDF для 349 факторов.",
       "evidence": [
-        "verification/local-continuation-2026-12-16/pagespeed-csv/README.md"
+        "verification/local-continuation-2026-12-16/pagespeed-csv/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
       ]
     },
     {
       "id": 25,
       "title": "Технические проверки PDF",
       "completion_condition": "Текст/числа/полнота/переносы/структура/выбранная визуальная оценка PDF приняты;PDFUA отдельно.",
-      "status": "PARTIAL",
-      "note": "Существующая частичная реализация не равна полной приёмке пункта."
+      "status": "COMPLETE_LOCAL",
+      "note": "Локальная техническая проверка PDF для 39 режимов и трёх языков. 117 отчётов, 352 страницы, 1158 полей, выбранные визуальные проверки, отрицательные и HTTP-сценарии. PDF/UA и ручная приёмка отдельно.",
+      "evidence": [
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/local-continuation-2026-12-11/p05-pdf-reading-order/README.md"
+      ]
     },
     {
       "id": 26,
@@ -305,7 +322,7 @@
         "verification/local-five/README.md",
         "verification/local-continuation-2026-12-16/sitemap-route-generator/README.md"
       ],
-      "remaining": "Реальный PHP generator --check и HTTP, корневые robots.txt/sitemap.xml, полный обход внутренних ссылок и сверка published URL. Индексация отдельно."
+      "remaining": "Проверить HTTP на целевом корне, robots.txt и sitemap.xml, внутренние ссылки и опубликованные URL. Генератор проверен для 100 маршрутов."
     },
     {
       "id": 28,
@@ -314,8 +331,10 @@
       "status": "PARTIAL",
       "note": "Проверены 18 черновиков и 45 ссылок. По 4 темам нет черновиков, 8 сопоставлены частично. Требуется проверка итоговых материалов.",
       "evidence": [
-        "verification/local-five/README.md"
-      ]
+        "verification/local-five/README.md",
+        "verification/local-continuation-2026-12-11/technical-blog-28/README.md"
+      ],
+      "remaining": "Подготовить материалы по четырём отсутствующим темам и завершить техническую проверку восьми частично покрытых тем."
     },
     {
       "id": 29,
@@ -344,15 +363,15 @@
       "id": 31,
       "title": "Актуальный реестр готовности",
       "completion_condition": "Доказательства и остаток всех направлений актуальны;устаревшие статусы исправлены.",
-      "status": "PARTIAL",
-      "note": "Проверены 31/31 строки, 36 исходных ссылок, 35/349 и 1779 критериев; 26/26 тестов. 55 source hash drift и 8 unavailable связей требуют проверки применимости.",
+      "status": "COMPLETE_LOCAL",
+      "note": "Сверены 31 задача, 35 сервисов, 349 факторов и 1779 критериев. Дрейф 16 исторических подтверждений разобран отдельно с текущими проверками. Отсутствующие файлы исключены из подтверждений. Снимок в registry-pdf/snapshot.json. Не подтверждает запуск.",
       "evidence": [
-        "verification/local-continuation-2026-12-16/runtime-registry/README.md"
-      ],
-      "remaining": "Адресно подтвердить устаревшие source bindings и соответствующие runtime-критерии; не повышать полные статусы по одному inventory."
+        "verification/local-continuation-2026-12-16/runtime-registry/README.md",
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+      ]
     }
   ],
-  "completed": 19,
+  "completed": 21,
   "total": 31,
   "count_policy": "Считать только весь completion_condition,не проверки или scoped подпакеты. Не является процентом проекта.",
   "full_services": "0/35",
