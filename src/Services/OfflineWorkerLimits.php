@@ -13,7 +13,7 @@ final class OfflineWorkerLimits {
  public static function command(string $script,array $arguments=[]):array {
   if(!is_file($script)||is_link($script))throw new \InvalidArgumentException('INVALID_WORKER_SCRIPT');
   foreach($arguments as $arg)if(!is_string($arg)||str_contains($arg,"\0"))throw new \InvalidArgumentException('INVALID_WORKER_ARGUMENT');
-  $binary=PHP_SAPI==='cli'?PHP_BINARY:'/usr/local/bin/php';
+  $binary=in_array(PHP_SAPI,['cli','cli-server'],true)?PHP_BINARY:'/usr/local/bin/php';
   $options=\AIVisiory\ServiceWorkbench\PilotLimits::enabled()?['-d','memory_limit='.self::MEMORY_MIB.'M']:[];
   return [$binary,...$options,$script,...$arguments];
  }

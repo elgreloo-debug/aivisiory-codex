@@ -23,6 +23,9 @@ try{
   $addAudit->execute([$admin,$first,hash('sha256',$tag.$i),$i%2?'Odd reason':'Even reason']);
   $auditIds[]=(int)$db->lastInsertId();
  }
+ $addAudit->execute([$admin,$ops[2],hash('sha256',$tag.'other'),'Odd reason']);
+ $otherAudit=(int)$db->lastInsertId();
+ query518(array_map('intval',array_column(Q::audit($db,$admin,$ops[2],[])['items'],'id'))===[$otherAudit],'other operation has its own nonempty history');
  $audit=[];
  for($page=1;$page<=$pages;$page++){
   $r=Q::audit($db,$admin,$first,['audit_page'=>$page]);

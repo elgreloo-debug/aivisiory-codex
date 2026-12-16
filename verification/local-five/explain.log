@@ -1,0 +1,7 @@
+{"table":"w","type":"index","key":"uq_wallet_user_currency","rows":4,"Extra":"Using index; Using temporary; Using filesort"}
+{"table":"u","type":"eq_ref","key":"PRIMARY","rows":1,"Extra":null}
+{"table":"o","type":"ref","key":"uq_wallet_idempotency","rows":3,"Extra":"Using index condition"}
+{"table":"l","type":"ALL","key":null,"rows":24,"Extra":"Using where"}
+{"table":"a","type":"ref","key":"idx_operator_operation","rows":1015,"Extra":"Backward index scan"}
+{"table":"p","type":"eq_ref","key":"PRIMARY","rows":1,"Extra":null}
+PASS 65 query integration checks

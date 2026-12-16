@@ -20,8 +20,11 @@ try{
  importCheck(count($r->translations($tag))===1,'unpublished translations excluded');
  $db->prepare("UPDATE blog_posts SET editorial_status='approved',published_at='2020-01-01 00:00:00' WHERE translation_group=? AND locale='ru'")->execute([$tag]);$db->prepare("UPDATE blog_posts SET editorial_status='approved',published_at='2099-01-01 00:00:00' WHERE translation_group=? AND locale='uk'")->execute([$tag]);
  importCheck(array_column($r->translations($tag),'locale')===['en','ru'],'future translation excluded');
+ importCheck(($r->article('en',$tag.'-en')['slug']??null)===$tag.'-en','valid published article remains visible');
  $visible=array_values(array_filter($r->sitemapPage(1),fn($v)=>str_starts_with($v['slug'],$tag)));importCheck(count($visible)===2,'sitemap contains only two published translations');
  $db->prepare("UPDATE blog_posts SET editorial_status='reviewed' WHERE translation_group=? AND locale='ru'")->execute([$tag]);$ru=array_replace($a,$langs[0]);importCheck(I::import($db,[$ru])['preserved']===1,'reviewed translation preserved');
  $db->prepare("UPDATE blog_posts SET slug=? WHERE id=?")->execute(['Uppercase-'.$tag,$id]);importCheck(array_filter($r->sitemapPage(1),fn($v)=>str_starts_with($v['slug'],'Uppercase-'.$tag))===[],'unroutable approved slug excluded');
+ importCheck($r->article('en','uppercase-'.$tag)===null,'case-insensitive lookup must not expose an unroutable slug');
+ importCheck($r->translations($tag)===[],'invalid slug excluded from locale navigation');
 }finally{$db->prepare('DELETE FROM blog_posts WHERE source_version=?')->execute([$tag]);$f->cleanup();}
 echo json_encode(['status'=>'PASS','checks'=>$n,'scope'=>'Disposable MySQL atomic draft import/identity conflicts and published translation/sitemap filtering; own fixtures removed']).PHP_EOL;

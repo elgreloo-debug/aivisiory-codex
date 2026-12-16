@@ -25,6 +25,7 @@ final class OperatorWalletQuery {
  public static function audit(\PDO $db,int $admin,int $operation,array $filters):array {
   self::authorize($db,$admin);if($operation<1)throw new \InvalidArgumentException('INVALID_OPERATION');$f=self::filters($filters);$where='a.operation_id=?';$params=[$operation];
   if($f['audit_q']!==''){$where.=' AND (LOCATE(?,a.reason)>0 OR LOCATE(?,p.email)>0 OR LOCATE(?,a.action)>0)';$params=array_merge($params,[$f['audit_q'],$f['audit_q'],$f['audit_q']]);}
-  return self::page($db,'operator_wallet_actions a JOIN platform_administrators p ON p.id=a.admin_id',$where,$params,'a.id,a.action,a.amount_cents,a.reason,a.created_at,p.email AS actor',$f['audit_page']);
+  // Read the selected operation in id order before joining actor details (migration 047).
+  return self::page($db,'operator_wallet_actions a FORCE INDEX (idx_operator_operation) STRAIGHT_JOIN platform_administrators p ON p.id=a.admin_id',$where,$params,'a.id,a.action,a.amount_cents,a.reason,a.created_at,p.email AS actor',$f['audit_page']);
  }
 }

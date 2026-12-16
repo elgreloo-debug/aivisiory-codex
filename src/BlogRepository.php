@@ -34,10 +34,10 @@ final class BlogRepository {
  }
  public function article(string $locale,string $slug): ?array {
   self::locale($locale);if(!preg_match('/^[a-z0-9][a-z0-9-]{0,179}$/D',$slug))return null;
-  $stmt=$this->db->prepare('SELECT id,translation_group,locale,slug,title,meta_description,body_html,hero_image_path,hero_alt,published_at,updated_at FROM blog_posts WHERE locale=? AND slug=? AND editorial_status=\'approved\' AND published_at<=UTC_TIMESTAMP() LIMIT 1');$stmt->execute([$locale,$slug]);$row=$stmt->fetch(PDO::FETCH_ASSOC);return $row?:null;
+  $stmt=$this->db->prepare('SELECT id,translation_group,locale,slug,title,meta_description,body_html,hero_image_path,hero_alt,published_at,updated_at FROM blog_posts WHERE locale=? AND slug=? AND editorial_status=\'approved\' AND published_at<=UTC_TIMESTAMP() AND REGEXP_LIKE(slug,\'^[a-z0-9][a-z0-9-]{0,179}$\',\'c\') LIMIT 1');$stmt->execute([$locale,$slug]);$row=$stmt->fetch(PDO::FETCH_ASSOC);return $row?:null;
  }
  public function translations(string $group):array {
-  $q=$this->db->prepare("SELECT locale,slug FROM blog_posts WHERE translation_group=? AND editorial_status='approved' AND published_at IS NOT NULL AND published_at<=UTC_TIMESTAMP() ORDER BY locale");$q->execute([$group]);return $q->fetchAll(PDO::FETCH_ASSOC);
+  $q=$this->db->prepare("SELECT locale,slug FROM blog_posts WHERE translation_group=? AND editorial_status='approved' AND published_at IS NOT NULL AND published_at<=UTC_TIMESTAMP() AND REGEXP_LIKE(slug,'^[a-z0-9][a-z0-9-]{0,179}$','c') ORDER BY locale");$q->execute([$group]);return $q->fetchAll(PDO::FETCH_ASSOC);
  }
  public function publishedCount(?string $locale=null):int {
   if($locale!==null)self::locale($locale);
