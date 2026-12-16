@@ -1,0 +1,11 @@
+PASS 24 login history checks
+{"status":"PASS","checks":30,"scope":"Actual disposable MySQL: batch\/large 10000 boundary, rollback, replay, finish, legacy >10000 and disabled capacity; own data removed"}
+navigation_contract_v125 OK
+PASS 95 admin locale assertions
+ai_demo_ui_v109 PASS
+ai_provider_internal_v110 PASS
+PASS Chromium: login history, keyboard, offline demo EN/RU/UA
+{"status":"PASS","checks":23,"scope":"Failed\/missing\/uncertain enabled tasks,notification failure,stale\/future timestamps;disabled task excluded"}
+{"status":"PASS","assertions":26}
+DB_READY
+Applied migrations 51

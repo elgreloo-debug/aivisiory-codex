@@ -74,6 +74,7 @@ final class LargeDataset {
    if($rows<1||$rows!==(int)$s['row_count']||$chunks!==(int)$s['next_sequence']||!hash_equals($s['source_sha256'],$verifiedSourceHash))throw new \DomainException('LARGE_COMPLETION_MISMATCH');
    if($s['state']!=='COMPLETED')PilotLimits::rows($rows);
    $metadata=json_decode($s['metadata_json'],true,32,JSON_THROW_ON_ERROR);if(isset($metadata['_native'])&&$rows!==$metadata['_native']['expected_rows'])throw new \DomainException('NATIVE_FILE_INCOMPLETE');
+   if ($s['state'] === 'COMPLETED') { $db->commit(); return self::state($s, true); }
    $db->prepare("UPDATE large_datasets SET state='COMPLETED' WHERE id=?")->execute([$id]);$s['state']='COMPLETED';$db->commit();return self::state($s);
   }catch(\Throwable $e){if($db->inTransaction())$db->rollBack();throw $e;}
  }

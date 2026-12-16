@@ -15,5 +15,5 @@ assert(str_contains($js,'textContent=JSON.stringify'));
 assert(str_contains($js,'result.provider_called!==false'));
 assert(str_contains($js,'result.wallet_mutated!==false'));
 assert(str_contains($js,'ru:{')&&str_contains($js,'en:{')&&str_contains($js,'uk:{'));
-assert(str_contains($view,'href="/aivisiory/ai-demo"'));
+assert(str_contains($view,'href="/aivisiory/ai-demo?lang='));
 echo "ai_demo_ui_v109 PASS\n";

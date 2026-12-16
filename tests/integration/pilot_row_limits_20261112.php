@@ -20,7 +20,12 @@ try{
   putenv('AIVISIORY_PILOT_LIMITS=YES');$s=$create();$id=$s['id'];for($i=0;$i<20;$i++)$s=$append($id,$i,plRows($i*500));plCheck($s['rows']===10000,'exact boundary accepted '.$kind);$before=plSnapshot($db,$kind,$id);
   plReject(fn()=>$append($id,20,plRows(10000,1)));plCheck(plSnapshot($db,$kind,$id)===$before,'over-limit append has no persisted changes '.$kind);
   $replay=$append($id,19,plRows(9500));plCheck($replay['replayed']&&$replay['rows']===10000,'committed boundary chunk replay '.$kind);
-  $done=$finish($id,10000,20);plCheck($done['state']==='COMPLETED','boundary finish '.$kind);plCheck($finish($id,10000,20)['state']==='COMPLETED','completed finish replay '.$kind);
+  $done=$finish($id,10000,20);plCheck($done['state']==='COMPLETED','boundary finish '.$kind);$again=$finish($id,10000,20);plCheck($again['state']==='COMPLETED','completed finish replay '.$kind);
+  if($kind==='large') {
+   plCheck(!$done['replayed'] && $again['replayed'],'large finish distinguishes replay');
+   try{$finish($id,9999,20);throw new RuntimeException('BAD_REPLAY_ACCEPTED');}
+   catch(DomainException $e){plCheck($e->getMessage()==='LARGE_COMPLETION_MISMATCH','mismatched replay refused');}
+  }
   putenv('AIVISIORY_PILOT_LIMITS=NO');$s=$create();$legacy=$s['id'];for($i=0;$i<20;$i++)$append($legacy,$i,plRows($i*500));$s=$append($legacy,20,plRows(10000,1));plCheck($s['rows']===10001,'off preserves technical capacity '.$kind);$before=plSnapshot($db,$kind,$legacy);
   putenv('AIVISIORY_PILOT_LIMITS=YES');plReject(fn()=>$finish($legacy,10001,21));plCheck(plSnapshot($db,$kind,$legacy)===$before,'legacy over-limit finish leaves state unchanged '.$kind);
   $table=$kind==='batch'?'service_import_sessions':'large_datasets';$count=$db->prepare("SELECT COUNT(*) FROM $table WHERE tenant_id=?");$count->execute([$t]);$beforeCount=(int)$count->fetchColumn();

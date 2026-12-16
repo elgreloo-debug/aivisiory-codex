@@ -102,12 +102,13 @@
       "title": "Локальные ограничения больших импортов",
       "completion_condition": "Согласованные пределы размера/строк/RAM/времени приняты с корректным отказом.",
       "status": "PARTIAL",
-      "note": "Проверены 50 000 строк через HTTP и CLI. Нужны утверждённые пороги и максимальный профиль хранения строк. Исправлена гонка паузы на EOF/hash, create/append/finish и raw send; 13/13 Node профилей после 8 воспроизведённых отказов.",
+      "note": "Проверены 50 000 строк через HTTP и CLI. Нужны утверждённые пороги и максимальный профиль хранения строк. Исправлена гонка паузы на EOF/hash, create/append/finish и raw send; 13/13 Node профилей после 8 воспроизведённых отказов. Миллион строк с хранением и отказ на следующей строке проверены. Повторное завершение не выполняет повторную запись.",
       "evidence": [
         "verification/local-five/README.md",
-        "verification/local-continuation-2026-12-16/import-pause/README.md"
+        "verification/local-continuation-2026-12-16/import-pause/README.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md"
       ],
-      "remaining": "Утверждённые пороги веб-профиля RAM/времени, максимальное хранение строк; повтор реального HTTP/браузера и MySQL."
+      "remaining": "Согласовать пределы памяти и времени веб-импорта и подтвердить их на целевом стенде, включая браузер."
     },
     {
       "id": 10,
@@ -154,10 +155,11 @@
       "title": "Комплектность переводов",
       "completion_condition": "Ключи EN/RU/UA совпадают;нет пустых сообщений,смешения языков и необъяснённых кодов.",
       "status": "PARTIAL",
-      "note": "Growth Actions/Opportunities и Google Dashboard локализованы; 15/15 DOM-double профилей Node, реальные Chrome/PHP не проверены.",
+      "note": "Growth Actions/Opportunities и Google Dashboard локализованы; 15/15 DOM-double профилей Node, реальные Chrome/PHP не проверены. Локализованы история входов и демоформа, включая подписи результатов.",
       "evidence": [
         "verification/service-display-names-2026-11-17/receipt.json",
-        "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md"
+        "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md"
       ],
       "remaining": "Полный инвентарь ключей и ошибок EN/RU/UA; браузерные состояния кабинета, интеграция PHP/MySQL."
     },
@@ -166,9 +168,10 @@
       "title": "Программная доступность",
       "completion_condition": "Labels,keyboard,focus,error announcement и семантика таблиц приняты доступными средствами;manual отдельно.",
       "status": "PARTIAL",
-      "note": "У Growth/Google Dashboard исправлены имена динамических контролов, заголовки, восстановление фокуса, гонка выбора статуса и повтор проверки результата; 15/15 DOM-double профилей.",
+      "note": "У Growth/Google Dashboard исправлены имена динамических контролов, заголовки, восстановление фокуса, гонка выбора статуса и повтор проверки результата; 15/15 DOM-double профилей. Chromium проверил доступное имя и переход Tab к таблице входов, а также фокус ошибки в демоформе.",
       "evidence": [
-        "verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md"
+        "verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md"
       ],
       "remaining": "Реальный браузерный keyboard/focus/contrast и accessibility tree всех применимых состояний EN/RU/UA; ручная приёмка screen reader отдельно."
     },
@@ -217,10 +220,11 @@
       "title": "Архивы админки",
       "completion_condition": "Поиск/пагинация/сортировка/индексы архивов приняты на согласованном объёме.",
       "status": "PARTIAL",
-      "note": "Аудит операции использует idx_operator_operation на тестовой выборке. Остались целевой объём, планы поиска операций и прочие архивы.",
+      "note": "Аудит операции использует idx_operator_operation на тестовой выборке. Остались целевой объём, планы поиска операций и прочие архивы. В журнале входов доступны более ранние записи. Проверены 101 событие и изоляция аккаунтов.",
       "evidence": [
         "verification/local-continuation-2026-12-11/admin-archive/README.md",
-        "verification/local-five/README.md"
+        "verification/local-five/README.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md"
       ]
     },
     {
@@ -328,10 +332,11 @@
       "title": "Эксплуатационные инструкции",
       "completion_condition": "Deploy/rollback/diagnostics/recovery/incident runbooks актуальны и имеют проверяемые условия.",
       "status": "PARTIAL",
-      "note": "Исправлен native runtime preflight: 14/14 Python tests, реальная среда BLOCKED exit 2. Runbook содержит условия и безопасную диагностику.",
+      "note": "Исправлен native runtime preflight: 14/14 Python tests, реальная среда BLOCKED exit 2. Runbook содержит условия и безопасную диагностику. Уточнены восстановление stream-v1, диагностика и условия отката. Проверены тестовое расписание и зашифрованная выгрузка.",
       "evidence": [
         "verification/local-continuation-2026-12-16/native-runtime-gate/README.md",
-        "docs/LOCAL_DEPLOY_ROLLBACK_20261116_RU.md"
+        "docs/LOCAL_DEPLOY_ROLLBACK_20261116_RU.md",
+        "verification/local-continuation-2026-12-16/import-history/README.md"
       ],
       "remaining": "Интеграционная отработка deploy/rollback, recovery и incident на изолированном PHP/MySQL/Apache стенде, отдельная restore-схема и права."
     },

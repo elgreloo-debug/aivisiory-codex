@@ -3,9 +3,72 @@ declare(strict_types=1);
 require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
 use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Dashboard\ProjectRepository;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
-try{SessionGuard::touch();$id=Security::requireIdentity($_SESSION);$db=Db::connect();if(!in_array(ProjectRepository::membershipRole($db,$id['tenant_id'],$id['user_id']),['owner','admin'],true))throw new RuntimeException('FORBIDDEN');
-$q=$db->prepare('SELECT u.email,e.method,e.event_type,e.created_at FROM login_events e JOIN users u ON u.id=e.user_id WHERE e.tenant_id=:tenant ORDER BY e.id DESC LIMIT 50');$q->execute(['tenant'=>$id['tenant_id']]);
-echo '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>История входов</title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head><body><main class="shell">'.\AIVisiory\Navigation\Breadcrumbs::render([['label'=>'Главная','url'=>'/aivisiory/ru/'],['label'=>'Личный кабинет','url'=>'/aivisiory/dashboard'],['label'=>'История входов']]).'<h1>Способы регистрации и входа</h1><a href="/aivisiory/account/admin">Назад</a><table><thead><tr><th>Email</th><th>Способ</th><th>Событие</th><th>Дата</th></tr></thead><tbody>';
-foreach($q->fetchAll(PDO::FETCH_ASSOC) as $event){echo '<tr>';foreach($event as $value)echo '<td>'.htmlspecialchars((string)$value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8').'</td>';echo '</tr>';}
-echo '</tbody></table></main></body></html>';
-}catch(Throwable $e){error_log('Login audit: '.get_class($e));http_response_code(403);echo 'Access denied';}
+require_once __DIR__.'/../src/Dashboard/DashboardLocalization.php';
+use AIVisiory\Dashboard\DashboardLocalization;
+use AIVisiory\Navigation\Breadcrumbs;
+
+$lang = DashboardLocalization::locale($_GET['lang'] ?? null);
+$copy = match ($lang) {
+    'en' => ['Sign-in history','Dashboard','Account operations','Email','Method','Event','Date','Password','Registration','Sign-in','Account linked','Account unlinked','No events found.','Older events','Latest events','Access denied.','Invalid page.','Sign-in history is unavailable.'],
+    'uk' => ['Історія входів','Особистий кабінет','Керування акаунтом','Електронна пошта','Спосіб','Подія','Дата','Пароль','Реєстрація','Вхід','Акаунт прив’язано','Акаунт від’єднано','Подій не знайдено.','Старіші події','Останні події','Доступ заборонено.','Некоректна сторінка.','Історія входів недоступна.'],
+    default => ['История входов','Личный кабинет','Управление аккаунтом','Электронная почта','Способ','Событие','Дата','Пароль','Регистрация','Вход','Аккаунт привязан','Аккаунт отвязан','Событий не найдено.','Более ранние события','Последние события','Доступ запрещён.','Некорректная страница.','История входов недоступна.'],
+};
+[$title,$dashboard,$admin,$email,$method,$event,$date,$password,$registered,$login,$linked,$unlinked,$empty,$older,$latest,$denied,$invalid,$unavailable] = $copy;
+try {
+    SessionGuard::touch();
+    $id = Security::requireIdentity($_SESSION);
+} catch (Throwable $error) {
+    http_response_code(403);
+    exit($denied);
+}
+try {
+    $db = Db::connect();
+    if (!in_array(ProjectRepository::membershipRole($db,$id['tenant_id'],$id['user_id']),['owner','admin'],true)) {
+        http_response_code(403);
+        exit($denied);
+    }
+    $before = $_GET['before'] ?? null;
+    if ($before !== null && (!is_string($before) || !preg_match('/^[1-9][0-9]{0,19}$/D',$before)
+        || (strlen($before)===20 && strcmp($before,'18446744073709551615')>0))) {
+        http_response_code(400);
+        exit($invalid);
+    }
+    $sql = 'SELECT e.id,u.email,e.method,e.event_type,e.created_at FROM login_events e JOIN users u ON u.id=e.user_id WHERE e.tenant_id=?';
+    $args = [$id['tenant_id']];
+    if ($before !== null) {
+        $sql .= ' AND e.id < CAST(? AS UNSIGNED)';
+        $args[] = $before;
+    }
+    $q = $db->prepare($sql.' ORDER BY e.id DESC LIMIT 51');
+    $q->execute($args);
+    $rows = $q->fetchAll(PDO::FETCH_ASSOC);
+    $more = count($rows)>50;
+    if ($more) array_pop($rows);
+} catch (Throwable $error) {
+    error_log('Login audit: '.get_class($error));
+    http_response_code(503);
+    exit($unavailable);
+}
+$e = static fn(string $value):string => htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+$methods = ['password'=>$password,'google'=>'Google'];
+$events = compact('registered','login','linked','unlinked');
+$url = '/aivisiory/admin-logins?lang='.$lang;
+?>
+<!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?=$title?></title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head>
+<body><main class="shell">
+<?=Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$dashboard,'url'=>'/aivisiory/dashboard?lang='.$lang],['label'=>$admin,'url'=>'/aivisiory/account/admin?lang='.$lang],['label'=>$title]],$lang)?>
+<h1 id="history"><?=$title?></h1>
+<?php if (!$rows): ?><p><?=$empty?></p><?php else: ?>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="history">
+<table aria-labelledby="history"><thead><tr>
+<?php foreach ([$email,$method,$event,$date] as $heading): ?><th scope="col"><?=$heading?></th><?php endforeach ?>
+</tr></thead><tbody>
+<?php foreach ($rows as $row): ?>
+<tr><td><?=$e($row['email'])?></td><td><?=$methods[$row['method']] ?? '—'?></td><td><?=$events[$row['event_type']] ?? '—'?></td><td><?=$e($row['created_at'])?></td></tr>
+<?php endforeach ?>
+</tbody></table></div>
+<?php endif ?>
+<?php if ($before !== null): ?><p><a href="<?=$url?>"><?=$latest?></a></p><?php endif ?>
+<?php if ($more): ?><p><a href="<?=$url?>&amp;before=<?=$e((string)$rows[49]['id'])?>"><?=$older?></a></p><?php endif ?>
+</main></body></html>

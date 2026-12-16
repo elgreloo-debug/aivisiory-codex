@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "state_file": "/private/aivisiory/state.json",
+  "backup_format": "stream-v1",
+  "tasks": [
+    {"id":"health","interval_seconds":60,"enabled":false},
+    {"id":"backup","interval_seconds":86400,"enabled":false},
+    {"id":"import_retention","interval_seconds":3600,"enabled":false}
+  ]
+}

@@ -23,19 +23,19 @@ $t = match ($locale) {
     'en' => [
         'dashboard'=>'Dashboard', 'title'=>'Account operations', 'projects'=>'Account projects', 'payments'=>'Payments',
         'payments_status'=>'Operations are disabled pending verification.', 'providers'=>'Providers', 'providers_status'=>'Connection required.',
-        'demo'=>'Edit demo service prices', 'intro'=>'This page is available to account administrators. Live financial operations and API keys are disabled.',
+        'history'=>'Sign-in history', 'demo'=>'Edit demo service prices', 'intro'=>'This page is available to account administrators. Live financial operations and API keys are disabled.',
         'forbidden'=>'Access denied.', 'unavailable'=>'Account operations are temporarily unavailable.',
     ],
     'uk' => [
         'dashboard'=>'Особистий кабінет', 'title'=>'Керування акаунтом', 'projects'=>'Проєкти акаунта', 'payments'=>'Платежі',
         'payments_status'=>'Операції вимкнено до перевірки.', 'providers'=>'Провайдери', 'providers_status'=>'Потрібне підключення.',
-        'demo'=>'Редагувати демонстраційні ціни сервісів', 'intro'=>'Ця сторінка доступна адміністраторам акаунта. Реальні фінансові операції та API-ключі вимкнено.',
+        'history'=>'Історія входів', 'demo'=>'Редагувати демонстраційні ціни сервісів', 'intro'=>'Ця сторінка доступна адміністраторам акаунта. Реальні фінансові операції та API-ключі вимкнено.',
         'forbidden'=>'Доступ заборонено.', 'unavailable'=>'Керування акаунтом тимчасово недоступне.',
     ],
     default => [
         'dashboard'=>'Личный кабинет', 'title'=>'Управление аккаунтом', 'projects'=>'Проекты аккаунта', 'payments'=>'Платежи',
         'payments_status'=>'Операции отключены до проверки.', 'providers'=>'Провайдеры', 'providers_status'=>'Требуется подключение.',
-        'demo'=>'Редактировать демонстрационные цены сервисов', 'intro'=>'Эта страница доступна администраторам аккаунта. Реальные финансовые операции и API-ключи отключены.',
+        'history'=>'История входов', 'demo'=>'Редактировать демонстрационные цены сервисов', 'intro'=>'Эта страница доступна администраторам аккаунта. Реальные финансовые операции и API-ключи отключены.',
         'forbidden'=>'Доступ запрещён.', 'unavailable'=>'Управление аккаунтом временно недоступно.',
     ],
 };
@@ -67,7 +67,7 @@ try {
         .'<div class="summary"><section class="metric"><span>'.$e($t['projects']).'</span><strong>'.$count.'</strong></section>'
         .'<section class="metric"><span>'.$e($t['payments']).'</span><strong>—</strong><small>'.$e($t['payments_status']).'</small></section>'
         .'<section class="metric"><span>'.$e($t['providers']).'</span><strong>—</strong><small>'.$e($t['providers_status']).'</small></section></div>'
-        .'<section class="panel"><p><a href="/aivisiory/demo-prices-admin?lang='.$e($locale).'">'.$e($t['demo']).'</a></p></section></main></body></html>';
+        .'<section class="panel"><p><a href="/aivisiory/admin-logins?lang='.$e($locale).'">'.$e($t['history']).'</a></p><p><a href="/aivisiory/demo-prices-admin?lang='.$e($locale).'">'.$e($t['demo']).'</a></p></section></main></body></html>';
 } catch (Throwable $error) {
     error_log('Admin failed: '.get_class($error));
     http_response_code(503);
