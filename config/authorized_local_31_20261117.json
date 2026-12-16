@@ -146,10 +146,12 @@
       "title": "Комплектность переводов",
       "completion_condition": "Ключи EN/RU/UA совпадают;нет пустых сообщений,смешения языков и необъяснённых кодов.",
       "status": "PARTIAL",
-      "note": "Report/history name labels fixed;full page/message key inventory and all locale states remain.",
+      "note": "Growth Actions/Opportunities и Google Dashboard локализованы; 15/15 DOM-double профилей Node, реальные Chrome/PHP не проверены.",
       "evidence": [
-        "verification/service-display-names-2026-11-17/receipt.json"
-      ]
+        "verification/service-display-names-2026-11-17/receipt.json",
+        "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md"
+      ],
+      "remaining": "Полный инвентарь ключей и ошибок EN/RU/UA; браузерные состояния кабинета, интеграция PHP/MySQL."
     },
     {
       "id": 15,
