@@ -13,7 +13,7 @@ final class UrlFileParser {
   $data=file_get_contents($path);if($data===false||str_contains($data,"\0"))throw new \InvalidArgumentException('INVALID_FILE');
   $data=preg_replace('/^\xEF\xBB\xBF/','',$data);
   if(!preg_match('//u',$data))throw new \InvalidArgumentException('INVALID_ENCODING');
-  if($extension==='txt')return self::bounded(preg_split('/\r\n|\n|\r/',$data));
+  if($extension==='txt')return self::textRows($data);
   $f=fopen('php://temp','w+');if($f===false)throw new \RuntimeException('FILE_READ_ERROR');
   fwrite($f,$data);rewind($f);$rows=[];
   try {while(($cols=fgetcsv($f,0,',','"',''))!==false){
@@ -22,6 +22,15 @@ final class UrlFileParser {
    $candidate='';foreach($cols as $cell){$cell=trim((string)$cell);if(self::looksLikeUrl($cell)){$candidate=$cell;break;}}
    $rows[]=$candidate!==''?$candidate:(string)($cols[0]??'');
   }}finally{fclose($f);}return $rows;
+ }
+ public static function textRows(string $data):array {
+  if($data==='')return [];
+  // Keep one extra record plus the unsplit tail to distinguish a final separator from overflow.
+  $rows=preg_split('/\r\n|\n|\r/',$data,self::MAX_ROWS+2);
+  if(count($rows)>self::MAX_ROWS+1)throw new \InvalidArgumentException('TOO_MANY_URLS');
+  // One final separator terminates the last record, just like fgetcsv.
+  if(end($rows)==='')array_pop($rows);
+  return self::bounded($rows);
  }
  private static function bounded(array $rows):array {if(count($rows)>self::MAX_ROWS)throw new \InvalidArgumentException('TOO_MANY_URLS');return $rows;}
  private static function looksLikeUrl(string $v):bool {return preg_match('~^(https?://|/|[a-z0-9-]+(?:\.[a-z0-9-]+)+(?::|/|$))~i',$v)===1;}

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/ServiceWorkbench/DatasetComparisonView.php';
+require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
+use AIVisiory\Dashboard\ProjectRepository;
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/LocalAnalysis/LocalReportStore.php';require_once __DIR__.'/../src/LocalAnalysis/WorkspaceView.php';
 require_once __DIR__.'/../src/NetworkAnalysis/NetworkReportStore.php';require_once __DIR__.'/../src/NetworkAnalysis/NetworkText.php';
 require_once __DIR__.'/../src/PageSet/PageSetStore.php';require_once __DIR__.'/../src/PageSet/PageSetView.php';
@@ -16,8 +18,9 @@ session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTP
 try {
  SessionGuard::touch();$id=Security::requireIdentity($_SESSION);$db=Db::connect();$lang=Text::locale($_GET['lang']??$_SESSION['locale']??'en');$t=Text::get($lang);$actions=Text::actions($lang);$metricLabels=Text::metrics($lang);
  $integer=static function(string $key,int $default=1):int {$v=filter_var($_GET[$key]??$default,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>1000000000]]);if(!$v)throw new InvalidArgumentException('INVALID_REQUEST');return $v;};
- $projectPage=Store::projectPage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
- $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?Store::project($db,$id['tenant_id'],$id['user_id'],$project):null;
+ $projectPage=ProjectRepository::activePage($db,$id['tenant_id'],$id['user_id'],$integer('project_page'));
+ $project=isset($_GET['project_id'])?$integer('project_id'):(int)($projectPage['items'][0]['id']??0);$active=$project>0?ProjectRepository::activeProject($db,$id['tenant_id'],$id['user_id'],$project):null;
+ if($project&&!$active)throw new RuntimeException('FORBIDDEN');
  if($active&&!in_array((int)$active['id'],array_map(static fn(array $p):int=>(int)$p['id'],$projectPage['items']),true))$projectPage['items'][]=$active;
  $string=static function(string $key,string $default=''):string {$v=$_GET[$key]??$default;if(!is_string($v))throw new InvalidArgumentException('INVALID_REQUEST');return $v;};
  $empty=['items'=>[],'total'=>0,'page'=>1,'pages'=>1];

@@ -10,11 +10,20 @@ session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTP
 if(($_SERVER['REQUEST_METHOD']??'')==='GET'){
  $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
  header('Content-Type: text/html; charset=UTF-8');
- try{SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){header('Location: /aivisiory/login',true,303);exit;}
+ try{$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$locale);}
  try{
-  $db=Db::connect();if(ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id'])===null)throw new RuntimeException('FORBIDDEN');
-  $projects=ProjectRepository::listForUser($db,$identity['tenant_id'],$identity['user_id']);$projectId=filter_var($_GET['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);$projectId=$projectId?:((int)($projects[0]['id']??0));
-  $allowed=false;foreach($projects as $p)if((int)$p['id']===$projectId){$allowed=true;break;}if(!$allowed)$projectId=(int)($projects[0]['id']??0);
+  if(ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id'])===null)throw new RuntimeException('FORBIDDEN');
+  $projects=ProjectRepository::listForUser($db,$identity['tenant_id'],$identity['user_id']);
+  $projectId=(int)($projects[0]['id']??0);
+  if(isset($_GET['project_id'])){
+   $projectId=filter_var($_GET['project_id'],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+   if(!$projectId){http_response_code(400);exit;}
+   if(!in_array($projectId,array_map('intval',array_column($projects,'id')),true)){
+    $selected=ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$projectId);
+    if(!$selected){http_response_code(404);exit;}
+    $projects[]=$selected;
+   }
+  }
   $pages=[];
   if($projectId>0){$q=$db->prepare('SELECT pu.id,pu.url,s.captured_at,(SELECT MAX(c.id) FROM seo_page_checks c WHERE c.tenant_id=pu.tenant_id AND c.project_id=pu.project_id AND c.url_id=pu.id) AS check_id FROM project_urls pu INNER JOIN tenant_memberships tm ON tm.tenant_id=pu.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL INNER JOIN project_memberships pm ON pm.tenant_id=pu.tenant_id AND pm.project_id=pu.project_id AND pm.user_id=? AND pm.revoked_at IS NULL INNER JOIN seo_page_link_snapshots s ON s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id WHERE pu.tenant_id=? AND pu.project_id=? ORDER BY pu.id DESC LIMIT 200');$q->execute([$identity['user_id'],$identity['user_id'],$identity['tenant_id'],$projectId]);foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)if((int)$row['check_id']>0)$pages[]=['id'=>(int)$row['id'],'url'=>(string)$row['url'],'check_id'=>(int)$row['check_id'],'snapshot_at'=>(string)$row['captured_at']];}
   $report=null;$previousReport=null;$hasError=($_GET['error']??null)==='1';$history=$projectId>0?ProjectComparisonReportStore::listForUser($db,$identity['tenant_id'],$projectId,$identity['user_id']):[];$reportId=filter_var($_GET['report_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($reportId&&$projectId>0){try{$report=ProjectComparisonReportStore::get($db,$identity['tenant_id'],$projectId,$identity['user_id'],$reportId);}catch(RuntimeException $e){if($e->getMessage()!=='COMPARISON_REPORT_NOT_FOUND')throw $e;$hasError=true;http_response_code(404);}if($report!==null)foreach($history as $item)if((int)$item['id']<$reportId&&(int)$item['target_url_id']===(int)$report['target_url_id']&&$item['comparison_mode']===$report['comparison_mode']){$previousReport=ProjectComparisonReportStore::get($db,$identity['tenant_id'],$projectId,$identity['user_id'],(int)$item['id']);break;}}
@@ -36,7 +45,7 @@ try{
  if(!$project||!$target||!$check||!in_array($mode,['keywords','links'],true)||!is_array($others)||!array_is_list($others)||count($others)<1||count($others)>25)throw new InvalidArgumentException('INVALID_SELECTION');
  foreach($others as $id)if(!is_int($id)||$id<1||$id===$target)throw new InvalidArgumentException('INVALID_COMPARISON_ID');
  if(count(array_unique($others))!==count($others))throw new InvalidArgumentException('DUPLICATE_COMPARISON_ID');
- $db=Db::connect();if(!Security::projectAccess($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$target))throw new RuntimeException('FORBIDDEN');
+ $db=Db::connect();if(!ProjectRepository::activeProject($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$target))throw new RuntimeException('FORBIDDEN');
  $saved=\AIVisiory\Seo\PageCheckHistory::reportById($db,$identity['tenant_id'],$project,$target,$check);
  if($saved===null){$redirectPage();http_response_code(404);echo json_encode(['error'=>'REPORT_NOT_FOUND']);exit;}
  $report=$saved['report'];

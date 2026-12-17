@@ -8,6 +8,29 @@ final class ProjectRepository {
   $sql='SELECT p.id,p.hostname,p.created_at FROM projects p INNER JOIN project_memberships pm ON pm.project_id=p.id AND pm.tenant_id=p.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL INNER JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE p.tenant_id=:t AND p.archived_at IS NULL ORDER BY p.id DESC LIMIT '.$limit.' OFFSET '.$offset;
   $q=$db->prepare($sql);$q->execute(['u'=>$user,'u2'=>$user,'t'=>$tenant]);return $q->fetchAll(\PDO::FETCH_ASSOC);
  }
+ /** Active working lists exclude archived projects without deleting historical reports. */
+ public static function activeProject(\PDO $db,int $tenant,int $user,int $project):?array {
+  if(min($tenant,$user,$project)<1)throw new \InvalidArgumentException('INVALID_SCOPE');
+  $q=$db->prepare('SELECT p.id,p.hostname FROM projects p
+   JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id AND pm.user_id=? AND pm.revoked_at IS NULL
+   JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=pm.user_id AND tm.revoked_at IS NULL
+   WHERE p.tenant_id=? AND p.id=? AND p.archived_at IS NULL');
+  $q->execute([$user,$tenant,$project]);
+  return $q->fetch(\PDO::FETCH_ASSOC)?:null;
+ }
+ public static function activePage(\PDO $db,int $tenant,int $user,int $page):array {
+  if(min($tenant,$user,$page)<1||$page>100000)throw new \InvalidArgumentException('INVALID_PAGE');
+  $q=$db->prepare('SELECT COUNT(*) FROM projects p
+   JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id AND pm.user_id=? AND pm.revoked_at IS NULL
+   JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=pm.user_id AND tm.revoked_at IS NULL
+   WHERE p.tenant_id=? AND p.archived_at IS NULL');
+  $q->execute([$user,$tenant]);
+  $total=(int)$q->fetchColumn();
+  $pages=max(1,(int)ceil($total/20));
+  $page=min($page,$pages);
+  $items=self::listForUser($db,$tenant,$user,20,($page-1)*20);
+  return compact('items','page','pages','total');
+ }
  /** Resolve a deep link within the caller's active projects, including later pages. */
  public static function dashboardPage(\PDO $db,int $tenant,int $user,int $requested,int $page,array $filters=[]):array {
   if(min($tenant,$user,$page)<1||$requested<0)throw new \InvalidArgumentException('INVALID_SCOPE');

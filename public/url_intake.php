@@ -8,10 +8,10 @@ session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTP
 try{
  SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);Security::requireCsrf($_POST['csrf']??null);
  $project=filter_var($_POST['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
- $db=Db::connect();$q=$db->prepare('SELECT p.hostname FROM projects p JOIN project_memberships pm ON pm.project_id=p.id AND pm.tenant_id=p.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE p.id=:p AND p.tenant_id=:t');
+ $db=Db::connect();$q=$db->prepare('SELECT p.hostname FROM projects p JOIN project_memberships pm ON pm.project_id=p.id AND pm.tenant_id=p.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE p.id=:p AND p.tenant_id=:t AND p.archived_at IS NULL');
  $q->execute(['u'=>$identity['user_id'],'u2'=>$identity['user_id'],'p'=>$project,'t'=>$identity['tenant_id']]);$host=$q->fetchColumn();if(!is_string($host))throw new RuntimeException('FORBIDDEN');
  $text=$_POST['urls']??'';if(!is_string($text)||strlen($text)>200000)throw new InvalidArgumentException('INVALID_INPUT');
- $lines=preg_split('/\r\n|\r|\n/',$text);$file=$_FILES['file']??null;
+ $lines=UrlFileParser::textRows($text);$file=$_FILES['file']??null;
  if(is_array($file)&&($file['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE){
   if(($file['error']??-1)!==UPLOAD_ERR_OK||($file['size']??0)>UrlFileParser::MAX_BYTES||!is_uploaded_file((string)$file['tmp_name']))throw new InvalidArgumentException('INVALID_FILE');
   $extension=strtolower(pathinfo((string)($file['name']??''),PATHINFO_EXTENSION));

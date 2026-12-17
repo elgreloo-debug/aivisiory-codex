@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';require_once __DIR__.'/../src/Dashboard/DashboardView.php';require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';require_once __DIR__.'/../src/Dashboard/RecentReports.php';
-use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Dashboard\RecentReports;use AIVisiory\Dashboard\ProjectRepository;use AIVisiory\Dashboard\DashboardView;
+use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Dashboard\RecentReports;use AIVisiory\Dashboard\ProjectRepository;use AIVisiory\Dashboard\DashboardView;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
-try {SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){header('Location: /aivisiory/login',true,303);exit;}
+try {$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$_GET['lang']??'ru');}
 $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
 function dashboardError(int $status,string $locale,string $message,int $project=0):never {
  http_response_code($status);
@@ -14,7 +14,7 @@ function dashboardError(int $status,string $locale,string $message,int $project=
 }
 $active=0;
 try {
- $db=Db::connect();
+
  $role=ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id']);
  if($role===null)dashboardError(403,$locale,['en'=>'Access denied','ru'=>'Нет доступа','uk'=>'Немає доступу'][$locale]);
  // Each GET form carries only the other panel's filters under distinct names.

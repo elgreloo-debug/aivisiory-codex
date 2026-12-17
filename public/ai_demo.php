@@ -6,7 +6,7 @@ use AIVisiory\Security\Security;
 use AIVisiory\Security\SessionGuard;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
-try {SessionGuard::touch();Security::requireIdentity($_SESSION);}catch(Throwable $e){header('Location: /aivisiory/login',true,303);exit;}
+try {SessionGuard::touch();Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$_GET['lang']??'ru');}
 $csrf=htmlspecialchars(Security::csrfToken(),ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 ?><!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory — Offline AI Demo</title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="stylesheet" href="/aivisiory/assets/css/ai-demo.css"><script src="/aivisiory/assets/js/ai-demo.js" defer></script><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head><body>
 <header class="top"><a class="brand" href="/aivisiory/dashboard">AIVisiory<span>.com</span></a><nav><a href="/aivisiory/dashboard" id="demo-dashboard">Dashboard</a><a href="/aivisiory/ai-demo" aria-current="page" id="demo-nav">AI Demo</a></nav></header>

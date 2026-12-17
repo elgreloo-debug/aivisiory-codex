@@ -43,8 +43,7 @@ try {
     SessionGuard::touch();
     $identity = Security::requireIdentity($_SESSION);
 } catch (Throwable $error) {
-    header('Location: /aivisiory/login', true, 303);
-    exit;
+    SessionGuard::pageFailure($error,$locale);
 }
 try {
     $db = Db::connect();

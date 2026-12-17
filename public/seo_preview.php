@@ -6,7 +6,7 @@ require_once __DIR__.'/../src/Db.php';
 require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
 use AIVisiory\Security\Security;
 use AIVisiory\Security\SessionGuard;
-use AIVisiory\Infrastructure\Db;
+
 use AIVisiory\Dashboard\ProjectRepository;
 require_once __DIR__.'/../src/Dashboard/DashboardLocalization.php';
 require_once __DIR__.'/../src/Dashboard/SeoPreviewText.php';
@@ -14,10 +14,10 @@ $lang=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
 $copy=\AIVisiory\Dashboard\SeoPreviewText::copy($lang);
 Security::headers();header('Content-Type: text/html; charset=utf-8');header('Cache-Control: no-store');
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
-try {SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){header('Location: /aivisiory/login',true,303);exit;}
+try {$db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){SessionGuard::pageFailure($e,$lang);}
 function esc(string $value):string{return htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 try {
- $db=Db::connect();$projects=ProjectRepository::listForUser($db,$identity['tenant_id'],$identity['user_id'],50);
+ $projects=ProjectRepository::listForUser($db,$identity['tenant_id'],$identity['user_id'],50);
  $selected=filter_var($_GET['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
  if(isset($_GET['project_id'])&&!$selected){
   http_response_code(400);echo esc($copy['error']);exit;
