@@ -17,7 +17,7 @@ engine=os.environ.get('DECLINE_BROWSER','chromium')
 if engine not in ('chromium','firefox','webkit'):
  raise ValueError(engine)
 with sync_playwright() as p:
- browser=getattr(p,engine).launch(executable_path='/usr/bin/chromium' if engine=='chromium' and Path('/usr/bin/chromium').is_file() and 'CI' not in os.environ else None)
+ browser=getattr(p,engine).launch(headless=os.environ.get('DECLINE_HEADED')!='1',executable_path='/usr/bin/chromium' if engine=='chromium' and Path('/usr/bin/chromium').is_file() and 'CI' not in os.environ else None)
  for lang,width in [(lang,w) for lang in ('en','ru','ua') for w in (390,1280)]:
   page=browser.new_page(viewport={'width':width,'height':844})
   errors=[]
@@ -65,8 +65,17 @@ with sync_playwright() as p:
   filters.click()
   filters.fill('country=UA\ndevice=mobile')
   apply=page.locator('#service-source-apply')
-  apply.hover()
-  apply.click(delay=80)
+  recovery=os.environ.get('DECLINE_RECOVERY','pointer')
+  if recovery=='keyboard':
+   for _ in range(3):
+    page.keyboard.press('Tab')
+   assert apply.evaluate('(e)=>document.activeElement===e')
+   page.keyboard.press('Enter')
+  elif recovery=='pointer':
+   apply.hover()
+   apply.click(delay=80)
+  else:
+   raise ValueError(recovery)
   assert filters.evaluate('(e)=>e.checkValidity()');checks+=1
   assert page.evaluate('collectProfileData({})')['_source_context']['filters']=={'country':'UA','device':'mobile'};checks+=1
   payloads.append({'locale':lang,'data':page.evaluate('collectProfileData({})')})
@@ -81,7 +90,7 @@ with sync_playwright() as p:
   assert not errors, errors
   page.close()
  browser.close()
-r={'status':'PASS','engine':engine,'widths':[390,1280],'checks':checks,'locales':['en','ru','ua'],'scope':'Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;builder application,duplicates and native-input disabling;not full HTTP/manual accessibility','provider_calls':0}
+r={'status':'PASS','engine':engine,'recovery':recovery,'widths':[390,1280],'checks':checks,'locales':['en','ru','ua'],'scope':'Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;builder application,duplicates and native-input disabling;not full HTTP/manual accessibility','provider_calls':0}
 (OUT/'payloads.json').write_text(json.dumps(payloads,ensure_ascii=False,indent=2)+'\n')
 (OUT/'browser.json').write_text(json.dumps(r,indent=2)+'\n')
 print(json.dumps(dict(r,output=str(OUT))))

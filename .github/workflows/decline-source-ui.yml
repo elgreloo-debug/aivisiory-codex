@@ -1,6 +1,11 @@
 name: Decline source forms
 on:
   workflow_dispatch:
+    inputs:
+      firefox_pointer:
+        type: boolean
+        description: Reproduce the open Firefox pointer timeout after duplicate filter validation
+        default: true
 permissions:
   contents: read
 jobs:
@@ -26,5 +31,14 @@ jobs:
           for engine in webkit chromium firefox; do
             export DECLINE_BROWSER="$engine"
             python tests/browser_decline_source_form_20261117.py
+            if [[ "$engine" == firefox ]]; then
+              DECLINE_RECOVERY=keyboard python tests/browser_decline_source_builder_20261117.py
+              if [[ "${{ inputs.firefox_pointer }}" == false ]]; then
+                echo "::warning::Firefox pointer recovery is unverified. Only keyboard recovery requested."
+                continue
+              fi
+              DECLINE_HEADED=1 xvfb-run -a python tests/browser_decline_source_builder_20261117.py
+              continue
+            fi
             python tests/browser_decline_source_builder_20261117.py
           done
