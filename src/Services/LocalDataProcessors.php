@@ -6,6 +6,7 @@ require_once __DIR__.'/../ServiceWorkbench/DeclineMethods.php';
 require_once __DIR__.'/../ServiceWorkbench/AttributedCount.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclaredQuality.php';
 require_once __DIR__.'/../ServiceWorkbench/DeclineContentContext.php';
+require_once __DIR__.'/../ServiceWorkbench/DailyDecrease.php';
 /** Deterministic transformations of explicitly supplied data. No provider calls or billing. */
 final class LocalDataProcessors {
  public const DECLINE_VERSION=\AIVisiory\ServiceWorkbench\DeclineMethods::GENERIC;
@@ -135,7 +136,10 @@ final class LocalDataProcessors {
     }
    }
    $result['result']=['period'=>['start'=>$history[0]['date'],'end'=>$history[count($history)-1]['date'],'kind'=>'SUPPLIED_DATE_RANGE'],'data_quality'=>$quality,'alerts'=>$alerts,'points_checked'=>count($history),'threshold_percent'=>-20,'metrics'=>['points_checked'=>count($history),'alerts'=>count($alerts)]];
-   if($content!==null){$result['result']['content_context']=$content;foreach($result['result']['alerts'] as &$alert)$alert['content_context']=$content;unset($alert);}
+   if($content!==null){
+    $decrease=\AIVisiory\ServiceWorkbench\DailyDecrease::summarize($history,$quality);
+    if($decrease!==null)$result['result']['daily_decrease']=$decrease;
+    $result['result']['content_context']=$content;foreach($result['result']['alerts'] as &$alert)$alert['content_context']=$content;unset($alert);}
   } else {
    $baseline=$input['baseline']??null;$gsc=$input['gsc']??null;$ga4=$input['ga4']??null;
    if(!is_array($baseline)||!is_array($gsc)||!is_array($ga4)||!is_array($baseline['gsc']??null)||!is_array($baseline['ga4']??null))throw new \InvalidArgumentException('INVALID_IMPACT_DATA');
