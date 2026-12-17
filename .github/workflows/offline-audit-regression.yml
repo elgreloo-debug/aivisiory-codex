@@ -265,6 +265,10 @@ jobs:
           php scripts/migrate.php --apply
           php tests/integration/raw_import_http_20261217.php
           php tests/integration/pilot_row_limits_20261112.php
+          php tests/pagespeed_c06.php
+          out=$(mktemp -d)
+          trap 'rm -rf "$out"' EXIT
+          php tests/integration/pagespeed_c06.php "$out"
 
   p05-disposable-mysql:
     runs-on: ubuntu-24.04
