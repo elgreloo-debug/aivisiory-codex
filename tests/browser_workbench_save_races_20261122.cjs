@@ -48,6 +48,19 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
    fresh.complete(next);
    return next!==key;
   })()`),'shared recovery survives late refusal '+lang);
+  const precisionMessage={en:'rounded',ru:'округлении',uk:'Округлення',ua:'Округлення'}[lang];
+  for(const ext of ['csv','json']){
+   const source=ext==='csv'?'date,value\n2026-01-01,100\n2026-01-02,80.000000000000001':'{"history":[{"date":"2026-01-01","value":100},{"date":"2026-01-02","value":80.000000000000001}]}';
+   await evaluate(`(()=>{
+    const input=document.getElementById('service-data-file'),files=new DataTransfer();
+    files.items.add(new File([${JSON.stringify(source)}],'decline.${ext}'));
+    input.files=files.files;
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+   })()`);
+   await until(()=>evaluate("!document.getElementById('service-run').disabled"));
+   check(await evaluate("document.getElementById('service-data-file').validationMessage").then(s=>s.includes(precisionMessage)),'precision warning '+lang+' '+ext);
+  }
+  await evaluate("document.getElementById('service-data-file').value='';document.getElementById('service-data-file').dispatchEvent(new Event('change',{bubbles:true}))");
   await evaluate("window.__saved=[];document.addEventListener('workbench-saved',e=>window.__saved.push(e.detail.report_id));document.getElementById('service-select').add(new Option('Action plan','action_plan'))");
   await send('Fetch.enable',{patterns:[{urlPattern:'*/aivisiory/api/local-reports*',requestStage:'Response'}]});
   const data={history:[{date:'2026-01-01',value:100},{date:'2026-01-02',value:80}]},changed={history:[{date:'2026-02-01',value:100},{date:'2026-02-02',value:50}]};

@@ -17,10 +17,10 @@ try{
  $socket=stream_socket_server('tcp://127.0.0.1:0');if(!$socket)throw new RuntimeException('PORT_UNAVAILABLE');$address=stream_socket_get_name($socket,false);fclose($socket);
  $server=proc_open([PHP_BINARY,'-S',$address,'-t','public','scripts/dev_router.php'],[0=>['file','/dev/null','r'],1=>['file',$log,'a'],2=>['file',$log,'a']],$pipes,dirname(__DIR__,2));if(!is_resource($server))throw new RuntimeException('SERVER_START_FAILED');
  $ready=false;for($i=0;$i<50;$i++){$s=@stream_socket_client('tcp://'.$address,$errno,$errstr,.1);if($s){fclose($s);$ready=true;break;}usleep(50000);}if(!$ready)throw new RuntimeException('SERVER_NOT_READY');
- $post=function(array $data,bool $saved,string $lang,?string $requestKey=null)use($address,$p,$csrf,$sid,$log):array{
+ $post=function(array $data,bool $saved,string $lang,?string $requestKey=null,?string $literal=null)use($address,$p,$csrf,$sid,$log):array{
   $request=['project_id'=>$p,'csrf'=>$csrf,'service'=>'decline_detection','lang'=>$lang];
   if($saved)$request+=['report_kind'=>'service','data'=>$data,'request_key'=>$requestKey??bin2hex(random_bytes(16))];else $request['input']=$data;
-  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>json_encode($request,JSON_THROW_ON_ERROR),'ignore_errors'=>true,'timeout'=>10]]);
+  $context=stream_context_create(['http'=>['method'=>'POST','header'=>"Content-Type: application/json\r\nCookie: PHPSESSID=".$sid."\r\nConnection: close\r\n",'content'=>$literal===null?json_encode($request,JSON_THROW_ON_ERROR):str_replace('"value":80','"value":'.$literal,json_encode($request,JSON_THROW_ON_ERROR)),'ignore_errors'=>true,'timeout'=>10]]);
   $raw=file_get_contents('http://'.$address.'/aivisiory/api/'.($saved?'local-reports':'local-analyze'),false,$context);if($raw===false)throw new RuntimeException('HTTP_FAILED');preg_match('~HTTP/\S+ (\d+)~',$http_response_header[0],$m);return [(int)$m[1],json_decode($raw,true,64,JSON_THROW_ON_ERROR)];
  };
  // A missing session must be rejected before either endpoint can analyze or persist.
@@ -37,6 +37,17 @@ try{
  $control=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
  [$controlStatus,$controlReply]=$post($control,false,'en');
  protocolHttpCheck($controlStatus===200&&($controlReply['result']['result']['metrics']['alerts']??null)===1,'authenticated positive control before CSRF/ACL negatives');
+ // Send raw numeric tokens so the test client cannot round them before transmission.
+ foreach(['80.000000000000001','1e-999','9007199254740990.1','1e999'] as $literal){
+  foreach([false,true] as $saved){
+   [$status,$reply]=$post($control,$saved,'en',null,$literal);
+   protocolHttpCheck($status===422&&($reply['error']??null)==='HISTORY_PRECISION_LOSS','lossy number refused '.$literal);
+  }
+ }
+ foreach(['8.000e1'=>1,'80.00000000000001'=>0,'0.0000001'=>1] as $literal=>$expected){
+  [$status,$reply]=$post($control,false,'en',null,$literal);
+  protocolHttpCheck($status===200&&($reply['result']['result']['metrics']['alerts']??null)===$expected,'exact threshold control '.$literal);
+ }
  // Authenticated session with an invalid CSRF token must also fail closed.
  foreach(['local-analyze','local-reports'] as $endpoint){
   $payload=['project_id'=>$p,'csrf'=>str_repeat($csrf[0]==='0'?'1':'0',64),'service'=>'decline_detection','lang'=>'en'];

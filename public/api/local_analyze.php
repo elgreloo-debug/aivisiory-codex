@@ -40,6 +40,7 @@ try {
  $service=$request['service']??null;$input=$request['input']??null;
  if(!is_string($service)||!is_array($input))throw new InvalidArgumentException('INVALID_INPUT');
  if(isset($input['html'])&&is_string($input['html'])&&strlen($input['html'])>1048576)throw new InvalidArgumentException('HTML_TOO_LARGE');
+ if($service==='decline_detection')\AIVisiory\Serialization\Json::requireRoundTripNumbers($raw);
  $gateway=new OfflineServiceGateway(__DIR__.'/../../config/services.json');
  if($service==='page_bundle'&&isset($input['diagnostic_version'])){
   $scope=\AIVisiory\LocalAnalysis\LocalReportStore::project($db,$identity['tenant_id'],$identity['user_id'],$project);
@@ -49,7 +50,7 @@ try {
  }
  $result=$service==='page_bundle' ? \AIVisiory\Services\LocalPageBundle::run($input) : $gateway->executeVerified($service,$input);
  echo \AIVisiory\Serialization\Json::encode(['billing_status'=>'NOT_BILLABLE','charged_cents'=>0,'result'=>$result],JSON_THROW_ON_ERROR|JSON_INVALID_UTF8_SUBSTITUTE);
-} catch(InvalidArgumentException|JsonException $e){$media=$e->getMessage()==='UNSUPPORTED_CONTENT_TYPE';http_response_code($media?415:422);echo \AIVisiory\Serialization\Json::encode(['error'=>$media?'UNSUPPORTED_MEDIA_TYPE':(in_array($e->getMessage(),['CONTENT_LIMIT_EXCEEDED','HTML_COMPLEXITY_LIMIT'],true)?$e->getMessage():'INVALID_REQUEST')]);}
+} catch(InvalidArgumentException|JsonException $e){$media=$e->getMessage()==='UNSUPPORTED_CONTENT_TYPE';http_response_code($media?415:422);echo \AIVisiory\Serialization\Json::encode(['error'=>$media?'UNSUPPORTED_MEDIA_TYPE':(in_array($e->getMessage(),['HISTORY_PRECISION_LOSS','CONTENT_LIMIT_EXCEEDED','HTML_COMPLEXITY_LIMIT'],true)?$e->getMessage():'INVALID_REQUEST')]);}
 catch(Throwable $e){
  $busy=$e->getMessage()==='SYNCHRONOUS_ANALYSIS_BUSY';$status=$busy?429:Security::errorCode($e);if($busy)header('Retry-After: 1');http_response_code($status===500?503:$status);
  $body=['error'=>match($status){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',429=>'SYNCHRONOUS_ANALYSIS_BUSY',500=>'LOCAL_ANALYSIS_UNAVAILABLE',default=>'REQUEST_FAILED'}];
