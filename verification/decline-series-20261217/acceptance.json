@@ -1,0 +1,120 @@
+{
+  "ci": {
+    "sha": "0e5ecbb60e7e97666d54fb97125f231fcd2023d3",
+    "status": "PASS",
+    "run_id": 50082132681,
+    "jobs": [
+      {
+        "name": "immutable-evidence-gate",
+        "id": 154405489550,
+        "conclusion": "success",
+        "steps": 5,
+        "skipped": 0
+      },
+      {
+        "name": "offline-regression",
+        "id": 154405489955,
+        "conclusion": "success",
+        "steps": 26,
+        "skipped": 0
+      },
+      {
+        "name": "import-mysql-integration",
+        "id": 154405490103,
+        "conclusion": "success",
+        "steps": 10,
+        "skipped": 0
+      },
+      {
+        "name": "wallet-mysql-integration",
+        "id": 154405490155,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "tenant-scope-mysql",
+        "id": 154405490351,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "p05-disposable-mysql",
+        "id": 154405490525,
+        "conclusion": "success",
+        "steps": 16,
+        "skipped": 0
+      }
+    ]
+  },
+  "scope": "Offline technical revalidation of P01 and P02 after adding daily observations to the decline_detection branch. No provider or payment activity. No change to growth formulas.",
+  "specification": {
+    "P01": "High impressions with low CTR. At least 100 impressions, average position at most 10 and clicks divided by impressions strictly below 3 percent. Compare the unrounded ratio. Test 2/100 versus 3/100, 299/10000, 99 impressions, zero impressions and position 10.01.",
+    "P02": "Ranking opportunities. At least 50 impressions and average position in the inclusive range 4 to 20. Test 4 and 20, 3.99, 20.01, zero and 49 impressions.",
+    "source_contract": "One supplied GSC aggregate per row, including query, clicks, impressions and position. Source and freshness are user declarations. The input period is displayed when supplied. No authenticated Google data, forecast, ranking guarantee or causal inference. Sampled and incomplete cases retain candidates as observations but withhold assessment and recommendations.",
+    "calculation": "In tests/integration/growth_pair.php the literal priority oracles are 1 for 100 impressions at 2 percent CTR and 12.5 for 50 impressions at position 4. Checked empty, duplicate, invalid, out-of-period and 1000/1001 row cases. Position and CTR are checked independently of their display rounding.",
+    "chain": "Save and replay all eight cases, compare distinct IDs, retrieve earlier evidence after reanalysis, check recommendation and source row, then revoke membership. tests/integration/growth_pair.py renders 24 HTML/PDF pairs, tests keyboard disclosure, checks localized recommendations and applies veraPDF UA-1. HTML is loaded from the service renderer. Technical evidence keys remain in the original schema."
+  },
+  "commands": [
+    "python3 -B tests/integration/growth_pair.py",
+    "php tests/decline_daily_decrease.php",
+    "python3 -B tests/integration/decline_browser_series.py",
+    "php tests/integration/decline_protocol_http_20261117.php"
+  ],
+  "environment": "PHP 8.4, migrated disposable MySQL 8.4, Chromium, pdftotext, veraPDF for growth_pair. Apache loopback for the daily series test.",
+  "growth_pair": {
+    "cases": {
+      "P01-before": [
+        "NEEDS_REVIEW",
+        1
+      ],
+      "P01-after": [
+        "OBSERVED",
+        0
+      ],
+      "P01-sampled": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P01-incomplete": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P02-before": [
+        "NEEDS_REVIEW",
+        1
+      ],
+      "P02-after": [
+        "OBSERVED",
+        0
+      ],
+      "P02-sampled": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P02-incomplete": [
+        "NOT_MEASURED",
+        1
+      ]
+    },
+    "locales": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "widths": [
+      360,
+      1366
+    ],
+    "pdf_ua1": 24,
+    "history_replay_revocation": "PASS"
+  },
+  "decline_protocol": {
+    "status": "PASS",
+    "checks": 315,
+    "localized_p05_pdf_profiles": 3,
+    "scope": "Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged;P05 saved PDF language, structure, content and source limitation EN/RU/UA"
+  },
+  "decline_series": "Before the fix nine language combinations lost the observation in both stored HTML and PDF. All nine passed after the fix. Plateau, rebound and sampling controls passed in three locales. These observations do not establish full P05 acceptance."
+}

@@ -1,11 +1,11 @@
 {
   "object": "factor/P01",
-  "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+  "sha": "0e5ecbb60e7e97666d54fb97125f231fcd2023d3",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+    "sha": "0e5ecbb60e7e97666d54fb97125f231fcd2023d3",
     "status": "PASS",
-    "evidence": "verification/growth-20261217/acceptance.json"
+    "evidence": "verification/decline-series-20261217/acceptance.json"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "2dd65e2a322c9bd1c24887af51d171af965ad1a447736972a3199f97ff0a2132",
@@ -48,31 +48,34 @@
     "src/ServiceWorkbench/Store.php": "fd0bc1b4b14751e493a7f734a20a0dd95d1a318c49fea45c99630bf7bd6f1b4b",
     "src/ServiceWorkbench/Text.php": "fe8b3d794908570eed6feaaf8d5023e6cd9a0b33b2f09cc8d317535885743ac4",
     "src/ServiceWorkbench/View.php": "b930d1b5cc7104d9baf2d32499123f0013ea2acde6024bbe2a2645626dd923d2",
-    "src/Services/LocalDataProcessors.php": "75a481b4eb9cd45547ffe0da0c8d878241ef117f19859e02f786613cb791df0a",
+    "src/Services/LocalDataProcessors.php": "55b85ed38eb527dfdbf3b68a1eee1e68e684369384ded665c5dc96ec3bdc9e34",
     "tests/integration/archive_write_race.php": "cbf42b1260925e61d5b587987a9e42bd70d5899a08388e868321ff329f7c2f1a",
     "tests/integration/growth_pair.php": "ecb574d8a33ca4f7d8c6886a1759bfab6453855b7e1e3d052eb1fcc752329534",
     "tests/integration/growth_pair.py": "2860a865585ed8012486a71ee1779e19ede2d90c9dd10ae108378186b56db486",
-    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5"
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "src/ServiceWorkbench/DailyDecrease.php": "df40de4d35c40af3c5eaa573dcff9eb35ceb0ce13fcad28f7f1ad01997669f2c",
+    "src/ServiceWorkbench/SupplementalEvidence.php": "497897e3ded90e4eb57d1805bb33cde5352ac63d3291a6b199e6fdfc756dc490"
   },
   "evidence": {
-    "verification/growth-20261217/acceptance.json": "e293b85bb27422764cb02dd8f9bd4c4654ad981483dea049adbcc41b5629acdc"
+    "verification/growth-20261217/acceptance.json": "e293b85bb27422764cb02dd8f9bd4c4654ad981483dea049adbcc41b5629acdc",
+    "verification/decline-series-20261217/acceptance.json": "5cf6b1244857c8f693c51b595c81d1cd467d6347f4871924774a98dc5dcbcaf5"
   },
   "gates": {
     "specification": {
       "status": "PASS",
-      "evidence": "verification/growth-20261217/acceptance.json"
+      "evidence": "verification/decline-series-20261217/acceptance.json"
     },
     "source_contract": {
       "status": "PASS",
-      "evidence": "verification/growth-20261217/acceptance.json"
+      "evidence": "verification/decline-series-20261217/acceptance.json"
     },
     "algorithm_and_counterexamples": {
       "status": "PASS",
-      "evidence": "verification/growth-20261217/acceptance.json"
+      "evidence": "verification/decline-series-20261217/acceptance.json"
     },
     "recommendation_ui_pdf_reanalysis": {
       "status": "PASS",
-      "evidence": "verification/growth-20261217/acceptance.json"
+      "evidence": "verification/decline-series-20261217/acceptance.json"
     }
   }
 }
