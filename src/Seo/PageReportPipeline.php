@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Seo;
 require_once __DIR__.'/PageAnalyzer.php';
+require_once __DIR__.'/PageReportIntegrity.php';
 require_once __DIR__.'/PageScore.php';
 require_once __DIR__.'/HtmlSignals.php';
 require_once __DIR__.'/FactorEvidence.php';
@@ -39,6 +40,10 @@ final class PageReportPipeline {
    'analysis_version'=>self::VERSION,
    'data_provenance'=>['page_html'=>$httpCapture===null?'SUPPLIED_HTML':'CAPTURE_BOUND_HTML','link_checks'=>'NOT_PERFORMED','google_index'=>'NOT_VERIFIED'],
   ]);
+  if($httpCapture!==null&&array_key_exists('observed_at',$httpCapture)){
+   $combined['data_provenance']['http_observed_at']=$httpCapture['observed_at'];
+   PageReportIntegrity::validateCaptureTime($combined);
+  }
   $combined['factor_coverage_summary']=FactorCoverageSummary::build($combined['canonical_factor_report']);
   $combined['actionable_summary']=PageReportPresenter::build($combined);
   PageReportContract::assertConsistent($combined);

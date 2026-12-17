@@ -54,4 +54,19 @@ $bad=$redirect;
 $bad['checks'][array_search('http_status',array_column($bad['checks'],'id'),true)]['evidence']='HTTP 404';
 $reject(fn()=>PageReportIntegrity::validate($bad),'INCONSISTENT_HTTP_EVIDENCE');
 PageReportIntegrity::validate(\AIVisiory\Seo\PageAnalyzer::analyze($html,$url));
+require_once __DIR__.'/../src/Seo/A01Presentation.php';
+$dated=static fn($at)=>PageReportPipeline::analyze($html,$url,200,[
+ 'source'=>'HTTP_CAPTURE','observed_at'=>$at,'responses'=>[['url'=>$url,'status'=>200]]
+]);
+foreach(['2025-02-29T02:00:00Z','2024-01-01','2999-01-01T00:00:00Z',null,0] as $invalid){
+ $reject(fn()=>$dated($invalid),'INVALID_CAPTURE_TIME');
+}
+$observed=$dated('2024-02-29T12:00:00Z');
+$observed['checked_at']='2024-02-28T12:00:00+00:00';
+$reject(fn()=>PageReportIntegrity::validate($observed),'INVALID_CAPTURE_TIME');
+$undated=\AIVisiory\Seo\A01Presentation::read($redirect,true,'en');
+if(!in_array('Unknown capture time',$undated['lines'],true))throw new RuntimeException('INVENTED_OBSERVATION_TIME');
+$unbound=$analyze(200,null);
+$unbound['data_provenance']['http_observed_at']='2024-02-29T12:00:00Z';
+$reject(fn()=>PageReportIntegrity::validate($unbound),'INVALID_CAPTURE_TIME');
 echo "PASS A01 page reports, redirect, missing capture, boundaries and inconsistent evidence\n";

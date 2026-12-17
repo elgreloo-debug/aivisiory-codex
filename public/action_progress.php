@@ -43,6 +43,22 @@ try {
  $stored=PageCheckHistory::reportById($db,$tenant,$project,$url,$ids['check_id']);
  if($stored===null){http_response_code(404);echo json_encode(['error'=>'REPORT_NOT_FOUND']);exit;}
  $report=$stored['report'];
+ // Keep the original snapshot intact and support both action-plan layouts.
+ if(!isset($report['action_plan'])&&is_array($report['actionable_summary']['action_plan']??null)){
+  $report['action_plan']=$report['actionable_summary']['action_plan'];
+ }
+ require_once __DIR__.'/../src/Seo/A01Presentation.php';
+ $lang=match($_GET['lang']??'en'){'ru'=>'ru','ua','uk'=>'uk',default=>'en'};
+ $latest=ActionReportFreshness::latestCheckId($db,$tenant,$project,$url);
+ $a01=\AIVisiory\Seo\A01Presentation::read($report,$latest===$ids['check_id'],$lang);
+ if($method==='GET'&&($_GET['format']??null)==='a01-pdf'){
+  if(!$a01){http_response_code(404);echo json_encode(['error'=>'A01_UNAVAILABLE']);exit;}
+  require_once __DIR__.'/../src/ServiceWorkbench/Pdf.php';
+  $bytes=\AIVisiory\ServiceWorkbench\Pdf::a01($a01,$ids['check_id'],$lang);
+  header('Content-Type: application/pdf');
+  header('Content-Disposition: attachment; filename="A01-'.$ids['check_id'].'-'.$lang.'.pdf"');
+  echo $bytes;exit;
+ }
  if(!is_array($report['action_plan']??null)){
   http_response_code(409);echo json_encode(['error'=>'ACTION_PLAN_NOT_AVAILABLE']);exit;
  }
@@ -54,7 +70,7 @@ try {
   if(!is_string($finding)||!is_string($status))throw new InvalidArgumentException('INVALID_ACTION');
   $report=$repo->save($tenant,$project,$url,$user,$report,$finding,$status);
  }else $report=ActionProgress::apply($report,$repo->load($tenant,$project,$url,$user));
- echo json_encode(['status'=>'OK','check_id'=>$ids['check_id'],'action_plan'=>$report['action_plan'],'completion'=>$report['completion'],'factor_coverage'=>StoredFactorCoverage::read($report)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+ echo json_encode(['status'=>'OK','check_id'=>$ids['check_id'],'action_plan'=>$report['action_plan'],'completion'=>$report['completion'],'a01'=>$a01,'factor_coverage'=>StoredFactorCoverage::read($report)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
 }catch(\DomainException $e){http_response_code(409);echo json_encode(['error'=>'STALE_REPORT']);}
 catch(InvalidArgumentException $e){http_response_code(422);echo json_encode(['error'=>'INVALID_REQUEST']);}
 catch(Throwable $e){

@@ -9,7 +9,9 @@ final class SafePageFetcher {
  public static function fetch(string $url):array {
   if(!function_exists('curl_init'))throw new \RuntimeException('CURL_REQUIRED');
   $chain=(new HttpInspector())->chain($url,2097152,5,microtime(true)+20,true);
-  return self::fromCapture($chain,$url);
+  $capture=self::fromCapture($chain,$url);
+  $capture['http_capture']['observed_at']=gmdate('Y-m-d\TH:i:s\Z');
+  return $capture;
  }
 
  /** Convert an inspector capture into the page-check contract; also used by offline tests. */

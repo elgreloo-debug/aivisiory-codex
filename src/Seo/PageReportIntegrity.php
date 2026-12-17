@@ -27,6 +27,19 @@ final class PageReportIntegrity {
   if(array_key_exists('canonical_factor_report',$report)||array_key_exists('data_provenance',$report)
      ||array_key_exists('factor_coverage_summary',$report)){
    self::validateHttpEvidence($report);
+   self::validateCaptureTime($report);
+  }
+ }
+ public static function validateCaptureTime(array $report):void {
+  $origin=$report['data_provenance']??[];
+  if(!is_array($origin)||!array_key_exists('http_observed_at',$origin))return;
+  $at=$origin['http_observed_at'];
+  $format='Y-m-d\TH:i:s\Z';
+  $date=is_string($at)&&strlen($at)===20?\DateTimeImmutable::createFromFormat('!'.$format,$at,new \DateTimeZone('UTC')):false;
+  $checked=$report['checked_at']??null;
+  if(($origin['page_html']??null)!=='CAPTURE_BOUND_HTML'||!$date||$date->format($format)!==$at
+     ||!is_string($checked)||$date->getTimestamp()>min(time(),(int)strtotime($checked))){
+   throw new \InvalidArgumentException('INVALID_CAPTURE_TIME');
   }
  }
  private static function validateHttpEvidence(array $report):void {
