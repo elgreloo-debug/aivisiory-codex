@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v15",
+  "version": "authorized-local-31-20261117-v16",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -289,11 +289,12 @@
       "title": "Локальная часть остальных факторов",
       "completion_condition": "Независимые ожидания/контрпримеры/evidence→advice→UI/PDF для остальных349факторов приняты локально.",
       "status": "PARTIAL",
-      "note": "Проверены входы CSV для C01–C06. Нулевой Lighthouse сохраняется, доступны TTFB и FCP.",
-      "remaining": "PHP evidence для C01–C06, полная цепочка расчётов, рекомендаций, кабинета и PDF для 349 факторов.",
+      "note": "C01–C06 прошли техническую приёмку на импортированных измерениях. Исправлена привязка TTFB и FCP. Проверены 183 условия, четыре сохранённых отчёта и 12 PDF в трёх локалях.",
+      "remaining": "Осталось 333 фактора. Довести до полной приёмки источники, расчёты, рекомендации, сохранение, кабинет, PDF и повторный анализ для каждого.",
       "evidence": [
         "verification/local-continuation-2026-12-16/pagespeed-csv/README.md",
-        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/pagespeed-20261217/checks.json"
       ]
     },
     {
