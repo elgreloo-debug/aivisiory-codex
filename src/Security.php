@@ -10,7 +10,12 @@ final class Security {
    throw new \InvalidArgumentException('UNSUPPORTED_CONTENT_TYPE');
   }
  }
- public static function sessionOptions(bool $https): array {return ['use_strict_mode'=>1,'use_only_cookies'=>1,'cookie_httponly'=>1,'cookie_secure'=>$https,'cookie_samesite'=>'Lax','sid_length'=>48,'sid_bits_per_character'=>6];}
+ public static function sessionOptions(bool $https): array {
+  $options=['use_strict_mode'=>1,'use_only_cookies'=>1,'cookie_httponly'=>1,'cookie_secure'=>$https,'cookie_samesite'=>'Lax'];
+  // PHP 8.4 deprecates changing the ID format. A warning here can corrupt JSON before headers.
+  if(PHP_VERSION_ID<80400)$options+=['sid_length'=>48,'sid_bits_per_character'=>6];
+  return $options;
+ }
  public static function csrfToken(): string {if(session_status()!==PHP_SESSION_ACTIVE)throw new \RuntimeException('SESSION_REQUIRED');if(!isset($_SESSION['csrf'])||!is_string($_SESSION['csrf'])||preg_match('/^[a-f0-9]{64}$/D',$_SESSION['csrf'])!==1)$_SESSION['csrf']=bin2hex(random_bytes(32));return $_SESSION['csrf'];}
  public static function requireCsrf(mixed $submitted):void {if(!is_string($submitted)||!preg_match('/^[a-f0-9]{64}$/D',$submitted)||!hash_equals(self::csrfToken(),$submitted))throw new \RuntimeException('CSRF_INVALID');}
  public static function requireIdentity(array $session): array {if(!isset($session['user_id'],$session['tenant_id'])||!is_int($session['user_id'])||$session['user_id']<1||!is_int($session['tenant_id'])||$session['tenant_id']<1)throw new \RuntimeException('UNAUTHENTICATED');return ['user_id'=>$session['user_id'],'tenant_id'=>$session['tenant_id']];}
