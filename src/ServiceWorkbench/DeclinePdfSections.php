@@ -46,7 +46,36 @@ final class DeclinePdfSections {
   foreach(['previous','current','change_percent','comparison_days'] as $key)if(is_int($e[$key]??null)||is_float($e[$key]??null))$e[$key]=DeclineRecommendations::number($e[$key]);
   return PdfText::evidence($e,$lang);
  }
+ // Translate only exact generated text. Keep edits, unknown versions and stored evidence intact.
+ private static function translated(array $rec,string $lang):array {
+  $e=$rec['evidence']['observations'];
+  try{
+   $target=DeclineRecommendations::apply([],$e,$lang);
+   foreach(['en','ru','uk'] as $source){
+    $original=DeclineRecommendations::apply([],$e,$source);
+    foreach($original as $field=>$value){
+     if(($rec[$field]??null)===$value)$rec[$field]=$target[$field];
+    }
+   }
+  }catch(\InvalidArgumentException $ignored){return $rec;}
+  return $rec;
+ }
+ private static function limitation(string $text,string $lang):string {
+  $locale=$lang==='ua'?'uk':$lang;
+  foreach([
+   ['ru'=>'Сигналы описывают падение не менее 20% между соседними переданными наблюдениями. Отсутствие сигналов не исключает общего снижения или других проблем. Сигнал не устанавливает причину, статистически значимый тренд, качество контента или успешное исправление. Подлинность и актуальность источника не подтверждены.',
+    'uk'=>'Сигнали описують падіння щонайменше на 20% між сусідніми переданими спостереженнями. Відсутність сигналів не виключає загального зниження чи інших проблем. Сигнал не встановлює причину, статистично значущий тренд, якість контенту або успішне виправлення. Справжність і актуальність джерела не підтверджені.',
+    'en'=>'Alerts describe a drop of at least 20% between adjacent supplied observations. No alerts does not rule out an overall decline or other problems. A signal does not establish its cause, a statistically significant trend, content quality or a successful fix. Source authenticity and freshness are unverified.'],
+   ['ru'=>'Данные отмечены как неполные или выборочные. Рекомендации по снижению отключены; наблюдения описывают только предоставленные данные. Отсутствие рекомендаций не означает отсутствие снижения. Полнота источника независимо не проверена.',
+    'uk'=>'Дані позначено як неповні або вибіркові. Рекомендації щодо зниження вимкнено; спостереження описують лише надані дані. Відсутність рекомендацій не означає відсутність зниження. Повноту джерела незалежно не перевірено.',
+    'en'=>'Data is declared incomplete or sampled. Decline recommendations are disabled; observations describe only the supplied data. No recommendations does not mean no decline. Source completeness has not been independently verified.']
+  ] as $versions){
+   if(in_array($text,$versions,true))return $versions[$locale]??$versions['en'];
+  }
+  return $text;
+ }
  public static function lines(array $r,string $lang):array {
+  foreach($r['recommendations'] as $i=>$item)$r['recommendations'][$i]=self::translated($item,$lang);
   $contentMode=DeclineMethods::isContent($r['version']??null);
   if(DeclineMethods::isContent($r['version']??null)&&isset($r['detail']['content_context'])){
    $context=DeclineContentContext::validate($r['detail']['content_context']);$prefix=implode(' · ',DeclineContentContext::lines($context,$lang)).' — ';
@@ -69,7 +98,7 @@ final class DeclinePdfSections {
    if($rec['suggested_code_or_content']!==null)$out[]=$rec['suggested_code_or_content'];
   }
   if(!$recs)$out[]=match($lang){'ru'=>'По измеренным данным рекомендации не сформированы.','uk','ua'=>'За виміряними даними рекомендації не сформовані.',default=>'No recommendation was generated from the measured evidence.'};
-  foreach($r['limits'] as $limit)$out[]=$limit;
+  foreach($r['limits'] as $limit)$out[]=self::limitation($limit,$lang);
   return $out;
  }
 }

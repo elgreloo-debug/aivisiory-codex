@@ -222,6 +222,13 @@ try{
    protocolHttpCheck(str_contains($text,$expected),'P05 PDF missing '.$expected.' for '.$locale);
   }
   protocolHttpCheck(str_contains(mb_strtolower($text),$disclaimer),'P05 PDF source limitation '.$locale);
+  $expectedAdvice=match($locale){
+   'ru'=>['Снижение показателя между','Проверьте исходную выгрузку','Повторно выгрузите','Повторите анализ','Сигналы описывают'],
+   'ua'=>['Зниження показника між','Перевірте вихідне вивантаження','Повторно вивантажте','Повторіть аналіз','Сигнали описують'],
+   default=>['Observed metric decline','Check the source export','Export the values','Repeat the analysis','Alerts describe a drop']
+  };
+  foreach($expectedAdvice as $phrase)protocolHttpCheck(str_contains($text,$phrase),'P05 PDF missing localized advice '.$locale.' '.$phrase);
+  if($locale!=='en')protocolHttpCheck(!preg_match('/Observed metric decline|Check the source export|Export the values|Repeat the analysis|Alerts describe a drop/',$text),'English advice in '.$locale.' PDF');
  }
  // Existing saved report must become inaccessible immediately after membership revocation.
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$f->tenant,$p,$u]);
