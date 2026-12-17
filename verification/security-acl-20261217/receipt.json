@@ -1,0 +1,150 @@
+{
+  "task": 5,
+  "base": "63ba1cd3c7c44b5c0efdf2f4dcf0c510e5f092c5",
+  "environment": "Linux PHP 8.4, disposable migrated MySQL 8.4, loopback PHP CLI server and Apache. For --apache set PUBLIC_TEST_PORT to the local listener sharing test sessions.",
+  "regression": "Before fix, expanded running_job_access_stop_20261117.php failed at network helper stopped with worker while stop_confirmed was true. After fix TCP EOF observed for project and tenant revocation, with and without DEMO reserve.",
+  "checks": 717,
+  "runs": [
+    {
+      "status": "PASS",
+      "checks": 12,
+      "services": [
+        "action_plan",
+        "growth_opportunities",
+        "ctr_opportunities"
+      ],
+      "scope": "Common secret/UTF8/size policy in3non-decline local paths;valid results unchanged;no external/provider/payment calls",
+      "command": "php tests/local_gateway_common_guard_20261117.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 12,
+      "scope": "Real local child termination and periodic trusted health probe;not process-tree/OS fencing",
+      "command": "php tests/process_deadline_health_20261115.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 22,
+      "scope": "Selected daily-count pilot Store/JobBridge/view/PDF/ACL/revocation/legalhold threats;not whole-app/provider/manual security certification",
+      "provider_calls": 0,
+      "customer_charges": 0,
+      "command": "php tests/integration/pilot_security_review_20261116.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 16,
+      "scope": "Own durable local job and PHP child process killed inside existing container;not container/host loss or provider execution",
+      "real_provider_calls": 0,
+      "real_funds": false,
+      "no_automatic_write_retry": true,
+      "command": "php tests/integration/own_worker_loss_20261116.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 50,
+      "scope": "PHP worker and SIGTERM-resistant TCP helper termination on project/tenant revocation,unlinked and DEMO-linked;manual review/reserve retained,no automatic retry/settle",
+      "command": "php tests/integration/running_job_access_stop_20261117.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 32,
+      "scope": "Generic durable enqueue/claim/result commit;both tenant/project revocation,rollback,no input/result side effects,explicit restoration;no billing/provider",
+      "command": "php tests/integration/generic_job_revocation_20261117.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 16,
+      "profiles": [
+        "project_memberships",
+        "tenant_memberships"
+      ],
+      "scope": "Unlinked report job revocation before claim,unchanged state/no child result,real CLI after restoring access;not running cancellation or linked finance acceptance",
+      "command": "php tests/integration/report_job_revocation_20261117.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 18,
+      "profiles": [
+        "project_memberships",
+        "tenant_memberships"
+      ],
+      "scope": "Report job membership revocation between claim and commit;no result/unchanged RUNNING state;explicit retry after restoration;not cancellation or linked finance acceptance",
+      "command": "php tests/integration/report_result_revocation_20261117.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 28,
+      "profiles": [
+        "project_memberships",
+        "tenant_memberships"
+      ],
+      "scope": "Disposable DEMO wallet only;linked report start revocation and unchanged reserve,restoration,settlement replay;no production prices or customer charges",
+      "command": "php tests/integration/linked_report_revocation_20261117.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 14,
+      "pilot": false,
+      "scope": "Actual queue claims only,no network fetch;tenant/project revocation,skip without starvation,restoration,attempt preservation,lease fencing",
+      "command": "php tests/integration/seo_claim_revocation_20261117.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 315,
+      "localized_p05_pdf_profiles": 3,
+      "scope": "Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged;P05 saved PDF language, structure, content and source limitation EN/RU/UA",
+      "command": "php tests/integration/decline_protocol_http_20261117.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 77,
+      "scope": "Raw import HTTP, staging reservation, ACL, CSRF, revocation, EN/RU/UA errors, positive controls; actual disposable MySQL",
+      "provider_calls": 0,
+      "customer_charges": 0,
+      "command": "php tests/integration/raw_import_http_20261217.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 34,
+      "scope": "HTTP cancellation ACL, CSRF, revocation, replay and RUNNING refusal",
+      "command": "php tests/integration/cancel_acl_http_20261217.php"
+    },
+    {
+      "status": "PASS",
+      "checks": 34,
+      "scope": "HTTP cancellation ACL, CSRF, revocation, replay and RUNNING refusal",
+      "command": "php tests/integration/cancel_acl_http_20261217.php --apache"
+    },
+    {
+      "status": "PASS",
+      "checks": 37,
+      "scope": "Real disposable MySQL P05 report owner isolation, cross-project isolation, revoked project access, history, rollback; not all ACL roles",
+      "command": "php tests/integration/decline_acl_mysql_20261120.php"
+    }
+  ],
+  "extra": [
+    "PHP lint 383 files in local src and public",
+    "tests/runtime_source_permissions_20261116.py PASS",
+    "tests/runtime_inventory_20261216.py 4 PASS",
+    "scripts/check_runtime_source_permissions.py PASS 195 tracked local sources, check() PASS 408 available PHP/JS files"
+  ],
+  "limits": "Partial checkout. Mode checks do not certify deployed ACL. Verified supervised Linux process group with /usr/bin/setsid and PHP POSIX. No detached sessions, external providers, real funds, production or Windows tree guarantees. Public RUNNING cancellation remains forbidden pending owner decision.",
+  "sha256": {
+    "src/Services/ProcessDeadline.php": "32218257425c1f45183ab92fc8784e8ca90d5db2e77fafd1a5bc9327598b83d8",
+    "tests/local_gateway_common_guard_20261117.php": "a7d86be7b348a6ea27e2ad881d08c2b9cd98f460309df58c5f9605147e7202ef",
+    "tests/process_deadline_health_20261115.php": "22d27b74c2ba6f9eca9a5a5255b60028e4a782e391981ffbf7342764389187c1",
+    "tests/integration/pilot_security_review_20261116.php": "282ddc1c810dd7d555923f1a7abbce31790e820f3bf774aaf02f2d71772825fa",
+    "tests/integration/own_worker_loss_20261116.php": "1d75ab2dc26a6fde97464497ed79ae2f30d038eb3175beb93b7102381192fb10",
+    "tests/integration/running_job_access_stop_20261117.php": "635c48d0aef95ec9a290d867236dc1c1d966c0d39f5f0e79a564be021d3ae3c7",
+    "tests/integration/generic_job_revocation_20261117.php": "066087c600e8997f51fe49b681c78b463532411a31ef8c0ebc92f005fab29374",
+    "tests/integration/report_job_revocation_20261117.php": "af5720cae245fc0042a4cd7530b5d525bb52671e0cc5edbaaa53840a28b9b0b0",
+    "tests/integration/report_result_revocation_20261117.php": "dace984873447e3de425ff81b58208985eb87ab63d6080d35fb52638d1951cf5",
+    "tests/integration/linked_report_revocation_20261117.php": "ebabb723b23fb4ad697c4334ca2cf60d52c8079b3eef522209bb443afda233f2",
+    "tests/integration/seo_claim_revocation_20261117.php": "b8aaf1e4fa0906d14dc65084cf2a7888c62850a21517c1fe4ac3006b9969395d",
+    "tests/integration/decline_protocol_http_20261117.php": "c401dee25da4944b9497db6b99fa6d24cde71cb8d4a1433aa01b2466f3e6a7a5",
+    "tests/integration/raw_import_http_20261217.php": "086c77824638d21501bfffd3629ac07861555d30b3c2f3e6004dca518acba825",
+    "tests/integration/cancel_acl_http_20261217.php": "4eada9b1c51c23e67ae3321d44cbb71cae577d357b986d0885e4788a7e7a256e",
+    "tests/integration/decline_acl_mysql_20261120.php": "377f68c9c81a9dcde9ff88c85be6249301f90198269c43b346d2eab88736193b"
+  },
+  "rechecked_base": "d72337c4957e29943b11fb78375f72caf4c417de"
+}
