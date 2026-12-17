@@ -1,0 +1,480 @@
+{
+  "ci": {
+    "conclusion": "success",
+    "headSha": "ae8ffa28d1e0d76c4046d6f086095fea7e810496",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "tenant-scope-mysql"
+      },
+      {
+        "conclusion": "success",
+        "name": "immutable-evidence-gate"
+      },
+      {
+        "conclusion": "success",
+        "name": "import-mysql-integration"
+      },
+      {
+        "conclusion": "success",
+        "name": "wallet-mysql-integration"
+      },
+      {
+        "conclusion": "success",
+        "name": "p05-disposable-mysql"
+      },
+      {
+        "conclusion": "success",
+        "name": "offline-regression"
+      }
+    ],
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50132010806"
+  },
+  "scope": "Local decline_detection, generic and daily, supplied and imported. Canonical input equivalence classes. No external provider or production claims.",
+  "review": [
+    "Rechecked the existing calculation proof on this SHA. All previously bound source and test bytes match. Cross-mode oracle ran in CI with 9308 cases, zero mismatches.",
+    "Mapped all 25 inventory classes. Non-JSON PHP objects, invalid UTF-8, infinity and NaN are checked at the shared validator. They cannot be round-tripped through valid JSON. Not every predicate is independently injectable at every transport.",
+    "Empty stateless request returns 422. An empty saved request is intentionally an unmeasured NEEDS_DATA report. Empty, null, singleton and missing history within an invalid dataset are rejected, never measured as zero.",
+    "Replaced overwriting of default rejection samples with the union of original, shape and extended cases. Confirmed 365 consecutive dates including leap day, content URL length 2048, 1 exact threshold alert, 366 rejection. Both origins and modes passed.",
+    "For each invalid sample, Executor and Store reject, stateless and saved HTTP return 422, report count unchanged, transaction closed. Worker fixture uses its own altered queued copy: failed with no result, source report unchanged. Corrected same key creates a report. Job preparation from the public interface is bound to the saved hash.",
+    "Input gate only. Full concurrency, latency, access revocation, browser and PDF gates remain separate."
+  ],
+  "classes": {
+    "root-shape": {
+      "predicate": "Object vs list;empty input is boundary-specific",
+      "checked_by": "tests/decline_gateway_validation_20261117.php"
+    },
+    "utf8": {
+      "predicate": "Valid Unicode vs invalid keys/values",
+      "checked_by": "tests/decline_gateway_validation_20261117.php"
+    },
+    "value-types": {
+      "predicate": "JSON values vs unsupported internal object",
+      "checked_by": "tests/decline_gateway_validation_20261117.php"
+    },
+    "finite-values": {
+      "predicate": "Finite vs INF/NAN",
+      "checked_by": "tests/decline_gateway_validation_20261117.php"
+    },
+    "secret-fields": {
+      "predicate": "No reserved credential names,including nested metadata",
+      "checked_by": "tests/decline_gateway_validation_20261117.php"
+    },
+    "depth": {
+      "predicate": "Bounded nesting vs over16 levels",
+      "checked_by": "tests/decline_gateway_validation_20261117.php"
+    },
+    "bytes": {
+      "predicate": "Canonical data <=1MiB;HTTP envelope has separate bound",
+      "checked_by": "tests/decline_gateway_validation_20261117.php"
+    },
+    "origin": {
+      "predicate": "Absent vs USER_IMPORTED vs invalid origin type/value",
+      "checked_by": "tests/decline_input_calendar_20261113.php"
+    },
+    "root-keys": {
+      "predicate": "Allowed canonical input keys vs unknown keys",
+      "checked_by": "tests/decline_input_calendar_20261113.php"
+    },
+    "history-shape-size": {
+      "predicate": "List,2..365 vs empty/single/366/non-history",
+      "checked_by": "tests/integration/decline_surface_predicates_20261117.php"
+    },
+    "point-keys": {
+      "predicate": "date/value only;required values and types",
+      "checked_by": "tests/integration/decline_input_quality_matrix_20261117.php"
+    },
+    "date-syntax-calendar": {
+      "predicate": "Exact Gregorian date vs malformed/nonexistent dates",
+      "checked_by": "tests/decline_input_calendar_20261113.php"
+    },
+    "date-order": {
+      "predicate": "Strictly increasing vs reversed/duplicate",
+      "checked_by": "tests/decline_input_calendar_20261113.php"
+    },
+    "generic-number-domain": {
+      "predicate": "Nonnegative numeric values;safe supplied integer guard;generic floats not count-only",
+      "checked_by": "tests/decline_integer_precision_20261113.php"
+    },
+    "threshold": {
+      "predicate": "previous>0,drop and exact4/5 boundary;not total-window trend",
+      "checked_by": "tests/integration/decline_numeric_surfaces_20261122.php"
+    },
+    "content-object": {
+      "predicate": "Exact7keys,types,non-null,no fallback",
+      "checked_by": "tests/decline_content_context_20261115.php"
+    },
+    "content-field-types": {
+      "predicate": "Every required field rejects null/bool/number/list where inappropriate",
+      "checked_by": "tests/decline_gateway_validation_20261117.php"
+    },
+    "url-syntax-identity": {
+      "predicate": "HTTP(S),length,encoding,credentials/fragment rejection;exact accepted identity",
+      "checked_by": "tests/decline_content_url_20261115.php"
+    },
+    "content-enums": {
+      "predicate": "Metric allowlist,count/day/USER_DECLARED/complete=true",
+      "checked_by": "tests/decline_content_context_20261115.php"
+    },
+    "timezone-calendar": {
+      "predicate": "IANA identifiers,DST/leap/skipped civil dates",
+      "checked_by": "tests/decline_content_calendar_20261115.php"
+    },
+    "content-count": {
+      "predicate": "Integral counts<=safe maximum vs fractional/overflow",
+      "checked_by": "tests/decline_content_numeric_20261115.php"
+    },
+    "daily-continuity": {
+      "predicate": "Consecutive dates for content;generic endpoint gaps allowed",
+      "checked_by": "tests/decline_content_context_20261115.php"
+    },
+    "quality-context": {
+      "predicate": "Object and boolean quality flags;complete/sample truth table",
+      "checked_by": "tests/decline_quality_truth_table_20261113.php"
+    },
+    "declaration-consistency": {
+      "predicate": "Content completeness/timezone vs source declaration conflicts",
+      "checked_by": "tests/decline_content_quality_20261115.php"
+    },
+    "scope-metadata": {
+      "predicate": "Source scope/filter identity affects comparison,not provider authentication",
+      "checked_by": "tests/decline_source_scope_20261116.php"
+    }
+  },
+  "local_checks": {
+    "tests/decline_content_calendar_20261115.php": {
+      "status": "PASS",
+      "checks": 92,
+      "scope": "Literal DST/leap/skipped-day examples;Gregorian generic path preserved;no provider authentication"
+    },
+    "tests/decline_content_context_20261115.php": {
+      "status": "PASS",
+      "checks": 30
+    },
+    "tests/decline_content_numeric_20261115.php": {
+      "status": "PASS",
+      "checks": 16,
+      "scope": "Content count safe-integer maximum includes float/exponent forms;legacy descriptive floats unchanged"
+    },
+    "tests/decline_content_quality_20261115.php": {
+      "status": "PASS",
+      "checks": 52,
+      "scope": "Conflicting completeness/timezone rejected,sampled advice suppressed,absence not provider verification"
+    },
+    "tests/decline_content_url_20261115.php": {
+      "status": "PASS",
+      "checks": 116,
+      "scope": "URI syntax and exact identity; no reachability or source authenticity claim"
+    },
+    "tests/decline_gateway_validation_20261117.php": {
+      "status": "PASS",
+      "checks": 76,
+      "scope": "Shared size/depth/secret guards on workbench and stateless decline;literal valid generic/content metrics retained;no API/provider/financial calls"
+    },
+    "tests/decline_input_calendar_20261113.php": {
+      "status": "PASS",
+      "checks": 46,
+      "scope": "Host timezone independent Gregorian dates,DST,strict root/point keys,origin types,quality;no mutation"
+    },
+    "tests/decline_integer_precision_20261113.php": {
+      "status": "PASS",
+      "checks": 80,
+      "scope": "Unsafe supplied integers rejected; exact safe-integer/decimal/float boundaries preserved EN/RU/UA"
+    },
+    "tests/decline_quality_truth_table_20261113.php": {
+      "status": "PASS",
+      "checks": 1504,
+      "valid_cases": 12,
+      "invalid_cases": 22,
+      "scope": "Independent declared-quality truth table both local origins EN/RU/UA;observations,reason codes,unverified provenance,UI and malformed types"
+    },
+    "tests/decline_source_scope_20261116.php": {
+      "status": "PASS",
+      "checks": 108,
+      "profiles": [
+        {
+          "locale": "en",
+          "base_identity": "USER_DECLARED",
+          "verified_source": false
+        },
+        {
+          "locale": "ru",
+          "base_identity": "USER_DECLARED",
+          "verified_source": false
+        },
+        {
+          "locale": "ua",
+          "base_identity": "USER_DECLARED",
+          "verified_source": false
+        }
+      ],
+      "scope": "Supplied source/filter metadata;not provider authentication or full factor acceptance",
+      "database_writes": 0,
+      "provider_calls": 0
+    }
+  },
+  "integration": {
+    "status": "PASS",
+    "checks": 1453,
+    "case_set": "shape-extended-365-366",
+    "profiles": [
+      {
+        "content": false,
+        "imported": false,
+        "lang": "en",
+        "variant": 0,
+        "invalid_cases": 22,
+        "case_ids": [
+          "duplicate-date",
+          "numeric-string",
+          "null-history",
+          "empty-history",
+          "singleton-history",
+          "object-history",
+          "missing-history",
+          "missing-date",
+          "missing-value",
+          "null-value",
+          "invalid-gregorian",
+          "reverse-date",
+          "whitespace-date",
+          "list-point",
+          "unknown-input-key",
+          "null-quality-complete",
+          "negative-value",
+          "boolean-value",
+          "unsafe-integer",
+          "sampled-type",
+          "unknown-point-key",
+          "history-366"
+        ]
+      },
+      {
+        "content": false,
+        "imported": true,
+        "lang": "en",
+        "variant": 0,
+        "invalid_cases": 22,
+        "case_ids": [
+          "duplicate-date",
+          "numeric-string",
+          "null-history",
+          "empty-history",
+          "singleton-history",
+          "object-history",
+          "missing-history",
+          "missing-date",
+          "missing-value",
+          "null-value",
+          "invalid-gregorian",
+          "reverse-date",
+          "whitespace-date",
+          "list-point",
+          "unknown-input-key",
+          "null-quality-complete",
+          "negative-value",
+          "boolean-value",
+          "unsafe-integer",
+          "sampled-type",
+          "unknown-point-key",
+          "history-366"
+        ]
+      },
+      {
+        "content": true,
+        "imported": false,
+        "lang": "en",
+        "variant": 0,
+        "invalid_cases": 42,
+        "case_ids": [
+          "duplicate-date",
+          "numeric-string",
+          "null-content",
+          "timezone-conflict",
+          "null-history",
+          "empty-history",
+          "singleton-history",
+          "object-history",
+          "missing-history",
+          "missing-date",
+          "missing-value",
+          "null-value",
+          "invalid-gregorian",
+          "reverse-date",
+          "whitespace-date",
+          "list-point",
+          "unknown-input-key",
+          "null-quality-complete",
+          "unknown-content-key",
+          "null-content-complete",
+          "negative-value",
+          "boolean-value",
+          "unsafe-integer",
+          "sampled-type",
+          "unknown-point-key",
+          "url-0",
+          "url-1",
+          "url-2",
+          "url-3",
+          "daily-gap",
+          "skipped-local-day",
+          "invalid-timezone",
+          "fractional-count",
+          "unsafe-float-count",
+          "incomplete-conflict",
+          "context-metric",
+          "context-unit",
+          "context-period",
+          "context-source",
+          "context-complete",
+          "missing-context-key",
+          "history-366"
+        ]
+      },
+      {
+        "content": true,
+        "imported": true,
+        "lang": "en",
+        "variant": 0,
+        "invalid_cases": 42,
+        "case_ids": [
+          "duplicate-date",
+          "numeric-string",
+          "null-content",
+          "timezone-conflict",
+          "null-history",
+          "empty-history",
+          "singleton-history",
+          "object-history",
+          "missing-history",
+          "missing-date",
+          "missing-value",
+          "null-value",
+          "invalid-gregorian",
+          "reverse-date",
+          "whitespace-date",
+          "list-point",
+          "unknown-input-key",
+          "null-quality-complete",
+          "unknown-content-key",
+          "null-content-complete",
+          "negative-value",
+          "boolean-value",
+          "unsafe-integer",
+          "sampled-type",
+          "unknown-point-key",
+          "url-0",
+          "url-1",
+          "url-2",
+          "url-3",
+          "daily-gap",
+          "skipped-local-day",
+          "invalid-timezone",
+          "fractional-count",
+          "unsafe-float-count",
+          "incomplete-conflict",
+          "context-metric",
+          "context-unit",
+          "context-period",
+          "context-source",
+          "context-complete",
+          "missing-context-key",
+          "history-366"
+        ]
+      }
+    ],
+    "scope": "Shape, type, calendar, count, URL and limit controls through Executor/stateless and saved HTTP/Store/actual CLI worker,EN both branches and origins;own durable-input corruption is not a public exploit;sampled suppression and recovery;not exhaustive/full service acceptance"
+  },
+  "other_ci_summaries": [
+    {
+      "checks": 60,
+      "scope": "Actual isolated MySQL content context,method,evidence,replay,immutable saved report,invalid rejection",
+      "status": "PASS"
+    },
+    {
+      "checks": 1050,
+      "scope": "Selected explicit invalid/empty/quality cases across4branch-origin combinations EN/RU/UA;not all resource/semantic predicates or full acceptance",
+      "status": "PASS"
+    },
+    {
+      "checks": 505,
+      "scope": "Registered literal fixtures,EN/RU/UA,provenance parity,replay,cross-origin conflict,invalid-origin atomic rejection;not all predicates or full acceptance",
+      "status": "PASS"
+    },
+    {
+      "checks": 37,
+      "scope": "Real disposable MySQL P05 report owner isolation, cross-project isolation, revoked project access, history, rollback; not all ACL roles",
+      "status": "PASS"
+    },
+    {
+      "checks": 47,
+      "scope": "Actual disposable MySQL:365 integer points/358 alerts with2047byteURL fully saved andPDF EN/RU/UA,replay,ACL,366 rejected; other service512KiB unchanged",
+      "status": "PASS"
+    },
+    {
+      "checks": 28,
+      "scope": "Own durable preparation/version/origin binding and trusted execute function with synthetic RUNNING copy;not dispatched worker/provider/financial acceptance",
+      "status": "PASS"
+    },
+    {
+      "checks": 88,
+      "scope": "Six local unlinked worker criteria,actual CLI processes and own child faults;not host/SLA/network partition/production/billing/provider acceptance",
+      "status": "PASS"
+    },
+    {
+      "checks": 315,
+      "scope": "Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged;P05 saved PDF language, structure, content and source limitation EN/RU/UA",
+      "status": "PASS"
+    },
+    {
+      "checks": 572,
+      "scope": "Literal numeric predicates through executor/statelessHTTP/Store/savedHTTP/real child;both origins;not full P05/all numbers/UI/PDF/production",
+      "status": "PASS"
+    },
+    {
+      "checks": 468,
+      "scope": "Literal quality/advice controls through executor/statelessHTTP/Store/savedHTTP/real child;both origins,EN;not full P05",
+      "status": "PASS"
+    },
+    {
+      "checks": 602,
+      "scope": "Actual PHP/MySQL/HTTP low serialize_precision3 round-trip,idempotency and report binding controls plus real child worker;both origins;not full P05/deployment",
+      "status": "PASS"
+    },
+    {
+      "checks": 304,
+      "scope": "Actual low-precision PHP HTTP/Store/real child advice evidence and identity fields;8profiles both branches/origins,EN;independent identity invariance tested separately;not full P05",
+      "status": "PASS"
+    },
+    {
+      "checks": 400,
+      "scope": "Actual precision3 HTTP/Store/real child;8EN profiles,both branches/origins;literal declared-scope digest and exact report provenance,no source verification;not full acceptance",
+      "status": "PASS"
+    },
+    {
+      "checks": 355,
+      "scope": "Actual precision3 server/HTTP/Store/CSV exports/real child;8EN profiles,both branches/origins;literal CSV values,immutable source,wrong-project and revocation/recovery;not full export acceptance",
+      "status": "PASS"
+    },
+    {
+      "checks": 241,
+      "scope": "Actual authenticated PHP/HTTP/MySQL/Store/real child,GSC+GA4 EN/RU/UK/UA;malformed quotes422/no writes,corrected key recovery,valid quoted Unicode metrics and unchanged currency units/replay/source;worker receives normalized canonical input;not raw malformed worker input/provider/customer CSV acceptance",
+      "status": "PASS"
+    },
+    {
+      "checks": 48,
+      "scope": "real HTTP/MySQL historical method snapshot, job rejection, comparison boundary, legacy/current budget/PDF support and actual new-method child; no user history rewrites",
+      "status": "PASS"
+    },
+    {
+      "checks": 116,
+      "scope": "Actual MySQL/authenticated HTTP scalar comparison, literal Gregorian durations/alerts, foreign/revoked denial/recovery and immutable saved history;not full P05/UI/PDF or host acceptance",
+      "status": "PASS"
+    },
+    {
+      "checks": 16,
+      "scope": "Unlinked report job revocation before claim,unchanged state/no child result,real CLI after restoring access;not running cancellation or linked finance acceptance",
+      "status": "PASS"
+    }
+  ]
+}
