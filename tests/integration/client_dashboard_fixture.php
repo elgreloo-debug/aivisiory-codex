@@ -8,22 +8,32 @@ require_once 'src/Security.php';
 use AIVisiory\Security\Security;
 $f=new LargeDatasetFixture();$db=$f->db;$u=$f->user;$t=$f->tenant;
 try{
- for($i=3;$i<=25;$i++){
+ for($i=3;$i<=55;$i++){
   $db->prepare('INSERT INTO projects(tenant_id,hostname) VALUES(?,?)')->execute([$t,"site$i.test"]);
   $p=(int)$db->lastInsertId();$f->projects[]=$p;
   $db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')->execute([$t,$p,$u]);
  }
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE project_id=?')->execute([$p]);
- $db->prepare('UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE id=?')->execute([$f->projects[23]]);
+ $db->prepare('UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE id=?')->execute([$f->projects[53]]);
  $p=$f->projects[0];
  $db->prepare("UPDATE tenant_memberships SET role='reader' WHERE tenant_id=? AND user_id=?")->execute([$t,$f->other]);
  $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,'https://large.example/Проект/Блог',random_bytes(32)]);
  $id=$db->lastInsertId();
  $stmt=$db->prepare("INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,checked_at,http_status,issues,passed,report_json) VALUES(?,?,?,?,?,200,?,4,'{}')");
-  for($i=1;$i<=53;$i++){
+  for($i=1;$i<=52;$i++){
   $date=(new DateTimeImmutable('2025-12-31 12:00:00'))->modify("+$i days");
   $stmt->execute([$t,$p,$id,$u,$date->format('Y-m-d H:i:s'),$i%2]);
  }
+ // Generate a saved HTML report from a local sample. No network call is made.
+ require_once 'src/Seo/PageAnalyzer.php';
+ require_once 'src/Seo/PageCheckHistory.php';
+ $url='https://large.example/saved';
+ $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,$url,hash('sha256',$url,true)]);
+ $urlId=(int)$db->lastInsertId();
+ $html='<html><head><title>Example title</title></head><body><img src="/test.png"></body></html>';
+ $sample=AIVisiory\Seo\PageAnalyzer::analyze($html,$url);
+ $check=AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$urlId,$u,$sample);
+ putenv("SAVED_CHECK=$check");
  require_once 'src/ServiceWorkbench/Store.php';
  $payload=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
  foreach([$u,$f->other] as $who){
@@ -31,7 +41,7 @@ try{
   putenv(($who===$u?'REPORT':'FOREIGN').'='.$record['report_id']);
  }
  session_start(Security::sessionOptions(false));$sid=session_id();$_SESSION=['tenant_id'=>$t,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];session_write_close();
- putenv("SID=$sid");putenv("PROJECT=$p");putenv("OTHER=".$f->projects[1]);putenv("REVOKED=".$f->projects[24]);putenv("ARCHIVED=".$f->projects[23]);
+ putenv("SID=$sid");putenv("PROJECT=$p");putenv("OTHER=".$f->projects[1]);putenv("REVOKED=".$f->projects[54]);putenv("ARCHIVED=".$f->projects[53]);
  session_id(bin2hex(random_bytes(16)));
  session_start(Security::sessionOptions(false));
  $reader=session_id();
