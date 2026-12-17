@@ -39,7 +39,28 @@ try{
   $bad=$data;$bad['history'][1]['value']='80';$cases[]=['numeric-string',$bad,'INVALID_NUMERIC_METRIC','INVALID_REQUEST'];
   if($content){$bad=$data;$bad['content_context']=null;$cases[]=['null-content',$bad,'INVALID_CONTENT_CONTEXT','INVALID_CONTENT_CONTEXT'];$bad=$data;$bad['_source_context']['timezone']='Europe/Kyiv';$cases[]=['timezone-conflict',$bad,'INVALID_SOURCE_TIMEZONE','INVALID_SOURCE_TIMEZONE'];}
   if($extended)$cases=declineExtendedSurfaceCases($data,$content);
-  if($shapes)$cases=declineShapeSurfaceCases($data,$content);
+  if($shapes){
+   $cases=array_merge($cases,declineShapeSurfaceCases($data,$content),declineExtendedSurfaceCases($data,$content));
+   $cases[]=['history-366',declineHistoryBoundary($data,366),'INVALID_HISTORY','INVALID_HISTORY'];
+   $labels=array_column($cases,0);
+   surfaceCheck(count(array_unique($labels))===count($labels),'unique rejection cases');
+   $limit=declineHistoryBoundary($data,365);
+   if($content)$limit['content_context']['page_url']=str_pad('https://example.com/',2048,'a');
+   $limitKey=bin2hex(random_bytes(16));
+   foreach([true,false] as $stateless){
+    [$status,$reply]=$post($limit,$limitKey,$lang,$stateless);
+    surfaceCheck($status===($stateless?200:201),'365 HTTP status '.$status);
+    $result=$stateless?$reply['result']['result']:$reply['saved']['result'];
+    surfaceCheck($result['metrics']['points_checked']===365&&$result['metrics']['alerts']===1,'365 HTTP metrics');
+   }
+   $limitId=$reply['report_id'];
+   $limitJob=JobBridge::prepare($db,$f->tenant,$u,$p,$limitId,$limit,$lang);
+   $limitRun=JobSupervisor::run($db,$u,$p,$limitJob['job_id'],8);
+   surfaceCheck($limitRun['status']==='SUCCEEDED'&&$limitRun['stop_confirmed'],'365 worker completed');
+   $limitResult=Results::read($db,$u,$p,$limitJob['job_id']);
+   surfaceCheck($limitResult['metrics']['points_checked']===365&&$limitResult['metrics']['alerts']===1,'365 worker metrics');
+   surfaceClear($db,$u,$p,$limitJob['job_id']);
+  }
   if($positive){$cases=[];[$status,$reply]=$post($data,$baseKey,$lang);surfaceCheck($status===200&&$reply['replayed']&&$reply['report_id']===$id,'positive HTTP samekey replay');$r=$reply['saved']['result'];surfaceCheck($r['metrics']['alerts']===1&&count($r['recommendations'])===$expectedAdvice,'positive HTTP observations/advice');surfaceCheck($r['detail']['alerts'][0]['comparison_days']===($content?1:2),'positive HTTP calendar');if($content)surfaceCheck($r['detail']['content_context']['page_url']===$data['content_context']['page_url'],'HTTP exact URL identity');}
   foreach($cases as [$label,$bad,$error,$httpError]){
    $count->execute([$f->tenant]);$before=(int)$count->fetchColumn();$key=bin2hex(random_bytes(16));
@@ -66,7 +87,7 @@ try{
   $profiles[]=['content'=>$content,'imported'=>$imported,'lang'=>$lang,'variant'=>$variant,'invalid_cases'=>count($cases),'case_ids'=>array_column($cases,0)];
  }
  surfaceCheck((int)$db->query('SELECT COUNT(*) FROM wallet_accounts WHERE user_id='.$u)->fetchColumn()===0,'no customer wallet');
- echo json_encode(['status'=>'PASS','checks'=>$n,'case_set'=>$shapes?'shape-empty-null-identity':($positive?'positive-boundaries':($extended?'extended-url-calendar-count-quality':'original')),'profiles'=>$profiles,'scope'=>$positive?'Accepted selected boundaries through real HTTP/Store/actual CLI worker;literal metrics/calendar/URL identity and quality advice;not exhaustive/full service acceptance':($shapes?'Missing/empty/null/structural invalid inputs through Executor/stateless and saved HTTP/Store/actual CLI worker,EN both branches and origins;':'Selected invalid predicates through real HTTP/Store/actual CLI worker;').'own durable-input corruption is not a public exploit;sampled suppression and recovery;not exhaustive/full service acceptance']).PHP_EOL;
+ echo json_encode(['status'=>'PASS','checks'=>$n,'case_set'=>$shapes?'shape-extended-365-366':($positive?'positive-boundaries':($extended?'extended-url-calendar-count-quality':'original')),'profiles'=>$profiles,'scope'=>$positive?'Accepted selected boundaries through real HTTP/Store/actual CLI worker;literal metrics/calendar/URL identity and quality advice;not exhaustive/full service acceptance':($shapes?'Shape, type, calendar, count, URL and limit controls through Executor/stateless and saved HTTP/Store/actual CLI worker,EN both branches and origins;':'Selected invalid predicates through real HTTP/Store/actual CLI worker;').'own durable-input corruption is not a public exploit;sampled suppression and recovery;not exhaustive/full service acceptance']).PHP_EOL;
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}if(is_file($log))unlink($log);
  foreach(['offline_analysis_job_results','offline_analysis_job_inputs','offline_analysis_job_large_inputs','offline_analysis_jobs','service_runs'] as $table)$db->prepare('DELETE FROM '.$table.' WHERE project_id=?')->execute([$p]);

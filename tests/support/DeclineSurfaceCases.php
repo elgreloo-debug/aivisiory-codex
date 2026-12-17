@@ -66,3 +66,16 @@ function declineInvalidDailyFields(array $data): iterable {
   }
  }
 }
+
+/** One alert at the inclusive 20% threshold, with consecutive UTC days. */
+function declineHistoryBoundary(array $data, int $size): array {
+    $start = new DateTimeImmutable('2024-01-01', new DateTimeZone('UTC'));
+    $data['history'] = [];
+    for ($i = 0; $i < $size; $i++) {
+        $data['history'][] = [
+            'date' => $start->modify("+$i days")->format('Y-m-d'),
+            'value' => $i === $size - 1 ? 80 : 100,
+        ];
+    }
+    return $data;
+}
