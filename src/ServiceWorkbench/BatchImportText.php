@@ -18,6 +18,13 @@ final class BatchImportText {
   $map=['IMPORT_NOT_FOUND'=>'NOT_FOUND','IMPORT_REPORT_REMOVED'=>'NOT_FOUND','IMPORT_REPORT_NOT_DELETABLE'=>'LARGE_NOT_OPEN','REPORT_TOO_LARGE'=>'LARGE_TOTAL_LIMIT','IMPORT_EMPTY'=>'INVALID_ROWS','IMPORT_ACTIVE_LIMIT'=>'LARGE_ACTIVE_QUOTA','IMPORT_REPLAY_CONFLICT'=>'LARGE_REPLAY_CONFLICT','IMPORT_SEQUENCE_CONFLICT'=>'LARGE_SEQUENCE_CONFLICT','IMPORT_COMPLETION_CONFLICT'=>'LARGE_COMPLETION_MISMATCH','IMPORT_METADATA_MISMATCH'=>'NATIVE_MANIFEST_MISMATCH','IMPORT_NOT_OPEN'=>'LARGE_NOT_OPEN','DUPLICATE_IMPORT_ROW'=>'DUPLICATE_LARGE_ROW'];
   return LargeDatasetText::message($map[$code]??$code,$lang);
  }
+ /** Localized, accessible error document; never render exception details. */
+ public static function accessError(int $status,string $lang):string{
+  $lang=self::locale($lang);$code=match($status){401=>'UNAUTHENTICATED',403=>'FORBIDDEN',404=>'NOT_FOUND',405=>'METHOD_NOT_ALLOWED',422=>'INVALID_PROJECT',default=>'SERVICE_UNAVAILABLE'};
+  $message=$code==='INVALID_PROJECT'?match($lang){'ru'=>'Выберите допустимый проект.','uk'=>'Виберіть допустимий проєкт.',default=>'Select a valid project.'}:self::message($code,$lang);
+  $e=static fn(string $v):string=>htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+  return '<!doctype html><html lang="'.$e($lang).'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$e($message).' | AIVisiory</title></head><body><main><h1>'.$e($message).'</h1></main></body></html>';
+ }
  public static function sourceFileError(int $bytes,string $lang):string{
   if(!in_array($bytes,[16777216,67108864],true))throw new \InvalidArgumentException('INVALID_SOURCE_FILE_LIMIT');
   $text=match(self::locale($lang)){'ru'=>'Исходный файл должен содержать от 1 байта до %d MiB.','uk'=>'Вихідний файл має містити від 1 байта до %d MiB.',default=>'The source file must contain 1 byte to %d MiB.'};return sprintf($text,intdiv($bytes,1048576));

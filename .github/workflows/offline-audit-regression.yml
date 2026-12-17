@@ -253,6 +253,19 @@ jobs:
           php tests/integration/import_json_precision_20261123.php --chunk-controls
           php tests/integration/import_json_precision_20261123.php --group-controls
 
+      - name: Raw source HTTP security and boundaries on the complete schema
+        env:
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+          AIVISIORY_ENV: test
+        run: |
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test -e "CREATE DATABASE aivisiory_integration_test CHARACTER SET utf8mb4"
+          php scripts/migrate.php --apply
+          php tests/integration/raw_import_http_20261217.php
+          php tests/integration/pilot_row_limits_20261112.php
+
   p05-disposable-mysql:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

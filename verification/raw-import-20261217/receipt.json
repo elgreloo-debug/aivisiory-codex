@@ -1,0 +1,72 @@
+{
+  "status": "PASS_SELECTED_LOCAL_PROFILES",
+  "base_revision": "2f17a39d658491e48b01fd7e964fa74da97f094d",
+  "date": "2026-12-17",
+  "runtime": "PHP 8.4.27, MySQL 8.4, disposable schema; migration integrity verified; local PHP HTTP server, no provider calls",
+  "results": [
+    {
+      "status": "PASS",
+      "checks": 77,
+      "scope": "Raw import HTTP, staging reservation, ACL, CSRF, revocation, EN/RU/UA errors, positive controls; actual disposable MySQL",
+      "provider_calls": 0,
+      "customer_charges": 0
+    },
+    {
+      "status": "PASS",
+      "checks": 30,
+      "scope": "Actual disposable MySQL: batch/large 10000 boundary, rollback, replay, finish, legacy >10000 and disabled capacity; own data removed"
+    },
+    {
+      "status": "PASS",
+      "checks": 22,
+      "scope": "Selected daily-count pilot Store/JobBridge/view/PDF/ACL/revocation/legalhold threats;not whole-app/provider/manual security certification",
+      "provider_calls": 0,
+      "customer_charges": 0
+    },
+    {
+      "status": "PASS",
+      "checks": 280,
+      "localized_p05_pdf_profiles": 3,
+      "scope": "Real HTTP stateless and saved decline EN/RU/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive/recovery controls;size/depth/secret rejection and no invalid persistence;numeric/nocharge unchanged;P05 saved PDF language, structure, content and source limitation EN/RU/UA"
+    }
+  ],
+  "checks_total": 409,
+  "source_sha256": {
+    ".github/workflows/offline-audit-regression.yml": "3c91edee1703ce78d7595e86ee2491e359a0998a61602a53e696d9dd972d3055",
+    "infra/compose.worker-budgets.yml": "558943cf6fb44579abb95687485094e5a6e2c1ef7fc20e0291c32b5ca6a76b78",
+    "infra/apache-pilot-budget.conf": "a2be52e76aaee59478245c5e6e7d2f3fe51ba7f21b21b79468738cafb845d3c9",
+    "src/ServiceWorkbench/RawSourceImport.php": "d1a8df1656c4bb8b01c3e609aa9ddfa4ecf03b5e8e1acdb23fa9ecf4ec4036f9",
+    "src/ServiceWorkbench/BatchImportText.php": "d926d5dd96337cdb556d6e4e4c7f0eb497b10caded00995c51754875b5e99373",
+    "src/Http/RawSourceImportEndpoint.php": "4d3e8d58df52abcf6d49900a452bd25a96caf0c0ad4197f3921b336bd241277c",
+    "public/batch_imports.php": "40bb155d943171113d1104a0b4be72b91a464d2414c6b2745bece88b3ff94058",
+    "public/large_datasets.php": "0a9c76c133cf1830fa3ed90c6ffd28945eb02d0d4aa3e996ae6610b9d637e333",
+    "public/assets/js/raw-source-upload.js": "a90930fd11b7951a0586eb3e85a9bcea8aacdf47442ac68a69cb51d7129d17f2",
+    "tests/integration/raw_import_http_20261217.php": "086c77824638d21501bfffd3629ac07861555d30b3c2f3e6004dca518acba825",
+    "tests/integration/pilot_row_limits_20261112.php": "a4a84e6a6eefa338b4bfd17b8308e3c642c5cf27845be43d69fa374b0a1c12c5",
+    "tests/integration/pilot_security_review_20261116.php": "282ddc1c810dd7d555923f1a7abbce31790e820f3bf774aaf02f2d71772825fa",
+    "tests/integration/decline_protocol_http_20261117.php": "a1542b4d7d1aa9cee097b94781f319595c0363177f81589d64150fac3407df67",
+    "src/Security.php": "abc691b4afef6cfc16835fe1626e180fdaf681ce4ccf973105fc2306f206bb72",
+    "src/SessionGuard.php": "c84d0ba75e8923b8bcebe1362e18fc2c47bcc8e999494519f2b66f6a4c7b1fd7",
+    "src/Operations/PrivateOperationsPath.php": "af7d9aaaafd4fd1f182ec9ec2535f2fe932b5c1ef99806999c94f7d191f113fc",
+    "src/Operations/WebTemporaryStorageHealth.php": "040792fc994a20a24a552d670efef7e2f33dd99dd3608caa774112f27b0ec604",
+    "src/ServiceWorkbench/PilotLimits.php": "f212c5a0929ee759bfbfc3c0f4ef60729659817397377b75a956ebc6d3815bf2",
+    "src/ServiceWorkbench/BatchImport.php": "34c4264ebc61dc1c0af2a8d58d46cdd6eb9df4fcf0b2644da4c2a09aeb287f27",
+    "src/ServiceWorkbench/LargeDataset.php": "e4baba0f431eeebff03595ff35387fca61152aa8c73cdf1179965b1b7b5127fe",
+    "src/ServiceWorkbench/LargeDatasetText.php": "4d9b209b9771fcb2f9c3b5867015d7203b32f6d7bf6b8ee5c3152539b9c0aabd",
+    "config/large_dataset_text_20261106.json": "af077ed7c961dbc8dc2c4966b8c46228bce4fdb8c2fb0d2ab394758d4d16f519",
+    "src/Http/TemporaryStorageGate.php": "3a612f28988a67a21f5444d92c54d3c139a618dceded7310f84a8bcce018bd18",
+    "public/api/batch_imports.php": "d76aad63fb96c2842127c1b0585fd1e1fb05530ebf6faaea7684e5c13c7f669e",
+    "public/api/large_datasets.php": "07dd4a66ee6ead80dc909796b70834d193426217f79329cc1846149afebfbf52",
+    "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
+    "src/ServiceWorkbench/Store.php": "2d986d86d88af80c38e12a3a4df605449b09fcd4af83edd2c78acfd978ced215",
+    "src/ServiceWorkbench/JobBridge.php": "8f452433fc0c812df97e9087708f3ce4aa0f398de3b11476974c496c78e6c405",
+    "src/ServiceWorkbench/Pdf.php": "0a610d2c07bcfdde6a426e6bfbcc50b7b138c9677173d5cd46e22158df1b1389",
+    "src/ServiceWorkbench/View.php": "11d404aaa4f7f00c6d8d5d4b322a89fe193532d71e87a3a5bdd1f8b5511541c5"
+  },
+  "limitations": [
+    "No production changes, paid providers or payments.",
+    "Apache/Compose settings prepared but physical mount, Apache deployment and capacity not exercised.",
+    "No complete service or factor gate claimed; entire-app security, translations, manual accessibility and end-to-end P05 remain open.",
+    "Mandatory CI on the candidate is required. Historical evidence not overwritten."
+  ]
+}

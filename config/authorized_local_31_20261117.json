@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v14",
+  "version": "authorized-local-31-20261117-v15",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -18,12 +18,13 @@
       "title": "Локальная часть приёмки P05",
       "completion_condition": "Для каждого утверждения P05 определены источник,расчёт,контрпримеры и ограничения без подмены полного фактора dailythreshold.",
       "status": "PARTIAL",
-      "note": "Проверка импорта P05 в Node VM прошла 37/37 сценариев. Уточнены версии методик и границы вывода о снижении.",
+      "note": "Проверка импорта P05 в Node VM прошла 37/37 сценариев. Уточнены версии методик и границы вывода о снижении. Локальный HTTP/PDF P05 — 280 проверок PASS, три локали, фактическая MySQL; полная приёмка всё ещё открыта.",
       "remaining": "Согласовать охват длительного спада. Закрыть полный набор сценариев P05 за пределами проверенных локальных профилей.",
       "evidence": [
         "verification/local-continuation-2026-12-16/p05-import-identity/README.md",
         "docs/DECLINE_CANONICAL_CONTRACT_RU.md",
-        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/raw-import-20261217/receipt.json"
       ]
     },
     {
@@ -52,7 +53,7 @@
       "title": "Локальное ревью безопасности",
       "completion_condition": "Авторизация,изоляция,CSRF,импорты,экранирование,секреты и опасные операции проверены;дефекты исправлены.",
       "status": "PARTIAL",
-      "note": "Исключён ложный PASS при пустом списке исходников. Пройдены четыре теста инвентаризации и прежний набор проверок прав.",
+      "note": "Исключён ложный PASS при пустом списке исходников. Пройдены четыре теста инвентаризации и прежний набор проверок прав. Новые raw-импорты — 77 проверок, включая изоляцию арендаторов, CSRF и отзыв прав; дополнительные 22 проверки безопасности P05 PASS.",
       "evidence": [
         "verification/report-job-revocation-2026-11-17/receipt.json",
         "verification/local-gateway-common-guard-2026-11-17/receipt.json",
@@ -62,7 +63,8 @@
         "verification/generic-job-revocation-2026-11-17/receipt.json",
         "verification/running-job-access-stop-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-16/runtime-permissions/README.md",
-        "verification/local-continuation-2026-12-16/registry-pdf/README.md"
+        "verification/local-continuation-2026-12-16/registry-pdf/README.md",
+        "verification/raw-import-20261217/receipt.json"
       ],
       "remaining": "Проверить отмену сетевых операций, дерево процессов и согласовать публичную отмену RUNNING. Завершить полное ревью безопасности."
     },
@@ -105,11 +107,12 @@
       "title": "Локальные ограничения больших импортов",
       "completion_condition": "Согласованные пределы размера/строк/RAM/времени приняты с корректным отказом.",
       "status": "PARTIAL",
-      "note": "Проверены 50 000 строк через HTTP и CLI. Нужны утверждённые пороги и максимальный профиль хранения строк. Исправлена гонка паузы на EOF/hash, create/append/finish и raw send; 13/13 Node профилей после 8 воспроизведённых отказов. Миллион строк с хранением и отказ на следующей строке проверены. Повторное завершение не выполняет повторную запись.",
+      "note": "Проверены 50 000 строк через HTTP и CLI. Нужны утверждённые пороги и максимальный профиль хранения строк. Исправлена гонка паузы на EOF/hash, create/append/finish и raw send; 13/13 Node профилей после 8 воспроизведённых отказов. Миллион строк с хранением и отказ на следующей строке проверены. Повторное завершение не выполняет повторную запись. Исправлен резерв ёмкости с учётом всех staged-файлов, отказ на спецфайлах и несовместимость tmpfs. 77 HTTP/граничных и 30 MySQL проверок PASS; Apache rollout не выполнен.",
       "evidence": [
         "verification/local-five/README.md",
         "verification/local-continuation-2026-12-16/import-pause/README.md",
-        "verification/local-continuation-2026-12-16/import-history/README.md"
+        "verification/local-continuation-2026-12-16/import-history/README.md",
+        "verification/raw-import-20261217/receipt.json"
       ],
       "remaining": "Согласовать пределы памяти и времени веб-импорта и подтвердить их на целевом стенде, включая браузер."
     },
@@ -158,13 +161,14 @@
       "title": "Комплектность переводов",
       "completion_condition": "Ключи EN/RU/UA совпадают;нет пустых сообщений,смешения языков и необъяснённых кодов.",
       "status": "PARTIAL",
-      "note": "Growth Actions/Opportunities и Google Dashboard локализованы; 15/15 DOM-double профилей Node, реальные Chrome/PHP не проверены. Локализованы история входов и демоформа, включая подписи результатов.",
+      "note": "Growth Actions/Opportunities и Google Dashboard локализованы; 15/15 DOM-double профилей Node, реальные Chrome/PHP не проверены. Локализованы история входов и демоформа, включая подписи результатов. Локализованы ранние ошибки raw-импорта и HTML страниц отказа EN/RU/UA; реальные HTTP проверки PASS.",
       "evidence": [
         "verification/service-display-names-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md",
         "verification/local-continuation-2026-12-16/import-history/README.md",
         "verification/local-continuation-2026-12-16/registry-pdf/README.md",
-        "verification/local-continuation-2026-12-16/multi-project/README.md"
+        "verification/local-continuation-2026-12-16/multi-project/README.md",
+        "verification/raw-import-20261217/receipt.json"
       ],
       "remaining": "Полный инвентарь ключей и ошибок EN/RU/UA; браузерные состояния кабинета, интеграция PHP/MySQL."
     },
@@ -173,11 +177,12 @@
       "title": "Программная доступность",
       "completion_condition": "Labels,keyboard,focus,error announcement и семантика таблиц приняты доступными средствами;manual отдельно.",
       "status": "PARTIAL",
-      "note": "У Growth/Google Dashboard исправлены имена динамических контролов, заголовки, восстановление фокуса, гонка выбора статуса и повтор проверки результата; 15/15 DOM-double профилей. Chromium проверил доступное имя и переход Tab к таблице входов, а также фокус ошибки в демоформе.",
+      "note": "У Growth/Google Dashboard исправлены имена динамических контролов, заголовки, восстановление фокуса, гонка выбора статуса и повтор проверки результата; 15/15 DOM-double профилей. Chromium проверил доступное имя и переход Tab к таблице входов, а также фокус ошибки в демоформе. Страницы отказа имеют заголовок документа, язык, main и h1. Пройдены DOM проверки трёх локалей; ручная доступность остаётся.",
       "evidence": [
         "verification/local-continuation-2026-12-16/growth-dashboard-accessibility/README.md",
         "verification/local-continuation-2026-12-16/import-history/README.md",
-        "verification/local-continuation-2026-12-16/multi-project/README.md"
+        "verification/local-continuation-2026-12-16/multi-project/README.md",
+        "verification/raw-import-20261217/receipt.json"
       ],
       "remaining": "Реальный браузерный keyboard/focus/contrast и accessibility tree всех применимых состояний EN/RU/UA; ручная приёмка screen reader отдельно."
     },

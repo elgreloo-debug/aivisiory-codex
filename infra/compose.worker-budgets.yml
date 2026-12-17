@@ -5,6 +5,7 @@ services:
     environment:
       AIVISIORY_ENABLE_MOCK_WORKFLOW: 'NO'
       AIVISIORY_PILOT_LIMITS: 'YES'
+      AIVISIORY_RAW_SOURCE_DIR: /var/lib/aivisiory/source-imports
       AIVISIORY_HTTP_DEADLINE_ENABLED: 'YES'
       AIVISIORY_HTTP_DEADLINE_SECONDS: '30'
       AIVISIORY_GROQ_PRODUCTION_DISPATCH: 'DISABLED'
@@ -12,6 +13,13 @@ services:
       AIVISIORY_GROQ_TEST_MODE: 'NO'
     volumes:
       - ./apache-pilot-budget.conf:/etc/apache2/conf-enabled/zz-aivisiory-pilot-budget.conf:ro
+      # Pre-provision a private disk-backed directory owned by the web UID.
+      # Do not auto-create a world-readable bind mount or increase the RAM-backed /tmp.
+      - type: bind
+        source: ../.local/raw-source-imports
+        target: /var/lib/aivisiory/source-imports
+        bind:
+          create_host_path: false
     # Web temporary data shares the512MiB cgroup budget; no persistent data belongs here.
     tmpfs:
       - /tmp:rw,nosuid,nodev,noexec,size=128m,nr_inodes=16384,mode=1777
