@@ -23,7 +23,7 @@ final class LocalReportStore {
   if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');
   $db->beginTransaction();
   try {
-   Security::lockProjectAccess($db,$tenant,$user,$project);
+   Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
    $q=$db->prepare('SELECT pu.url,p.hostname FROM project_urls pu JOIN projects p ON p.id=pu.project_id AND p.tenant_id=pu.tenant_id WHERE pu.id=? AND pu.tenant_id=? AND pu.project_id=? FOR UPDATE');$q->execute([$urlId,$tenant,$project]);$url=$q->fetch(\PDO::FETCH_ASSOC);
    if(!$url)throw new \RuntimeException('FORBIDDEN');
    if(UrlIntake::normalize($url['url'],$url['hostname'])!==$url['url'])throw new \InvalidArgumentException('INVALID_STORED_URL');

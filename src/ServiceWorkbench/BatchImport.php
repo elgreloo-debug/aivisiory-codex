@@ -15,7 +15,7 @@ final class BatchImport {
   if($service==='ga4'){$currency=$data['currency']??null;if(!is_string($currency)||!preg_match('/^[A-Z]{3}$/D',$currency))throw new \InvalidArgumentException('INVALID_CURRENCY');$m['currency']=$currency;}elseif(isset($data['currency']))throw new \InvalidArgumentException('INVALID_IMPORT_METADATA');
   if(isset($data['_source_context'])){if(!is_array($data['_source_context']))throw new \InvalidArgumentException('INVALID_SOURCE_CONTEXT');$m['_source_context']=NativeImport::context($data['_source_context']);}if($native!==null)$m['_native']=$native['_native'];$m['_reader']=['version'=>'batch-reader-v520','chunk_bytes'=>200000];return $m;
  }
- private static function begin(\PDO $db,int $t,int $u,int $p):void{if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');$db->beginTransaction();\AIVisiory\DataLifecycle\Policy::readLock($db);Security::lockProjectAccess($db,$t,$u,$p);}
+ private static function begin(\PDO $db,int $t,int $u,int $p):void{if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');$db->beginTransaction();\AIVisiory\DataLifecycle\Policy::readLock($db);Security::lockProjectAccess($db,$t,$u,$p,activeOnly:true);}
  private static function read(\PDO $db,int $t,int $u,int $p,string $id,bool $lock=false):array {
   if(!preg_match('/^[a-f0-9]{32}$/D',$id))throw new \InvalidArgumentException('INVALID_IMPORT_ID');$q=$db->prepare('SELECT *,expires_at<=UTC_TIMESTAMP() AS expired FROM service_import_sessions WHERE id=? AND tenant_id=? AND user_id=? AND project_id=?'.($lock?' FOR UPDATE':''));$q->execute([$id,$t,$u,$p]);$s=$q->fetch(\PDO::FETCH_ASSOC);if(!$s)throw new \RuntimeException('IMPORT_NOT_FOUND');return $s;
  }

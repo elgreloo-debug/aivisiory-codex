@@ -15,7 +15,7 @@ final class JobBridge {
   $lang=\AIVisiory\LocalAnalysis\WorkspaceText::locale($lang);Input::clean($data);
   $gate=\AIVisiory\Services\ProjectQueueLimits::begin($db,'offline',$project);
   try {
-   Security::lockProjectAccess($db,$tenant,$user,$project);
+   Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
    $q=$db->prepare('SELECT service_id,url_id,input_sha256,analyzer_version,state FROM service_runs WHERE id=? AND tenant_id=? AND project_id=? AND user_id=? FOR UPDATE');
    $q->execute([$reportId,$tenant,$project,$user]);$source=$q->fetch(\PDO::FETCH_ASSOC);
    if(!$source)throw new \RuntimeException('LOCAL_REPORT_NOT_FOUND');

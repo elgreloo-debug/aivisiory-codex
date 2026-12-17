@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/Navigation/Breadcrumbs.php';require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
-use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Dashboard\ProjectRepository;
+use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Dashboard\ProjectRepository;
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 require_once __DIR__.'/../src/Dashboard/DashboardLocalization.php';
 use AIVisiory\Dashboard\DashboardLocalization;
@@ -15,14 +15,13 @@ $copy = match ($lang) {
 };
 [$title,$dashboard,$admin,$email,$method,$event,$date,$password,$registered,$login,$linked,$unlinked,$empty,$older,$latest,$denied,$invalid,$unavailable] = $copy;
 try {
-    SessionGuard::touch();
+    $db = SessionGuard::touchAndConnect();
     $id = Security::requireIdentity($_SESSION);
 } catch (Throwable $error) {
     http_response_code(403);
     exit($denied);
 }
 try {
-    $db = Db::connect();
     if (!in_array(ProjectRepository::membershipRole($db,$id['tenant_id'],$id['user_id']),['owner','admin'],true)) {
         http_response_code(403);
         exit($denied);
@@ -33,13 +32,15 @@ try {
         http_response_code(400);
         exit($invalid);
     }
-    $sql = 'SELECT e.id,u.email,e.method,e.event_type,e.created_at FROM login_events e JOIN users u ON u.id=e.user_id WHERE e.tenant_id=?';
+    // login_events.user_id is a required FK. Page before joining so only 51 events need emails.
+    $sql = 'SELECT id,user_id,method,event_type,created_at FROM login_events WHERE tenant_id=?';
     $args = [$id['tenant_id']];
     if ($before !== null) {
-        $sql .= ' AND e.id < CAST(? AS UNSIGNED)';
+        $sql .= ' AND id < CAST(? AS UNSIGNED)';
         $args[] = $before;
     }
-    $q = $db->prepare($sql.' ORDER BY e.id DESC LIMIT 51');
+    $q = $db->prepare('SELECT e.id,u.email,e.method,e.event_type,e.created_at FROM ('
+        .$sql.' ORDER BY id DESC LIMIT 51) e JOIN users u ON u.id=e.user_id ORDER BY e.id DESC');
     $q->execute($args);
     $rows = $q->fetchAll(PDO::FETCH_ASSOC);
     $more = count($rows)>50;

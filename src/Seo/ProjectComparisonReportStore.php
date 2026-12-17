@@ -28,7 +28,7 @@ final class ProjectComparisonReportStore {
   if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');
   $db->beginTransaction();
   try{
-   Security::lockProjectAccess($db,$tenant,$user,$project);
+   Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
    $ids=implode(',',array_fill(0,count($selectedUrlIds),'?'));
    $q=$db->prepare('SELECT id,url FROM project_urls WHERE tenant_id=? AND project_id=? AND id IN ('.$ids.') FOR UPDATE');
    $q->execute(array_merge([$tenant,$project],$selectedUrlIds));$urls=[];foreach($q->fetchAll(\PDO::FETCH_ASSOC) as $row)$urls[(int)$row['id']]=(string)$row['url'];

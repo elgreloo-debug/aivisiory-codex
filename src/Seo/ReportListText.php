@@ -3,11 +3,11 @@ declare(strict_types=1);
 namespace AIVisiory\Seo;
 final class ReportListText {
  public static function locale(mixed $value):string{return $value==='ua'?'uk':(is_string($value)&&in_array($value,['en','ru','uk'],true)?$value:'en');}
- public static function savedLink(int $project,int $urlId,int $checkId,string $lang):string {
+ public static function savedLink(int $project,int $urlId,int $checkId,string $lang,array $filters=[]):string {
   if(min($project,$urlId,$checkId)<1)return '';
   $lang=self::locale($lang);
   $label=match($lang){'ru'=>'Открыть отчёт','uk'=>'Відкрити звіт',default=>'Open report'};
-  $query=http_build_query(['project_id'=>$project,'url_id'=>$urlId,'check_id'=>$checkId,'lang'=>$lang]);
+  $query=http_build_query(['project_id'=>$project,'url_id'=>$urlId,'check_id'=>$checkId,'lang'=>$lang]+$filters);
   return '<a href="/aivisiory/seo-preview?'.htmlspecialchars($query,ENT_QUOTES,'UTF-8').'#result">'.$label.'</a>';
  }
  public static function words(string $lang):array{return match(self::locale($lang)){

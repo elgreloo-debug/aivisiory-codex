@@ -59,7 +59,7 @@ final class DashboardView {
     $id=(int)$row['id'];
     $title=$e(Catalog::title($row['service_id'],$locale,$catalog)).' #'.$id;
     $query=['project_id'=>$project,'lang'=>$locale,'report_kind'=>'service','report_id'=>$id];
-    $html.='<li><div><a href="'.$e(Text::link($project,$locale,$id)).'">'.$title.'</a>'
+    $html.='<li><div><a href="'.$e(Text::link($project,$locale,$id).($seo||$queryParams?'&'.http_build_query($seo+$queryParams):'').'#service-content').'">'.$title.'</a>'
      .'<small>'.$e($row['created_at']).' · '.$e(Text::state($row['state'],$t)).' · '.$issueLabel.' '.(int)($row['issues']??0).'</small></div>';
     foreach(['pdf','csv'] as $type){
      $href='/aivisiory/api/local-reports?'.http_build_query($query+['format'=>$type]);

@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
+use AIVisiory\Dashboard\HistoryReturn;
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 use AIVisiory\Security\Security;
@@ -54,7 +56,8 @@ const valid=ids.every(k=>/^[1-9]\d*$/.test(query.get(k)||''));
 if(!valid){msg.textContent=t.invalid_ids;msg.className='error';return;}
 const scope=new URLSearchParams(ids.map(k=>[k,query.get(k)]));
 const back=el('a','← '+home);
-back.href='/aivisiory/dashboard?'+new URLSearchParams({lang,project_id:query.get('project_id')})+'#recent-reports';
+const filters=<?=json_encode((object)HistoryReturn::filters($_GET),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT)?>;
+back.href='/aivisiory/dashboard?'+new URLSearchParams({...filters,lang,project_id:query.get('project_id')})+'#recent-reports';
 document.querySelector('main nav').prepend(back);
 document.getElementById('impact-title').textContent=impactTitle;
 const resetButton=document.getElementById('filters-reset');

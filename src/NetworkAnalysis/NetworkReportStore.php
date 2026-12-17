@@ -14,7 +14,7 @@ final class NetworkReportStore {
   if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');
   $source=($transport===null||$transport instanceof \AIVisiory\Crawl\SafeHttpTransport)?'NETWORK_HTTP':'CONTROLLED_HTTP_TEST';$db->beginTransaction();
   try{
-   Security::lockProjectAccess($db,$tenant,$user,$project);
+   Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
    $q=$db->prepare('SELECT pu.url,p.hostname FROM project_urls pu JOIN projects p ON p.id=pu.project_id AND p.tenant_id=pu.tenant_id WHERE pu.id=? AND pu.tenant_id=? AND pu.project_id=? FOR UPDATE');$q->execute([$urlId,$tenant,$project]);$row=$q->fetch(\PDO::FETCH_ASSOC);if(!$row)throw new \RuntimeException('FORBIDDEN');
    $url=$row['url'];if(\AIVisiory\Dashboard\UrlIntake::normalize($url,$row['hostname'])!==$url)throw new \InvalidArgumentException('INVALID_STORED_URL');SafeUrlPolicy::parse($url);
    $digest=hash('sha256',json_encode([$urlId,$url,$lang,$source,self::VERSION],JSON_THROW_ON_ERROR),true);
@@ -26,7 +26,7 @@ final class NetworkReportStore {
   // Never hold a database/session lock while waiting for HTTP. A crashed CAPTURING run is not auto-dispatched again.
   try{
    $capture=(new HttpInspector($transport))->capture($url);$result=CapturedPageReport::build($capture,$project,$lang);
-   $db->beginTransaction();Security::lockProjectAccess($db,$tenant,$user,$project);
+   $db->beginTransaction();Security::lockProjectAccess($db,$tenant,$user,$project,activeOnly:true);
    $previous=$db->prepare("SELECT id,report_json FROM network_analysis_runs WHERE tenant_id=? AND project_id=? AND url_id=? AND source=? AND state='COMPLETE' ORDER BY id DESC LIMIT 1");$previous->execute([$tenant,$project,$urlId,$source]);$baseline=$previous->fetch(\PDO::FETCH_ASSOC);
    if($baseline){$prior=json_decode($baseline['report_json'],true,64,JSON_THROW_ON_ERROR);$result['diagnostics']['comparison']=\AIVisiory\Audit\DiagnosticReport::compare($prior['diagnostics'],$result['diagnostics']);$result['diagnostics']['comparison']['scope']='SERVER_RESPONSE_SNAPSHOT_CHANGE_NOT_CAUSAL_UPLIFT_OR_INDEX_VERIFICATION';$result['diagnostics']['comparison']['baseline_report_id']=(int)$baseline['id'];}
    $json=json_encode($result,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);if(strlen($json)>131072)throw new \InvalidArgumentException('REPORT_TOO_LARGE');

@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
+use AIVisiory\Dashboard\HistoryReturn;
 require_once __DIR__.'/../src/ServiceWorkbench/DatasetComparisonView.php';
 require_once __DIR__.'/../src/Dashboard/ProjectRepository.php';
 use AIVisiory\Dashboard\ProjectRepository;
@@ -44,9 +46,12 @@ try {
  if($saved&&isset($saved['result']['diagnostics']))$config['initialPlan']=\AIVisiory\Audit\DiagnosticView::plan($saved['result']['diagnostics']+['recommendations'=>$saved['result']['recommendations']],$lang);
 }catch(InvalidArgumentException $e){http_response_code(422);exit('Invalid request');}
 catch(Throwable $e){$code=$e->getMessage()==='LOCAL_REPORT_NOT_FOUND'?404:Security::errorCode($e);http_response_code($code===500?503:$code);exit($code===401?'Sign in required':($code===403?'Access denied':($code===404?'Report not found':'Workspace unavailable')));}
+$filters=$serviceSaved?HistoryReturn::filters($_GET):[];
+$dashboard='/aivisiory/dashboard?'.http_build_query(['lang'=>$lang]+($project?['project_id'=>$project]:[])+$filters).($serviceSaved?'#service-history':'');
+$context=$serviceSaved?(($filters?'&'.http_build_query($filters):'').'#service-content'):'';
 $e=static fn(mixed $v):string=>View::e($v);
 ?><!doctype html><html lang="<?=$e($lang)?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$e($t['title'])?> | AIVisiory</title><link rel="stylesheet" href="/aivisiory/assets/css/analysis-workspace.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"><link rel="stylesheet" href="/aivisiory/assets/css/approved-workspace-v813.css"></head><body><main>
-<header><a class="brand" href="/aivisiory/dashboard">AIVisiory<span>.com</span></a><nav><a href="/aivisiory/dashboard?lang=<?=$e($lang)?>"><?=$e($t['dashboard'])?></a><?php foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $l=>$name):?><a href="<?=$e($project?$savedLink($l):'/aivisiory/analysis-workspace?lang='.$l)?>"><?=$e($name)?></a><?php endforeach;?></nav></header>
+<header><a class="brand" href="/aivisiory/dashboard">AIVisiory<span>.com</span></a><nav><a href="<?=$e($dashboard)?>"><?=$e($t['dashboard'])?></a><?php foreach(['en'=>'EN','ru'=>'RU','uk'=>'UA'] as $l=>$name):?><a href="<?=$e($project?$savedLink($l).$context:'/aivisiory/analysis-workspace?lang='.$l)?>"><?=$e($name)?></a><?php endforeach;?></nav></header>
 <h1><?=$e($t['title'])?></h1><p class="lead"><?=$e($t['intro'])?></p>
 <section class="panel"><form method="get" action="/aivisiory/analysis-workspace"><input type="hidden" name="lang" value="<?=$e($lang)?>"><label for="project-selector"><?=$e($t['project'])?></label><div class="line"><select id="project-selector" name="project_id" required><?php foreach($projectPage['items'] as $p):?><option value="<?=(int)$p['id']?>"<?=(int)$p['id']===$project?' selected':''?>><?=$e($p['hostname'])?></option><?php endforeach;?></select><button type="submit"<?=$projectPage['items']?'':' disabled'?>><?=$e($t['choose'])?></button></div></form>
 <?php if($projectPage['pages']>1):?><nav class="pagination"><?php foreach([[$projectPage['page']-1,'previous'],[$projectPage['page']+1,'next']] as [$p,$key]):if($p<1||$p>$projectPage['pages'])continue;?><a href="<?=$e('/aivisiory/analysis-workspace?'.http_build_query(['lang'=>$lang,'project_page'=>$p]))?>"><?=$e($t[$key])?> (<?=$p?>)</a><?php endforeach;?></nav><?php endif;?>

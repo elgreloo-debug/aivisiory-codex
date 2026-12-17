@@ -88,6 +88,15 @@ with sync_playwright() as pw:
         verify(p.input_value('[name=report_url]')=='demo','keep SEO filter')
         navigate('#service-history [rel=next]')
         verify(listed()==[ids[11]],'inclusive end date')
+        navigate('.service-reports div a')
+        verify(p.locator('#service-content').count()==1,'open service report')
+        verify(p.evaluate('document.body.scrollWidth<=innerWidth'),'mobile service report width')
+        back=p.locator('header nav a').first
+        back.focus()
+        with p.expect_navigation(wait_until='domcontentloaded'):
+            p.keyboard.press('Enter')
+        verify(listed()==[ids[11]] and p.input_value('[name=report_url]')=='demo','return retains both histories')
+        verify(p.locator('#service-history').evaluate('e=>e===document.activeElement'),'service return focus')
         navigate('.locale-switch [lang="'+('ru' if code=='en' else 'en')+'"]')
         verify(listed()==[ids[11]] and p.input_value('[name=service_state]')=='NEEDS_DATA','language retains filters and page')
         navigate('#recent-reports button')
@@ -107,6 +116,36 @@ with sync_playwright() as pw:
         for bad in ['project_search[]=a','project_search=x&search_page=-1','project_search='+'x'*254,'service_number=0','service_number[]=1','service_number=1e2','service_kind=bad%20id','service_state=x','service_order=x','service_from=2026-02-30','service_from=2026-03-02&service_to=2026-03-01','service_page=-1','keep_service_page[]=1']:
             verify(visit(q+'&'+bad)==400 and p.locator('[role=alert]').count()==1,'invalid '+bad)
         verify(visit('project_id='+os.environ['OTHER'])==200 and not listed(),'other project')
+        advice={'en':'Check the source export','ru':'Проверьте исходную выгрузку','uk':'Перевірте вихідне вивантаження'}[code]
+        for amount in ('80','81'):
+            ref=os.environ['CONTENT_'+amount]
+            query=urlencode(dict(project_id=os.environ['CONTENT_PROJECT'],lang=lang,service_number=ref))
+            verify(visit(query)==200 and listed()==[ref],'content history')
+            pdf=p.request.get(base+p.locator('.service-reports a[href*="format=pdf"]').get_attribute('href'))
+            verify(pdf.status==200 and pdf.body().startswith(b'%PDF'),'content PDF')
+            if os.environ.get('CONTENT_TEST_DIR'):
+                from pathlib import Path
+                (Path(os.environ['CONTENT_TEST_DIR'])/f'{amount}-{lang}.pdf').write_bytes(pdf.body())
+            navigate('.service-reports div a')
+            panel=p.locator('#service-content')
+            verify('shop01.test/article' in panel.inner_text(),'content page identity')
+            verify(panel.locator('.recommendation').count()==int(amount=='80'),'20 percent threshold')
+            if amount=='80':
+                button=panel.locator('.recommendation summary')
+                button.press('Enter')
+                verify(advice in panel.inner_text(),'localized P05 advice')
+                verify(button.evaluate('e=>e===document.activeElement'),'P05 disclosure focus')
+                ax=p.context.new_cdp_session(p)
+                try:
+                    nodes=ax.send('Accessibility.getFullAXTree')['nodes']
+                    disclosure=[n for n in nodes if n.get('role',{}).get('value')=='DisclosureTriangle'
+                                and button.inner_text().strip() in n.get('name',{}).get('value','')]
+                    verify(len(disclosure)==1 and any(prop['name']=='expanded' and prop['value']['value']
+                           for prop in disclosure[0]['properties']),'P05 accessible state '+str(disclosure)[:160])
+                finally:
+                    ax.detach()
+            navigate('header nav a:first-child')
+            verify(listed()==[ref] and p.input_value('[name=service_number]')==ref,'return to P05')
         print(lang,checks,'passed',flush=True)
     p.context.clear_cookies()
     p.context.add_cookies([dict(name='PHPSESSID',value=os.environ['READER'],url=base)])

@@ -17,7 +17,7 @@ final class RecommendationValueText {
   return true;
  }
  public static function value(array $rec,string $field,mixed $value,string $lang):string{
-  $eligible=($rec['service']??null)==='decline_detection'&&in_array($rec['data_source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true);
+  $eligible=in_array($rec['service']??null,['decline_detection','ctr_opportunities','ranking_opportunities'],true)&&in_array($rec['data_source']??null,['USER_SUPPLIED_DATA','USER_IMPORTED'],true);
   if($eligible){
    $known=match($field){
     'impact'=>is_array($value)&&self::shape($value,['traffic'=>null,'conversion'=>null,'revenue'=>null,'status'=>'NOT_ESTIMATED']),

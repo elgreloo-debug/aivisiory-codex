@@ -20,7 +20,7 @@ final class Security {
  public static function requireCsrf(mixed $submitted):void {if(!is_string($submitted)||!preg_match('/^[a-f0-9]{64}$/D',$submitted)||!hash_equals(self::csrfToken(),$submitted))throw new \RuntimeException('CSRF_INVALID');}
  public static function requireIdentity(array $session): array {if(!isset($session['user_id'],$session['tenant_id'])||!is_int($session['user_id'])||$session['user_id']<1||!is_int($session['tenant_id'])||$session['tenant_id']<1)throw new \RuntimeException('UNAUTHENTICATED');return ['user_id'=>$session['user_id'],'tenant_id'=>$session['tenant_id']];}
  public static function projectAccess(\PDO $db,int $tenant,int $user,int $project):bool {if(min($tenant,$user,$project)<1)return false;$q=$db->prepare('SELECT 1 FROM project_memberships pm INNER JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id INNER JOIN tenant_memberships tm ON tm.tenant_id=pm.tenant_id AND tm.user_id=pm.user_id WHERE pm.tenant_id=:t AND pm.user_id=:u AND pm.project_id=:p AND pm.revoked_at IS NULL AND tm.revoked_at IS NULL LIMIT 1');$q->execute(['t'=>$tenant,'u'=>$user,'p'=>$project]);return (bool)$q->fetchColumn();}
- public static function lockProjectAccess(\PDO $db,int $tenant,int $user,int $project):void {
+ public static function lockProjectAccess(\PDO $db,int $tenant,int $user,int $project,bool $activeOnly=false):void {
   if(!$db->inTransaction())throw new \LogicException('TRANSACTION_REQUIRED');
   if(min($tenant,$user,$project)<1)throw new \RuntimeException('FORBIDDEN');
   // Lock both membership rows in a stable order so revocation cannot commit
@@ -28,9 +28,10 @@ final class Security {
   $tm=$db->prepare('SELECT revoked_at FROM tenant_memberships WHERE tenant_id=? AND user_id=? FOR UPDATE');
   $tm->execute([$tenant,$user]);$tenantRow=$tm->fetch(\PDO::FETCH_ASSOC);
   if(!$tenantRow||$tenantRow['revoked_at']!==null)throw new \RuntimeException('FORBIDDEN');
-  $pm=$db->prepare('SELECT pm.revoked_at FROM project_memberships pm JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id WHERE pm.tenant_id=? AND pm.project_id=? AND pm.user_id=? FOR UPDATE');
+  // Fetch the locked project in the same current read. Pre-049 schemas have no archive state.
+  $pm=$db->prepare('SELECT p.*,pm.revoked_at AS membership_revoked_at FROM project_memberships pm JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id WHERE pm.tenant_id=? AND pm.project_id=? AND pm.user_id=? FOR UPDATE');
   $pm->execute([$tenant,$project,$user]);$projectRow=$pm->fetch(\PDO::FETCH_ASSOC);
-  if(!$projectRow||$projectRow['revoked_at']!==null)throw new \RuntimeException('FORBIDDEN');
+  if(!$projectRow||$projectRow['membership_revoked_at']!==null||($activeOnly&&isset($projectRow['archived_at'])))throw new \RuntimeException('FORBIDDEN');
  }
  public static function urlAccess(\PDO $db,int $tenant,int $project,int $url):bool {if(min($tenant,$project,$url)<1)return false;$q=$db->prepare('SELECT 1 FROM project_urls WHERE tenant_id=:t AND project_id=:p AND id=:u LIMIT 1');$q->execute(['t'=>$tenant,'p'=>$project,'u'=>$url]);return (bool)$q->fetchColumn();}
  public static function errorCode(\Throwable $e):int {return match($e->getMessage()){'UNAUTHENTICATED'=>401,'SESSION_EXPIRED'=>401,'FORBIDDEN'=>403,'CSRF_INVALID'=>403,default=>500};}

@@ -27,6 +27,15 @@ try{
   $date=sprintf('2026-01-%02d ',$i).($i%2?'00:00:00':'23:59:59');
   $update->execute([$date,$i===4?50:$i,$i%2?'PARTIAL':'NEEDS_DATA',$t,$id]);
  }
+ $contentProject=$f->projects[2];
+ $content=$payload+['content_context'=>['page_url'=>'https://shop01.test/article','metric'=>'clicks','unit'=>'count',
+  'timezone'=>'Europe/Kyiv','period'=>'day','complete'=>true,'source'=>'USER_DECLARED']];
+ foreach([80,81] as $amount){
+  $content['history'][1]['value']=$amount;
+  $report=AIVisiory\ServiceWorkbench\Store::save($db,$t,$u,$contentProject,'decline_detection',$content,bin2hex(random_bytes(16)));
+  putenv('CONTENT_'.$amount.'='.$report['report_id']);
+ }
+ putenv('CONTENT_PROJECT='.$contentProject);
  putenv('SERVICE_IDS='.implode(',',$ids));
  session_start(Security::sessionOptions(false));$sid=session_id();$_SESSION=['tenant_id'=>$t,'user_id'=>$u,'authenticated_at'=>time(),'last_seen_at'=>time(),'credentials_version'=>1,'csrf'=>bin2hex(random_bytes(32))];session_write_close();
  putenv("SID=$sid");putenv("PROJECT=$p");putenv("OTHER=".$f->projects[1]);

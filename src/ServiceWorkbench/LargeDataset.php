@@ -13,7 +13,7 @@ final class LargeDataset {
  private static function json(mixed $v):string{return \AIVisiory\Serialization\Json::encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION);}
  private static function enabled():void{if(getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_LARGE_DATASET_ENABLED')!=='YES')throw new \RuntimeException('LARGE_DATASET_DISABLED');}
  private static function begin(\PDO $db,int $t,int $u,int $p):void{
-  self::enabled();if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');$db->beginTransaction();Policy::readLock($db);Security::lockProjectAccess($db,$t,$u,$p);
+  self::enabled();if($db->inTransaction())throw new \LogicException('TRANSACTION_CONFLICT');$db->beginTransaction();Policy::readLock($db);Security::lockProjectAccess($db,$t,$u,$p,activeOnly:true);
  }
  private static function read(\PDO $db,int $t,int $u,int $p,string $id,bool $lock=false):array{
   if(!preg_match('/^[a-f0-9]{32}$/D',$id))throw new \InvalidArgumentException('INVALID_DATASET_ID');

@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/../src/Dashboard/HistoryReturn.php';
+use AIVisiory\Dashboard\HistoryReturn;
 require_once __DIR__.'/../src/Security.php';
 require_once __DIR__.'/../src/SessionGuard.php';
 require_once __DIR__.'/../src/Db.php';
@@ -38,7 +40,8 @@ try {
   }
   $projects[]=$entry;
  }
- $dashboard='/aivisiory/dashboard?lang='.$lang.($selected?'&project_id='.$selected:'');
+ $filters=isset($_GET['check_id'])?HistoryReturn::filters($_GET):[];
+ $dashboard='/aivisiory/dashboard?'.http_build_query(['lang'=>$lang]+($selected?['project_id'=>$selected]:[])+$filters).(isset($_GET['check_id'])?'#recent-reports':'');
  $page=filter_var($_GET['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]])?:1;$page=min($page,100000);
  $urls=[];$total=0;$pageSize=20;
  if($selected){

@@ -74,8 +74,15 @@ final class DeclinePdfSections {
   }
   return $text;
  }
- public static function lines(array $r,string $lang):array {
+ /** Keep the on-screen report and export in the same language. */
+ public static function localized(array $r,string $lang):array {
+  if(!self::supports($r))return $r;
+  foreach($r['limits']??[] as $i=>$limit)if(is_string($limit))$r['limits'][$i]=self::limitation($limit,$lang);
   foreach($r['recommendations'] as $i=>$item)$r['recommendations'][$i]=self::translated($item,$lang);
+  return $r;
+ }
+ public static function lines(array $r,string $lang):array {
+  $r=self::localized($r,$lang);
   $contentMode=DeclineMethods::isContent($r['version']??null);
   if(DeclineMethods::isContent($r['version']??null)&&isset($r['detail']['content_context'])){
    $context=DeclineContentContext::validate($r['detail']['content_context']);$prefix=implode(' · ',DeclineContentContext::lines($context,$lang)).' — ';
@@ -98,7 +105,7 @@ final class DeclinePdfSections {
    if($rec['suggested_code_or_content']!==null)$out[]=$rec['suggested_code_or_content'];
   }
   if(!$recs)$out[]=match($lang){'ru'=>'По измеренным данным рекомендации не сформированы.','uk','ua'=>'За виміряними даними рекомендації не сформовані.',default=>'No recommendation was generated from the measured evidence.'};
-  foreach($r['limits'] as $limit)$out[]=self::limitation($limit,$lang);
+  foreach($r['limits'] as $limit)$out[]=$limit;
   return $out;
  }
 }

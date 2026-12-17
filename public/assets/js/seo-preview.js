@@ -13,6 +13,10 @@ const openSaved=async(urlId,checkId)=>{
       render(saved);
       const link=el('a','',({en:'Manage recommendations',ru:'Управление рекомендациями',uk:'Керування рекомендаціями'})[document.documentElement.lang]);
       q.set('lang',document.documentElement.lang);
+      const back=document.querySelector('main nav a');
+      if(back)for(const [key,value] of new URL(back.href).searchParams){
+        if(key.startsWith('report_')||key.startsWith('service_'))q.set(key,value);
+      }
       link.href='/aivisiory/seo-action-workspace?'+q;
       link.id='manage-actions';result.prepend(link);
     }
