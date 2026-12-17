@@ -1,5 +1,6 @@
 """Loopback Apache + isolated MySQL. Share PHP session directory with the CLI fixture."""
-import json, os, subprocess
+import json, os, subprocess, re
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 if not __debug__ or os.environ.get('AIVISIORY_ENV')!='test' or any(os.environ.get(k)!='YES' for k in (
@@ -29,6 +30,8 @@ send=r"""async ([route,csrf,project_id,n,bytes])=>{
          file.length,Math.round(performance.now()-start)];
 }"""
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
+log=Path(os.environ['AIVISIORY_TEST_APACHE_ERROR_LOG']) if 'AIVISIORY_TEST_APACHE_ERROR_LOG' in os.environ else None
+offset=log.stat().st_size if log else 0
 with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE,
                       stdout=subprocess.PIPE,text=True) as proc:
     def counts():
@@ -48,7 +51,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
                 result=p.evaluate(send,[route,token,project,n,size])
                 print(route,n,result,before,counts(),flush=True)
                 status,error,state,digest,actual,ms=result
-                assert not size or actual==size
+                assert ms<=60000 and (not size or actual==size)
                 if n==10000 and size==2**24:
                     assert status==200 and state=='COMPLETED' and digest and counts()!=before
                 else:
@@ -57,3 +60,13 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-r',fixture],stdin=subprocess.PIPE
         b.close()
     proc.stdin.close()
     assert proc.wait(timeout=30)==0
+
+if log:
+    with log.open('rb') as stream:
+        stream.seek(offset)
+        records=re.findall(rb'IMPORT_BUDGET (\w+).php (\d+) 128M YES 60 (\d+)',stream.read())
+    for name in (b'batch_imports',b'large_datasets'):
+        rows=[(int(code),int(peak)) for route,code,peak in records if route==name]
+        assert [code for code,_ in rows]==[200,422,422],rows
+        assert all(0<peak<=128*1024**2 for _,peak in rows)
+        print(name.decode(),'peak_bytes',max(peak for _,peak in rows))

@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v24",
+  "version": "authorized-local-31-20261117-v26",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -114,17 +114,17 @@
       "id": 9,
       "title": "Локальные ограничения больших импортов",
       "completion_condition": "Согласованные пределы размера/строк/RAM/времени приняты с корректным отказом.",
-      "status": "PARTIAL",
-      "note": "Проверены 50 000 строк через HTTP и CLI. Нужны утверждённые пороги и максимальный профиль хранения строк. Исправлена гонка паузы на EOF/hash, create/append/finish и raw send; 13/13 Node профилей после 8 воспроизведённых отказов. Миллион строк с хранением и отказ на следующей строке проверены. Повторное завершение не выполняет повторную запись. Исправлен резерв ёмкости с учётом всех staged-файлов, отказ на спецфайлах и несовместимость tmpfs. 77 HTTP/граничных и 30 MySQL проверок PASS; Apache rollout не выполнен. Проверены 30 условий лимитов и 77 проверок HTTP-импорта на изолированной MySQL. В Chromium через Apache проверены оба обработчика на 16 МиБ и 10 000 строках и отказы при превышении на единицу. Пик PHP 10 и 12 МиБ.",
+      "status": "COMPLETE_LOCAL",
+      "note": "Согласованный локальный профиль Apache/MySQL подтверждён через Chromium. Оба обработчика приняли 16 МиБ и 10 000 строк, превышение на единицу отклонено без записи. Лимит PHP 128 МиБ, пик 10 и 12 МиБ. Сторожевой процесс завершил зависший запрос на пороге 60 секунд. Проверены также обе формы выбора файлов.",
       "evidence": [
         "verification/local-five/README.md",
         "verification/local-continuation-2026-12-16/import-pause/README.md",
         "verification/local-continuation-2026-12-16/import-history/README.md",
         "verification/raw-import-20261217/receipt.json",
         "verification/growth-20261217/acceptance.json",
-        "verification/local-public-import-20261217/README.md"
-      ],
-      "remaining": "Согласовать пределы памяти и времени веб-импорта и подтвердить их на целевом стенде, включая браузер."
+        "verification/local-public-import-20261217/README.md",
+        "verification/import-archives-20261217/receipt.json"
+      ]
     },
     {
       "id": 10,
@@ -248,15 +248,15 @@
       "id": 20,
       "title": "Архивы админки",
       "completion_condition": "Поиск/пагинация/сортировка/индексы архивов приняты на согласованном объёме.",
-      "status": "PARTIAL",
-      "note": "Аудит операции использует idx_operator_operation на тестовой выборке. Остались целевой объём, планы поиска операций и прочие архивы. В журнале входов доступны более ранние записи. Проверены 101 событие и изоляция аккаунтов. Для журнала входов ограничена выборка до соединения с пользователями. 24 проверки HTTP и замер на 20 000 строк.",
+      "status": "COMPLETE_LOCAL",
+      "note": "Согласованный объём 100 000 записей на архив. MySQL 8.4, миграция 058. Поиск, сортировка, границы страниц, индексы, изоляция и роли. Очередь обращений, журнал действий и возвраты проверены в Chromium EN/RU/UA. Поиск по подстроке может сканировать записи.",
       "evidence": [
         "verification/local-continuation-2026-12-11/admin-archive/README.md",
         "verification/local-five/README.md",
         "verification/local-continuation-2026-12-16/import-history/README.md",
-        "verification/growth-20261217/acceptance.json"
-      ],
-      "remaining": "Согласовать объём. Проверить планы поиска и индексы остальных архивов."
+        "verification/growth-20261217/acceptance.json",
+        "verification/import-archives-20261217/receipt.json"
+      ]
     },
     {
       "id": 21,
@@ -402,7 +402,7 @@
       ]
     }
   ],
-  "completed": 24,
+  "completed": 26,
   "total": 31,
   "count_policy": "Считать только весь completion_condition,не проверки или scoped подпакеты. Не является процентом проекта.",
   "full_services": "0/35",

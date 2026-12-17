@@ -32,15 +32,27 @@ try {
         http_response_code(400);
         exit($invalid);
     }
+    $search=$_GET['q']??'';
+    $order=$_GET['order']??'desc';
+    if(!is_string($search)||!preg_match('//u',$search)||mb_strlen($search)>200||
+       preg_match('/[\x00-\x1f]/',$search)||!in_array($order,['asc','desc'],true)){
+        http_response_code(400);exit($invalid);
+    }
+    $search=trim($search);
+    $direction=$order==='asc'?'ASC':'DESC';
     // login_events.user_id is a required FK. Page before joining so only 51 events need emails.
-    $sql = 'SELECT id,user_id,method,event_type,created_at FROM login_events WHERE tenant_id=?';
+    $sql = 'SELECT id,user_id,method,event_type,created_at FROM login_events FORCE INDEX (idx_login_tenant_cursor) WHERE tenant_id=?';
     $args = [$id['tenant_id']];
+    if ($search!=='') {
+        $sql.=' AND (method=? OR event_type=? OR user_id IN (SELECT id FROM users WHERE LOCATE(?,email)>0))';
+        array_push($args,$search,$search,$search);
+    }
     if ($before !== null) {
-        $sql .= ' AND id < CAST(? AS UNSIGNED)';
+        $sql .= $order==='asc'?' AND id > CAST(? AS UNSIGNED)':' AND id < CAST(? AS UNSIGNED)';
         $args[] = $before;
     }
     $q = $db->prepare('SELECT e.id,u.email,e.method,e.event_type,e.created_at FROM ('
-        .$sql.' ORDER BY id DESC LIMIT 51) e JOIN users u ON u.id=e.user_id ORDER BY e.id DESC');
+        .$sql." ORDER BY id $direction LIMIT 51) e JOIN users u ON u.id=e.user_id ORDER BY e.id $direction" );
     $q->execute($args);
     $rows = $q->fetchAll(PDO::FETCH_ASSOC);
     $more = count($rows)>50;
@@ -53,13 +65,25 @@ try {
 $e = static fn(string $value):string => htmlspecialchars($value,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
 $methods = ['password'=>$password,'google'=>'Google'];
 $events = compact('registered','login','linked','unlinked');
-$url = '/aivisiory/admin-logins?lang='.$lang;
+$url = '/aivisiory/admin-logins?'.$e(http_build_query(['lang'=>$lang,'order'=>$order,'q'=>$search]));
+[$find,$sort,$asc,$desc,$next,$reset]=match($lang){
+ 'ru'=>['Поиск по почте, способу или событию','Сортировка','Сначала старые','Сначала новые','Далее','В начало'],
+ 'uk'=>['Пошук за поштою, способом або подією','Сортування','Спочатку старі','Спочатку нові','Далі','На початок'],
+ default=>['Search email, method or event','Sort','Oldest first','Newest first','Next','First page']
+};
+if($order==='asc'){$older=$next;$latest=$reset;}
 ?>
 <!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$title?></title><link rel="stylesheet" href="/aivisiory/assets/css/dashboard.css"><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head>
 <body><main class="shell">
 <?=Breadcrumbs::render([Breadcrumbs::home($lang),['label'=>$dashboard,'url'=>'/aivisiory/dashboard?lang='.$lang],['label'=>$admin,'url'=>'/aivisiory/account/admin?lang='.$lang],['label'=>$title]],$lang)?>
 <h1 id="history"><?=$title?></h1>
+<form method="get">
+<input type="hidden" name="lang" value="<?=$lang?>">
+<label><?=$find?> <input type="search" name="q" maxlength="200" value="<?=$e($search)?>"></label>
+<label><?=$sort?> <select name="order"><option value="desc"><?=$desc?></option><option value="asc" <?=$order==='asc'?'selected':''?>><?=$asc?></option></select></label>
+<button type="submit"><?=$find?></button>
+</form>
 <?php if (!$rows): ?><p><?=$empty?></p><?php else: ?>
 <div class="table-scroll" tabindex="0" role="region" aria-labelledby="history">
 <table aria-labelledby="history"><thead><tr>

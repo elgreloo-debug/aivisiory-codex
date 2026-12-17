@@ -1,0 +1,175 @@
+{
+  "base": "58bd544b07b5a92682b681cc0fe354119dff06ea",
+  "environment": "Linux, Apache prefork 2.4.71 + PHP 8.4, disposable MySQL 8.4 migrated through 058, Chromium loopback. No rollout or external providers.",
+  "task9": {
+    "limits": {
+      "bytes": 16777216,
+      "rows": 10000,
+      "php_memory_mib": 128,
+      "http_seconds": 60
+    },
+    "regression": "Initial enabled watchdog returned 503 without container PHP path. Local test CLI supplied by server bootstrap. Container default unchanged.",
+    "browser": [
+      "batch-imports 10000 [422, 'PILOT_SOURCE_FILE_LIMIT', None, False, 16777217, 1045] [1, 0, 1] [1, 0, 1]",
+      "large-datasets 10000 [200, None, 'COMPLETED', True, 16777216, 5412] [1, 0, 1] [1, 1, 1]",
+      "large-datasets 10001 [422, 'PILOT_ROW_LIMIT', None, False, 508985, 284] [1, 1, 1] [1, 1, 1]",
+      "large-datasets 10000 [422, 'PILOT_SOURCE_FILE_LIMIT', None, False, 16777217, 946] [1, 1, 1] [1, 1, 1]",
+      "batch_imports peak_bytes 10485760",
+      "large_datasets peak_bytes 12582912"
+    ],
+    "file_inputs": [
+      "batch-imports PASS 16 MiB/10000 rows",
+      "large-datasets PASS 16 MiB/10000 rows"
+    ],
+    "session_lock_expiry_seconds": 60.01,
+    "cleanup_and_anonymous_401": true,
+    "additional_checks": {
+      "pilot_row_limits_20261112": 30,
+      "raw_import_http_20261217": 77
+    }
+  },
+  "task20": {
+    "rows_per_archive": 100000,
+    "archives": [
+      "login_events",
+      "support_tickets",
+      "billable_operations",
+      "operator_wallet_actions",
+      "platform_admin_audit",
+      "platform_provider_audit",
+      "platform_provider_profile_audit",
+      "platform_price_draft_audit"
+    ],
+    "regression": "Before fix: newest tied timestamp assertion failed at 205 rows. Only first 100 records could be displayed.",
+    "plan_samples_before": {
+      "tenant": [
+        [
+          "login_events",
+          "idx_login_events_tenant",
+          "Using filesort"
+        ]
+      ],
+      "tickets": [
+        [
+          "t",
+          null,
+          "Using filesort"
+        ],
+        [
+          "u",
+          "PRIMARY",
+          null
+        ]
+      ],
+      "refunds": [
+        [
+          "w",
+          "uq_wallet_user_currency",
+          "Using index; Using temporary; Using filesort"
+        ],
+        [
+          "u",
+          "PRIMARY",
+          "Using where"
+        ],
+        [
+          "o",
+          "idx_operations_wallet_state",
+          "Using index"
+        ]
+      ],
+      "decisions": [
+        [
+          "operator_wallet_actions",
+          "idx_operator_operation",
+          "Backward index scan; Using index"
+        ]
+      ],
+      "audit": [
+        [
+          "platform_admin_audit",
+          null,
+          "Using filesort"
+        ]
+      ]
+    },
+    "plan_samples_after": {
+      "tenant": [
+        [
+          "login_events",
+          "idx_login_tenant_cursor",
+          "Backward index scan"
+        ]
+      ],
+      "tickets": [
+        [
+          "t",
+          "idx_ticket_priority_time",
+          null
+        ],
+        [
+          "u",
+          "PRIMARY",
+          null
+        ]
+      ],
+      "refunds": [
+        [
+          "w",
+          "uq_wallet_user_currency",
+          "Using index; Using temporary; Using filesort"
+        ],
+        [
+          "u",
+          "PRIMARY",
+          "Using where"
+        ],
+        [
+          "o",
+          "uq_wallet_idempotency",
+          "Using index"
+        ]
+      ],
+      "decisions": [
+        [
+          "operator_wallet_actions",
+          "idx_operator_operation",
+          "Backward index scan; Using index"
+        ]
+      ],
+      "audit": [
+        [
+          "platform_admin_audit",
+          null,
+          "Using filesort"
+        ]
+      ]
+    },
+    "checks": {
+      "archive_pages": 893,
+      "login_history": 32,
+      "operator_query_1015": 65,
+      "invalid_filters": 10
+    },
+    "browser": "support, audit and refunds in EN RU UA. Search and ascending sort. 103 matching records for support and audit with next and previous controls.",
+    "limits": "Plans sample main access paths. Contains matching can scan rows. MySQL may use temporary tables and filesort for refund searches and combined event views. No concurrent mutation or production latency SLA."
+  },
+  "sha256": {
+    "infra/apache-pilot-budget.conf": "2804fd96b81406cfa2255b6b03be712920f6a24c95eb4544da10e03d04baa9ec",
+    "public/admin_logins.php": "57c349815286757dbc0895d624031977d915c0a33b3356e18a37205d3f6a9368",
+    "public/platform-admin/operations.php": "2bb90c2398bb92e8a2d36a801bbd8a1507d78c7a7cdb6d2a4a14f387b6bb95ca",
+    "public/platform-admin/refunds.php": "cfb648ff1a85689c22f679f1707139e31960676645e64595e379c4c8f438a88e",
+    "public/platform-admin/support.php": "2dec1ea651eb3e0c3573301fdc1eede7cd6bc0d02089f579f69a7a92e3e3d341",
+    "sql/058_admin_archive_indexes.sql": "2f195d76edf073f39f5c640b704aa6cba4aa3730222aca327cbaa9fe769b291c",
+    "src/Finance/OperatorWalletQuery.php": "dd35857ceaea33bb403497a24789e85dd286147fba561c13088c4cb1e63a41c9",
+    "src/Http/HttpWallDeadline.php": "8e52714f0a6ba390c23265670a9bc68a9d264ae8b8c51ed1ec0dab6d48814f12",
+    "src/Platform/ArchivePage.php": "44a05ef63328ad54951e802960c17c448a4d5c2d89a22d763e9a6f908319eb94",
+    "src/Platform/OperationsReadModel.php": "7c69df6cccc6e11cb7f78bf6add80c971b31a0d688e4c4dc63aec68c7bb9319c",
+    "tests/integration/archive_import_ui_20261217.py": "3be0a70c0610b3ef48e0c790e9e46cf0a0ad17daeda44a33cb61d9da48206fc7",
+    "tests/integration/archive_pages_20261217.php": "4dba2507bd6e56df11f2b2344cfed646ae4b26cef8f4458ec98cca59b74364bd",
+    "tests/integration/import_browser_limits.py": "4da428333dd85c859df633cbb8cb445f4a36783100b5d64f7976cf33a380e962",
+    "tests/integration/import_budget_prepend.php": "9c3c17159220e8f9a2d9d71fd7d5a455de6105af297670e8222d2c7b64c94860",
+    "tests/integration/import_deadline_20261217.py": "116d8f17fa138d65794a81437025f8e24ce2c63f28dce7b30b81ceba86af759b",
+    "tests/integration/login_history_http.php": "a90ae5cba50a48e97a8d2ad9440dccee89a7b04c7a2fae9a9fb804c07683a230"
+  }
+}

@@ -36,6 +36,27 @@ try{
  }
  verifyHistory(!str_contains($html,'&amp;before=') && str_contains($html,'Registration'),'oldest row');
  foreach(['0','-1','18446744073709551616','1.2'] as $bad) verifyHistory(readHistory($url.'en&before='.$bad,$cookie)[0]===400,'invalid cursor');
+ verifyHistory(str_contains(readHistory($url.'en&order=asc',$cookie)[1],'Registration'),'oldest first');
+ verifyHistory(substr_count(readHistory($url.'en&q=registered',$cookie)[1],'<td>Password</td>')===1,'event search');
+ verifyHistory(str_contains(readHistory($url.'en&q=google',$cookie)[1],'No events found.'),'tenant scoped search');
+ verifyHistory(readHistory($url.'en&q[]=x',$cookie)[0]===400,'invalid search');
+ verifyHistory(readHistory($url.'en&order=bad',$cookie)[0]===400,'invalid order');
+ if(($argv[1]??'')==='--100k'){
+  $f->db->beginTransaction();
+  try{
+   $prefix="INSERT INTO login_events(tenant_id,user_id,method,event_type) VALUES ";
+   $value="($f->tenant,$f->user,'password','login')";
+   for($left=100000-101;$left>0;$left-=1000)$f->db->exec($prefix.implode(',',array_fill(0,min(1000,$left),$value)));
+   $f->db->commit();
+  }catch(Throwable $e){$f->db->rollBack();throw $e;}
+  $stmt=$f->db->prepare('SELECT id FROM login_events WHERE tenant_id=? ORDER BY id LIMIT 1 OFFSET 50');
+  $stmt->execute([$f->tenant]);
+  $end=$stmt->fetchColumn();
+  $html=readHistory($url.'en&before='.$end,$cookie)[1];
+  verifyHistory(substr_count($html,'<td>Password</td>')===50 && str_contains($html,'Registration')&&!str_contains($html,'&amp;before='),'100k last page');
+  verifyHistory(substr_count(readHistory($url.'en&q=registered',$cookie)[1],'<td>Password</td>')===1,'100k oldest by search');
+  verifyHistory(str_contains(readHistory($url.'en&order=asc',$cookie)[1],'Registration'),'100k reverse');
+ }
  $f->db->prepare("UPDATE tenant_memberships SET role='member' WHERE tenant_id=? AND user_id=?")->execute([$f->tenant,$f->user]);
  verifyHistory(readHistory($url.'en',$cookie)[0]===403,'revoked admin denied');
 }finally{

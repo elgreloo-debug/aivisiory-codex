@@ -43,7 +43,15 @@ final class HttpWallDeadline {
   $this->file=@fopen($this->path,'x+b');if(!$this->file)throw new \RuntimeException('HTTP_DEADLINE_UNAVAILABLE');$this->owned=true;chmod($this->path,0600);
   self::write($this->file,['pid'=>getmypid(),'start_ticks'=>self::ticks(getmypid()),'expires_ns'=>$started+$seconds*1000000000,'state'=>'ACTIVE','connections'=>[]]);
   $env=['PATH'=>'/usr/local/bin:/usr/bin:/bin'];foreach(['AIVISIORY_DSN','AIVISIORY_DB_USER','AIVISIORY_DB_PASSWORD'] as $key){$v=getenv($key);if($v!==false)$env[$key]=$v;}
-  $command=['/usr/local/bin/php','-d','memory_limit=16M','-d','mysqlnd.net_read_timeout=1','-d','display_errors=0','-d','log_errors=0','-d','zend.exception_ignore_args=1',__DIR__.'/http_deadline_watchdog.php',$this->path];
+  $binary='/usr/local/bin/php';
+  // Only an isolated Apache test bootstrap may supply the local CLI path.
+  if(defined('AIVISIORY_TEST_WATCHDOG_CLI')&&getenv('AIVISIORY_ENV')==='test'&&getenv('AIVISIORY_DISPOSABLE_DB')==='YES'){
+   $binary=constant('AIVISIORY_TEST_WATCHDOG_CLI');
+   if(!is_string($binary)||!str_starts_with($binary,'/')||realpath($binary)!==$binary||
+      !is_file($binary)||!is_executable($binary)||(fileperms($binary)&0022)!==0)
+    throw new \RuntimeException('HTTP_DEADLINE_UNAVAILABLE');
+  }
+  $command=[$binary,'-d','memory_limit=16M','-d','mysqlnd.net_read_timeout=1','-d','display_errors=0','-d','log_errors=0','-d','zend.exception_ignore_args=1',__DIR__.'/http_deadline_watchdog.php',$this->path];
   $this->process=@proc_open($command,[0=>['pipe','r'],1=>['pipe','w'],2=>['file','/dev/null','w']],$this->pipes,null,$env,['bypass_shell'=>true]);
   if(!is_resource($this->process))throw new \RuntimeException('HTTP_DEADLINE_UNAVAILABLE');
   stream_set_blocking($this->pipes[1],false);$out='';$until=hrtime(true)+1000000000;
