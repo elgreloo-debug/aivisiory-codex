@@ -5,6 +5,8 @@ RewriteEngine On
 RewriteBase /aivisiory/
 # No direct access to PHP handlers; clean URLs internally dispatch to them.
 RewriteRule (^|/)\. - [F,END]
+RewriteRule ^robots\.txt$ site_sitemap.php [END]
+RewriteRule ^sitemap\.xml$ site_sitemap.php [END]
 RewriteRule ^blog-sitemap\.xml/?$ blog_sitemap.php [END,NC]
 RewriteRule \.(?:env|ini|log|sql|sqlite|db|bak|md|json|ya?ml|xml|lock|csv|txt|zip|phar|phtml|phps)$ - [F,END,NC]
 RewriteRule ^account\-security/?$ account_security.php [END,NC]

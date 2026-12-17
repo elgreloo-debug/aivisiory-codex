@@ -23,7 +23,12 @@
    for(const card of [...template.content.children]){
     if(!card.matches('article.blog-card'))throw Error('CARD');const link=card.querySelector('h2 a');if(!link)throw Error('LINK');const url=new URL(link.href,location.origin);
     if(url.origin!==location.origin||!/^\/aivisiory\/(?:ru\/|ua\/)?blog\/[a-z0-9-]+$/.test(url.pathname))throw Error('LINK');
-    if(!existing.has(url.href)){existing.add(url.href);added.push(card);}
+    if(document.body.dataset.base===''){
+      for(const a of card.querySelectorAll('a[href]')){
+        if(a.href===url.href)a.href=url.pathname.slice('/aivisiory'.length);
+      }
+    }
+    if(!existing.has(link.href)){existing.add(link.href);added.push(card);}
    }
    if(replace)list.replaceChildren();list.append(...added);
    state={...request,page:data.next_page,cursor:data.next_cursor||''};button.dataset.page=String(state.page);button.dataset.cursor=state.cursor;button.dataset.q=state.q;button.dataset.sort=state.sort;button.hidden=!data.has_more;

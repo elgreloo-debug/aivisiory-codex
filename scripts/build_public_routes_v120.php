@@ -11,10 +11,12 @@ $seen=[];$rules=[];$publicXml=[];
 foreach($data['routes'] as $route){
  $path=$route['path']??null;$script=$route['script']??null;
  $xml=$path==='/blog-sitemap.xml'&&$script==='public/blog_sitemap.php'&&($route['zone']??null)==='public';
- if(!is_string($path)||(!$xml&&!preg_match('~^/[a-z0-9/_-]+(?:/\{(?:id|dataset)\})?$~D',$path))||isset($seen[$path]))throw new RuntimeException('INVALID_ROUTE');
+ $site=in_array($path,['/robots.txt','/sitemap.xml'],true)&&$script==='public/site_sitemap.php'&&($route['zone']??null)==='public';
+ if(!is_string($path)||(!$xml&&!$site&&!preg_match('~^/[a-z0-9/_-]+(?:/\{(?:id|dataset)\})?$~D',$path))||isset($seen[$path]))throw new RuntimeException('INVALID_ROUTE');
  if(!is_string($script)||!preg_match('~^public/(?:platform-admin/|api/)?[a-z0-9_-]+\.php$~D',$script)||!is_file($root.'/'.$script))throw new RuntimeException('INVALID_TARGET');
  $seen[$path]=true;
- // This one explicitly registered public XML endpoint must precede the extension deny rule.
+ // Only these exact metadata routes may precede the extension deny rule.
+ if($site){$publicXml[]='RewriteRule ^'.preg_quote(substr($path,1),'~').'$ site_sitemap.php [END]';continue;}
  // Never allow arbitrary dotted routes or other XML artifacts through the generator.
  if($xml){$publicXml[]='RewriteRule ^blog-sitemap\.xml/?$ blog_sitemap.php [END,NC]';continue;}
  $pattern=preg_quote(ltrim($path,'/'),'~');

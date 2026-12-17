@@ -18,7 +18,9 @@ ROUTE = {"path":"/blog-sitemap.xml","script":"public/blog_sitemap.php","zone":"p
 
 class StaticRouteContract(unittest.TestCase):
     def test_registry_and_explicit_rule(self):
-        self.assertEqual([r for r in REGISTRY["routes"] if "." in r["path"]],[ROUTE])
+        self.assertEqual([r for r in REGISTRY["routes"] if "." in r["path"]],[
+            {"path":"/robots.txt","script":"public/site_sitemap.php","zone":"public"},
+            {"path":"/sitemap.xml","script":"public/site_sitemap.php","zone":"public"}, ROUTE])
         self.assertEqual(ACTUAL.count(XML),1)
         deny=next(i for i,line in enumerate(ACTUAL.splitlines()) if "(?:env|ini|" in line)
         self.assertLess(ACTUAL.splitlines().index(XML),deny)

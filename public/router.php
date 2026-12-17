@@ -16,6 +16,12 @@ header('Content-Type: text/html; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
 $base='/aivisiory';
 $uri=(string)($_SERVER['REQUEST_URI']??'/');
+$requestPath=(string)parse_url($uri,PHP_URL_PATH);
+$root=!str_starts_with($requestPath,$base.'/')&&$requestPath!==$base;
+if($root){
+ $uri=$base.(preg_match('~^/(ru|ua)(?:/|$)~D',$requestPath)?'':'/en').$requestPath;
+}
+$publicHtml=static fn(string $html):string=>$root?\AIVisiory\PublicSite\PublicUrls::rootLinks($html):$html;
 $resolveUri=$uri;$publicPath=(string)parse_url($uri,PHP_URL_PATH);
 if(preg_match('~^'.preg_quote($base,'~').'/blog(?:/[a-z0-9-]+)?/?$~D',$publicPath))$resolveUri=$base.'/en'.substr($publicPath,strlen($base));
 $route=RouteResolver::resolve($resolveUri,Registry::read('routes'),$base);
@@ -77,7 +83,7 @@ if($id==='blog'||$id==='blog_article'){
    echo '</nav>';
   }
   echo '</article></main><footer>© AIVisiory.com · <a href="'.$base.'/blog-sitemap.xml">'.$e($blogText['sitemap']).'</a></footer></body></html>';
-  $blogHtml=(string)ob_get_clean();echo \AIVisiory\PublicSite\ApprovedHome::interior($blogHtml,$lang,$base,$path);
+  $blogHtml=(string)ob_get_clean();echo $publicHtml(\AIVisiory\PublicSite\ApprovedHome::interior($blogHtml,$lang,$base,$path));
  }catch(Throwable $e){while(ob_get_level()>$blogBufferLevel)ob_end_clean();http_response_code($e instanceof InvalidArgumentException?400:503);echo htmlspecialchars(\AIVisiory\Blog\BlogText::dictionary($lang)[$e instanceof InvalidArgumentException?'invalid':'unavailable'],ENT_QUOTES,'UTF-8');}
  exit;
 }
@@ -92,4 +98,4 @@ if(($route['controller']??'')==='FeatureLanding' && $id!=='competitor'){
  $slug=end($segments);
  if(is_string($slug)&&$slug!==''&&$slug!=='{lang}')$page='feature_'.$slug;
 }
-try{echo PublicPage::render($page,$lang,$base);}catch(Throwable $e){http_response_code(404);echo 'Not found';}
+try{echo $publicHtml(PublicPage::render($page,$lang,$base));}catch(Throwable $e){http_response_code(404);echo 'Not found';}

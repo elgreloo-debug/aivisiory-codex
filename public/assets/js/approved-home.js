@@ -22,7 +22,8 @@
         window.location.assign(base + target);
         return;
       }
-      window.location.assign(`${document.body.dataset.base}/${lang.value}/${document.body.dataset.publicPath||''}`);
+      const prefix = !base && lang.value === 'en' ? '' : '/' + lang.value;
+      window.location.assign(base + prefix + '/' + (publicPath || ''));
     }
   });
   const menu = document.getElementById('navlinks');
@@ -43,7 +44,15 @@
     feature.setAttribute('aria-expanded', String(open));
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { const opened=drop?.classList.contains('open'); const mobile=menu?.classList.contains('show'); closeMenu(); drop?.classList.remove('open'); feature?.setAttribute('aria-expanded', 'false'); if(opened)feature?.focus();else if(mobile)toggle?.focus(); }
+    if (e.key !== 'Escape') return;
+    if (drop?.classList.contains('open')) {
+      drop.classList.remove('open');
+      feature?.setAttribute('aria-expanded', 'false');
+      feature?.focus();
+    } else if (menu?.classList.contains('show')) {
+      closeMenu();
+      toggle?.focus();
+    }
   });
   document.addEventListener('click',e=>{if(drop&&!drop.contains(e.target)){drop.classList.remove('open');feature?.setAttribute('aria-expanded','false');}});
   drop?.addEventListener('focusout',()=>setTimeout(()=>{if(!drop.contains(document.activeElement)){drop.classList.remove('open');feature?.setAttribute('aria-expanded','false');}},0));

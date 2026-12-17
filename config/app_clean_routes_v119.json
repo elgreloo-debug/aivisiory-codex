@@ -498,6 +498,16 @@
       "zone": "platform_owner"
     },
     {
+      "path": "/robots.txt",
+      "script": "public/site_sitemap.php",
+      "zone": "public"
+    },
+    {
+      "path": "/sitemap.xml",
+      "script": "public/site_sitemap.php",
+      "zone": "public"
+    },
+    {
       "path": "/blog-sitemap.xml",
       "script": "public/blog_sitemap.php",
       "zone": "public"

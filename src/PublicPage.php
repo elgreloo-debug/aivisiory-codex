@@ -10,8 +10,8 @@ final class PublicPage {
   $t=$all[$page][$lang];$htmlLang=$lang==='ua'?'uk':$lang;$e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
   $base='/'.trim($base,'/');$path=$page==='home'?'':($page==='competitor'?'features/competitor-analysis':(str_starts_with($page,'feature_')?'features/'.substr($page,8):$page));
   $url=static fn(string $l,string $p):string=>$base.'/'.$l.'/'.($p===''?'':$p);
-  $site='https://aivisiory.com';$canonical=$site.'/'.$lang.'/'.($path===''?'':$path);
-  $links='';foreach(['en','ua','ru'] as $l){$links.='<link rel="alternate" hreflang="'. ($l==='ua'?'uk-UA':$l) .'" href="'.$e($site.'/'.$l.'/'.($path===''?'':$path)).'">';}
+  $canonical=PublicUrls::canonical($lang,$path);
+  $links='';foreach(['en','ua','ru'] as $l){$links.='<link rel="alternate" hreflang="'. ($l==='ua'?'uk-UA':$l) .'" href="'.$e(PublicUrls::canonical($l,$path)).'">';}
   $nav='';foreach(['home','features','pricing','about','contact'] as $id){$nav.='<a href="'.$e($url($lang,$id==='home'?'':$id)).'">'.$e($all[$id][$lang]['title']).'</a>';}
   $switch='';foreach(['en'=>'EN','ua'=>'UA','ru'=>'RU'] as $l=>$label){$switch.='<a href="'.$e($url($l,$path)).'" lang="'.($l==='ua'?'uk':$l).'">'.$label.'</a>';}
   $crumbLabels=['ru'=>['home'=>'Главная','features'=>'Инструменты'],'en'=>['home'=>'Home','features'=>'Tools'],'ua'=>['home'=>'Головна','features'=>'Інструменти']];

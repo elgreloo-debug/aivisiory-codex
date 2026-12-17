@@ -35,6 +35,14 @@ final class LargeImportFile {
    while(!feof($stream)){
     $raw=fread($stream,65536);if($raw===false)throw new \RuntimeException('LARGE_FILE_READ_FAILED');if($raw===''&&!feof($stream))throw new \RuntimeException('LARGE_FILE_READ_STALLED');$bytes+=strlen($raw);if($bytes>LargeDataset::MAX_BYTES)throw new \InvalidArgumentException('LARGE_FILE_SIZE');PilotLimits::sourceBytes($bytes);hash_update($hash,$raw);
     for($i=0,$length=strlen($raw);$i<$length;$i++){
+     // Skip ordinary byte runs in C. Quote state still spans reads and embedded newlines.
+     $span=strcspn($raw,$type==='csv'?"\n\"":"\n",$i);
+     if($span){
+      if(strlen($record)+$span>self::RECORD_BYTES)throw new \InvalidArgumentException('LARGE_RECORD_LIMIT');
+      $record.=substr($raw,$i,$span);
+      $i+=$span;
+      if($i===$length)break;
+     }
      $ch=$raw[$i];if($type==='csv'&&$ch==='"')$quoted=!$quoted;
      if($ch==="\n"&&!$quoted){
       $row=$process(rtrim($record,"\r"));$record='';if($row===null)continue;
