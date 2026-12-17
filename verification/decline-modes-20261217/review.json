@@ -1,0 +1,102 @@
+{
+  "ci": {
+    "conclusion": "success",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "p05-disposable-mysql",
+        "steps": []
+      },
+      {
+        "conclusion": "success",
+        "name": "tenant-scope-mysql",
+        "steps": []
+      },
+      {
+        "conclusion": "success",
+        "name": "offline-regression",
+        "steps": []
+      },
+      {
+        "conclusion": "success",
+        "name": "wallet-mysql-integration",
+        "steps": []
+      },
+      {
+        "conclusion": "success",
+        "name": "import-mysql-integration",
+        "steps": []
+      },
+      {
+        "conclusion": "success",
+        "name": "immutable-evidence-gate",
+        "steps": []
+      }
+    ],
+    "sha": "1be4632991ba92b8e103f9a677dae1862cef2e11",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50124465133"
+  },
+  "gate": "all_branch_oracles",
+  "runtime": "PHP 8.4.28 CLI, 64 bit, Python Fraction",
+  "tested_source": "1be4632991ba92b8e103f9a677dae1862cef2e11",
+  "scope": "Two local calculation modes, supplied or imported. No live provider, deployment, manual UI, PDF/UA or broad service acceptance.",
+  "review": [
+    "Compared branch inventory with LocalDataProcessors and Executor. No content_context selects generic, its presence requires valid daily context. The source marker affects provenance, not arithmetic.",
+    "Independent exact loss fractions and half-up hundredths for each adjacent pair. Compared positive and zero baseline, exact, below and above 20%, recovery, ties, nonadjacent generic observations and rejection of a daily gap. Numeric oracle supplements with subnormal and maximum finite decimals.",
+    "Both origins and both modes crossed with absent, true and false sampled/complete flags. Content rejects contradictory completeness. Suppression does not hide measured alerts. Four count metrics rotated across cases.",
+    "Daily decrease requires a strictly declining full series of at least three days. P05 uses only the latest five days and permits one nondecrease. Compared start/end, values, method, null results, large safe counts, leap day and 365 days.",
+    "Existing integration on disposable MySQL in p05-disposable-mysql verified method, source, metrics, counterexamples, save/read, invalid input and replay in decline_branch_origins_20261117.php. The new independent probe ran locally against the same application sources after that CI run.",
+    "No mismatch. This covers calculation branches and counterexamples, not every possible input or transport. Separate gates for access, invalid inputs and presentation remain open."
+  ],
+  "independent_probe": {
+    "profiles": {
+      "generic_supplied": 2340,
+      "generic_import": 2340,
+      "daily_supplied": 2314,
+      "daily_import": 2314
+    },
+    "total": 9308,
+    "mismatches": 0
+  },
+  "local_exit_zero_stdout_excerpts": {
+    "tests/decline_compact_pdf_20261113.php": "{\"status\":\"PASS\",\"checks\":43879,\"profiles\":[{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"en\",\"pages\":165,\"generic_control_pages\":267,\"pdf_bytes\":2993594,\"file\":\"compact-supplied-en.pdf\"},{\"origin\":\"USER_SUPPLIED_DATA\",\"lang\":\"ru\",\"pages\":183,\"gen",
+    "tests/decline_comparison_semantics_20261117.php": "{\"status\":\"PASS\",\"checks\":108,\"cases\":5,\"locales\":3,\"scope\":\"Literal alert1\\u21920,period duration\\/overlap and metric mismatch;not causal\\/source\\/full acceptance\",\"provider_calls\":0}",
+    "tests/decline_content_advice_calendar_20261115.php": "{\"status\":\"PASS\",\"checks\":40,\"scope\":\"Content-specific calendar advice EN\\/RU\\/UK\\/UA,both origins,actual HTML\\/PDF text;generic wording and stored input preserved\"}",
+    "tests/decline_content_budgets_20261115.php": "{\"status\":\"PASS\",\"checks\":14,\"scope\":\"Exact content byte\\/line budgets and+1;provider\\/other scope isolation\"}",
+    "tests/decline_content_calendar_20261115.php": "{\"status\":\"PASS\",\"checks\":92,\"scope\":\"Literal DST\\/leap\\/skipped-day examples;Gregorian generic path preserved;no provider authentication\"}",
+    "tests/decline_content_chain_20261115.php": "{\"status\":\"PASS\",\"checks\":40,\"scope\":\"Content identity in observations,recommendation,HTML,PDF generation and repeat;no visual\\/manual PDF acceptance\"}",
+    "tests/decline_content_chain_bounded.php": "decline_content_chain_bounded: 24/24 PASS; PDF semantic text and database persistence NOT_TESTED",
+    "tests/decline_content_comparison_20261115.php": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Different content,metric,timezone incomparable;missing\\/malformed context fail closed;JSON key order immaterial\"}",
+    "tests/decline_content_context_20261115.php": "{\"status\":\"PASS\",\"checks\":30}",
+    "tests/decline_content_daily_oracles.php": "decline_content_daily_oracles: 40/40 PASS",
+    "tests/decline_content_numeric_20261115.php": "{\"status\":\"PASS\",\"checks\":16,\"scope\":\"Content count safe-integer maximum includes float\\/exponent forms;legacy descriptive floats unchanged\"}",
+    "tests/decline_content_pdf_compact_20261115.php": "{\"status\":\"PASS\",\"checks\":64,\"pdf_bytes\":{\"en\":482679,\"ru\":491655,\"uk\":489292,\"ua\":489292},\"scope\":\"Shared content printed once,all finding IDs and endpoints retained,no mutation;not visual\\/manual acceptance\"}",
+    "tests/decline_content_quality_20261115.php": "{\"status\":\"PASS\",\"checks\":52,\"scope\":\"Conflicting completeness\\/timezone rejected,sampled advice suppressed,absence not provider verification\"}",
+    "tests/decline_content_semantics_20261115.php": "{\"status\":\"PASS\",\"checks\":1376,\"cases\":40,\"locales\":4,\"scope\":\"Literal independent semantic oracles;synthetic declared data;not external-source\\/full\\/manual acceptance\"}",
+    "tests/decline_content_url_20261115.php": "{\"status\":\"PASS\",\"checks\":116,\"scope\":\"URI syntax and exact identity; no reachability or source authenticity claim\"}",
+    "tests/decline_daily_decrease.php": "PASS daily decrease controls",
+    "tests/decline_display_precision_20261117.php": "{\"status\":\"PASS\",\"checks\":46,\"targeted_pdf_exports\":6,\"scope\":\"Lossless canonical numeric display in HTML\\/PDF under low PHP precision;generic\\/content3locales;no calculation or saved-data mutation\"}",
+    "tests/decline_gateway_validation_20261117.php": "{\"status\":\"PASS\",\"checks\":76,\"scope\":\"Shared size\\/depth\\/secret guards on workbench and stateless decline;literal valid generic\\/content metrics retained;no API\\/provider\\/financial calls\"}",
+    "tests/decline_input_calendar_20261113.php": "{\"status\":\"PASS\",\"checks\":46,\"scope\":\"Host timezone independent Gregorian dates,DST,strict root\\/point keys,origin types,quality;no mutation\"}",
+    "tests/decline_integer_precision_20261113.php": "{\"status\":\"PASS\",\"checks\":80,\"scope\":\"Unsafe supplied integers rejected; exact safe-integer\\/decimal\\/float boundaries preserved EN\\/RU\\/UA\"}",
+    "tests/decline_missing_scope_20261117.php": "{\"status\":\"PASS\",\"checks\":21,\"scope\":\"Content-only missing provenance fails closed;explicit scope and generic legacy preserved\",\"database_writes\":0,\"provider_calls\":0}",
+    "tests/decline_numeric_oracles.php": "decline_numeric_oracles: 20/20 PASS",
+    "tests/decline_origin_parity_20261113.php": "{\"status\":\"PASS\",\"checks\":169,\"scope\":\"Both declared local origins:bounded budgets,provenance,numeric parity,unverified data,readable immutable HTML EN\\/RU\\/UA;other scopes unchanged\"}",
+    "tests/decline_pdf_labels_20261115.php": "{\"status\":\"PASS\",\"checks\":32,\"scope\":\"Actual PDF Unicode evidence labels,percentage and review status EN\\/RU\\/UK\\/UA\"}",
+    "tests/decline_pdf_shared_steps_20261117.php": "{\"status\":\"PASS\",\"checks\":126,\"profiles\":6,\"targeted_pdf_exports\":6,\"scope\":\"Exact common-step grouping at same index only;every individual ID\\/fix\\/step and input immutability retained;not full visual\\/PDFUA acceptance\"}",
+    "tests/decline_quality_20261110.php": "{\"status\":\"PASS\",\"assertions\":282,\"scope\":\"Decline threshold, preserved observations, suppressed recommendations, invalid quality, method identity, immutable input, SSR and PDF EN\\/RU\\/UK\\/UA\"}",
+    "tests/decline_quality_truth_table_20261113.php": "{\"status\":\"PASS\",\"checks\":1504,\"valid_cases\":12,\"invalid_cases\":22,\"scope\":\"Independent declared-quality truth table both local origins EN\\/RU\\/UA;observations,reason codes,unverified provenance,UI and malformed types\"}",
+    "tests/decline_recommendation_identity_20261123.php": "{\"status\":\"PASS\",\"checks\":432,\"clock\":\"fixed unit clock\",\"scope\":\"Both decline branches,origins,4locales;distinct nearby observations and identity invariance at serialize_precision -1,3,17;not HTTP\\/worker\\/full acceptance\"}",
+    "tests/decline_recommendation_scope_20261123.php": "{\"status\":\"PASS\",\"checks\":728,\"clock\":\"fixed unit clock\",\"maximum_scope_report_bytes\":{\"generic-en\":1304311,\"generic-ru\":1592308,\"generic-uk\":1597297,\"generic-ua\":1597297,\"content-en\":4514679,\"content-ru\":4939432,\"content-uk\":4930459,\"conte",
+    "tests/decline_result_interpretation_20261117.php": "{\"status\":\"PASS\",\"checks\":334,\"profiles\":36,\"targeted_pdf_exports\":3,\"scope\":\"Literal no-alert cumulative decline\\/positive\\/sampled cases across2branches2origins3locales;result+HTML and3actualPDFtext exports;not visual\\/PDFUA\\/fullP05 acce",
+    "tests/decline_semantic_extension_20261116.php": "{\"status\":\"PASS\",\"checks\":1356,\"cases\":12,\"metrics\":4,\"locales\":3,\"scope\":\"Additional independent semantic examples;not source authenticity\\/full semantic\\/manual acceptance\"}",
+    "tests/decline_semantic_presentation_20261116.php": "{\"status\":\"PASS\",\"checks\":126,\"profiles\":[{\"case\":\"zeros_recovery\",\"locale\":\"en\",\"html_bytes\":13578,\"pdf_bytes\":417809,\"pdf_sha256\":\"e72bbfe634914a6666ac1cf06e3390e28685af9ba09a7ee224258a8f89f633b5\"},{\"case\":\"zeros_recovery\",\"locale\":\"ru\",\"",
+    "tests/decline_source_scope_20261116.php": "{\"status\":\"PASS\",\"checks\":108,\"profiles\":[{\"locale\":\"en\",\"base_identity\":\"USER_DECLARED\",\"verified_source\":false},{\"locale\":\"ru\",\"base_identity\":\"USER_DECLARED\",\"verified_source\":false},{\"locale\":\"ua\",\"base_identity\":\"USER_DECLARED\",\"verifi",
+    "tests/decline_specific_advice_20261113.php": "{\"status\":\"PASS\",\"checks\":106,\"scope\":\"Observed dates\\/values\\/gaps,no causal claim,quality and zero-base counterexamples EN\\/RU\\/UA\"}",
+    "tests/decline_visible_observations_20261117.php": "{\"status\":\"PASS\",\"checks\":206,\"profiles\":36,\"scope\":\"Literal normal\\/sampled\\/no-alert results through serverHTML,localized table headers\\/values\\/escaping;no fabricated recommendations,not full service acceptance\"}",
+    "tests/decline_numeric_oracle_20261117.py": "{\"status\": \"PASS\", \"cases\": 266, \"method\": \"Independent Fraction on PHP canonical decimal values; integer and binary64 boundary classes\", \"scope\": \"LocalDataProcessors numerical predicate only; selected threshold/percentage rounding only; n",
+    "tests/decline_percent_presentation_20261122.py": "{\"status\": \"PASS\", \"php_checks\": 56, \"pdf_text_checks\": 16, \"pdfs\": 8, \"locales\": [\"en\", \"ru\", \"uk\", \"ua\"], \"scope\": \"two literal percent regressions through advice/HTML/real PDF text, immutable rendering and reanalysis; not visual/PDF-UA/f",
+    "tests/decline_semantic_oracle_20261116.py": "{\"status\": \"PASS\", \"cases\": 12, \"daily_cases\": 40, \"total_cases\": 52, \"method\": \"Independent exact threshold, decimal rounding, calendar and recommendation suppression\"}",
+    "tests/decline_import_identity_20261216.cjs": "{ passed: 37, failed: 0 }"
+  }
+}

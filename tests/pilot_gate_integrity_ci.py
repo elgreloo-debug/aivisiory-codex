@@ -62,3 +62,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # Run the pilot's calculation check separately from the inventory assertion.
+    from decline_cross_mode_oracle import main as check_decline_calculations
+    check_decline_calculations()
