@@ -33,4 +33,21 @@ with sync_playwright() as pw:
  page.evaluate("key=>pending.complete(key)",key)
  assert key!=page.evaluate("pending.keyFor('request')")
  print('PASS 4 locales x 2 errors, focus, aria, retry after reload, new key on completion')
+ # Resolving one edit must not discard another pending save or cross identities.
+ assert page.evaluate('''async () => {
+  const make=(identity_user,project,scope)=>AIVPendingRequests.forWorkspace({identity_user,project},scope);
+  const first=make(1,2,'service');
+  const original=await first.keyFor('private-html');
+  const edit=await first.keyFor('rejected');
+  first.complete(edit);
+  if(await make(1,2,'service').keyFor('private-html')!==original)return false;
+  const keys=[original];
+  for(const store of [make(2,2,'service'),make(1,3,'service'),make(1,2,'page_set'),make(1,2,'page')])
+   keys.push(await store.keyFor('private-html'));
+  if(new Set(keys).size!==5||JSON.stringify(sessionStorage).includes('private-html'))return false;
+  const local=AIVPendingRequests.create({name:'fallback',crypto:{getRandomValues:b=>crypto.getRandomValues(b)},confirmReset:()=>false});
+  const key=await local.keyFor('unchanged');
+  local.complete(await local.keyFor('invalid'));
+  return !local.persistent&&await local.keyFor('unchanged')===key;
+ }''')
  b.close()

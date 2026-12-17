@@ -7,7 +7,7 @@ use AIVisiory\ServiceWorkbench\{Store,View,Text,Catalog,DatasetComparisonView};
 session_start(\AIVisiory\Security\Security::sessionOptions(false));
 try{\AIVisiory\Security\SessionGuard::touch();$id=\AIVisiory\Security\Security::requireIdentity($_SESSION);$p=(int)($_GET['project_id']??0);$lang=$_GET['lang']??'en';if(!in_array($lang,['en','ru','uk','ua'],true))throw new RuntimeException('LANG');$db=\AIVisiory\Infrastructure\Db::connect();$page=Store::page($db,$id['tenant_id'],$id['user_id'],$p);}
 catch(Throwable $e){http_response_code(403);exit('DENIED');}
-$c=['csrf'=>$_SESSION['csrf'],'mock_enabled'=>false,'project'=>$p,'lang'=>$lang,'service_text'=>Text::get($lang),'text'=>['total'=>'Total'],'service_catalog'=>Catalog::all(),'service_errors'=>Text::errors($lang)];
+$c=['identity_user'=>$id['user_id'],'csrf'=>$_SESSION['csrf'],'mock_enabled'=>false,'project'=>$p,'lang'=>$lang,'service_text'=>Text::get($lang),'text'=>['total'=>'Total'],'service_catalog'=>Catalog::all(),'service_errors'=>Text::errors($lang)];
 require_once __DIR__.'/../../src/ServiceWorkbench/FormSchemas.php';
 $c['service_form_schemas']=\AIVisiory\ServiceWorkbench\FormSchemas::all();$c['service_form_labels']=Text::formLabels($lang);
 if(($_GET['component']??null)==='cap'&&($_GET['bad_limit']??null)==='1')foreach($c['service_form_schemas']['decline_detection']['branches'] as &$branch)unset($branch['properties']['history']['maxItems']);unset($branch);

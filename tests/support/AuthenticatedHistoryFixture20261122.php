@@ -35,7 +35,11 @@ try{
   return count($rows);
  };
  echo json_encode(['port'=>$port,'sid'=>$sid,'project'=>$f->projects[0],'ids'=>$ids,'foreign'=>$foreign,'profiles'=>$profiles,'input'=>$input],JSON_THROW_ON_ERROR)."\n";flush();
- while(($line=fgets(STDIN))!==false){$command=trim($line);if($command==='revoke'){$db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND user_id=? AND project_id=?')->execute([$f->tenant,$f->user,$f->projects[0]]);echo "REVOKED\n";flush();}elseif($command==='clear-method-jobs'&&$methodMode){echo 'CLEAN_JOBS '.$clearJobs()."\n";flush();}elseif($command==='abort'&&($saveMode||$capMode)){$aborted=true;break;}elseif($command==='finish')break;else throw new RuntimeException('UNKNOWN_COMMAND');}
+ while(($line=fgets(STDIN))!==false){$command=trim($line);if($command==='rotate-csrf'&&$saveMode){
+   if(!session_start()||session_id()!==$sid)throw new RuntimeException("SESSION_REOPEN_FAILED");
+   $_SESSION['csrf']=bin2hex(random_bytes(32));session_write_close();
+   echo "ROTATED\n";flush();
+  }elseif($command==='revoke'){$db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND user_id=? AND project_id=?')->execute([$f->tenant,$f->user,$f->projects[0]]);echo "REVOKED\n";flush();}elseif($command==='clear-method-jobs'&&$methodMode){echo 'CLEAN_JOBS '.$clearJobs()."\n";flush();}elseif($command==='abort'&&($saveMode||$capMode)){$aborted=true;break;}elseif($command==='finish')break;else throw new RuntimeException('UNKNOWN_COMMAND');}
  $after=$snapshot();foreach($before as $id=>$json)if(($after[$id]??null)!==$json)throw new RuntimeException('READONLY_HISTORY_CHANGED');
  if(!$saveMode&&!$capMode&&$after!==$before)throw new RuntimeException('READONLY_HISTORY_CHANGED');
  if($saveMode||$capMode){

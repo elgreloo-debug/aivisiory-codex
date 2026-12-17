@@ -4,7 +4,8 @@
  const c=JSON.parse(configNode.textContent);if(!c.project)return;
  const t=c.text,byId=id=>document.getElementById(id),message=byId('workflow-message');
  const add=(parent,tag,text,className='')=>{const node=document.createElement(tag);node.textContent=String(text);if(className)node.className=className;parent.append(node);return node;};
- let plan=c.initialPlan||'',pending=null,previewReady=false,intakeBusy=false;
+ const retry=globalThis.AIVPendingRequests?.forWorkspace(c,'page');
+ let plan=c.initialPlan||'',previewReady=false,intakeBusy=false;
  const states={urls:{...c.urls,busy:false,sequence:0},reports:{...c.reports,busy:false,sequence:0}};
  const show=(text,error=false,origin=null)=>{
   message.setAttribute('role',error?'alert':'status');
@@ -43,7 +44,7 @@
  for(const [kind,form] of [['urls','url-filter'],['reports','report-filter']])byId(form).addEventListener('submit',event=>{event.preventDefault();load(kind);});
  document.addEventListener('click',event=>{
   const p=event.target.closest('button[data-list]');if(p&&['urls','reports'].includes(p.dataset.list)){load(p.dataset.list,Number(p.dataset.page),p.dataset.append==='1');return;}
-  const b=event.target.closest('.select-url');if(b){byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;pending=null;}
+  const b=event.target.closest('.select-url');if(b){byId('selected-url-id').value=b.dataset.urlId;byId('selected-url').textContent=b.dataset.url;byId('analyze-save').disabled=false;}
  });
  const intake=byId('intake-form'),saveUrls=byId('save-urls');
  intake.addEventListener('input',()=>{previewReady=false;saveUrls.disabled=true;});intake.addEventListener('change',()=>{previewReady=false;saveUrls.disabled=true;});
@@ -102,11 +103,16 @@
  byId('saved-analysis-form').addEventListener('submit',async event=>{
   event.preventDefault();const button=byId('analyze-save');if(button.disabled)return;const origin=document.activeElement;button.disabled=true;show(t.loading);
   const urlId=Number(byId('selected-url-id').value),html=byId('analysis-html').value,httpRaw=byId('http-evidence')?.value||'',crawlRaw=byId('crawl-evidence')?.value||'';
-  if(!pending||pending.urlId!==urlId||pending.html!==html||pending.httpRaw!==httpRaw||pending.crawlRaw!==crawlRaw){pending={urlId,html,httpRaw,crawlRaw,key:[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('')};}
-  try{const response=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf:c.csrf,project_id:c.project,url_id:urlId,html,lang:c.lang,http_evidence:httpRaw.trim()?JSON.parse(httpRaw):[],crawl_evidence:crawlRaw.trim()?JSON.parse(crawlRaw):[],request_key:pending.key})});const data=await response.json();
+  try{
+   const payload={project_id:c.project,url_id:urlId,html,lang:c.lang,http_evidence:httpRaw.trim()?JSON.parse(httpRaw):[],crawl_evidence:crawlRaw.trim()?JSON.parse(crawlRaw):[]};
+   const key=await retry.keyFor(JSON.stringify(payload));
+   const response=await fetch('/aivisiory/api/local-reports',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
+   const data=await response.json();
+   if(response.status===422)retry.complete(key);
+   if(response.status===409&&data.error==='IDEMPOTENCY_CONFLICT')retry.conflict(key);
    if(!response.ok){if(response.status===401)throw Error('SESSION_EXPIRED');if(response.status===403)throw Error('FORBIDDEN');if(response.status===409)throw Error('CONFLICT');if(response.status===429)throw Error('RATE_LIMIT');throw Error('REQUEST_FAILED');}
    if(!data.saved||data.billing_status!=='NOT_BILLABLE'||data.charged_cents!==0||data.saved.result.source!=='USER_SUPPLIED_HTML')throw Error('REQUEST_FAILED');
-   renderReport(data.saved);pending=null;show(t.saved);await load('reports');
+   retry.complete(key);renderReport(data.saved);show(t.saved);await load('reports');
   }catch(error){const failure={CONFLICT:t.conflict,RATE_LIMIT:t.rate,SESSION_EXPIRED:c.report_errors?.unauthenticated,FORBIDDEN:c.report_errors?.denied}[error.message];show(failure||t.save_failed,true,origin);}finally{button.disabled=false;}
  });
  byId('copy-saved-plan').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plan);show(t.copied);}catch(_){show(t.copy_error,true);}});

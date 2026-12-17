@@ -33,7 +33,28 @@ let browser,ws,result;let checks=0;function check(ok,label){assert.ok(ok,label);
   await evaluate("window.__saved=[];document.addEventListener('workbench-saved',e=>window.__saved.push(e.detail.report_id));document.getElementById('service-select').add(new Option('Action plan','action_plan'))");
   await send('Fetch.enable',{patterns:[{urlPattern:'*/aivisiory/api/local-reports*',requestStage:'Response'}]});
   const data={history:[{date:'2026-01-01',value:100},{date:'2026-01-02',value:80}]},changed={history:[{date:'2026-02-01',value:100},{date:'2026-02-02',value:50}]};
-  let pause=await submit(data);check(pause.responseStatusCode===201,'real active save201 '+lang);await release(pause);let s=await state();
+  let pause=await submit(data);check(pause.responseStatusCode===201,'real active save201 '+lang);
+  // Lose the reply after commit. Neither a rejected edit nor a fresh CSRF token may duplicate the save.
+  const original=JSON.parse(pause.request.postData);
+  await send('Fetch.failRequest',{requestId:pause.requestId,errorReason:'Failed'});
+  await until(()=>evaluate("!document.getElementById('service-run').disabled"));
+  if(lang==='ru'||lang==='ua'){
+   const rejected=await submit({history:[{date:'2026-01-01',value:100},{date:'2026-01-01',value:80}]});
+   check(rejected.responseStatusCode===422,'unrelated edit rejected '+lang);
+   await release(rejected);
+  }
+  if(lang==='en'||lang==='ua'){
+   fixture.stdin.write('rotate-csrf\n');check(await next()==='ROTATED','session token renewed');
+   await evaluate('window.__oldPage=true');
+   await send('Page.reload',{ignoreCache:true});
+   await until(()=>evaluate("!window.__oldPage&&document.readyState==='complete'&&!!window.AIVPendingRequests"));
+   await evaluate("window.__saved=[];document.addEventListener('workbench-saved',e=>window.__saved.push(e.detail.report_id));document.getElementById('service-select').add(new Option('Action plan','action_plan'))");
+  }
+  pause=await submit(data);
+  const repeated=JSON.parse(pause.request.postData);
+  if(lang==='en'||lang==='ua')check(repeated.csrf!==original.csrf,'new CSRF token submitted');
+  check(pause.responseStatusCode===200&&repeated.request_key===original.request_key,'same save replayed '+lang);
+  await release(pause);let s=await state();
   check(s.events===1&&s.content.includes('#')&&s.pdf.includes('format=pdf')&&s.csv.includes('format=csv')&&s.permalink===s.url,'active save renders links,URL and source event '+lang);
   pause=await submit(data);check(pause.responseStatusCode===201,'real old save201 '+lang);await setData(changed);let before=await state();await release(pause);s=await state();
   check(s.data===before.data&&s.content===before.content&&s.pdf===before.pdf&&s.csv===before.csv&&s.url===before.url&&s.events===before.events,'late saved report cannot replace edited input/result/links/source '+lang);

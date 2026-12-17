@@ -1,7 +1,8 @@
 'use strict';
 (()=>{
  const cfg=document.getElementById('workspace-config');if(!cfg)return;const c=JSON.parse(cfg.textContent);if(!c.project)return;
- const t=c.set_text,g=c.set_graph_text||{},by=id=>document.getElementById(id),inputs=by('page-set-inputs'),form=by('page-set-form'),message=by('set-message'),run=by('set-run'),list=by('set-report-list'),nav=by('set-pages');let busy=false,historyBusy=false,pending=null;
+ const t=c.set_text,g=c.set_graph_text||{},by=id=>document.getElementById(id),inputs=by('page-set-inputs'),form=by('page-set-form'),message=by('set-message'),run=by('set-run'),list=by('set-report-list'),nav=by('set-pages');let busy=false,historyBusy=false;
+ const retry=globalThis.AIVPendingRequests?.forWorkspace(c,'page_set');
  const filter=by('set-filter');
  const historyMessage=document.createElement('p');
  historyMessage.id='set-history-message';historyMessage.setAttribute('role','status');filter.after(historyMessage);
@@ -37,9 +38,19 @@
    for(const p of [...new Set([1,data.page-1,data.page,data.page+1,data.pages].filter(p=>p>0&&p<=data.pages))].sort((a,b)=>a-b)){const b=add(nav,'button',p,'secondary');b.type='button';b.dataset.page=String(p);if(p===data.page)b.setAttribute('aria-current','page');}
    if(data.page<data.pages){const b=add(nav,'button',t.more,'secondary');b.type='button';b.dataset.page=String(data.page+1);b.dataset.append='1';}
   }catch(_){if(!queuedFilter){historyMessage.setAttribute('role','alert');historyMessage.textContent=t.error;}}finally{historyBusy=false;list.removeAttribute('aria-busy');if(queuedFilter){queuedFilter=false;history(1,false,requestedFilters);}}}
- form.addEventListener('submit',async event=>{event.preventDefault();if(busy)return;const pages=[...inputs.children].map(row=>({url_id:Number(row.dataset.urlId),html:row.querySelector('textarea').value})).sort((a,b)=>a.url_id-b.url_id);if(pages.length<2||pages.some(p=>!p.html.trim())){show(t.empty,true);return;}const fingerprint=JSON.stringify(pages);if(!pending||pending.fingerprint!==fingerprint){const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);pending={fingerprint,key:[...bytes].map(b=>b.toString(16).padStart(2,'0')).join('')};}
-  const payload={csrf:c.csrf,project_id:c.project,report_kind:'page_set',pages,request_key:pending.key,lang:c.lang};if(new Blob([JSON.stringify(payload)]).size>1100000){show(t.error,true);return;}busy=true;run.disabled=true;
-  try{const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!response.ok)throw Error('SAVE_FAILED');const data=await response.json();render(data.saved);const permalink=by('set-permalink');permalink.href=link(data.report_id);permalink.hidden=false;window.history.replaceState(null,'',permalink.href);show(t.saved);await history();}
+ form.addEventListener('submit',async event=>{event.preventDefault();if(busy)return;const pages=[...inputs.children].map(row=>({url_id:Number(row.dataset.urlId),html:row.querySelector('textarea').value})).sort((a,b)=>a.url_id-b.url_id);if(pages.length<2||pages.some(p=>!p.html.trim())){show(t.empty,true);return;}
+  const payload={project_id:c.project,report_kind:'page_set',pages,lang:c.lang};
+  if(new Blob([JSON.stringify({...payload,csrf:c.csrf,request_key:'0'.repeat(32)})]).size>1100000){show(t.error,true);return;}
+  busy=true;run.disabled=true;
+  try{
+   const key=await retry.keyFor(JSON.stringify(payload));
+   const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
+   const data=await response.json();
+   if(response.status===422)retry.complete(key);
+   if(response.status===409&&data.error==='IDEMPOTENCY_CONFLICT')retry.conflict(key);
+   if(!response.ok||!data.saved||data.saved.id!==data.report_id)throw Error('SAVE_FAILED');
+   retry.complete(key);
+   render(data.saved);const permalink=by('set-permalink');permalink.href=link(data.report_id);permalink.hidden=false;window.history.replaceState(null,'',permalink.href);show(t.saved);await history();}
   catch(_){show(t.retry,true);}finally{busy=false;run.disabled=inputs.children.length<2;}
  });
  filter.addEventListener('submit',event=>{event.preventDefault();requestedFilters=new URLSearchParams(new FormData(filter));if(historyBusy)queuedFilter=true;else history(1,false,requestedFilters);});nav.addEventListener('click',event=>{const b=event.target.closest('button[data-page]');if(b)history(Number(b.dataset.page),!!b.dataset.append);});
