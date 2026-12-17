@@ -4,7 +4,7 @@ require_once __DIR__.'/../../src/Db.php';
 require_once __DIR__.'/../../src/Seo/PageReportPipeline.php';
 require_once __DIR__.'/../../src/Seo/PageCheckHistory.php';
 use AIVisiory\Infrastructure\Db;
-use AIVisiory\Seo\{PageReportPipeline,PageCheckHistory};
+use AIVisiory\Seo\{PageReportPipeline,PageCheckHistory,PageReportIntegrity};
 $dsn=(string)getenv('AIVISIORY_DSN');
 if(getenv('AIVISIORY_DISPOSABLE_DB')!=='YES'||!str_contains($dsn,'dbname=aivisiory_integration_test;'))exit(77);
 $db=Db::connect();$tag=bin2hex(random_bytes(8));$tenant=$project=$user=$urlId=0;$rows=[];
@@ -44,9 +44,38 @@ try{
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$wrong);throw new LogicException('WRONG_URL_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='FORBIDDEN')throw $e;}
  $tooLarge=$report;$tooLarge['demo_padding']=str_repeat('x',PageCheckHistory::MAX_REPORT_BYTES);
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$tooLarge);throw new LogicException('OVERSIZED_REPORT_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='REPORT_TOO_LARGE')throw $e;}
+ // Real reanalysis, preserving the initial HTML-only snapshot and its missing A01.
+ $analyzeHttp=static fn(int $code)=>PageReportPipeline::analyze($html,$url,$code,[
+  'source'=>'HTTP_CAPTURE','requested_url'=>$url,'responses'=>[['url'=>$url,'status'=>$code]]
+ ]);
+ $errorReport=$analyzeHttp(404);
+ $bad=$errorReport;
+ $bad['canonical_factor_report']['factors']['A01']['evidence']['final_status']=201;
+ try{
+  PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$bad);
+  throw new LogicException('INCONSISTENT_A01_SAVED');
+ }catch(InvalidArgumentException $e){
+  if($e->getMessage()!=='INCONSISTENT_A01_MEASUREMENT')throw $e;
+ }
+ if(count(PageCheckHistory::recent($db,$tenant,$project,$urlId))!==2)throw new RuntimeException('INVALID_A01_ROW_CREATED');
+ $failedId=PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$errorReport);
+ $fixedId=PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$analyzeHttp(200));
+ $history=PageCheckHistory::latestPair($db,$tenant,$project,$urlId);
+ foreach([[$failedId,404,'NEEDS_REVIEW'],[$fixedId,200,'OBSERVED']] as $i=>[$expectedId,$code,$state]){
+  $snapshot=$history[$i]['report'];
+  PageReportIntegrity::validate($snapshot);
+  $a01=$snapshot['canonical_factor_report']['factors']['A01'];
+  $findings=array_column($snapshot['actionable_summary']['findings'],'id');
+  if($history[$i]['id']!==$expectedId||$a01['status']!==$state||$a01['evidence']['final_status']!==$code
+     ||in_array('http_status',$findings,true)!==($code===404))throw new RuntimeException('A01_HISTORY_MISMATCH');
+  foreach([[$tenant+1,$project,$urlId],[$tenant,$project+1,$urlId],[$tenant,$project,$urlId+1]] as [$t,$p,$u]){
+   if(PageCheckHistory::reportById($db,$t,$p,$u,$expectedId)!==null)throw new RuntimeException('A01_SCOPE_LEAK');
+  }
+ }
+ if(PageCheckHistory::reportById($db,$tenant,$project,$urlId,$id)['report']!=$report)throw new RuntimeException('ORIGINAL_REPORT_CHANGED');
  $db->prepare('UPDATE project_memberships SET revoked_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND user_id=?')->execute([$tenant,$project,$user]);
  try{PageCheckHistory::save($db,$tenant,$project,$urlId,$user,$report);throw new LogicException('REVOKED_MEMBER_ACCEPTED');}catch(RuntimeException $e){if($e->getMessage()!=='FORBIDDEN')throw $e;}
- $output=['scope'=>'DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance','report_bytes'=>strlen(json_encode($report)),'checks'=>['canonical_rows_preserved'=>count($rows)===349,'wrong_url_rejected'=>true,'oversize_rejected'=>true,'revoked_writer_rejected'=>true,'rerun_history_pair'=>true,'snapshot_order'=>true,'unknown_report_rejected'=>true],'factors'=>$rows];
+ $output=['scope'=>'DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance','report_bytes'=>strlen(json_encode($report)),'checks'=>['a01_reanalysis_404_to_200'=>true,'a01_scope_isolation'=>true,'a01_corrupt_write_rejected'=>true,'canonical_rows_preserved'=>count($rows)===349,'wrong_url_rejected'=>true,'oversize_rejected'=>true,'revoked_writer_rejected'=>true,'rerun_history_pair'=>true,'snapshot_order'=>true,'unknown_report_rejected'=>true],'factors'=>$rows];
  // Keep verification history immutable. A caller can redirect the full receipt to a fresh path.
  $receipt=in_array('--json',$argv,true)
      ? $output

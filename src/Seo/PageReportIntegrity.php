@@ -22,5 +22,39 @@ final class PageReportIntegrity {
    if(!is_string($check['evidence']??null))throw new \InvalidArgumentException('INVALID_CHECK_EVIDENCE');
   }
   if(($report['issues']??null)!==$issues||($report['passed']??null)!==$passed||($report['checks_total']??null)!==count($checks))throw new \InvalidArgumentException('REPORT_COUNT_MISMATCH');
+  // Legacy PageAnalyzer reports have no canonical section. Pipeline reports
+  // must keep their HTTP check, provenance and A01 observation together.
+  if(array_key_exists('canonical_factor_report',$report)||array_key_exists('data_provenance',$report)
+     ||array_key_exists('factor_coverage_summary',$report)){
+   self::validateHttpEvidence($report);
+  }
+ }
+ private static function validateHttpEvidence(array $report):void {
+  $catalog=$report['canonical_factor_report']??null;
+  $item=$catalog['factors']['A01']??null;
+  $origin=$report['data_provenance']['page_html']??null;
+  $captured=$origin==='CAPTURE_BOUND_HTML';
+  $status=$report['http_status'];
+  $success=$status>=200&&$status<300;
+  $check=array_column($report['checks'],null,'id')['http_status']??null;
+  if(($check['status']??null)!==($success?'PASS':'ISSUE')||($check['evidence']??null)!=='HTTP '.$status
+     ||($item['factor_id']??null)!=='A01'||(!$captured&&$origin!=='SUPPLIED_HTML')
+     ||($catalog['sources']??null)!==($captured?['HTML_ONLY','HTTP_CAPTURE']:['HTML_ONLY'])){
+   throw new \InvalidArgumentException('INCONSISTENT_HTTP_EVIDENCE');
+  }
+  $evidence=$item['evidence']??null;
+  if(!$captured){
+   if(($item['status']??null)!=='NOT_MEASURED'||!array_key_exists('source',$item)
+      ||$item['source']!==null||$evidence!==[]){
+    throw new \InvalidArgumentException('UNSUPPORTED_A01_MEASUREMENT');
+   }
+   return;
+  }
+  $count=$evidence['response_count']??null;
+  if(($item['source']??null)!=='HTTP_CAPTURE'||($item['status']??null)!==($success?'OBSERVED':'NEEDS_REVIEW')
+     ||($evidence['final_status']??null)!==$status||($evidence['terminal_success']??null)!==$success
+     ||!is_int($count)||$count<1||$count>20){
+   throw new \InvalidArgumentException('INCONSISTENT_A01_MEASUREMENT');
+  }
  }
 }
