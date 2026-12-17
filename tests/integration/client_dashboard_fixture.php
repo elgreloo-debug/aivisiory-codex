@@ -20,7 +20,7 @@ try{
  $db->prepare('INSERT INTO project_urls (tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')->execute([$t,$p,'https://large.example/Проект/Блог',random_bytes(32)]);
  $id=$db->lastInsertId();
  $stmt=$db->prepare("INSERT INTO seo_page_checks(tenant_id,project_id,url_id,user_id,checked_at,http_status,issues,passed,report_json) VALUES(?,?,?,?,?,200,?,4,'{}')");
-  for($i=1;$i<=52;$i++){
+  for($i=1;$i<=51;$i++){
   $date=(new DateTimeImmutable('2025-12-31 12:00:00'))->modify("+$i days");
   $stmt->execute([$t,$p,$id,$u,$date->format('Y-m-d H:i:s'),$i%2]);
  }
@@ -32,7 +32,14 @@ try{
  $urlId=(int)$db->lastInsertId();
  $html='<html><head><title>Example title</title></head><body><img src="/test.png"></body></html>';
  $sample=AIVisiory\Seo\PageAnalyzer::analyze($html,$url);
+ $prior=AIVisiory\Seo\PageAnalyzer::analyze($html,$url,404);
+ $old=AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$urlId,$u,$prior);
+ putenv("BASELINE=$old");
+ putenv("URLID=$urlId");
  $check=AIVisiory\Seo\PageCheckHistory::save($db,$t,$p,$urlId,$u,$sample);
+ $snapshot=$db->prepare('SELECT report_json FROM seo_page_checks WHERE id=? AND tenant_id=?');
+ $snapshot->execute([$check,$t]);
+ $before=$snapshot->fetchColumn();
  putenv("SAVED_CHECK=$check");
  require_once 'src/ServiceWorkbench/Store.php';
  $payload=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
@@ -62,6 +69,8 @@ try{
  if(!$probe)throw new RuntimeException('SERVER_NOT_READY');
  putenv("DASHBOARD_ADDRESS=$address");
  exec('python3 tests/integration/client_dashboard_browser.py',$lines,$exit);
+ $snapshot->execute([$check,$t]);
+ if(!$before||$before!==$snapshot->fetchColumn())throw new RuntimeException('REPORT_CHANGED');
 }finally{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}
  foreach([$sid,$reader??null] as $session){
@@ -70,7 +79,7 @@ try{
   session_start(Security::sessionOptions(false));
   session_destroy();
  }
- foreach(['service_runs','seo_page_checks','project_urls'] as $table)$db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$t]);
+ foreach(['seo_action_progress','service_runs','seo_page_checks','project_urls'] as $table)$db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$t]);
  $f->cleanup();
 }
 echo implode(PHP_EOL,$lines).PHP_EOL;

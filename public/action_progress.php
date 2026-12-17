@@ -40,12 +40,24 @@ try {
  $db=Db::connect();
  $tenant=$identity['tenant_id'];$user=$identity['user_id'];$project=$ids['project_id'];$url=$ids['url_id'];
  if(!Security::projectAccess($db,$tenant,$user,$project)||!Security::urlAccess($db,$tenant,$project,$url))throw new RuntimeException('FORBIDDEN');
+ $active=$db->prepare('SELECT id FROM projects WHERE tenant_id=? AND id=? AND archived_at IS NULL');
+ $active->execute([$tenant,$project]);
+ if(!$active->fetchColumn())throw new RuntimeException('FORBIDDEN');
  $stored=PageCheckHistory::reportById($db,$tenant,$project,$url,$ids['check_id']);
  if($stored===null){http_response_code(404);echo json_encode(['error'=>'REPORT_NOT_FOUND']);exit;}
  $report=$stored['report'];
  // Keep the original snapshot intact and support both action-plan layouts.
  if(!isset($report['action_plan'])&&is_array($report['actionable_summary']['action_plan']??null)){
   $report['action_plan']=$report['actionable_summary']['action_plan'];
+ }
+ // Legacy PageAnalyzer snapshots have checks but no precomputed action plan.
+ // Rebuild only validated plans in memory, retaining the original evidence and identifiers.
+ if(!array_key_exists('action_plan',$report)&&!isset($report['actionable_summary'])&&($report['source']??null)==='LIVE_HTML'){
+  require_once __DIR__.'/../src/Seo/PageReportPresenter.php';
+  try{
+   \AIVisiory\Seo\PageReportIntegrity::validate($report);
+   $report['action_plan']=\AIVisiory\Seo\PageReportPresenter::build($report)['action_plan'];
+  }catch(InvalidArgumentException $invalid){/* Unsupported historical format. */}
  }
  require_once __DIR__.'/../src/Seo/A01Presentation.php';
  $lang=match($_GET['lang']??'en'){'ru'=>'ru','ua','uk'=>'uk',default=>'en'};
@@ -64,13 +76,35 @@ try {
  }
  $repo=new ActionProgressRepository($db);
  if($method==='POST'){
-  // Do not let an old open report overwrite task state for a newer page check.
-  ActionReportFreshness::requireLatest($ids['check_id'], ActionReportFreshness::latestCheckId($db,$tenant,$project,$url)??0);
   $finding=$input['finding_id']??null;$status=$input['status']??null;
   if(!is_string($finding)||!is_string($status))throw new InvalidArgumentException('INVALID_ACTION');
-  $report=$repo->save($tenant,$project,$url,$user,$report,$finding,$status);
+  // Hold the membership and latest URL check locks through the progress write.
+  $db->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+  $db->beginTransaction();
+  try{
+   Security::lockProjectAccess($db,$tenant,$user,$project);
+   $lock=$db->prepare('SELECT u.id FROM project_urls u JOIN projects p ON p.tenant_id=u.tenant_id AND p.id=u.project_id WHERE u.tenant_id=? AND u.project_id=? AND u.id=? AND p.archived_at IS NULL FOR UPDATE');
+   $lock->execute([$tenant,$project,$url]);
+   if(!$lock->fetchColumn())throw new RuntimeException('FORBIDDEN');
+   $last=$db->prepare('SELECT id FROM seo_page_checks WHERE tenant_id=? AND project_id=? AND url_id=? ORDER BY id DESC LIMIT 1 FOR UPDATE');
+   $last->execute([$tenant,$project,$url]);
+   $latest=(int)$last->fetchColumn();
+   ActionReportFreshness::requireLatest($ids['check_id'],$latest);
+   $report=$repo->save($tenant,$project,$url,$user,$report,$finding,$status);
+   $db->commit();
+  }catch(Throwable $failure){
+   if($db->inTransaction())$db->rollBack();
+   throw $failure;
+  }
  }else $report=ActionProgress::apply($report,$repo->load($tenant,$project,$url,$user));
- echo json_encode(['status'=>'OK','check_id'=>$ids['check_id'],'action_plan'=>$report['action_plan'],'completion'=>$report['completion'],'a01'=>$a01,'factor_coverage'=>StoredFactorCoverage::read($report)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
+ $checks=[];
+ foreach($report['checks']??[] as $check){
+  if(!is_array($check)||!is_string($check['id']??null)||!is_string($check['evidence']??null))continue;
+  $checks[]=array_intersect_key($check,array_flip(['id','status','evidence','recommendation']));
+ }
+ echo json_encode(['status'=>'OK','check_id'=>$ids['check_id'],'latest_check_id'=>$latest,
+  'snapshot'=>['url'=>$report['url']??'','checked_at'=>$stored['checked_at'],'checks'=>$checks],
+  'action_plan'=>$report['action_plan'],'completion'=>$report['completion'],'a01'=>$a01,'factor_coverage'=>StoredFactorCoverage::read($report)],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);
 }catch(\DomainException $e){http_response_code(409);echo json_encode(['error'=>'STALE_REPORT']);}
 catch(InvalidArgumentException $e){http_response_code(422);echo json_encode(['error'=>'INVALID_REQUEST']);}
 catch(Throwable $e){

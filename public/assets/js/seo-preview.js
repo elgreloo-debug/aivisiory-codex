@@ -1,33 +1,4 @@
-(() => { 'use strict'; const cfgEl=document.getElementById('seo-config');if(!cfgEl)return;const cfg=JSON.parse(cfgEl.textContent);const result=document.getElementById('result');if(!result)return;const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=String(text);return node;};// Translate known analyzer templates only. Never translate user titles, URLs or custom recommendations.
-const locale=document.documentElement.lang;
-const advice={
- http_status:['Проверьте HTTP-статус и доступность страницы.','Check the HTTP status and page availability.','Перевірте HTTP-статус і доступність сторінки.'],
- title:['Добавьте уникальный информативный title ориентировочно 15–65 символов.','Write a unique, informative title of about 15–65 characters.','Додайте унікальний інформативний заголовок title обсягом приблизно 15–65 символів.'],
- meta_description:['Добавьте содержательное meta description (ориентир 50–170 символов).','Write a meaningful meta description of about 50–170 characters.','Додайте змістовний метаопис обсягом приблизно 50–170 символів.'],
- h1:['Используйте один основной заголовок H1 на странице.','Use one main H1 heading on the page.','Використовуйте один основний заголовок H1 на сторінці.'],
- canonical:['Проверьте необходимость и добавьте корректный canonical URL.','Check whether a canonical URL is needed and add the correct one.','Перевірте потребу в канонічній URL-адресі та додайте її за потреби.'],
- image_alt:['Добавьте осмысленный alt информативным изображениям; декоративным допустим пустой alt.','Describe informative images with alt text. Decorative images can have empty alt text.','Додайте змістовний alt до інформативних зображень. Для декоративних зображень alt може бути порожнім.'],
- html_lang:['Укажите lang на элементе html.','Set the lang attribute on the html element.','Укажіть атрибут lang для елемента html.'],
- viewport:['Добавьте meta viewport для адаптивного отображения.','Add a viewport meta tag for responsive display.','Додайте метатег viewport для адаптивного відображення.']
-};
-function localCheck(c,report){
- const column=locale==='en'?1:locale==='uk'?2:0;
- if(!column||!Object.hasOwn(advice,c.id))return c;
- const copy={...c},phrases=advice[c.id],uk=column===2;
- if(c.recommendation===phrases[0])copy.recommendation=phrases[column];
- const text=String(c.evidence);
- if(c.id==='h1'&&/^Количество H1: [0-9]+$/.test(text))copy.evidence=text.replace('Количество H1:',uk?'Кількість H1:':'H1 count:');
- if(c.id==='image_alt'&&/^Изображений: [0-9]+, без атрибута alt: [0-9]+$/.test(text)){
-  copy.evidence=text.replace('Изображений:',uk?'Зображень:':'Images:').replace('без атрибута alt:',uk?'без атрибута alt:':'missing alt:');
- }
- if(c.id==='html_lang'&&text.startsWith('Язык HTML: ')){
-  copy.evidence=text==='Язык HTML: не указан'?(uk?'Мову HTML не вказано':'HTML language not specified'):text.replace('Язык HTML:',uk?'Мова HTML:':'HTML language:');
- }
- const prefix={title:'Title',meta_description:'Description',canonical:'Canonical',viewport:'Viewport'}[c.id];
- const value=c.id==='meta_description'?report.description:report[c.id];
- if(prefix&&text===prefix+': отсутствует'&&value!=='отсутствует')copy.evidence=prefix+(uk?': немає':': missing');
- return copy;
-}
+(() => { 'use strict'; const cfgEl=document.getElementById('seo-config');if(!cfgEl)return;const cfg=JSON.parse(cfgEl.textContent);const result=document.getElementById('result');if(!result)return;const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=String(text);return node;};const localCheck=window.AIVisioryCheckText.localCheck;
 const render=(data)=>{result.replaceChildren(el('h2','', cfg.copy.result));const report=data.report;if(!report){result.append(el('p','issue',cfg.copy.unavailable));return;}result.append(el('p','muted',report.url),el('p','',cfg.copy.checked+report.checked_at+cfg.copy.passed+report.passed+cfg.copy.issues+report.issues));const ul=el('ul','result-list');for(const original of report.checks||[]){const c=localCheck(original,report);const li=el('li');li.append(el('strong',c.status==='PASS'?'pass':'issue',(c.status==='PASS'?'✓ ':'! ')+c.id),el('p','fact',c.evidence));if(c.recommendation)li.append(el('p','',c.recommendation));ul.append(li);}if(report.score_status==='CALCULATED'&&Number.isInteger(report.score)){result.append(el('h3','','AIVisiory HTML Score: '+report.score+' / 100'),el('p','muted',cfg.copy.scoreScope));const breakdown=el('ul','result-list');for(const item of report.criteria||[]){breakdown.append(el('li','',item.id+': '+item.earned+' / '+item.weight+cfg.copy.points));}result.append(breakdown);}else{result.append(el('p','muted',cfg.copy.scoreError));}const summary=report.actionable_summary;if(summary&&Array.isArray(summary.findings)){const heading=el('h3','',cfg.copy.advice);result.append(heading);const stats=summary.priorities||{};result.append(el('p','muted',cfg.copy.critical+(stats.critical||0)+cfg.copy.high+(stats.high||0)+cfg.copy.medium+(stats.medium||0)));if(summary.next_action)result.append(el('p','next-action',cfg.copy.next+summary.next_action));const actions=el('ol','result-list');for(const item of summary.findings){const li=el('li');li.append(el('strong','issue',String(item.priority||'')+' · '+String(item.id||'')),el('p','fact',String(item.evidence||'')),el('p','',String(item.recommendation||'')));actions.append(li);}result.append(actions);}const canonical=report.canonical_factor_report;if(canonical&&canonical.factors){const factors=Object.values(canonical.factors);const counts=canonical.counts||{};const measured=factors.filter(f=>f&&['OBSERVED','NEEDS_REVIEW'].includes(f.status));const section=el('details','factor-evidence');section.append(el('summary','',cfg.copy.evidence+measured.length+cfg.copy.of+(canonical.canonical_total||349)+cfg.copy.observed));section.append(el('p','muted',cfg.copy.limits+(counts.NOT_MEASURED||0)+cfg.copy.unconfirmed));const list=el('ul','result-list');for(const factor of measured){const li=el('li');li.append(el('strong',factor.status==='NEEDS_REVIEW'?'issue':'',String(factor.factor_id||'')+' · '+String(factor.name||factor.factor_id||'')));li.append(el('p','muted',cfg.copy.status+String(factor.status||'')+cfg.copy.source+String(factor.source||cfg.copy.unknown)));const evidence=el('pre','fact',JSON.stringify(factor.evidence||{},null,2));li.append(evidence);if(factor.limitation)li.append(el('p','muted',cfg.copy.limit+String(factor.limitation)));if(factor.recommendation&&factor.recommendation.text)li.append(el('p','',String(factor.recommendation.text)));list.append(li);}section.append(list);result.append(section);}const signals=report.html_signals;if(signals){result.append(el('h3','',cfg.copy.signals));const details=el('ul','result-list');const links=signals.links||{};details.append(el('li','',cfg.copy.internal+(links.internal||0)+cfg.copy.external+(links.external||0)+cfg.copy.fragments+(links.fragment||0)));const schema=signals.structured_data||{};details.append(el('li','',cfg.copy.validJson+(schema.valid_json||0)+cfg.copy.invalidJson+(schema.invalid_json||0)));const images=signals.images||{};details.append(el('li','',cfg.copy.images+(images.total||0)+cfg.copy.missingAlt+(images.missing_alt_attribute||0)));details.append(el('li','',cfg.copy.indexing));result.append(details);}result.append(ul,el('p','muted',cfg.copy.saved));};
 const openSaved=async(urlId,checkId)=>{
   const pending=el('p','muted',cfg.copy.loading);
@@ -38,7 +9,13 @@ const openSaved=async(urlId,checkId)=>{
     const response=await fetch(cfg.history_endpoint+'?'+q,{credentials:'same-origin',cache:'no-store'});
     if(!response.ok)throw Error('REPORT_UNAVAILABLE');
     const saved=await response.json();
-    if(result.contains(pending))render(saved);
+    if(result.contains(pending)){
+      render(saved);
+      const link=el('a','',({en:'Manage recommendations',ru:'Управление рекомендациями',uk:'Керування рекомендаціями'})[document.documentElement.lang]);
+      q.set('lang',document.documentElement.lang);
+      link.href='/aivisiory/seo-action-workspace?'+q;
+      link.id='manage-actions';result.prepend(link);
+    }
   } catch {
     if(result.contains(pending))result.replaceChildren(el('p','issue',cfg.copy.reportError));
   }

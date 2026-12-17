@@ -50,7 +50,7 @@ try {
  $csrf=Security::csrfToken();
 } catch(Throwable $e){error_log('SEO preview unavailable: '.get_class($e));http_response_code(503);echo $copy['error'];exit;}
 ?>
-<!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$copy["title"]?></title><link rel="stylesheet" href="/aivisiory/assets/css/seo-preview.css"><script src="/aivisiory/assets/js/seo-preview.js" defer></script><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head>
+<!doctype html><html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=$copy["title"]?></title><link rel="stylesheet" href="/aivisiory/assets/css/seo-preview.css"><script src="/aivisiory/assets/js/seo-check-text.js" defer></script><script src="/aivisiory/assets/js/seo-preview.js" defer></script><link rel="icon" type="image/svg+xml" href="/aivisiory/assets/favicon.svg"></head>
 <body><main class="wrap"><nav><a href="<?=esc($dashboard)?>">← <?=$copy["dashboard"]?></a><span>AIVisiory · SEO</span></nav>
 <?php require_once __DIR__.'/../src/Navigation/Breadcrumbs.php'; echo \AIVisiory\Navigation\Breadcrumbs::render([\AIVisiory\Navigation\Breadcrumbs::home($lang),['label'=>$copy['dashboard'],'url'=>'/aivisiory/dashboard?lang='.$lang.($selected?'&project_id='.(int)$selected:'')],['label'=>$copy['heading']]],$lang); ?><h1><?=$copy["heading"]?></h1><p class="muted"><?=$copy["intro"]?></p>
 <form method="get" class="picker"><label for="project_id"><?=$copy["project"]?></label><select name="project_id" id="project_id">

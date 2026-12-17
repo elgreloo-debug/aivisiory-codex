@@ -22,6 +22,9 @@ try {
  if(!$project||!$urlId)throw new \InvalidArgumentException('INVALID_SELECTION');
  $db=Db::connect();
  if(!Security::projectAccess($db,$identity['tenant_id'],$identity['user_id'],$project)||!Security::urlAccess($db,$identity['tenant_id'],$project,$urlId))throw new \RuntimeException('FORBIDDEN');
+ $active=$db->prepare('SELECT id FROM projects WHERE tenant_id=? AND id=? AND archived_at IS NULL');
+ $active->execute([$identity['tenant_id'],$project]);
+ if(!$active->fetchColumn())throw new \RuntimeException('FORBIDDEN');
  $pair=PageCheckHistory::latestPair($db,$identity['tenant_id'],$project,$urlId);
  if(count($pair)<2){echo json_encode(['status'=>'INSUFFICIENT_HISTORY','verified'=>[],'unresolved'=>[]]);exit;}
  $result=FixVerification::verify($pair[0],$pair[1]);
