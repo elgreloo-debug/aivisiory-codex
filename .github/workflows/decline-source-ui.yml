@@ -1,17 +1,15 @@
 name: Decline source forms
 on:
   workflow_dispatch:
-    inputs:
-      firefox_pointer:
-        type: boolean
-        description: Reproduce the open Firefox pointer timeout after duplicate filter validation
-        default: true
 permissions:
   contents: read
 jobs:
   isolated-forms:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    env:
+      DECLINE_ARTIFACTS: ${{ github.workspace }}/decline-artifacts
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/decline-browsers
     steps:
       - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
@@ -19,26 +17,44 @@ jobs:
           php-version: '8.3'
           extensions: mbstring
           coverage: none
-      - name: Install browser engines
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tests/requirements-decline-ui.txt
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
+          key: decline-ubuntu24-${{ runner.arch }}-${{ hashFiles('tests/requirements-decline-ui.txt') }}
+      - name: Install test dependencies
         run: |
-          python3 -m venv "$RUNNER_TEMP/browser"
-          source "$RUNNER_TEMP/browser/bin/activate"
-          pip install playwright==1.56.0
+          python -m pip install -q -r tests/requirements-decline-ui.txt
           python -m playwright install --with-deps chromium firefox webkit
-      - name: Test both source forms at two widths in three languages
+          node --check public/assets/js/service-workbench.js
+      - name: Playwright source forms
         run: |
-          source "$RUNNER_TEMP/browser/bin/activate"
-          for engine in webkit chromium firefox; do
+          for engine in chromium webkit firefox; do
             export DECLINE_BROWSER="$engine"
-            python tests/browser_decline_source_form_20261117.py
+            timeout -k 5s 90s python tests/browser_decline_source_form_20261117.py
             if [[ "$engine" == firefox ]]; then
-              DECLINE_RECOVERY=keyboard python tests/browser_decline_source_builder_20261117.py
-              if [[ "${{ inputs.firefox_pointer }}" == false ]]; then
-                echo "::warning::Firefox pointer recovery is unverified. Only keyboard recovery requested."
-                continue
-              fi
-              DECLINE_HEADED=1 timeout --kill-after=5s 90s xvfb-run -a python tests/browser_decline_source_builder_20261117.py
-              continue
+              DECLINE_RECOVERY=keyboard timeout -k 5s 90s python tests/browser_decline_source_builder_20261117.py
+              DECLINE_HEADED=1 timeout -k 5s 90s xvfb-run -a python tests/browser_decline_source_builder_20261117.py
+            else
+              timeout -k 5s 90s python tests/browser_decline_source_builder_20261117.py
             fi
-            python tests/browser_decline_source_builder_20261117.py
           done
+      - name: Independent system Firefox with GeckoDriver
+        if: ${{ !cancelled() }}
+        run: |
+          firefox --version
+          geckodriver --version
+          timeout -k 5s 120s python tests/selenium_decline_source.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decline-source-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 7
+          path: |
+            ${{ env.DECLINE_ARTIFACTS }}/**/*.png
+            ${{ env.DECLINE_ARTIFACTS }}/**/browser.json
+            ${{ env.DECLINE_ARTIFACTS }}/**/result.json

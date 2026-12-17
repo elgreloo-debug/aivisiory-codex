@@ -111,7 +111,45 @@
   const group=document.createElement('fieldset'),legend=document.createElement('legend');group.id='service-source-builder';legend.textContent=w[0];group.append(legend);const controls={};
   for(const [i,key] of ['property','timezone','filters','complete','sampled'].entries()){const label=document.createElement('label'),input=document.createElement(key==='filters'?'textarea':key==='sampled'?'select':'input');label.append(document.createTextNode(w[i+1]));input.id='service-source-'+key;if(key==='sampled'){for(const [value,text] of [['','—'],['true',w[6]],['false',w[7]]]){const option=document.createElement('option');option.value=value;option.textContent=text;input.append(option);}}else if(key!=='filters')input.type=key==='complete'?'checkbox':'text';if(key==='filters')input.rows=3;label.append(input);group.append(label);controls[key]=input;}
   const hint=document.createElement('p');hint.id='service-source-builder-hint';hint.textContent=w[9];group.append(hint);for(const input of Object.values(controls))input.setAttribute('aria-describedby',hint.id);
-  const button=document.createElement('button');button.type='button';button.textContent=w[8];button.id='service-source-apply';button.addEventListener('click',()=>{const filters=Object.create(null);controls.filters.setCustomValidity('');for(const line of controls.filters.value.split(/\r?\n/)){if(!line.trim())continue;const i=line.indexOf('='),key=line.slice(0,i).trim(),value=line.slice(i+1).trim();if(i<1||!key||!value||Object.hasOwn(filters,key)){controls.filters.setCustomValidity(w[10]);controls.filters.reportValidity();controls.filters.focus();return;}filters[key]=value;}for(const key of ['property','timezone','complete','sampled']){const input=controls[key];input.setCustomValidity((key==='complete'?!input.checked:!input.value.trim())?w[9]:'');if(!input.reportValidity()){input.focus();return;}}carrier.value=JSON.stringify({property:controls.property.value.trim(),timezone:controls.timezone.value.trim(),filters,complete:controls.complete.checked,sampled:controls.sampled.value==='true'});delete carrier.dataset.profileFromJson;carrier.dispatchEvent(new Event('input',{bubbles:true}));carrier.focus();});group.append(button);host.append(group);
+  // Keep errors in the form. A native validation popup can intercept subsequent pointer events.
+  const error=document.createElement('p');
+  error.id='service-source-error';
+  error.setAttribute('role','alert');
+  group.append(error);
+  let invalid=null;
+  function clearError(){
+   if(!invalid)return;
+   invalid.setCustomValidity('');
+   invalid.removeAttribute('aria-invalid');
+   invalid.setAttribute('aria-describedby',hint.id);
+   error.textContent='';
+   invalid=null;
+  }
+  function reject(input,message){
+   invalid=input;
+   input.setCustomValidity(message);
+   input.setAttribute('aria-invalid','true');
+   input.setAttribute('aria-describedby',hint.id+' '+error.id);
+   error.textContent=message;
+   input.focus();
+  }
+  group.addEventListener('input',event=>{if(event.target===invalid)clearError();});
+  const button=document.createElement('button');
+  button.type='button';button.textContent=w[8];button.id='service-source-apply';
+  button.addEventListener('click',()=>{
+   clearError();
+   const filters=Object.create(null);
+   for(const line of controls.filters.value.split(/\r?\n/)){
+    if(!line.trim())continue;
+    const i=line.indexOf('='),key=line.slice(0,i).trim(),value=line.slice(i+1).trim();
+    if(i<1||!key||!value||Object.hasOwn(filters,key))return reject(controls.filters,w[10]);
+    filters[key]=value;
+   }
+   for(const key of ['property','timezone','complete','sampled']){
+    const input=controls[key];
+    if(key==='complete'?!input.checked:!input.value.trim())return reject(input,w[9]);
+   }
+   carrier.value=JSON.stringify({property:controls.property.value.trim(),timezone:controls.timezone.value.trim(),filters,complete:controls.complete.checked,sampled:controls.sampled.value==='true'});delete carrier.dataset.profileFromJson;carrier.dispatchEvent(new Event('input',{bubbles:true}));carrier.focus();});group.append(button);host.append(group);
  }
  function syncSourceBuilder(){const group=by('service-source-builder'),carrier=by('service-field-_source_context');if(group&&carrier)group.disabled=carrier.disabled;}
  function contentFields(host,carrier,lang){

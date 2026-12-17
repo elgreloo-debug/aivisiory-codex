@@ -1,29 +1,27 @@
-"""Actual production form renderer/collector in isolated Chromium, no HTTP or API."""
+"""Actual production form renderer/collector in an isolated browser, no HTTP or API."""
 from pathlib import Path
-import json, os, subprocess, tempfile
+import json, os, tempfile
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1]
+from decline_source_fixture import FORM, INIT, schema, functions, collector
 if not __debug__:
  raise RuntimeError('ASSERTIONS_REQUIRED')
-OUT=Path(tempfile.mkdtemp(prefix='decline-source-'))
-schema=json.loads(subprocess.check_output(['php','-r',r'require "src/ServiceWorkbench/FormSchemas.php";echo json_encode(AIVisiory\ServiceWorkbench\FormSchemas::all()["decline_detection"],JSON_THROW_ON_ERROR);'],cwd=ROOT))
-source=(ROOT/'public/assets/js/service-workbench.js').read_text()
-functions=source[source.index(' function sourceScopeBuilder('):source.index(' function attributedCountValue(')]
-functions+=source[source.index(' function historyDecimal('):source.index(' function preflightHistory(')]
-collector=next(line for line in source.splitlines() if line.startswith(' function collectProfileData('))
 checks=0
 payloads=[]
 engine=os.environ.get('DECLINE_BROWSER','chromium')
 if engine not in ('chromium','firefox','webkit'):
  raise ValueError(engine)
+mode=os.environ.get('DECLINE_RECOVERY','pointer')
+OUT=Path(os.environ.get('DECLINE_ARTIFACTS') or tempfile.mkdtemp())/(Path(__file__).stem+'-'+engine+'-'+mode)
+OUT.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
  browser=getattr(p,engine).launch(headless=os.environ.get('DECLINE_HEADED')!='1',executable_path='/usr/bin/chromium' if engine=='chromium' and Path('/usr/bin/chromium').is_file() and 'CI' not in os.environ else None)
  for lang,width in [(lang,w) for lang in ('en','ru','ua') for w in (390,1280)]:
   page=browser.new_page(viewport={'width':width,'height':844})
   errors=[]
   page.on('pageerror',lambda error:errors.append(str(error)))
-  page.set_content('<form><select id="service-select"><option>decline_detection</option></select><input id="selected-url-id" value="0"><div id="service-html-field"><textarea id="service-html"></textarea></div><div id="service-profile-fields"></div></form>')
-  page.evaluate('''([schema,lang,functions,collector])=>{window.c={lang};window.by=id=>document.getElementById(id);window.branchSelections={};window.profileSchema=()=>{const i=branchSelections.decline_detection||0;return {...schema.branches[i],branches:schema.branches,branchIndex:i}};window.syncQueryField=()=>{};window.syncProfileFields=()=>{};window.clearFieldError=()=>{};window.invalidateFileRead=()=>{};window.eval(functions+collector);renderServiceProfile();}''',[schema,lang,functions,collector])
+  page.set_default_timeout(8000)
+  page.set_content(FORM)
+  page.evaluate(INIT,[schema,lang,functions,collector])
   assert page.locator('#service-field-_source_context').input_value()=='';checks+=1
   field=page.locator('#service-field-_source_context')
   assert field.is_visible() and json.loads(field.get_attribute('placeholder'))=={};checks+=1
@@ -48,8 +46,9 @@ with sync_playwright() as p:
   assert page.locator('#service-source-complete').is_checked() is False;checks+=1
   assert page.locator('#service-source-sampled').input_value()=='';checks+=1
   page.click('#service-source-apply');assert f.input_value()=='';checks+=1
-  # Dismiss the native validation bubble before changing the rejected field.
-  page.keyboard.press('Escape')
+  error=page.locator('#service-source-error')
+  assert error.is_visible() and error.get_attribute('role')=='alert' and error.inner_text();checks+=1
+  assert page.locator('#service-source-property').get_attribute('aria-invalid')=='true';checks+=1
   page.locator('#service-source-property').fill('example.com')
   page.locator('#service-source-timezone').fill('UTC')
   page.locator('#service-source-filters').fill('device=mobile')
@@ -60,20 +59,25 @@ with sync_playwright() as p:
   page.locator('#service-source-filters').fill('device=mobile\ndevice=desktop');page.click('#service-source-apply')
   assert page.locator('#service-source-filters').evaluate('(e)=>!e.checkValidity() && document.activeElement===e');checks+=1
   assert page.evaluate('collectProfileData({})')['_source_context']==actual;checks+=1
-  page.keyboard.press('Escape')
   filters=page.locator('#service-source-filters')
+  assert error.inner_text()==filters.evaluate('e=>e.validationMessage') and error.inner_text();checks+=1
+  assert 'service-source-error' in filters.get_attribute('aria-describedby').split();checks+=1
+  page.screenshot(path=OUT/f'{lang}-{width}-rejected.png',full_page=True)
   filters.click()
   filters.fill('country=UA\ndevice=mobile')
+  assert filters.get_attribute('aria-invalid') is None and not error.inner_text();checks+=1
+  assert page.evaluate('collectProfileData({})')['_source_context']==actual;checks+=1
   apply=page.locator('#service-source-apply')
-  recovery=os.environ.get('DECLINE_RECOVERY','pointer')
+  recovery=mode
   if recovery=='keyboard':
    for _ in range(3):
     page.keyboard.press('Tab')
    assert apply.evaluate('(e)=>document.activeElement===e')
    page.keyboard.press('Enter')
   elif recovery=='pointer':
-   # Move out of the native validation bubble, then follow a real pointer path.
+   # Verify the actual target after the error text has disappeared.
    apply.evaluate("(e)=>e.scrollIntoView({block:'center',behavior:'instant'})")
+   page.evaluate('()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))')
    box=apply.bounding_box()
    assert box and apply.is_enabled()
    x,y=box['x']+box['width']/2,box['y']+box['height']/2
@@ -90,6 +94,7 @@ with sync_playwright() as p:
    raise ValueError(recovery)
   assert filters.evaluate('(e)=>e.checkValidity()');checks+=1
   assert page.evaluate('collectProfileData({})')['_source_context']['filters']=={'country':'UA','device':'mobile'};checks+=1
+  page.screenshot(path=OUT/f'{lang}-{width}-corrected.png',full_page=True)
   payloads.append({'locale':lang,'data':page.evaluate('collectProfileData({})')})
   page.evaluate("by('service-field-_source_context').disabled=true;syncSourceBuilder()")
   assert page.locator('#service-source-apply').is_disabled();checks+=1
