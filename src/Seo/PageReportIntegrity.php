@@ -4,7 +4,7 @@ namespace AIVisiory\Seo;
 /** Validate internally generated reports before durable persistence. */
 final class PageReportIntegrity {
  public static function validate(array $report):void {
-  if(($report['source']??null)!=='LIVE_HTML')throw new \InvalidArgumentException('INVALID_REPORT_SOURCE');
+  if(!in_array($report['source']??null,['LIVE_HTML','HTTP_STATUS_ONLY'],true))throw new \InvalidArgumentException('INVALID_REPORT_SOURCE');
   if(!isset($report['url'])||!is_string($report['url'])||!filter_var($report['url'],FILTER_VALIDATE_URL))throw new \InvalidArgumentException('INVALID_REPORT_URL');
   $parts=parse_url($report['url']);
   if(!is_array($parts)||!in_array(strtolower((string)($parts['scheme']??'')),['http','https'],true)||empty($parts['host'])||isset($parts['user'])||isset($parts['pass'])||isset($parts['fragment'])||!filter_var((string)$parts['host'],FILTER_VALIDATE_DOMAIN,FILTER_FLAG_HOSTNAME)||isset($parts['port'])&&($parts['port']<1||$parts['port']>65535))throw new \InvalidArgumentException('INVALID_REPORT_URL');
@@ -24,7 +24,7 @@ final class PageReportIntegrity {
   if(($report['issues']??null)!==$issues||($report['passed']??null)!==$passed||($report['checks_total']??null)!==count($checks))throw new \InvalidArgumentException('REPORT_COUNT_MISMATCH');
   // Legacy PageAnalyzer reports have no canonical section. Pipeline reports
   // must keep their HTTP check, provenance and A01 observation together.
-  if(array_key_exists('canonical_factor_report',$report)||array_key_exists('data_provenance',$report)
+  if($report['source']==='HTTP_STATUS_ONLY'||array_key_exists('canonical_factor_report',$report)||array_key_exists('data_provenance',$report)
      ||array_key_exists('factor_coverage_summary',$report)){
    self::validateHttpEvidence($report);
    self::validateCaptureTime($report);
@@ -37,7 +37,7 @@ final class PageReportIntegrity {
   $format='Y-m-d\TH:i:s\Z';
   $date=is_string($at)&&strlen($at)===20?\DateTimeImmutable::createFromFormat('!'.$format,$at,new \DateTimeZone('UTC')):false;
   $checked=$report['checked_at']??null;
-  if(($origin['page_html']??null)!=='CAPTURE_BOUND_HTML'||!$date||$date->format($format)!==$at
+  if(!in_array($origin['page_html']??null,['CAPTURE_BOUND_HTML','NOT_ANALYZED'],true)||!$date||$date->format($format)!==$at
      ||!is_string($checked)||$date->getTimestamp()>min(time(),(int)strtotime($checked))){
    throw new \InvalidArgumentException('INVALID_CAPTURE_TIME');
   }
@@ -46,13 +46,19 @@ final class PageReportIntegrity {
   $catalog=$report['canonical_factor_report']??null;
   $item=$catalog['factors']['A01']??null;
   $origin=$report['data_provenance']['page_html']??null;
-  $captured=$origin==='CAPTURE_BOUND_HTML';
+  $only=$report['source']==='HTTP_STATUS_ONLY';
+  if($only&&($origin!=='NOT_ANALYZED'||$report['http_status']<400||$report['checks_total']!==1
+     ||!isset($report['data_provenance']['http_observed_at'])||($catalog['measured_count']??null)!==1
+     ||($report['factor_coverage_summary']['measured_total']??null)!==1)){
+   throw new \InvalidArgumentException('INVALID_HTTP_ONLY_REPORT');
+  }
+  $captured=$only||$origin==='CAPTURE_BOUND_HTML';
   $status=$report['http_status'];
   $success=$status>=200&&$status<300;
   $check=array_column($report['checks'],null,'id')['http_status']??null;
   if(($check['status']??null)!==($success?'PASS':'ISSUE')||($check['evidence']??null)!=='HTTP '.$status
      ||($item['factor_id']??null)!=='A01'||(!$captured&&$origin!=='SUPPLIED_HTML')
-     ||($catalog['sources']??null)!==($captured?['HTML_ONLY','HTTP_CAPTURE']:['HTML_ONLY'])){
+     ||($catalog['sources']??null)!==($only?['HTTP_CAPTURE']:($captured?['HTML_ONLY','HTTP_CAPTURE']:['HTML_ONLY']))){
    throw new \InvalidArgumentException('INCONSISTENT_HTTP_EVIDENCE');
   }
   $evidence=$item['evidence']??null;

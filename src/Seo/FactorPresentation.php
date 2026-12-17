@@ -20,6 +20,25 @@ final class FactorPresentation {
   return ['html_modified_dates'=>$dates[$lang],'site_graph'=>['limitations'=>$graphLimits,'recommendations'=>$recommendations],'html_local'=>$html[$lang],'html_schema'=>$schema[$lang],'limitations'=>$limits,'recommendations'=>$recommendations,'states'=>$states,'html_metadata'=>MetadataFactorPresentation::dictionary($lang)];
  }
  public static function check(array $check,string $lang):array {
+  if(($check['code']??null)==='HTTP_STATUS'&&($check['source']??null)==='USER_SUPPLIED_HTTP_CAPTURE'
+     &&in_array('A01',$check['factors']??[],true)&&is_int($check['evidence']['status']??null)){
+   $status=$check['evidence']['status'];
+   $check['observed_at']=$check['evidence']['observed_at']??null;
+   $check['code']='A01 · HTTP '.$status;
+   $check['display_status']=match($lang){
+    'ru'=>$status>=200&&$status<300?'Успешный ответ':'Требует проверки',
+    'uk','ua'=>$status>=200&&$status<300?'Успішна відповідь':'Потребує перевірки',
+    default=>$status>=200&&$status<300?'Successful response':'Needs review'
+   };
+   [$limit,$ok,$review]=match($lang){
+    'ru'=>['Один предоставленный ответ. Текущий статус и индексация не подтверждены.','Проверьте, что ответ соответствует назначению страницы.','Проверьте адрес и доступность страницы, затем повторите запрос.'],
+    'uk','ua'=>['Одна надана відповідь. Поточний статус та індексацію не підтверджено.','Переконайтеся, що відповідь відповідає призначенню сторінки.','Перевірте адресу й доступність сторінки, потім повторіть запит.'],
+    default=>['One supplied response. Current status and indexing are unverified.','Confirm the response matches the intended page.','Check the URL and page availability, then repeat the request.']
+   };
+   $check['limitation']=$limit;
+   $check['recommendation']=$status>=200&&$status<300?$ok:$review;
+   return $check;
+  }
   if(($check['code']??null)==='D18'&&($check['source']??null)==='HTML_ONLY'&&($check['evidence']['measurement_version']??null)==='modified-dates-20261110'&&in_array($check['status']??null,['OBSERVED','NEEDS_REVIEW','NOT_MEASURED'],true)){
    static $dates=null;$dates??=json_decode(file_get_contents(dirname(__DIR__,2).'/config/modified_date_display_20261110.json'),true,32,JSON_THROW_ON_ERROR);$locale=$lang==='ua'?'uk':(in_array($lang,['en','ru','uk'],true)?$lang:'en');$check['limitation']=$dates[$locale]['limitation'];$check['recommendation']=$dates[$locale][$check['status']];$check['display_status']=self::dictionary($locale)['states'][$check['status']];return $check;
   }

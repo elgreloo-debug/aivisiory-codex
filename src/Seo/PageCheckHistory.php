@@ -49,7 +49,7 @@ final class PageCheckHistory {
   $row=$q->fetch(\PDO::FETCH_ASSOC);
   if(!is_array($row))return null;
   $report=json_decode((string)$row['report_json'],true,64,JSON_THROW_ON_ERROR);
-  if(!is_array($report)||($report['source']??null)!=='LIVE_HTML')throw new \RuntimeException('INVALID_STORED_REPORT');
+  if(!is_array($report)||!in_array($report['source']??null,['LIVE_HTML','HTTP_STATUS_ONLY'],true))throw new \RuntimeException('INVALID_STORED_REPORT');
   return ['id'=>(int)$row['id'],'checked_at'=>(string)$row['checked_at'],'report'=>$report];
  }
  public static function recent(\PDO $db,int $tenant,int $project,int $urlId,int $limit=10):array {

@@ -20,6 +20,7 @@ final class PdfText {
  public static function evidence(array $e,string $lang):array {
   $t=MetricText::labels($lang);$out=[];$remaining=100;$omitted=false;
   foreach($e as $key=>$value){
+   if($key==='status'&&is_int($value)&&isset($e['observed_at'])){$out[]=match($lang){'ru'=>'Код HTTP','uk','ua'=>'Код HTTP',default=>'HTTP status'}.' '.$value;continue;}
    if($key==='period'&&is_array($value)){$out[]=($value['start']??'').' — '.($value['end']??'');continue;}
    if($key==='groups'&&is_array($value)){foreach(array_slice($value,0,25,true) as $name=>$group){$parts=[];foreach($group as $metric=>$v){$m=['value'=>$v,'unit'=>in_array($metric,['ctr','position'],true)?'ratio':'count'];$parts[]=($metric==='ctr'?'CTR':($t[$metric]??$metric)).': '.self::metric($metric,$m,$lang);}$out[]=$name.' — '.implode('; ',$parts);}if(count($value)>25)$out[]=match($lang){'ru'=>'Показаны 25 групп из '.count($value).'; полный набор доступен в исходном отчёте.','uk','ua'=>'Показано 25 груп із '.count($value).'; повний набір доступний у вихідному звіті.',default=>'Showing 25 of '.count($value).' groups; full evidence is available in the original report.'};continue;}
    if(is_array($value)){self::nestedEvidence($value,str_replace('_',' ',$key),$lang,$out,$remaining,$omitted);continue;}

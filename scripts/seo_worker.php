@@ -27,7 +27,13 @@ use AIVisiory\Infrastructure\Db;use AIVisiory\Seo\SeoJobQueue;use AIVisiory\Seo\
 $db=Db::connect();if($child)\AIVisiory\Services\ChildConnectionGuard::announce($db);$slot=SeoJobQueue::acquireWorkerSlot($db,3);if($slot===null){echo "Worker capacity reached\n";exit;}register_shutdown_function(static function()use($db,$slot):void{try{SeoJobQueue::releaseWorkerSlot($db,$slot);}catch(Throwable $ignored){}});SeoJobQueue::reapExhausted($db);$token=$child?$argv[2]:bin2hex(random_bytes(32));$job=SeoJobQueue::claim($db,$token);if(!$job){echo "No pending jobs\n";exit;}
 try {
  $q=$db->prepare('SELECT url FROM project_urls WHERE id=:u AND project_id=:p AND tenant_id=:t LIMIT 1');$q->execute(['u'=>$job['url_id'],'p'=>$job['project_id'],'t'=>$job['tenant_id']]);$url=$q->fetchColumn();if(!is_string($url))throw new RuntimeException('URL_NOT_FOUND');
- $page=SafePageFetcher::fetch($url);$report=\AIVisiory\Seo\PageReportPipeline::analyze($page['html'],$url,$page['status'],$page['http_capture']??null);
+ $page=SafePageFetcher::fetch($url,true);
+ // Preserve the queue's transient retries. Publish the final response once.
+ if($page['status']>=400&&(int)$job['attempts']<3){
+  $error=new RuntimeException('HTTP_STATUS_'.$page['status']);
+  if(SeoJobQueue::isTemporary($error))throw $error;
+ }
+ $report=\AIVisiory\Seo\PageReportPipeline::fromPageCheck($page,$url);
  // Fence the lease and commit history+completion together: stale workers cannot publish.
  $db->beginTransaction();
  try {

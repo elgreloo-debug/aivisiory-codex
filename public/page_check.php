@@ -15,11 +15,12 @@ try{
  PageCheckLimiter::reserve($db,$identity['tenant_id'],$identity['user_id'],$urlId);
  // Release the PHP session lock before a potentially slow remote HTTP request.
  session_write_close();
- $page=SafePageFetcher::fetch($url);$report=\AIVisiory\Seo\PageReportPipeline::analyze($page['html'],$url,$page['status'],$page['http_capture']??null);
+ $page=SafePageFetcher::fetch($url,true);$report=\AIVisiory\Seo\PageReportPipeline::fromPageCheck($page,$url);
  $checkId=PageCheckHistory::save($db,$identity['tenant_id'],$project,$urlId,$identity['user_id'],$report);
  // Best-effort secondary evidence: never let a snapshot failure falsify a saved check.
  // Both the page URL and project membership are rechecked inside the repository INSERT.
- $snapshotSaved=false;
+ $snapshotSaved=false;$linkSnapshotSaved=false;
+ if($report['source']!=='HTTP_STATUS_ONLY'){
  try {
   $visibleText=\AIVisiory\Seo\TrustedVisibleText::extract($page['html']);
   if($visibleText!=='' && strlen($visibleText)<=200000){
@@ -27,12 +28,12 @@ try{
    $snapshotSaved=true;
   }
  } catch(\Throwable $snapshotError){error_log('SEO_SNAPSHOT_WRITE_FAILED: '.get_class($snapshotError));}
- $linkSnapshotSaved=false;
  try {
   $links=\AIVisiory\Seo\TrustedInternalLinks::extract($page['html'],$url);
   \AIVisiory\Seo\ProjectLinkSnapshotRepository::store($db,$identity['tenant_id'],$project,$identity['user_id'],$urlId,$report,$links);
   $linkSnapshotSaved=true;
  } catch(\Throwable $linkError){error_log('SEO_LINK_SNAPSHOT_WRITE_FAILED: '.get_class($linkError));}
+ }
  echo json_encode(['link_snapshot_saved'=>$linkSnapshotSaved,'status'=>'SAVED_CHECK','charged'=>false,'saved'=>true,'snapshot_saved'=>$snapshotSaved,'check_id'=>$checkId,'report'=>$report],JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE);
 }catch(\InvalidArgumentException $e){http_response_code(422);echo json_encode(['error'=>'INVALID_REQUEST']);}
 catch(\RuntimeException $e){if($e->getMessage()==='SEO_RUNTIME_UNAVAILABLE'){http_response_code(503);header('Retry-After: 3600');echo json_encode(['error'=>'SEO_RUNTIME_UNAVAILABLE']);}elseif($e->getMessage()==='SEO_CHECK_RATE_LIMIT'){http_response_code(429);header('Retry-After: 900');echo json_encode(['error'=>'SEO_CHECK_RATE_LIMIT']);}else{$code=Security::errorCode($e);http_response_code($code===500?503:$code);echo json_encode(['error'=>$code===500?'CHECK_UNAVAILABLE':$e->getMessage()]);}}

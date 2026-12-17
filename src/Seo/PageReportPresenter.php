@@ -5,14 +5,14 @@ namespace AIVisiory\Seo;
 final class PageReportPresenter {
  private const PRIORITY=['http_status'=>'critical','title'=>'high','h1'=>'high','canonical'=>'high','meta_description'=>'medium','image_alt'=>'medium','html_lang'=>'medium','viewport'=>'medium'];
  public static function build(array $report):array {
-  if(($report['source']??null)!=='LIVE_HTML'||!is_array($report['checks']??null))throw new \InvalidArgumentException('INVALID_REPORT');
+  if(!in_array($report['source']??null,['LIVE_HTML','HTTP_STATUS_ONLY'],true)||!is_array($report['checks']??null))throw new \InvalidArgumentException('INVALID_REPORT');
   $findings=[];$seen=[];$issuesSeen=[];
   foreach($report['checks'] as $check){
    if(!is_array($check)||!is_string($check['id']??null)||!array_key_exists($check['id'],self::PRIORITY)||isset($seen[$check['id']])||!in_array($check['status']??null,['PASS','ISSUE'],true))throw new \InvalidArgumentException('INVALID_CHECK');
    $seen[$check['id']]=true;
    if($check['status']!=='ISSUE')continue;
    $issuesSeen[$check['id']]=true;
-   $id=$check['id'];$findings[]=self::item($id,self::PRIORITY[$id],(string)($check['evidence']??''),(string)($check['recommendation']??''),'HTML_CHECK');
+   $id=$check['id'];$findings[]=self::item($id,self::PRIORITY[$id],(string)($check['evidence']??''),(string)($check['recommendation']??''),$report['source']==='HTTP_STATUS_ONLY'?'HTTP_CAPTURE':'HTML_CHECK');
   }
   $signals=$report['html_signals']??null;
   if(is_array($signals)){
@@ -57,11 +57,11 @@ final class PageReportPresenter {
    $plan[]=['step'=>$index+1,'finding_id'=>$finding['id'],'priority'=>$finding['priority'],
     'action'=>$finding['recommendation'],'evidence'=>$finding['evidence'],
     'verification'=>self::verification($finding['id']),
-    'status'=>'NOT_STARTED','origin'=>'DETERMINISTIC_HTML'];
+    'status'=>'NOT_STARTED','origin'=>$report['source']==='HTTP_STATUS_ONLY'?'HTTP_CAPTURE':'DETERMINISTIC_HTML'];
   }
   return ['status'=>'READY','findings'=>$findings,'priorities'=>$counts,'next_action'=>$findings[0]['recommendation']??null,
    'action_plan'=>$plan,'completion'=>['total'=>count($plan),'completed'=>0,'remaining'=>count($plan)],
-   'limitations'=>['Recommendations are based only on observed HTML; indexing, rankings, traffic, and broken links were not independently verified.']];
+   'limitations'=>$report['source']==='HTTP_STATUS_ONLY'?['HTTP status only. No page content or indexing was assessed.']:['Recommendations are based only on observed HTML; indexing, rankings, traffic, and broken links were not independently verified.']];
  }
  private static function verification(string $id):string {
   return match($id){

@@ -7,7 +7,7 @@ require_once __DIR__.'/Catalog.php';require_once __DIR__.'/MetricContract.php';r
 /** Full registry dispatch of bounded supplied-data processing. Capability gaps never become fabricated success. */
 final class Executor {
  public const VERSION='service-workbench-20261105-html';
- public static function version(string $service,?array $data=null):string {if($data!==null&&array_key_exists('_groq_import',$data))return 'groq-imported-review-20261111-all';return match($service){'search_intent','ai_page_analysis'=>'ai-workbench-evidence-20261111','decline_detection'=>is_array($data)&&array_key_exists('content_context',$data)?DeclineMethods::CONTENT:\AIVisiory\Services\LocalDataProcessors::DECLINE_VERSION,'revenue_attribution'=>Analytics::ATTRIBUTION_VERSION,'metadata'=>MetadataCanonical::VERSION,'page_seo'=>\AIVisiory\Seo\ModifiedDateEvidence::PAGE_VERSION,'mobile'=>'mobile-20261106-input-modes','broken_links'=>LinkResponses::VERSION,'technical_seo','keyword_recommendations','fix_verification'=>ServiceBranchContracts::profiles()['services'][$service]['method_version'],default=>self::VERSION};}
+ public static function version(string $service,?array $data=null):string {if($data!==null&&array_key_exists('_groq_import',$data))return 'groq-imported-review-20261111-all';return match($service){'search_intent','ai_page_analysis'=>'ai-workbench-evidence-20261111','decline_detection'=>is_array($data)&&array_key_exists('content_context',$data)?DeclineMethods::CONTENT:\AIVisiory\Services\LocalDataProcessors::DECLINE_VERSION,'revenue_attribution'=>Analytics::ATTRIBUTION_VERSION,'metadata'=>MetadataCanonical::VERSION,'page_seo'=>!empty($data['http_evidence'])?'page-seo-http-20261217':\AIVisiory\Seo\ModifiedDateEvidence::PAGE_VERSION,'mobile'=>'mobile-20261106-input-modes','broken_links'=>LinkResponses::VERSION,'technical_seo','keyword_recommendations','fix_verification'=>ServiceBranchContracts::profiles()['services'][$service]['method_version'],default=>self::VERSION};}
  public static function run(string $service,array $data,int $project,string $lang='en',array $context=[]):array {
   $version=self::version($service,$data);$definition=Catalog::get($service);if($project<1)throw new \InvalidArgumentException('INVALID_PROJECT');$data=ServiceInputProtocol::normalize($service,$data);
   if(array_key_exists('url_inventory',$data)&&($service!=='technical_seo'||array_diff(array_keys($data),['url_inventory','_input_origin'])))throw new \InvalidArgumentException('URL_INVENTORY_BRANCH_CONFLICT');
@@ -17,6 +17,11 @@ final class Executor {
   if($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}
   elseif(isset($data['html'])){
    if(!is_string($data['html']))throw new \InvalidArgumentException('INVALID_HTML');$url=Input::url($context['url']??$data['url']??null);if(in_array($service,['metadata','content'],true)&&isset($data['url'])&&$data['url']!==$url)throw new \InvalidArgumentException('INVALID_HTML_INPUT');$source='USER_SUPPLIED_HTML';
+   if($service==='page_seo'&&!empty($data['http_evidence'])){
+    if(array_key_exists('url',$data)&&$data['url']!==$url)throw new \InvalidArgumentException('HTTP_CAPTURE_URL_MISMATCH');
+    $http=\AIVisiory\Audit\HttpEvidence::normalize($data['http_evidence']);
+    if($http['observed_at']>$now)throw new \InvalidArgumentException('INVALID_CAPTURE_TIME');
+   }
    $bundle=\AIVisiory\Services\LocalPageBundle::run(['url'=>$url,'html'=>$data['html'],'project_id'=>$project,'lang'=>$lang,'diagnostic_version'=>'v272','http_evidence'=>$data['http_evidence']??[],'crawl_evidence'=>$data['crawl_evidence']??[]]);$all=$bundle['diagnostics']['checks'];
    $codes=match($service){'metadata'=>['MISSING_TITLE','MISSING_DESCRIPTION','DUPLICATE_TITLE','DUPLICATE_DESCRIPTION','CANONICAL_CONFLICT','CANONICAL_TARGET'],'content'=>['MISSING_TITLE','MISSING_DESCRIPTION','H1_COUNT','HEADING_STRUCTURE'],'images'=>['MISSING_ALT_ATTRIBUTE','IMAGE_DIMENSIONS','IMAGE_FORMAT'],'mobile'=>['MISSING_VIEWPORT','VIEWPORT_ZOOM','FORM_LABELS','INTERACTIVE_NAMES'],'internal_links','broken_links'=>['EMPTY_ANCHORS','LINK_TARGET_REL'],'indexability'=>['NOINDEX_META','ROBOTS_CONFLICT','HTTP_STATUS','HTTP_ROBOTS','HTTP_META_CONFLICT','ROBOTS_ACCESS'],'robots_sitemap'=>['ROBOTS_FETCH','ROBOTS_ACCESS','SITEMAP_FORMAT','SITEMAP_MEMBERSHIP','SITEMAP_CONSISTENCY','NOINDEX_META','HTTP_ROBOTS'],'schema'=>array_column(array_filter($all,static fn($c)=>str_starts_with($c['code'],'SCHEMA_')),'code'),'geo_readiness'=>['H1_COUNT','HEADING_STRUCTURE','NOINDEX_META','SCHEMA_SYNTAX'],'technical_seo'=>array_column(array_filter($all,static fn($c)=>count(array_filter($c['factors'],static fn($f)=>str_starts_with($f,'A')))>0),'code'),'page_seo','fix_verification'=>array_column($all,'code'),'search_intent'=>[],default=>throw new \InvalidArgumentException('SERVICE_DOES_NOT_ACCEPT_HTML')};
    if($service==='metadata'){$bundle['diagnostics']['version']=MetadataCanonical::VERSION;$bundle['diagnostics']['rule_version']=MetadataCanonical::VERSION;$all=array_merge(array_values(array_filter($all,static fn($c)=>!in_array($c['code'],['CANONICAL_CONFLICT','CANONICAL_TARGET'],true))),MetadataCanonical::checks($data['html']));$bundle['recommendations']=\AIVisiory\Audit\DiagnosticReport::recommendationsForChecks($all,$url,$project,$lang,$version,hash('sha256',$data['html']),$now);}
@@ -44,6 +49,20 @@ final class Executor {
      foreach($detail['html_factor_observations'] as $factor)$checks[]=['code'=>$factor['factor_id'],'status'=>$factor['status'],'severity'=>'low','source'=>$factor['source'],'evidence'=>$factor['evidence'],'limitation'=>$factor['limitation'],'recommendation_type'=>$factor['recommendation']['type'],'recommendation'=>$factor['recommendation']['text'],'verification_method'=>$factor['recommendation']['verification_method']];
     }
     if($service==='page_seo'){
+     if(isset($http)){
+      // Reuse HTTP_STATUS, retaining the original code for comparison and recommendations.
+      foreach($checks as $i=>$check){
+       if($check['code']!=='HTTP_STATUS')continue;
+       $checks[$i]['observed_at']=$http['observed_at'];
+       $detail['http_factor_observations']['A01']=[
+        'factor_id'=>'A01','source'=>'USER_SUPPLIED_HTTP_CAPTURE','url'=>$url,
+        'status'=>$check['status']==='PASS'?'OBSERVED':'NEEDS_REVIEW',
+        'observed_at'=>$http['observed_at'],'final_status'=>$http['status'],
+        'scope'=>'SINGLE_SUPPLIED_RESPONSE','independently_verified'=>false
+       ];
+      }
+      if(!isset($detail['http_factor_observations']['A01']))throw new \LogicException('A01_CHECK_MISSING');
+     }
      $detail['declaration_factor_observations']=array_intersect_key($canonical['factors'],array_flip(['A31','A35']));
      $detail['declaration_factor_version']=\AIVisiory\Seo\DeclarationFactorEvidence::VERSION;
      $detail['declaration_input_sha256']=hash('sha256',json_encode(['html'=>$data['html'],'url'=>$url],JSON_THROW_ON_ERROR));

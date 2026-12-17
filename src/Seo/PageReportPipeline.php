@@ -15,6 +15,31 @@ require_once __DIR__.'/HtmlEvidenceInput.php';
 /** One deterministic report for synchronous and queued page checks. */
 final class PageReportPipeline {
  public const VERSION='page-report-v518';
+ /** Never run HTML factors, score or snapshots against a server error page. */
+ public static function fromPageCheck(array $page,string $url):array {
+  $status=$page['status']??null;
+  if(!is_int($status)||$status<200||$status>599||($status>=300&&$status<400))throw new \InvalidArgumentException('INVALID_HTTP_STATUS');
+  $capture=$page['http_capture']??null;
+  if(!is_array($capture))throw new \InvalidArgumentException('HTTP_CAPTURE_REQUIRED');
+  if($status<300)return self::analyze($page['html'],$url,$status,$capture);
+  HttpCaptureBinding::assertMatches($capture,$url,$status);
+  $observed=HttpFactorEvidence::fromCapture($capture);
+  $catalog=CanonicalFactorCatalog::report(CanonicalFactorCatalog::load(dirname(__DIR__,2).'/config/factors.json'),
+   ['factors'=>['A01'=>$observed['factors']['A01']]]);
+  $catalog['sources']=['HTTP_CAPTURE'];
+  $catalog['measured_count']=1;
+  $report=['source'=>'HTTP_STATUS_ONLY','url'=>$url,'checked_at'=>gmdate('c'),'http_status'=>$status,
+   'analysis_version'=>'page-http-failure-v1','score'=>null,'score_status'=>'NOT_CALCULATED',
+   'issues'=>1,'passed'=>0,'checks_total'=>1,'checks'=>[['id'=>'http_status','status'=>'ISSUE',
+    'evidence'=>'HTTP '.$status,'evidence_type'=>'FACT','recommendation'=>'Verify the intended HTTP response and repeat the check.']],
+   'data_provenance'=>['page_html'=>'NOT_ANALYZED','http_observed_at'=>$capture['observed_at']??null,
+    'link_checks'=>'NOT_PERFORMED','google_index'=>'NOT_VERIFIED'],
+   'canonical_factor_report'=>$catalog,'factor_coverage_summary'=>FactorCoverageSummary::build($catalog)];
+  $report['actionable_summary']=PageReportPresenter::build($report);
+  PageReportIntegrity::validate($report);
+  PageReportContract::assertConsistent($report);
+  return $report;
+ }
  /** Explicit runtime readiness for real HTML parsing; fixtures are not a substitute. */
  public static function runtimeRequirements():array {
   $extensions=['dom'=>class_exists('DOMDocument'),'mbstring'=>function_exists('mb_strlen'),'libxml'=>function_exists('libxml_use_internal_errors')];
