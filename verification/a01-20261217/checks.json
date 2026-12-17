@@ -1,0 +1,174 @@
+{
+  "scope": "DEMO real PHP analyzer + MySQL roundtrip for 349 entries; NOT full factor E2E acceptance",
+  "report_bytes": 538464,
+  "checks": {
+    "a01_reanalysis_404_to_200": true,
+    "a01_scope_isolation": true,
+    "a01_corrupt_write_rejected": true,
+    "canonical_rows_preserved": true,
+    "wrong_url_rejected": true,
+    "oversize_rejected": true,
+    "revoked_writer_rejected": true,
+    "rerun_history_pair": true,
+    "snapshot_order": true,
+    "unknown_report_rejected": true
+  },
+  "revision": "24f363a20e716e74585196922b697fa1817550f9",
+  "browser": [
+    "en 0 PASS",
+    "en 1 PASS",
+    "en 2 PASS",
+    "en 3 PASS",
+    "ru 0 PASS",
+    "ru 1 PASS",
+    "ru 2 PASS",
+    "ru 3 PASS",
+    "ua 0 PASS",
+    "ua 1 PASS",
+    "ua 2 PASS",
+    "ua 3 PASS"
+  ],
+  "cases": [
+    "HTTP 404",
+    "HTTP 500",
+    "No HTTP capture",
+    "HTTP 200"
+  ],
+  "pdf_ua_1": {
+    "a01-en-0.pdf": {
+      "sha256": "6c15b2840993587fba06f0713d2553b28d863defa70b548fb14d9df2800aa040",
+      "rules": 106,
+      "checks": 902,
+      "failed": 0
+    },
+    "a01-en-1.pdf": {
+      "sha256": "a067334a31487bb7498eb717f21119ac9ffad0a9cb824f78c09c751f788981ea",
+      "rules": 106,
+      "checks": 902,
+      "failed": 0
+    },
+    "a01-en-2.pdf": {
+      "sha256": "ee5640049fabea4c6359fec4b0be7954c4b340ab054456df8f949e54cdc21f30",
+      "rules": 106,
+      "checks": 634,
+      "failed": 0
+    },
+    "a01-en-3.pdf": {
+      "sha256": "d75e186a098c7dce69e90dd33ec682878b199a828666b7f08d0585a24f918cff",
+      "rules": 106,
+      "checks": 897,
+      "failed": 0
+    },
+    "a01-ru-0.pdf": {
+      "sha256": "e5cf1a5c44b3a727d71b1bf10a1e6c175d4b63132a7b8d6b6b5419531c752694",
+      "rules": 106,
+      "checks": 927,
+      "failed": 0
+    },
+    "a01-ru-1.pdf": {
+      "sha256": "9aba5f67cb7522c6790fd2970de17f1ded282b89a679d74aa014497009092f8d",
+      "rules": 106,
+      "checks": 927,
+      "failed": 0
+    },
+    "a01-ru-2.pdf": {
+      "sha256": "5229940f4aeca9795b163b120dcf4aecb0500346180a5773156823286172e850",
+      "rules": 106,
+      "checks": 644,
+      "failed": 0
+    },
+    "a01-ru-3.pdf": {
+      "sha256": "8673bdd017b733259f167bb980ce514f316f1735bae0953661a56a8637dc168f",
+      "rules": 106,
+      "checks": 967,
+      "failed": 0
+    },
+    "a01-ua-0.pdf": {
+      "sha256": "566f6eb737149e68905d62c30255520b477c07e1911ea9c957522dec31dbbff4",
+      "rules": 106,
+      "checks": 937,
+      "failed": 0
+    },
+    "a01-ua-1.pdf": {
+      "sha256": "e2e36fc8e9d51b0d9f127cf11092ca82dbb3e59a6b5c8f2cbfcbe33437c608dd",
+      "rules": 106,
+      "checks": 937,
+      "failed": 0
+    },
+    "a01-ua-2.pdf": {
+      "sha256": "71f0e579e4880598e808dbfdce43dbb3c39a1e3dc8d94af9b34292d422f79adc",
+      "rules": 106,
+      "checks": 689,
+      "failed": 0
+    },
+    "a01-ua-3.pdf": {
+      "sha256": "bc13afe5234aaee6fefddb2f4b00c5db63af0e522346ca3ef78505c90f518b5d",
+      "rules": 106,
+      "checks": 967,
+      "failed": 0
+    },
+    "page-en-200.pdf": {
+      "sha256": "8921ab297f2e7109e1dd1846284cf943d93d3b96f97815950056491987d6ef4a",
+      "rules": 106,
+      "checks": 87343,
+      "failed": 0
+    },
+    "page-en-404.pdf": {
+      "sha256": "b1c927e93637d5da5da25478a5474efacbd23335d97c01b80a8870052581aee8",
+      "rules": 106,
+      "checks": 90267,
+      "failed": 0
+    },
+    "page-en-500.pdf": {
+      "sha256": "723e88a6d8e74adbe4c9af05ae29de2f0e87d26ade6f9d857843edb64844605f",
+      "rules": 106,
+      "checks": 89767,
+      "failed": 0
+    },
+    "page-ru-200.pdf": {
+      "sha256": "5ae21fc4146ef453c1a9eeb5a7f196a9af2471f2a5f4b201428a2027144e58a7",
+      "rules": 106,
+      "checks": 98802,
+      "failed": 0
+    },
+    "page-ru-404.pdf": {
+      "sha256": "9e561855be52f1bec06175e3e896c73a4a32a0f95d8f58e836b2ab2af52ce9ac",
+      "rules": 106,
+      "checks": 102048,
+      "failed": 0
+    },
+    "page-ru-500.pdf": {
+      "sha256": "7b0b23f911e11ef2b5d43d80603971f881267e17075b92f0e78d3144c62826f1",
+      "rules": 106,
+      "checks": 101548,
+      "failed": 0
+    },
+    "page-uk-200.pdf": {
+      "sha256": "9b540ca3b2b322eaf5f090cdb76cf86b5963ea5db1a380deff6a60b77ea01ef7",
+      "rules": 106,
+      "checks": 98142,
+      "failed": 0
+    },
+    "page-uk-404.pdf": {
+      "sha256": "1875119f8915723eca85cddf52ce5c06180d9182131f00ae3293ab1744e7fb2a",
+      "rules": 106,
+      "checks": 101231,
+      "failed": 0
+    },
+    "page-uk-500.pdf": {
+      "sha256": "d0131ca8eb2be57c8d6a7fa0786d2413ef196d9962400bea20b5f80f345c9f6a",
+      "rules": 106,
+      "checks": 100731,
+      "failed": 0
+    }
+  },
+  "tests": {
+    "code_domain": 500,
+    "direct_redirect": 16,
+    "php_runtime_gate": "PASS",
+    "transport": "PASS",
+    "report": "PASS",
+    "python_registry": 29,
+    "database_migrations": 51
+  }
+}
