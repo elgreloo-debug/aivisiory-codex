@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace AIVisiory\Seo;
 require_once __DIR__.'/MetadataFactorPresentation.php';
+require_once __DIR__.'/HtmlSnapshotText.php';
 /** Translate the rendered explanation; keep stored evidence and technical limits intact. */
 final class FactorPresentation {
  public static function dictionary(string $lang):array {
@@ -56,6 +57,7 @@ final class FactorPresentation {
   }
   if(($check['source']??null)==='HTML_ONLY'){
    $dictionary=self::dictionary($lang);$id=$check['code']??'';$status=$check['status']??'';
+   if(isset($dictionary["states"][$status])&&HtmlSnapshotText::supports($id))return HtmlSnapshotText::translate($check,$lang,$dictionary);
    $texts=isset($dictionary['html_local']['limitations'][$id])?$dictionary['html_local']:$dictionary['html_schema'];
    if(isset($texts['limitations'][$id],$dictionary['states'][$status])){
     $key=($check['recommendation_type']??null)==='REVIEW_APPLICABILITY'?'REVIEW_APPLICABILITY':$status;
