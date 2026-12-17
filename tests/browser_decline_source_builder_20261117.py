@@ -48,6 +48,8 @@ with sync_playwright() as p:
   assert page.locator('#service-source-complete').is_checked() is False;checks+=1
   assert page.locator('#service-source-sampled').input_value()=='';checks+=1
   page.click('#service-source-apply');assert f.input_value()=='';checks+=1
+  # Dismiss the native validation bubble before changing the rejected field.
+  page.keyboard.press('Escape')
   page.locator('#service-source-property').fill('example.com')
   page.locator('#service-source-timezone').fill('UTC')
   page.locator('#service-source-filters').fill('device=mobile')
@@ -58,6 +60,7 @@ with sync_playwright() as p:
   page.locator('#service-source-filters').fill('device=mobile\ndevice=desktop');page.click('#service-source-apply')
   assert page.locator('#service-source-filters').evaluate('(e)=>!e.checkValidity() && document.activeElement===e');checks+=1
   assert page.evaluate('collectProfileData({})')['_source_context']==actual;checks+=1
+  page.keyboard.press('Escape')
   page.locator('#service-source-filters').fill('country=UA\ndevice=mobile');page.click('#service-source-apply')
   assert page.evaluate('collectProfileData({})')['_source_context']['filters']=={'country':'UA','device':'mobile'};checks+=1
   payloads.append({'locale':lang,'data':page.evaluate('collectProfileData({})')})
