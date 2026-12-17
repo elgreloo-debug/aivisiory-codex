@@ -5,5 +5,46 @@ use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisior
 Security::headers();header('Content-Type: text/html; charset=UTF-8');header('Cache-Control: no-store');session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 try {SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);}catch(Throwable $e){header('Location: /aivisiory/login',true,303);exit;}
 $locale=\AIVisiory\Dashboard\DashboardLocalization::locale($_GET['lang']??null);
-try {$db=Db::connect();$role=ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id']);if($role===null)throw new RuntimeException('FORBIDDEN');$projects=ProjectRepository::listForUser($db,$identity['tenant_id'],$identity['user_id']);$requested=filter_var($_GET['project_id']??0,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]) ?: 0;$allowed=[];foreach($projects as $entry){if(!is_array($entry)||!isset($entry['id'])||!is_scalar($entry['id'])||!preg_match('/^[1-9][0-9]*$/D',(string)$entry['id']))continue;$id=filter_var((string)$entry['id'],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if($id!==false)$allowed[$id]=true;} $active=$requested>0&&isset($allowed[$requested])?$requested:(int)(array_key_first($allowed)??0);$reportUrl=is_string($_GET['report_url']??null)?trim($_GET['report_url']):'';if(strlen($reportUrl)>200)$reportUrl=substr($reportUrl,0,200);$reportStatus=in_array($_GET['report_status']??'all',['all','issues','passed'],true)?($_GET['report_status']??'all'):'all';$from=is_string($_GET['report_from']??null)?$_GET['report_from']:'';$to=is_string($_GET['report_to']??null)?$_GET['report_to']:'';$sort=in_array($_GET['report_sort']??'newest',['newest','oldest','most_issues','fewest_issues'],true)?($_GET['report_sort']??'newest'):'newest';$page=filter_var($_GET['report_page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]])?:1;$result=$active>0?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];echo DashboardView::render($projects,'',$role,Security::csrfToken(),$locale,(int)$requested,$result['rows'],$reportUrl,$reportStatus,(int)$result['total'],(int)$result['page'],(int)$result['pages'],$from,$to,$sort);}
-catch(Throwable $e){error_log('Dashboard failed: '.get_class($e));http_response_code(503);echo ['en'=>'Dashboard temporarily unavailable.','ru'=>'Личный кабинет временно недоступен.','uk'=>'Особистий кабінет тимчасово недоступний.'][$locale];}
+function dashboardError(int $status,string $locale,string $message,int $project=0):never {
+ http_response_code($status);
+ $url='/aivisiory/dashboard?lang='.$locale.($project?'&amp;project_id='.$project:'');
+ $label=['en'=>'Back to dashboard','ru'=>'Вернуться в кабинет','uk'=>'Повернутися до кабінету'][$locale];
+ echo '<!doctype html><html lang="'.$locale.'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.$label.'</title><main><h1 role="alert">'.$message.'</h1><a href="'.$url.'">'.$label.'</a></main></html>';
+ exit;
+}
+$active=0;
+try {
+ $db=Db::connect();
+ $role=ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id']);
+ if($role===null)dashboardError(403,$locale,['en'=>'Access denied','ru'=>'Нет доступа','uk'=>'Немає доступу'][$locale]);
+ $integer=static function(string $key,int $default):int {
+  if(!isset($_GET[$key]))return $default;
+  $n=filter_var($_GET[$key],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+  if($n===false)throw new InvalidArgumentException('INVALID_ID');
+  return $n;
+ };
+ $scope=ProjectRepository::dashboardPage($db,$identity['tenant_id'],$identity['user_id'],$integer('project_id',0),$integer('project_page',1));
+ if(!$scope)dashboardError(404,$locale,['en'=>'Project unavailable','ru'=>'Проект недоступен','uk'=>'Проєкт недоступний'][$locale]);
+ $active=$scope['active'];
+ foreach(['report_url','report_status','report_sort','report_from','report_to'] as $key){
+  if(isset($_GET[$key])&&!is_string($_GET[$key]))throw new InvalidArgumentException('INVALID_FILTER');
+ }
+ $reportUrl=trim($_GET['report_url']??'');
+ $reportStatus=$_GET['report_status']??'all';
+ $from=$_GET['report_from']??'';
+ $to=$_GET['report_to']??'';
+ $sort=$_GET['report_sort']??'newest';
+ $page=$integer('report_page',1);
+ if(!in_array($sort,['newest','oldest','most_issues','fewest_issues'],true))throw new InvalidArgumentException('INVALID_SORT');
+ $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];
+ echo DashboardView::render($scope['rows'],'',$role,Security::csrfToken(),$locale,$active,$result['rows'],$reportUrl,$reportStatus,$result['total'],$result['page'],$result['pages'],$from,$to,$sort,$scope);
+}catch(InvalidArgumentException $e){
+ $message=match($e->getMessage()){
+  'INVALID_DATE','INVALID_DATE_RANGE'=>['en'=>'Check the dates. The start date must not follow the end date.','ru'=>'Проверьте даты. Начало периода не может быть позже его окончания.','uk'=>'Перевірте дати. Початок періоду не може бути пізніше за його кінець.'],
+  default=>['en'=>'Check the project and report filters.','ru'=>'Проверьте проект и фильтры отчётов.','uk'=>'Перевірте проєкт і фільтри звітів.']
+ };
+ dashboardError(400,$locale,$message[$locale],$active);
+}catch(Throwable $e){
+ error_log('Dashboard failed: '.get_class($e));
+ dashboardError(503,$locale,['en'=>'Dashboard temporarily unavailable.','ru'=>'Личный кабинет временно недоступен.','uk'=>'Особистий кабінет тимчасово недоступний.'][$locale]);
+}

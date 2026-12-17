@@ -7,3 +7,52 @@
 .analytics-result{margin-top:20px}.analytics-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}.metric-chart{margin:18px 0}.metric-chart svg{width:100%;max-width:760px;height:auto;background:#f4f8ff;border-radius:12px}.analytics-note{font-size:.9rem;color:#53647b}.analytics-result td,.analytics-result th{white-space:nowrap}.analytics-result .table-scroll{max-height:440px;overflow:auto}
 
 .workspace-nav{background:#fff;border:1px solid #e1e9f5;border-radius:14px;padding:14px 18px;margin:18px 0;align-items:center}.workspace-nav strong{color:#52627b}.workspace-nav a{padding:6px 8px;border-radius:8px}.workspace-nav a:focus-visible{outline:3px solid #5145f5;outline-offset:2px}@media(max-width:640px){.workspace-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.workspace-nav strong{grid-column:1/-1}}
+
+/* Client overview */
+.client-dashboard .skip-reports{position:absolute;left:1rem;top:-10rem;z-index:5;background:white;padding:.8rem}
+.client-dashboard .skip-reports:focus{top:.5rem}
+.client-dashboard .shell{padding-top:1.25rem}
+.client-dashboard .locale-switch{justify-content:flex-end;gap:.5rem}
+.client-dashboard .locale-switch a{padding:.3rem .7rem;border-radius:8px}
+.client-dashboard .locale-switch [aria-current]{background:#075985;color:#fff}
+.client-dashboard .intro{margin:1rem 0}
+.client-dashboard .intro .eyebrow{display:none}
+.client-dashboard .project-switcher,.client-dashboard .project-pages{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:.75rem 0}
+.client-dashboard :is(.project-switcher select,#recent-reports input,#recent-reports select){padding:.5rem .75rem;border:1px solid #72879b;color:#13283d;background:white;font:inherit;border-radius:9px;min-height:44px;max-width:100%;min-width:0}
+.client-dashboard .project-switcher select{flex:1 1 12rem}
+.client-dashboard .summary{margin:1.2rem 0}
+.client-dashboard .metric{overflow-wrap:anywhere}
+.client-dashboard .metric :is(span,small){color:#445970}
+.client-dashboard .panel{margin-block:1.25rem;overflow-wrap:anywhere}
+.client-dashboard .panel h2{margin-top:0}
+.client-dashboard .service-reports{list-style:none;padding:0}
+.client-dashboard .service-reports li{display:flex;align-items:center;gap:1rem;border-top:1px solid #dce8f1;padding:.8rem 0}
+.client-dashboard .service-reports div{flex:1;min-width:0;font-weight:600}
+.client-dashboard .service-reports small{display:block;font-weight:400;color:#445970}
+.client-dashboard .service-reports a{display:inline-block;padding:.35rem 0}
+.client-dashboard #recent-reports form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));align-items:end;gap:.85rem;margin:1rem 0}
+.client-dashboard #recent-reports :is(input,select,button){width:100%;margin:.35rem 0 0}
+.client-dashboard #recent-reports nav{margin-block:1rem}
+.client-dashboard .archive-project summary{cursor:pointer;color:#8c3026;padding:.5rem 0}
+.client-dashboard .archive-project button{background:#92362b;white-space:normal}
+.client-dashboard :focus-visible{outline:3px solid #174ea6;outline-offset:3px}
+.client-dashboard .table-scroll:focus-visible{outline-offset:-3px}
+.client-dashboard :is(#projects,#recent-reports,#growth-opportunities){scroll-margin-top:1rem}
+@media(max-width:760px){
+ .client-dashboard .summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+ .client-dashboard .metric{padding:.55rem;font-size:.85rem}
+ .client-dashboard .metric strong{font-size:1.6rem}
+ .client-dashboard .metric span{flex:1}
+ .client-dashboard .project-switcher label{width:100%}
+ .client-dashboard .project-switcher select{flex:1 1 7rem}
+ .client-dashboard .workspace-nav{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
+ .client-dashboard .service-reports li{gap:.7rem;flex-wrap:wrap}
+ .client-dashboard .service-reports div{flex-basis:100%}
+}
+
+@media(max-width:420px){
+ .client-dashboard .summary{grid-template-columns:1fr}
+ .client-dashboard .metric{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.5rem;row-gap:0;padding:.6rem 1rem}
+ .client-dashboard .metric strong{grid-area:1/2/3;align-self:center}
+ .client-dashboard .metric small{font-size:.8rem}
+}
