@@ -326,10 +326,11 @@
       "title": "Техническое SEO в коде",
       "completion_condition": "Metadata/canonical/hreflang/sitemap/robots/внутренние ссылки согласованы;индексация отдельно.",
       "status": "PARTIAL",
-      "note": "Исправлен отбор адресов блога. Проверено 83 локальных пути. Нужны конфигурация публичного корня и сверка опубликованных URL. Исправлен генератор .htaccess: точный allowlist blog-sitemap.xml; 100/100 статических правил (4 PASS, 2 PHP SKIP).",
+      "note": "Исправлен отбор адресов блога. Проверено 83 локальных пути. Нужны конфигурация публичного корня и сверка опубликованных URL. Исправлен генератор .htaccess: точный allowlist blog-sitemap.xml; 100/100 статических правил. Проверки генератора прошли 6/6 с PHP. На изолированной MySQL в Chrome через Apache и PHP проверены 43 тестовых URL, canonical, hreflang, смена языка, поиск, сортировка, пагинация и восстановление после 503.",
       "evidence": [
         "verification/local-five/README.md",
-        "verification/local-continuation-2026-12-16/sitemap-route-generator/README.md"
+        "verification/local-continuation-2026-12-16/sitemap-route-generator/README.md",
+        "tests/integration/blog_navigation_browser.py"
       ],
       "remaining": "Проверить HTTP на целевом корне, robots.txt и sitemap.xml, внутренние ссылки и опубликованные URL. Генератор проверен для 100 маршрутов."
     },

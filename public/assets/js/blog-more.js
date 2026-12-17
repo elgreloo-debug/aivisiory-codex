@@ -29,12 +29,28 @@
    state={...request,page:data.next_page,cursor:data.next_cursor||''};button.dataset.page=String(state.page);button.dataset.cursor=state.cursor;button.dataset.q=state.q;button.dataset.sort=state.sort;button.hidden=!data.has_more;
    say(!list.children.length?t.empty:data.has_more?t.loaded:t.end);
    if(button.hidden)(added.length?added[0].querySelector('h2 a'):status).focus();
-   if(replace){const url=new URL(location.href);for(const key of ['q','sort'])state[key]?url.searchParams.set(key,state[key]):url.searchParams.delete(key);history.replaceState(null,'',url);}
+   if(replace){
+    if(pages)pages.hidden=true;
+    const url=new URL(location.href);
+    url.searchParams.delete('page');
+    for(const key of ['q','sort'])state[key]?url.searchParams.set(key,state[key]):url.searchParams.delete(key);
+    history.replaceState(null,'',url);
+    let robots=document.head.querySelector('meta[name="robots"]');
+    if(state.q.trim()||state.sort!=='newest'){
+     if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.append(robots);}
+     robots.content='noindex,follow';
+    }else if(robots?.content==='noindex,follow')robots.remove();
+   }
   }catch(e){if(mine===sequence)say(t.error,true);}
   finally{clearTimeout(timeout);if(mine===sequence){busy=false;button.disabled=false;button.removeAttribute('aria-busy');list.removeAttribute('aria-busy');button.textContent=t.more;}}
  }
  button.addEventListener('click',()=>load());
- if(form)form.addEventListener('submit',e=>{e.preventDefault();load(true);});
+ // A paginated landing needs new server metadata, localized links and a first-page title.
+ if(form&&!new URL(location.href).searchParams.has('page'))form.addEventListener('submit',e=>{e.preventDefault();load(true);});
  if(button.dataset.hasMore!==undefined)button.hidden=button.dataset.hasMore!=='1';
- if(pages)pages.hidden=true;
+ if(pages){
+  const next=pages.querySelector('a[rel="next"]');
+  if(next)next.hidden=true;
+  pages.hidden=!pages.querySelector('a[rel="prev"]');
+ }
 })();

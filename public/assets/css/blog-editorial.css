@@ -35,3 +35,11 @@
 #blog-pages{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-block:1.25rem}
 #blog-pages a{display:inline-flex;align-items:center;min-height:44px}
 #blog-pages[hidden]{display:none}
+
+#blog-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:1.5rem 0}
+#blog-filters label{font-weight:600}
+#blog-filters :is(input,select,button),#blog-more{font:inherit;min-height:44px;max-width:100%;padding:.55rem .85rem;border:1px solid #567185;border-radius:.6rem;background:white;color:#15344d}
+#blog-query{flex:1 1 12rem;min-width:0}
+#blog-filters button,#blog-more{cursor:pointer;background:#005d8d;color:white;border-color:#005d8d}
+#blog-filters :focus-visible,#blog-more:focus-visible,#blog-pages a:focus-visible{outline:3px solid #005d8d;outline-offset:3px}
+@media(max-width:640px){#blog-filters{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}#blog-filters button{margin-top:.5rem}}

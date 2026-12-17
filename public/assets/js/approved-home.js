@@ -3,6 +3,25 @@
   const lang = document.getElementById('lang');
   lang?.addEventListener('change', () => {
     if (['en', 'ru', 'ua'].includes(lang.value)) {
+      const {base, publicPath} = document.body.dataset;
+      if (publicPath === 'blog' || publicPath?.startsWith('blog/')) {
+        // Slugs differ across languages. Use only published alternates from the server.
+        const prefix = lang.value === 'en' ? '' : '/' + lang.value;
+        const code = lang.value === 'ua' ? 'uk-UA' : lang.value;
+        const root = prefix + '/blog';
+        const alternate = document.head.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
+        let target = root;
+        if (alternate) {
+          const url = new URL(alternate.href);
+          if (url.pathname === root && /^([?]page=[1-9][0-9]*)?$/.test(url.search)) {
+            target += url.search;
+          } else if (url.pathname.startsWith(root + '/') && /^[a-z0-9][a-z0-9-]{0,179}$/.test(url.pathname.slice(root.length + 1))) {
+            target = url.pathname;
+          }
+        }
+        window.location.assign(base + target);
+        return;
+      }
       window.location.assign(`${document.body.dataset.base}/${lang.value}/${document.body.dataset.publicPath||''}`);
     }
   });
