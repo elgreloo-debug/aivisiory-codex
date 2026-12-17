@@ -17,8 +17,8 @@ final class Executor {
   if($data===[]&&$service!=='history'){$status=in_array($service,['gsc','gsc_queries','ga4','rank_tracking','pagespeed','backlinks','ai_mentions','ai_page_analysis','search_intent'],true)?'NEEDS_CONNECTION':'NEEDS_DATA';$detail=['reason'=>'Supply the documented evidence or configure the required source. No analysis was performed.'];}
   elseif(isset($data['html'])){
    if(!is_string($data['html']))throw new \InvalidArgumentException('INVALID_HTML');$url=Input::url($context['url']??$data['url']??null);if(in_array($service,['metadata','content'],true)&&isset($data['url'])&&$data['url']!==$url)throw new \InvalidArgumentException('INVALID_HTML_INPUT');$source='USER_SUPPLIED_HTML';
+   HtmlServiceInput::bindUrl($service,$data,$url);
    if($service==='page_seo'&&!empty($data['http_evidence'])){
-    if(array_key_exists('url',$data)&&$data['url']!==$url)throw new \InvalidArgumentException('HTTP_CAPTURE_URL_MISMATCH');
     $http=\AIVisiory\Audit\HttpEvidence::normalize($data['http_evidence']);
     if($http['observed_at']>$now)throw new \InvalidArgumentException('INVALID_CAPTURE_TIME');
    }

@@ -7,6 +7,14 @@ require_once __DIR__.'/Input.php';
 final class HtmlServiceInput {
  public const MAX_MARKUP_DELIMITERS=10000;
  public const VERSION='html-input-20261106-v2';
+ /** Bind supplied markup before replay lookup as well as direct execution. */
+ public static function bindUrl(string $service,array $data,string $selected):void {
+  if(!array_key_exists('html',$data)||!array_key_exists('url',$data))return;
+  $url=Input::url($selected);
+  if($service==='page_seo'&&!empty($data['http_evidence'])&&$data['url']!==$url)
+   throw new \InvalidArgumentException('HTTP_CAPTURE_URL_MISMATCH');
+  if(Input::url($data['url'])!==$url)throw new \InvalidArgumentException('INVALID_HTML_INPUT');
+ }
  public static function validate(array $data):void {
   if($data===[])return;
   if(array_diff(array_keys($data),['html','url','http_evidence','crawl_evidence','_input_origin']))throw new \InvalidArgumentException('INVALID_HTML_INPUT');
