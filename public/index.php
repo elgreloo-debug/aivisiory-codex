@@ -17,23 +17,29 @@ try {
  $db=Db::connect();
  $role=ProjectRepository::membershipRole($db,$identity['tenant_id'],$identity['user_id']);
  if($role===null)dashboardError(403,$locale,['en'=>'Access denied','ru'=>'Нет доступа','uk'=>'Немає доступу'][$locale]);
- $integer=static function(string $key,int $default):int {
-  if(!isset($_GET[$key]))return $default;
-  $n=filter_var($_GET[$key],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+ // Each GET form carries only the other panel's filters under distinct names.
+ $input=$_GET;
+ foreach(['report_url','report_status','report_sort','report_from','report_to','report_page',
+          'service_kind','service_number','service_state','service_order','service_from','service_to','service_page'] as $key){
+  if(!isset($input[$key])&&isset($input['keep_'.$key]))$input[$key]=$input['keep_'.$key];
+ }
+ $integer=static function(string $key,int $default)use($input):int {
+  if(!isset($input[$key]))return $default;
+  $n=filter_var($input[$key],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
   if($n===false)throw new InvalidArgumentException('INVALID_ID');
   return $n;
  };
- $scope=ProjectRepository::dashboardPage($db,$identity['tenant_id'],$identity['user_id'],$integer('project_id',0),$integer('project_page',1));
+ $scope=ProjectRepository::dashboardPage($db,$identity['tenant_id'],$identity['user_id'],$integer('project_id',0),$integer('project_page',1),$input);
  if(!$scope)dashboardError(404,$locale,['en'=>'Project unavailable','ru'=>'Проект недоступен','uk'=>'Проєкт недоступний'][$locale]);
  $active=$scope['active'];
  foreach(['report_url','report_status','report_sort','report_from','report_to'] as $key){
-  if(isset($_GET[$key])&&!is_string($_GET[$key]))throw new InvalidArgumentException('INVALID_FILTER');
+  if(isset($input[$key])&&!is_string($input[$key]))throw new InvalidArgumentException('INVALID_FILTER');
  }
- $reportUrl=trim($_GET['report_url']??'');
- $reportStatus=$_GET['report_status']??'all';
- $from=$_GET['report_from']??'';
- $to=$_GET['report_to']??'';
- $sort=$_GET['report_sort']??'newest';
+ $reportUrl=trim($input['report_url']??'');
+ $reportStatus=$input['report_status']??'all';
+ $from=$input['report_from']??'';
+ $to=$input['report_to']??'';
+ $sort=$input['report_sort']??'newest';
  $page=$integer('report_page',1);
  if(!in_array($sort,['newest','oldest','most_issues','fewest_issues'],true))throw new InvalidArgumentException('INVALID_SORT');
  $result=$active?RecentReports::pageForProject($db,$identity['tenant_id'],$identity['user_id'],$active,$page,20,$reportUrl,$reportStatus,$from,$to,$sort):['rows'=>[],'total'=>0,'page'=>1,'pages'=>1];

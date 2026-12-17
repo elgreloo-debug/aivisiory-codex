@@ -18,7 +18,7 @@
 .client-dashboard .intro{margin:1rem 0}
 .client-dashboard .intro .eyebrow{display:none}
 .client-dashboard .project-switcher,.client-dashboard .project-pages{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:.75rem 0}
-.client-dashboard :is(.project-switcher select,#recent-reports input,#recent-reports select){padding:.5rem .75rem;border:1px solid #72879b;color:#13283d;background:white;font:inherit;border-radius:9px;min-height:44px;max-width:100%;min-width:0}
+.client-dashboard :is(.project-switcher select,:is(#recent-reports,#service-history) input,:is(#recent-reports,#service-history) select,#domain-search){padding:.5rem .75rem;border:1px solid #72879b;color:#13283d;background:white;font:inherit;border-radius:9px;min-height:44px;max-width:100%;min-width:0}
 .client-dashboard .project-switcher select{flex:1 1 12rem}
 .client-dashboard .summary{margin:1.2rem 0}
 .client-dashboard .metric{overflow-wrap:anywhere}
@@ -30,14 +30,14 @@
 .client-dashboard .service-reports div{flex:1;min-width:0;font-weight:600}
 .client-dashboard .service-reports small{display:block;font-weight:400;color:#445970}
 .client-dashboard .service-reports a{display:inline-block;padding:.35rem 0}
-.client-dashboard #recent-reports form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));align-items:end;gap:.85rem;margin:1rem 0}
-.client-dashboard #recent-reports :is(input,select,button){width:100%;margin:.35rem 0 0}
-.client-dashboard #recent-reports nav{margin-block:1rem}
+.client-dashboard :is(#recent-reports,#service-history) form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));align-items:end;gap:.85rem;margin:1rem 0}
+.client-dashboard :is(#recent-reports,#service-history) :is(input,select,button){width:100%;margin:.35rem 0 0}
+.client-dashboard :is(#recent-reports,#service-history) nav{margin-block:1rem}
 .client-dashboard .archive-project summary{cursor:pointer;color:#8c3026;padding:.5rem 0}
 .client-dashboard .archive-project button{background:#92362b;white-space:normal}
 .client-dashboard :focus-visible{outline:3px solid #174ea6;outline-offset:3px}
 .client-dashboard .table-scroll:focus-visible{outline-offset:-3px}
-.client-dashboard :is(#projects,#recent-reports,#growth-opportunities){scroll-margin-top:1rem}
+.client-dashboard :is(#projects,#service-history,#recent-reports,#growth-opportunities){scroll-margin-top:1rem}
 @media(max-width:760px){
  .client-dashboard .summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
  .client-dashboard .metric{padding:.55rem;font-size:.85rem}
@@ -56,3 +56,11 @@
  .client-dashboard .metric strong{grid-area:1/2/3;align-self:center}
  .client-dashboard .metric small{font-size:.8rem}
 }
+.client-dashboard #service-history summary{cursor:pointer;padding:.5rem 0;font-weight:600}
+.client-dashboard #service-history label{min-width:0}
+.client-dashboard #service-history :is(input,select){box-sizing:border-box;min-width:0;max-width:100%}
+.client-dashboard #service-history nav a{display:inline-block;padding:.65rem}
+.client-dashboard #project-search form{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:.75rem 0}
+.client-dashboard #domain-search{min-width:0;flex:1 1 12rem}
+.client-dashboard #project-search ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem;list-style:none;padding:0}
+.client-dashboard #project-search a{display:inline-block;overflow-wrap:anywhere;padding:.35rem 0}

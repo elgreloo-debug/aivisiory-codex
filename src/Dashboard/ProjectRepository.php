@@ -9,7 +9,7 @@ final class ProjectRepository {
   $q=$db->prepare($sql);$q->execute(['u'=>$user,'u2'=>$user,'t'=>$tenant]);return $q->fetchAll(\PDO::FETCH_ASSOC);
  }
  /** Resolve a deep link within the caller's active projects, including later pages. */
- public static function dashboardPage(\PDO $db,int $tenant,int $user,int $requested,int $page):array {
+ public static function dashboardPage(\PDO $db,int $tenant,int $user,int $requested,int $page,array $filters=[]):array {
   if(min($tenant,$user,$page)<1||$requested<0)throw new \InvalidArgumentException('INVALID_SCOPE');
   $scope=' FROM projects p
    JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id AND pm.user_id=? AND pm.revoked_at IS NULL
@@ -30,18 +30,76 @@ final class ProjectRepository {
   $ids=array_map('intval',array_column($rows,'id'));
   $active=$requested?:($ids[0]??0);
   if($requested&&!in_array($requested,$ids,true))return [];
-  $services=[];
-  if($active){
-   // Service runs belong to the individual user, even inside a shared project.
-   $q=$db->prepare('SELECT r.id,r.service_id,r.created_at,r.state FROM service_runs r
+  $search=[];
+  $term=$filters['project_search']??'';
+  if(!is_string($term)||!mb_check_encoding($term,'UTF-8')||mb_strlen($term,'UTF-8')>253||preg_match('/[[:cntrl:]]/u',$term))throw new \InvalidArgumentException('INVALID_FILTER');
+  $term=trim($term);
+  if($term!==''){
+   $number=filter_var($filters['search_page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+   if(!$number)throw new \InvalidArgumentException('INVALID_ID');
+   $match=$scope." AND p.hostname LIKE ? ESCAPE '!'";
+   $args=[$user,$tenant,'%'.str_replace(['!','%','_'],['!!','!%','!_'],$term).'%'];
+   $q=$db->prepare('SELECT COUNT(*)'.$match);
+   $q->execute($args);
+   $count=(int)$q->fetchColumn();
+   $last=max(1,(int)ceil($count/10));
+   $number=min($number,$last);
+   $q=$db->prepare('SELECT p.id,p.hostname'.$match.' ORDER BY p.hostname,p.id LIMIT 10 OFFSET '.(($number-1)*10));
+   $q->execute($args);
+   $matches=$q->fetchAll(\PDO::FETCH_ASSOC);
+   $search=compact('term','number','last','count','matches');
+  }
+  $history=$active?self::serviceHistory($db,$tenant,$user,$active,$filters):[];
+  $services=$history['rows']??[];
+  return compact('rows','total','page','pages','active','services','history','search');
+ }
+ private static function serviceHistory(\PDO $db,int $tenant,int $user,int $project,array $input):array {
+  $defaults=['service_kind'=>'','service_state'=>'','service_number'=>'','service_from'=>'','service_to'=>'','service_order'=>'newest','service_page'=>'1'];
+  $f=array_intersect_key($input,$defaults)+$defaults;
+  foreach($f as $value)if(!is_string($value)||strlen($value)>64)throw new \InvalidArgumentException('INVALID_FILTER');
+  $order=['newest'=>'r.created_at DESC,r.id DESC','oldest'=>'r.created_at,r.id','issues'=>'r.issues DESC,r.id DESC'];
+  if(!isset($order[$f['service_order']])||!in_array($f['service_state'],['','PARTIAL','NEEDS_DATA','NEEDS_CONNECTION'],true)
+    ||!preg_match('/^[a-zA-Z0-9_-]{0,64}$/D',$f['service_kind']))throw new \InvalidArgumentException('INVALID_FILTER');
+  foreach(['service_number','service_page'] as $key){
+   if($key==='service_number'&&$f[$key]==='')continue;
+   if(!preg_match('/^[1-9][0-9]*$/D',$f[$key])||!filter_var($f[$key],FILTER_VALIDATE_INT))throw new \InvalidArgumentException('INVALID_ID');
+  }
+  foreach(['service_from','service_to'] as $key){
+   $date=$f[$key];
+   if($date!==''&&(!preg_match('/^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}$/D',$date)
+      ||\DateTimeImmutable::createFromFormat('!Y-m-d',$date)?->format('Y-m-d')!==$date))throw new \InvalidArgumentException('INVALID_DATE');
+  }
+  if($f['service_to']!==''&&$f['service_from']>$f['service_to'])throw new \InvalidArgumentException('INVALID_DATE_RANGE');
+  // Keep the same membership and ownership checks on options, totals and rows.
+  $where=' FROM service_runs r
     JOIN projects p ON p.tenant_id=r.tenant_id AND p.id=r.project_id AND p.archived_at IS NULL
     JOIN tenant_memberships tm ON tm.tenant_id=r.tenant_id AND tm.user_id=r.user_id AND tm.revoked_at IS NULL
     JOIN project_memberships pm ON pm.tenant_id=r.tenant_id AND pm.project_id=r.project_id AND pm.user_id=r.user_id AND pm.revoked_at IS NULL
-    WHERE r.tenant_id=? AND r.user_id=? AND r.project_id=? ORDER BY r.id DESC LIMIT 5');
-   $q->execute([$tenant,$user,$active]);
-   $services=$q->fetchAll(\PDO::FETCH_ASSOC);
+    WHERE r.tenant_id=? AND r.user_id=? AND r.project_id=?';
+  $params=[$tenant,$user,$project];
+  $q=$db->prepare('SELECT r.service_id,COUNT(*)'.$where.' GROUP BY r.service_id ORDER BY r.service_id');
+  $q->execute($params);
+  $kinds=$q->fetchAll(\PDO::FETCH_KEY_PAIR);
+  $total=array_sum($kinds);
+  foreach(['service_kind'=>'service_id =','service_state'=>'state =','service_number'=>'id =','service_from'=>'created_at >=','service_to'=>'created_at <='] as $key=>$condition){
+   if($f[$key]==='')continue;
+   $where.=' AND r.'.$condition.' ?';
+   $params[]=$f[$key].match($key){'service_from'=>' 00:00:00','service_to'=>' 23:59:59',default=>''};
   }
-  return compact('rows','total','page','pages','active','services');
+  if(count($params)>3){
+   $q=$db->prepare('SELECT COUNT(*)'.$where);
+   $q->execute($params);
+   $total=(int)$q->fetchColumn();
+  }
+  $size=5;
+  $pages=max(1,(int)ceil($total/$size));
+  $page=min($pages,(int)$f['service_page']);
+  $f['service_page']=(string)$page;
+  $query=array_diff_assoc($f,$defaults);
+  $q=$db->prepare('SELECT r.id,r.service_id,r.created_at,r.state,r.issues'.$where.' ORDER BY '.$order[$f['service_order']].' LIMIT '.$size.' OFFSET '.(($page-1)*$size));
+  $q->execute($params);
+  $rows=$q->fetchAll(\PDO::FETCH_ASSOC);
+  return compact('rows','kinds','query','page','pages','total');
  }
  public static function membershipRole(\PDO $db,int $tenant,int $user):?string {
   $q=$db->prepare('SELECT role FROM tenant_memberships WHERE tenant_id=:t AND user_id=:u AND revoked_at IS NULL LIMIT 1');$q->execute(['t'=>$tenant,'u'=>$user]);$role=$q->fetchColumn();return is_string($role)?$role:null;
