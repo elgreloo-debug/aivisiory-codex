@@ -1,0 +1,85 @@
+<?php
+declare(strict_types=1);
+namespace AIVisiory\ServiceWorkbench;
+
+/** Follow-up checks, never a verdict on quality or a claim of live provider access. */
+final class ImportedNextChecks {
+ public static function dictionary(string $lang):array {
+  $index=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
+  $title=['Next check','Следующая проверка','Наступна перевірка'][$index];
+  $rules=[
+   'F01'=>['backlinks','OBSERVED',
+    'Inspect the source pages and verify the link target and rel attribute. Keep unknown relations separate.',
+    'Откройте страницы источников и проверьте адрес ссылки и атрибут rel. Неизвестные типы учитывайте отдельно.',
+    'Відкрийте сторінки джерел і перевірте адресу посилання й атрибут rel. Невідомі типи враховуйте окремо.'],
+   'F02'=>['backlinks','OBSERVED',
+    'Review the most frequent hosts and group subdomains by owner before estimating source diversity.',
+    'Проверьте частые источники и сгруппируйте поддомены по владельцу перед оценкой разнообразия сайтов.',
+    'Перевірте часті джерела й згрупуйте піддомени за власником перед оцінюванням різноманітності сайтів.'],
+   'F05'=>['backlinks','OBSERVED',
+    'Compare repeated anchors with the target page. Check empty labels separately from missing export fields.',
+    'Сопоставьте повторяющиеся анкоры с целевой страницей. Отличайте пустой текст ссылки от пропуска в выгрузке.',
+    'Зіставте повторювані анкори з цільовою сторінкою. Відрізняйте порожній текст посилання від пропуску у файлі.'],
+   'J15'=>['keyword_recommendations','OBSERVED',
+    'Compare volumes for the same market and time window. Leave missing demand estimates blank.',
+    'Сравните частотность за один период и для одного рынка. Отсутствующие оценки спроса оставьте пустыми.',
+    'Порівняйте частотність за один період і для одного ринку. Відсутні оцінки попиту залиште порожніми.'],
+   'J18'=>['keyword_recommendations','OBSERVED',
+    'Confirm the provider and difficulty scale before comparing keywords. Check the actual results for the selected query.',
+    'Уточните поставщика и шкалу сложности перед сравнением запросов. Проверьте выдачу по выбранной фразе.',
+    'Уточніть постачальника й шкалу складності перед порівнянням запитів. Перевірте видачу за вибраною фразою.'],
+   'G20'=>['ai_mentions','OBSERVED',
+    'Read the matched passages in the original answers. Verify that the name refers to your entity.',
+    'Прочитайте найденные фрагменты в исходных ответах. Убедитесь, что название относится к вашему объекту.',
+    'Прочитайте знайдені фрагменти у вихідних відповідях. Переконайтеся, що назва стосується вашого об’єкта.'],
+   'G21'=>['ai_mentions','OBSERVED',
+    'Review the listed URLs and check which sources actually support the answer and mention your brand.',
+    'Проверьте адреса из списка и выясните, какие источники подтверждают ответ и упоминают ваш бренд.',
+    'Перевірте адреси зі списку й з’ясуйте, які джерела підтверджують відповідь і згадують ваш бренд.'],
+   'B26'=>['cannibalization','NEEDS_REVIEW',
+    'Compare the intent and headings of pages shown for the same query on the same day.',
+    'Сравните назначение и заголовки страниц, показанных по одному запросу в один день.',
+    'Порівняйте призначення й заголовки сторінок, показаних за одним запитом в один день.'],
+   'E12'=>['cannibalization','NEEDS_REVIEW',
+    'Check which competing URLs receive internal links. Verify the intended destination before changing anchors.',
+    'Проверьте внутренние ссылки на пересекающиеся URL. Перед правкой анкоров уточните целевую страницу.',
+    'Перевірте внутрішні посилання на URL, що перетинаються. Перед зміною анкорів уточніть цільову сторінку.'],
+   'P07'=>['cannibalization','NEEDS_REVIEW',
+    'Repeat the comparison for the same country and device. Verify the effect on clicks before merging pages.',
+    'Повторите сравнение для той же страны и устройства. До объединения страниц проверьте влияние на клики.',
+    'Повторіть порівняння для тієї самої країни та пристрою. До об’єднання сторінок перевірте вплив на кліки.'],
+   'I01'=>['mobile','NEEDS_REVIEW',
+    'Find the element wider than the viewport. Adjust its width and retest at the same viewport size.',
+    'Найдите элемент шире окна браузера. Измените его ширину и повторите замер при том же размере окна.',
+    'Знайдіть елемент, ширший за вікно браузера. Змініть його ширину й повторіть вимір за того самого розміру вікна.']
+  ];
+  $dict=[];
+  foreach($rules as $id=>$row){
+   $dict[$row[0]][$id][$row[1]]=$row[$index+2];
+  }
+  $dict['keyword_research']=$dict['keyword_recommendations'];
+  foreach(['B26','E12','P07'] as $id)$dict['cannibalization'][$id]['OBSERVED']=[
+   'No same-context overlap in this sample. Compare another period with matching dimensions before changing pages.',
+   'В этой выборке совпадений в одном контексте нет. Перед изменением страниц сравните другой период с теми же разрезами.',
+   'У цій вибірці збігів в одному контексті немає. Перед зміною сторінок порівняйте інший період з тими самими зрізами.'][$index];
+  $dict['mobile']['I01']['OBSERVED']=[
+   'Test narrower viewports and landscape mode. This width alone cannot confirm mobile usability.',
+   'Проверьте более узкие экраны и альбомный режим. Одного замера недостаточно для оценки удобства.',
+   'Перевірте вужчі екрани й альбомний режим. Одного виміру недостатньо для оцінки зручності.'][$index];
+  return ['title'=>$title,'rules'=>$dict,'missing'=>[
+   'Supply the missing observations and repeat the analysis before drawing conclusions.',
+   'Добавьте недостающие наблюдения и повторите анализ перед тем, как делать выводы.',
+   'Додайте відсутні спостереження й повторіть аналіз, перш ніж робити висновки.'][$index]];
+ }
+ public static function sections(string $service,array $factors,string $lang):array {
+  if(!$factors)return [];
+  $d=self::dictionary($lang);$out=[];
+  foreach($factors as $factor){
+   $id=$factor['factor_id']??'';$state=$factor['status']??'';
+   if(!isset($d['rules'][$service][$id])||($factor['source']??null)!=='USER_IMPORTED_DATA')continue;
+   $text=$state==='NOT_MEASURED'?$d['missing']:($d['rules'][$service][$id][$state]??null);
+   if($text!==null)$out[]=['title'=>$d['title'].' · '.$id,'lines'=>[$text]];
+  }
+  return $out;
+ }
+}

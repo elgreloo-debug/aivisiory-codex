@@ -48,6 +48,14 @@ final class FormSchemas {
    $base['label']=['en'=>'Generic numeric observations','ru'=>'Произвольные числовые наблюдения','uk'=>'Довільні числові спостереження'];
    $out['decline_detection']['branches']=[$base,$content];
   }
+  // Analytics::cannibalization consumes the same dated GSC rows as Analytics::gsc.
+  $out['cannibalization']??=$out['gsc'];
+  foreach($out['keyword_recommendations']['branches'] as $branch){
+   if(isset($branch['properties']['rows'])){
+    $out['keyword_research']??=['branches'=>[$branch]];
+    break;
+   }
+  }
   return $out;
  }
 }

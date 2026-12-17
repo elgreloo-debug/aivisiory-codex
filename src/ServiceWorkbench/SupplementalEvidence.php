@@ -3,12 +3,13 @@ declare(strict_types=1);
 namespace AIVisiory\ServiceWorkbench;
 require_once __DIR__.'/MetricText.php';require_once __DIR__.'/GroqExecutionPresentation.php';
 require_once __DIR__.'/DailyDecrease.php';
+require_once __DIR__.'/ImportedNextChecks.php';
 /** Presentation of persisted evidence only; never promotes source trust or changes results. */
 final class SupplementalEvidence {
  public const MAX_OBSERVATIONS=5;
  public const MAX_CITATIONS=10;
  public static function sections(string $service,array $detail,string $lang):array {
-  $t=MetricText::labels($lang);$sections=[];$execution=GroqExecutionPresentation::section($detail,$lang);if($execution!==null)$sections[]=$execution;
+  $t=MetricText::labels($lang);$sections=ImportedNextChecks::sections($service,$detail['dataset_factor_observations']??[],$lang);$execution=GroqExecutionPresentation::section($detail,$lang);if($execution!==null)$sections[]=$execution;
   if($service==='decline_detection'){
    $series=DailyDecrease::section($detail,$lang);
    if($series!==null)$sections[]=$series;
