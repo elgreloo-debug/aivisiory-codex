@@ -1,0 +1,110 @@
+{
+  "ci": {
+    "sha": "7be78d493d0c47cbfd175b3a1fee1b5bbc62354e",
+    "status": "PASS",
+    "run_id": 50057607824,
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50057607824",
+    "jobs": [
+      {
+        "name": "wallet-mysql-integration",
+        "id": 154319789485,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "immutable-evidence-gate",
+        "id": 154319789966,
+        "conclusion": "success",
+        "steps": 5,
+        "skipped": 0
+      },
+      {
+        "name": "offline-regression",
+        "id": 154319789990,
+        "conclusion": "success",
+        "steps": 26,
+        "skipped": 0
+      },
+      {
+        "name": "p05-disposable-mysql",
+        "id": 154319790015,
+        "conclusion": "success",
+        "steps": 16,
+        "skipped": 0
+      },
+      {
+        "name": "import-mysql-integration",
+        "id": 154319790063,
+        "conclusion": "success",
+        "steps": 10,
+        "skipped": 0
+      },
+      {
+        "name": "tenant-scope-mysql",
+        "id": 154319790335,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      }
+    ]
+  },
+  "scope": "A01 only. PHP 8.4, MySQL 8.4, Chromium, local origin, EN/RU/UA. No provider calls or production traffic.",
+  "review": "HTTP_CAPTURE contract and boundaries unchanged. Checked all previous source digests. Only action_progress.php and seo_action_workspace.php changed. Legacy task generation is in-memory and cannot supply a missing HTTP capture. The canonical A01 presenter still validates the report and uses the latest stored ID. The UI and PDF expose the same snapshot.",
+  "commands": [
+    "php tests/a01_transport.php",
+    "php tests/a01_page_report.php",
+    "php tests/page_seo_html9.php",
+    "php tests/seo_runtime_gate_v160.php",
+    "php tests/integration/factor_persistence_v513.php",
+    "php tests/integration/client_dashboard_fixture.php (Apache harness, then built-in PHP)",
+    "python3 tests/integration/a01_browser.py with VERAPDF_BIN"
+  ],
+  "output": {
+    "analyzer": [
+      "PASS 500 statuses, 16 direct/redirect checks, timeout and imported evidence guards",
+      "PASS A01 page reports, redirect, missing capture, boundaries and inconsistent evidence",
+      "{\"A03\":4,\"A07\":4,\"A11\":4,\"A23\":5,\"N11\":3,\"B01\":4,\"B02\":4,\"B03\":4,\"B04\":5}"
+    ],
+    "persistence": [
+      "SKIP 057_shared_queue_budget_indexes.sql",
+      "INTEGRITY_VERIFIED",
+      "PASS: readiness matrix and pre-rate-limit gate ordering",
+      "{",
+      "    \"rows\": 349,",
+      "    \"report_bytes\": 538464,",
+      "    \"status\": \"PASS_BOUNDED_PERSISTENCE_NOT_FULL_ACCEPTANCE\"",
+      "}"
+    ],
+    "workspace": [
+      "SKIP 057_shared_queue_budget_indexes.sql",
+      "INTEGRITY_VERIFIED",
+      "en 82 passed",
+      "ru 164 passed",
+      "ua 246 passed",
+      "PASS 252",
+      "en 82 passed",
+      "ru 164 passed",
+      "ua 246 passed",
+      "PASS 252"
+    ],
+    "a01": [
+      "SKIP 057_shared_queue_budget_indexes.sql",
+      "INTEGRITY_VERIFIED",
+      "en 0 PASS",
+      "en 1 PASS",
+      "en 2 PASS",
+      "en 3 PASS",
+      "ru 0 PASS",
+      "ru 1 PASS",
+      "ru 2 PASS",
+      "ru 3 PASS",
+      "ua 0 PASS",
+      "ua 1 PASS",
+      "ua 2 PASS",
+      "ua 3 PASS",
+      "PDF/UA-1 machine checks PASS 21"
+    ]
+  },
+  "limits": "Machine checks only for PDF/UA. No human accessibility review. A legacy 404-to-200 comparison exercises saved HTML changes only and does not count as HTTP_CAPTURE evidence. No new service or factor claimed."
+}

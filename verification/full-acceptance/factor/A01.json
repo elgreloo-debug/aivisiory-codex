@@ -1,19 +1,21 @@
 {
   "object": "factor/A01",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "44df280acafd121742697525e42c5727d2e1c836",
+  "sha": "7be78d493d0c47cbfd175b3a1fee1b5bbc62354e",
   "ci": {
-    "sha": "44df280acafd121742697525e42c5727d2e1c836",
+    "sha": "7be78d493d0c47cbfd175b3a1fee1b5bbc62354e",
     "status": "PASS",
-    "evidence": "verification/html9-20261217/ci.json"
+    "evidence": "verification/a01-20261217/client-workspace.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "b2e94dc59804b75919c6eee20403faed69cc5ee613f809b840916403a3c0c61c",
     "config/factors.json": "695590495150aee60c9fb2ef3e8bffe62a40546185d22858c672827a099f8803",
     "config/metadata_display_20261103.json": "f1d62650e43d78903decddd6c2416944c90f0bc6f78419ad50d8adc516e5abaa",
-    "public/action_progress.php": "693c138bdffc83810850560f154f4b4f191911d4782402ee651a5f0749286c98",
+    "public/action_progress.php": "73c693408fa25d36d946fa3c3fd97d7ead9636118bdd07641e976881209049bb",
+    "public/assets/js/seo-check-text.js": "d797d5dadc3017356e45d6f1721fc34b02fead07e74d510692cdf8855da2cb11",
+    "public/fix_verification.php": "180ed5d705dde66ef0e7087195361e9ea85fe4877047d96aafcd6ce3245638b5",
     "public/page_check.php": "238b738ad96c746e2c0a6d6fac7b746b1a58feeed4da4c7b1a364563e33f6743",
-    "public/seo_action_workspace.php": "419297b258cb1bfc614f54269c37e1b6f2427058851f0e28eee2f3c0bccc0b57",
+    "public/seo_action_workspace.php": "f48c397021213d95c34d032162673d8424535f6d1a1df5bd6041fa0fc8ebdaf8",
     "resources/fonts/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
     "scripts/seo_worker.php": "2343db50a5f20ec822aa57347df1917f5ce7a6daf99c2633895e340c255a1d2c",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
@@ -34,6 +36,7 @@
     "src/Seo/FactorPresentation.php": "f7149d40985dfdd13985a11bd26e8d3986b42858e02a2799db83f2a4a82b813e",
     "src/Seo/FactorRecommendationRules.php": "a3330a9ae1298e47a2c5b5e078556f6396cac140986d1865f916b8cc50c3ea93",
     "src/Seo/FactorReportAssembler.php": "006d645f5d98dae4938da791f43568f8aec13349b3ecbfddd1144695d3a88176",
+    "src/Seo/FixVerification.php": "02b6bdc499809bf0508623eeb437b66711debcaa79d0fa22a0e11af7e9413fbf",
     "src/Seo/HtmlSignals.php": "9d02825918f51c2788d41daecfcd3e6a510cc176a89860ff4b475e1c0d2a98e1",
     "src/Seo/HtmlSnapshotText.php": "a6d50091e762a3f195532c56dcba4617f48eaf6bb2d37a390438da087f0e747c",
     "src/Seo/HttpCaptureBinding.php": "2dd717e70a4d1385f6884e48e7f547dd997492227920b1dcc30dc94f22161185",
@@ -43,11 +46,13 @@
     "src/Seo/MetadataFactorPresentation.php": "c042afd371b66529c2cc730837eb0a46fb71b5cd76537ec04096a2105bc1aa72",
     "src/Seo/OnPageMetadata.php": "c8c446ae14268e0e97a0eec45e63b598cf0058dfd55c4d9c717881132e326f18",
     "src/Seo/PageAnalyzer.php": "1e7ac2417dd356a7d2e1df423cf2e04e3a61bae24c9ec05b5edf1e294f512713",
+    "src/Seo/PageCheckDiff.php": "2af158a97e4a0fb5527f68693a3949d403a8f4ce5c9a95dac552f20ee011fbb3",
     "src/Seo/PageCheckHistory.php": "ac18226e9dc3dbaead2f577bf571c9bd517a5b5b0d43bab3bdaf4326ba1c8b9c",
     "src/Seo/PageReportContract.php": "77e7e583b29810dc35df880eec9ee2d8f256d4fbace6c28331812cdb86f81c7e",
     "src/Seo/PageReportIntegrity.php": "13f91ca4ad0ccb4c9991fdc65e2f1ab3e4550403150d6c4f549aeaccbfdebf3e",
     "src/Seo/PageReportPipeline.php": "7e44612beba0601ef81f5dd60e8f3a2433cb9b7addaf3626ae9e872a73d6f5e6",
     "src/Seo/PageReportPresenter.php": "6ce828e8f306700b1d2a295fb52182f33534f53343e2ba082c46f1d5a3355db3",
+    "src/Seo/RecommendationTimeline.php": "d2fd7d5f1d5d27b6786ad43802411787602c05b8c5d3c7b8269d48f2a4cd5371",
     "src/Seo/RobotsMetaPolicy.php": "858acd2c202329ddf498490361d044cd5c5af674f9073eca8ae9507b75058b94",
     "src/Seo/SafePageFetcher.php": "9a5a33a11b79536a9e41283edea38bf33972797272e053279b41ab72df28d4be",
     "src/Seo/SeoJobQueue.php": "3bb9f4ee3657e35b5e420da51e9261fa49eb5eb8fc0a733c89710b7f6730ee64",
@@ -66,6 +71,8 @@
     "tests/html_url_binding.php": "8c5688cb22f6d2881e547385ec45a6491b9887f3c4de91d99307198933112a10",
     "tests/integration/a01_browser.py": "c93615c69859a2a9f5f8f0821f347dae5f31eb206e6afcb0b74bbaa72066eb39",
     "tests/integration/a01_browser_fixture.php": "9d05b36d0419e3623af5e26c9755acd96a5f4b45e2814a76da581d75b799ed2f",
+    "tests/integration/client_dashboard_browser.py": "6f87817e6cd7c44fc289bd289459fd476c996ac1be7b24b5cb3fdff131923294",
+    "tests/integration/client_dashboard_fixture.php": "9daa584853b189e77a7fe00f5b492bd8b15356df369ebf500f205bdc3fb2ecb9",
     "tests/integration/factor_persistence_v513.php": "0a1bba16a3d19be2d8fe71dfbe7e39d3439659a78d746465315f18fe9c38ea7b",
     "tests/integration/page_seo_html9.php": "e7d953058afedac8b49e911259eb8e12707a1560b1abad563e4708475f06ce28",
     "tests/integration/page_seo_html9.py": "149103f004f993cd2841521849d8af3be150f1a883a8338f8c722e958ee8f87f",
@@ -79,7 +86,8 @@
     "verification/a01-20261217/ci.json": "08895122622d38a4ae926ad61b6fdf52a67ed4cb967b2b9e18e9b3c2eeb1432f",
     "verification/html9-20261217/acceptance.md": "059ed6cc64a3257d12298bddb8793fc536f88d5343604805466fc62b7ec2614c",
     "verification/html9-20261217/checks.json": "2f4319797ba2d93e90fd96e78ce6f90e5535061f74edaec891bc68efd7f74f73",
-    "verification/html9-20261217/ci.json": "e462c662bf1a0459f18db4b924a13310306653ebb31f582910850859551a806c"
+    "verification/html9-20261217/ci.json": "e462c662bf1a0459f18db4b924a13310306653ebb31f582910850859551a806c",
+    "verification/a01-20261217/client-workspace.json": "f8703964335145bda7a212dde9717678c2beb1f9c6a3cb3b29b2df67226440f7"
   },
   "gates": {
     "specification": {
@@ -92,11 +100,11 @@
     },
     "algorithm_and_counterexamples": {
       "status": "PASS",
-      "evidence": "verification/html9-20261217/checks.json"
+      "evidence": "verification/a01-20261217/client-workspace.json"
     },
     "recommendation_ui_pdf_reanalysis": {
       "status": "PASS",
-      "evidence": "verification/html9-20261217/checks.json"
+      "evidence": "verification/a01-20261217/client-workspace.json"
     }
   }
 }
