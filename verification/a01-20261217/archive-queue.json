@@ -1,0 +1,132 @@
+{
+  "ci": {
+    "sha": "b47843fdd804828aaacb7255bcc06f5f94460faf",
+    "status": "PASS",
+    "run_id": 50068801377,
+    "jobs": [
+      {
+        "name": "immutable-evidence-gate",
+        "id": 154358529477,
+        "conclusion": "success",
+        "steps": 5,
+        "skipped": 0
+      },
+      {
+        "name": "wallet-mysql-integration",
+        "id": 154358529977,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "import-mysql-integration",
+        "id": 154358530103,
+        "conclusion": "success",
+        "steps": 10,
+        "skipped": 0
+      },
+      {
+        "name": "tenant-scope-mysql",
+        "id": 154358530110,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "p05-disposable-mysql",
+        "id": 154358530122,
+        "conclusion": "success",
+        "steps": 16,
+        "skipped": 0
+      },
+      {
+        "name": "offline-regression",
+        "id": 154358530227,
+        "conclusion": "success",
+        "steps": 26,
+        "skipped": 0
+      }
+    ],
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50068801377"
+  },
+  "scope": "A01 revalidation only. Local PHP 8.4, migrated MySQL 8.4, Chromium, Apache and PHP server. No live providers or production.",
+  "review": "Checked all prior source hashes. The affected synchronous handler, queue and report store now require an active project for admission and persistence. The HTTP_CAPTURE contract, algorithm and UI/PDF presenter are unchanged. The new archive fixture checks retention only. A01 evidence comes from the transport, report and local HTTP browser tests.",
+  "baseline": "At a08991d1 the expanded client test failed 15 of 65 checks. Added one further archived synchronous check after implementing the guard. Both enqueue routes went from two MySQL connections to one.",
+  "commands": [
+    "php tests/a01_transport.php",
+    "php tests/a01_page_report.php",
+    "php tests/page_seo_html9.php",
+    "php tests/seo_runtime_gate_v160.php",
+    "php tests/integration/client_audit.php and php tests/integration/seo_claim_revocation_20261117.php with AIVISIORY_EXCLUSIVE_MYSQL=1 and AIVISIORY_PILOT_LIMITS=NO then YES",
+    "php tests/integration/factor_persistence_v513.php",
+    "python3 tests/integration/a01_browser.py with VERAPDF_BIN",
+    "client_dashboard_fixture.php and client_services_fixture.php on Apache then built-in PHP"
+  ],
+  "output": {
+    "regression": [
+      "PASS 500 statuses, 16 direct/redirect checks, timeout and imported evidence guards",
+      "PASS A01 page reports, redirect, missing capture, boundaries and inconsistent evidence",
+      "{\"A03\":4,\"A07\":4,\"A11\":4,\"A23\":5,\"N11\":3,\"B01\":4,\"B02\":4,\"B03\":4,\"B04\":5}",
+      "PASS: readiness matrix and pre-rate-limit gate ordering",
+      "SKIP 057_shared_queue_budget_indexes.sql",
+      "INTEGRITY_VERIFIED",
+      "dashboard connections 1",
+      "seo-preview connections 1",
+      "project-seo-comparison connections 1",
+      "page-check-enqueue connections 1",
+      "seo-batch-enqueue connections 1",
+      "66 checks, 0 failures",
+      "",
+      "{\"status\":\"PASS\",\"checks\":14,\"pilot\":\"NO\",\"scope\":\"Actual queue claims only,no network fetch;tenant\\/project revocation,skip without starvation,restoration,attempt preservation,lease fencing\"}",
+      "dashboard connections 1",
+      "seo-preview connections 1",
+      "project-seo-comparison connections 1",
+      "page-check-enqueue connections 1",
+      "seo-batch-enqueue connections 1",
+      "66 checks, 0 failures",
+      "",
+      "{\"status\":\"PASS\",\"checks\":14,\"pilot\":\"YES\",\"scope\":\"Actual queue claims only,no network fetch;tenant\\/project revocation,skip without starvation,restoration,attempt preservation,lease fencing\"}",
+      "{",
+      "    \"rows\": 349,",
+      "    \"report_bytes\": 538464,",
+      "    \"status\": \"PASS_BOUNDED_PERSISTENCE_NOT_FULL_ACCEPTANCE\"",
+      "}",
+      "en 0 PASS",
+      "en 1 PASS",
+      "en 2 PASS",
+      "en 3 PASS",
+      "ru 0 PASS",
+      "ru 1 PASS",
+      "ru 2 PASS",
+      "ru 3 PASS",
+      "ua 0 PASS",
+      "ua 1 PASS",
+      "ua 2 PASS",
+      "ua 3 PASS",
+      "PDF/UA-1 machine checks PASS 21"
+    ],
+    "client": [
+      "SKIP 057_shared_queue_budget_indexes.sql",
+      "INTEGRITY_VERIFIED",
+      "en 82 passed",
+      "ru 164 passed",
+      "ua 246 passed",
+      "PASS 252",
+      "en 82 passed",
+      "ru 164 passed",
+      "ua 246 passed",
+      "PASS 252",
+      "SKIP 057_shared_queue_budget_indexes.sql",
+      "INTEGRITY_VERIFIED",
+      "en 55 passed",
+      "ru 110 passed",
+      "ua 165 passed",
+      "PASS 169",
+      "en 55 passed",
+      "ru 110 passed",
+      "ua 165 passed",
+      "PASS 169"
+    ]
+  },
+  "limits": "Automated PDF/UA checks only. In-flight network I/O is not cancelled. The archive scenarios model changes between steps, not a concurrent network stress test."
+}

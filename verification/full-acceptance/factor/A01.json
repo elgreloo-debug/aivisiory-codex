@@ -1,11 +1,11 @@
 {
   "object": "factor/A01",
   "reviewer": "Codex (technical review, no human attestation)",
-  "sha": "7be78d493d0c47cbfd175b3a1fee1b5bbc62354e",
+  "sha": "b47843fdd804828aaacb7255bcc06f5f94460faf",
   "ci": {
-    "sha": "7be78d493d0c47cbfd175b3a1fee1b5bbc62354e",
+    "sha": "b47843fdd804828aaacb7255bcc06f5f94460faf",
     "status": "PASS",
-    "evidence": "verification/a01-20261217/client-workspace.json"
+    "evidence": "verification/a01-20261217/archive-queue.json"
   },
   "sources": {
     "config/factor_display_20261103.json": "b2e94dc59804b75919c6eee20403faed69cc5ee613f809b840916403a3c0c61c",
@@ -14,8 +14,10 @@
     "public/action_progress.php": "73c693408fa25d36d946fa3c3fd97d7ead9636118bdd07641e976881209049bb",
     "public/assets/js/seo-check-text.js": "d797d5dadc3017356e45d6f1721fc34b02fead07e74d510692cdf8855da2cb11",
     "public/fix_verification.php": "180ed5d705dde66ef0e7087195361e9ea85fe4877047d96aafcd6ce3245638b5",
-    "public/page_check.php": "238b738ad96c746e2c0a6d6fac7b746b1a58feeed4da4c7b1a364563e33f6743",
+    "public/page_check.php": "d609eec6ad196b3afd04f3b3337537eb098a98d16c16bd7735ea523e8e2901f3",
+    "public/page_check_enqueue.php": "6f758f70300fa5271d9dc4343fea8358c65b3c692fbe53f458f072ffb26488e4",
     "public/seo_action_workspace.php": "f48c397021213d95c34d032162673d8424535f6d1a1df5bd6041fa0fc8ebdaf8",
+    "public/seo_batch_enqueue.php": "d916bfe5b0d1f79f911372e7b92fc416dfb29bb01ff99492c8b25dd781e0c172",
     "resources/fonts/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
     "scripts/seo_worker.php": "2343db50a5f20ec822aa57347df1917f5ce7a6daf99c2633895e340c255a1d2c",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
@@ -23,6 +25,7 @@
     "src/Crawl/HttpInspector.php": "4972814a5d842ccf76c21b846764f22483cfb64b0401cfb0ff2876d18e0d1f86",
     "src/Crawl/SafeHttpTransport.php": "1f6a4d8b65ebba8438b6faca1b5583ef6e809c123f861832fb850164f9439383",
     "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
+    "src/Dashboard/ProjectRepository.php": "c010b9ae6c545fbd8cff81e6ac88c69ca6d5ac0b89dfd312d0af3bf683804225",
     "src/LocalAnalysis/LocalReportStore.php": "fa55cf6dbbfc569d74baf58b7356ab38c1a162909be367f35acef58fb742f4ef",
     "src/Security.php": "abc691b4afef6cfc16835fe1626e180fdaf681ce4ccf973105fc2306f206bb72",
     "src/Seo/A01Presentation.php": "8abe7d791f4c0e842696db9ff5c26a485442ddfd623073068cd8fcea9ea3def0",
@@ -47,15 +50,18 @@
     "src/Seo/OnPageMetadata.php": "c8c446ae14268e0e97a0eec45e63b598cf0058dfd55c4d9c717881132e326f18",
     "src/Seo/PageAnalyzer.php": "1e7ac2417dd356a7d2e1df423cf2e04e3a61bae24c9ec05b5edf1e294f512713",
     "src/Seo/PageCheckDiff.php": "2af158a97e4a0fb5527f68693a3949d403a8f4ce5c9a95dac552f20ee011fbb3",
-    "src/Seo/PageCheckHistory.php": "ac18226e9dc3dbaead2f577bf571c9bd517a5b5b0d43bab3bdaf4326ba1c8b9c",
+    "src/Seo/PageCheckHistory.php": "def70a6579f2ba7dc14027a38f0d5a3575c29cdfe6d9cd0d2ae93a41ca1efad5",
+    "src/Seo/PageCheckLimiter.php": "dc0840e0b06a1bac09505e8ce2b5975df9b6afc80d54ab1cb2116f849eb70378",
     "src/Seo/PageReportContract.php": "77e7e583b29810dc35df880eec9ee2d8f256d4fbace6c28331812cdb86f81c7e",
     "src/Seo/PageReportIntegrity.php": "13f91ca4ad0ccb4c9991fdc65e2f1ab3e4550403150d6c4f549aeaccbfdebf3e",
     "src/Seo/PageReportPipeline.php": "7e44612beba0601ef81f5dd60e8f3a2433cb9b7addaf3626ae9e872a73d6f5e6",
     "src/Seo/PageReportPresenter.php": "6ce828e8f306700b1d2a295fb52182f33534f53343e2ba082c46f1d5a3355db3",
+    "src/Seo/ProjectLinkSnapshotRepository.php": "aa4496a260211f67bf2c04919d1a73d5d5d7ad9de312226527b6d457e5d754f7",
+    "src/Seo/ProjectTextSnapshotRepository.php": "55210b2a4d7c916ede16ed965f96a865dab78cc027fd07a5cd5621a914cef072",
     "src/Seo/RecommendationTimeline.php": "d2fd7d5f1d5d27b6786ad43802411787602c05b8c5d3c7b8269d48f2a4cd5371",
     "src/Seo/RobotsMetaPolicy.php": "858acd2c202329ddf498490361d044cd5c5af674f9073eca8ae9507b75058b94",
     "src/Seo/SafePageFetcher.php": "9a5a33a11b79536a9e41283edea38bf33972797272e053279b41ab72df28d4be",
-    "src/Seo/SeoJobQueue.php": "3bb9f4ee3657e35b5e420da51e9261fa49eb5eb8fc0a733c89710b7f6730ee64",
+    "src/Seo/SeoJobQueue.php": "d8181ab9263fdfdf39cf048e8ffa9a1e520adcc9d771a1cb69481b406d58fffd",
     "src/Seo/SeoRuntimeGate.php": "f6ad4997b3c9fb5f6f432d42878e01901af716cb41b489f4eb0dde3ca3d7e7f1",
     "src/ServiceWorkbench/Executor.php": "51bcc167473deca3abee9287da61685cddd9b32f0f2d057a135a813badd8df3a",
     "src/ServiceWorkbench/HtmlServiceInput.php": "3b86dd77b7fe352c7d27f157f1a8fdc8352e4ede528f046b8a8f132e8f806e69",
@@ -66,17 +72,21 @@
     "src/ServiceWorkbench/Store.php": "2d986d86d88af80c38e12a3a4df605449b09fcd4af83edd2c78acfd978ced215",
     "src/ServiceWorkbench/View.php": "11d404aaa4f7f00c6d8d5d4b322a89fe193532d71e87a3a5bdd1f8b5511541c5",
     "src/Services/LocalPageBundle.php": "2ee5bd9025f57e6e6a6beb16fac1a4c79be0aa98398e1a5d7fb53a11ec2846b6",
+    "src/Services/ProjectQueueLimits.php": "ad44343cf2f969000bdcb77b50fddca31fa3f449fe5ec30de9dff08359bb6e52",
+    "src/SessionGuard.php": "ec27ad6bd9702e426767e10597f91203235ed2087011e451fbc1e85296c026bb",
     "tests/a01_page_report.php": "ff6ee9f940d4bf201f9b41991982cd449a778f607be9e76da27987c5cf004db3",
     "tests/a01_transport.php": "2506e467b5567f4201001f5ca44ec6c9e07f4b02abf0acf7979273d2895027fc",
     "tests/html_url_binding.php": "8c5688cb22f6d2881e547385ec45a6491b9887f3c4de91d99307198933112a10",
     "tests/integration/a01_browser.py": "c93615c69859a2a9f5f8f0821f347dae5f31eb206e6afcb0b74bbaa72066eb39",
     "tests/integration/a01_browser_fixture.php": "9d05b36d0419e3623af5e26c9755acd96a5f4b45e2814a76da581d75b799ed2f",
+    "tests/integration/client_audit.php": "c99490d03b04aa278eb12505d44ea22f97b50b116b5e00cb59c2b57388097995",
     "tests/integration/client_dashboard_browser.py": "6f87817e6cd7c44fc289bd289459fd476c996ac1be7b24b5cb3fdff131923294",
     "tests/integration/client_dashboard_fixture.php": "9daa584853b189e77a7fe00f5b492bd8b15356df369ebf500f205bdc3fb2ecb9",
     "tests/integration/factor_persistence_v513.php": "0a1bba16a3d19be2d8fe71dfbe7e39d3439659a78d746465315f18fe9c38ea7b",
     "tests/integration/page_seo_html9.php": "e7d953058afedac8b49e911259eb8e12707a1560b1abad563e4708475f06ce28",
     "tests/integration/page_seo_html9.py": "149103f004f993cd2841521849d8af3be150f1a883a8338f8c722e958ee8f87f",
     "tests/integration/page_seo_race.php": "ae946f3c3ceae3c81da92f651a812da86e1a42c857c831b9cba7df123aa17f0b",
+    "tests/integration/seo_claim_revocation_20261117.php": "b8aaf1e4fa0906d14dc65084cf2a7888c62850a21517c1fe4ac3006b9969395d",
     "tests/page_seo_html9.php": "99447a15975fa1e82a0e16d41d76a5ad60539e2a007725de516a836fcefcf62c",
     "tests/session_options.php": "1ccbbb6c1e7723fbda21f375fb75696dd977d4d53eea2d2e98037b6bf57a1442"
   },
@@ -87,7 +97,8 @@
     "verification/html9-20261217/acceptance.md": "059ed6cc64a3257d12298bddb8793fc536f88d5343604805466fc62b7ec2614c",
     "verification/html9-20261217/checks.json": "2f4319797ba2d93e90fd96e78ce6f90e5535061f74edaec891bc68efd7f74f73",
     "verification/html9-20261217/ci.json": "e462c662bf1a0459f18db4b924a13310306653ebb31f582910850859551a806c",
-    "verification/a01-20261217/client-workspace.json": "f8703964335145bda7a212dde9717678c2beb1f9c6a3cb3b29b2df67226440f7"
+    "verification/a01-20261217/client-workspace.json": "f8703964335145bda7a212dde9717678c2beb1f9c6a3cb3b29b2df67226440f7",
+    "verification/a01-20261217/archive-queue.json": "ae58aa1438bad63e0560bdd26435d4d1c1bd3d03a44f7aafa0d323aa27646b80"
   },
   "gates": {
     "specification": {
@@ -100,11 +111,11 @@
     },
     "algorithm_and_counterexamples": {
       "status": "PASS",
-      "evidence": "verification/a01-20261217/client-workspace.json"
+      "evidence": "verification/a01-20261217/archive-queue.json"
     },
     "recommendation_ui_pdf_reanalysis": {
       "status": "PASS",
-      "evidence": "verification/a01-20261217/client-workspace.json"
+      "evidence": "verification/a01-20261217/archive-queue.json"
     }
   }
 }
