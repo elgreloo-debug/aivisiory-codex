@@ -61,7 +61,13 @@ with sync_playwright() as p:
   assert page.locator('#service-source-filters').evaluate('(e)=>!e.checkValidity() && document.activeElement===e');checks+=1
   assert page.evaluate('collectProfileData({})')['_source_context']==actual;checks+=1
   page.keyboard.press('Escape')
-  page.locator('#service-source-filters').fill('country=UA\ndevice=mobile');page.click('#service-source-apply')
+  filters=page.locator('#service-source-filters')
+  filters.click()
+  filters.fill('country=UA\ndevice=mobile')
+  apply=page.locator('#service-source-apply')
+  apply.hover()
+  apply.click(delay=80)
+  assert filters.evaluate('(e)=>e.checkValidity()');checks+=1
   assert page.evaluate('collectProfileData({})')['_source_context']['filters']=={'country':'UA','device':'mobile'};checks+=1
   payloads.append({'locale':lang,'data':page.evaluate('collectProfileData({})')})
   page.evaluate("by('service-field-_source_context').disabled=true;syncSourceBuilder()")

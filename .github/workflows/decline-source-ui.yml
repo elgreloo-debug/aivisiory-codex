@@ -23,7 +23,7 @@ jobs:
       - name: Test both source forms at two widths in three languages
         run: |
           source "$RUNNER_TEMP/browser/bin/activate"
-          for engine in chromium firefox webkit; do
+          for engine in webkit chromium firefox; do
             export DECLINE_BROWSER="$engine"
             python tests/browser_decline_source_form_20261117.py
             python tests/browser_decline_source_builder_20261117.py
