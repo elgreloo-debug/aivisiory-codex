@@ -1,5 +1,5 @@
 {
-  "version": "authorized-local-31-20261117-v16",
+  "version": "authorized-local-31-20261117-v17",
   "authority": "Последний список31пункта в переписке явно поручен владельцем целиком17ноября. Порядок сохранён.",
   "tasks": [
     {
@@ -161,14 +161,15 @@
       "title": "Комплектность переводов",
       "completion_condition": "Ключи EN/RU/UA совпадают;нет пустых сообщений,смешения языков и необъяснённых кодов.",
       "status": "PARTIAL",
-      "note": "Growth Actions/Opportunities и Google Dashboard локализованы; 15/15 DOM-double профилей Node, реальные Chrome/PHP не проверены. Локализованы история входов и демоформа, включая подписи результатов. Локализованы ранние ошибки raw-импорта и HTML страниц отказа EN/RU/UA; реальные HTTP проверки PASS.",
+      "note": "Growth Actions/Opportunities и Google Dashboard локализованы; 15/15 DOM-double профилей Node, реальные Chrome/PHP не проверены. Локализованы история входов и демоформа, включая подписи результатов. Локализованы ранние ошибки raw-импорта и HTML страниц отказа EN/RU/UA; реальные HTTP проверки PASS. При смене языка исправлены две стандартные оговорки сохранённых локальных отчётов. Проверены четыре варианта языкового кода на входе и выходе.",
       "evidence": [
         "verification/service-display-names-2026-11-17/receipt.json",
         "verification/local-continuation-2026-12-16/growth-dashboard-locale/README.md",
         "verification/local-continuation-2026-12-16/import-history/README.md",
         "verification/local-continuation-2026-12-16/registry-pdf/README.md",
         "verification/local-continuation-2026-12-16/multi-project/README.md",
-        "verification/raw-import-20261217/receipt.json"
+        "verification/raw-import-20261217/receipt.json",
+        "verification/gsc-20261217/checks.json"
       ],
       "remaining": "Полный инвентарь ключей и ошибок EN/RU/UA; браузерные состояния кабинета, интеграция PHP/MySQL."
     },
@@ -289,12 +290,13 @@
       "title": "Локальная часть остальных факторов",
       "completion_condition": "Независимые ожидания/контрпримеры/evidence→advice→UI/PDF для остальных349факторов приняты локально.",
       "status": "PARTIAL",
-      "note": "C01–C06 прошли техническую приёмку на импортированных измерениях. Исправлена привязка TTFB и FCP. Проверены 183 условия, четыре сохранённых отчёта и 12 PDF в трёх локалях.",
-      "remaining": "Осталось 333 фактора. Довести до полной приёмки источники, расчёты, рекомендации, сохранение, кабинет, PDF и повторный анализ для каждого.",
+      "note": "C01–C06 прошли техническую приёмку на импортированных измерениях. Исправлена привязка TTFB и FCP. Проверены 183 условия, четыре сохранённых отчёта и 12 PDF в трёх локалях. Приняты K01–K08 на предоставленных данных GSC. Пройдены 79 проверок, сохранение и повторный анализ, три языка и 12 PDF.",
+      "remaining": "Осталось 325 факторов. По каждому проверить источник, расчёт, рекомендации, сохранение, кабинет, PDF и повторный анализ.",
       "evidence": [
         "verification/local-continuation-2026-12-16/pagespeed-csv/README.md",
         "verification/local-continuation-2026-12-16/registry-pdf/README.md",
-        "verification/pagespeed-20261217/checks.json"
+        "verification/pagespeed-20261217/checks.json",
+        "verification/gsc-20261217/checks.json"
       ]
     },
     {

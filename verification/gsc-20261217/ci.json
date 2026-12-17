@@ -1,0 +1,51 @@
+{
+  "sha": "8aa508e39cf8f884db27a3c64698d41d86348520",
+  "status": "PASS",
+  "run_id": 50013875495,
+  "workflow": "Offline audit regression (no APIs)",
+  "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50013875495",
+  "jobs": [
+    {
+      "name": "import-mysql-integration",
+      "id": 154170028374,
+      "conclusion": "success",
+      "steps": 10,
+      "skipped": 0
+    },
+    {
+      "name": "immutable-evidence-gate",
+      "id": 154170028913,
+      "conclusion": "success",
+      "steps": 5,
+      "skipped": 0
+    },
+    {
+      "name": "tenant-scope-mysql",
+      "id": 154170028949,
+      "conclusion": "success",
+      "steps": 9,
+      "skipped": 0
+    },
+    {
+      "name": "wallet-mysql-integration",
+      "id": 154170028964,
+      "conclusion": "success",
+      "steps": 9,
+      "skipped": 0
+    },
+    {
+      "name": "offline-regression",
+      "id": 154170028984,
+      "conclusion": "success",
+      "steps": 26,
+      "skipped": 0
+    },
+    {
+      "name": "p05-disposable-mysql",
+      "id": 154170029042,
+      "conclusion": "success",
+      "steps": 16,
+      "skipped": 0
+    }
+  ]
+}
