@@ -5,8 +5,18 @@ namespace AIVisiory\ServiceWorkbench;
 final class GroqExecutionPresentation {
  public static function has(array $result):bool{return in_array($result['detail']['provider_execution']['transport']??null,['INJECTED_TEST','GROQ_HTTPS_ACCEPTANCE','GROQ_HTTPS'],true);}
  public static function limits(array $result,string $lang):array {
-  if(!self::has($result))return $result;
+  // Only translate known boilerplate. Preserve source-specific qualifications and stored evidence.
   $old=['Provided evidence only; no external API/model/browser called or automatic application.','Проверены предоставленные данные; внешние API, модель и браузер не вызывались, изменения не применялись автоматически.','Перевірено надані дані; зовнішні API, модель і браузер не викликалися, зміни не застосовувалися автоматично.'];
+  $partial=['PARTIAL covers measured output only; full factors, paid dispatch and external-source verification remain open.', 'Частичный результат относится к измеренной части; полный анализ, платный запуск и проверка внешнего источника ещё не завершены.', 'Частковий результат стосується виміряної частини; повний аналіз, платний запуск та перевірка зовнішнього джерела ще не завершені.'];
+  if(!self::has($result)){
+   if(!is_array($result['limits']??null))return $result;
+   $index=match($lang){'ru'=>1,'uk','ua'=>2,default=>0};
+   foreach($result['limits'] as $i=>$limit){
+    if(in_array($limit,$old,true))$result['limits'][$i]=$old[$index];
+    elseif(in_array($limit,$partial,true))$result['limits'][$i]=$partial[$index];
+   }
+   return $result;
+  }
   $replacement=match($lang){'ru'=>'Результат требует проверки человеком; исходные факты независимо не подтверждены. Изменения автоматически не применялись.','uk','ua'=>'Результат потребує перевірки людиною; вихідні факти незалежно не підтверджені. Зміни автоматично не застосовувалися.',default=>'Human review required; input facts are not independently verified. No changes were applied automatically.'};
   $legacyOutcomes=['The change addresses the reported HTML/HTTP condition. Traffic, conversion and AI-answer effects are not measured or guaranteed.','Исправление относится к указанному состоянию HTML/HTTP. Влияние на трафик, конверсии и AI-ответы не измерено и не гарантируется.','Виправлення стосується зазначеного стану HTML/HTTP. Вплив на трафік, конверсії та AI-відповіді не виміряно й не гарантується.'];
   $outcome=match($lang){'ru'=>'Рекомендация относится к предоставленным наблюдениям и требует проверки. Изменения и влияние на трафик, конверсии или AI-ответы не подтверждены.','uk','ua'=>'Рекомендація стосується наданих спостережень і потребує перевірки. Зміни та вплив на трафік, конверсії або AI-відповіді не підтверджені.',default=>'This advice concerns supplied observations and requires review. Changes and effects on traffic, conversions or AI answers are not verified.'};
