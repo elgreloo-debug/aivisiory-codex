@@ -55,7 +55,7 @@ try {
     $post('/cookie',['cookie'=>['name'=>session_name(),'value'=>$sid,'path'=>'/','httpOnly'=>true]]);
     $ids=[];
     foreach ([390,1280] as $width) foreach (['en','ru','ua'] as $lang) foreach ([0,1] as $daily) {
-        echo "Testing $lang width=$width daily=$daily\n";
+        fwrite(STDERR,"Testing $lang width=$width daily=$daily\n");
         $post('/goog/cdp/execute',['cmd'=>'Emulation.setDeviceMetricsOverride',
             'params'=>['width'=>$width,'height'=>844,'deviceScaleFactor'=>1,'mobile'=>$width===390]]);
         $url=BASE.'/analysis-workspace?project_id='.$f->projects[0].'&lang='.$lang;
@@ -67,12 +67,13 @@ try {
         if ($daily) $js('const b=document.getElementById("service-input-branch"); b.value="1";b.dispatchEvent(new Event("change",{bubbles:true}))');
         $enter=static fn(string $s)=>$js('const e=document.getElementById("service-data"); e.value=arguments[0];e.dispatchEvent(new Event("input",{bubbles:true}))',$s);
         $before=$reports();
-        $enter('{');
-        $click('#service-run');
-        checkPage($js('const e=document.getElementById("service-message");return e.role==="alert" && !!e.textContent') && $reports()===$before,'invalid JSON accepted or no error');
         $data=['history'=>[['date'=>'2026-01-01','value'=>100],['date'=>'2026-01-02','value'=>80]]];
         if ($daily) $data['content_context']=['page_url'=>'https://large.example/a','metric'=>'clicks','unit'=>'count',
             'timezone'=>'UTC','period'=>'day','complete'=>true,'source'=>'USER_DECLARED'];
+        $enter(json_encode($data,JSON_THROW_ON_ERROR));
+        $enter('{');
+        $click('#service-run');
+        checkPage($js('const e=document.getElementById("service-message");return e.role==="alert" && !!e.textContent') && $reports()===$before,'invalid JSON accepted or no error');
         $enter(json_encode($data,JSON_THROW_ON_ERROR));
         $click('#service-run');
         until(fn()=>$js('return !document.getElementById("service-permalink").hidden && document.getElementById("service-form").getAttribute("aria-busy")==="false"'));
@@ -92,10 +93,11 @@ try {
         }
         checkPage($reports()===$before+1,'reopening wrote another report');
     }
-    echo json_encode(['status'=>'PASS','profiles'=>count($ids),'scope'=>'Chrome, invalid input and correction, save and reopen']).PHP_EOL;
+    $result=json_encode(['status'=>'PASS','profiles'=>count($ids),'scope'=>'Chrome, invalid input and correction, save and reopen']).PHP_EOL;
 } catch (Throwable $e) {
+    if (isset($sid)) {session_id($sid);session_start(Security::sessionOptions(false));session_destroy();unset($sid);}
     if (isset($js)) {
-        try {echo json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL;} catch (Throwable) {}
+        try {echo json_encode($js('return [location.pathname,innerWidth,document.documentElement.scrollWidth,document.activeElement.id,Array.from(document.querySelectorAll("#service-form :invalid")).map(e=>e.id),document.getElementById("service-message")?.textContent?.slice(0,100)]')).PHP_EOL;} catch (Throwable) {}
     }
     throw $e;
 } finally {
@@ -104,3 +106,4 @@ try {
     $f->db->prepare('DELETE FROM service_runs WHERE tenant_id=?')->execute([$f->tenant]);
     $f->cleanup();
 }
+echo $result;
