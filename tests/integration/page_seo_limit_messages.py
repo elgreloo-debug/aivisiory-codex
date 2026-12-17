@@ -1,0 +1,36 @@
+"""Component tests for localized workbench limits and session retry keys.
+Run from the repository root with Playwright and CHROME_BIN. No network.
+"""
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import os
+if not __debug__: raise RuntimeError('Assertions required')
+src=Path('public/assets/js/service-workbench.js').read_text()
+parts=[line for line in src.splitlines() if line.startswith((' const errors=', ' const numericErrors=', ' function clearFieldError',' const show=', ' const fail='))]
+script=src[src.index(' const analysisLimits='):src.index(' const errors=')]+'\n'.join(parts)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
+ page=b.new_page(viewport={'width':390,'height':820})
+ page.route('**/*',lambda r:r.fulfill(body='<form id="service-form"><div id="service-message"></div><details><textarea id="service-html" aria-describedby="hint"></textarea></details></form>',content_type='text/html'))
+ page.goto('http://localhost/test')
+ page.evaluate('src=>{new Function(src)}',src)
+ for lang,mem,title in [('en','history','2,000'),('ru','историю','2 000'),('uk','історію','2 000'),('ua','історію','2 000')]:
+  page.add_script_tag(content='(()=>{const c={lang:"'+lang+'"},by=id=>document.getElementById(id);'+script+'\nwindow.testFail=fail;})();')
+  page.evaluate("testFail('CONTENT_LIMIT_EXCEEDED')")
+  field=page.locator('#service-html')
+  assert field.is_visible() and field.evaluate('e=>e===document.activeElement') and field.get_attribute('aria-describedby')=='hint service-message'
+  assert title in page.get_by_role('alert').inner_text()
+  page.evaluate("testFail('ANALYSIS_MEMORY_LIMIT')")
+  assert field.get_attribute('aria-describedby')=='hint' and page.get_by_role('alert').evaluate('e=>e===document.activeElement') and mem in page.get_by_role('alert').inner_text()
+ def init():
+  page.add_script_tag(path='public/assets/js/pending-request.js')
+  page.evaluate("window.pending=AIVPendingRequests.create({name:'test',crypto,storage:()=>sessionStorage,confirmReset:()=>false});void 0")
+ init()
+ key=page.evaluate("pending.keyFor('request')")
+ page.reload()
+ init()
+ assert key==page.evaluate("pending.keyFor('request')")
+ page.evaluate("key=>pending.complete(key)",key)
+ assert key!=page.evaluate("pending.keyFor('request')")
+ print('PASS 4 locales x 2 errors, focus, aria, retry after reload, new key on completion')
+ b.close()
