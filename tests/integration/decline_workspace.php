@@ -8,11 +8,13 @@ use AIVisiory\Security\Security;
 
 const BASE = 'http://127.0.0.1:8123/aivisiory';
 function driver(string $path, ?array $body = null, string $method = 'POST'): mixed {
-    $options = ['method'=>$method,'timeout'=>15,'ignore_errors'=>true,'follow_location'=>0,
-        'header'=>"Content-Type: application/json\r\n"];
-    if ($body !== null) $options['content']=json_encode((object)$body,JSON_THROW_ON_ERROR);
-    $response=file_get_contents('http://127.0.0.1:9515'.$path,false,stream_context_create(['http'=>$options]));
-    if ($response===false) throw new RuntimeException('WebDriver unavailable');
+    $ch=curl_init('http://127.0.0.1:9515'.$path);
+    curl_setopt_array($ch,[CURLOPT_CUSTOMREQUEST=>$method, CURLOPT_RETURNTRANSFER=>true,
+        CURLOPT_PROXY=>'', CURLOPT_TIMEOUT=>12,CURLOPT_CONNECTTIMEOUT=>2,
+        CURLOPT_HTTPHEADER=>['Content-Type: application/json']]);
+    if ($body!==null) curl_setopt($ch,CURLOPT_POSTFIELDS,json_encode((object)$body,JSON_THROW_ON_ERROR));
+    $response=curl_exec($ch);
+    if ($response===false) throw new RuntimeException('WebDriver unavailable '.curl_error($ch));
     $value=json_decode($response,true,512,JSON_THROW_ON_ERROR)['value'];
     if (is_array($value) && isset($value['error'])) throw new RuntimeException($path.' '.$value['error'].' '.substr($value['message'],0,170));
     return $value;
