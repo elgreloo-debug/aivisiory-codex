@@ -50,4 +50,31 @@ with sync_playwright() as pw:
   local.complete(await local.keyFor('invalid'));
   return !local.persistent&&await local.keyFor('unchanged')===key;
  }''')
+ # A live page can retry a known key while durable storage is cleared or inaccessible.
+ assert page.evaluate('''async () => {
+  const api=AIVPendingRequests;
+  let raw=null,blocked=false;
+  const storage=()=>{if(blocked)throw Error('blocked');return {
+   getItem:()=>raw,setItem:(_,value)=>{raw=value;},removeItem:()=>{raw=null;}
+  }};
+  const pending=api.create({name:'test',crypto,storage,confirmReset:()=>false});
+  const key=await pending.keyFor('original');
+  raw=null;
+  if(await pending.keyFor('original')!==key||!raw)return false;
+  pending.rejected(key,422);
+  blocked=true;
+  if(await pending.keyFor('original')!==key)return false;
+  try{await pending.keyFor('new');return false;}catch(e){if(e.message!=='PENDING_STATE_UNAVAILABLE')return false;}
+  pending.complete(key);
+  blocked=false;
+  const fresh=await pending.keyFor('original');
+  if(fresh===key)return false;
+  pending.complete(fresh);
+  for(let i=0;i<32;i++)pending.rejected(await pending.keyFor('edit'+i),i%2?422:429);
+  if(raw!==null)return false;
+  const receipt={report_id:1,replayed:false,saved:{id:1,result:{source:'local'}},billing_status:'NOT_BILLABLE',charged_cents:0};
+  return api.confirmed(201,receipt)&&api.confirmed(200,{...receipt,replayed:true})&&
+    !api.confirmed(201,{...receipt,report_id:undefined})&&!api.confirmed(201,{...receipt,report_id:2})&&
+    !api.confirmed(201,{...receipt,charged_cents:1})&&!api.confirmed(200,receipt);
+ }''')
  b.close()

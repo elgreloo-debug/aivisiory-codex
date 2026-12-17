@@ -46,9 +46,9 @@
    const key=await retry.keyFor(JSON.stringify(payload));
    const response=await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,csrf:c.csrf,request_key:key})});
    const data=await response.json();
-   if(response.status===422)retry.complete(key);
+   if(!response.ok)retry.rejected(key,response.status);
    if(response.status===409&&data.error==='IDEMPOTENCY_CONFLICT')retry.conflict(key);
-   if(!response.ok||!data.saved||data.saved.id!==data.report_id)throw Error('SAVE_FAILED');
+   if(!globalThis.AIVPendingRequests.confirmed(response.status,data))throw Error('SAVE_FAILED');
    retry.complete(key);
    render(data.saved);const permalink=by('set-permalink');permalink.href=link(data.report_id);permalink.hidden=false;window.history.replaceState(null,'',permalink.href);show(t.saved);await history();}
   catch(_){show(t.retry,true);}finally{busy=false;run.disabled=inputs.children.length<2;}
