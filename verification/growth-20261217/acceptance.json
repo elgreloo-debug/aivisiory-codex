@@ -1,0 +1,252 @@
+{
+  "ci": {
+    "sha": "da61998e6ff70abcb50b4f3a5a11a1bb020f7e48",
+    "status": "PASS",
+    "run_id": 50073735876,
+    "jobs": [
+      {
+        "name": "immutable-evidence-gate",
+        "id": 154375773960,
+        "conclusion": "success",
+        "steps": 5,
+        "skipped": 0
+      },
+      {
+        "name": "p05-disposable-mysql",
+        "id": 154375774406,
+        "conclusion": "success",
+        "steps": 16,
+        "skipped": 0
+      },
+      {
+        "name": "wallet-mysql-integration",
+        "id": 154375774430,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "import-mysql-integration",
+        "id": 154375774437,
+        "conclusion": "success",
+        "steps": 10,
+        "skipped": 0
+      },
+      {
+        "name": "offline-regression",
+        "id": 154375774484,
+        "conclusion": "success",
+        "steps": 26,
+        "skipped": 0
+      },
+      {
+        "name": "tenant-scope-mysql",
+        "id": 154375774801,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      }
+    ],
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50073735876"
+  },
+  "scope": "Technical review on PHP 8.4 and migrated MySQL 8.4, local Chromium and veraPDF. No external product API, payments or production.",
+  "specification": {
+    "P01": "High impressions with low CTR. At least 100 impressions, average position at most 10 and clicks divided by impressions strictly below 3 percent. Compare the unrounded ratio. Test 2/100 versus 3/100, 299/10000, 99 impressions, zero impressions and position 10.01.",
+    "P02": "Ranking opportunities. At least 50 impressions and average position in the inclusive range 4 to 20. Test 4 and 20, 3.99, 20.01, zero and 49 impressions.",
+    "source_contract": "One supplied GSC aggregate per row, including query, clicks, impressions and position. Source and freshness are user declarations. The input period is displayed when supplied. No authenticated Google data, forecast, ranking guarantee or causal inference. Sampled and incomplete cases retain candidates as observations but withhold assessment and recommendations.",
+    "calculation": "In tests/integration/growth_pair.php the literal priority oracles are 1 for 100 impressions at 2 percent CTR and 12.5 for 50 impressions at position 4. Checked empty, duplicate, invalid, out-of-period and 1000/1001 row cases. Position and CTR are checked independently of their display rounding.",
+    "chain": "Save and replay all eight cases, compare distinct IDs, retrieve earlier evidence after reanalysis, check recommendation and source row, then revoke membership. tests/integration/growth_pair.py renders 24 HTML/PDF pairs, tests keyboard disclosure, checks localized recommendations and applies veraPDF UA-1. HTML is loaded from the service renderer. Technical evidence keys remain in the original schema.",
+    "regression": "All 29 earlier factor records checked for input drift. The active-project lock changes admission, not formulas. P01/P02 and decline translations apply only to the relevant reports. Existing A01, HTML, GSC, GA4 and PageSpeed suites rerun including previous regression controls. The new race test proves a waiting writer cannot commit after archive. Restore permits replay.",
+    "P05": "Not fully accepted. Browser checks cover a declared daily drop from 100 to 80 and control 100 to 81. Keyboard, focus and expanded accessibility state verified. Six downloaded PDFs passed veraPDF. Visually inspected both pages of each alert PDF in EN, RU and UA. No screen-reader attestation or determination of sustained decline.",
+    "admin": "24 login-history HTTP checks. EXPLAIN ANALYZE on a temporary login_events copy with 20000 synthetic events in two tenants showed 10000 rows entering sort before and 51 after paging before join. Single local sample. Other archives and target production volumes remain open."
+  },
+  "commands": [
+    "php tests/<name>.php or python3 tests/integration/<name>.py for the exit codes below, with AIVISIORY_ENV=test, pilot switch as specified by each suite and an isolated MySQL instance",
+    "php tests/integration/client_dashboard_fixture.php and client_services_fixture.php on Apache and PHP built-in server, CONTENT_TEST_DIR set for P05 PDF exports",
+    "verapdf -f ua1 --format json for all six content PDFs"
+  ],
+  "exit_codes": [
+    "decline_comparison_semantics_20261117 0",
+    "decline_content_semantics_20261115 0",
+    "decline_gateway_validation_20261117 0",
+    "decline_specific_advice_20261113 0",
+    "a01_transport 0",
+    "a01_page_report 0",
+    "page_seo_html9 0",
+    "ga4_five 0",
+    "gsc_k08 0",
+    "pagespeed_c06 0",
+    "seo_runtime_gate_v160 0",
+    "integration/archive_write_race 0",
+    "integration/pilot_security_review_20261116 0",
+    "integration/pilot_row_limits_20261112 0",
+    "integration/factor_persistence_v513 0",
+    "integration/decline_protocol_http_20261117 0",
+    "integration/client_audit 0",
+    "integration/seo_claim_revocation_20261117 0",
+    "page_seo_html9.py 0",
+    "ga4_five.py 0",
+    "gsc_k08.py 0",
+    "pagespeed_c06.py 0",
+    "growth_pair.py 0",
+    "a01_browser.py 0"
+  ],
+  "output": {
+    "page_seo_html9": [
+      "{\"A03\":4,\"A07\":4,\"A11\":4,\"A23\":5,\"N11\":3,\"B01\":4,\"B02\":4,\"B03\":4,\"B04\":5}"
+    ],
+    "ga4_five": [
+      "{\"status\":\"PASS\",\"scope_profiles\":10,\"empty\":1,\"signed_profiles\":3,\"invalid_inputs\":11}"
+    ],
+    "gsc_k08": [
+      "{\"status\":\"PASS\",\"checks\":79}"
+    ],
+    "pagespeed_c06": [
+      "{\"status\":\"PASS\",\"checks\":183}"
+    ],
+    "growth_pair": {
+      "cases": {
+        "P01-before": [
+          "NEEDS_REVIEW",
+          1
+        ],
+        "P01-after": [
+          "OBSERVED",
+          0
+        ],
+        "P01-sampled": [
+          "NOT_MEASURED",
+          1
+        ],
+        "P01-incomplete": [
+          "NOT_MEASURED",
+          1
+        ],
+        "P02-before": [
+          "NEEDS_REVIEW",
+          1
+        ],
+        "P02-after": [
+          "OBSERVED",
+          0
+        ],
+        "P02-sampled": [
+          "NOT_MEASURED",
+          1
+        ],
+        "P02-incomplete": [
+          "NOT_MEASURED",
+          1
+        ]
+      },
+      "locales": [
+        "en",
+        "ru",
+        "uk"
+      ],
+      "widths": [
+        360,
+        1366
+      ],
+      "pdf_ua1": 24,
+      "history_replay_revocation": "PASS"
+    },
+    "decline_comparison_semantics_20261117": [
+      "{\"status\":\"PASS\",\"checks\":108,\"cases\":5,\"locales\":3,\"scope\":\"Literal alert1\\u21920,period duration\\/overlap and metric mismatch;not causal\\/source\\/full acceptance\",\"provider_calls\":0}"
+    ],
+    "decline_content_semantics_20261115": [
+      "{\"status\":\"PASS\",\"checks\":1376,\"cases\":40,\"locales\":4,\"scope\":\"Literal independent semantic oracles;synthetic declared data;not external-source\\/full\\/manual acceptance\"}"
+    ],
+    "decline_gateway_validation_20261117": [
+      "{\"status\":\"PASS\",\"checks\":76,\"scope\":\"Shared size\\/depth\\/secret guards on workbench and stateless decline;literal valid generic\\/content metrics retained;no API\\/provider\\/financial calls\"}"
+    ],
+    "decline_specific_advice_20261113": [
+      "{\"status\":\"PASS\",\"checks\":106,\"scope\":\"Observed dates\\/values\\/gaps,no causal claim,quality and zero-base counterexamples EN\\/RU\\/UA\"}"
+    ],
+    "a01_transport": [
+      "PASS 500 statuses, 16 direct/redirect checks, timeout and imported evidence guards"
+    ],
+    "a01_page_report": [
+      "PASS A01 page reports, redirect, missing capture, boundaries and inconsistent evidence"
+    ],
+    "seo_runtime_gate_v160": [
+      "PASS: readiness matrix and pre-rate-limit gate ordering"
+    ],
+    "integration/archive_write_race": [
+      "PASS archive race, denial, rollback, restore and replay"
+    ],
+    "integration/pilot_security_review_20261116": [
+      "{\"status\":\"PASS\",\"checks\":22,\"scope\":\"Selected daily-count pilot Store\\/JobBridge\\/view\\/PDF\\/ACL\\/revocation\\/legalhold threats;not whole-app\\/provider\\/manual security certification\",\"provider_calls\":0,\"customer_charges\":0}"
+    ],
+    "integration/pilot_row_limits_20261112": [
+      "{\"status\":\"PASS\",\"checks\":30,\"scope\":\"Actual disposable MySQL: batch\\/large 10000 boundary, rollback, replay, finish, legacy >10000 and disabled capacity; own data removed\"}"
+    ],
+    "integration/factor_persistence_v513": [
+      "{",
+      "    \"rows\": 349,",
+      "    \"report_bytes\": 538464,",
+      "    \"status\": \"PASS_BOUNDED_PERSISTENCE_NOT_FULL_ACCEPTANCE\"",
+      "}"
+    ],
+    "integration/decline_protocol_http_20261117": [
+      "{\"status\":\"PASS\",\"checks\":315,\"localized_p05_pdf_profiles\":3,\"scope\":\"Real HTTP stateless and saved decline EN\\/RU\\/UA anonymous401, authenticated forged-CSRF403 and revoked-project403 with positive\\/recovery controls;size\\/depth\\/secret rejection and no invalid persistence;numeric\\/nocharge unchanged;P05 saved PDF language, structure, content and source limitation EN\\/RU\\/UA\"}"
+    ],
+    "integration/client_audit": [
+      "dashboard connections 1",
+      "seo-preview connections 1",
+      "project-seo-comparison connections 1",
+      "page-check-enqueue connections 1",
+      "seo-batch-enqueue connections 1",
+      "66 checks, 0 failures"
+    ],
+    "integration/seo_claim_revocation_20261117": [
+      "{\"status\":\"PASS\",\"checks\":14,\"pilot\":false,\"scope\":\"Actual queue claims only,no network fetch;tenant\\/project revocation,skip without starvation,restoration,attempt preservation,lease fencing\"}"
+    ],
+    "a01": [
+      "en 0 PASS",
+      "en 1 PASS",
+      "en 2 PASS",
+      "en 3 PASS",
+      "ru 0 PASS",
+      "ru 1 PASS",
+      "ru 2 PASS",
+      "ru 3 PASS",
+      "ua 0 PASS",
+      "ua 1 PASS",
+      "ua 2 PASS",
+      "ua 3 PASS",
+      "PDF/UA-1 machine checks PASS 21"
+    ],
+    "dashboard": [
+      "SKIP 057_shared_queue_budget_indexes.sql",
+      "INTEGRITY_VERIFIED",
+      "en 85 passed",
+      "ru 170 passed",
+      "ua 255 passed",
+      "PASS 261",
+      "en 85 passed",
+      "ru 170 passed",
+      "ua 255 passed",
+      "PASS 261"
+    ],
+    "services": [
+      "SKIP 057_shared_queue_budget_indexes.sql",
+      "INTEGRITY_VERIFIED",
+      "en 72 passed",
+      "ru 144 passed",
+      "ua 216 passed",
+      "PASS 220",
+      "en 72 passed",
+      "ru 144 passed",
+      "ua 216 passed",
+      "PASS 220"
+    ],
+    "additional": {
+      "blog_package_20261112": "{\"status\":\"PASS\",\"checks\":106,\"scope\":\"Blog locale completeness, public URLs, input allowlists\"}",
+      "blog_related_contract_20261112": "{\"status\":\"PASS\",\"checks\":18,\"scope\":\"Related article empty\\/mixed candidates, six-card bound, links and semantics EN\\/RU\\/UA\"}",
+      "blog_seo_20261112": "{\"status\":\"PASS\",\"checks\":19,\"scope\":\"Independent sitemap\\/header\\/pagination and draft validation contracts; no writes\\/API\"}",
+      "raw_import_http_20261217": "{\"status\":\"PASS\",\"checks\":77,\"scope\":\"Raw import HTTP, staging reservation, ACL, CSRF, revocation, EN\\/RU\\/UA errors, positive controls; actual disposable MySQL\",\"provider_calls\":0,\"customer_charges\":0}",
+      "page_seo_race": "PASS URL binding, rollback, concurrent writes, conflict, retry and revoked replay"
+    }
+  }
+}
