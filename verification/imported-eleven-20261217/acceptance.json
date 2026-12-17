@@ -1,0 +1,436 @@
+{
+  "ci": {
+    "sha": "f9ea8f394bad71a110bb3ea0b085acdffcd6a989",
+    "status": "PASS",
+    "run_id": 50086393664,
+    "jobs": [
+      {
+        "name": "tenant-scope-mysql",
+        "id": 154420534548,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "immutable-evidence-gate",
+        "id": 154420534996,
+        "conclusion": "success",
+        "steps": 5,
+        "skipped": 0
+      },
+      {
+        "name": "offline-regression",
+        "id": 154420535110,
+        "conclusion": "success",
+        "steps": 26,
+        "skipped": 0
+      },
+      {
+        "name": "p05-disposable-mysql",
+        "id": 154420535127,
+        "conclusion": "success",
+        "steps": 16,
+        "skipped": 0
+      },
+      {
+        "name": "wallet-mysql-integration",
+        "id": 154420535128,
+        "conclusion": "success",
+        "steps": 9,
+        "skipped": 0
+      },
+      {
+        "name": "import-mysql-integration",
+        "id": 154420535349,
+        "conclusion": "success",
+        "steps": 10,
+        "skipped": 0
+      }
+    ]
+  },
+  "scope": "Local factor acceptance on supplied datasets only. Technical review by Codex. No provider calls, independent verification of freshness, manual accessibility attestation or service-level credit.",
+  "specification": {
+    "F01": "Count unique supplied source URL and target URL pairs. Explicit false, true and absent/null nofollow give 1 follow, 1 nofollow and 2 unknown among four links. Reject duplicate pairs, mixed targets and integer flags. The new export has one unknown link.",
+    "F02": "Count lowercased hostnames, not registrable domains. Two paths from news.example and two from shop.news.example give two hosts with two links each. The next export has one host.",
+    "F05": "Known labels normalized for case and whitespace. Two blue chair variants and an explicit empty label yield counts 2 and 1. One unknown excluded. When only unknown remains, no diversity assessment.",
+    "J15": "Demand is the supplied volume per keyword for the declared period. Expect 450, zero and null separately, then zero. Reject negative values and duplicate keywords. No extrapolation to other markets.",
+    "J18": "Provider difficulty in [0,100] or null. Expect 72, zero and missing separately, then 100. Reject 101. Compare only within the same provider methodology.",
+    "G20": "Literal whole-name matches in the supplied sample. Blue Chair in a sentence matches. Blue Chairlift does not. Expected 1/2 (50 percent) then 0/1. Duplicate observations rejected. No sentiment inference.",
+    "G21": "Count distinct supplied URLs per answer and answers containing at least one URL. Repeated URL in one response counts once, then zero. Invalid URL rejected. No claim that citations refer to the brand.",
+    "B26": "Content review candidate only. Two URLs with positive impressions and the same normalized query, date, device and country produce one overlap. Verify page intent before acting.",
+    "E12": "Internal linking review candidate from overlapping landing pages. Compare destination and anchor intent. No inferred link graph, preferred URL or confirmed competition.",
+    "P07": "Opportunity to investigate, not projected growth. Repeat the comparison before merging pages. Same query on two dates alone does not trigger review.",
+    "I01": "Horizontal responsiveness at a supplied viewport only. 410 CSS px on 360 overflows, 360 on 360 fits. Independent Chromium layout controls. Reject zero viewport, negative content and malformed timestamp. No assessment of all breakpoints, touch or usability."
+  },
+  "source_contract": {
+    "F01 F02 F05": "One target URL, observation time in UTC, source rows, optional anchor and relation. No live link checks, quality, authority or toxicity inference.",
+    "J15 J18": "Dated imported keywords through both research and recommendation modes. Volume window, locale, source and difficulty scale are unverified.",
+    "G20 G21": "Supplied provider/model, prompt, answer, date in UTC and citations. Only this answer sample. No live AI visibility claim.",
+    "B26 E12 P07": "Same supplied GSC query dimension grouped by date, device, country and URL. One overlap for two URLs on the same day, zero for different days even when two pages are retained in the summary. Empty sample unmeasured. Duplicate and out-of-period rows rejected. No proof of ranking harm.",
+    "I01": "One dated pair of rendered pixel widths. No automatic live page visit."
+  },
+  "procedure": [
+    "Run tests/integration/imported_eleven.py with migrated disposable MySQL, PHP_BIN, CHROME_BIN and VERAPDF_BIN. The paired PHP fixture checks literal expectations, invalid writes, replay IDs, separate before/after reports and revoked membership. No automatic credit for other factors.",
+    "Compare saved values in Chromium at 360 and 1366 CSS px, localized status and limitations in PDF, and the same next step in both formats. Validate PDF/UA-1 by machine.",
+    "Run tests/integration/imported_browser.py on loopback Apache with shared CLI session storage, PUBLIC_TEST_PORT and AIVISIORY_ENV=test. Compare initial and reopened next checks in three languages.",
+    "Rerun tests/integration/growth_pair.py after the shared supplemental renderer change. The new dictionary contains no growth entry. Rerun tests/integration/decline_browser_series.py for the shared workspace."
+  ],
+  "results": {
+    "cases": {
+      "backlinks-before": {
+        "F01": [
+          "OBSERVED",
+          {
+            "backlinks": 4,
+            "follow_links": 1,
+            "nofollow_links": 1,
+            "unknown_relation_links": 2
+          }
+        ],
+        "F02": [
+          "OBSERVED",
+          {
+            "referring_hosts": {
+              "news.example": 2,
+              "shop.news.example": 2
+            },
+            "distinct_referring_hosts": 2
+          }
+        ],
+        "F05": [
+          "OBSERVED",
+          {
+            "anchor_counts": {
+              "": 1,
+              "blue chair": 2
+            },
+            "distinct_anchor_labels": 2,
+            "unknown_anchor_links": 1
+          }
+        ]
+      },
+      "backlinks-after": {
+        "F01": [
+          "OBSERVED",
+          {
+            "backlinks": 1,
+            "follow_links": 0,
+            "nofollow_links": 0,
+            "unknown_relation_links": 1
+          }
+        ],
+        "F02": [
+          "OBSERVED",
+          {
+            "distinct_referring_hosts": 1
+          }
+        ],
+        "F05": [
+          "NOT_MEASURED",
+          {
+            "distinct_anchor_labels": 0,
+            "unknown_anchor_links": 1
+          }
+        ]
+      },
+      "backlinks-empty": [],
+      "keyword_recommendations-before": {
+        "J15": [
+          "OBSERVED",
+          {
+            "keyword_volumes": {
+              "Blue chair": 450,
+              "Green chair": null,
+              "Red chair": 0
+            }
+          }
+        ],
+        "J18": [
+          "OBSERVED",
+          {
+            "keyword_difficulties": {
+              "Blue chair": 72,
+              "Green chair": 0,
+              "Red chair": null
+            }
+          }
+        ]
+      },
+      "keyword_recommendations-after": {
+        "J15": [
+          "OBSERVED",
+          {
+            "keyword_volumes": {
+              "Blue chair": 0
+            }
+          }
+        ],
+        "J18": [
+          "OBSERVED",
+          {
+            "keyword_difficulties": {
+              "Blue chair": 100
+            }
+          }
+        ]
+      },
+      "keyword_recommendations-empty": [],
+      "ai_mentions-before": {
+        "G20": [
+          "OBSERVED",
+          {
+            "observations": 2,
+            "entity_matches": 1,
+            "entity_match_rate_percent": 50
+          }
+        ],
+        "G21": [
+          "OBSERVED",
+          {
+            "listed_citations": 1,
+            "responses_with_citations": 1
+          }
+        ]
+      },
+      "ai_mentions-after": {
+        "G20": [
+          "OBSERVED",
+          {
+            "entity_matches": 0,
+            "entity_match_rate_percent": 0
+          }
+        ],
+        "G21": [
+          "OBSERVED",
+          {
+            "listed_citations": 0,
+            "responses_with_citations": 0
+          }
+        ]
+      },
+      "ai_mentions-empty": [],
+      "cannibalization-before": {
+        "B26": [
+          "NEEDS_REVIEW",
+          {
+            "overlap_contexts": 1,
+            "queries_with_multiple_pages": 1
+          }
+        ],
+        "E12": [
+          "NEEDS_REVIEW",
+          {
+            "overlap_contexts": 1,
+            "queries_with_multiple_pages": 1
+          }
+        ],
+        "P07": [
+          "NEEDS_REVIEW",
+          {
+            "overlap_contexts": 1,
+            "queries_with_multiple_pages": 1
+          }
+        ]
+      },
+      "cannibalization-after": {
+        "B26": [
+          "OBSERVED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 1
+          }
+        ],
+        "E12": [
+          "OBSERVED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 1
+          }
+        ],
+        "P07": [
+          "OBSERVED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 1
+          }
+        ]
+      },
+      "cannibalization-empty": {
+        "B26": [
+          "NOT_MEASURED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 0
+          }
+        ],
+        "E12": [
+          "NOT_MEASURED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 0
+          }
+        ],
+        "P07": [
+          "NOT_MEASURED",
+          {
+            "overlap_contexts": 0,
+            "queries_with_multiple_pages": 0
+          }
+        ]
+      },
+      "mobile-before": {
+        "I01": [
+          "NEEDS_REVIEW",
+          {
+            "horizontal_overflow": true,
+            "viewport_width": 360,
+            "content_width": 410
+          }
+        ]
+      },
+      "mobile-after": {
+        "I01": [
+          "OBSERVED",
+          {
+            "horizontal_overflow": false,
+            "viewport_width": 360,
+            "content_width": 360
+          }
+        ]
+      },
+      "keyword_research-before": {
+        "J15": [
+          "OBSERVED",
+          {
+            "keyword_volumes": {
+              "Blue chair": 450,
+              "Green chair": null,
+              "Red chair": 0
+            }
+          }
+        ],
+        "J18": [
+          "OBSERVED",
+          {
+            "keyword_difficulties": {
+              "Blue chair": 72,
+              "Green chair": 0,
+              "Red chair": null
+            }
+          }
+        ]
+      },
+      "keyword_research-after": {
+        "J15": [
+          "OBSERVED",
+          {
+            "keyword_volumes": {
+              "Blue chair": 0
+            }
+          }
+        ],
+        "J18": [
+          "OBSERVED",
+          {
+            "keyword_difficulties": {
+              "Blue chair": 100
+            }
+          }
+        ]
+      },
+      "keyword_research-empty": []
+    },
+    "checks": 87,
+    "pdf_ua1": 39,
+    "languages": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "widths": [
+      360,
+      1366
+    ],
+    "replay_revocation": "PASS"
+  },
+  "browser": [
+    "en backlinks",
+    "en keyword_recommendations",
+    "en ai_mentions",
+    "en cannibalization",
+    "en mobile",
+    "en keyword_research",
+    "ru backlinks",
+    "ru keyword_recommendations",
+    "ru ai_mentions",
+    "ru cannibalization",
+    "ru mobile",
+    "ru keyword_research",
+    "ua backlinks",
+    "ua keyword_recommendations",
+    "ua ai_mentions",
+    "ua cannibalization",
+    "ua mobile",
+    "ua keyword_research",
+    "PASS 18 submissions and 39 localized checks"
+  ],
+  "growth_review": {
+    "P01": "High impressions with low CTR. At least 100 impressions, average position at most 10 and clicks divided by impressions strictly below 3 percent. Compare the unrounded ratio. Test 2/100 versus 3/100, 299/10000, 99 impressions, zero impressions and position 10.01.",
+    "P02": "Ranking opportunities. At least 50 impressions and average position in the inclusive range 4 to 20. Test 4 and 20, 3.99, 20.01, zero and 49 impressions.",
+    "source_contract": "One supplied GSC aggregate per row, including query, clicks, impressions and position. Source and freshness are user declarations. The input period is displayed when supplied. No authenticated Google data, forecast, ranking guarantee or causal inference. Sampled and incomplete cases retain candidates as observations but withhold assessment and recommendations.",
+    "calculation": "In tests/integration/growth_pair.php the literal priority oracles are 1 for 100 impressions at 2 percent CTR and 12.5 for 50 impressions at position 4. Checked empty, duplicate, invalid, out-of-period and 1000/1001 row cases. Position and CTR are checked independently of their display rounding.",
+    "chain": "Save and replay all eight cases, compare distinct IDs, retrieve earlier evidence after reanalysis, check recommendation and source row, then revoke membership. tests/integration/growth_pair.py renders 24 HTML/PDF pairs, tests keyboard disclosure, checks localized recommendations and applies veraPDF UA-1. HTML is loaded from the service renderer. Technical evidence keys remain in the original schema."
+  },
+  "growth_results": {
+    "cases": {
+      "P01-before": [
+        "NEEDS_REVIEW",
+        1
+      ],
+      "P01-after": [
+        "OBSERVED",
+        0
+      ],
+      "P01-sampled": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P01-incomplete": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P02-before": [
+        "NEEDS_REVIEW",
+        1
+      ],
+      "P02-after": [
+        "OBSERVED",
+        0
+      ],
+      "P02-sampled": [
+        "NOT_MEASURED",
+        1
+      ],
+      "P02-incomplete": [
+        "NOT_MEASURED",
+        1
+      ]
+    },
+    "locales": [
+      "en",
+      "ru",
+      "uk"
+    ],
+    "widths": [
+      360,
+      1366
+    ],
+    "pdf_ua1": 24,
+    "history_replay_revocation": "PASS"
+  },
+  "decline": [
+    "en checked",
+    "ru checked",
+    "ua checked"
+  ]
+}
