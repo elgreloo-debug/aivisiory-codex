@@ -1,0 +1,488 @@
+{
+  "baseline": "97ddbf4a4a3f86248964640768190979e65db236",
+  "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+  "ui": {
+    "conclusion": "success",
+    "headSha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "isolated-forms",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/cache@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install test dependencies"
+          },
+          {
+            "conclusion": "success",
+            "name": "Playwright source forms"
+          },
+          {
+            "conclusion": "success",
+            "name": "Independent system Firefox with GeckoDriver"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/cache@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v6"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50152409185"
+  },
+  "ci_checks": [
+    {
+      "status": "PASS",
+      "engine": "chromium",
+      "widths": [
+        390,
+        1280
+      ],
+      "checks": 78,
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scope": "Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;not full HTTP/manual accessibility",
+      "provider_calls": 0
+    },
+    {
+      "status": "PASS",
+      "engine": "chromium",
+      "recovery": "pointer",
+      "widths": [
+        390,
+        1280
+      ],
+      "checks": 174,
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scope": "Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;builder application,duplicates and native-input disabling;not full HTTP/manual accessibility",
+      "provider_calls": 0
+    },
+    {
+      "status": "PASS",
+      "engine": "webkit",
+      "widths": [
+        390,
+        1280
+      ],
+      "checks": 78,
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scope": "Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;not full HTTP/manual accessibility",
+      "provider_calls": 0
+    },
+    {
+      "status": "PASS",
+      "engine": "webkit",
+      "recovery": "pointer",
+      "widths": [
+        390,
+        1280
+      ],
+      "checks": 174,
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scope": "Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;builder application,duplicates and native-input disabling;not full HTTP/manual accessibility",
+      "provider_calls": 0
+    },
+    {
+      "status": "PASS",
+      "engine": "firefox",
+      "widths": [
+        390,
+        1280
+      ],
+      "checks": 78,
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scope": "Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;not full HTTP/manual accessibility",
+      "provider_calls": 0
+    },
+    {
+      "status": "PASS",
+      "engine": "firefox",
+      "recovery": "keyboard",
+      "widths": [
+        390,
+        1280
+      ],
+      "checks": 174,
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scope": "Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;builder application,duplicates and native-input disabling;not full HTTP/manual accessibility",
+      "provider_calls": 0
+    },
+    {
+      "status": "PASS",
+      "engine": "firefox",
+      "recovery": "pointer",
+      "widths": [
+        390,
+        1280
+      ],
+      "checks": 174,
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scope": "Actual isolated production renderer/collector,label,hint,focus,optional omission,explicit metadata,malformed JSON;builder application,duplicates and native-input disabling;not full HTTP/manual accessibility",
+      "provider_calls": 0
+    },
+    {
+      "status": "PASS",
+      "profiles": [
+        "en-390",
+        "en-1280",
+        "ru-390",
+        "ru-1280",
+        "ua-390",
+        "ua-1280"
+      ],
+      "browser": "161.0",
+      "driver": "0.37.1",
+      "scope": "isolated source metadata, native pointer"
+    }
+  ],
+  "mysql": {
+    "conclusion": "success",
+    "headSha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "p05-disposable-mysql",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run shivammathur/setup-php@v2"
+          },
+          {
+            "conclusion": "success",
+            "name": "Prepare disposable P05 relational schema"
+          },
+          {
+            "conclusion": "success",
+            "name": "Provision authenticated HTTP session fields for disposable P05 fixture"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install PDF extraction utility for P05"
+          },
+          {
+            "conclusion": "success",
+            "name": "Local decline contract and numeric oracles"
+          },
+          {
+            "conclusion": "success",
+            "name": "P05 content save, evidence, replay, invalid rejection and source quality"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/50152414427"
+  },
+  "mysql_checks": {
+    "imported_report_fixtures": 17,
+    "access": 160,
+    "examples": 1569
+  },
+  "local": {
+    "gecko": {
+      "status": "PASS",
+      "profiles": [
+        "en-390",
+        "en-1280",
+        "ru-390",
+        "ru-1280",
+        "ua-390",
+        "ua-1280"
+      ],
+      "browser": "153.8.0",
+      "driver": "0.36.0",
+      "scope": "isolated source metadata, native pointer"
+    },
+    "chromium": {
+      "status": "PASS",
+      "checks": 496,
+      "scope": "Actual isolated production renderer EN/RU/UK/UA, both branches, visible described scope, label/focus/empty initial values; not HTTP/browser-family/manual/PDF or full service acceptance"
+    },
+    "original_mouse_test_after_change": [
+      138,
+      138,
+      138
+    ]
+  },
+  "change": "Only sourceScopeBuilder changed in product files. The guarded call requires both _source_context and content_context. Serialization, collection, report rendering, analysis and access code are byte-identical.",
+  "matching_schemas": [
+    "decline_detection"
+  ],
+  "unchanged_js_sha256": "ca544aec24559f016d4be3b496fb04652d234f530345691f0b171cbb8b0e5a82",
+  "limits": "Isolated forms. The old Firefox automation timed out intermittently. Selenium could complete the old flow. No universal cause claimed. No new full browser, PDF, accessibility or launch gate. No live customer or payment operations.",
+  "retained": {
+    "factor/B26": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/E12": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/F01": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/F02": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/F05": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/G20": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/G21": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/I01": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/J15": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/J18": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "factor/P05": {
+      "previous": {
+        "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+        "status": "PASS",
+        "evidence": "verification/p05-20261217/acceptance.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Decline metadata field, errors and correction verified directly, retained existing analysis and storage proofs."
+    },
+    "factor/P07": {
+      "previous": {
+        "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+        "status": "PASS",
+        "evidence": "verification/decline-contract-20261217/review.json"
+      },
+      "gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples",
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "review": "Outside changed schema. Prior factor gates retained for unchanged code and report output. Imported report fixture suite rerun."
+    },
+    "service/decline_detection": {
+      "previous": {
+        "sha": "64e2cb669f6f85c72b72eb1239211e321bdc9a06",
+        "status": "PASS",
+        "evidence": "verification/decline-recovery-20261217/review.json"
+      },
+      "gates": [
+        "all_branch_oracles",
+        "invalid_empty_boundary",
+        "complete_specification",
+        "persistence_and_access",
+        "row_size_time_limits",
+        "repeat_cancel_retry",
+        "recommendation_chain"
+      ],
+      "review": "Decline metadata field, errors and correction verified directly, retained existing analysis and storage proofs."
+    }
+  }
+}

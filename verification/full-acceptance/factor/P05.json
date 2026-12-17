@@ -1,7 +1,8 @@
 {
   "object": "factor/P05",
   "evidence": {
-    "verification/p05-20261217/acceptance.json": "0767e7aec36b458aef013285492f091f62f9fdf3fe744f70741235efb5cf22b6"
+    "verification/p05-20261217/acceptance.json": "0767e7aec36b458aef013285492f091f62f9fdf3fe744f70741235efb5cf22b6",
+    "verification/decline-firefox-20261217/review.json": "5d413e1e01e1785035384db3cb40d905ee54e47866105e91ee732e3a0c9f16e7"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "2dd65e2a322c9bd1c24887af51d171af965ad1a447736972a3199f97ff0a2132",
@@ -10,7 +11,7 @@
     "docs/DECLINE_CANONICAL_CONTRACT_RU.md": "9abfa32d750d54450d4624331484ade8f9912a50b12e41a6742b12c7b3ed5289",
     "public/analysis_workspace.php": "fdd79601f5a4167743163e83a3feebcc9c4d3b7157324cc6ad6e4147a850d82b",
     "public/api/local_reports.php": "a1c78e04ca5888ede0ef8e910f8def11e3bef2b3789342d36405e9cb490d8acf",
-    "public/assets/js/service-workbench.js": "a5196566470d03a2e83833711d3ba50479cb6b023fae5dd79f0d53ecef5e3b5f",
+    "public/assets/js/service-workbench.js": "7e0a4b4aaede31870afc70e3137e3d446160aa3f58be33ecc68e5e983ab325c2",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
     "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
     "src/HistoryNumberPrecision.php": "4d43d47c13929f3bd2b39517faa154441eb4638dea7511f0b5c680a2b73b086b",
@@ -53,14 +54,20 @@
     "tests/integration/decline_content_maximum_20261115.php": "96755c25672c778bcfc8ffc7853f46e6cdeb18c3e85fe7632a37805e512286a1",
     "tests/integration/local_browser_fixture.py": "efb93aa6b1358ae42d3915b063fe4e096d9d921b56b28d385ee6d021ea89d419",
     "tests/support/LargeDatasetFixture.php": "caf13d65a51070166ca217707a5e4c3240ac5b40bd980ce1701ece0e5d039de5",
-    "tests/support/PdfUnicodeText.php": "0c6895cda455a7bb5cf096e7ceb08b6ab0deaacf7705ce6e156221ca1176786f"
+    "tests/support/PdfUnicodeText.php": "0c6895cda455a7bb5cf096e7ceb08b6ab0deaacf7705ce6e156221ca1176786f",
+    ".github/workflows/decline-source-ui.yml": "2945bcc2e3302bb7f149daa8fc4507ec57ad57ffb4d63fd4ee5da59715914285",
+    "tests/requirements-decline-ui.txt": "697de263e50c7708b43e8180721d1d78e8ffc92be825ecb01fa234112bad5eec",
+    "tests/decline_source_fixture.py": "61f2b4aafa1aa7d96fcfdd76059402cb7eb92ea7b9bffe15bc201cb2f13ad53e",
+    "tests/selenium_decline_source.py": "7dc63dcf729b05dbea664940b79224358f5de4bbeecb45f4f061d4b8650cc16e",
+    "tests/browser_decline_source_form_20261117.py": "eb69cddfbf3dd0e7c867e76adc16905625d8850079c99d6e080eca368a345017",
+    "tests/browser_decline_source_builder_20261117.py": "4168cc47e1b7d38ff588f489ca8b05b07af85a2e38772f844640fea60dce3ad1"
   },
-  "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+  "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "977d5c7749fcf800c4dbfb3c87c715fd0b80238a",
+    "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
     "status": "PASS",
-    "evidence": "verification/p05-20261217/acceptance.json"
+    "evidence": "verification/decline-firefox-20261217/review.json"
   },
   "gates": {
     "specification": {

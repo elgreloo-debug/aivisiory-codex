@@ -1,11 +1,11 @@
 {
   "object": "factor/F02",
-  "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+  "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
   "reviewer": "Codex (technical review, no human attestation)",
   "ci": {
-    "sha": "3fd704cef424305245a1c44ce87b39c4a412caf9",
+    "sha": "dbf2dbac44159c4e2fb120693c26ea281d9e35c7",
     "status": "PASS",
-    "evidence": "verification/decline-contract-20261217/review.json"
+    "evidence": "verification/decline-firefox-20261217/review.json"
   },
   "sources": {
     ".github/workflows/offline-audit-regression.yml": "2dd65e2a322c9bd1c24887af51d171af965ad1a447736972a3199f97ff0a2132",
@@ -16,7 +16,7 @@
     "config/services.json": "753d3737960e0b984492bf892776c00fb75708fe834357a0a6e34d8afa579c11",
     "public/analysis_workspace.php": "fdd79601f5a4167743163e83a3feebcc9c4d3b7157324cc6ad6e4147a850d82b",
     "public/api/local_reports.php": "a1c78e04ca5888ede0ef8e910f8def11e3bef2b3789342d36405e9cb490d8acf",
-    "public/assets/js/service-workbench.js": "a5196566470d03a2e83833711d3ba50479cb6b023fae5dd79f0d53ecef5e3b5f",
+    "public/assets/js/service-workbench.js": "7e0a4b4aaede31870afc70e3137e3d446160aa3f58be33ecc68e5e983ab325c2",
     "src/Audit/DiagnosticReport.php": "5bb569e2683cd94b19e7599faee4e0d9dbfb6b47d8dd0aa4777e0298c8e0c7f4",
     "src/Crawl/UrlReference.php": "5ffa1eb5968077529cc24cdf096d1c4bce5c670e82aa103f91a53417ccbc1700",
     "src/Db.php": "d4906ec42f10cf1e404ac0449fdc89e720bcdbf92bad7425d6cbd405214e84b0",
@@ -70,7 +70,8 @@
   "evidence": {
     "verification/imported-eleven-20261217/acceptance.json": "715b17ab054d5423fd862b1a1c624b547f31233252abff15e2449bac15a99cdd",
     "verification/p05-20261217/acceptance.json": "0767e7aec36b458aef013285492f091f62f9fdf3fe744f70741235efb5cf22b6",
-    "verification/decline-contract-20261217/review.json": "7c895eb4e58bdddf13550b122d68bf6b292546d98aace380d58d42be5b53b348"
+    "verification/decline-contract-20261217/review.json": "7c895eb4e58bdddf13550b122d68bf6b292546d98aace380d58d42be5b53b348",
+    "verification/decline-firefox-20261217/review.json": "5d413e1e01e1785035384db3cb40d905ee54e47866105e91ee732e3a0c9f16e7"
   },
   "gates": {
     "specification": {
