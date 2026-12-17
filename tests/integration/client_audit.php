@@ -9,6 +9,9 @@ require_once 'src/Dashboard/UrlFileParser.php';
 use AIVisiory\Security\Security;
 use AIVisiory\Dashboard\{UrlIntake,UrlFileParser};
 
+foreach(['PageReportPipeline','PageCheckHistory','SeoJobQueue','PageCheckLimiter','ProjectTextSnapshotRepository','ProjectLinkSnapshotRepository'] as $module)require_once "src/Seo/$module.php";
+use AIVisiory\Seo\{PageReportPipeline,PageCheckHistory,SeoJobQueue,PageCheckLimiter,ProjectTextSnapshotRepository,ProjectLinkSnapshotRepository};
+
 $errors=[];$checks=0;
 function checkAudit(bool $ok,string $label):void {
  global $errors,$checks;
@@ -90,6 +93,43 @@ try{
   [$status,$json]=auditHttp('url-intake',['project_id'=>$p]+$body);
   checkAudit($status===200&&json_decode($json,true)['saved_count']===$expected,'idempotent save');
  }
+ if((int)$db->query("SELECT COUNT(*) FROM seo_jobs WHERE status IN ('queued','running')")->fetchColumn())throw new RuntimeException('IDLE_DISPOSABLE_SEO_QUEUE_REQUIRED');
+ $url=(int)$db->query("SELECT id FROM project_urls WHERE project_id=$p")->fetchColumn();
+ $post=['project_id'=>$p,'csrf'=>$token,'url_id'=>$url,'url_ids'=>json_encode([$url,$url])];
+ checkAudit(auditHttp('page-check-enqueue',['url_id'=>0]+$post)[0]===422,'invalid single ID');
+ foreach([['bad'],json_encode((object)[0=>$url]),'[]','[true]'] as $bad){
+  checkAudit(auditHttp('seo-batch-enqueue',['url_ids'=>$bad]+$post)[0]===422,'invalid batch '.json_encode($bad));
+ }
+ foreach(['page-check-enqueue','seo-batch-enqueue'] as $path){
+  checkAudit(auditHttp($path,['csrf'=>'invalid']+$post)[0]===403,$path.' CSRF');
+  $before=$connections();
+  [$status,$json]=auditHttp($path,$post);
+  $delta=$connections()-$before;
+  $metrics[]=$path.' connections '.$delta;
+  if(getenv('AIVISIORY_EXCLUSIVE_MYSQL')==='1')checkAudit($delta===1,$path.' connection count');
+  $data=json_decode($json,true);
+  if($path==='page-check-enqueue'){
+   $job=$data['job_id']??0;
+   checkAudit($status===202&&$job>0,'single enqueue');
+  }else checkAudit($status===207&&count($data['results'])===1&&$data['results'][0]['job_id']===$job,'batch deduplication');
+ }
+ $report=PageReportPipeline::analyze('<html><title>Test</title><body>Test</body></html>','https://large.example/one');
+ $saved=PageCheckHistory::save($db,$t,$p,$url,$u,$report);
+ $history=fn()=>$db->query("SELECT id,report_json FROM seo_page_checks WHERE project_id=$p")->fetchAll();
+ $original=$history();
+ checkAudit(count($original)===1&&(int)$original[0]['id']===$saved,'initial report');
+ $db->exec("UPDATE projects SET archived_at=UTC_TIMESTAMP() WHERE id=$p");
+ foreach(['page-check','page-check-enqueue','seo-batch-enqueue'] as $path)checkAudit(auditHttp($path,$post)[0]===403,$path.' archived');
+ checkAudit(rejectedAudit(fn()=>SeoJobQueue::enqueue($db,$t,$p,$url,$u),'FORBIDDEN'),'archive before deduplication');
+ checkAudit(rejectedAudit(fn()=>SeoJobQueue::enqueueLimited($db,$t,$p,$url,$u),'FORBIDDEN'),'archive before quota');
+ checkAudit(SeoJobQueue::claim($db,bin2hex(random_bytes(32)))===null,'archive before claim');
+ checkAudit(rejectedAudit(fn()=>PageCheckHistory::save($db,$t,$p,$url,$u,$report),'FORBIDDEN'),'archive during analysis');
+ checkAudit(rejectedAudit(fn()=>ProjectTextSnapshotRepository::storeAnalyzedText($db,$t,$p,$u,$url,$report,'Test'),'SNAPSHOT_WRITE_FORBIDDEN_OR_UNCHANGED'),'archived text');
+ checkAudit(rejectedAudit(fn()=>ProjectLinkSnapshotRepository::store($db,$t,$p,$u,$url,$report,[]),'LINK_SNAPSHOT_WRITE_NOT_CONFIRMED'),'archived links');
+ $db->exec("UPDATE projects SET archived_at=NULL WHERE id=$p");
+ checkAudit($history()===$original,'preserve original history');
+ $claimed=SeoJobQueue::claim($db,bin2hex(random_bytes(32)));
+ checkAudit((int)($claimed['id']??0)===$job&&(int)$claimed['attempts']===1,'resume after restore');
  foreach(["/a\xff",'https://-bad.large.example/test','https://x..large.example/test'] as $bad){
   checkAudit(!UrlIntake::preview([$bad],'large.example')['count'],'invalid URL '.bin2hex($bad));
  }
@@ -114,6 +154,12 @@ try{
  if(is_resource($server)){proc_terminate($server);proc_close($server);}
  if($sid){session_id($sid);session_start(Security::sessionOptions(false));session_destroy();}
  unlink($file);
+ if(isset($url)&&$url>0)foreach(PageCheckLimiter::dimensions($t,$u,$url,time()) as $d){
+  $db->prepare('DELETE FROM seo_check_limits WHERE scope_key=?')->execute([$d['key']]);
+ }
+ foreach(['seo_jobs','seo_page_checks','seo_page_text_snapshots','seo_page_link_snapshots'] as $table){
+  $db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$t]);
+ }
  $db->prepare('DELETE FROM project_urls WHERE tenant_id=?')->execute([$t]);
  $f->cleanup();
 }

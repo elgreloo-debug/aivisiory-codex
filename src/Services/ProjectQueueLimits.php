@@ -38,7 +38,7 @@ final class ProjectQueueLimits {
  /** Current actor authorization for SEO selection; only server-owned aliases allowed. */
  public static function seoActorSql(string $alias):string {
   if(!in_array($alias,['q','seo_jobs'],true))throw new \InvalidArgumentException('INVALID_QUEUE_ALIAS');
-  return "EXISTS(SELECT 1 FROM tenant_memberships tm JOIN project_memberships pm ON pm.tenant_id=tm.tenant_id AND pm.user_id=tm.user_id JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id WHERE tm.tenant_id=$alias.tenant_id AND tm.user_id=$alias.user_id AND pm.project_id=$alias.project_id AND tm.revoked_at IS NULL AND pm.revoked_at IS NULL)";
+  return "EXISTS(SELECT 1 FROM tenant_memberships tm JOIN project_memberships pm ON pm.tenant_id=tm.tenant_id AND pm.user_id=tm.user_id JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id WHERE tm.tenant_id=$alias.tenant_id AND tm.user_id=$alias.user_id AND pm.project_id=$alias.project_id AND tm.revoked_at IS NULL AND pm.revoked_at IS NULL AND p.archived_at IS NULL)";
  }
  /** Authoritative pilot selection queries; identifiers/ordering are server-owned. */
  public static function candidateSql(string $queue):string {

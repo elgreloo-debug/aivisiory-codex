@@ -5,7 +5,7 @@ require_once __DIR__.'/../Services/ProjectQueueLimits.php';
 final class SeoJobQueue {
  /** Recheck current membership before returning even an existing active job. */
  private static function assertActiveMembership(\PDO $db,int $tenant,int $project,int $user):void {
-  $q=$db->prepare('SELECT 1 FROM project_memberships pm JOIN tenant_memberships tm ON tm.tenant_id=pm.tenant_id AND tm.user_id=pm.user_id JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id WHERE pm.tenant_id=:t AND pm.project_id=:p AND pm.user_id=:u AND pm.revoked_at IS NULL AND tm.revoked_at IS NULL LIMIT 1 FOR UPDATE');
+  $q=$db->prepare('SELECT 1 FROM project_memberships pm JOIN tenant_memberships tm ON tm.tenant_id=pm.tenant_id AND tm.user_id=pm.user_id JOIN projects p ON p.id=pm.project_id AND p.tenant_id=pm.tenant_id WHERE pm.tenant_id=:t AND pm.project_id=:p AND pm.user_id=:u AND pm.revoked_at IS NULL AND tm.revoked_at IS NULL AND p.archived_at IS NULL LIMIT 1 FOR UPDATE');
   $q->execute(['t'=>$tenant,'p'=>$project,'u'=>$user]);
   if(!$q->fetchColumn())throw new \RuntimeException('FORBIDDEN');
  }

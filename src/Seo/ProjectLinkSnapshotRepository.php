@@ -10,7 +10,7 @@ final class ProjectLinkSnapshotRepository {
   foreach($links as $link)if(!is_string($link)||strlen($link)>2048)throw new \InvalidArgumentException('INVALID_LINK');
   $json=json_encode(array_values(array_unique($links)),JSON_THROW_ON_ERROR);
   if(strlen($json)>1000000)throw new \InvalidArgumentException('LINK_PAYLOAD_TOO_LARGE');
-  $sql='INSERT INTO seo_page_link_snapshots (tenant_id,project_id,url_id,links_json,captured_at) SELECT pu.tenant_id,pu.project_id,pu.id,?,CURRENT_TIMESTAMP FROM project_urls pu INNER JOIN tenant_memberships tm ON tm.tenant_id=pu.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL INNER JOIN project_memberships pm ON pm.tenant_id=pu.tenant_id AND pm.project_id=pu.project_id AND pm.user_id=? AND pm.revoked_at IS NULL WHERE pu.tenant_id=? AND pu.project_id=? AND pu.id=? AND pu.url=? ON DUPLICATE KEY UPDATE links_json=VALUES(links_json),captured_at=VALUES(captured_at)';
+  $sql='INSERT INTO seo_page_link_snapshots (tenant_id,project_id,url_id,links_json,captured_at) SELECT pu.tenant_id,pu.project_id,pu.id,?,CURRENT_TIMESTAMP FROM project_urls pu INNER JOIN projects p ON p.id=pu.project_id AND p.tenant_id=pu.tenant_id AND p.archived_at IS NULL INNER JOIN tenant_memberships tm ON tm.tenant_id=pu.tenant_id AND tm.user_id=? AND tm.revoked_at IS NULL INNER JOIN project_memberships pm ON pm.tenant_id=pu.tenant_id AND pm.project_id=pu.project_id AND pm.user_id=? AND pm.revoked_at IS NULL WHERE pu.tenant_id=? AND pu.project_id=? AND pu.id=? AND pu.url=? ON DUPLICATE KEY UPDATE links_json=VALUES(links_json),captured_at=VALUES(captured_at)';
   $q=$db->prepare($sql);$q->execute([$json,$user,$user,$tenant,$project,$urlId,$report['url']]);
   if($q->rowCount()===0)throw new \DomainException('LINK_SNAPSHOT_WRITE_NOT_CONFIRMED');
  }
