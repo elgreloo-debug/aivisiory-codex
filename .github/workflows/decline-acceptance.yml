@@ -1,0 +1,101 @@
+name: Decline form and report acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p05-disposable-mysql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, dom
+          coverage: none
+      - name: Prepare disposable P05 relational schema
+        run: |
+          set -e
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/001_foundation.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/028_service_runs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/029_offline_analysis_jobs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/030_offline_analysis_job_results.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/031_offline_analysis_job_inputs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/046_large_job_inputs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/005_wallet_ledger.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/013_seo_jobs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/055_groq_execution_jobs.sql
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test < sql/032_offline_job_billing_links.sql
+          # The shared LargeDatasetFixture cleanup references these unrelated tables.
+          # Empty placeholders are fixture-only; this job does NOT certify lifecycle/large-dataset migrations.
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "CREATE TABLE large_datasets(id BIGINT PRIMARY KEY,project_id BIGINT); CREATE TABLE data_legal_holds(id BIGINT PRIMARY KEY,tenant_id BIGINT); CREATE TABLE data_deletion_events(id BIGINT PRIMARY KEY,tenant_id BIGINT);"
+      - name: Provision authenticated HTTP session fields for disposable P05 fixture
+        run: |
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -plocal_only_test aivisiory_integration_test -e "ALTER TABLE users ADD COLUMN credentials_version BIGINT UNSIGNED NOT NULL DEFAULT 1, ADD COLUMN deleted_at DATETIME NULL;"
+      - name: Install PDF extraction utility for P05
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Local decline contract and numeric oracles
+        run: |
+          php tests/decline_form_examples.php
+          python3 tests/decline_cross_mode_oracle.py
+          python3 tests/decline_numeric_oracle_20261117.py
+          python3 tests/decline_percent_presentation_20261122.py
+          php tests/decline_result_interpretation_20261117.php
+          php tests/decline_daily_decrease.php
+          php tests/decline_recommendation_identity_20261123.php
+          php tests/decline_recommendation_scope_20261123.php
+          php tests/decline_source_scope_20261116.php
+          php tests/decline_gateway_validation_20261117.php
+          php tests/decline_content_semantics_20261115.php
+          php tests/decline_content_numeric_20261115.php
+          php tests/decline_content_quality_20261115.php
+          php tests/decline_content_url_20261115.php
+          php tests/decline_content_calendar_20261115.php
+          php tests/decline_content_context_20261115.php
+          php tests/decline_quality_truth_table_20261113.php
+          php tests/decline_input_calendar_20261113.php
+          php tests/decline_integer_precision_20261113.php
+      - name: P05 content save, evidence, replay, invalid rejection and source quality
+        env:
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          php tests/integration/decline_content_chain_20261115.php
+          php tests/integration/decline_input_quality_matrix_20261117.php
+          php tests/integration/decline_branch_origins_20261117.php
+          php tests/integration/decline_acl_mysql_20261120.php
+          php tests/integration/decline_content_maximum_20261115.php
+          php tests/integration/decline_job_origin_binding_20261117.php
+          php tests/integration/decline_protocol_http_20261117.php
+          php tests/integration/decline_surface_predicates_20261117.php --shape-controls
+          php tests/integration/decline_numeric_surfaces_20261122.php
+          php tests/integration/decline_numeric_surfaces_20261122.php --quality-controls
+          php tests/integration/decline_numeric_surfaces_20261122.php --precision-controls
+          php tests/integration/decline_numeric_surfaces_20261122.php --recommendation-controls
+          php tests/integration/decline_numeric_surfaces_20261122.php --source-scope-controls
+          php tests/integration/decline_numeric_surfaces_20261122.php --csv-controls
+          php tests/integration/native_csv_quotes_20261123.php
+          php tests/integration/decline_method_transition_20261122.php
+          php tests/integration/comparison_calendar_20261122.php
+          php tests/integration/report_job_revocation_20261117.php
+
+          php tests/integration/decline_boundaries_20261117.php
+          out=$(mktemp -d)
+          php tests/integration/imported_eleven.php "$out" > "$out/results.json"
+          python3 -c 'import json,sys; print("imported report fixtures", len(json.load(open(sys.argv[1]))))' "$out/results.json"

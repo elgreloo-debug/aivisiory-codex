@@ -32,7 +32,9 @@ with sync_playwright() as p:
                                    (2, None), (365, None), (366, 'INVALID_HISTORY')]:
                 error = page.evaluate('''([preflight, size]) => {
                     const check = window.eval(preflight + '\\npreflightHistory');
-                    const input = size === null ? {} : {history: Array(size)};
+                    const input = size === null ? {} : {history: Array.from({length:size}, (_,i)=>({
+                        date:new Date(Date.UTC(2024,0,i+1)).toISOString().slice(0,10), value:i
+                    }))};
                     try { check('decline_detection', input); return null; }
                     catch (error) { return error.message; }
                 }''', [preflight, size])
@@ -42,10 +44,11 @@ with sync_playwright() as p:
                                        (0, True), (-1, False), (80.5, False), ('80', False)]:
                 error = page.evaluate('''([preflight, value]) => {
                     const check = window.eval(preflight + '\\npreflightHistory');
-                    try { check('decline_detection', {history: [{value: 100}, {value}]}); return null; }
+                    try { check('decline_detection', {history: [{date:'2024-01-01',value:100}, {date:'2024-01-02',value}]}); return null; }
                     catch (error) { return error.message; }
                 }''', [preflight, value])
-                assert error == ('INVALID_HISTORY' if branch == 1 and not valid_daily else None), (lang, branch, value)
+                valid = valid_daily or (branch == 0 and value == 80.5)
+                assert error == (None if valid else 'INVALID_HISTORY'), (lang, branch, value)
                 checks += 1
             for payload, expected in [
                 ({}, 'INVALID_HISTORY'), ({'history': None}, 'INVALID_HISTORY'),
@@ -89,7 +92,8 @@ with sync_playwright() as p:
             for source_context, expected_daily in [
                 ({'complete': False}, 'INVALID_SOURCE_CONTEXT'),
                 ({'timezone': 'Europe/Kyiv'}, 'INVALID_SOURCE_TIMEZONE'),
-                ({'complete': True, 'timezone': ' UTC ', 'sampled': True}, None),
+                ({'complete': True, 'timezone': ' UTC ', 'sampled': True}, 'INVALID_SOURCE_TIMEZONE'),
+                ({'complete': True, 'timezone': 'UTC', 'sampled': True}, None),
             ]:
                 error = page.evaluate('''([preflight, sourceContext, daily]) => {
                     const check = window.eval(preflight + '\\npreflightDeclineSource');
@@ -139,6 +143,14 @@ with sync_playwright() as p:
             for phrase in (daily_days[locale], daily_values[locale], '9 007 199 254 740 991'):
                 assert (phrase in visible_hint) == (branch == 1), (locale, branch, phrase)
                 checks += 1
+            for term in ('sampled=false', '3', '5', '4'):
+                if branch == 1:
+                    assert term in visible_hint, (lang, term)
+                    checks += 1
+            source_field = page.locator('#service-field-_source_context')
+            assert source_field.input_value() == ''
+            assert json.loads(source_field.get_attribute('placeholder')) == {}
+            checks += 2
             assert history.input_value() == ''; checks += 1
             assert history.evaluate('(e)=>e.labels.length') == 1; checks += 1
             history.focus(); assert history.evaluate('(e)=>document.activeElement===e'); checks += 1
